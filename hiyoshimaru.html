@@ -228,6 +228,7 @@ window.HUB = (function () {
     r.correct = strip(o.correct); r.kind = o.kind || ""; r.note = strip(o.note);
     r.mode = o.mode || "";
     push(r);
+    try { if (window.BUDDY) BUDDY.onAnswer(r); } catch (e) {}
   }
   function mark(ev, o) {
     o = o || {};
@@ -240,7 +241,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script>
+</script><script src="buddy.js"></script>
 <div class="game" id="game" aria-live="polite"></div>
 
 <script>

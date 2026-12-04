@@ -159,6 +159,7 @@ window.HUB = (function () {
     r.correct = strip(o.correct); r.kind = o.kind || ""; r.note = strip(o.note);
     r.mode = o.mode || "";
     push(r);
+    try { if (window.BUDDY) BUDDY.onAnswer(r); } catch (e) {}
   }
   function mark(ev, o) {
     o = o || {};
@@ -171,7 +172,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script>
+</script><script src="buddy.js"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
