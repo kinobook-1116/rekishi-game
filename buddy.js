@@ -15,18 +15,25 @@ window.BUDDY = (function () {
   function save(s) { try { localStorage.setItem(key(), JSON.stringify(s)); } catch (e) { } }
   function lvOf(xp) { var l = 0; for (var i = 0; i < TH.length; i++) if (xp >= TH[i]) l = i; return l; }
   function img(a, l) { return BASE + "img/buddy/" + a + "_" + (l + 1) + ".webp"; }
+  function anim(a, l, k) { return BASE + "img/buddy/anim/" + a + "_" + (l + 1) + "_" + k + ".webp"; }
+  var CLIPS = { pos1: 1600, pos2: 1330, pos3: 1420, neg1: 2580, neg2: 1080 };
+  var preloaded = {};
+  function preload(a, l) {
+    var k = a + l; if (preloaded[k]) return; preloaded[k] = 1;
+    ["base", "pos1", "pos2", "pos3", "neg1", "neg2"].forEach(function (c) { var i = new Image(); i.src = anim(a, l, c); });
+  }
   function aname(a) { for (var i = 0; i < ANIMALS.length; i++) if (ANIMALS[i][0] === a) return ANIMALS[i][1]; return ""; }
   function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
   function pet(s) { return s && s.cur ? s.pets[s.cur] : null; }
 
   /* ---------- 見た目（CSS） ---------- */
   var css = "" +
-    ".bd-float{position:fixed;right:8px;bottom:8px;width:150px;z-index:9000;pointer-events:none;text-align:center;font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif}" +
+    ".bd-float{position:fixed;right:8px;bottom:8px;width:200px;z-index:9000;pointer-events:none;text-align:center;font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif}" +
     ".bd-float img{width:100%;height:auto;transform-origin:50% 100%;animation:bd-idle 2.4s ease-in-out infinite}" +
     ".bd-float .bd-tag{display:inline-block;margin-top:-4px;background:#1d3557;color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;white-space:nowrap}" +
     ".bd-float .bd-mini{height:6px;border-radius:9px;background:#fff;border:1px solid #e6d9bf;margin:4px 8px 0;overflow:hidden}" +
     ".bd-float .bd-mini i{display:block;height:100%;background:#e3b23c;transition:width .6s}" +
-    ".bd-float.bd-corner{width:96px}.bd-float.bd-corner .bd-say{font-size:12px}" +
+    ".bd-float.bd-corner{width:130px}.bd-float.bd-corner .bd-say{font-size:12px}" +
     ".bd-say{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:4px;background:#fff;color:#3b2a1e;border:2px solid #e6d9bf;border-radius:14px;padding:4px 10px;font-weight:900;font-size:15px;white-space:nowrap;animation:bd-say 1.8s ease forwards}" +
     ".bd-say::after{content:'';position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#e6d9bf}" +
     ".bd-say.sad{background:#eef3f8;border-color:#b9c9dc}.bd-say.sad::after{border-top-color:#b9c9dc}" +
@@ -74,11 +81,11 @@ window.BUDDY = (function () {
     var pct = lv >= 4 ? 100 : Math.round((p.xp - TH[lv]) / (TH[lv + 1] - TH[lv]) * 100);
     var im0 = floatEl.querySelector("img");
     if (im0) {
-      if (im0.getAttribute("src") !== img(s.cur, lv)) im0.setAttribute("src", img(s.cur, lv));
+      if (im0.dataset.base !== anim(s.cur, lv, "base")) { im0.dataset.base = anim(s.cur, lv, "base"); im0.setAttribute("src", im0.dataset.base); }
       floatEl.querySelector(".bd-tag").textContent = p.name || aname(s.cur);
       floatEl.querySelector(".bd-mini i").style.width = pct + "%";
-    } else floatEl.innerHTML = '<img src="' + img(s.cur, lv) + '" alt=""><div><span class="bd-tag">' + esc(p.name || aname(s.cur)) + '</span></div><div class="bd-mini"><i style="width:' + pct + '%"></i></div>';
-    place(); setTimeout(place, 400);
+    } else floatEl.innerHTML = '<img src="' + anim(s.cur, lv, "base") + '" data-base="' + anim(s.cur, lv, "base") + '" alt=""><div><span class="bd-tag">' + esc(p.name || aname(s.cur)) + '</span></div><div class="bd-mini"><i style="width:' + pct + '%"></i></div>';
+    preload(s.cur, lv); place(); setTimeout(place, 400);
   }
   var JOY = ["やったー！", "さすが！", "その調子！", "かんぺき！", "やるね！"];
   var SAD = ["うう…", "おしい…", "つぎはいける！", "いっしょに覚えよ"];
@@ -97,22 +104,13 @@ window.BUDDY = (function () {
       var line = say || (cls === "bd-sad" ? pick(SAD) : pick(JOY));
       var b = document.createElement("div"); b.className = "bd-say" + (cls === "bd-sad" ? " sad" : ""); b.textContent = line;
       box.appendChild(b); setTimeout(function () { b.remove(); }, 1800);
-      var ir = im.getBoundingClientRect(), br = box.getBoundingClientRect();
-      var cx = ir.left - br.left + ir.width / 2, cy = ir.top - br.top + ir.height * 0.38;
-      if (cls === "bd-joy") {
-        ["♪", "★", "♡", "★", "♪"].forEach(function (ch, i) {
-          var f = document.createElement("span"); f.className = "bd-fx"; f.textContent = ch;
-          f.style.color = ["#e3b23c", "#f08aa8", "#e3b23c", "#7fb6e8", "#f08aa8"][i];
-          f.style.left = (cx - 10) + "px"; f.style.top = (cy - 20) + "px";
-          var ang = -Math.PI / 2 + (i - 2) * 0.55; f.style.setProperty("--dx", Math.cos(ang) * 70 + "px"); f.style.setProperty("--dy", Math.sin(ang) * 70 + "px");
-          box.appendChild(f); setTimeout(function () { f.remove(); }, 1200);
-        });
-      } else {
-        [-0.18, 0.14].forEach(function (dx, i) {
-          var t = document.createElement("span"); t.className = "bd-tear";
-          t.style.left = (cx + dx * ir.width - 4) + "px"; t.style.top = (cy + ir.height * 0.06) + "px"; t.style.animationDelay = (i * 0.25) + "s";
-          box.appendChild(t); setTimeout(function () { t.remove(); }, 1600);
-        });
+      if (im.dataset.base) {
+        var neg = cls === "bd-sad";
+        var clip = neg ? pick(["neg1", "neg1", "neg2"]) : pick(["pos1", "pos2", "pos3"]);
+        var base = im.dataset.base, src = base.replace(/_base\.webp$/, "_" + clip + ".webp");
+        im.classList.remove("bd-joy", "bd-sad", "bd-blue");
+        clearTimeout(im._bdT); im.setAttribute("src", src + "?t=" + Date.now());
+        im._bdT = setTimeout(function () { im.setAttribute("src", base); }, CLIPS[clip]);
       }
       if (text) { var t2 = document.createElement("div"); t2.className = "bd-pop"; t2.textContent = text; box.appendChild(t2); setTimeout(function () { t2.remove(); }, 1100); }
     });
@@ -120,14 +118,14 @@ window.BUDDY = (function () {
   /* 問題の横に置く。横にすきまがなければ右下の小さな相棒にする */
   function place() {
     if (!floatEl) return;
-    var W = window.innerWidth, w = 150, host = null;
+    var W = window.innerWidth, w = 190, host = null;
     ["#app", "#game", ".wrap", "main"].some(function (sel) {
       var el = document.querySelector(sel); if (!el) return false;
       var r = el.getBoundingClientRect(); if (r.width > 0 && r.width < W * 0.86) { host = r; return true; } return false;
     });
     if (host && W - host.right >= w + 28) {
       floatEl.classList.remove("bd-corner");
-      floatEl.style.left = Math.round(host.right + 18) + "px"; floatEl.style.right = "auto";
+      floatEl.style.left = Math.round(host.right + 6) + "px"; floatEl.style.right = "auto";
       floatEl.style.top = Math.round(Math.max(90, window.innerHeight * 0.24)) + "px"; floatEl.style.bottom = "auto";
     } else {
       floatEl.classList.add("bd-corner");
@@ -179,6 +177,7 @@ window.BUDDY = (function () {
     var s = load();
     if (!s || !s.cur || s.choosing) { renderChoose(s); return; }
     var p = pet(s), lv = lvOf(p.xp);
+    preload(s.cur, lv);
     var next = lv >= 4 ? "さいこうの位！" : "つぎの出世まで あと " + (TH[lv + 1] - p.xp);
     var pct = lv >= 4 ? 100 : Math.round((p.xp - TH[lv]) / (TH[lv + 1] - TH[lv]) * 100);
     var cards = ANIMALS.map(function (A) {
@@ -191,7 +190,7 @@ window.BUDDY = (function () {
     var nOwned = ANIMALS.reduce(function (n, A) { var pp = s.pets[A[0]]; return n + (pp ? lvOf(pp.xp) + 1 : 0); }, 0);
     var canNew = lv >= 4 && ANIMALS.some(function (A) { return !s.pets[A[0]]; });
     hubEl.innerHTML = '<div class="bd-hub">' +
-      '<div class="bd-main"><div class="bd-stage"><img class="bd-hubpet" src="' + img(s.cur, lv) + '" alt="' + esc(p.name) + '"></div>' +
+      '<div class="bd-main"><div class="bd-stage"><img class="bd-hubpet" src="' + anim(s.cur, lv, "base") + '" data-base="' + anim(s.cur, lv, "base") + '" alt="' + esc(p.name) + '"></div>' +
       '<div class="bd-info"><div class="bd-rank">' + RANKS[lv] + '</div><div class="bd-name">' + esc(p.name || aname(s.cur)) + '<small>（' + aname(s.cur) + '）</small></div>' +
       '<div class="bd-bar"><i style="width:' + pct + '%"></i></div><div class="bd-next">レベル ' + (lv + 1) + '／5　' + next + '</div>' +
       '<p class="bd-note">1回目で正解すると経験値+10。まちがえた問題を、1時間以上たってから1回目で正解するとボーナス+10。</p>' +
@@ -229,7 +228,7 @@ window.BUDDY = (function () {
     ".bd-main{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center}" +
     "@media(max-width:600px){.bd-main{grid-template-columns:1fr;text-align:center}}" +
     ".bd-stage{position:relative;height:220px;border-radius:16px;background:#dcecf7;overflow:visible;display:flex;align-items:flex-end;justify-content:center;border-bottom:26px solid #c9a874}" +
-    ".bd-stage img{height:190px;width:auto;margin-bottom:-14px;transform-origin:50% 100%;animation:bd-idle 2.4s ease-in-out infinite}" +
+    ".bd-stage img{width:220px;height:auto;margin-bottom:-18px;transform-origin:50% 100%;animation:bd-idle 2.4s ease-in-out infinite}" +
     ".bd-rank{display:inline-block;background:#1d3557;color:#fff;border-radius:99px;padding:2px 14px;font-weight:900;font-size:14px}" +
     ".bd-name{font-size:26px;font-weight:900;line-height:1.3;margin:4px 0}.bd-name small{font-size:14px;font-weight:700;opacity:.7}" +
     ".bd-bar{height:18px;border-radius:99px;background:#fff;border:2px solid var(--line,#e6d9bf);overflow:hidden}.bd-bar i{display:block;height:100%;background:#e3b23c;transition:width .6s}" +
