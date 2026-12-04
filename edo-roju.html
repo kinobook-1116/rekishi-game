@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>江戸の老中への道（政治史）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf5e9;--paper:#fffdf7;--ink:#2b2622;--sub:#6d6259;--red:#c8463a;--red-l:#fbe4df;--green:#2f8f5b;--green-l:#e1f3e8;--gold:#e3a72f;--navy:#2d4a7a;--line:#e6dccb;--main:#c8463a;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"M PLUS 1p",sans-serif;color:var(--ink);background:var(--bg);background-image:radial-gradient(circle at 10% 10%,#fff3d6 0,transparent 40%),radial-gradient(circle at 90% 80%,#fde8dc 0,transparent 45%);min-height:100vh;line-height:1.6;font-size:17px}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;min-height:34px}
+.pill{background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stars{color:var(--gold)}
+.home{border:2px solid var(--line);background:var(--paper);border-radius:999px;font-size:18px;padding:2px 10px;cursor:pointer;font-family:inherit}
+.progress{height:10px;background:#efe5d3;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--gold),var(--main));width:0;transition:width .3s}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:20px 18px;box-shadow:0 6px 0 #eadfcb;animation:pop .3s ease}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.shake{animation:shake .35s}
+h1{font-size:28px;line-height:1.35;margin:6px 0 8px;font-weight:800}
+h2{font-size:22px;margin:4px 0 8px;font-weight:800}
+.center{text-align:center}
+.big{font-size:60px;line-height:1.1}
+.lead{color:var(--sub);font-weight:500}
+.small{font-size:14px;color:var(--sub)}
+.btn{display:block;width:100%;border:none;border-radius:16px;padding:14px 16px;font-family:inherit;font-size:18px;font-weight:800;cursor:pointer;margin-top:14px}
+.btn:active{transform:scale(.98)}
+.btn.main{background:var(--main);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.btn.sub{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 #eadfcb}
+.stagebtn{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #eadfcb;text-align:left}
+.stagebtn .ic{font-size:24px;width:34px;text-align:center}
+.stagebtn .st{margin-left:auto;font-size:13px;color:var(--gold);white-space:nowrap}
+.band{border-radius:14px;background:var(--main);color:#fff;padding:12px 16px;margin-bottom:14px}
+.band .k{font-size:13px;font-weight:700;opacity:.9}
+.band .t{font-size:22px;font-weight:800;line-height:1.3}
+.host{display:flex;gap:10px;align-items:flex-start;margin:6px 0 12px}
+.host .f{font-size:36px;line-height:1}
+.host .b{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 12px;font-weight:500;font-size:15px}
+.itemcard{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:16px;text-align:center;font-weight:800;font-size:22px;margin:6px 0 14px;min-height:64px;display:flex;align-items:center;justify-content:center}
+.bins{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.bins.n3{grid-template-columns:repeat(3,1fr)}
+.bin{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 6px;font-family:inherit;font-weight:800;font-size:16px;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #eadfcb;min-height:56px}
+.bin:active{transform:translateY(2px)}
+.bin.ng{background:var(--red-l);border-color:var(--red)}
+.bin.ok{background:var(--green-l);border-color:var(--green)}
+.binlist{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.binlist div{background:#fff;border:2px dashed var(--line);border-radius:12px;padding:8px;font-size:13px}
+.binlist b{display:block;font-size:14px;margin-bottom:4px}
+.fb{margin-top:12px;border-radius:14px;padding:10px 12px;font-weight:700;animation:pop .25s}
+.fb.good{background:var(--green-l);border:2px solid var(--green)}
+.fb.bad{background:var(--red-l);border:2px solid var(--red)}
+.fb .n{font-weight:500;font-size:15px;margin-top:2px}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mc{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 8px;font-family:inherit;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;min-height:52px;margin-bottom:8px;width:100%;text-align:center;line-height:1.35}
+.mc.sel{border-color:var(--navy);background:#e7eef9;box-shadow:0 0 0 3px #b9cbe8}
+.mc.done{opacity:.85;cursor:default}
+.mc.ng{background:var(--red-l);border-color:var(--red)}
+.ordlist{list-style:none;padding:0;margin:0 0 12px}
+.ordlist li{display:flex;gap:10px;align-items:center;background:var(--green-l);border:2px solid var(--green);border-radius:12px;padding:8px 10px;margin-bottom:6px;font-weight:700;animation:pop .25s}
+.ordlist li .y{background:var(--navy);color:#fff;border-radius:8px;padding:0 8px;font-size:13px;white-space:nowrap}
+.ordlist li.empty{background:#fff;border:2px dashed var(--line);color:var(--sub);font-weight:500}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #eadfcb;line-height:1.5}
+.opt .mk{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800}
+.opt.ok{background:var(--green-l);border-color:var(--green)}
+.opt.ng{background:var(--red-l);border-color:var(--red)}
+.opt[disabled]{cursor:default}
+.q{font-weight:800;font-size:18px;margin:8px 0 4px}
+.hints{list-style:none;padding:0;margin:8px 0}
+.hints li{background:#fff;border:2px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:8px 10px;margin-bottom:6px;font-weight:700;animation:pop .25s}
+.hints li .hn{color:var(--gold);font-size:13px;margin-right:4px}
+.cloze{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700;font-size:18px;line-height:1.8}
+.cloze .blank{display:inline-block;min-width:4em;border-bottom:3px solid var(--red);color:var(--red);text-align:center;margin:0 2px}
+.inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink);margin-top:10px}
+.inbox input:focus{outline:none;border-color:var(--main)}
+.row2{display:flex;gap:8px}
+.row2 .btn{margin-top:8px}
+.exp{background:#fff;border-radius:12px;padding:10px 12px;font-weight:500;margin-top:8px;font-size:15px}
+.score{font-size:48px;font-weight:800;color:var(--main);line-height:1.2}
+.rank{display:inline-block;background:var(--navy);color:#fff;padding:6px 18px;border-radius:999px;font-weight:800;font-size:19px;margin-top:6px}
+.miss{background:#fff;border:2px solid var(--line);border-left:6px solid var(--red);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:15px}
+.miss b{color:var(--green)}
+.tagline{display:inline-block;background:var(--gold);color:#3b2a05;border-radius:8px;padding:1px 8px;font-weight:800;font-size:13px}
+@media (max-width:420px){.bins.n3{grid-template-columns:repeat(3,1fr)}.bin{font-size:14px}.itemcard{font-size:20px}.mc{font-size:14px}}
+.pic{margin:6px 0 10px;text-align:center}
+.pic img{max-width:100%;max-height:300px;border-radius:10px;border:3px solid var(--line);background:#fff;cursor:zoom-in;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.pic .zm{font-size:12px;color:#888}
+.itemcard.withpic{flex-direction:column;font-size:16px;padding:10px}
+.itemcard.withpic img{max-width:100%;max-height:260px;border-radius:8px;cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:99;padding:10px}
+#lb img{max-width:100%;max-height:100%;border-radius:6px}
+.shint{margin:-4px 0 10px}
+.shint .btn{margin:0}
+.credits{text-align:left;font-size:12px;color:#666;margin-top:12px}
+.credits summary{cursor:pointer;font-weight:700}
+.credits li{margin:3px 0;word-break:break-all}
+</style>
+</head>
+<body><a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none;letter-spacing:.02em">← 歴史ゲーム館にもどる</a><script>/* ===== 歴史ゲーム館：記録係（Apps Script版） ===== */
+window.HUB = (function () {
+  var GAME = "edo-roju", TITLE = "江戸の老中への道（政治史）";
+  var sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  var seq = 0, tries = {}, queue = [], timer = null, sending = false;
+  function ls(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
+  }
+  var player = ls("hub-player") || "（未設定）";
+  function strip(s) {
+    if (s === undefined || s === null) return "";
+    var d = document.createElement("div"); d.innerHTML = String(s);
+    return (d.textContent || "").replace(/\s+/g, " ").trim().slice(0, 400);
+  }
+  function pending() { try { return JSON.parse(ls("hub-pending") || "[]") || []; } catch (e) { return []; } }
+  function savePending(list) { ls("hub-pending", JSON.stringify(list.slice(-500))); }
+  var EXEC = "https://script.google.com/macros/s/AKfycbyks_E5wRd5zxkS967ygYV9CU4fRIAf-Byg20015pfdCqbZtVbaC4eMUg7vy1ENN0HW/exec";
+  function send() {
+    timer = null;
+    if (sending) { timer = setTimeout(send, 1500); return; }
+    var batch = pending().slice(0, 80);
+    if (!batch.length) return;
+    if (!window.fetch) return;
+    sending = true;
+    fetch(EXEC, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ rows: batch }) })
+      .then(function () {
+        var ids = {}; batch.forEach(function (r) { ids[r.id] = 1; });
+        var rest = pending().filter(function (r) { return !ids[r.id]; });
+        savePending(rest); sending = false;
+        if (rest.length) timer = setTimeout(send, 500);
+      })
+      .catch(function () { sending = false; });
+  }
+  function push(row) {
+    var list = pending(); list.push(row); savePending(list);
+    if (!timer) timer = setTimeout(send, 1200);
+  }
+  function base(ev) {
+    seq++;
+    return { id: sid + "-" + seq, ts: new Date().toISOString(), sid: sid, player: player, game: GAME, title: TITLE, ev: ev };
+  }
+  function log(o) {
+    o = o || {};
+    var key = strip(o.sec) + "|" + strip(o.q) + "|" + (o.step || "");
+    tries[key] = (tries[key] || 0) + 1;
+    var r = base("回答");
+    r.sec = strip(o.sec); r.q = strip(o.q); r.step = o.step || "";
+    r.tryNo = tries[key]; r.ans = strip(o.ans);
+    r.ok = o.ok === true ? "○" : o.ok === false ? "×" : "";
+    r.correct = strip(o.correct); r.kind = o.kind || ""; r.note = strip(o.note);
+    r.mode = o.mode || "";
+    push(r);
+  }
+  function mark(ev, o) {
+    o = o || {};
+    var r = base(ev);
+    r.sec = strip(o.sec); r.q = strip(o.q); r.ans = strip(o.ans); r.note = strip(o.note);
+    push(r);
+  }
+  window.addEventListener("pagehide", send);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") send(); });
+  setTimeout(function () { mark("開始"); send(); }, 300);
+  return { log: log, mark: mark, flush: send };
+})();
+</script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+<div class="wrap">
+  <div class="top" id="top"></div>
+  <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
+  <div id="app"></div>
+</div>
+<script>
+const APP = {
+  id:"seiji", icon:"🏯", title:"江戸の老中への道", sub:"江戸時代（2）政治史編<br>享保・田沼・寛政・天保の改革",
+  host:{face:"🦉", name:"幕府の古参・フクロウ奉行", say:"わしは江戸城に100年つとめるフクロウじゃ。改革の知識をきたえて、りっぱな老中をめざすのじゃぞ！"},
+  ranks:[
+    {min:95,name:"大老",face:"🏯",msg:"文句なし！幕府の最高職にふさわしい知識じゃ。"},
+    {min:80,name:"老中",face:"🎖️",msg:"りっぱな老中じゃ。まちがえたところを直せば大老も夢ではないぞ。"},
+    {min:60,name:"若年寄",face:"📜",msg:"なかなかじゃ。まぎらわしい組み合わせを見直そう。"},
+    {min:0,name:"見習い役人",face:"🌱",msg:"ここからが勝負じゃ！まちがえたステージにもう一度いどもう。"}
+  ],
+  stages:[
+    {type:"order", name:"改革の順番", intro:"まずは4つの政治を、古い順にならべてみよ。",
+     items:[["享保の改革（徳川吉宗）","1716〜"],["田沼意次の政治","18世紀後半"],["寛政の改革（松平定信）","1787〜"],["天保の改革（水野忠邦）","1841〜"]]},
+
+    {type:"sort", name:"だれの時代のできごと？", intro:"このできごと、だれが政治をしていたころのことじゃ？", ask:"だれの時代のできごと？",
+     bins:["徳川吉宗のころ","田沼意次のころ","松平定信のころ","水野忠邦のころ"],
+     items:[["享保の大ききん",0],["青木昆陽がさつまいもを研究",0],["大岡忠相が町奉行として活躍",0],["目安箱が置かれる",0],["公事方御定書ができる",0],["天明の大ききん",1],["浅間山の大噴火",1],["江戸で打ちこわしがおき、老中が失脚",1,"田沼意次が失脚した"],["『解体新書』が出版される",1],["平賀源内がエレキテルをつくる",1],["林子平が罰せられる",2],["『白河の清きに…』の狂歌がはやる",2],["天保の大ききん",3],["大塩平八郎の乱",3],["上知令に反対がおこる",3]]},
+
+    {type:"pick", name:"どっちが先？", intro:"2つのできごと、先に起きたのはどっちじゃ？年号は覚えなくてよい。だれの時代かを思い出せば、答えは見えてくるぞ。", ask:"どっちが先？",
+     qs:[
+      {q:"どっちが先？",opts:["田沼意次が老中になる","天明の大ききんがおこる"],ans:0,exp:"田沼が老中になったあと、その政治の時代に天明の大ききんがおきた。"},
+      {q:"どっちが先？",opts:["天明の大ききんがおこる","松平定信が寛政の改革を始める"],ans:0,exp:"天明の大ききんで田沼が失脚し、そのあと定信が改革を始めた。"},
+      {q:"どっちが先？",opts:["浅間山の大噴火","田沼意次が失脚する"],ans:0,exp:"噴火やききんが重なって打ちこわしがおこり、田沼は失脚した。"},
+      {q:"どっちが先？",opts:["天保の大ききんがおこる","大塩平八郎の乱"],ans:0,exp:"ききんで苦しむ人々を救おうと、大塩が反乱をおこした。"},
+      {q:"どっちが先？",opts:["大塩平八郎の乱","水野忠邦が天保の改革を始める"],ans:0,exp:"大塩の乱が幕府に危機感を与え、そのあと天保の改革が始まった。"},
+      {q:"どっちが先？",opts:["享保の大ききん","天明の大ききん"],ans:0,exp:"享保（吉宗のころ）→ 天明（田沼のころ）→ 天保（忠邦のころ）の順。"},
+      {q:"どっちが先？",opts:["天明の大ききん","天保の大ききん"],ans:0,exp:"享保 → 天明 → 天保の順。"},
+      {q:"どっちが先？",opts:["吉宗がキリスト教以外の洋書の輸入を許す","杉田玄白らが『解体新書』を出版する"],ans:0,exp:"吉宗が洋書を許したことで蘭学がさかんになり、田沼のころに『解体新書』が出た。"},
+      {q:"どっちが先？",opts:["青木昆陽がさつまいもを研究する","杉田玄白らが『解体新書』を出版する"],ans:0,exp:"昆陽は吉宗のころ、『解体新書』は田沼のころ。"},
+      {q:"どっちが先？",opts:["田沼が株仲間の結成をすすめる","忠邦が株仲間を解散させる"],ans:0,exp:"田沼のころ → 忠邦のころ。正反対の政策なので順番もセットで覚えよう。"},
+      {q:"どっちが先？",opts:["大名に米を出させる（上げ米の制）","大名に米をたくわえさせる（囲米）"],ans:0,exp:"上げ米は吉宗のころ、囲米は定信のころ。"},
+      {q:"どっちが先？",opts:["農民に村へ帰ることをすすめる（旧里帰農令）","農民の出稼ぎを禁じ、村に帰らせる（人返しの法）"],ans:0,exp:"旧里帰農令は定信のころ、人返しの法は忠邦のころ。"},
+      {q:"どっちが先？",opts:["目安箱が置かれる","寛政異学の禁"],ans:0,exp:"目安箱は吉宗のころ、寛政異学の禁は定信のころ。"},
+      {q:"どっちが先？",opts:["田沼意次が失脚する","林子平が罰せられる"],ans:0,exp:"田沼の失脚後に老中となった定信が、林子平を罰した。"},
+      {q:"どっちが先？",opts:["『白河の清きに…』の狂歌がはやる","上知令が出される"],ans:0,exp:"狂歌は定信のころ、上知令は忠邦のころ。"}
+     ]},
+
+    {type:"sort", name:"政策はだれのもの？①", intro:"政策が4人のだれのものか、仕分けるのじゃ。", ask:"この政策を行ったのは？",
+     bins:["徳川吉宗","田沼意次","松平定信","水野忠邦"],
+     items:[["上げ米の制",0],["目安箱",0],["公事方御定書",0],["足高の制",0],["定免法",0,"豊作・不作に関係なく一定の年貢をとる"],["株仲間の結成をすすめる",1],["俵物の輸出",1,"干しアワビ・フカヒレなど"],["印旛沼の干拓",1],["囲米",2,"1万石につき50石"],["寛政異学の禁",2],["棄捐令",2,"旗本・御家人の借金帳消し"],["旧里帰農令",2],["株仲間の解散",3],["人返しの法",3,"出稼ぎ禁止"],["上知令",3]]},
+
+    {type:"sort", name:"政策はだれのもの？②", intro:"こんどは政策の『中身』で仕分けじゃ。名前が出てこぬから、よく考えよ。", ask:"この政策を行ったのは？",
+     bins:["徳川吉宗","田沼意次","松平定信","水野忠邦"],
+     items:[["大名に1万石につき米100石を出させた",0,"上げ米の制"],["大名に1万石につき米50石をたくわえさせた",2,"囲米"],["商工業者に組合をつくらせ、特権のかわりに税をとった",1,"株仲間"],["物価を下げるため、商工業者の組合を解散させた",3,"株仲間の解散"],["江戸に出てきた農民に、村へ帰ることをすすめた",2,"旧里帰農令"],["農民の出稼ぎを禁じ、村に帰らせた",3,"人返しの法"],["江戸・大阪周辺を直轄地にしようとした",3,"上知令"],["江戸在府期間を1年から半年にへらした",0,"上げ米の制のかわり"],["家柄が低くても有能な人を役人に登用した",0,"足高の制"],["旗本・御家人の借金を帳消しにさせた",2,"棄捐令"],["中国向けに海産物を輸出した",1,"俵物"],["幕府の学校で朱子学以外を禁じた",2,"寛政異学の禁"],["青木昆陽にさつまいもの研究を命じた",0]]},
+
+    {type:"type", name:"わたしはだれ？", intro:"ヒントを読んで、人物の名前を打ちこむのじゃ。ヒントが少ないうちに当てたら一人前！", q:"わたしはだれ？",
+     qs:[
+      {hints:["紀伊藩から迎えられて将軍になった","『米将軍』とよばれた","目安箱を設けた"],ans:["徳川吉宗","吉宗"],kana:["とくがわよしむね","よしむね"],choices:["徳川吉宗","徳川家斉","徳川家治","徳川綱吉"],exp:"8代将軍徳川吉宗。享保の改革（1716〜45年）を行った。"},
+      {hints:["10代将軍家治のときの老中","商人の力を利用して財政を立て直そうとした","ワイロ政治と批判された"],ans:["田沼意次"],kana:["たぬまおきつぐ"],choices:["田沼意次","松平定信","水野忠邦","大岡忠相"],exp:"田沼意次。株仲間の結成をすすめ、俵物の輸出や印旛沼の干拓を行った。"},
+      {hints:["吉宗の孫","白河藩の藩主だった","囲米や寛政異学の禁を行った"],ans:["松平定信"],kana:["まつだいらさだのぶ"],choices:["松平定信","水野忠邦","田沼意次","林子平"],exp:"老中松平定信。寛政の改革（1787〜93年）を行った。"},
+      {hints:["12代将軍家慶のときの老中","株仲間を解散させた","上知令に反対され、2年余りで失脚した"],ans:["水野忠邦"],kana:["みずのただくに"],choices:["水野忠邦","松平定信","田沼意次","大塩平八郎"],exp:"老中水野忠邦。天保の改革（1841〜43年）を行った。"},
+      {hints:["陽明学者","大阪町奉行所の元与力","1837年、『救民』の旗をかかげて大阪で反乱をおこした"],ans:["大塩平八郎"],kana:["おおしおへいはちろう"],choices:["大塩平八郎","天草四郎","林子平","高野長英"],exp:"大塩平八郎の乱（1837年）。幕府の元役人の反乱は幕府に衝撃を与えた。"},
+      {hints:["吉宗に町奉行として起用された","目安箱の投書から小石川養生所を建てた","町火消（いろは四十七組）をつくった"],ans:["大岡忠相","大岡越前","大岡越前守忠相","大岡越前守"],kana:["おおおかただすけ","おおおかえちぜん"],choices:["大岡忠相","青木昆陽","田沼意次","林子平"],exp:"名奉行・大岡越前として知られる大岡忠相。"},
+      {hints:["ロシアの南下にそなえる必要を説いた","『海国兵談』を書いた","松平定信に罰せられた"],ans:["林子平"],kana:["はやししへい"],choices:["林子平","渡辺崋山","高野長英","大塩平八郎"],exp:"林子平。定信はきびしい出版統制を行った。"},
+      {hints:["吉宗に命じられて研究した蘭学者","『甘藷先生』とよばれた","ききん対策としてさつまいもを研究した"],ans:["青木昆陽"],kana:["あおきこんよう"],choices:["青木昆陽","宮崎安貞","杉田玄白","大岡忠相"],exp:"青木昆陽。1732年の享保の大ききんのあと、さつまいもの栽培を広めた。"}
+     ]},
+
+    {type:"match", name:"用語と中身のペア", intro:"用語と、その中身をペアにせよ。", ask:"用語と説明をつなごう",
+     pairs:[["上げ米の制","1万石につき100石を出させる"],["囲米","1万石につき50石をたくわえる"],["定免法","毎年一定の年貢をとる"],["足高の制","有能な人を役人に登用"],["棄捐令","旗本・御家人の借金帳消し"],["上知令","江戸・大阪周辺を直轄地に"]]},
+
+    {type:"pick", name:"まちがいさがし", intro:"4つの文のうち、1つだけまちがいがまじっておる。見つけ出せ！", ask:"まちがっている文はどれ？",
+     qs:[
+      {q:"徳川吉宗について、<b>まちがっている</b>文は？",opts:["紀伊藩から迎えられ、8代将軍になった","苦しむ民のため、年貢を大きく減らした","公事方御定書をつくった","大名の江戸滞在期間を半年にへらすかわりに米を出させた"],ans:1,exp:"吉宗は減税していない。新田開発と定免法で年貢を『増やした』んだ。",why:{0:"それは正しいよ。",2:"それは正しいよ。",3:"それは正しい（上げ米の制）。"}},
+      {q:"田沼意次について、<b>まちがっている</b>文は？",opts:["株仲間の結成をすすめた","俵物を中国向けに輸出した","印旛沼の干拓を計画した","大名に米をたくわえさせた"],ans:3,exp:"米をたくわえさせた（囲米）のは松平定信。"},
+      {q:"松平定信について、<b>まちがっている</b>文は？",opts:["吉宗の孫で、白河藩主だった","幕府の学校で朱子学以外を禁じた","物価を下げるため株仲間を解散させた","『海国兵談』を書いた林子平を罰した"],ans:2,exp:"株仲間を解散させたのは水野忠邦。"},
+      {q:"水野忠邦について、<b>まちがっている</b>文は？",opts:["12代将軍家慶のときの老中だった","農民の出稼ぎを禁じ、村に帰らせた","上知令が成功し、幕府の力が強まった","出版や風俗をきびしく取りしまった"],ans:2,exp:"上知令は大名・旗本の反対にあい、忠邦は2年余りで失脚した。"},
+      {q:"大塩平八郎の乱について、<b>まちがっている</b>文は？",opts:["天保の大ききんのなかでおきた","大塩は大阪町奉行所の元与力だった","大塩は自分が将軍になろうとした","幕府の元役人の反乱は、幕府に衝撃を与えた"],ans:2,exp:"大塩は貧民救済（『救民』）のために反乱をおこした。"},
+      {q:"江戸時代の三大ききんについて、<b>まちがっている</b>文は？",opts:["享保の大ききんは1732年におきた","天明の大ききんには浅間山の大噴火が重なった","天保の大ききんは6年にもおよんだ","天明の大ききんのあと、吉宗が改革を始めた"],ans:3,exp:"天明の大ききんのあとに改革を始めたのは松平定信（寛政の改革）。"},
+      {q:"百姓一揆と打ちこわしについて、<b>正しい</b>文は？",opts:["百姓一揆は、都市の人々が米屋をおそうこと","打ちこわしは、農民が領主に年貢軽減を求めること","百姓一揆は、農民が集団で領主に反抗すること","打ちこわしと百姓一揆は、同じものの別のよび名"],ans:2,exp:"百姓一揆＝農村で領主に、打ちこわし＝都市で米屋や高利貸しを集団でおそう。"}
+     ]},
+
+    {type:"type", name:"穴うめ・ワークに挑戦", intro:"ワークのような穴うめじゃ。漢字で書けるかな？", q:"＿＿に入る言葉は？",
+     qs:[
+      {cloze:"大名から1万石につき100石を取り立て、参勤交代の江戸在府期間を半減させた＿＿の制",ans:["上げ米","上米"],kana:["あげまい"],choices:["上げ米","囲米","定免","足高"],exp:"上げ米の制（享保の改革）。"},
+      {cloze:"裁判の基準として1742年に完成した＿＿",ans:["公事方御定書"],kana:["くじかたおさだめがき"],choices:["公事方御定書","公家方御定書","武家諸法度","禁中並公家諸法度"],exp:"『公事（くじ）』は裁判のこと。『公家』と書かないように！"},
+      {cloze:"投書により庶民の意見を聞いた＿＿",ans:["目安箱"],kana:["めやすばこ"],choices:["目安箱","高札","評定所","寺子屋"],exp:"1721年、評定所の前に設置。"},
+      {cloze:"有能な役人を登用するための＿＿の制",ans:["足高"],kana:["たしだか"],choices:["足高","上げ米","定免","囲米"],exp:"足高の制（享保の改革）。"},
+      {cloze:"農村に米を貯蔵させる＿＿（1万石につき50石）",ans:["囲米","囲い米"],kana:["かこいまい"],choices:["囲米","上げ米","棄捐令","俵物"],exp:"囲米（寛政の改革）。"},
+      {cloze:"旗本・御家人の借金を帳消しにする＿＿",ans:["棄捐令"],kana:["きえんれい"],choices:["棄捐令","上知令","倹約令","旧里帰農令"],exp:"棄捐令（寛政の改革）。"},
+      {cloze:"朱子学を正学とし、それ以外を禁じた＿＿の禁",ans:["寛政異学"],kana:["かんせいいがく"],choices:["寛政異学","享保異学","寛政正学","天保異学"],exp:"寛政異学の禁。"},
+      {cloze:"商工業者の同業組合＝＿＿（田沼は結成をすすめ、忠邦は解散させた）",ans:["株仲間"],kana:["かぶなかま"],choices:["株仲間","蔵元","両替商","札差"],exp:"株仲間。"},
+      {cloze:"江戸・大阪周辺を直轄地にしようとした＿＿",ans:["上知令","上地令"],kana:["あげちれい","じょうちれい"],choices:["上知令","人返しの法","棄捐令","囲米"],exp:"上知令（天保の改革）。"},
+      {cloze:"農民の出稼ぎを禁じ、村に帰す＿＿の法",ans:["人返し"],kana:["ひとがえし"],choices:["人返し","旧里帰農","上知","棄捐"],exp:"人返しの法（天保の改革）。"},
+      {cloze:"「白河の 清きに魚も すみかねて もとの濁りの ＿＿恋しき」",ans:["田沼"],kana:["たぬま"],choices:["田沼","白河","吉宗","水野"],exp:"定信の改革がきびしすぎて、田沼の時代が恋しいと皮肉った狂歌。"},
+      {cloze:"特産物の専売制などで財政を立て直した＿＿藩（鹿児島県）や長州藩（山口県）",ans:["薩摩"],kana:["さつま"],choices:["薩摩","土佐","紀伊","白河"],exp:"諸藩の改革：有能な下級武士の登用、借金の棚上げ、特産物の専売制。"}
+     ]},
+
+    {type:"sort", name:"三大ききん仕分け", intro:"最後は江戸時代の三大ききんじゃ。どのききんの話か、仕分けよ。", ask:"どのききんのこと？",
+     bins:["享保の大ききん","天明の大ききん","天保の大ききん"],
+     items:[["『米将軍』とよばれた将軍のころにおきた",0],["西日本を中心に広がった",0],["このあと青木昆陽がさつまいもを研究",0],["浅間山の大噴火が重なった",1],["田沼意次が失脚する原因の1つ",1],["このあと松平定信が寛政の改革",1],["『大御所』とよばれた将軍の時代の終わりにおきた",2],["6年にもおよんだ",2],["このなかで大塩平八郎の乱がおきた",2],["このあと水野忠邦が改革",2]]}
+  ]
+};
+
+const HINTS={
+1:{
+"享保の大ききん":["西日本でイナゴやウンカ（害虫）が大発生した","米の値段が上がり、江戸で初めての打ちこわしがおきた","このあと、ききんに強い作物の研究が命じられた"],
+"青木昆陽がさつまいもを研究":["さつまいもは、やせた土地でも育つ","ききんのときの食料（救荒作物）にするため","昆陽を推薦したのは町奉行の大岡忠相"],
+"大岡忠相が町奉行として活躍":["江戸の町の裁判や警察を担当した","町火消（いろは47組）をつくった","将軍に見いだされ、旗本から大名にまで出世した"],
+"目安箱が置かれる":["庶民の意見を投書させる箱","評定所の前に置かれ、将軍が自ら読んだ","投書から小石川養生所（病院）が生まれた"],
+"公事方御定書ができる":["裁判の基準となる法律","それまでの判決例をもとにまとめた","目安箱と同じ将軍の改革でつくられた"],
+"天明の大ききん":["東北地方の被害が特に大きかった","火山の噴火と冷害が重なった","わいろ政治への不満が爆発し、老中が失脚"],
+"浅間山の大噴火":["群馬と長野の境にある火山","火山灰で日光がさえぎられ、冷害がひどくなった","商業を重んじた老中の人気を落とす原因の1つ"],
+"江戸で打ちこわしがおき、老中が失脚":["米屋などが町人におそわれた","ききんで米の値段がはね上がったため","わいろ政治と批判された老中が辞めさせられた"],
+"『解体新書』が出版される":["オランダ語の医学書を翻訳した本","人体のしくみを正しく知るため","商業を重んじる老中のころ、蘭学がさかんになった"],
+"平賀源内がエレキテルをつくる":["静電気をおこす装置","オランダから伝わった物を修理・復元した","源内は老中に才能を買われ、鉱山開発なども手がけた"],
+"林子平が罰せられる":["『海国兵談』で海の守りの大切さを説いた","ロシアの接近に注意をうながした","『世の中をまどわす』と、きびしい改革の老中に罰せられた"],
+"『白河の清きに…』の狂歌がはやる":["白河＝白河藩主だった老中のこと","きびしすぎる改革を皮肉った歌","『きれいすぎる水には魚もすめない』という意味"],
+"天保の大ききん":["全国的な冷害や大雨でおきた","何年も続き、大阪でも餓死者が出た","このあと元役人が大阪で反乱をおこした"],
+"大塩平八郎の乱":["大阪町奉行所の元役人がおこした","ききんで苦しむ人を救わない役人や大商人に抗議した","この乱のあと、幕府最後の大きな改革が始まる"],
+"上知令に反対がおこる":["江戸・大阪周辺の土地を幕府の直轄地にしようとした","外国船に備えて守りを固めるため","大名や旗本が反対し、老中は失脚した"]},
+3:{
+"上げ米の制":["大名に米を差し出させる制度","幕府の財政を立て直すため","かわりに参勤交代で江戸にいる期間を半分にした"],
+"目安箱":["庶民の意見を集める投書箱","人々の声を政治に生かすため","将軍が自分で中身を読んだ"],
+"公事方御定書":["裁判の基準を定めた法律","裁判を公平に、すばやくするため","町奉行の大岡忠相らがまとめた"],
+"足高の制":["役職についている間だけ給料（石高）を足す制度","家柄が低くても有能な人を登用するため","大岡忠相もこの制度で出世した"],
+"定免法":["豊作・不作に関係なく、毎年一定の年貢をとる","幕府の収入を安定させるため","新田開発とともに年貢をふやそうとした改革"],
+"株仲間の結成をすすめる":["商工業者の同業者組合を認める","特権をあたえるかわりに税（運上・冥加）をとる","商業の力で幕府の財政を立て直そうとした"],
+"俵物の輸出":["干しアワビ・フカヒレ・いりこなどの海産物","俵につめて長崎から清（中国）へ輸出した","金・銀を国内に入れるため、貿易をさかんにした"],
+"印旛沼の干拓":["千葉県にある沼を田畑にしようとした","新田をふやして年貢を増やすため","商業を重んじた老中が始めたが、洪水で失敗"],
+"囲米":["大名に米をたくわえさせた","ききんに備えるため","前のききんで打ちこわしがおきた反省から"],
+"寛政異学の禁":["幕府の学校で朱子学以外の講義を禁じた","上下の秩序を重んじる学問で、武士を引きしめるため","学校は湯島聖堂の学問所（のちの昌平坂学問所）"],
+"棄捐令":["借金を帳消しにする命令","借金で苦しむ旗本・御家人（将軍の家来）を救うため","お金を貸していた札差は大損した"],
+"旧里帰農令":["江戸に出てきた農民を村へ帰す","強制ではなく『すすめた』","荒れた農村を立て直すため"],
+"株仲間の解散":["商工業者の組合をやめさせた","組合が物価をつり上げていると考え、物価を下げるため","かえって流通が混乱し、効果はなかった"],
+"人返しの法":["江戸に出てきた農民を、強制的に村へ帰らせた","荒れた農村を立て直し、年貢を確保するため","前の改革の『すすめる』より強い命令"],
+"上知令":["江戸・大阪周辺の大名・旗本の領地を、幕府の直轄地にする","海岸の守りを固め、財政も強くするため","大名・旗本の反対で、老中は失脚した"]},
+4:{
+"大名に1万石につき米100石を出させた":["政策の名前は『上げ米の制』","幕府の財政が苦しかったため","かわりに参勤交代の負担を軽くした"],
+"大名に1万石につき米50石をたくわえさせた":["政策の名前は『囲米』","ききんに備えるため","前のききんで打ちこわしがおきた反省から"],
+"商工業者に組合をつくらせ、特権のかわりに税をとった":["組合の名前は『株仲間』","商業の力で幕府の収入をふやすため","わいろが横行したと批判された"],
+"物価を下げるため、商工業者の組合を解散させた":["政策の名前は『株仲間の解散』","物価高の原因は組合にあると考えた","かえって流通が混乱した"],
+"江戸に出てきた農民に、村へ帰ることをすすめた":["政策の名前は『旧里帰農令』","荒れた農村を立て直すため","強制ではなく『すすめた』だけ"],
+"農民の出稼ぎを禁じ、村に帰らせた":["政策の名前は『人返しの法』","農村を立て直し、年貢を確保するため","大塩平八郎の乱のあとの改革"],
+"江戸・大阪周辺を直轄地にしようとした":["政策の名前は『上知令』","海岸の守りと財政を強くするため","外国船が日本の近くに来るようになっていた"],
+"江戸在府期間を1年から半年にへらした":["『上げ米の制』とセット","米を出させるかわりの『ごほうび』","参勤交代の負担を軽くした"],
+"家柄が低くても有能な人を役人に登用した":["政策の名前は『足高の制』","役職についている間だけ給料を足す","大岡忠相もこれで出世した"],
+"旗本・御家人の借金を帳消しにさせた":["政策の名前は『棄捐令』","将軍の家来の生活を救うため","お金を貸していた札差は大損した"],
+"中国向けに海産物を輸出した":["輸出品の名前は『俵物』","金・銀を手に入れるため","長崎貿易をさかんにした"],
+"幕府の学校で朱子学以外を禁じた":["幕府の学問を朱子学に統一する命令","上下の秩序を重んじる学問で、武士を引きしめるため","『白河の清きに…』と皮肉られた改革の1つ"],
+"青木昆陽にさつまいもの研究を命じた":["さつまいもは、ききんに強い作物","ききんに備えるため","昆陽を推薦したのは大岡忠相"]},
+9:{
+"『米将軍』とよばれた将軍のころにおきた":["西日本でイナゴやウンカが大発生した","米の値段が上がった","三大ききんの1番目"],
+"西日本を中心に広がった":["原因はイナゴやウンカなどの害虫","『米将軍』のころ","三大ききんの1番目"],
+"このあと青木昆陽がさつまいもを研究":["さつまいもは、ききんに強い作物","昆陽は『甘藷先生』とよばれた","三大ききんの1番目"],
+"浅間山の大噴火が重なった":["火山灰で日光がさえぎられ、冷害に","東北地方の被害が特に大きかった","三大ききんの2番目"],
+"田沼意次が失脚する原因の1つ":["江戸で打ちこわしがおきた","わいろ政治への不満が高まった","三大ききんの2番目"],
+"このあと松平定信が寛政の改革":["定信は東北の白河藩で、ききん対策に成功した","その実績で老中に選ばれた","三大ききんの2番目"],
+"『大御所』とよばれた将軍の時代の終わりにおきた":["全国的な冷害や大雨","大阪でも餓死者が出た","三大ききんの3番目"],
+"6年にもおよんだ":["全国で百姓一揆や打ちこわしが多発した","大阪でも餓死者が出た","三大ききんの3番目"],
+"このなかで大塩平八郎の乱がおきた":["大塩は大阪町奉行所の元役人","苦しむ人を救わない役人や大商人に抗議した","三大ききんの3番目"],
+"このあと水野忠邦が改革":["幕府最後の大きな改革","ききんと外国船の接近への対応","三大ききんの3番目"]}
+};
+
+(function(){const F={};for(const g in HINTS)for(const k in HINTS[g]){if(F[k])console.warn("dup hint",k);F[k]=HINTS[g][k];}
+APP.stages.forEach(st=>{if(st.type!=="sort")return;st.items.forEach(it=>{if(F[it[0]]){if(it.length<3)it[2]="";it[3]=F[it[0]];}});});})();
+
+</script>
+<script>
+const ICON={sort:"🗂",match:"🔗",order:"⏳",pick:"🔍",type:"✍️",flow:"➡️"};
+const KIND={sort:"仕分け",match:"ペア合わせ",order:"ならべかえ",pick:"さがせ！",type:"書いてこたえる",flow:"流れをつなげ"};
+const MK=["ア","イ","ウ","エ","オ"];
+const app=document.getElementById("app"), topEl=document.getElementById("top"), pbar=document.getElementById("pbar"), pfill=document.getElementById("pfill");
+let G={best:{}}, S=null;
+try{const b=JSON.parse(localStorage.getItem("best_"+APP.id)||"{}");G.best=b;}catch(e){}
+function saveBest(){try{localStorage.setItem("best_"+APP.id,JSON.stringify(G.best));}catch(e){}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toTop(){window.scrollTo({top:0,behavior:"smooth"});}
+function norm(t){return (t||"").normalize("NFKC").replace(/[\s　「」『』()（）・、。,.!！?？]/g,"").replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));}
+function esc(t){return t;}
+function isSub(a,b){let i=0;for(const ch of b){if(ch===[...a][i])i++;}return i===[...a].length;}
+function hit(list,nv){return (list||[]).some(a=>{const na=norm(a);const L=[...na].length,M=[...nv].length;return na===nv||(L>=3&&isSub(na,nv)&&M<=L+4)||(L===2&&nv.startsWith(na)&&M<=L+3);});}
+
+function header(){
+  if(!S){topEl.innerHTML="";pbar.style.display="none";return;}
+  const st=APP.stages[S.si];
+  topEl.innerHTML=`<button class="home" onclick="goTitle()">🏠</button><span class="pill" style="flex:1">${ICON[st.type]} ${st.name}</span><span class="pill"><span class="stars">★</span> ${S.score} / ${S.total}</span>`;
+  pbar.style.display="block"; pfill.style.width=(S.done/S.count*100)+"%";
+}
+
+/* ---------- タイトル ---------- */
+function goTitle(){
+  S=null; header();
+  app.innerHTML=`<div class="card center">
+    <div class="big">${APP.icon}</div>
+    <h1>${APP.title}</h1>
+    <p class="lead">${APP.sub}</p>
+    <div class="host" style="text-align:left"><div class="f">${APP.host.face}</div><div class="b"><b>${APP.host.name}</b><br>${APP.host.say}</div></div>
+    <button class="btn main" onclick="startRun(APP.stages.map((s,i)=>i))">全ステージに挑戦（${APP.stages.length}ステージ）</button>
+    <div style="text-align:left;margin-top:16px;font-weight:800">📚 ステージをえらぶ</div>
+    ${APP.stages.map((s,i)=>`<button class="stagebtn" onclick="startRun([${i}])"><span class="ic">${ICON[s.type]}</span><span><span class="small">${KIND[s.type]}</span><br>${s.name}</span><span class="st">${G.best[i]!=null?"ベスト "+G.best[i]+"%":""}</span></button>`).join("")}
+    <p class="small" style="margin-top:14px">★は1回目で正解したときだけ。まちがえたところは最後にまとめて復習できるよ。</p>
+    ${APP.credits?`<details class="credits"><summary>🖼 画像の出典</summary><ul>${APP.credits.map(c=>`<li>${c}</li>`).join("")}</ul></details>`:""}
+  </div>`;
+}
+
+/* ---------- 進行 ---------- */
+function countOf(st){
+  if(st.type==="sort") return st.items.length;
+  if(st.type==="match") return st.pairs.length;
+  if(st.type==="order") return st.items.length;
+  return st.qs.length;
+}
+function startRun(plan){
+  S={plan,pi:0,si:plan[0],score:0,total:0,miss:[],stageScore:{},done:0,count:0};
+  stageIntro();
+}
+function stageIntro(){
+  const st=APP.stages[S.si];
+  S.count=countOf(st); S.done=0; S.stStart=S.score; S.stTotal=S.total;
+  header();
+  app.innerHTML=`<div class="card">
+    <div class="band"><div class="k">ステージ ${S.pi+1} / ${S.plan.length}　${ICON[st.type]} ${KIND[st.type]}</div><div class="t">${st.name}</div></div>
+    <div class="host"><div class="f">${APP.host.face}</div><div class="b">${st.intro}</div></div>
+    <p class="small">${HOW[st.type]}</p>
+    <button class="btn main" onclick="play()">スタート！</button>
+  </div>`;
+  toTop();
+}
+const HOW={
+  sort:"出てくる言葉を、正しいグループのボタンに入れよう。まちがえたら、もう一度！",
+  match:"左をタップしてから、右のペアをタップしよう。",
+  order:"古いものから順番にタップしよう。",
+  pick:"正しいものを1つえらぼう。",
+  flow:"3つのできごとを、起きた順（原因→結果）にタップしよう。",
+  type:"答えを打ちこもう。ひらがなで読みが合っていたら『漢字で！』と教えてくれるよ。わからなければ4択にできる。"
+};
+function mark(ok, missRec){
+  S.total++; if(ok) S.score++; else if(missRec) S.miss.push(missRec);
+  header();
+}
+function stepDone(){ S.done++; header(); }
+function stageEnd(){
+  const st=APP.stages[S.si];
+  const got=S.score-S.stStart, tot=S.total-S.stTotal;
+  const pct=tot?Math.round(got/tot*100):0;
+  HUB.mark("ステージクリア",{sec:st.name, note:"1回目で正解 "+got+"/"+tot});
+  if(G.best[S.si]==null||pct>G.best[S.si]){G.best[S.si]=pct;saveBest();}
+  const last=S.pi===S.plan.length-1;
+  app.innerHTML=`<div class="card center">
+    <div class="band" style="text-align:left"><div class="k">ステージクリア！</div><div class="t">${st.name}</div></div>
+    <div class="score">${got}<span style="font-size:22px"> / ${tot}</span></div>
+    <div style="font-weight:800">${pct>=90?"🎉 かんぺき！":pct>=70?"👍 いい調子！":"💪 もう一回やると、もっとのびる！"}</div>
+    ${st.summary?`<div class="exp" style="text-align:left">${st.summary}</div>`:""}
+    ${!last?`<button class="btn main" onclick="S.pi++;S.si=S.plan[S.pi];stageIntro()">次のステージへ ▶</button>`:(S.si<APP.stages.length-1?`<button class="btn main" onclick="S.plan.push(${S.si+1});S.pi++;S.si=${S.si+1};stageIntro()">次のステージ「${APP.stages[S.si+1].name}」へ ▶</button>`:"")}
+    <button class="btn sub" onclick="finalScreen()">ここで結果を見る 🏆</button>
+    <button class="btn sub" onclick="startRun([${S.si}])">このステージをもう一度</button>
+    <button class="btn sub" onclick="goTitle()">🏠 タイトルにもどる</button>
+  </div>`;
+  toTop();
+}
+function finalScreen(){
+  const pct=S.total?Math.round(S.score/S.total*100):0;
+  const r=APP.ranks.find(x=>pct>=x.min);
+  const missStages=[...new Set(S.miss.map(m=>m.si))];
+  pbar.style.display="none";
+  topEl.innerHTML=`<button class="home" onclick="goTitle()">🏠</button><span class="pill" style="flex:1">🏆 結果発表</span><span class="pill"><span class="stars">★</span> ${S.score} / ${S.total}</span>`;
+  app.innerHTML=`<div class="card center">
+    <div class="big">${r.face}</div>
+    <div class="small" style="font-weight:700">あなたの称号</div>
+    <div class="rank">${r.name}</div>
+    <div class="score">${pct}<span style="font-size:22px">点</span></div>
+    <p style="font-weight:700">${r.msg}</p>
+  </div>
+  ${S.miss.length?`<div class="card" style="margin-top:16px"><h2>🔁 まちがえたところ（${S.miss.length}）</h2>
+    ${S.miss.map(m=>`<div class="miss"><span class="small">${APP.stages[m.si].name}</span><br>${m.q}<br>→ <b>${m.a}</b></div>`).join("")}
+    </div>`:`<div class="card center" style="margin-top:16px"><h2>🎉 ノーミス！</h2></div>`}
+  ${missStages.length?`<button class="btn main" onclick="startRun(${JSON.stringify(missStages)})">まちがえたステージだけもう一度</button>`:""}
+  <button class="btn ${missStages.length?"sub":"main"}" onclick="goTitle()">タイトルにもどる</button>`;
+  toTop();
+}
+function play(){ const st=APP.stages[S.si]; ({sort:playSort,match:playMatch,order:playOrder,pick:playPick,type:playType,flow:playFlow})[st.type](st); toTop(); }
+
+/* ---------- 画像 ---------- */
+function pic(src,cap){ return src?`<div class="pic"><img src="${IMG(src)}" alt="" onclick="zoom(this.src)"><div class="zm">${cap?cap+"　":""}🔍タップで拡大</div></div>`:""; }
+function zoom(src){ let lb=document.getElementById("lb"); if(!lb){lb=document.createElement("div");lb.id="lb";lb.onclick=()=>lb.style.display="none";document.body.appendChild(lb);} lb.innerHTML=`<img src="${src}">`; lb.style.display="flex"; }
+
+/* ---------- 仕分け ---------- */
+function playSort(st){
+  S.sq=shuffle(st.items.map((x,i)=>i)); S.sk=0; S.placed=st.bins.map(()=>[]); S.miss1=false; S.sh=0;
+  drawSort(st);
+}
+function drawSort(st,fb){
+  const it=st.items[S.sq[S.sk]];
+  app.innerHTML=`<div class="card">
+    <div class="small">${S.sk+1} / ${st.items.length}　${st.ask||"どのグループ？"}</div>
+    ${it[4]?`<div class="itemcard withpic" id="ic"><img src="${IMG(it[4])}" alt="" onclick="zoom(this.src)"><span class="small">🔍タップで拡大</span></div>`:`<div class="itemcard" id="ic">${it[0]}</div>`}
+    ${it[3]&&it[3].length?`<div class="shint" id="sh">${sHintHTML(it)}</div>`:""}
+    <div class="bins ${st.bins.length===3?"n3":""}">${st.bins.map((b,i)=>`<button class="bin" id="bin${i}" onclick="sortPick(${i})">${b}</button>`).join("")}</div>
+    <div id="fb">${fb||""}</div>
+    <div class="binlist">${st.bins.map((b,i)=>`<div><b>${b}</b>${S.placed[i].join("・")||"<span class='small'>（まだなし）</span>"}</div>`).join("")}</div>
+  </div>`;
+}
+function sHintHTML(it){
+  const h=it[3], n=S.sh||0;
+  return (n?`<ul class="hints">${h.slice(0,n).map((x,k)=>`<li><span class="hn">ヒント${k+1}</span>${x}</li>`).join("")}</ul>`:"")+
+    (n<h.length?`<button class="btn sub" onclick="sHint()">ヒント💡（のこり${h.length-n}）</button>`:"");
+}
+function sHint(){ const st=APP.stages[S.si]; const it=st.items[S.sq[S.sk]]; S.sh=(S.sh||0)+1; document.getElementById("sh").innerHTML=sHintHTML(it); }
+function sortPick(b){
+  const st=APP.stages[S.si]; const it=st.items[S.sq[S.sk]];
+  HUB.log({sec:st.name, q:(st.ask||"どのグループ？")+"："+(it[0]||it[4]), ans:st.bins[b], ok:b===it[1], correct:st.bins[it[1]], kind:"仕分け"});
+  if(b===it[1]){
+    if(!S.miss1) mark(true);
+    S.placed[b].push(it[0]); S.sk++; S.miss1=false; S.sh=0; stepDone();
+    const fb=`<div class="fb good">⭕ ${it[4]?`<img src="${IMG(it[4])}" style="height:48px;vertical-align:middle;border-radius:4px;margin-right:6px">`:""}${it[0]} → ${st.bins[b]}${it[2]?`<div class="n">${it[2]}</div>`:""}</div>`;
+    if(S.sk>=st.items.length){ drawSortDone(st,fb); return; }
+    drawSort(st,fb);
+  }else{
+    if(!S.miss1){ mark(false,{si:S.si,q:it[0],a:st.bins[it[1]]}); S.miss1=true; }
+    const btn=document.getElementById("bin"+b); btn.classList.add("ng","shake");
+    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 「${st.bins[b]}」ではないよ。もう一度！${st.binHint&&st.binHint[b]?`<div class="n">${st.binHint[b]}</div>`:""}</div>`;
+  }
+}
+function drawSortDone(st,fb){
+  app.innerHTML=`<div class="card">${fb}
+    <div class="binlist">${st.bins.map((b,i)=>`<div><b>${b}</b>${S.placed[i].join("・")}</div>`).join("")}</div>
+    <button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`;
+}
+
+/* ---------- ペア合わせ ---------- */
+function playMatch(st){
+  S.L=shuffle(st.pairs.map((p,i)=>i)); S.R=shuffle(st.pairs.map((p,i)=>i)); S.sel=null; S.mdone=[]; S.mmiss={};
+  drawMatch(st);
+}
+function drawMatch(st,fb){
+  app.innerHTML=`<div class="card">
+    <div class="small">${st.ask||"ペアになるものをつなごう"}（${S.mdone.length} / ${st.pairs.length}）</div>
+    <div class="mcols" style="margin-top:8px">
+      <div>${S.L.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""} ${S.sel===i?"sel":""}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mL(${i})">${st.pairs[i][0]}</button>`).join("")}</div>
+      <div>${S.R.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""}" id="mr${i}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mR(${i})">${st.pairs[i][1]}</button>`).join("")}</div>
+    </div>
+    <div id="fb">${fb||""}</div>
+  </div>`;
+}
+const PC=["#dff1e6","#e3ecfa","#fbecd2","#f5e1ee","#e8e4f7","#e0f3f2","#f9e3de"];
+function mL(i){ S.sel=i; drawMatch(APP.stages[S.si]); }
+function mR(j){
+  const st=APP.stages[S.si];
+  if(S.sel==null){ document.getElementById("fb").innerHTML=`<div class="fb bad">先に左側をタップしてね</div>`; return; }
+  const i=S.sel;
+  HUB.log({sec:st.name, q:st.pairs[i][0], ans:st.pairs[j][1], ok:i===j, correct:st.pairs[i][1], kind:"ペア"});
+  if(i===j){
+    if(!S.mmiss[i]) mark(true);
+    S.mdone.push(i); S.sel=null; stepDone();
+    const fb=`<div class="fb good">⭕ ${st.pairs[i][0]} ＝ ${st.pairs[i][1]}${st.pairs[i][2]?`<div class="n">${st.pairs[i][2]}</div>`:""}</div>`;
+    if(S.mdone.length===st.pairs.length){ app.innerHTML=`<div class="card">${fb}<div class="exp">${st.pairs.map(p=>`・${p[0]} ＝ ${p[1]}`).join("<br>")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
+    drawMatch(st,fb);
+  }else{
+    if(!S.mmiss[i]){ S.mmiss[i]=1; mark(false,{si:S.si,q:st.pairs[i][0],a:st.pairs[i][1]}); }
+    const el=document.getElementById("mr"+j); el.classList.add("ng","shake");
+    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 「${st.pairs[i][0]}」と「${st.pairs[j][1]}」はペアじゃないよ</div>`;
+    setTimeout(()=>{el.classList.remove("ng","shake");},500);
+  }
+}
+
+/* ---------- ならべかえ ---------- */
+function playOrder(st){ S.os=shuffle(st.items.map((x,i)=>i)); S.on=0; S.omiss={}; drawOrder(st); }
+function drawOrder(st,fb){
+  app.innerHTML=`<div class="card">
+    <div class="small">${st.ask||"古い順にタップしよう"}</div>
+    <ol class="ordlist">${st.items.map((it,i)=>i<S.on?`<li><span class="y">${it[1]}</span>${it[0]}</li>`:(i===S.on?`<li class="empty">${i+1}番目は…？</li>`:"")).join("")}</ol>
+    ${S.os.filter(i=>i>=S.on).map(i=>`<button class="opt" id="o${i}" onclick="oPick(${i})"><span>${st.items[i][0]}</span></button>`).join("")}
+    <div id="fb">${fb||""}</div>
+  </div>`;
+}
+function oPick(i){
+  const st=APP.stages[S.si];
+  HUB.log({sec:st.name, q:(st.ask||"古い順")+"："+(S.on+1)+"番目", ans:st.items[i][0], ok:i===S.on, correct:st.items[S.on][0], kind:"ならべかえ"});
+  if(i===S.on){
+    if(!S.omiss[i]) mark(true);
+    S.on++; stepDone();
+    if(S.on>=st.items.length){ app.innerHTML=`<div class="card"><div class="fb good">⭕ ならべかえ完成！</div><ol class="ordlist">${st.items.map(it=>`<li><span class="y">${it[1]}</span>${it[0]}</li>`).join("")}</ol><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
+    drawOrder(st,`<div class="fb good">⭕ ${st.items[i][1]}：${st.items[i][0]}</div>`);
+  }else{
+    const want=S.on;
+    if(!S.omiss[want]){ S.omiss[want]=1; mark(false,{si:S.si,q:`${want+1}番目`,a:`${st.items[want][1]} ${st.items[want][0]}`}); }
+    const el=document.getElementById("o"+i); el.classList.add("ng","shake");
+    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 「${st.items[i][0]}」はもっとあと！</div>`;
+  }
+}
+
+
+/* ---------- 流れをつなげ（3つ） ---------- */
+function playFlow(st){ S.qk=0; drawFlow(st); }
+function drawFlow(st,fb){
+  const q=st.qs[S.qk];
+  if(fb===undefined){ S.fo=shuffle(q.items.map((x,i)=>i)); S.fn=0; S.fmiss=false; }
+  const N=["①","②","③"];
+  app.innerHTML=`<div class="card">
+    <div class="small">${S.qk+1} / ${st.qs.length}${q.who?`　<span class="tagline">${q.who}</span>`:""}</div>
+    <div class="q">起きた順にタップしよう</div>
+    <ol class="ordlist">${q.items.map((it,i)=>i<S.fn?`<li><span class="y">${N[i]}</span>${it}</li>`:(i===S.fn?`<li class="empty">${N[i]} は…？</li>`:`<li class="empty" style="opacity:.5">${N[i]}</li>`)).join("")}</ol>
+    ${S.fo.filter(i=>i>=S.fn).map(i=>`<button class="opt" id="f${i}" onclick="fPick(${i})"><span>${q.items[i]}</span></button>`).join("")}
+    <div id="fb">${fb||""}</div>
+  </div>`;
+}
+function fPick(i){
+  const st=APP.stages[S.si]; const q=st.qs[S.qk];
+  HUB.log({sec:st.name, q:"流れ「"+q.items.join("→")+"」の"+(S.fn+1)+"番目", ans:q.items[i], ok:i===S.fn, correct:q.items[S.fn], kind:"流れ"});
+  if(i===S.fn){
+    S.fn++;
+    if(S.fn>=q.items.length){
+      mark(!S.fmiss, S.fmiss?null:undefined); stepDone();
+      const last=S.qk===st.qs.length-1;
+      app.innerHTML=`<div class="card">
+        <div class="small">${S.qk+1} / ${st.qs.length}${q.who?`　<span class="tagline">${q.who}</span>`:""}</div>
+        <ol class="ordlist">${q.items.map((it,k)=>`<li><span class="y">${["①","②","③"][k]}</span>${it}</li>`).join("")}</ol>
+        <div class="fb ${S.fmiss?"bad":"good"}">${S.fmiss?"✅ 流れがつながった！":"⭕ ノーミスでつながった！"}${q.exp?`<div class="n">${q.exp}</div>`:""}</div>
+        <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawFlow(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button></div>`;
+      return;
+    }
+    drawFlow(st,`<div class="fb good">⭕ つながった！</div>`);
+  }else{
+    if(!S.fmiss){ S.fmiss=true; S.miss.push({si:S.si,q:"流れ："+q.items.join(" → "),a:q.items.join(" → ")}); }
+    const el=document.getElementById("f"+i); el.classList.add("ng","shake");
+    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 「${q.items[i]}」はもっとあと！</div>`;
+  }
+}
+
+/* ---------- さがせ（まちがいさがし・なかまはずれ・4択） ---------- */
+function playPick(st){ S.qs=shuffle(st.qs.map((x,i)=>i)); S.qk=0; drawPick(st); }
+function drawPick(st){
+  const q=st.qs[S.qs[S.qk]]; S.pmiss=false; S.po=shuffle(q.opts.map((x,i)=>i));
+  app.innerHTML=`<div class="card">
+    <div class="small">${S.qk+1} / ${st.qs.length}</div>
+    <div class="q">${q.q||st.ask}</div>
+    ${pic(q.img,q.cap)}
+    ${S.po.map((i,k)=>`<button class="opt" id="p${i}" onclick="pPick(${i})"><span class="mk">${MK[k]}</span><span>${q.opts[i]}</span></button>`).join("")}
+    <div id="fb"></div>
+  </div>`;
+}
+function pPick(i){
+  const st=APP.stages[S.si]; const q=st.qs[S.qs[S.qk]];
+  const el=document.getElementById("p"+i);
+  HUB.log({sec:st.name, q:(q.q||st.ask)+(q.img?"［画像："+q.img+"］":""), ans:q.opts[i], ok:i===q.ans, correct:q.opts[q.ans], kind:"選択"});
+  if(i===q.ans){
+    if(!S.pmiss) mark(true);
+    stepDone();
+    document.querySelectorAll(".opt").forEach(b=>b.disabled=true); el.classList.add("ok");
+    const last=S.qk===st.qs.length-1;
+    document.getElementById("fb").innerHTML=`<div class="fb good">⭕ 正解！<div class="n">${q.exp||""}</div></div>
+      <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawPick(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
+    setTimeout(()=>{const f=document.getElementById("fb");f&&f.scrollIntoView({behavior:"smooth",block:"center"});},60);
+  }else{
+    if(!S.pmiss){ S.pmiss=true; mark(false,{si:S.si,q:(q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")}); }
+    el.classList.add("ng","shake"); el.disabled=true;
+    if(q.opts.length===2){
+      stepDone();
+      document.querySelectorAll(".opt").forEach(b=>b.disabled=true); document.getElementById("p"+q.ans).classList.add("ok");
+      const last=S.qk===st.qs.length-1;
+      document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 先なのは「${q.opts[q.ans]}」<div class="n">${q.exp||""}</div></div>
+        <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawPick(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
+      return;
+    }
+    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ ちがうよ。${q.why&&q.why[i]?`<div class="n">${q.why[i]}</div>`:"もう一度！"}</div>`;
+  }
+}
+
+/* ---------- 書いてこたえる（ヒント・穴うめ） ---------- */
+function playType(st){ S.qs=shuffle(st.qs.map((x,i)=>i)); S.qk=0; drawType(st); }
+function drawType(st){
+  const q=st.qs[S.qs[S.qk]]; S.hn=1; S.tmiss=false; S.tfb=false;
+  renderType(st,q);
+}
+function renderType(st,q,msg){
+  const clz=q.cloze?`<div class="cloze">${q.cloze.replace("＿＿",'<span class="blank">？</span>')}</div>`:"";
+  const hints=q.hints?`<ul class="hints" id="hintsUL">${q.hints.slice(0,S.hn).map((h,k)=>`<li><span class="hn">ヒント${k+1}</span>${h}</li>`).join("")}</ul>`:"";
+  const more=q.hints&&S.hn<q.hints.length?`<button class="btn sub" style="flex:1" onclick="S.hn++;renderType(APP.stages[S.si],APP.stages[S.si].qs[S.qs[S.qk]])">ヒントをもう1つ 💡</button>`:"";
+  let body;
+  if(!S.tfb){
+    body=`<div class="inbox"><input id="ansIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここに答えを入力" onkeydown="if(event.key==='Enter'&&!event.isComposing){tSubmit()}"></div>
+      <button class="btn main" onclick="tSubmit()">こたえる ✍️</button>
+      <div class="row2">${more}<button class="btn sub" style="flex:1" onclick="tGive()">わからない（4択に）</button></div>`;
+  }else{
+    S.to=S.to||shuffle(q.choices.map((x,i)=>i));
+    body=`<div class="small" style="margin-top:8px;font-weight:700">🔁 4択で再チャレンジ！</div>`+S.to.map((i,k)=>`<button class="opt" id="t${i}" onclick="tPick(${i})"><span class="mk">${MK[k]}</span><span>${q.choices[i]}</span></button>`).join("");
+  }
+  app.innerHTML=`<div class="card">
+    <div class="small">${S.qk+1} / ${st.qs.length}${q.hints?`　（ヒントが少ないほどすごい！）`:""}</div>
+    <div class="q">${q.q||st.q||st.ask||""}</div>
+    ${pic(q.img,q.cap)}${clz}${hints}${body}
+    <div id="fb">${msg||""}</div>
+  </div>`;
+}
+function tSubmit(){
+  const st=APP.stages[S.si]; const q=st.qs[S.qs[S.qk]];
+  const v=document.getElementById("ansIn").value, nv=norm(v);
+  if(!nv){ document.getElementById("fb").innerHTML=`<div class="fb bad">答えを入力してね</div>`; return; }
+  HUB.log({sec:st.name, q:TQ(st,q), step:"記述", ans:v, ok:hit(q.ans,nv), correct:q.ans[0], kind:"記述", note:((!hit(q.ans,nv)&&hit(q.kana,nv))?"読みは合っている（漢字で書けず）　":"")+(q.hints?"ヒント"+S.hn+"個目まで見た":"")});
+  if(hit(q.ans,nv)){ mark(true); tDone(st,q,`⭕ 正解！「${q.ans[0]}」${q.hints&&S.hn===1?" ヒント1つで当てた！すごい！":""}`); return; }
+  if(hit(q.kana,nv)){ document.getElementById("fb").innerHTML=`<div class="fb" style="background:#fff6dc;border:2px solid var(--gold)">👀 読みはOK！こんどは<b>漢字</b>で書いてみよう</div>`; return; }
+  if(q.hints&&S.hn<q.hints.length){
+    if(!S.tmiss){ S.tmiss=true; }
+    S.hn++; renderType(st,q,`<div class="fb bad">❌ 「${v}」ではないよ。ヒントを1つ追加！</div>`); return;
+  }
+  tFail(st,q,v);
+}
+function TQ(st,q){ return (q.cloze||q.q||st.q||st.ask||"")+(q.hints&&q.hints[0]?"（ヒント1："+q.hints[0]+"）":""); }
+function tGive(){ const st=APP.stages[S.si]; const q=st.qs[S.qs[S.qk]]; HUB.log({sec:st.name, q:TQ(st,q), step:"記述", ans:"（わからない）", ok:false, correct:q.ans[0], kind:"記述"}); tFail(st,q,""); }
+function tFail(st,q,v){
+  mark(false,{si:S.si,q:(q.cloze||q.q||"")+(q.hints?"<br>"+q.hints.join("／"):""),a:q.ans[0]});
+  S.tfb=true; S.to=null;
+  renderType(st,q,`<div class="fb bad">${v?`❌ 「${v}」はちがうみたい…`:"🤔 だいじょうぶ、ここから思い出そう"}</div>`);
+}
+function tPick(i){
+  const st=APP.stages[S.si]; const q=st.qs[S.qs[S.qk]]; const el=document.getElementById("t"+i);
+  HUB.log({sec:st.name, q:TQ(st,q), step:"4択で再挑戦", ans:q.choices[i], ok:i===0, correct:q.choices[0], kind:"選択"});
+  if(i===0){ document.querySelectorAll(".opt").forEach(b=>b.disabled=true); el.classList.add("ok"); tDone(st,q,"✅ 正解！こんどは書けるようにしよう"); }
+  else{ el.classList.add("ng","shake"); el.disabled=true; document.getElementById("fb").innerHTML=`<div class="fb bad">❌ ちがうよ。もう一度！</div>`; }
+}
+function tDone(st,q,head){
+  stepDone(); S.to=null;
+  const ul=document.getElementById("hintsUL");
+  if(ul&&q.hints){ ul.innerHTML=q.hints.map((h,k)=>`<li${k>=S.hn?' style="border-left-color:var(--green)"':''}><span class="hn">ヒント${k+1}</span>${h}${k>=S.hn?' <span class="small">（公開）</span>':''}</li>`).join(""); S.hn=q.hints.length; }
+  const last=S.qk===st.qs.length-1;
+  const inp=document.getElementById("ansIn"); if(inp) inp.disabled=true;
+  document.querySelectorAll(".card .row2, .card .btn.main").forEach(b=>{ if(!b.closest("#fb")) b.style.display="none"; });
+  document.getElementById("fb").innerHTML=`<div class="fb good">${head}<div class="n">${q.exp||""}</div></div>
+    <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawType(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
+  setTimeout(()=>{const f=document.getElementById("fb");f&&f.scrollIntoView({behavior:"smooth",block:"center"});},60);
+}
+
+goTitle();
+</script>
+</body>
+</html>

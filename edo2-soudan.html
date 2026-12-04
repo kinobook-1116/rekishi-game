@@ -1,0 +1,4629 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>江戸の相談役 ～江戸時代（2）～</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf5e9; --paper:#fffdf7; --ink:#2b2622; --sub:#6d6259;
+  --red:#c8463a; --red-l:#fbe4df; --green:#2f8f5b; --green-l:#e1f3e8;
+  --gold:#e3a72f; --navy:#2d4a7a; --line:#e6dccb;
+  --c1:#d9822b; --c2:#3f8f8a; --c3:#5b6fb5; --c4:#3a7ca5; --c5:#7b8a35; --c6:#a0623a; --c7:#8a6d2f; --c8:#c2577a; --c9:#7a4fa3;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"M PLUS 1p",sans-serif; color:var(--ink); background:var(--bg);
+  background-image:radial-gradient(circle at 10% 10%, #fff3d6 0, transparent 40%),radial-gradient(circle at 90% 80%, #fde8dc 0, transparent 45%);
+  min-height:100vh; line-height:1.7; font-size:17px;
+}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;min-height:36px}
+.pill{background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;white-space:nowrap}
+.stars{color:var(--gold)}
+.progress{height:10px;background:#efe5d3;border-radius:99px;overflow:hidden;margin-bottom:16px}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--gold),var(--red));width:0;transition:width .4s}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:0 6px 0 #eadfcb;animation:pop .35s ease}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;font-weight:800}
+h2{font-size:24px;margin:4px 0 8px;font-weight:800}
+h3{font-size:19px;margin:18px 0 8px;font-weight:800}
+.center{text-align:center}
+.big-emoji{font-size:64px;line-height:1.1}
+.lead{color:var(--sub);font-weight:500}
+.btn{display:block;width:100%;border:none;border-radius:16px;padding:15px 18px;font-family:inherit;font-size:18px;font-weight:800;cursor:pointer;margin-top:16px;transition:transform .1s, filter .1s}
+.btn:active{transform:scale(.98)}
+.btn.main{background:var(--red);color:#fff;box-shadow:0 5px 0 #943127}
+.btn.sub{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 #eadfcb}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:16px 0 4px}
+.flow span{background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px 10px;font-weight:700;font-size:14px}
+.flow b{color:var(--red);font-size:18px}
+.chap-band{border-radius:16px;color:#fff;padding:16px 18px;margin:-4px -2px 16px}
+.chap-band .no{font-weight:800;opacity:.9;font-size:15px}
+.chap-band .ttl{font-weight:800;font-size:26px;line-height:1.3}
+.chap-band .yr{font-weight:700;opacity:.95}
+.who{display:flex;align-items:center;gap:12px;margin:12px 0}
+.who .face{font-size:44px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid var(--line);border-radius:50%;flex-shrink:0}
+.who .name{font-weight:800}
+.who .role{font-size:14px;color:var(--sub)}
+.bubble{position:relative;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0 6px;font-weight:500}
+.bubble:before{content:"";position:absolute;top:-10px;left:26px;border:10px solid transparent;border-bottom-color:var(--line);border-top:0}
+.bubble:after{content:"";position:absolute;top:-7px;left:28px;border:8px solid transparent;border-bottom-color:#fff;border-top:0}
+.year{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:1px 10px;font-weight:700;font-size:14px}
+.q{font-weight:800;font-size:19px;margin:16px 0 6px;padding-left:12px;border-left:6px solid var(--red)}
+.choice{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #eadfcb;transition:transform .1s}
+.choice:hover{border-color:#d8c7a8}
+.choice:active{transform:translateY(2px);box-shadow:0 2px 0 #eadfcb}
+.choice .mk{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800}
+.choice.ok{background:var(--green-l);border-color:var(--green)}
+.choice.ok .mk{background:var(--green);color:#fff}
+.choice.ng{background:var(--red-l);border-color:var(--red)}
+.choice.ng .mk{background:var(--red);color:#fff}
+.choice[disabled]{cursor:default}
+.choice.tried{background:#eeeae3;color:#9a9087;border-style:dashed;box-shadow:none;text-decoration:line-through}
+.choice.tried .mk{background:#c9c0b4;color:#fff}
+.choice.tried .small{text-decoration:none;display:block}
+.choice.picked{background:#fff6dc;border-color:var(--gold)}
+.choice.picked .mk{background:var(--gold);color:#fff}
+.adopted{margin-top:14px;background:var(--green-l);border:2px solid var(--green);border-radius:12px;padding:8px 12px;font-weight:700}
+.bubble.why{border-color:var(--navy)}
+.ifbox{margin-top:16px;border-radius:16px;padding:14px 16px;background:#fffbea;border:2px dashed var(--gold);font-weight:500;animation:pop .3s ease}
+.ifbox .head{font-weight:800;font-size:19px;margin-bottom:6px}
+.rewind{background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;margin-bottom:12px;animation:pop .4s ease}
+.result{margin-top:16px;border-radius:16px;padding:14px 16px;animation:pop .3s ease}
+.result.good{background:var(--green-l);border:2px solid var(--green)}
+.result.bad{background:var(--red-l);border:2px solid var(--red)}
+.result .head{font-weight:800;font-size:20px;margin-bottom:4px}
+.result .note{font-weight:500;margin:2px 0 8px;color:#5a3a33}
+.exp{background:#fff;border-radius:12px;padding:10px 12px;font-weight:500}
+.key{display:inline-block;margin-top:8px;background:var(--gold);color:#3b2a05;border-radius:8px;padding:2px 10px;font-weight:800;font-size:15px}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.kw span{background:#fff;border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:700;font-size:15px}
+.scorebig{font-size:52px;font-weight:800;color:var(--red);line-height:1.2}
+.rank{display:inline-block;background:var(--navy);color:#fff;padding:6px 18px;border-radius:999px;font-weight:800;font-size:20px;margin-top:6px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{border:2px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+th{background:#f6ecda;font-weight:800}
+.miss{background:#fff;border:2px solid var(--line);border-left:6px solid var(--red);border-radius:12px;padding:10px 12px;margin-top:10px}
+.miss .ans{font-weight:800;color:var(--green)}
+.miss .t{font-size:14px;color:var(--sub);font-weight:700}
+.kyoka{background:#fff;border:2px dashed var(--c3);border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:700}
+.chap-list{display:grid;gap:8px;margin-top:14px}
+.chap-list div{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700}
+.chap-btn{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #eadfcb;text-align:left}
+.chap-btn:active{transform:translateY(2px)}
+.inbox{margin-top:12px}
+.inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink)}
+.inbox input:focus{outline:none;border-color:var(--red)}
+.hintbox{margin-top:10px;background:#fff6dc;border:2px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:700}
+.tag{display:inline-block;font-size:13px;background:var(--navy);color:#fff;border-radius:999px;padding:1px 8px;vertical-align:middle;margin-left:4px}
+.chap-list i{font-style:normal;width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.small{font-size:14px;color:var(--sub)}
+@media (max-width:480px){h1{font-size:25px}.chap-band .ttl{font-size:22px}body{font-size:16px}}
+</style>
+</head>
+<body><a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none;letter-spacing:.02em">← 歴史ゲーム館にもどる</a><script>/* ===== 歴史ゲーム館：記録係（Apps Script版） ===== */
+window.HUB = (function () {
+  var GAME = "edo2-soudan", TITLE = "江戸の相談役 ～江戸時代（2）～";
+  var sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  var seq = 0, tries = {}, queue = [], timer = null, sending = false;
+  function ls(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
+  }
+  var player = ls("hub-player") || "（未設定）";
+  function strip(s) {
+    if (s === undefined || s === null) return "";
+    var d = document.createElement("div"); d.innerHTML = String(s);
+    return (d.textContent || "").replace(/\s+/g, " ").trim().slice(0, 400);
+  }
+  function pending() { try { return JSON.parse(ls("hub-pending") || "[]") || []; } catch (e) { return []; } }
+  function savePending(list) { ls("hub-pending", JSON.stringify(list.slice(-500))); }
+  var EXEC = "https://script.google.com/macros/s/AKfycbyks_E5wRd5zxkS967ygYV9CU4fRIAf-Byg20015pfdCqbZtVbaC4eMUg7vy1ENN0HW/exec";
+  function send() {
+    timer = null;
+    if (sending) { timer = setTimeout(send, 1500); return; }
+    var batch = pending().slice(0, 80);
+    if (!batch.length) return;
+    if (!window.fetch) return;
+    sending = true;
+    fetch(EXEC, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ rows: batch }) })
+      .then(function () {
+        var ids = {}; batch.forEach(function (r) { ids[r.id] = 1; });
+        var rest = pending().filter(function (r) { return !ids[r.id]; });
+        savePending(rest); sending = false;
+        if (rest.length) timer = setTimeout(send, 500);
+      })
+      .catch(function () { sending = false; });
+  }
+  function push(row) {
+    var list = pending(); list.push(row); savePending(list);
+    if (!timer) timer = setTimeout(send, 1200);
+  }
+  function base(ev) {
+    seq++;
+    return { id: sid + "-" + seq, ts: new Date().toISOString(), sid: sid, player: player, game: GAME, title: TITLE, ev: ev };
+  }
+  function log(o) {
+    o = o || {};
+    var key = strip(o.sec) + "|" + strip(o.q) + "|" + (o.step || "");
+    tries[key] = (tries[key] || 0) + 1;
+    var r = base("回答");
+    r.sec = strip(o.sec); r.q = strip(o.q); r.step = o.step || "";
+    r.tryNo = tries[key]; r.ans = strip(o.ans);
+    r.ok = o.ok === true ? "○" : o.ok === false ? "×" : "";
+    r.correct = strip(o.correct); r.kind = o.kind || ""; r.note = strip(o.note);
+    r.mode = o.mode || "";
+    push(r);
+  }
+  function mark(ev, o) {
+    o = o || {};
+    var r = base(ev);
+    r.sec = strip(o.sec); r.q = strip(o.q); r.ans = strip(o.ans); r.note = strip(o.note);
+    push(r);
+  }
+  window.addEventListener("pagehide", send);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") send(); });
+  setTimeout(function () { mark("開始"); send(); }, 300);
+  return { log: log, mark: mark, flush: send };
+})();
+</script>
+<div class="wrap">
+  <div class="top" id="top"></div>
+  <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
+  <div id="app"></div>
+</div>
+
+<script>
+const CHAPTERS = [
+ {
+  "no": "第1章",
+  "title": "三都と商業",
+  "years": "18世紀ごろ",
+  "color": "var(--c6)",
+  "leader": {
+   "face": "🧑‍💼",
+   "name": "大阪の商人・播磨屋",
+   "role": "江戸に店を出そうとしている"
+  },
+  "intro": "あなたは時をかける『相談役』。最初の相談相手は、大阪の商人・播磨屋。江戸に店を出すことになったらしい。商売の相談にのって、店を成功させよう！",
+  "keywords": [
+   "三都（江戸・大阪・京都）",
+   "将軍（公方）さまのおひざもと",
+   "天下の台所・蔵屋敷・蔵元",
+   "天子さまのおひざもと・西陣織・友禅染",
+   "両替商（江戸は金、大阪は銀）",
+   "城下町・港町・宿場町・門前町"
+  ],
+  "scenes": [
+   {
+    "year": "18世紀はじめ",
+    "text": "江戸に店を出すことにしたんです。江戸は『将軍さまのおひざもと』と聞きますが、品ぞろえはどうしましょう？",
+    "q": "播磨屋にどう助言する？",
+    "choices": [
+     {
+      "t": "武士向けの品をそろえる",
+      "ok": true
+     },
+     {
+      "t": "公家向けのみやびな品をそろえる",
+      "then": "みやびな扇やお香を山ほど仕入れて、いざ開店！…ところが店の前を通るのは、大名行列と武士ばかり。公家は一人も来ない…。",
+      "note": "天皇や公家がいるのは京都。京都は『天子さまのおひざもと』だよ。"
+     },
+     {
+      "t": "オランダの品をそろえる",
+      "then": "オランダのガラス細工をずらりと並べた！…でも江戸の港にオランダ船は来ない。仕入れもとだえてしまった…。",
+      "note": "外国との貿易の窓口は長崎だよ。"
+     }
+    ],
+    "why": {
+     "q": "播磨屋「なるほど。でも、なぜ武士向けなんです？」",
+     "choices": [
+      {
+       "t": "参勤交代で、全国の大名や家来が集まってくるから",
+       "ok": true
+      },
+      {
+       "t": "将軍が、武士は江戸にしか住めないと決めたから",
+       "back": "播磨屋「え？大阪にも名古屋にも、お城と武士がありますよね？」",
+       "note": "武士は全国の城下町にいる。江戸に多いのは参勤交代のためだよ。"
+      },
+      {
+       "t": "江戸の町人はとても少なく、武士ばかりだから",
+       "back": "播磨屋「でも通りには町人もたくさん歩いてますけど…？」",
+       "note": "江戸の人口のおよそ半分は町人だよ。"
+      }
+     ]
+    },
+    "exp": "江戸は政治の中心で『将軍（公方）さまのおひざもと』とよばれ、18世紀の中ごろには人口100万人をこえる世界最大級の都市になった。人々の糞尿を農民が肥料にしたこともあり、疫病の少ない都市だったよ。",
+    "key": "将軍（公方）さまのおひざもと"
+   },
+   {
+    "year": "18世紀",
+    "text": "京都にある本店でも、売り出す品を考え直したいんです。京都では、どんな品に力を入れるといいでしょう？",
+    "q": "播磨屋にどう助言する？",
+    "choices": [
+     {
+      "t": "西陣織や友禅染のような、上等な品",
+      "ok": true
+     },
+     {
+      "t": "米や塩などの、毎日つかう安い品",
+      "then": "米や塩を山のように仕入れた！…でも京都のお客は『ほかの店にもあるやないか』と素通り…。",
+      "note": "京都は文化の中心。西陣織や友禅染などの手工業品が名物だよ。"
+     },
+     {
+      "t": "鉄砲や刀などの、武士がつかう品",
+      "then": "武具をずらりと並べた！…でも京都は江戸ほど武士が多くない。売れ行きはさっぱり…。",
+      "note": "京都は文化の中心で、天皇や公家のいる町だよ。"
+     }
+    ],
+    "why": {
+     "q": "播磨屋「京都は何さまのおひざもと、とよばれているんでしたっけ？（○○さまの『○○』を書こう）」",
+     "choices": [
+      {
+       "t": "天子",
+       "ok": true
+      },
+      {
+       "t": "将軍",
+       "back": "播磨屋「それは江戸のよび名ですよね？」",
+       "note": "『将軍さまのおひざもと』は江戸。京都は『天子さまのおひざもと』。"
+      },
+      {
+       "t": "大名",
+       "back": "播磨屋「大名さまのおひざもと？聞いたことないなあ」",
+       "note": "京都は『天子さまのおひざもと』。"
+      },
+      {
+       "t": "公方",
+       "back": "播磨屋「公方さまは将軍さまのことですよね？」",
+       "note": "『公方さまのおひざもと』も江戸のこと。京都は『天子さま』。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "天子",
+       "天子さま",
+       "天子様"
+      ],
+      "kana": [
+       "てんし",
+       "てんしさま"
+      ]
+     }
+    },
+    "exp": "京都は文化の中心地として栄え、『天子さまのおひざもと』とよばれた。宗教・学問・芸能などの文化が栄えたほか、西陣織（絹織物）や友禅染などの手工業品がつくられたよ。",
+    "key": "天子さまのおひざもと（京都）"
+   },
+   {
+    "year": "18世紀",
+    "text": "西国の大名から『年貢米を売りたい』という話がきています。米の取り引きをするなら、どこへ行けばいいでしょう？",
+    "q": "播磨屋にどう助言する？",
+    "choices": [
+     {
+      "t": "大阪の蔵屋敷へ行く",
+      "ok": true
+     },
+     {
+      "t": "各藩の藩校へ行く",
+      "then": "藩校をたずねると…勉強中の武士の子どもたちがポカーン。米の取り引きなんて、だれも知らない…。",
+      "note": "藩校は、各藩が武士の子に学問を教えた学校だよ。"
+     },
+     {
+      "t": "街道の関所へ行く",
+      "then": "関所に行ってみると…役人「ここは通行を見はるところだ！米の取り引きなどしておらん！」と追い返された…。",
+      "note": "関所は街道で人の通行を見はったところ。"
+     }
+    ],
+    "why": {
+     "q": "播磨屋「蔵屋敷で、米の売りさばきをまかされている大阪の商人を何というんです？（漢字2字）」",
+     "choices": [
+      {
+       "t": "蔵元",
+       "ok": true
+      },
+      {
+       "t": "札差",
+       "back": "播磨屋「札差は、江戸で旗本や御家人の米をあつかう商人ですよね？」",
+       "note": "大阪は蔵元、江戸は札差。"
+      },
+      {
+       "t": "問屋",
+       "back": "播磨屋「問屋は、品物を仕入れて売りさばく商人一般のことでは？」",
+       "note": "大阪で米の売りさばきをまかされた商人は蔵元。"
+      },
+      {
+       "t": "両替商",
+       "back": "播磨屋「両替商は、お金を両替する商人ですよね？」",
+       "note": "大阪で米の売りさばきをまかされた商人は蔵元。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "蔵元"
+      ],
+      "kana": [
+       "くらもと"
+      ]
+     }
+    },
+    "exp": "大阪には西国の大名が年貢米を売りさばく蔵屋敷がたちならび、『天下の台所』とよばれた。米の売りさばきをまかされた商人（大阪の蔵元、江戸の札差）は、手数料で大きな利益をあげたよ。",
+    "key": "天下の台所・蔵屋敷・蔵元"
+   },
+   {
+    "year": "18世紀",
+    "text": "江戸の店でもうけたお金を、大阪の本店に送りたいんです。ところが『そのままでは使いにくい』と言われて…。どうすればいいでしょう？",
+    "q": "播磨屋にどう助言する？",
+    "choices": [
+     {
+      "t": "両替商にたのんで、お金をかえてもらう",
+      "ok": true
+     },
+     {
+      "t": "札差にたのんで、米にかえてもらう",
+      "then": "札差に行くと…『うちは旗本や御家人の米を売りさばく店や。両替はよそへ行っとくれ』…。",
+      "note": "札差は、江戸で米の売りさばきをまかされた商人。"
+     },
+     {
+      "t": "飛脚にたのんで、そのまま運んでもらう",
+      "then": "そのまま大阪へ送った！…ところが本店の番頭『これでは、こっちの取り引きに使えまへん…』と困り顔…。",
+      "note": "江戸と大阪では、取り引きに使うお金がちがったんだ。"
+     }
+    ],
+    "why": {
+     "q": "播磨屋「なぜ両替しないといけないんです？」",
+     "choices": [
+      {
+       "t": "江戸は金（小判）、大阪は銀で取り引きするから",
+       "ok": true
+      },
+      {
+       "t": "江戸は銀、大阪は金（小判）で取り引きするから",
+       "back": "播磨屋「あれ、逆じゃありませんでした？」",
+       "note": "江戸は金、大阪・京都など上方は銀。"
+      },
+      {
+       "t": "大阪では、外国のお金で取り引きするから",
+       "back": "播磨屋「外国のお金？そんなの見たことないですよ」",
+       "note": "大阪で使われたのは銀だよ。"
+      }
+     ]
+    },
+    "exp": "江戸の市中は金（小判）、大阪では銀だったため、手数料をとって両替する両替商が生まれた。三井家・鴻池家など巨大な富をたくわえる者も出て、明治以降に銀行へ発展したものもあるよ。",
+    "key": "両替商（江戸は金、大阪は銀）"
+   },
+   {
+    "year": "18世紀",
+    "text": "名古屋にも店を出したいんです。名古屋の町のどのあたりに店をかまえれば、お客が集まりますかね？",
+    "q": "播磨屋にどう助言する？",
+    "choices": [
+     {
+      "t": "お城のまわり",
+      "ok": true
+     },
+     {
+      "t": "宿場のあたり",
+      "then": "宿場のにぎわいを探して歩いたけれど…町の真ん中にそびえ立つのは大きなお城と金のしゃちほこ…。",
+      "note": "宿場町は街道沿いに発達した町。品川・小田原・三島・島田・桑名・草津など。"
+     },
+     {
+      "t": "お寺の門前",
+      "then": "大きなお寺を探して歩いたけれど…目の前にあらわれたのは大きなお城。どう見ても大名の町だ…。",
+      "note": "門前町は大きな寺社の前の町。奈良・宇治山田・長野・日光・琴平など。"
+     }
+    ],
+    "why": {
+     "q": "播磨屋「名古屋のように、お城を中心に発達した町を何というんです？（漢字3字）」",
+     "choices": [
+      {
+       "t": "城下町",
+       "ok": true
+      },
+      {
+       "t": "港町",
+       "back": "播磨屋「港町は、長崎や博多みたいな町ですよね？」",
+       "note": "港町は長崎・下関・博多・敦賀・新潟・酒田など。"
+      },
+      {
+       "t": "門前町",
+       "back": "播磨屋「門前町は、長野の善光寺みたいな町でしょう？」",
+       "note": "門前町は奈良・宇治山田・長野・日光・琴平など。"
+      },
+      {
+       "t": "宿場町",
+       "back": "播磨屋「宿場町は、街道沿いの品川や小田原みたいな町では？」",
+       "note": "宿場町は品川・小田原・三島・島田・桑名・草津など。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "城下町"
+      ],
+      "kana": [
+       "じょうかまち"
+      ]
+     }
+    },
+    "exp": "城下町＝江戸・名古屋・金沢・仙台・甲府・姫路・高知・熊本など／港町＝長崎・下関・博多・敦賀・新潟・四日市・銚子・酒田など／商工業都市＝大阪・京都／宿場町＝品川・小田原・三島・島田・桑名・草津など／門前町＝奈良・宇治山田・長野・日光・琴平など。小田原は宿場町だから、門前町とまちがえないでね。",
+    "key": "町のなりたち"
+   }
+  ]
+ },
+ {
+  "no": "第2章",
+  "title": "街道と航路",
+  "years": "17〜18世紀",
+  "color": "var(--c7)",
+  "leader": {
+   "face": "🧑‍💼",
+   "name": "大阪の商人・播磨屋",
+   "role": "荷物と手紙を運びたい"
+  },
+  "intro": "店を出した播磨屋は、全国に商いを広げたい。でも、荷物や手紙をどうやって運ぶ？街道と航路の相談にのろう！",
+  "keywords": [
+   "五街道（東海道・中山道・奥州道中・日光道中・甲州道中）",
+   "起点は江戸の日本橋",
+   "宿場町・関所（箱根・碓氷）",
+   "入鉄砲に出女（出女＝大名の妻子は人質）",
+   "大井川（橋がない）",
+   "飛脚（継飛脚3日・町飛脚6日）",
+   "河村瑞賢",
+   "東廻り航路・西廻り航路・南海路",
+   "北前船・菱垣廻船・樽廻船"
+  ],
+  "scenes": [
+   {
+    "year": "18世紀",
+    "text": "江戸から京都の本店へ、海ぞいの景色を見ながら荷物を運びたいんです。どの街道を使えばいいでしょう？",
+    "q": "播磨屋にどう助言する？",
+    "choices": [
+     {
+      "t": "東海道",
+      "ok": true
+     },
+     {
+      "t": "中山道",
+      "then": "中山道で出発！…歩けど歩けど山また山。海なんてちっとも見えないまま、山の中を進むばかり…。",
+      "note": "中山道は、内陸の山の中を通って京都へ向かう街道。"
+     },
+     {
+      "t": "甲州道中",
+      "then": "甲州道中で出発！…山道をこえてたどり着いたのは下諏訪。京都はまだまだはるか先…。",
+      "note": "甲州道中は、江戸から甲府を通って下諏訪へ向かう道。"
+     }
+    ],
+    "why": {
+     "q": "播磨屋「五街道は、江戸のどこから出発するんです？（漢字3字）」",
+     "choices": [
+      {
+       "t": "日本橋",
+       "ok": true
+      },
+      {
+       "t": "品川",
+       "back": "播磨屋「品川は、東海道の最初の宿場ですよね？」",
+       "note": "五街道の起点は江戸の日本橋。"
+      },
+      {
+       "t": "浅草",
+       "back": "播磨屋「浅草は、お寺のある町ですよね？」",
+       "note": "五街道の起点は江戸の日本橋。"
+      },
+      {
+       "t": "江戸城",
+       "back": "播磨屋「お城から出発するんですか？」",
+       "note": "五街道の起点は江戸の日本橋。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "日本橋"
+      ],
+      "kana": [
+       "にほんばし"
+      ]
+     }
+    },
+    "exp": "江戸の日本橋を起点に、東海道・中山道・奥州道中・日光道中・甲州道中の五街道が整備され、宿場や関所が設けられた。東海道五十三次は約500km、約15日間の旅だったよ。",
+    "key": "五街道・日本橋"
+   },
+   {
+    "year": "18世紀",
+    "text": "こんどは江戸から、奥州の白河まで商いに行きたいんです。どの街道を使えばいい？",
+    "q": "播磨屋にどう助言する？",
+    "choices": [
+     {
+      "t": "奥州道中",
+      "ok": true
+     },
+     {
+      "t": "甲州道中",
+      "then": "甲州道中で出発！…ところが進んだ先は甲府、そして下諏訪。白河とは方角がちがう…。",
+      "note": "甲州道中は江戸から西へ、甲府・下諏訪へ向かう道。"
+     },
+     {
+      "t": "日光道中",
+      "then": "日光道中で出発！…たどり着いたのは日光の東照宮。白河はまだ先だ…。",
+      "note": "日光道中は江戸から日光へ向かう道。"
+     }
+    ],
+    "why": {
+     "q": "播磨屋「名前が似ていてまぎらわしいなあ。では甲州道中は、江戸からどこへ向かう道ですか？」",
+     "choices": [
+      {
+       "t": "西へ進み、甲府を通って下諏訪へ",
+       "ok": true
+      },
+      {
+       "t": "北へ進み、宇都宮を通って白河へ",
+       "back": "播磨屋「それは奥州道中のほうでは？」",
+       "note": "白河へ向かうのは奥州道中。"
+      },
+      {
+       "t": "北へ進み、宇都宮を通って日光へ",
+       "back": "播磨屋「それは日光道中のほうでは？」",
+       "note": "日光へ向かうのは日光道中。"
+      }
+     ]
+    },
+    "exp": "奥州道中＝江戸から白河へ（北）、日光道中＝江戸から日光へ（北）、甲州道中＝江戸から甲府・下諏訪へ（西）。中山道は内陸を通って京都へ、東海道は太平洋沿いに京都へ。地図で場所を確認しておこう！",
+    "key": "奥州道中・甲州道中・日光道中"
+   },
+   {
+    "year": "18世紀",
+    "text": "東海道の箱根に、役人が旅人をきびしく取り調べるところがあるそうですね。荷物に護身用の鉄砲を入れていこうと思うんですが…。",
+    "q": "播磨屋にどう助言する？",
+    "choices": [
+     {
+      "t": "鉄砲は持っていかないほうがいい",
+      "ok": true
+     },
+     {
+      "t": "そのまま持っていって大丈夫",
+      "then": "箱根で荷物を開けられ、鉄砲が見つかった！役人「江戸へ鉄砲を持ちこむとは何ごとだ！」と、きびしい取り調べに…。",
+      "note": "江戸へ入る鉄砲は、特にきびしく取りしまられたよ。"
+     },
+     {
+      "t": "米俵の中にかくしていけばいい",
+      "then": "米俵をすみずみまで調べられ、鉄砲が見つかった！ますます怪しまれて大変なことに…。",
+      "note": "江戸へ入る鉄砲は、特にきびしく取りしまられたよ。"
+     }
+    ],
+    "why": {
+     "q": "播磨屋「箱根や碓氷にある、旅人を取り調べる施設を何というんです？（漢字2字）」",
+     "choices": [
+      {
+       "t": "関所",
+       "ok": true
+      },
+      {
+       "t": "宿場",
+       "back": "播磨屋「宿場は、旅人が泊まるところですよね？」",
+       "note": "旅人を取り調べたのは関所。"
+      },
+      {
+       "t": "番所",
+       "back": "播磨屋「番所？それは町の見はり小屋のことでは？」",
+       "note": "箱根や碓氷にあったのは関所。"
+      },
+      {
+       "t": "蔵屋敷",
+       "back": "播磨屋「蔵屋敷は、大阪で年貢米を売るところでしょう？」",
+       "note": "旅人を取り調べたのは関所。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "関所"
+      ],
+      "kana": [
+       "せきしょ"
+      ]
+     }
+    },
+    "exp": "幕府は旅人や荷物を取りしまるため、東海道の箱根や中山道の碓氷など交通の要所に関所を設けた。",
+    "key": "関所（箱根・碓氷）"
+   },
+   {
+    "year": "18世紀",
+    "who": {
+     "face": "💂",
+     "name": "箱根の関所の役人"
+    },
+    "text": "上から『江戸から出ていく女性を、特にきびしく調べよ』と言われておる。なぜ女性なのか、わしにはようわからん…。",
+    "q": "役人にどう説明する？",
+    "choices": [
+     {
+      "t": "大名の妻子は、人質として江戸に住まわされているから",
+      "ok": true
+     },
+     {
+      "t": "女性のひとり旅は、山道ではあぶないから",
+      "then": "役人『あぶないから止めるのか』…と、親切心で女性を足止めしていたら、上役に『そういうことではない！』としかられた…。",
+      "note": "旅の安全のためではないよ。"
+     },
+     {
+      "t": "女性が、江戸から鉄砲を持ち出すおそれがあるから",
+      "then": "役人『鉄砲を持ち出すのか！』…と女性の荷物ばかり調べていたら、上役に『そうではない！』としかられた…。",
+      "note": "鉄砲は『入る』ほうを警戒したんだ。"
+     }
+    ],
+    "why": {
+     "q": "役人「なるほど。江戸に入る鉄砲と、江戸から出る女性を調べることを、何というのじゃ？」",
+     "choices": [
+      {
+       "t": "入鉄砲に出女",
+       "ok": true
+      },
+      {
+       "t": "出鉄砲に入女",
+       "back": "役人「出る鉄砲？入る女？…逆ではないか？」",
+       "note": "入る鉄砲、出る女。"
+      },
+      {
+       "t": "入鉄砲に入女",
+       "back": "役人「入る女を調べるのか？」",
+       "note": "江戸から『出る』女を調べたんだ。"
+      },
+      {
+       "t": "出鉄砲に出女",
+       "back": "役人「鉄砲は、出るほうを調べるのか？」",
+       "note": "入る鉄砲、出る女。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "入鉄砲に出女",
+       "入り鉄砲に出女",
+       "入鉄砲出女"
+      ],
+      "kana": [
+       "いりでっぽうにでおんな"
+      ]
+     }
+    },
+    "exp": "『入鉄砲』は江戸に鉄砲などの武器を持ちこむこと、『出女』は江戸屋敷にいる大名の妻子がぬけだすことをいう。大名の妻子は人質として江戸に住まわされていたので、ぬけだすのは反乱の準備だと警戒されたんだ。",
+    "key": "入鉄砲に出女"
+   },
+   {
+    "year": "18世紀",
+    "text": "東海道で、雨のあと大きな川をわたれず、何日も足止めをくらいました！なぜ大きな川に橋をかけないんでしょう？",
+    "q": "播磨屋にどう説明する？",
+    "choices": [
+     {
+      "t": "大名の反乱にそなえ、江戸を守るため",
+      "ok": true
+     },
+     {
+      "t": "橋をかけるお金が、幕府にないから",
+      "then": "播磨屋『お金がないなら、わしらが出しますわ！』…と申し出たけれど、幕府はうんと言わない。お金の問題ではなかった…。",
+      "note": "橋がないのは、大名の反乱に対するそなえ。"
+     },
+     {
+      "t": "川が広すぎて、橋をかける技術がないから",
+      "then": "播磨屋『技術がないなら、腕のいい大工を連れてきます！』…と言ったけれど、幕府は許さない。技術の問題ではなかった…。",
+      "note": "橋がないのは、大名の反乱に対するそなえ。"
+     }
+    ],
+    "why": {
+     "q": "播磨屋「『箱根八里は馬でも越すが、越すに越されぬ○○川』。足止めされたこの川は？（漢字2字）」",
+     "choices": [
+      {
+       "t": "大井",
+       "ok": true
+      },
+      {
+       "t": "天竜",
+       "back": "播磨屋「天竜川も大きいけど、歌に出てくるのは別の川ですよね？」",
+       "note": "歌に出てくるのは大井川（静岡県）。"
+      },
+      {
+       "t": "富士",
+       "back": "播磨屋「富士川も大きいけど、歌に出てくるのは別の川ですよね？」",
+       "note": "歌に出てくるのは大井川（静岡県）。"
+      },
+      {
+       "t": "利根",
+       "back": "播磨屋「利根川は関東の川ですよね？」",
+       "note": "歌に出てくるのは大井川（静岡県）。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "大井",
+       "大井川"
+      ],
+      "kana": [
+       "おおい",
+       "おおいがわ"
+      ]
+     }
+    },
+    "exp": "大井川は、大名の反乱に対するそなえとして橋がかけられておらず、増水すると川留になって旅人の前に立ちはだかった。『箱根八里は馬でも越すが、越すに越されぬ大井川』とうたわれたよ。",
+    "key": "大井川"
+   },
+   {
+    "year": "18世紀",
+    "text": "大阪の本店に、急ぎの手紙を届けたいんです。手紙を運んでくれる人を、何といいましたっけ？（漢字2字）",
+    "q": "播磨屋にどう助言する？",
+    "choices": [
+     {
+      "t": "飛脚",
+      "ok": true
+     },
+     {
+      "t": "札差",
+      "then": "札差にたのむと…『うちは米を売りさばく店や。手紙なんて運ばへん』…。",
+      "note": "札差は江戸で米を売りさばいた商人。"
+     },
+     {
+      "t": "蔵元",
+      "then": "蔵元にたのむと…『うちは大阪で米を売りさばく店や。手紙は飛脚にたのみなはれ』…。",
+      "note": "蔵元は大阪で米を売りさばいた商人。"
+     },
+     {
+      "t": "問屋",
+      "then": "問屋にたのむと…『うちは品物を仕入れて売る店や。手紙は飛脚にたのみなはれ』…。",
+      "note": "手紙を運んだのは飛脚。"
+     }
+    ],
+    "why": {
+     "q": "播磨屋「町の飛脚だと、江戸から大阪まで何日くらいですか？」",
+     "choices": [
+      {
+       "t": "6日ほど",
+       "ok": true
+      },
+      {
+       "t": "3日ほど",
+       "back": "播磨屋「3日？それは幕府専用の継飛脚のことでは？」",
+       "note": "3日で走ったのは幕府専用の継飛脚。町飛脚は6日。"
+      },
+      {
+       "t": "30日ほど",
+       "back": "播磨屋「そんなにかかるなら、自分で歩いて行きますよ」",
+       "note": "町飛脚は6日ほどで走りぬけたよ。"
+      }
+     ]
+    },
+    "exp": "手紙などを運ぶ飛脚が発達し、江戸と大阪の間を、幕府専用の継飛脚は3日、町飛脚（三度飛脚・定六）は6日で走りぬけた。",
+    "key": "飛脚",
+    "in1": {
+     "ans": [
+      "飛脚"
+     ],
+     "kana": [
+      "ひきゃく"
+     ]
+    }
+   },
+   {
+    "year": "18世紀",
+    "text": "蝦夷地（北海道）のコンブやニシン、東北の米を、大阪まで運びたいんです。どの船を手配すればいい？",
+    "q": "播磨屋にどう助言する？",
+    "choices": [
+     {
+      "t": "北前船",
+      "ok": true
+     },
+     {
+      "t": "菱垣廻船",
+      "then": "菱垣廻船を手配した！…ところがこの船は江戸と大阪を行ったり来たりするばかり。北海道にはちっとも行かない…。",
+      "note": "菱垣廻船は江戸と大阪の間（南海路）を往復した船。"
+     },
+     {
+      "t": "樽廻船",
+      "then": "樽廻船を手配した！…船に積まれているのは、上方のお酒の樽ばかり。行き先も江戸だ…。",
+      "note": "樽廻船も江戸と大阪の間（南海路）を往復した船。おもに酒を運んだよ。"
+     }
+    ],
+    "why": {
+     "q": "播磨屋「北前船が通る航路は、どんな道すじですか？」",
+     "choices": [
+      {
+       "t": "日本海沿岸から下関、瀬戸内海を通って大阪へ",
+       "ok": true
+      },
+      {
+       "t": "日本海沿岸から津軽海峡、太平洋沿岸を通って江戸へ",
+       "back": "播磨屋「それは東廻り航路のことでは？」",
+       "note": "それは東廻り航路。"
+      },
+      {
+       "t": "大阪から太平洋沿いに、紀伊半島を回って江戸へ",
+       "back": "播磨屋「それは江戸と大阪を結ぶ南海路では？」",
+       "note": "それは南海路。"
+      }
+     ]
+    },
+    "exp": "北前船は西廻り航路（東北地方の日本海沿岸→下関→瀬戸内海→大阪）で、蝦夷地のコンブやニシン、東北の米などを上方へ運んだ。上方からは塩・酒・米・木綿・古着・しょうゆなどを運んだよ。",
+    "key": "西廻り航路・北前船"
+   },
+   {
+    "year": "17世紀",
+    "text": "灘の酒を江戸へ運びたい。酒はくさりやすいから、とにかく早く着く船がいいんです。",
+    "q": "播磨屋にどう助言する？",
+    "choices": [
+     {
+      "t": "樽廻船",
+      "ok": true
+     },
+     {
+      "t": "菱垣廻船",
+      "then": "菱垣廻船にのせた！…ところが、ほかの荷物もいっしょに積むので出航がおそい。あとから出た樽廻船に追いぬかれてしまった…。",
+      "note": "酒を運んだのは、船足の速い樽廻船。"
+     },
+     {
+      "t": "北前船",
+      "then": "北前船を手配した！…ところが船は日本海を回って蝦夷地へ。お酒はなかなか江戸に着かない…。",
+      "note": "北前船は西廻り航路で活躍した船。"
+     }
+    ],
+    "why": {
+     "q": "播磨屋「菱垣廻船という名前は、どこから来たんです？」",
+     "choices": [
+      {
+       "t": "荷物が落ちないよう、船べりに菱形の垣をつけたから",
+       "ok": true
+      },
+      {
+       "t": "菱形の帆をあげて、風を受けて速く走っていたから",
+       "back": "播磨屋「帆は四角いように見えますけど…？」",
+       "note": "船べりの菱形の垣（かざり）が名前の由来。"
+      },
+      {
+       "t": "菱屋という大阪の大商人が、もっていた船だから",
+       "back": "播磨屋「菱屋？そんな商人、聞いたことないなあ」",
+       "note": "船べりの菱形の垣（かざり）が名前の由来。"
+      }
+     ]
+    },
+    "exp": "大阪と江戸を結ぶ南海路では、まず荷物の落下を防ぐため船べりに菱形の垣をつけた菱垣廻船が、その後くさりやすい酒を運ぶため船足の速い樽廻船があらわれ、はげしい競争がおきたよ。",
+    "key": "南海路・菱垣廻船・樽廻船"
+   },
+   {
+    "year": "17世紀",
+    "text": "東廻り航路と西廻り航路を整えた、江戸の商人がいるそうですね。だれでしたっけ？（名前を書こう）",
+    "q": "播磨屋にどう答える？",
+    "choices": [
+     {
+      "t": "河村瑞賢",
+      "ok": true
+     },
+     {
+      "t": "角倉了以",
+      "then": "『角倉了以さんですね』…ところが調べてみると、角倉了以は京都の川を開いた江戸時代はじめの人。航路の話とはちがう…。",
+      "note": "角倉了以は、京都の高瀬川などを開いた人。"
+     },
+     {
+      "t": "三井高利",
+      "then": "『三井高利さんですね』…ところが三井高利は越後屋（今の三越）を開いた商人。航路とは関係がない…。",
+      "note": "三井高利は越後屋を開いた商人。"
+     },
+     {
+      "t": "茶屋四郎次郎",
+      "then": "『茶屋四郎次郎さんですね』…ところが調べてみると、茶屋四郎次郎は朱印船貿易をした京都の豪商。航路の整備とはちがう…。",
+      "note": "茶屋四郎次郎は朱印船貿易をした豪商。"
+     }
+    ],
+    "why": {
+     "q": "播磨屋「では、東廻り航路はどんな道すじです？」",
+     "choices": [
+      {
+       "t": "日本海沿岸から津軽海峡、太平洋沿岸を通って江戸へ",
+       "ok": true
+      },
+      {
+       "t": "日本海沿岸から下関、瀬戸内海を通って大阪へ",
+       "back": "播磨屋「それは西廻り航路ですよね？」",
+       "note": "それは西廻り航路。"
+      },
+      {
+       "t": "大阪から太平洋沿いに、紀伊半島を回って江戸へ",
+       "back": "播磨屋「それは南海路ですよね？」",
+       "note": "それは南海路。"
+      }
+     ]
+    },
+    "exp": "江戸の商人河村瑞賢によって、東廻り航路（日本海沿岸→津軽海峡→太平洋沿岸→江戸）と西廻り航路（日本海沿岸→下関→瀬戸内海→大阪）が整備された。",
+    "key": "河村瑞賢・東廻り航路",
+    "in1": {
+     "ans": [
+      "河村瑞賢"
+     ],
+     "kana": [
+      "かわむらずいけん"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "no": "第3章",
+  "title": "村の名主と産業の発達",
+  "years": "17〜19世紀",
+  "color": "var(--c9)",
+  "leader": {
+   "face": "👨‍🌾",
+   "name": "村の名主・伊兵衛",
+   "role": "農業も商売も手広く手がける"
+  },
+  "intro": "次の相談相手は、村の名主・伊兵衛。『田畑をもっと豊かにして、商売も広げたい！』とやる気まんまん。農業や産業の相談にのろう。",
+  "keywords": [
+   "新田・用水路の開発",
+   "備中ぐわ（深く耕す）",
+   "千歯こき（脱穀）",
+   "千石どおし・唐み（米の選別）",
+   "金肥：干鰯・油かす",
+   "宮崎安貞『農業全書』",
+   "商品作物（加工用の作物）：出羽の紅花・阿波の藍・山城や駿河の茶",
+   "絹織物（西陣・桐生・伊勢崎）・木綿（三河・河内）",
+   "灘・伏見の酒／野田・銚子のしょうゆ",
+   "問屋制家内工業 → 工場制手工業"
+  ],
+  "scenes": [
+   {
+    "year": "江戸時代",
+    "text": "田んぼの土を、もっと深く耕したい。そのための農具の名前は何じゃったかのう？（名前を書こう）",
+    "q": "伊兵衛にどう助言する？",
+    "choices": [
+     {
+      "t": "備中ぐわ",
+      "ok": true
+     },
+     {
+      "t": "千歯こき",
+      "then": "千歯こきを田んぼに持っていったけれど…これは稲の穂からもみを落とす道具。土はちっとも耕せない…。",
+      "note": "千歯こきは脱穀の道具だよ。"
+     },
+     {
+      "t": "唐み",
+      "then": "唐みを田んぼに運んだけれど…これは風でもみがらを飛ばす道具。土は耕せない…。",
+      "note": "唐みは米の選別の道具だよ。"
+     },
+     {
+      "t": "千石どおし",
+      "then": "千石どおしを田んぼに運んだけれど…これは米をふるいにかけて選り分ける道具。土は耕せない…。",
+      "note": "千石どおしは米の選別の道具だよ。"
+     }
+    ],
+    "why": {
+     "q": "伊兵衛「では、千歯こきは何に使う道具かのう？」",
+     "choices": [
+      {
+       "t": "稲の穂から、もみを落とす（脱穀）",
+       "ok": true
+      },
+      {
+       "t": "田んぼの土を、深く耕す",
+       "back": "伊兵衛「それは備中ぐわのことじゃろう？」",
+       "note": "深く耕すのは備中ぐわ。"
+      },
+      {
+       "t": "風を起こして、もみがらを飛ばす",
+       "back": "伊兵衛「それは唐みのことではないかのう？」",
+       "note": "風でもみがらを飛ばすのは唐み。"
+      }
+     ]
+    },
+    "exp": "幕府や藩は、新田開発や用水路の開発に力を入れ、耕地面積が増加した。農具も改良され、土を深く耕すための備中ぐわや、脱穀のための千歯こきなどが用いられたよ。",
+    "key": "備中ぐわ・千歯こき",
+    "in1": {
+     "ans": [
+      "備中ぐわ",
+      "備中鍬",
+      "備中くわ"
+     ],
+     "kana": [
+      "びっちゅうぐわ",
+      "びっちゅうくわ"
+     ]
+    }
+   },
+   {
+    "year": "江戸時代",
+    "text": "脱穀したもみを、よい米と、もみがらやごみに選り分けたい。どうすればよいかのう？",
+    "q": "伊兵衛にどう助言する？",
+    "choices": [
+     {
+      "t": "千石どおしや唐みを使う",
+      "ok": true
+     },
+     {
+      "t": "千歯こきをもう一度使う",
+      "then": "千歯こきにもう一度かけてみた…けれど、もみがらやごみはまざったまま…。",
+      "note": "千歯こきは脱穀の道具。選別には千石どおしや唐みを使うよ。"
+     },
+     {
+      "t": "備中ぐわでかきまぜる",
+      "then": "備中ぐわでかきまぜてみた…けれど、ますますごちゃまぜに…。",
+      "note": "備中ぐわは土を深く耕す道具だよ。"
+     }
+    ],
+    "why": {
+     "q": "伊兵衛「ハンドルを回して風を起こし、もみがらを飛ばす道具は、何というのじゃ？（名前を書こう）」",
+     "choices": [
+      {
+       "t": "唐み",
+       "ok": true
+      },
+      {
+       "t": "千石どおし",
+       "back": "伊兵衛「千石どおしは、ななめのあみ（ふるい）で選り分けるほうじゃろう？」",
+       "note": "風を起こすのは唐み。ふるいで選り分けるのが千石どおし。"
+      },
+      {
+       "t": "千歯こき",
+       "back": "伊兵衛「千歯こきは脱穀の道具じゃろう？」",
+       "note": "風を起こすのは唐み。"
+      },
+      {
+       "t": "備中ぐわ",
+       "back": "伊兵衛「備中ぐわは土を耕すくわじゃろう？」",
+       "note": "風を起こすのは唐み。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "唐み",
+       "唐箕"
+      ],
+      "kana": [
+       "とうみ"
+      ]
+     }
+    },
+    "exp": "千石どおし（ななめのふるいで選り分ける）と唐み（ハンドルを回して風を起こし、もみがらを飛ばす）は、どちらも米の選別に用いられたよ。",
+    "key": "千石どおし・唐み"
+   },
+   {
+    "year": "江戸時代",
+    "text": "わしの村では木綿をつくっておる。木綿はたくさん肥料がいる作物じゃ。どんな肥料を買えばよいかのう？",
+    "q": "伊兵衛にどう助言する？",
+    "choices": [
+     {
+      "t": "九十九里浜でとれた、いわしを干した肥料",
+      "ok": true
+     },
+     {
+      "t": "自分の家のかまどの灰を、たくさんまく",
+      "then": "灰をたくさん集めてまいた！…悪くはないけれど、木綿の育ちはいまひとつ。もっと効く肥料があるはず…。",
+      "note": "灰も肥料に使われたけれど、木綿づくりには干したいわしがよく使われたよ。"
+     },
+     {
+      "t": "田んぼのわらを、畑にしきつめる",
+      "then": "わらを畑にしきつめた！…でも木綿の育ちはちっとも変わらない…。",
+      "note": "わらは飼料やたい肥、わら製品に使われたよ。"
+     }
+    ],
+    "why": {
+     "q": "伊兵衛「いわしを干してつくった肥料を、何というのじゃ？（漢字2字）」",
+     "choices": [
+      {
+       "t": "干鰯",
+       "ok": true
+      },
+      {
+       "t": "油かす",
+       "back": "伊兵衛「油かすは、菜種などの油をしぼったかすじゃろう？」",
+       "note": "いわしを干したものは干鰯（ほしか）。"
+      },
+      {
+       "t": "下肥",
+       "back": "伊兵衛「下肥は、人の大小便からつくる肥料じゃろう？」",
+       "note": "いわしを干したものは干鰯（ほしか）。"
+      },
+      {
+       "t": "たい肥",
+       "back": "伊兵衛「たい肥は、わらや草をくさらせてつくるものじゃろう？」",
+       "note": "いわしを干したものは干鰯（ほしか）。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "干鰯",
+       "干し鰯",
+       "干しか"
+      ],
+      "kana": [
+       "ほしか"
+      ]
+     }
+    },
+    "exp": "肥料には油かすや干したいわし（干鰯）が使われた。九十九里浜（千葉県）などで地引き網でとったいわしからつくられ、お金で売り買いされる肥料（金肥）として広まったよ。",
+    "key": "干鰯（金肥）"
+   },
+   {
+    "year": "17世紀末",
+    "text": "農業のやり方を、もっと学びたい。何かよい本はないかのう？",
+    "q": "伊兵衛にどう助言する？",
+    "choices": [
+     {
+      "t": "『農業全書』",
+      "ok": true
+     },
+     {
+      "t": "『発微算法』",
+      "then": "『発微算法』を読んでみた！…ところが中身は数学の問題ばかり。田畑の話はどこにもない…。",
+      "note": "関孝和の『発微算法』は和算（日本の数学）の本だよ。"
+     },
+     {
+      "t": "『古事記伝』",
+      "then": "『古事記伝』を読んでみた！…ところが中身は古事記の研究。田植えの話はどこにもない…。",
+      "note": "『古事記伝』は本居宣長の国学の本だよ。"
+     }
+    ],
+    "why": {
+     "q": "伊兵衛「『農業全書』を書いたのは、だれじゃったかのう？（名前を書こう）」",
+     "choices": [
+      {
+       "t": "宮崎安貞",
+       "ok": true
+      },
+      {
+       "t": "宮崎友禅",
+       "back": "伊兵衛「宮崎友禅は、友禅染を生み出した人じゃろう？」",
+       "note": "『農業全書』は宮崎安貞。同じ宮崎でも友禅は染物。"
+      },
+      {
+       "t": "関孝和",
+       "back": "伊兵衛「関孝和は、和算（数学）の人じゃろう？」",
+       "note": "『農業全書』は宮崎安貞。"
+      },
+      {
+       "t": "青木昆陽",
+       "back": "伊兵衛「青木昆陽は、さつまいもの研究をした人じゃろう？」",
+       "note": "『農業全書』は宮崎安貞。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "宮崎安貞"
+      ],
+      "kana": [
+       "みやざきやすさだ"
+      ]
+     }
+    },
+    "exp": "17世紀末、宮崎安貞の『農業全書』が大いに活用された。関孝和は『発微算法』を著して和算の発達をうながしたよ。",
+    "key": "宮崎安貞『農業全書』"
+   },
+   {
+    "year": "18世紀",
+    "text": "米のほかにも、売ってお金になる作物を育てたい。どんな作物がよいかのう？",
+    "q": "伊兵衛にどう助言する？",
+    "choices": [
+     {
+      "t": "綿・藍・紅花・なたねなどの商品作物",
+      "ok": true
+     },
+     {
+      "t": "米をもっとたくさん植えて、全部年貢にする",
+      "then": "米ばかり植えた！…でも年貢で持っていかれて、手もとにお金はちっとも残らない…。",
+      "note": "売ることを目的とした商品作物が各地で育てられたよ。"
+     },
+     {
+      "t": "稲をやめて、田んぼを全部あれ地にする",
+      "then": "田んぼを休ませた！…でも収穫がゼロになって、年貢も払えない…。",
+      "note": "売ることを目的とした商品作物を育てたんだ。"
+     }
+    ],
+    "why": {
+     "q": "伊兵衛「綿・藍・紅花のように、染料や灯油などに加工して使う作物を、何用の作物というのじゃ？（『○○用』の○○を漢字2字で）」",
+     "choices": [
+      {
+       "t": "加工",
+       "ok": true
+      },
+      {
+       "t": "食用",
+       "back": "伊兵衛「食べるための作物ではないぞ？」",
+       "note": "藍や紅花は染料、なたねは灯油用。加工用の作物。"
+      },
+      {
+       "t": "薬用",
+       "back": "伊兵衛「薬にするための作物ではないぞ？」",
+       "note": "藍や紅花は染料、なたねは灯油用。加工用の作物。"
+      },
+      {
+       "t": "観賞",
+       "back": "伊兵衛「ながめて楽しむ作物ではないぞ？」",
+       "note": "藍や紅花は染料、なたねは灯油用。加工用の作物。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "加工"
+      ],
+      "kana": [
+       "かこう"
+      ]
+     }
+    },
+    "exp": "18世紀には綿や藍（染料）・紅花（染料）・なたね（灯油用）・たばこ・茶などの加工用の作物（商品作物）の栽培が全国的に広まったよ。",
+    "key": "商品作物（加工用の作物）"
+   },
+   {
+    "year": "18世紀",
+    "text": "染料にする紅花を、たくさん仕入れたい。どこの紅花が有名かのう？",
+    "q": "伊兵衛にどう助言する？",
+    "choices": [
+     {
+      "t": "出羽（最上）",
+      "ok": true
+     },
+     {
+      "t": "阿波",
+      "then": "阿波へ行ってみると…畑いちめんに育っているのは藍。紅花はほとんど見当たらない…。",
+      "note": "阿波（徳島県）は藍の産地。"
+     },
+     {
+      "t": "山城・駿河",
+      "then": "山城や駿河へ行ってみると…育っているのは茶畑ばかり。紅花は見当たらない…。",
+      "note": "山城（京都府）・駿河（静岡県）は茶の産地。"
+     }
+    ],
+    "why": {
+     "q": "伊兵衛「では、阿波の特産品は何じゃったかのう？」",
+     "choices": [
+      {
+       "t": "藍",
+       "ok": true
+      },
+      {
+       "t": "茶",
+       "back": "伊兵衛「茶なら、山城や駿河ではなかったか？」",
+       "note": "茶は山城・駿河。"
+      },
+      {
+       "t": "紅花",
+       "back": "伊兵衛「紅花は出羽じゃと、今言うたばかりじゃろう？」",
+       "note": "紅花は出羽（最上）。"
+      }
+     ]
+    },
+    "exp": "売ることを目的とした商品作物が各地で生産され、出羽（最上）の紅花、山城・駿河の茶、阿波の藍などの特産品が生まれたよ。",
+    "key": "出羽の紅花・阿波の藍・山城や駿河の茶"
+   },
+   {
+    "year": "18世紀",
+    "text": "絹織物を仕入れて売りたい。どこの絹織物がよいかのう？",
+    "q": "伊兵衛にどう助言する？",
+    "choices": [
+     {
+      "t": "西陣・桐生・伊勢崎",
+      "ok": true
+     },
+     {
+      "t": "三河・河内・知多",
+      "then": "三河へ行ってみると…つくられているのは木綿ばかり。絹織物は見当たらない…。",
+      "note": "三河・河内などは木綿の産地。"
+     },
+     {
+      "t": "輪島・能代・会津",
+      "then": "輪島へ行ってみると…職人さんがぬっているのは、おわんや重箱。絹織物ではない…。",
+      "note": "輪島・能代・会津などは漆器の産地。"
+     }
+    ],
+    "why": {
+     "q": "伊兵衛「では、三河や河内は何の産地かのう？」",
+     "choices": [
+      {
+       "t": "木綿",
+       "ok": true
+      },
+      {
+       "t": "絹織物",
+       "back": "伊兵衛「絹織物は西陣や桐生じゃと、今言うたばかりじゃろう？」",
+       "note": "三河・河内は木綿。"
+      },
+      {
+       "t": "漆器",
+       "back": "伊兵衛「漆器なら輪島や能代ではなかったか？」",
+       "note": "三河・河内は木綿。"
+      }
+     ]
+    },
+    "exp": "織物業では、絹織物は西陣・博多・桐生・足利・伊勢崎・八王子・秩父・米沢など、木綿は三河・河内が有名。伊勢崎は『綿織物』ではなく『絹織物』なので注意！漆器は輪島塗、能代・高山の春慶塗など。",
+    "key": "絹織物・木綿の産地"
+   },
+   {
+    "year": "江戸時代",
+    "text": "わしの村でも、しょうゆをつくって売り出したい。どこのしょうゆづくりを見習えばよいかのう？",
+    "q": "伊兵衛にどう助言する？",
+    "choices": [
+     {
+      "t": "野田・銚子",
+      "ok": true
+     },
+     {
+      "t": "灘・伏見",
+      "then": "灘や伏見を見学に行くと…『ここは酒どころやで。しょうゆは知らんなあ』…。",
+      "note": "灘・伏見は酒の産地。"
+     },
+     {
+      "t": "土佐・美濃",
+      "then": "土佐や美濃へ行くと…職人さんがすいているのは和紙。しょうゆの話はさっぱり…。",
+      "note": "土佐・美濃は和紙の産地。"
+     }
+    ],
+    "why": {
+     "q": "伊兵衛「では、灘や伏見は何の産地かのう？」",
+     "choices": [
+      {
+       "t": "酒",
+       "ok": true
+      },
+      {
+       "t": "和紙",
+       "back": "伊兵衛「和紙なら土佐や美濃ではなかったか？」",
+       "note": "和紙は土佐・美濃。"
+      },
+      {
+       "t": "薬",
+       "back": "伊兵衛「薬は富山が有名じゃろう？」",
+       "note": "薬は富山。"
+      }
+     ]
+    },
+    "exp": "醸造業では灘・伏見の酒づくり、野田・銚子のしょうゆづくりがさかん。ほかに富山の薬、薩摩の製糖、土佐・美濃の和紙、輪島塗などの漆器も有名だよ。",
+    "key": "灘・伏見の酒／野田・銚子のしょうゆ"
+   },
+   {
+    "year": "19世紀ごろ",
+    "text": "酒づくりをもっと大きくしたい。今は、材料や道具を貸して、農家それぞれの家でつくらせ、それを買い取っておるのじゃが…。",
+    "q": "伊兵衛にどう助言する？",
+    "choices": [
+     {
+      "t": "職人を工場に集めて、分業でつくらせる",
+      "ok": true
+     },
+     {
+      "t": "今のまま、家でつくらせるのを続ける",
+      "then": "今のやり方を続けた！…家ごとにつくるので、量も品質もなかなかそろわない…。",
+      "note": "材料や道具を貸して家でつくらせるのは問屋制家内工業。"
+     },
+     {
+      "t": "一人の名人に、すべての作業をまかせる",
+      "then": "名人の酒はとてもおいしい！…でも一人でつくるので、量はちっとも増えない…。",
+      "note": "たくさんつくるには、人を集めて作業を分ける（分業）のがポイント。"
+     }
+    ],
+    "why": {
+     "q": "伊兵衛「なるほど！このやり方を何というのじゃ？（漢字6字）」",
+     "choices": [
+      {
+       "t": "工場制手工業",
+       "ok": true
+      },
+      {
+       "t": "問屋制家内工業",
+       "back": "伊兵衛「それは、今わしがやっている、家でつくらせるやり方じゃろう？」",
+       "note": "問屋制家内工業は、問屋が材料や道具を貸して家でつくらせるやり方。"
+      },
+      {
+       "t": "工場制機械工業",
+       "back": "伊兵衛「機械？うちには機械などないぞ。みな手作業じゃ」",
+       "note": "機械を使う工場が広まるのは明治時代から。"
+      },
+      {
+       "t": "家内制手工業",
+       "back": "伊兵衛「家でつくるやり方とは、ちがうのではないか？」",
+       "note": "工場に集めて分業するのが工場制手工業。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "工場制手工業"
+      ],
+      "kana": [
+       "こうじょうせいしゅこうぎょう"
+      ]
+     }
+    },
+    "exp": "18世紀には問屋が農民に材料や道具を貸して製品をつくらせ買い取る問屋制家内工業が、19世紀になると工場に職人を集め分業と協業で製品をつくる工場制手工業（マニュファクチュア）があらわれた。伊丹や灘の酒造業、野田や銚子のしょうゆ業、絹織物業などで行われたよ。",
+    "key": "問屋制家内工業 → 工場制手工業"
+   }
+  ]
+ },
+ {
+  "no": "第4章",
+  "title": "元禄文化",
+  "years": "17世紀末〜18世紀はじめ",
+  "color": "var(--c8)",
+  "leader": {
+   "face": "🎭",
+   "name": "上方の大商人・天満屋",
+   "role": "芸ごとが大好きな大阪の商人"
+  },
+  "intro": "時は5代将軍徳川綱吉のころ。上方（大阪・京都）の大商人・天満屋は、芸ごとに目がない。あなたは天満屋の相談役として、町人文化を楽しむお手伝いをしよう！",
+  "keywords": [
+   "日光東照宮・桂離宮（江戸初期）",
+   "元禄文化（5代綱吉・上方中心）",
+   "松尾芭蕉『奥の細道』",
+   "井原西鶴（浮世草子）",
+   "近松門左衛門（人形浄瑠璃）",
+   "尾形光琳・俵屋宗達",
+   "菱川師宣『見返り美人図』",
+   "宮崎友禅（友禅染）"
+  ],
+  "scenes": [
+   {
+    "year": "江戸時代のはじめ",
+    "text": "家康公をまつる、きらびやかな建物にお参りしたいのう。どこへ行けばよいか？",
+    "q": "天満屋にどう助言する？",
+    "choices": [
+     {
+      "t": "日光東照宮",
+      "ok": true
+     },
+     {
+      "t": "桂離宮",
+      "then": "京都の桂離宮へ行ってみると…簡素で上品な建物。家康公をまつる、きらびやかな建物とはちがう…。",
+      "note": "桂離宮は京都の、簡素な中に気品のある建築。"
+     },
+     {
+      "t": "修学院離宮",
+      "then": "修学院離宮へ行ってみると…ここは後水尾天皇がつくった離宮。家康公とは関係がない…。",
+      "note": "修学院離宮は後水尾天皇が造営したもの。"
+     }
+    ],
+    "why": {
+     "q": "天満屋「では、京都の桂離宮はどんな建物なのじゃ？」",
+     "choices": [
+      {
+       "t": "書院造に茶室の様式を加えた、簡素な建物",
+       "ok": true
+      },
+      {
+       "t": "金や彫刻で、とてもはなやかにかざった建物",
+       "back": "天満屋「それは日光東照宮のほうではないか？」",
+       "note": "はなやかなのは日光東照宮。"
+      },
+      {
+       "t": "家康公をまつる、きらびやかで豪華な建物",
+       "back": "天満屋「それも日光東照宮のことじゃろう？」",
+       "note": "家康をまつるのは日光東照宮。"
+      }
+     ]
+    },
+    "exp": "江戸初期の代表的な建築には、京都の桂離宮や日光東照宮がある。後水尾天皇が造営した修学院離宮もこのころのものだよ。",
+    "key": "日光東照宮・桂離宮"
+   },
+   {
+    "year": "17世紀末",
+    "text": "江戸から来た客に、いまの上方の町人文化を案内したい。このにぎわいを、何と説明すればよいかのう？",
+    "q": "天満屋にどう助言する？",
+    "choices": [
+     {
+      "t": "5代綱吉のころ、上方で栄えた元禄文化",
+      "ok": true
+     },
+     {
+      "t": "11代家斉のころ、江戸で栄えた化政文化",
+      "then": "客に『これが化政文化です』と案内すると…『家斉公？今の将軍は綱吉公ですよ？』と首をかしげられた…。",
+      "note": "化政文化は100年以上あと、江戸中心の文化。"
+     },
+     {
+      "t": "3代家光のころ、京都で栄えた桃山文化",
+      "then": "客に『これが桃山文化です』と案内すると…『桃山？それは秀吉公のころの話では？』…。",
+      "note": "桃山文化は安土桃山時代の文化だよ。"
+     }
+    ],
+    "why": {
+     "q": "天満屋「なぜ上方で、町人の文化が栄えたのかのう？」",
+     "choices": [
+      {
+       "t": "商業が発達し、町人が力をつけてきたから",
+       "ok": true
+      },
+      {
+       "t": "将軍が、大阪の城に住んでいたから",
+       "back": "天満屋「将軍さまは江戸におられるぞ？」",
+       "note": "将軍がいたのは江戸。"
+      },
+      {
+       "t": "上方が、外国との貿易の窓口だったから",
+       "back": "天満屋「貿易の窓口は長崎じゃろう？」",
+       "note": "貿易の窓口は長崎。"
+      }
+     ]
+    },
+    "exp": "町人の台頭によって、綱吉のころの元禄時代には、上方（京都・大阪）を中心とする元禄文化が開花した。学問はまだ武士が中心だったが、文芸や絵画では町人を中心とした生き生きとした芸術が生まれたよ。",
+    "key": "元禄文化（綱吉・上方中心）"
+   },
+   {
+    "year": "17世紀末",
+    "text": "東北や北陸を旅した記録と、俳句をあわせた本を読みたい。だれの本がよいかのう？",
+    "q": "天満屋にどう助言する？",
+    "choices": [
+     {
+      "t": "松尾芭蕉",
+      "ok": true
+     },
+     {
+      "t": "小林一茶",
+      "then": "一茶の句集を探したけれど…『一茶？そんな俳人、聞いたこともないで』。一茶はまだ生まれていない…。",
+      "note": "小林一茶は化政文化の俳人。"
+     },
+     {
+      "t": "与謝蕪村",
+      "then": "蕪村の句集を探したけれど…『蕪村？そんな人はまだおらんで』…。",
+      "note": "与謝蕪村は化政文化（18世紀後半〜）の俳人。"
+     }
+    ],
+    "why": {
+     "q": "天満屋「芭蕉の、旅の記録の名は何というのじゃ？（題名を書こう）」",
+     "choices": [
+      {
+       "t": "『奥の細道』",
+       "ok": true
+      },
+      {
+       "t": "『東海道中膝栗毛』",
+       "back": "天満屋「それは弥次さん喜多さんの話ではないか？」",
+       "note": "『東海道中膝栗毛』は十返舎一九（化政文化）。"
+      },
+      {
+       "t": "『南総里見八犬伝』",
+       "back": "天満屋「それは八人の剣士の物語じゃろう？」",
+       "note": "『南総里見八犬伝』は滝沢馬琴（化政文化）。"
+      },
+      {
+       "t": "『雨月物語』",
+       "back": "天満屋「それは上田秋成の読本じゃろう？」",
+       "note": "『雨月物語』は上田秋成（化政文化）。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "奥の細道",
+       "おくのほそ道",
+       "奥のほそ道"
+      ],
+      "kana": [
+       "おくのほそみち"
+      ]
+     }
+    },
+    "exp": "松尾芭蕉の俳諧は、『わび』『さび』を理想とする気品の高いもの。『猿蓑』『炭俵』などの句集や、紀行文『奥の細道』が有名だよ。",
+    "key": "松尾芭蕉『奥の細道』"
+   },
+   {
+    "year": "17世紀末",
+    "text": "町人のくらしや、お金もうけの話をおもしろく書いた小説を読みたいのう。だれの作品がよいか？",
+    "q": "天満屋にどう助言する？",
+    "choices": [
+     {
+      "t": "井原西鶴",
+      "ok": true
+     },
+     {
+      "t": "十返舎一九",
+      "then": "一九の本を探したけれど…『一九？そんな作家はまだおらんで』。一九はずっとあとの人…。",
+      "note": "十返舎一九は化政文化の作家。"
+     },
+     {
+      "t": "滝沢馬琴",
+      "then": "馬琴の本を探したけれど…『馬琴？聞いたことないなあ』。馬琴もずっとあとの人…。",
+      "note": "滝沢馬琴は化政文化の作家。"
+     }
+    ],
+    "why": {
+     "q": "天満屋「西鶴の書くような小説を、何とよぶのじゃ？（漢字4字）」",
+     "choices": [
+      {
+       "t": "浮世草子",
+       "ok": true
+      },
+      {
+       "t": "読本",
+       "back": "天満屋「読本は、馬琴のような長い物語のことではないか？」",
+       "note": "読本は化政文化の滝沢馬琴など。"
+      },
+      {
+       "t": "滑稽本",
+       "back": "天満屋「滑稽本は、一九のようなおかしな話のことじゃろう？」",
+       "note": "滑稽本は化政文化の十返舎一九など。"
+      },
+      {
+       "t": "仮名草子",
+       "back": "天満屋「仮名草子は、江戸のはじめのころの読み物ではないか？」",
+       "note": "仮名草子の流れをくんで、元禄のころに浮世草子があらわれた。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "浮世草子"
+      ],
+      "kana": [
+       "うきよぞうし"
+      ]
+     }
+    },
+    "exp": "元禄のころには浮世草子があらわれ、井原西鶴の『好色一代男』『日本永代蔵』などが代表的だよ。",
+    "key": "井原西鶴・浮世草子"
+   },
+   {
+    "year": "17世紀末",
+    "text": "人形浄瑠璃の新しい演目をつくりたい。脚本はだれにたのめばよいかのう？",
+    "q": "天満屋にどう助言する？",
+    "choices": [
+     {
+      "t": "近松門左衛門",
+      "ok": true
+     },
+     {
+      "t": "鶴屋南北",
+      "then": "鶴屋南北をたずねたけれど…『南北？そんな作者はまだおらんで』。南北はずっとあとの人…。",
+      "note": "鶴屋南北は化政文化の歌舞伎作者。"
+     },
+     {
+      "t": "井原西鶴",
+      "then": "西鶴にたのむと…『わしは浮世草子の作家や。浄瑠璃の脚本はほかの人のほうがええ』…。",
+      "note": "井原西鶴は浮世草子の作家。"
+     }
+    ],
+    "why": {
+     "q": "天満屋「近松の代表作といえば、何かのう？」",
+     "choices": [
+      {
+       "t": "『曽根崎心中』",
+       "ok": true
+      },
+      {
+       "t": "『東海道四谷怪談』",
+       "back": "天満屋「それは鶴屋南北の歌舞伎じゃろう？」",
+       "note": "『東海道四谷怪談』は鶴屋南北（化政文化）。"
+      },
+      {
+       "t": "『日本永代蔵』",
+       "back": "天満屋「それは西鶴の浮世草子ではないか？」",
+       "note": "『日本永代蔵』は井原西鶴。"
+      }
+     ]
+    },
+    "exp": "歌舞伎が隆盛し、人形浄瑠璃（今の文楽）では近松門左衛門が、義理と人情の板ばさみに苦しむ男女の悲劇を描いた。代表作は『曽根崎心中』『心中天網島』『国性爺合戦』など。",
+    "key": "近松門左衛門"
+   },
+   {
+    "year": "17世紀末",
+    "text": "新しい屋敷の屏風に、豪華で美しい絵をかいてもらいたい。だれにたのめばよいかのう？",
+    "q": "天満屋にどう助言する？",
+    "choices": [
+     {
+      "t": "尾形光琳",
+      "ok": true
+     },
+     {
+      "t": "菱川師宣",
+      "then": "菱川師宣にたのむと…『わたしは町のくらしをかく浮世絵師。屏風の装飾画は得意ではなくて…』…。",
+      "note": "菱川師宣は浮世絵のもとを開いた人。"
+     },
+     {
+      "t": "東洲斎写楽",
+      "then": "写楽をさがしたけれど…『写楽？そんな絵師はまだおらんで』…。",
+      "note": "東洲斎写楽は化政文化の役者絵の絵師。"
+     }
+    ],
+    "why": {
+     "q": "天満屋「光琳の代表作といえば、何かのう？」",
+     "choices": [
+      {
+       "t": "『燕子花図屏風』",
+       "ok": true
+      },
+      {
+       "t": "『見返り美人図』",
+       "back": "天満屋「それは菱川師宣の絵ではないか？」",
+       "note": "『見返り美人図』は菱川師宣。"
+      },
+      {
+       "t": "『富嶽三十六景』",
+       "back": "天満屋「それは富士山の浮世絵じゃろう？」",
+       "note": "『富嶽三十六景』は葛飾北斎（化政文化）。"
+      }
+     ]
+    },
+    "exp": "装飾画に新様式を生み出した俵屋宗達の画法をとり入れた尾形光琳が、これを大成させた。代表作は『紅白梅図屏風』『燕子花図屏風』。",
+    "key": "尾形光琳"
+   },
+   {
+    "year": "17世紀末",
+    "text": "町の人々のくらしをえがいた絵を、たくさんの人に楽しんでもらいたい。だれにたのめばよいかのう？",
+    "q": "天満屋にどう助言する？",
+    "choices": [
+     {
+      "t": "菱川師宣",
+      "ok": true
+     },
+     {
+      "t": "尾形光琳",
+      "then": "光琳にたのむと…できあがったのは、豪華な屏風絵。町の人には手が出ない…。",
+      "note": "尾形光琳は装飾画（屏風絵）の画家。"
+     },
+     {
+      "t": "狩野探幽",
+      "then": "探幽をたずねると…『それは江戸のはじめのころの絵師や。狩野派はもう元気がないで』…。",
+      "note": "狩野探幽は江戸初期の絵師。元禄時代には狩野派は衰えたよ。"
+     }
+    ],
+    "why": {
+     "q": "天満屋「師宣の『見返り美人図』は、どうやってかいた絵かのう？」",
+     "choices": [
+      {
+       "t": "筆でじかにかいた、肉筆画",
+       "ok": true
+      },
+      {
+       "t": "多色刷りの版画の、錦絵",
+       "back": "天満屋「錦絵は、もっとあとに発明されたものではないか？」",
+       "note": "錦絵は18世紀半ばに鈴木春信が始めた。"
+      },
+      {
+       "t": "西洋の技法の、銅版画",
+       "back": "天満屋「銅版画は、ずっとあとに司馬江漢が成功させたものじゃろう？」",
+       "note": "銅版画は司馬江漢（化政のころ）。"
+      }
+     ]
+    },
+    "exp": "菱川師宣は、庶民のくらしを題材とする風俗画を版画を用いて描き、浮世絵のもとを開いた。代表作『見返り美人図』は肉筆画だよ。",
+    "key": "菱川師宣『見返り美人図』"
+   },
+   {
+    "year": "17世紀末",
+    "text": "着物に、これまでにない華やかな模様をそめたい。だれにたのめばよいかのう？",
+    "q": "天満屋にどう助言する？",
+    "choices": [
+     {
+      "t": "宮崎友禅",
+      "ok": true
+     },
+     {
+      "t": "宮崎安貞",
+      "then": "宮崎安貞にたのむと…『わたしは農学者で、着物のことはさっぱりで…』…。",
+      "note": "宮崎安貞は『農業全書』を書いた人。"
+     },
+     {
+      "t": "俵屋宗達",
+      "then": "宗達をさがしたけれど…宗達は江戸のはじめの絵師。もう昔の人だった…。",
+      "note": "俵屋宗達は装飾画の絵師。"
+     }
+    ],
+    "why": {
+     "q": "天満屋「友禅が生み出した染め物の名は？」",
+     "choices": [
+      {
+       "t": "友禅染",
+       "ok": true
+      },
+      {
+       "t": "西陣織",
+       "back": "天満屋「西陣織は、京都の絹織物じゃろう？」",
+       "note": "西陣織は絹織物。"
+      },
+      {
+       "t": "輪島塗",
+       "back": "天満屋「輪島塗は、漆器のことではないか？」",
+       "note": "輪島塗は漆器。"
+      }
+     ]
+    },
+    "exp": "染色の世界では、宮崎友禅が出て友禅染を案出した。宮崎友禅（友禅染）と宮崎安貞（農業全書）を取りちがえないようにね。",
+    "key": "宮崎友禅・友禅染"
+   }
+  ]
+ },
+ {
+  "no": "第5章",
+  "title": "享保の改革",
+  "years": "1716〜1745年",
+  "color": "var(--c1)",
+  "leader": {
+   "face": "🎌",
+   "name": "徳川吉宗",
+   "role": "8代将軍（紀伊藩から迎えられた『米将軍』）"
+  },
+  "intro": "6代・7代の将軍が短命で、幕府の財政もはたん寸前…。そこで紀伊藩から迎えられ、8代将軍になったのが徳川吉宗。『家康公の時代を理想とし、財政を立て直すぞ！』。あなたは吉宗の相談役だ。",
+  "keywords": [
+   "徳川吉宗（8代将軍・紀伊藩・米将軍）",
+   "質素・倹約、武芸の奨励",
+   "上げ米の制（1万石につき100石・江戸在府半年）",
+   "新田開発・定免法",
+   "足高の制",
+   "公事方御定書（1742年）",
+   "目安箱（1721年）",
+   "大岡忠相（町奉行）・小石川養生所・町火消",
+   "享保の大ききん（1732年）",
+   "青木昆陽・さつまいも",
+   "洋書の輸入をゆるめる → 蘭学"
+  ],
+  "scenes": [
+   {
+    "year": "1716年〜",
+    "text": "武士たちのくらしがぜいたくになり、気持ちもたるんでおる。どうすればよい？",
+    "q": "吉宗にどう助言する？",
+    "choices": [
+     {
+      "t": "質素・倹約をすすめ、武芸をはげませる",
+      "ok": true
+     },
+     {
+      "t": "株仲間をつくらせ、商売をさかんにする",
+      "then": "吉宗『商売をさかんにせよ』…町はにぎわったけれど、武士たちはますますぜいたくに。たるんだ気持ちはそのまま…。",
+      "note": "株仲間をすすめたのは田沼意次。"
+     },
+     {
+      "t": "学問所で、朱子学以外を禁止する",
+      "then": "吉宗『朱子学以外を禁じよ』…学問の話ばかりで、武士のぜいたくなくらしは変わらない…。",
+      "note": "朱子学以外を禁じたのは寛政の改革（松平定信）。"
+     }
+    ],
+    "why": {
+     "q": "吉宗「この改革で、わしは何を理想とすればよいかのう？」",
+     "choices": [
+      {
+       "t": "初代・家康公の時代",
+       "ok": true
+      },
+      {
+       "t": "老中・田沼意次の政治",
+       "back": "吉宗「田沼？それはだれじゃ？」",
+       "note": "田沼意次は吉宗よりあとの時代の人。"
+      },
+      {
+       "t": "5代・綱吉公のはでな時代",
+       "back": "吉宗「はでな時代を手本にしては、ぜいたくが直らぬではないか」",
+       "note": "吉宗は家康の時代を理想とした。"
+      }
+     ]
+    },
+    "exp": "紀伊藩から迎えられた8代将軍徳川吉宗は、家康の時代を理想とし、質素と倹約をすすめ、武芸を奨励して、幕府の財政回復をめざしたよ。",
+    "key": "質素・倹約"
+   },
+   {
+    "year": "1716年〜",
+    "text": "幕府の蔵に米が足りぬ。大名たちに少し助けてもらいたいのだが、ただ『よこせ』では不満が出よう。何か良い手はないか？",
+    "q": "吉宗にどう助言する？",
+    "choices": [
+     {
+      "t": "1万石につき米100石を出させ、江戸にいる期間を半年にする",
+      "ok": true
+     },
+     {
+      "t": "1万石につき米50石を、それぞれの領地でたくわえさせる",
+      "then": "吉宗『領地で米をたくわえさせよう』…数年後、各地の蔵は米でいっぱい。でも幕府の蔵は空っぽのまま…！",
+      "note": "それは寛政の改革の『囲米』。"
+     },
+     {
+      "t": "参勤交代をやめさせて、かわりに年貢米をすべて出させる",
+      "then": "吉宗『参勤交代をやめてしまえ！』…江戸に来なくなった大名たちは、だんだん幕府の言うことを聞かなくなってきた…。",
+      "note": "参勤交代はなくなっていない。『半年にへらした』だけ。"
+     }
+    ],
+    "why": {
+     "q": "吉宗「よし。この策を何と名づける？（漢字で書こう）」",
+     "choices": [
+      {
+       "t": "上げ米の制",
+       "ok": true
+      },
+      {
+       "t": "囲米",
+       "back": "吉宗「囲米？米をたくわえさせる策のことか？それとはちがうぞ」",
+       "note": "囲米は寛政の改革（松平定信）。"
+      },
+      {
+       "t": "定免法",
+       "back": "吉宗「定免法は、年貢のとり方のことじゃろう？」",
+       "note": "定免法は年貢のとり方。"
+      },
+      {
+       "t": "足高の制",
+       "back": "吉宗「足高の制は、役人の登用のしくみじゃろう？」",
+       "note": "足高の制は有能な役人を登用するしくみ。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "上げ米の制",
+       "上げ米",
+       "上米の制",
+       "上米"
+      ],
+      "kana": [
+       "あげまいのせい",
+       "あげまい"
+      ]
+     }
+    },
+    "exp": "大名に1万石につき米100石を差し出させ（上げ米の制）、かわりに参勤交代での江戸滞在期間を1年から半年にへらしたよ。",
+    "key": "上げ米の制"
+   },
+   {
+    "year": "1716年〜",
+    "text": "幕府の収入の中心は年貢じゃ。年貢をもっと増やすには、どうすればよい？",
+    "q": "吉宗にどう助言する？",
+    "choices": [
+     {
+      "t": "新田開発をすすめ、年貢の率を上げる",
+      "ok": true
+     },
+     {
+      "t": "年貢の率を下げて、民の負担を軽くする",
+      "then": "吉宗『年貢を減らそう』…民は喜んだけれど、幕府の収入はさらに減り、財政はますます苦しく…。",
+      "note": "吉宗は減税していない！年貢の率は『引き上げた』んだ。テストでよくねらわれるよ。"
+     },
+     {
+      "t": "株仲間をつくらせ、商人から税をとる",
+      "then": "吉宗『商人から税をとるか…』…お金は少し入ったけれど、肝心の年貢米はちっとも増えない…。",
+      "note": "それは田沼意次の政治。"
+     }
+    ],
+    "why": {
+     "q": "吉宗「豊作でも不作でも関係なく、一定の年貢をとるやり方を何という？（漢字3字）」",
+     "choices": [
+      {
+       "t": "定免法",
+       "ok": true
+      },
+      {
+       "t": "検見法",
+       "back": "吉宗「検見法は、その年のとれ高を見て年貢を決めるやり方じゃ。その逆じゃぞ」",
+       "note": "豊作・不作に関係なく一定の年貢をとるのが定免法。"
+      },
+      {
+       "t": "上げ米",
+       "back": "吉宗「上げ米は、大名から米を出させる策じゃろう？」",
+       "note": "豊作・不作に関係なく一定の年貢をとるのが定免法。"
+      },
+      {
+       "t": "足高の制",
+       "back": "吉宗「足高の制は、役人の登用のしくみじゃろう？」",
+       "note": "豊作・不作に関係なく一定の年貢をとるのが定免法。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "定免法"
+      ],
+      "kana": [
+       "じょうめんほう"
+      ]
+     }
+    },
+    "exp": "吉宗は新田開発をすすめ、定免法（豊作や不作に関係なく一定の年貢を取り立てる）で年貢収入を増やした。米の値段の調整にも気を配り『米将軍』とよばれたよ。",
+    "key": "新田開発・定免法"
+   },
+   {
+    "year": "1716年〜",
+    "text": "家柄は低いが、仕事のできる者を高い役につけたい。だが家の禄高（給料）が足りぬと、高い役にはつけられぬ…。",
+    "q": "吉宗にどう助言する？",
+    "choices": [
+     {
+      "t": "その役についている間だけ、足りない分を足してやる",
+      "ok": true
+     },
+     {
+      "t": "家柄の高い者だけを、高い役につけるようにする",
+      "then": "吉宗『家柄の高い者だけにしよう』…ところが仕事のできない者ばかりが高い役につき、政治はちっとも良くならない…。",
+      "note": "吉宗は有能な役人を登用しようとしたんだ。"
+     },
+     {
+      "t": "仕事のできる者を、すぐに大名に取り立ててやる",
+      "then": "吉宗『大名にしてやれ！』…大名がどんどん増えて、幕府の財政はますます苦しく…。",
+      "note": "在職中だけ禄高を足すのがポイント。"
+     }
+    ],
+    "why": {
+     "q": "吉宗「よし。このしくみを何と名づける？（漢字で書こう）」",
+     "choices": [
+      {
+       "t": "足高の制",
+       "ok": true
+      },
+      {
+       "t": "上げ米の制",
+       "back": "吉宗「上げ米は、大名から米を出させる策じゃろう？」",
+       "note": "有能な役人を登用するしくみは足高の制。"
+      },
+      {
+       "t": "定免法",
+       "back": "吉宗「定免法は、年貢のとり方じゃろう？」",
+       "note": "有能な役人を登用するしくみは足高の制。"
+      },
+      {
+       "t": "囲米",
+       "back": "吉宗「囲米は、米をたくわえさせる策じゃろう？」",
+       "note": "有能な役人を登用するしくみは足高の制。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "足高の制",
+       "足高"
+      ],
+      "kana": [
+       "たしだかのせい",
+       "たしだか"
+      ]
+     }
+    },
+    "exp": "足高の制で、家柄が低くても有能な人を役人に登用した。大岡忠相もこうして活躍した一人だよ。",
+    "key": "足高の制"
+   },
+   {
+    "year": "1721年",
+    "text": "町人や百姓が何に困っているのか、直接知りたいのう。",
+    "q": "吉宗にどう助言する？",
+    "choices": [
+     {
+      "t": "評定所の前に投書箱を置き、意見を集める",
+      "ok": true
+     },
+     {
+      "t": "寺子屋の子どもたちに、意見を書かせる",
+      "then": "吉宗『寺子屋で意見を書かせよう』…集まったのは、子どもたちの習字の練習ばかり。『いろはにほへと』…。",
+      "note": "寺子屋は庶民の子に読み・書き・そろばんを教えたところ。"
+     },
+     {
+      "t": "町人を、老中や奉行に取り立てる",
+      "then": "吉宗『町人を老中にせよ！』…大名たちが『身分のちがう者と並べるか！』と大反発…。",
+      "note": "老中は大名がなる役職。"
+     }
+    ],
+    "why": {
+     "q": "吉宗「その投書箱を、何とよぶことにしようかのう？（漢字3字）」",
+     "choices": [
+      {
+       "t": "目安箱",
+       "ok": true
+      },
+      {
+       "t": "高札",
+       "back": "吉宗「高札は、幕府の決まりを書いて立てる札じゃろう？」",
+       "note": "投書箱は目安箱。"
+      },
+      {
+       "t": "評定所",
+       "back": "吉宗「評定所は、箱を置く場所のほうじゃろう？」",
+       "note": "投書箱は目安箱。"
+      },
+      {
+       "t": "寺子屋",
+       "back": "吉宗「寺子屋は、子どもが学ぶところじゃろう？」",
+       "note": "投書箱は目安箱。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "目安箱"
+      ],
+      "kana": [
+       "めやすばこ"
+      ]
+     }
+    },
+    "exp": "1721年、吉宗は江戸城辰ノ口の評定所前に投書箱（目安箱）を月3回設置し、庶民の意見を取り入れようとしたよ。",
+    "key": "目安箱（1721年）"
+   },
+   {
+    "year": "1720年代",
+    "text": "目安箱に『貧しい病人をみてくれる所がほしい』という投書が来た。江戸の町のことは大岡忠相にまかせたいが、忠相はどの役につけておけばよいか？",
+    "q": "吉宗にどう助言する？",
+    "choices": [
+     {
+      "t": "江戸の町を治める、町奉行",
+      "ok": true
+     },
+     {
+      "t": "長崎の貿易を見はる、長崎奉行",
+      "then": "吉宗『忠相を長崎奉行に』…忠相は遠い長崎へ。江戸の病人の話は、だれも進めてくれない…。",
+      "note": "大岡忠相は町奉行（名奉行・大岡越前）。"
+     },
+     {
+      "t": "大名を見はる、大目付",
+      "then": "吉宗『忠相を大目付に』…忠相は大名の見はりで手いっぱい。江戸の町のことは手つかず…。",
+      "note": "大岡忠相は町奉行。"
+     }
+    ],
+    "why": {
+     "q": "吉宗「忠相は、この投書を受けて何をつくるのがよいかのう？」",
+     "choices": [
+      {
+       "t": "無料の医療施設、小石川養生所",
+       "ok": true
+      },
+      {
+       "t": "幕府の学校、昌平坂学問所",
+       "back": "吉宗「学校では、病人は治らぬぞ」",
+       "note": "忠相がつくったのは小石川養生所（無料の医療施設）。"
+      },
+      {
+       "t": "子どもの学び場、寺子屋",
+       "back": "吉宗「寺子屋では、病人は治らぬぞ」",
+       "note": "忠相がつくったのは小石川養生所。"
+      }
+     ]
+    },
+    "exp": "吉宗の改革を支えたのが、町奉行に起用された大岡忠相（名奉行・大岡越前）。目安箱の投書から小石川養生所（無料の医療施設）を建て、『町火消し』を創設して『いろは四十七組』とし、江戸の防火と警備にあたらせたよ。",
+    "key": "大岡忠相（町奉行）・小石川養生所"
+   },
+   {
+    "year": "1742年",
+    "text": "裁判の判決が、役人によってバラバラじゃ。裁判の基準になる法律をつくらせた。その法律の名は何じゃったかのう？（漢字で書こう）",
+    "q": "吉宗に答える",
+    "choices": [
+     {
+      "t": "公事方御定書",
+      "ok": true
+     },
+     {
+      "t": "公家方御定書",
+      "then": "吉宗『公家方御定書とな？』…『公家』は朝廷につかえる人のこと。裁判の法律とは関係ない…。",
+      "note": "『公家』ではなく『公事（くじ）』！公事＝裁判のこと。漢字のまちがいに注意！"
+     },
+     {
+      "t": "武家諸法度",
+      "then": "吉宗『武家諸法度か』…ところが武家諸法度は大名を取りしまる決まり。町人のけんかの裁き方は書いていない…。",
+      "note": "武家諸法度は大名を取りしまる法律。"
+     },
+     {
+      "t": "禁中並公家諸法度",
+      "then": "吉宗『禁中並公家諸法度か』…それは天皇や公家に対する決まり。裁判の基準ではない…。",
+      "note": "禁中並公家諸法度は天皇・公家に対する決まり。"
+     }
+    ],
+    "why": {
+     "q": "吉宗「この法律は、何のためのものじゃ？」",
+     "choices": [
+      {
+       "t": "裁判の基準とするため",
+       "ok": true
+      },
+      {
+       "t": "大名を取りしまるため",
+       "back": "吉宗「それは武家諸法度じゃろう？」",
+       "note": "武家諸法度は大名を取りしまる法律。"
+      },
+      {
+       "t": "朝廷や公家を取りしまるため",
+       "back": "吉宗「それは禁中並公家諸法度じゃろう？」",
+       "note": "禁中並公家諸法度は天皇や公家に対する決まり。"
+      }
+     ]
+    },
+    "exp": "1742年、裁判の基準になる法律『公事方御定書』が完成したよ。『公事（くじ）』は裁判のこと。『公家』と書かないように！",
+    "key": "公事方御定書（1742年）",
+    "in1": {
+     "ans": [
+      "公事方御定書"
+     ],
+     "kana": [
+      "くじかたおさだめがき"
+     ]
+    }
+   },
+   {
+    "year": "1732年〜",
+    "text": "享保の大ききんが起きてしまった…。荒れた土地でも育ち、ききんのときの食べ物になる作物を研究させたい。だれに命じればよい？（名前を書こう）",
+    "q": "吉宗にどう助言する？",
+    "choices": [
+     {
+      "t": "青木昆陽",
+      "ok": true
+     },
+     {
+      "t": "杉田玄白",
+      "then": "吉宗『杉田玄白とやらを呼べ』…やって来たのは、まだ赤ちゃんの玄白（1733年生まれ）…。",
+      "note": "杉田玄白は『解体新書』の医者。もう少しあとの人。"
+     },
+     {
+      "t": "伊能忠敬",
+      "then": "吉宗『伊能忠敬に研究させよ』…ところが忠敬は、まだ生まれてもいない（1745年生まれ）…。",
+      "note": "伊能忠敬は日本地図をつくった人。もっとあとの人。"
+     },
+     {
+      "t": "宮崎安貞",
+      "then": "吉宗『宮崎安貞に研究させよ』…安貞は『農業全書』を書いた人。しかし、もう亡くなっていた…。",
+      "note": "宮崎安貞は『農業全書』の人。"
+     }
+    ],
+    "why": {
+     "q": "吉宗「昆陽には、何を研究させるのがよい？」",
+     "choices": [
+      {
+       "t": "さつまいもの栽培",
+       "ok": true
+      },
+      {
+       "t": "じゃがいもの栽培",
+       "back": "吉宗「じゃがいも？それはずっとあとに、高野長英がすすめたと聞くが…」",
+       "note": "昆陽が研究したのはさつまいも（かんしょ）。"
+      },
+      {
+       "t": "西洋の医学の研究",
+       "back": "吉宗「医学では、腹はふくれぬぞ」",
+       "note": "西洋の医学は杉田玄白たち。"
+      }
+     ]
+    },
+    "exp": "1732年、享保の大ききんがおこった。吉宗はききん対策として、蘭学者の青木昆陽にさつまいもの研究を命じた（昆陽は『甘藷先生』とよばれた）。こうして改革はある程度の成果をおさめ、幕府の財政は一時的に立ち直ったよ。",
+    "key": "享保の大ききん・青木昆陽",
+    "in1": {
+     "ans": [
+      "青木昆陽"
+     ],
+     "kana": [
+      "あおきこんよう"
+     ]
+    }
+   },
+   {
+    "year": "1720年ごろ",
+    "text": "新しい産業を開くため、ヨーロッパの進んだ知識を取り入れたい。だが、キリスト教が広まるのは困る…。",
+    "q": "吉宗にどう助言する？",
+    "choices": [
+     {
+      "t": "キリスト教に関係ない洋書だけ許す",
+      "ok": true
+     },
+     {
+      "t": "キリスト教の本もふくめて全部許す",
+      "then": "吉宗『すべての洋書を許す！』…キリスト教の本まで入ってきて、幕府の役人たちは真っ青に…。",
+      "note": "キリスト教の禁止は続いていたよ。"
+     },
+     {
+      "t": "洋書は一冊残らず輸入を禁止する",
+      "then": "吉宗『洋書は全部禁止じゃ』…ヨーロッパの進んだ知識は入ってこず、産業はなかなか発展しない…。",
+      "note": "逆。輸入を『許した』のがポイント。"
+     }
+    ],
+    "why": {
+     "q": "吉宗「そうすると、この先どうなると思う？」",
+     "choices": [
+      {
+       "t": "ヨーロッパの学問『蘭学』がさかんになる",
+       "ok": true
+      },
+      {
+       "t": "日本の古典の学問『国学』がさかんになる",
+       "back": "吉宗「洋書を読んで、なぜ日本の古典の研究になるのじゃ？」",
+       "note": "国学は『古事記』や『万葉集』などを研究する学問。"
+      },
+      {
+       "t": "キリスト教が、全国に広まってしまう",
+       "back": "吉宗「キリスト教に関係のない本だけを許すのじゃぞ？」",
+       "note": "キリスト教の本は許していないよ。"
+      }
+     ]
+    },
+    "exp": "吉宗はキリスト教以外の洋書の輸入を許し、青木昆陽らを長崎につかわしてオランダ語を学ばせた。これが蘭学（洋学）がさかんになるきっかけになったよ。",
+    "key": "洋書の輸入を許す → 蘭学"
+   }
+  ]
+ },
+ {
+  "no": "第6章",
+  "title": "田沼意次の政治",
+  "years": "18世紀後半",
+  "color": "var(--c2)",
+  "leader": {
+   "face": "💰",
+   "name": "田沼意次",
+   "role": "老中（10代将軍家治のとき）"
+  },
+  "intro": "次にあなたが現れたのは、10代将軍家治のもとで実権をにぎる老中・田沼意次のそば。『もはや農民の年貢だけでは、幕府のお金はまかないきれぬ！』と考えている。",
+  "keywords": [
+   "田沼意次（10代家治のときの老中）",
+   "株仲間の結成をすすめる（特権のかわりに税）",
+   "長崎貿易の拡大・俵物（干しアワビ・フカヒレ）",
+   "印旛沼の干拓",
+   "ワイロ政治",
+   "解体新書（1774年）・平賀源内",
+   "天明の大ききん（1782年）・浅間山の大噴火（1783年）",
+   "百姓一揆（農村）・打ちこわし（都市）",
+   "田沼の失脚"
+  ],
+  "scenes": [
+   {
+    "year": "1772年〜",
+    "text": "もはや農民の年貢だけでは、幕府のお金はまかないきれぬ。商人のもうけを幕府の収入にできぬものか。",
+    "q": "田沼にどう助言する？",
+    "choices": [
+     {
+      "t": "商工業者に同業者の組合をつくらせ、特権を与える",
+      "ok": true
+     },
+     {
+      "t": "商工業者の同業者の組合を、すべて解散させる",
+      "then": "田沼『組合を解散させよう』…商人たちは大混乱。税もとれなくなり、幕府の収入はむしろ減ってしまった…。",
+      "note": "解散させたのは天保の改革の水野忠邦。田沼とは正反対！"
+     },
+     {
+      "t": "大名に1万石につき100石の米を納めさせる",
+      "then": "田沼『上げ米をやるか』…大名からは不満の声。しかも、もうかっている商人の力はまったく使えていない…。",
+      "note": "それは吉宗の『上げ米の制』。"
+     }
+    ],
+    "why": {
+     "q": "田沼「この、商工業者の同業者の組合を何という？（漢字3字）」",
+     "choices": [
+      {
+       "t": "株仲間",
+       "ok": true
+      },
+      {
+       "t": "蔵屋敷",
+       "back": "田沼「蔵屋敷は、大名が年貢米を売る建物じゃろう？」",
+       "note": "商工業者の同業者の組合は株仲間。"
+      },
+      {
+       "t": "両替商",
+       "back": "田沼「両替商は、お金をかえる商人じゃろう？」",
+       "note": "商工業者の同業者の組合は株仲間。"
+      },
+      {
+       "t": "蔵元",
+       "back": "田沼「蔵元は、米を売りさばく商人じゃろう？」",
+       "note": "商工業者の同業者の組合は株仲間。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "株仲間"
+      ],
+      "kana": [
+       "かぶなかま"
+      ]
+     }
+    },
+    "exp": "老中田沼意次は、商工業者に株仲間（同業者の組合）をつくることをすすめ、商売を独占させる特権を与えるかわりに税を取り立て、商人の力を利用した財政の再建をめざしたよ。",
+    "key": "株仲間の結成をすすめる"
+   },
+   {
+    "year": "1770年代",
+    "text": "長崎での貿易で、幕府をもうけさせたい。中国（清）に何を売ればよいかのう？",
+    "q": "田沼にどう助言する？",
+    "choices": [
+     {
+      "t": "干しアワビやフカヒレ",
+      "ok": true
+     },
+     {
+      "t": "日本でとれた金や銀",
+      "then": "田沼『金銀を売れ！』…ところが日本の金銀はどんどん外国へ流れ出て、幕府の手もとから消えていく…。",
+      "note": "田沼は海産物を輸出して、反対に金銀を手に入れようとしたんだ。"
+     },
+     {
+      "t": "中国から買った生糸",
+      "then": "田沼『生糸を売れ！』…ところが生糸は、もともと中国から買っている品。中国に売れるはずがない…。",
+      "note": "生糸は中国からの輸入品。"
+     }
+    ],
+    "why": {
+     "q": "田沼「たわらにつめて輸出する、これらの海産物を何という？（漢字2字）」",
+     "choices": [
+      {
+       "t": "俵物",
+       "ok": true
+      },
+      {
+       "t": "干鰯",
+       "back": "田沼「干鰯は、いわしを干した肥料じゃろう？」",
+       "note": "たわらにつめた海産物は俵物（たわらもの）。"
+      },
+      {
+       "t": "唐物",
+       "back": "田沼「唐物は、中国などから来た輸入品のことじゃろう？」",
+       "note": "たわらにつめた海産物は俵物（たわらもの）。"
+      },
+      {
+       "t": "蔵物",
+       "back": "田沼「蔵物は、蔵屋敷に送られた年貢米などのことじゃろう？」",
+       "note": "たわらにつめた海産物は俵物（たわらもの）。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "俵物"
+      ],
+      "kana": [
+       "たわらもの"
+      ]
+     }
+    },
+    "exp": "田沼は長崎貿易を積極的に行い、中国向けに干しアワビ・干しナマコ・フカヒレなどの海産物（俵物）の輸出をすすめ、貿易でもうけようとしたよ。",
+    "key": "長崎貿易・俵物"
+   },
+   {
+    "year": "1780年代",
+    "text": "米をもっととれるよう、新田を開きたい。利根川と江戸湾を結ぶ水路づくりも計画しておる。どうすればよいかのう？",
+    "q": "田沼にどう助言する？",
+    "choices": [
+     {
+      "t": "沼の水をぬいて干拓し、新田にする",
+      "ok": true
+     },
+     {
+      "t": "山を切りくずして、大きな港をつくる",
+      "then": "田沼『山をくずして港を！』…大工事のわりに、田んぼはちっとも増えない…。",
+      "note": "田沼は沼を干拓して新田を開こうとしたんだ。"
+     },
+     {
+      "t": "大名の領地を取り上げ、幕府の田にする",
+      "then": "田沼『大名の領地を取り上げよ！』…大名たちが大反発。これは、のちの水野忠邦の上知令に似たやり方…。",
+      "note": "領地を取り上げようとしたのは水野忠邦（上知令）。"
+     }
+    ],
+    "why": {
+     "q": "田沼「干拓しようとした、下総（千葉県）の沼の名は？（漢字3字）」",
+     "choices": [
+      {
+       "t": "印旛沼",
+       "ok": true
+      },
+      {
+       "t": "琵琶湖",
+       "back": "田沼「琵琶湖は近江（滋賀県）の湖じゃろう？」",
+       "note": "田沼が干拓しようとしたのは印旛沼。"
+      },
+      {
+       "t": "諏訪湖",
+       "back": "田沼「諏訪湖は信濃（長野県）の湖じゃろう？」",
+       "note": "田沼が干拓しようとしたのは印旛沼。"
+      },
+      {
+       "t": "霞ヶ浦",
+       "back": "田沼「霞ヶ浦は常陸（茨城県）の湖じゃろう？」",
+       "note": "田沼が干拓しようとしたのは印旛沼。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "印旛沼",
+       "印旛"
+      ],
+      "kana": [
+       "いんばぬま",
+       "いんば"
+      ]
+     }
+    },
+    "exp": "田沼意次は干拓や新田開発にも力を入れ、利根川と江戸湾を結ぶ水路づくりを計画し、その間に位置する印旛沼を干拓しようとしたよ。",
+    "key": "印旛沼の干拓"
+   },
+   {
+    "year": "1774年",
+    "who": {
+     "face": "🧑‍⚕️",
+     "name": "江戸の若い医者"
+    },
+    "text": "西洋の医学を学びたいんです！オランダ語の解剖書を翻訳した先生がいると聞きました。だれに弟子入りすればいいでしょう？",
+    "q": "若い医者にどう助言する？",
+    "choices": [
+     {
+      "t": "杉田玄白",
+      "ok": true
+     },
+     {
+      "t": "本居宣長",
+      "then": "伊勢の松阪まで訪ねていくと…宣長さん『わたしが研究しているのは古事記でしてな。オランダ語はさっぱり…』",
+      "note": "本居宣長は『古事記伝』の国学者。"
+     },
+     {
+      "t": "シーボルト",
+      "then": "長崎まで行ってみたけれど…シーボルトという人は、まだ日本に来ていない（来日は50年ほどあと）…。",
+      "note": "シーボルトは鳴滝塾を開いたドイツ人医師。"
+     }
+    ],
+    "why": {
+     "q": "若い医者「玄白先生たちが出版した本の名は？（漢字4字）」",
+     "choices": [
+      {
+       "t": "解体新書",
+       "ok": true
+      },
+      {
+       "t": "古事記伝",
+       "back": "若い医者「それって国学の本居宣長先生の本では？」",
+       "note": "『古事記伝』は本居宣長。"
+      },
+      {
+       "t": "農業全書",
+       "back": "若い医者「それは宮崎安貞の農業の本では？」",
+       "note": "『農業全書』は宮崎安貞。"
+      },
+      {
+       "t": "蘭学事始",
+       "back": "若い医者「それは、あとで玄白先生が苦労話を書いた本では？」",
+       "note": "翻訳して出版したのは『解体新書』。苦労話が『蘭学事始』。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "解体新書"
+      ],
+      "kana": [
+       "かいたいしんしょ"
+      ]
+     }
+    },
+    "exp": "前野良沢・杉田玄白らが『ターヘル・アナトミア』を翻訳し、1774年（田沼の時代）に『解体新書』として刊行した。その苦心の様子は杉田玄白の『蘭学事始』にくわしく書いてあるよ。",
+    "key": "解体新書（1774年）"
+   },
+   {
+    "year": "1782〜1787年",
+    "who": {
+     "face": "👮",
+     "name": "江戸の町奉行"
+    },
+    "text": "たいへんだ！米を買い占めた大商人の店や家が、町の貧しい人々に集団でこわされた。上様に報告せねばならん。これは何と言えばよい？（5字で書こう）",
+    "q": "町奉行に答える",
+    "choices": [
+     {
+      "t": "打ちこわし",
+      "ok": true
+     },
+     {
+      "t": "百姓一揆",
+      "then": "『百姓一揆が起きました』と報告すると…上役『江戸の町中で百姓が？おそったのは町の者ではないのか？』…。",
+      "note": "百姓一揆は、農民が領主に年貢の軽減などを求めたもの。都市の貧しい人々が米屋などをおそうのは打ちこわし！"
+     },
+     {
+      "t": "土一揆",
+      "then": "『土一揆が起きました』と報告すると…上役『それは室町時代のことばじゃ』…。",
+      "note": "土一揆は室町時代のことば。"
+     },
+     {
+      "t": "国一揆",
+      "then": "『国一揆が起きました』と報告すると…上役『それも室町時代のことばじゃ』…。",
+      "note": "国一揆は室町時代のことば。"
+     }
+    ],
+    "why": {
+     "q": "町奉行「それにしても、なぜこんなことが起きたのじゃ？」",
+     "choices": [
+      {
+       "t": "冷害に、浅間山の大噴火が重なったから",
+       "ok": true
+      },
+      {
+       "t": "享保の大ききんで、米が足りなくなったから",
+       "back": "町奉行「享保のききんは、もう50年も前の話じゃぞ？」",
+       "note": "このときは天明の大ききん（1782年〜）。"
+      },
+      {
+       "t": "株仲間が解散させられ、商売が混乱したから",
+       "back": "町奉行「田沼さまは、むしろ株仲間をすすめておられるぞ」",
+       "note": "株仲間の解散は天保の改革。"
+      }
+     ]
+    },
+    "exp": "1782年ごろから天明の大ききんが続いた。1770年代からの悪天候や冷害に、1783年の浅間山の大噴火が重なった大凶作が原因。江戸では米を買い占めた大商人の店や家をこわす打ちこわしが起こったよ。",
+    "key": "天明の大ききん・打ちこわし",
+    "in1": {
+     "ans": [
+      "打ちこわし",
+      "打毀し",
+      "打ち毀し"
+     ],
+     "kana": [
+      "うちこわし"
+     ]
+    }
+   },
+   {
+    "year": "1780年代",
+    "who": {
+     "face": "🧑‍⚖️",
+     "name": "村をあずかる代官"
+    },
+    "text": "わしの村で、ききんに苦しむ農民たちが集団で、年貢を軽くせよ、代官をかえろと、領主にせまってきた。これは何と報告すればよい？（漢字4字）",
+    "q": "代官に答える",
+    "choices": [
+     {
+      "t": "百姓一揆",
+      "ok": true
+     },
+     {
+      "t": "打ちこわし",
+      "then": "『打ちこわしが起きました』と報告すると…上役『村の農民が領主にうったえたのじゃろう？町の米屋がおそわれたのではないぞ』…。",
+      "note": "打ちこわしは都市で起きたもの。農民が領主にせまるのは百姓一揆！"
+     },
+     {
+      "t": "一向一揆",
+      "then": "『一向一揆が起きました』と報告すると…上役『それは戦国時代の、一向宗の信者たちの一揆のことじゃ』…。",
+      "note": "一向一揆は戦国時代のことば。"
+     },
+     {
+      "t": "土一揆",
+      "then": "『土一揆が起きました』と報告すると…上役『それは室町時代のことばじゃ』…。",
+      "note": "土一揆は室町時代のことば。"
+     }
+    ],
+    "why": {
+     "q": "代官「百姓一揆と打ちこわしは、どうちがうのじゃ？」",
+     "choices": [
+      {
+       "t": "一揆は農村で領主に、打ちこわしは都市で米屋などに",
+       "ok": true
+      },
+      {
+       "t": "一揆は都市で米屋に、打ちこわしは農村で領主などに",
+       "back": "代官「逆ではないか？」",
+       "note": "農村＝百姓一揆、都市＝打ちこわし。"
+      },
+      {
+       "t": "どちらも同じことで、よび方がちがうだけ",
+       "back": "代官「同じなら、二つも名前はいらぬじゃろう？」",
+       "note": "農村＝百姓一揆、都市＝打ちこわし。"
+      }
+     ]
+    },
+    "exp": "大きなききんが起こると、生活に苦しむ農民は年貢の軽減や代官の交代などを求めて集団で領主に反抗した（百姓一揆）。都市でも米の値段が上がり、貧しい人々が高利貸しや米屋を集団でおそった（打ちこわし）。",
+    "key": "百姓一揆と打ちこわし",
+    "in1": {
+     "ans": [
+      "百姓一揆"
+     ],
+     "kana": [
+      "ひゃくしょういっき"
+     ]
+    }
+   },
+   {
+    "year": "1786年",
+    "text": "江戸で打ちこわしが続いておる…。わしの政治は、この先どうなると思う？",
+    "q": "田沼にどう説明する？",
+    "choices": [
+     {
+      "t": "政治が乱れたとされ、老中の職を失う",
+      "ok": true
+     },
+     {
+      "t": "将軍をゆずられ、大御所として続ける",
+      "then": "田沼『わしが大御所に！？』…と夢見たのもつかの間。そんなはずもなく…。",
+      "note": "大御所は将軍をゆずったあとの前将軍のこと。"
+     },
+     {
+      "t": "改革が成功し、幕府の財政が立ち直る",
+      "then": "田沼『そうか、うまくいくか！』…ところが打ちこわしはますます広がり…。",
+      "note": "打ちこわしが起こり、田沼はその職を失ったよ。"
+     }
+    ],
+    "why": {
+     "q": "田沼「わしの政治は、なぜ批判されたのじゃ？」",
+     "choices": [
+      {
+       "t": "ワイロが横行し、政治が乱れたから",
+       "ok": true
+      },
+      {
+       "t": "商人のもうけを、税にしなかったから",
+       "back": "田沼「いや、税はちゃんととっておったぞ」",
+       "note": "株仲間からは税をとっていた。批判されたのはワイロ政治。"
+      },
+      {
+       "t": "武士に、朱子学を学ばせなかったから",
+       "back": "田沼「朱子学？それは関係なかろう」",
+       "note": "批判されたのはワイロ政治。"
+      }
+     ]
+    },
+    "exp": "田沼の政治はワイロが横行したとして批判された。天明の大ききんや浅間山の大噴火も重なって打ちこわしが起こり、田沼は失脚した。次は松平定信の出番だ。",
+    "key": "ワイロ政治・田沼の失脚"
+   }
+  ]
+ },
+ {
+  "no": "第7章",
+  "title": "寛政の改革",
+  "years": "1787〜1793年",
+  "color": "var(--c3)",
+  "leader": {
+   "face": "📏",
+   "name": "松平定信",
+   "role": "老中（吉宗の孫・白河藩主／11代将軍家斉のとき）"
+  },
+  "intro": "ききんをきっかけに百姓一揆や暴動が多くおこり、田沼は失脚。そのあと老中となったのは、吉宗の孫で白河藩主の松平定信。『祖父吉宗公の政治を手本に、質素・倹約じゃ！』。あなたはその相談役になった。",
+  "keywords": [
+   "松平定信（吉宗の孫・白河藩主）",
+   "囲米（1万石につき50石）",
+   "旧里帰農令（農民を村へ帰す）",
+   "棄捐令（旗本・御家人の借金帳消し）",
+   "寛政異学の禁（朱子学を正学に）",
+   "林子平『海国兵談』を罰する・出版統制",
+   "きびしすぎて失敗",
+   "白河の清きに魚も…（狂歌）"
+  ],
+  "scenes": [
+   {
+    "year": "1787年〜",
+    "text": "天明の大ききんで多くの人が苦しんだ。二度と同じことをくり返してはならぬ。",
+    "q": "定信にどう助言する？",
+    "choices": [
+     {
+      "t": "大名に、1万石につき50石の米をたくわえさせる",
+      "ok": true
+     },
+     {
+      "t": "大名に、1万石につき100石の米を幕府へ納めさせる",
+      "then": "定信『上げ米をやるか』…幕府の蔵は満ちたけれど、各地には米が残らない。次のききんが来たら…。",
+      "note": "それは吉宗の『上げ米の制』（100石・幕府へ）。"
+     },
+     {
+      "t": "株仲間の結成をすすめ、商人から税をとる",
+      "then": "定信『商人から税をとるか』…お金は入ったけれど、ききんへの備えにはならない…。",
+      "note": "それは田沼意次の政治。"
+     }
+    ],
+    "why": {
+     "q": "定信「よし。この策を何と名づける？（漢字2字）」",
+     "choices": [
+      {
+       "t": "囲米",
+       "ok": true
+      },
+      {
+       "t": "上げ米",
+       "back": "定信「上げ米は、祖父吉宗公の策じゃ」",
+       "note": "上げ米は享保の改革。"
+      },
+      {
+       "t": "定免法",
+       "back": "定信「定免法は、年貢のとり方のことじゃろう？」",
+       "note": "定免法は享保の改革の年貢のとり方。"
+      },
+      {
+       "t": "棄捐令",
+       "back": "定信「棄捐令は、借金を帳消しにする命令じゃろう？」",
+       "note": "米をたくわえさせるのは囲米。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "囲米",
+       "囲い米"
+      ],
+      "kana": [
+       "かこいまい"
+      ]
+     }
+    },
+    "exp": "定信は、ききんに備えて大名に1万石につき50石の米をたくわえさせた（囲米）。『上げ米＝100石を幕府に納める（吉宗）』『囲米＝50石をたくわえる（定信）』と区別しよう！",
+    "key": "囲米（1万石につき50石）"
+   },
+   {
+    "year": "1790年",
+    "text": "江戸に流れこんだ農民が多く、村が荒れておる。どうすればよいかのう？",
+    "q": "定信にどう助言する？",
+    "choices": [
+     {
+      "t": "資金を与え、農民が村へ帰ることをすすめる",
+      "ok": true
+     },
+     {
+      "t": "農民の出稼ぎを禁じ、強制的に村に帰らせる",
+      "then": "定信『強制的に帰らせよ！』…農民たちは大反発。しかも、これは50年ほどあとの水野忠邦のやり方に近い…。",
+      "note": "強制的に帰らせたのは天保の改革（人返しの法）。"
+     },
+     {
+      "t": "農民をそのまま江戸に住まわせ、町人にする",
+      "then": "定信『江戸に住まわせよう』…村はますます荒れ、年貢はさらに減っていく…。",
+      "note": "定信は農民を村へ帰そうとしたんだ。"
+     }
+    ],
+    "why": {
+     "q": "定信「この命令を何と名づける？（漢字5字）」",
+     "choices": [
+      {
+       "t": "旧里帰農令",
+       "ok": true
+      },
+      {
+       "t": "人返しの法",
+       "back": "定信「人返し？それはずっとあとの話ではないか？」",
+       "note": "人返しの法は天保の改革（水野忠邦）。"
+      },
+      {
+       "t": "棄捐令",
+       "back": "定信「棄捐令は、借金を帳消しにする命令じゃろう？」",
+       "note": "農民を村へ帰すのは旧里帰農令。"
+      },
+      {
+       "t": "上知令",
+       "back": "定信「上知令？聞いたこともないぞ」",
+       "note": "農民を村へ帰すのは旧里帰農令。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "旧里帰農令"
+      ],
+      "kana": [
+       "きゅうりきのうれい"
+      ]
+     }
+    },
+    "exp": "定信は旧里帰農令で、江戸に出てきた農民を農村へ帰そうとした。『すすめた』のが寛政（旧里帰農令）、『強制した』のが天保（人返しの法）。",
+    "key": "旧里帰農令"
+   },
+   {
+    "year": "1789年",
+    "text": "旗本や御家人（将軍の家来）が、札差からの借金で首が回らぬらしい…。",
+    "q": "定信にどう助言する？",
+    "choices": [
+     {
+      "t": "札差からの借金を、帳消しにさせる",
+      "ok": true
+     },
+     {
+      "t": "旗本や御家人の給料を、倍にする",
+      "then": "定信『給料を倍に！』…ところが幕府にそんなお金はない。財政はますます苦しく…。",
+      "note": "定信は借金を帳消しにさせたんだ。"
+     },
+     {
+      "t": "旗本や御家人に、商売を始めさせる",
+      "then": "定信『武士に商売をさせよ』…でも慣れない商売はうまくいかず、借金はかえって増えてしまった…。",
+      "note": "定信は借金を帳消しにさせたんだ。"
+     }
+    ],
+    "why": {
+     "q": "定信「この命令を何と名づける？（漢字3字）」",
+     "choices": [
+      {
+       "t": "棄捐令",
+       "ok": true
+      },
+      {
+       "t": "倹約令",
+       "back": "定信「倹約令は、ぜいたくを禁じる命令じゃろう？」",
+       "note": "借金帳消しは棄捐令。"
+      },
+      {
+       "t": "上知令",
+       "back": "定信「上知令？聞いたこともないぞ」",
+       "note": "借金帳消しは棄捐令。"
+      },
+      {
+       "t": "囲米",
+       "back": "定信「囲米は、米をたくわえさせる策じゃろう？」",
+       "note": "借金帳消しは棄捐令。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "棄捐令"
+      ],
+      "kana": [
+       "きえんれい"
+      ]
+     }
+    },
+    "exp": "定信は棄捐令で、旗本・御家人の借金を帳消しにさせた。お金を貸していた札差は大損をしたよ。",
+    "key": "棄捐令"
+   },
+   {
+    "year": "1790年",
+    "text": "武士の心をひきしめたい。幕府の学校では、どの学問を正しい学問（正学）とすべきかのう？（漢字3字）",
+    "q": "定信にどう助言する？",
+    "choices": [
+     {
+      "t": "朱子学",
+      "ok": true
+     },
+     {
+      "t": "蘭学",
+      "then": "定信『蘭学を正学とせよ』…武士たちはオランダ語の勉強ばかり。主君と家来の上下を重んじる考えは、どこへやら…。",
+      "note": "蘭学はオランダ語でヨーロッパの学問を研究するもの。"
+     },
+     {
+      "t": "国学",
+      "then": "定信『国学を正学とせよ』…古事記の研究に夢中になった武士たちが、幕府よりも天皇を大切に考えはじめて…。",
+      "note": "国学は日本の古典を研究する学問。"
+     },
+     {
+      "t": "陽明学",
+      "then": "定信『陽明学を正学とせよ』…陽明学は『知って行わねば意味がない』と考える学問。のちに大塩平八郎も学んだ。幕府の正学ではない…。",
+      "note": "幕府の正学は朱子学。"
+     }
+    ],
+    "why": {
+     "q": "定信「では、朱子学以外の講義を禁じたこの命令を何という？（『○○の禁』の○○を書こう）」",
+     "choices": [
+      {
+       "t": "寛政異学",
+       "ok": true
+      },
+      {
+       "t": "寛政正学",
+       "back": "定信「正学は朱子学のことじゃ。禁じたのは『異学』じゃろう？」",
+       "note": "朱子学以外＝異学を禁じたので寛政異学の禁。"
+      },
+      {
+       "t": "蛮社",
+       "back": "定信「蛮社の獄は、ずっとあとの蘭学者たちの事件じゃろう？」",
+       "note": "朱子学以外を禁じたのは寛政異学の禁。"
+      },
+      {
+       "t": "享保異学",
+       "back": "定信「享保？それは祖父吉宗公の時代じゃ」",
+       "note": "寛政の改革で出されたので寛政異学の禁。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "寛政異学",
+       "寛政異学の禁"
+      ],
+      "kana": [
+       "かんせいいがく",
+       "かんせいいがくのきん"
+      ]
+     }
+    },
+    "exp": "朱子学は主従関係・君臣関係など封建体制を維持するのに都合がよかった。定信は幕府の学校で朱子学を正学とし、それ以外の学問を禁じた（寛政異学の禁）。",
+    "key": "寛政異学の禁・朱子学",
+    "in1": {
+     "ans": [
+      "朱子学"
+     ],
+     "kana": [
+      "しゅしがく"
+     ]
+    }
+   },
+   {
+    "year": "1791年ごろ",
+    "text": "ロシアの南下にそなえ、海岸を守る必要があると説く『海国兵談』という本を書いた者がおるらしい。世の中をさわがせておる…。",
+    "q": "定信にどう助言する？",
+    "choices": [
+     {
+      "t": "世の中をさわがせたとして、罰する",
+      "ok": true
+     },
+     {
+      "t": "海の守りの責任者に、取り立てる",
+      "then": "定信『よし、取り立てよう！』…と言いかけたが、役人たちが猛反対。『世をさわがす本でございますぞ！』…。",
+      "note": "定信は、この人物を罰したよ。"
+     },
+     {
+      "t": "ほうびを与えて、本を全国に配る",
+      "then": "定信『全国に配れ！』…ところが『幕府の考えに反する本を配るのか』と大さわぎに…。",
+      "note": "定信はきびしい出版統制を行ったよ。"
+     }
+    ],
+    "why": {
+     "q": "定信「その者の名は何という？（名前を書こう）」",
+     "choices": [
+      {
+       "t": "林子平",
+       "ok": true
+      },
+      {
+       "t": "渡辺崋山",
+       "back": "定信「渡辺崋山？それは、もっとあとの人物ではないか？」",
+       "note": "渡辺崋山は蛮社の獄（1839年）で罰せられた人。"
+      },
+      {
+       "t": "高野長英",
+       "back": "定信「高野長英？聞いたこともないぞ」",
+       "note": "高野長英も蛮社の獄で罰せられた人。"
+      },
+      {
+       "t": "本居宣長",
+       "back": "定信「本居宣長は、古事記を研究しておる者じゃろう？」",
+       "note": "『海国兵談』は林子平。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "林子平"
+      ],
+      "kana": [
+       "はやししへい"
+      ]
+     }
+    },
+    "exp": "定信は、ロシアの南下に備え海岸を守る必要性を説いた『海国兵談』をあらわした林子平を罰し、きびしい出版統制を行った。",
+    "key": "林子平『海国兵談』"
+   },
+   {
+    "year": "1790年ごろ",
+    "text": "町でこんな歌がはやっておるそうだ。<br><b>「白河の 清きに魚の すみかねて もとの濁りの 田沼恋しき」</b><br>…何を言っておるのだ？",
+    "q": "定信にどう説明する？",
+    "choices": [
+     {
+      "t": "改革がきびしすぎる、と皮肉っています",
+      "ok": true
+     },
+     {
+      "t": "定信さまの改革をほめたたえています",
+      "then": "定信『そうか、わしの改革はほめられておるのか！』…上機嫌の定信は、改革をさらにきびしくした。町の不満は爆発寸前…。",
+      "note": "ほめているのではなく、皮肉っているんだ。"
+     },
+     {
+      "t": "田沼さまの政治を悪く言っています",
+      "then": "定信『そうか、やはり田沼は悪かったのじゃな！』…定信はさらにきびしい改革を進めた。人々はますます息がつまって…。",
+      "note": "批判されているのは定信の改革。"
+     }
+    ],
+    "why": {
+     "q": "定信「…なぜそう読めるのじゃ？」",
+     "choices": [
+      {
+       "t": "白河＝定信さま、にごり＝田沼さまだから",
+       "ok": true
+      },
+      {
+       "t": "白河＝田沼さま、にごり＝定信さまだから",
+       "back": "定信「田沼は『もとの濁り』のほうではないのか？」",
+       "note": "『白河』は白河藩主だった定信のこと。"
+      },
+      {
+       "t": "白河＝吉宗公、にごり＝田沼さまだから",
+       "back": "定信「祖父吉宗公は紀伊藩の出じゃぞ？」",
+       "note": "『白河』は白河藩主だった定信のこと。"
+      }
+     ]
+    },
+    "exp": "白河藩主だった定信の潔癖すぎる政治がきびしすぎて、魚（人々）がすみにくい。ワイロ政治といわれても田沼の時代が恋しい…と皮肉った狂歌。寛政の改革は約7年で、きびしすぎて失敗に終わったよ。",
+    "key": "寛政の改革を批判した狂歌"
+   }
+  ]
+ },
+ {
+  "no": "第8章",
+  "title": "化政文化",
+  "years": "18世紀末〜19世紀はじめ",
+  "color": "var(--c9)",
+  "leader": {
+   "face": "📚",
+   "name": "江戸の本屋の主人",
+   "role": "本や浮世絵を売り出す版元"
+  },
+  "intro": "11代将軍家斉のころの文化・文政時代。あなたは、ひともうけしたい江戸の本屋の主人から相談を受けた。何を売り出せば当たるかな？",
+  "keywords": [
+   "化政文化（11代家斉・江戸中心）",
+   "滝沢（曲亭）馬琴『南総里見八犬伝』（読本）",
+   "上田秋成『雨月物語』",
+   "十返舎一九『東海道中膝栗毛』・式亭三馬『浮世風呂』（滑稽本）",
+   "与謝蕪村・小林一茶",
+   "狂歌（大田南畝）・川柳（柄井川柳）",
+   "鶴屋南北『東海道四谷怪談』",
+   "鈴木春信（錦絵）",
+   "喜多川歌麿・東洲斎写楽・葛飾北斎・歌川広重",
+   "かわら版"
+  ],
+  "scenes": [
+   {
+    "year": "19世紀はじめ",
+    "text": "わしは京都でも本屋をしておるが、新しく大きな店を出すなら、いま町人の文化がいちばんにぎわっている町がいい。どこがいいかね？",
+    "q": "本屋の主人にどう助言する？",
+    "choices": [
+     {
+      "t": "江戸",
+      "ok": true
+     },
+     {
+      "t": "上方",
+      "then": "京都に大きな店を出した！…まずまず売れるけれど、流行の新しい読み物や浮世絵は、みんな江戸から届く…。",
+      "note": "上方中心なのは元禄文化。"
+     },
+     {
+      "t": "長崎",
+      "then": "長崎に店を出した！…オランダの品はあるけれど、町人の読み物のはやりの中心はここじゃない…。",
+      "note": "長崎は貿易の窓口だよ。"
+     }
+    ],
+    "why": {
+     "q": "主人「なぜ江戸なんだい？」",
+     "choices": [
+      {
+       "t": "文化の中心が上方から江戸に移ったから",
+       "ok": true
+      },
+      {
+       "t": "幕府が、上方の本を禁止したから",
+       "back": "主人「そんな話は聞いたことがないよ」",
+       "note": "文化の中心が上方から江戸に移ったんだ。"
+      },
+      {
+       "t": "江戸に、外国の本がたくさん届くから",
+       "back": "主人「外国の本は長崎に来るんじゃないかい？」",
+       "note": "文化の中心が上方から江戸に移ったんだ。"
+      }
+     ]
+    },
+    "exp": "19世紀に入って11代家斉の文化・文政時代になると、文化の中心は上方から江戸に移り、町人文化は爛熟の域に達した。これを化政文化という。元禄文化では豪商が文化の中心だったが、化政文化では中小商人や庶民が文化の担い手になったよ。",
+    "key": "化政文化（江戸中心）"
+   },
+   {
+    "year": "19世紀はじめ",
+    "text": "八人の剣士が活躍するような、長い冒険物語を出したい。だれに書いてもらうのがいいかね？",
+    "q": "本屋の主人にどう助言する？",
+    "choices": [
+     {
+      "t": "滝沢馬琴",
+      "ok": true
+     },
+     {
+      "t": "十返舎一九",
+      "then": "一九にたのむと…できあがったのは弥次さん喜多さんのドタバタ旅の話。大笑いはできるけど、剣士の冒険物語とはちがう…。",
+      "note": "十返舎一九は滑稽本の作者。"
+     },
+     {
+      "t": "井原西鶴",
+      "then": "西鶴にたのもうとしたら…『西鶴先生は100年以上前の上方の人だよ！』と笑われた…。",
+      "note": "井原西鶴は元禄文化の浮世草子作家。"
+     }
+    ],
+    "why": {
+     "q": "主人「馬琴さんの代表作といえば？」",
+     "choices": [
+      {
+       "t": "『南総里見八犬伝』",
+       "ok": true
+      },
+      {
+       "t": "『東海道中膝栗毛』",
+       "back": "主人「それは一九さんの滑稽本じゃないか」",
+       "note": "『東海道中膝栗毛』は十返舎一九。"
+      },
+      {
+       "t": "『日本永代蔵』",
+       "back": "主人「それは西鶴先生の浮世草子だよ」",
+       "note": "『日本永代蔵』は井原西鶴。"
+      }
+     ]
+    },
+    "exp": "読本では滝沢（曲亭）馬琴の『南総里見八犬伝』『椿説弓張月』、上田秋成の『雨月物語』が有名だよ。",
+    "key": "滝沢馬琴（読本）"
+   },
+   {
+    "year": "19世紀はじめ",
+    "text": "旅のとちゅうのドタバタを、おもしろおかしく書いた本を出したい。だれに書いてもらうのがいいかね？",
+    "q": "本屋の主人にどう助言する？",
+    "choices": [
+     {
+      "t": "十返舎一九",
+      "ok": true
+     },
+     {
+      "t": "滝沢馬琴",
+      "then": "馬琴にたのむと…できあがったのは、剣士たちが活躍する長い長い物語。笑える旅の話とはちがう…。",
+      "note": "滝沢馬琴は読本の作者。"
+     },
+     {
+      "t": "上田秋成",
+      "then": "秋成にたのむと…できあがったのは、ぞっとするふしぎな話の『雨月物語』。笑える話とはちがう…。",
+      "note": "上田秋成は読本『雨月物語』の作者。"
+     }
+    ],
+    "why": {
+     "q": "主人「一九さんの、どんな作品が人気なんだい？」",
+     "choices": [
+      {
+       "t": "『東海道中膝栗毛』",
+       "ok": true
+      },
+      {
+       "t": "『浮世風呂』",
+       "back": "主人「それは式亭三馬の滑稽本じゃないか」",
+       "note": "『浮世風呂』『浮世床』は式亭三馬。"
+      },
+      {
+       "t": "『雨月物語』",
+       "back": "主人「それは上田秋成の読本だよ」",
+       "note": "『雨月物語』は上田秋成。"
+      }
+     ]
+    },
+    "exp": "滑稽本では十返舎一九の『東海道中膝栗毛』、式亭三馬の『浮世風呂』『浮世床』が人気を集めたよ。",
+    "key": "十返舎一九（滑稽本）"
+   },
+   {
+    "year": "19世紀はじめ",
+    "text": "俳諧（俳句）の本も出したい。農村のくらしや、人の気持ちを強くうたった句がいいね。だれの句集がいいかね？",
+    "q": "本屋の主人にどう助言する？",
+    "choices": [
+     {
+      "t": "小林一茶",
+      "ok": true
+     },
+     {
+      "t": "与謝蕪村",
+      "then": "蕪村の句集を出した！…美しい景色が目にうかぶ句ばかりで評判はいいけれど、人の気持ちをうたった句とはちょっとちがう…。",
+      "note": "与謝蕪村は、絵のような句をよんだ人。"
+     },
+     {
+      "t": "松尾芭蕉",
+      "then": "芭蕉の句集を出そうとしたら…『芭蕉は100年以上前の元禄の人。新しい句集にはならないよ』…。",
+      "note": "松尾芭蕉は元禄文化の俳人。"
+     }
+    ],
+    "why": {
+     "q": "主人「一茶さんの句って、たとえばどんなのだい？」",
+     "choices": [
+      {
+       "t": "めでたさも　ちゅうくらいなり　おらがはる",
+       "ok": true
+      },
+      {
+       "t": "はるのうみ　ひねもすのたり　のたりかな",
+       "back": "主人「それは蕪村さんの、絵のような句じゃないか」",
+       "note": "『春の海 ひねもすのたり のたりかな』は与謝蕪村。"
+      },
+      {
+       "t": "なのはなや　つきはひがしに　ひはにしに",
+       "back": "主人「それも蕪村さんの句だね」",
+       "note": "『菜の花や 月は東に 日は西に』は与謝蕪村。"
+      }
+     ]
+    },
+    "exp": "俳諧では、与謝蕪村が文人画家としての才能をいかして絵画的な名句を残し、小林一茶は農村生活をとりあげて日常の人間感情を強くうたいあげたよ。",
+    "key": "与謝蕪村・小林一茶"
+   },
+   {
+    "year": "19世紀はじめ",
+    "text": "お客から、こんな作品が送られてきた。<br><b>「居候 三杯目には そっと出し」</b><br>どの本にのせればいいかね？",
+    "q": "本屋の主人にどう助言する？",
+    "choices": [
+     {
+      "t": "川柳の本",
+      "ok": true
+     },
+     {
+      "t": "狂歌の本",
+      "then": "狂歌の本にのせた！…ところが読者から『これ、狂歌にしては短すぎない？』と手紙が届いた…。",
+      "note": "狂歌は和歌と同じ31音。"
+     },
+     {
+      "t": "読本の本",
+      "then": "読本にのせた！…『たった一行の読本？』と、お客はきょとん…。",
+      "note": "読本は馬琴などの長い物語。"
+     }
+    ],
+    "why": {
+     "q": "主人「なぜ川柳なんだい？」",
+     "choices": [
+      {
+       "t": "俳句と同じ17音で、皮肉をよむから",
+       "ok": true
+      },
+      {
+       "t": "和歌と同じ31音で、言葉で遊ぶから",
+       "back": "主人「指で数えてごらん。そんなに長くないだろう？」",
+       "note": "和歌と同じ31音なのは狂歌。"
+      },
+      {
+       "t": "長い物語で、世の中をえがくから",
+       "back": "主人「たった一行だよ？」",
+       "note": "川柳は17音の短い詩。"
+      }
+     ]
+    },
+    "exp": "町人の間では、世相に対する皮肉や風刺をこっけいにあらわした狂歌や川柳が流行した。川柳は柄井川柳がその名の由来で俳句と同じ17音、狂歌は大田南畝（蜀山人）が有名で和歌と同じ31音。",
+    "key": "川柳と狂歌"
+   },
+   {
+    "year": "19世紀はじめ",
+    "text": "芝居小屋で、お客がこわがって大さわぎするような怪談の歌舞伎を出したい。だれに脚本をたのむかね？",
+    "q": "本屋の主人にどう助言する？",
+    "choices": [
+     {
+      "t": "鶴屋南北",
+      "ok": true
+     },
+     {
+      "t": "近松門左衛門",
+      "then": "近松にたのもうとしたら…『近松は100年以上前の元禄の人だよ！』…。",
+      "note": "近松門左衛門は元禄文化の人形浄瑠璃作者。"
+     },
+     {
+      "t": "式亭三馬",
+      "then": "三馬にたのむと…できあがったのは、銭湯での町人のおしゃべりの話。こわくない…。",
+      "note": "式亭三馬は滑稽本『浮世風呂』の作者。"
+     }
+    ],
+    "why": {
+     "q": "主人「南北さんの代表作といえば？」",
+     "choices": [
+      {
+       "t": "『東海道四谷怪談』",
+       "ok": true
+      },
+      {
+       "t": "『曽根崎心中』",
+       "back": "主人「それは近松の人形浄瑠璃だよ」",
+       "note": "『曽根崎心中』は近松門左衛門。"
+      },
+      {
+       "t": "『雨月物語』",
+       "back": "主人「それは上田秋成の読本じゃないか」",
+       "note": "『雨月物語』は上田秋成。"
+      }
+     ]
+    },
+    "exp": "化政文化の演劇では歌舞伎が盛んに行われ、鶴屋南北の『東海道四谷怪談』が有名だよ。",
+    "key": "鶴屋南北"
+   },
+   {
+    "year": "19世紀はじめ",
+    "text": "浮世絵の新シリーズを出したい！富士山をいろいろな場所からえがいたシリーズだ。どの絵師にたのむかね？",
+    "q": "本屋の主人にどう助言する？",
+    "choices": [
+     {
+      "t": "葛飾北斎",
+      "ok": true
+     },
+     {
+      "t": "歌川広重",
+      "then": "広重にたのんでみたら…届いたのは東海道の宿場の絵。名作だけど、富士山のシリーズとはちがう…。",
+      "note": "歌川（安藤）広重は『東海道五十三次』。"
+     },
+     {
+      "t": "菱川師宣",
+      "then": "師宣にたのもうとしたら…『師宣は元禄のころの人。もういないよ』…。",
+      "note": "菱川師宣は元禄文化の人。"
+     }
+    ],
+    "why": {
+     "q": "主人「北斎さんの代表作といえば？」",
+     "choices": [
+      {
+       "t": "『富嶽三十六景』",
+       "ok": true
+      },
+      {
+       "t": "『東海道五十三次』",
+       "back": "主人「それは広重さんのほうだよ」",
+       "note": "『東海道五十三次』は歌川（安藤）広重。"
+      },
+      {
+       "t": "『見返り美人図』",
+       "back": "主人「それは師宣の肉筆画だよ」",
+       "note": "『見返り美人図』は菱川師宣。"
+      }
+     ]
+    },
+    "exp": "風景画では葛飾北斎『富嶽三十六景』、歌川（安藤）広重『東海道五十三次』が代表作だよ。",
+    "key": "葛飾北斎・歌川広重"
+   },
+   {
+    "year": "19世紀はじめ",
+    "text": "人気の歌舞伎役者の絵を売り出したい！どの絵師にたのむかね？",
+    "q": "本屋の主人にどう助言する？",
+    "choices": [
+     {
+      "t": "東洲斎写楽",
+      "ok": true
+     },
+     {
+      "t": "喜多川歌麿",
+      "then": "歌麿にたのんでみたら…届いたのは美しい女性の絵ばかり。役者の絵ではない…。",
+      "note": "喜多川歌麿は美人画で知られる人。"
+     },
+     {
+      "t": "歌川広重",
+      "then": "広重にたのんでみたら…届いたのは東海道の風景画…。",
+      "note": "歌川広重は風景画。"
+     }
+    ],
+    "why": {
+     "q": "主人「じゃあ歌麿さんには、何をえがいてもらうといい？」",
+     "choices": [
+      {
+       "t": "美人画",
+       "ok": true
+      },
+      {
+       "t": "役者絵",
+       "back": "主人「役者絵は写楽さんにたのんだばかりじゃないか」",
+       "note": "役者絵は東洲斎写楽。"
+      },
+      {
+       "t": "風景画",
+       "back": "主人「風景画なら、北斎さんや広重さんにたのむよ」",
+       "note": "風景画は葛飾北斎・歌川広重。"
+      }
+     ]
+    },
+    "exp": "美人画は喜多川歌麿（『婦女人相十品』の『ポッピンを吹く女』が有名）、役者絵は東洲斎写楽（『市川団十郎（鰕蔵）』）。",
+    "key": "喜多川歌麿・東洲斎写楽"
+   },
+   {
+    "year": "18世紀半ば〜",
+    "text": "浮世絵を、もっと色あざやかにして、たくさん売りたい。どうすればいいかね？",
+    "q": "本屋の主人にどう助言する？",
+    "choices": [
+     {
+      "t": "多色刷りの版画にして、大量に刷る",
+      "ok": true
+     },
+     {
+      "t": "絵師に一枚一枚、筆でかいてもらう",
+      "then": "一枚一枚かいてもらった！…でも値段がとても高くなって、ちっとも数が売れない…。",
+      "note": "筆でかく肉筆画は、数をたくさんつくれないよ。"
+     },
+     {
+      "t": "一色だけで刷って、安く売る",
+      "then": "黒一色で刷った！…安いけれど、色あざやかな絵を待っていたお客はがっかり…。",
+      "note": "多色刷りの版画が人気を集めたんだ。"
+     }
+    ],
+    "why": {
+     "q": "主人「多色刷りの浮世絵『錦絵』を発明したのはだれだい？（名前を書こう）」",
+     "choices": [
+      {
+       "t": "鈴木春信",
+       "ok": true
+      },
+      {
+       "t": "東洲斎写楽",
+       "back": "主人「写楽さんは役者絵の人だよ」",
+       "note": "錦絵を発明したのは鈴木春信。"
+      },
+      {
+       "t": "菱川師宣",
+       "back": "主人「師宣は元禄の人で、見返り美人図は肉筆画だよ」",
+       "note": "錦絵を発明したのは鈴木春信。"
+      },
+      {
+       "t": "喜多川歌麿",
+       "back": "主人「歌麿さんは美人画の人だよ」",
+       "note": "錦絵を発明したのは鈴木春信。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "鈴木春信"
+      ],
+      "kana": [
+       "すずきはるのぶ"
+      ]
+     }
+    },
+    "exp": "18世紀半ばごろ、鈴木春信によって錦絵とよばれる多色刷りの浮世絵の版画が発明され、18世紀の末から19世紀のはじめにかけて浮世絵の黄金時代が訪れたよ。",
+    "key": "鈴木春信・錦絵"
+   },
+   {
+    "year": "19世紀はじめ",
+    "text": "火事や大事件があったとき、町の人に早く知らせて商売にしたい。どうすればいいかね？",
+    "q": "本屋の主人にどう助言する？",
+    "choices": [
+     {
+      "t": "かわら版を刷って、町で売る",
+      "ok": true
+     },
+     {
+      "t": "高札を立てて、町にお知らせする",
+      "then": "高札を立てようとしたら…役人『高札は幕府の法度やお触れを書くものだ！勝手に立てるな！』…。",
+      "note": "高札は、法度・お触れなどを書いて立てた札。"
+     },
+     {
+      "t": "飛脚にたのんで、一軒ずつ届ける",
+      "then": "一軒ずつ届けた！…でも時間がかかりすぎて、知らせが届いたころには事件は終わっていた…。",
+      "note": "飛脚は手紙などを運ぶ人。"
+     }
+    ],
+    "why": {
+     "q": "主人「かわら版を、町かどで声をあげて売る人を何というんだい？」",
+     "choices": [
+      {
+       "t": "よみうり",
+       "ok": true
+      },
+      {
+       "t": "飛脚",
+       "back": "主人「飛脚は手紙を運ぶ人だよ」",
+       "note": "かわら版を売る人は『よみうり』。"
+      },
+      {
+       "t": "札差",
+       "back": "主人「札差は米を売りさばく商人だよ」",
+       "note": "かわら版を売る人は『よみうり』。"
+      }
+     ]
+    },
+    "exp": "かわら版は江戸時代の新聞のようなもの。売る人は『よみうり』とよばれ、町かどで『さあたいへんだ』と声をあげて売っていた。本は高価だったので、貸本屋も活躍したよ。",
+    "key": "かわら版"
+   }
+  ]
+ },
+ {
+  "no": "第9章",
+  "title": "新しい学問",
+  "years": "18世紀〜19世紀前半",
+  "color": "var(--c4)",
+  "leader": {
+   "face": "🧑‍🎓",
+   "name": "学問好きの若者・新之助",
+   "role": "何を学ぶか迷っている"
+  },
+  "intro": "学問好きの若者・新之助は、『もっといろいろなことを学びたい！』と目をかがやかせている。あなたは新之助の進路の相談にのることに。",
+  "keywords": [
+   "朱子学・林羅山・昌平坂学問所",
+   "藩校・寺子屋",
+   "国学：賀茂真淵『万葉考』・本居宣長『古事記伝』・塙保己一『群書類従』",
+   "蘭学：シーボルト（鳴滝塾）・緒方洪庵（適塾）",
+   "伊能忠敬『大日本沿海輿地全図』",
+   "渡辺崋山・高野長英 → 蛮社の獄（1839年）"
+  ],
+  "scenes": [
+   {
+    "year": "江戸時代",
+    "text": "わたしは町人の子です。読み・書き・そろばんを習いたいのですが、どこへ通えばいいでしょう？",
+    "q": "新之助にどう助言する？",
+    "choices": [
+     {
+      "t": "町の寺子屋",
+      "ok": true
+     },
+     {
+      "t": "藩の藩校",
+      "then": "藩校の門をたたくと…門番『ここは武士の子の学校だ！』と追い返された…。",
+      "note": "藩校は、各藩が武士の子に学問を教えた学校。"
+     },
+     {
+      "t": "幕府の学問所",
+      "then": "昌平坂学問所をたずねると…『ここは幕府の学問所。朱子学の講義をするところだ』…。",
+      "note": "昌平坂学問所は幕府の学問所。"
+     }
+    ],
+    "why": {
+     "q": "新之助「では、幕府の学問所ではどんな学問を教えているんですか？」",
+     "choices": [
+      {
+       "t": "朱子学",
+       "ok": true
+      },
+      {
+       "t": "蘭学",
+       "back": "新之助「オランダ語の学問を、幕府の学問所で？」",
+       "note": "幕府の学問所は朱子学。"
+      },
+      {
+       "t": "国学",
+       "back": "新之助「国学は、古い日本の書物の研究ですよね？」",
+       "note": "幕府の学問所は朱子学。"
+      }
+     ]
+    },
+    "exp": "庶民は寺子屋で『読み・書き・そろばん』を学んだ。幕府の政治的理念は朱子学で、家康が登用した林羅山の学塾が昌平坂学問所の起こり。藩校でもっとも古いものは、岡山藩の花畠教場だよ。",
+    "key": "寺子屋・昌平坂学問所"
+   },
+   {
+    "year": "18世紀",
+    "text": "日本の古い歌集『万葉集』を研究したいんです。だれに学べばいいでしょう？",
+    "q": "新之助にどう助言する？",
+    "choices": [
+     {
+      "t": "賀茂真淵",
+      "ok": true
+     },
+     {
+      "t": "杉田玄白",
+      "then": "杉田玄白をたずねると…『わしは蘭学の医者でな。万葉集はちょっと…』…。",
+      "note": "杉田玄白は『解体新書』の蘭学者。"
+     },
+     {
+      "t": "関孝和",
+      "then": "関孝和の門をたたくと…出てきたのは数学の問題ばかり。歌集の話は出てこない…。",
+      "note": "関孝和は和算の人。"
+     }
+    ],
+    "why": {
+     "q": "新之助「真淵先生の書いた本は？」",
+     "choices": [
+      {
+       "t": "『万葉考』",
+       "ok": true
+      },
+      {
+       "t": "『古事記伝』",
+       "back": "新之助「それは本居宣長先生の本では？」",
+       "note": "『古事記伝』は本居宣長。"
+      },
+      {
+       "t": "『群書類従』",
+       "back": "新之助「それは塙保己一先生の本では？」",
+       "note": "『群書類従』は塙保己一。"
+      }
+     ]
+    },
+    "exp": "国学では、賀茂真淵が『万葉集』の研究に没頭し、『万葉考』を著した。真淵の門人であった塙保己一は『群書類従』をあらわしたよ。",
+    "key": "賀茂真淵『万葉考』"
+   },
+   {
+    "year": "1798年",
+    "text": "『古事記』を研究して、昔の日本人の考え方を知りたいんです。伊勢の松阪にすごい先生がいると聞きました。",
+    "q": "新之助にどう助言する？",
+    "choices": [
+     {
+      "t": "本居宣長",
+      "ok": true
+     },
+     {
+      "t": "賀茂真淵",
+      "then": "賀茂真淵をたずねると…『わしは万葉集の研究が専門でな』。しかも真淵先生はもう亡くなっていた…。",
+      "note": "賀茂真淵は『万葉考』。宣長の先生にあたる人。"
+     },
+     {
+      "t": "塙保己一",
+      "then": "塙保己一をたずねると…『わしは古い書物を集めて、まとめる仕事をしておる』…。",
+      "note": "塙保己一は『群書類従』。"
+     }
+    ],
+    "why": {
+     "q": "新之助「宣長先生が完成させた本の名は？（漢字4字）」",
+     "choices": [
+      {
+       "t": "古事記伝",
+       "ok": true
+      },
+      {
+       "t": "万葉考",
+       "back": "新之助「それは賀茂真淵先生の本では？」",
+       "note": "『万葉考』は賀茂真淵。"
+      },
+      {
+       "t": "解体新書",
+       "back": "新之助「それは杉田玄白先生たちの本では？」",
+       "note": "『解体新書』は前野良沢・杉田玄白ら。"
+      },
+      {
+       "t": "群書類従",
+       "back": "新之助「それは塙保己一先生の本では？」",
+       "note": "『群書類従』は塙保己一。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "古事記伝"
+      ],
+      "kana": [
+       "こじきでん"
+      ]
+     }
+    },
+    "exp": "真淵の一派から伊勢松阪の医者、本居宣長が出た。宣長は1765年に『古事記伝』の筆をおこし、1798年に完成させたよ。",
+    "key": "本居宣長『古事記伝』"
+   },
+   {
+    "year": "1820年代",
+    "text": "西洋の医学を本格的に学びたいんです！長崎へ行こうと思うのですが、どこで学べばいいでしょう？",
+    "q": "新之助にどう助言する？",
+    "choices": [
+     {
+      "t": "シーボルトの鳴滝塾",
+      "ok": true
+     },
+     {
+      "t": "緒方洪庵の適塾",
+      "then": "適塾をさがしに長崎へ行ったけれど…『適塾？それは大阪の塾だし、まだできとらんよ』…。",
+      "note": "適塾は大阪の緒方洪庵の塾。"
+     },
+     {
+      "t": "幕府の昌平坂学問所",
+      "then": "昌平坂学問所に入ってみると…聞こえてくるのは朱子学の講義ばかり…。",
+      "note": "昌平坂学問所は朱子学。"
+     }
+    ],
+    "why": {
+     "q": "新之助「シーボルト先生って、どんな方なんです？」",
+     "choices": [
+      {
+       "t": "オランダ商館の医師で、ドイツ人",
+       "ok": true
+      },
+      {
+       "t": "オランダから来た、オランダ人の船長",
+       "back": "新之助「オランダ人？ドイツ人だと聞きましたが…」",
+       "note": "シーボルトはドイツ人。"
+      },
+      {
+       "t": "ロシアから来た、ロシアの使節の一人",
+       "back": "新之助「ロシア？オランダ商館の先生ですよね？」",
+       "note": "シーボルトはオランダ商館の医師のドイツ人。"
+      }
+     ]
+    },
+    "exp": "蘭学の発展をさらにおし進めたのは、オランダ商館の医師として来日したドイツ人シーボルトだった。長崎郊外に鳴滝塾を開き、蘭学の発展に尽くしたよ。",
+    "key": "シーボルト・鳴滝塾"
+   },
+   {
+    "year": "19世紀前半",
+    "text": "大阪で蘭学を学べる、全国一の塾があると聞きました。どこでしょう？",
+    "q": "新之助にどう助言する？",
+    "choices": [
+     {
+      "t": "緒方洪庵の適塾",
+      "ok": true
+     },
+     {
+      "t": "シーボルトの鳴滝塾",
+      "then": "鳴滝塾を目ざして大阪をさがしたけれど…『鳴滝塾は長崎だよ』…。",
+      "note": "鳴滝塾は長崎。"
+     },
+     {
+      "t": "林羅山の学塾",
+      "then": "林羅山の学塾をたずねると…『ここは朱子学の塾じゃ』…。",
+      "note": "林羅山の学塾は昌平坂学問所の起こり。朱子学。"
+     }
+    ],
+    "why": {
+     "q": "新之助「適塾では、どんな人が学んだんですか？」",
+     "choices": [
+      {
+       "t": "福沢諭吉",
+       "ok": true
+      },
+      {
+       "t": "杉田玄白",
+       "back": "新之助「杉田玄白先生は、ずっと前の人では？」",
+       "note": "適塾では橋本左内・大村益次郎・福沢諭吉らが学んだ。"
+      },
+      {
+       "t": "本居宣長",
+       "back": "新之助「宣長先生は国学の人ですよね？」",
+       "note": "適塾では橋本左内・大村益次郎・福沢諭吉らが学んだ。"
+      }
+     ]
+    },
+    "exp": "大阪に開かれた緒方洪庵の適塾は全国一の蘭学塾といわれ、橋本左内、大村益次郎、福沢諭吉らが学んだよ。",
+    "key": "緒方洪庵・適塾"
+   },
+   {
+    "year": "1800年〜",
+    "who": {
+     "face": "🔭",
+     "name": "幕府の老中"
+    },
+    "text": "海の守りのために、日本の正確な地図がほしい。だれに測量を命じればよいかのう？（名前を書こう）",
+    "q": "老中にどう助言する？",
+    "choices": [
+     {
+      "t": "伊能忠敬",
+      "ok": true
+     },
+     {
+      "t": "平賀源内",
+      "then": "平賀源内をさがしたけれど…源内はエレキテルの人。しかも、もう亡くなっていた…。",
+      "note": "平賀源内はエレキテルをつくった人。"
+     },
+     {
+      "t": "河村瑞賢",
+      "then": "河村瑞賢にたのもうとしたけれど…瑞賢は100年以上前に航路を開いた人…。",
+      "note": "河村瑞賢は東廻り・西廻り航路を開いた人。"
+     },
+     {
+      "t": "関孝和",
+      "then": "関孝和をさがしたけれど…関孝和は和算（数学）の人。しかも、とうに亡くなっていた…。",
+      "note": "関孝和は『発微算法』の和算の人。"
+     }
+    ],
+    "why": {
+     "q": "老中「忠敬は、どうやって地図をつくるつもりじゃ？」",
+     "choices": [
+      {
+       "t": "17年かけて、全国の沿岸を歩いて測量する",
+       "ok": true
+      },
+      {
+       "t": "オランダの地図を、そっくりそのまま写す",
+       "back": "老中「外国の地図では、正確な日本の姿はわからぬぞ」",
+       "note": "伊能忠敬は自分の足で歩いて測量した。"
+      },
+      {
+       "t": "高い山の上から、全国をながめて写しとる",
+       "back": "老中「山の上から全国が見えるものか！」",
+       "note": "伊能忠敬は沿岸を歩いて測量した。"
+      }
+     ]
+    },
+    "exp": "伊能忠敬（下総国佐原の人）は51歳で江戸に出て天文学を学んだ。幕府の命令をうけて蝦夷地の測量を開始し、以後17年にわたって全国の沿岸を実測。忠敬の死後1821年に『大日本沿海輿地全図』が完成したよ。",
+    "key": "伊能忠敬",
+    "in1": {
+     "ans": [
+      "伊能忠敬"
+     ],
+     "kana": [
+      "いのうただたか"
+     ]
+    }
+   },
+   {
+    "year": "1837〜1839年",
+    "who": {
+     "face": "🧑‍🏫",
+     "name": "渡辺崋山と高野長英"
+    },
+    "text": "日本人の漂流民を送りとどけに来たアメリカの船が、砲撃されて追い返されたと聞いた！幕府のやり方はおかしい。本に書いて批判しようと思うが、どうだろう？",
+    "q": "二人にどう助言する？",
+    "choices": [
+     {
+      "t": "書けば、幕府に罰せられるおそれがある",
+      "ok": true
+     },
+     {
+      "t": "書けば、幕府にほめられて取り立てられる",
+      "then": "二人は本を書き上げた！…しばらくして役所に呼び出された。てっきりほめられるのかと思いきや…役人の顔がこわい…。",
+      "note": "幕府の政策を批判した二人は、罰せられてしまった。"
+     },
+     {
+      "t": "どうせだれも読まないから、何を書いても大丈夫",
+      "then": "二人は思いきり幕府を批判する本を書いた！…ところが本はあっという間に幕府の目にとまり…。",
+      "note": "幕府の政策を批判した二人は、罰せられてしまった。"
+     }
+    ],
+    "why": {
+     "q": "二人「…やはり罰せられたか。この事件は何とよばれるのだ？（漢字5字）」",
+     "choices": [
+      {
+       "t": "蛮社の獄",
+       "ok": true
+      },
+      {
+       "t": "寛政異学の禁",
+       "back": "二人「それは松平定信さまが、朱子学以外を禁じたことでは？」",
+       "note": "寛政異学の禁は寛政の改革。"
+      },
+      {
+       "t": "大塩平八郎の乱",
+       "back": "二人「それは大阪で起きた反乱のことでは？」",
+       "note": "大塩平八郎の乱は1837年、大阪。"
+      },
+      {
+       "t": "島原・天草一揆",
+       "back": "二人「それは200年前のキリシタンの一揆では？」",
+       "note": "渡辺崋山・高野長英が罰せられたのは蛮社の獄（1839年）。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "蛮社の獄"
+      ],
+      "kana": [
+       "ばんしゃのごく"
+      ]
+     }
+    },
+    "exp": "蘭学の研究が進むと、幕府の鎖国政策を批判する者も出た。渡辺崋山（『慎機論』）・高野長英（『戊戌夢物語』）は幕府の政策を公然と批判し、罰せられた。これを蛮社の獄（1839年）という。1837年にアメリカ船が漂流民を返すことと通商を求めて浦賀などに来たのを撃退した事件を受けて書かれたものだよ。",
+    "key": "蛮社の獄（1839年）"
+   }
+  ]
+ },
+ {
+  "no": "第10章",
+  "title": "天保のききんと天保の改革",
+  "years": "1833〜1843年",
+  "color": "var(--c5)",
+  "leader": {
+   "face": "⚔️",
+   "name": "水野忠邦",
+   "role": "老中（12代将軍家慶のとき）"
+  },
+  "intro": "1833年からはじまった天保の大ききんは、1839年までの6年にもおよんだ。物の値段が上がり、各地で百姓一揆や打ちこわしが続く。そんななか大阪で大事件が…。あなたは老中・水野忠邦の相談役として、最後の改革にいどむ！",
+  "keywords": [
+   "天保の大ききん（1833年〜）",
+   "大塩平八郎の乱（1837年・大阪町奉行所の元与力・陽明学者）",
+   "水野忠邦（12代家慶のときの老中）",
+   "倹約令・出版や風俗の取りしまり",
+   "人返しの法（出稼ぎ禁止）",
+   "株仲間の解散 → 効果なし",
+   "上知令 → 大名・旗本の反対で2年余りで失脚",
+   "薩摩藩・長州藩の藩政改革（専売制）"
+  ],
+  "scenes": [
+   {
+    "year": "1837年",
+    "text": "大阪で反乱じゃ！天保の大ききんで人々が苦しむなか、『救民』の旗をかかげて反乱を起こした者がおるという。首謀者はだれじゃ？（名前を書こう）",
+    "q": "忠邦に報告する",
+    "choices": [
+     {
+      "t": "大塩平八郎",
+      "ok": true
+     },
+     {
+      "t": "天草四郎",
+      "then": "忠邦『天草四郎とな？』…大阪の役人『それは200年前、島原・天草の一揆の話でございます…』",
+      "note": "天草四郎は島原・天草一揆（1637年）。ちょうど200年前！"
+     },
+     {
+      "t": "林子平",
+      "then": "忠邦『林子平とな？』…大阪の役人『それは寛政のころ、海国兵談を書いた者では…』",
+      "note": "林子平は寛政の改革で罰せられた人。"
+     },
+     {
+      "t": "由井正雪",
+      "then": "忠邦『由井正雪とな？』…大阪の役人『それは江戸のはじめごろ、幕府をたおそうとした浪人では…』",
+      "note": "由井正雪は江戸時代はじめの人。"
+     }
+    ],
+    "why": {
+     "q": "忠邦「大塩とは何者じゃ？」",
+     "choices": [
+      {
+       "t": "大阪町奉行所の元与力で、陽明学者",
+       "ok": true
+      },
+      {
+       "t": "島原・天草の百姓で、キリシタン",
+       "back": "忠邦「島原？反乱が起きたのは大阪じゃぞ」",
+       "note": "大塩平八郎は大阪町奉行所の元与力（幕府の元役人）。"
+      },
+      {
+       "t": "江戸の町医者で、蘭学者",
+       "back": "忠邦「それは高野長英らのことではないか？」",
+       "note": "大塩平八郎は大阪町奉行所の元与力。"
+      }
+     ]
+    },
+    "exp": "1837年、幕府の対応に不満をもった大阪町奉行所の元与力で陽明学者の大塩平八郎が、貧民救済のために大阪で反乱をおこし、幕府に衝撃を与えたよ。",
+    "key": "大塩平八郎の乱（1837年）",
+    "in1": {
+     "ans": [
+      "大塩平八郎"
+     ],
+     "kana": [
+      "おおしおへいはちろう"
+     ]
+    }
+   },
+   {
+    "year": "1837年",
+    "text": "乱は半日でしずまったというのに、幕府も大名もひどく動揺しておる。なぜじゃ？",
+    "q": "忠邦にどう説明する？",
+    "choices": [
+     {
+      "t": "幕府の元役人が、幕府が直接治める大阪で反乱したから",
+      "ok": true
+     },
+     {
+      "t": "反乱軍が大阪から攻めのぼって、江戸城を占領したから",
+      "then": "忠邦『江戸城が！？』…あわてて城の中を見回ったけれど、何ごともない…。『乱は大阪で、半日で終わったはずじゃが…』",
+      "note": "江戸城は占領されていないよ。"
+     },
+     {
+      "t": "外国の軍隊が、反乱軍の味方について戦ったから",
+      "then": "忠邦『外国の軍隊が！？』…大阪の役人『外国人など、どこにもおりませんでしたが…』",
+      "note": "外国は関係ないよ。"
+     }
+    ],
+    "why": {
+     "q": "忠邦「そもそも大塩は、何のために反乱を起こしたのじゃ？」",
+     "choices": [
+      {
+       "t": "ききんで苦しむ貧しい人々を救うため",
+       "ok": true
+      },
+      {
+       "t": "自分が、新しい将軍になるため",
+       "back": "忠邦「元役人が将軍に？そうではあるまい」",
+       "note": "大塩は貧民救済のために反乱を起こしたんだ。"
+      },
+      {
+       "t": "外国との貿易を、自由に始めるため",
+       "back": "忠邦「貿易？話がちがうようじゃが…」",
+       "note": "大塩は貧民救済のために反乱を起こしたんだ。"
+      }
+     ]
+    },
+    "exp": "元役人による反乱は、幕府や諸藩に大きな危機感を与え、1841年から老中水野忠邦が天保の改革をすすめることになったよ。",
+    "key": "幕府に衝撃を与えた理由"
+   },
+   {
+    "year": "1841年〜",
+    "text": "世の中がはでになりすぎておる。ぜいたくな出版物や、乱れた風俗も目にあまる。",
+    "q": "忠邦にどう助言する？",
+    "choices": [
+     {
+      "t": "倹約令を出し、出版や風俗を取りしまる",
+      "ok": true
+     },
+     {
+      "t": "株仲間をすすめ、商売をさかんにする",
+      "then": "忠邦『商売をさかんにせよ』…町はますますはでになり、ぜいたくはおさまらない…。",
+      "note": "株仲間をすすめたのは田沼意次。"
+     },
+     {
+      "t": "目安箱を置いて、意見を集める",
+      "then": "忠邦『目安箱を置こう』…意見は集まったけれど、はでな世の中はそのまま…。",
+      "note": "目安箱は享保の改革（吉宗）。"
+     }
+    ],
+    "why": {
+     "q": "忠邦「倹約令は、ほかの改革でも出されたのかのう？」",
+     "choices": [
+      {
+       "t": "享保・寛政の改革でも、出されている",
+       "ok": true
+      },
+      {
+       "t": "田沼意次の政治で、はじめて出された",
+       "back": "忠邦「田沼どのが？田沼どのは商売をすすめた方じゃろう？」",
+       "note": "質素・倹約は三大改革すべてに共通。"
+      },
+      {
+       "t": "今回がはじめてで、ほかにはない",
+       "back": "忠邦「本当かのう？定信どのも倹約をすすめたと聞くが」",
+       "note": "質素・倹約は三大改革すべてに共通。"
+      }
+     ]
+    },
+    "exp": "老中水野忠邦は、倹約令を出し、出版や風俗を取りしまった。質素・倹約は享保・寛政・天保の三大改革すべてに共通する政策だよ。",
+    "key": "倹約令・出版や風俗の取りしまり"
+   },
+   {
+    "year": "1841年〜",
+    "text": "農村が荒れて、年貢が入ってこぬ。江戸に出かせぎに来ている農民が多すぎるのじゃ。",
+    "q": "忠邦にどう助言する？",
+    "choices": [
+     {
+      "t": "農民の出稼ぎを禁じ、村に帰らせる",
+      "ok": true
+     },
+     {
+      "t": "大名に1万石につき50石の米をたくわえさせる",
+      "then": "忠邦『米をたくわえさせよう』…でも江戸に出た農民は戻らず、村の田畑は荒れたまま…。",
+      "note": "それは寛政の改革の囲米。"
+     },
+     {
+      "t": "大名に米を納めさせ、参勤交代をゆるめる",
+      "then": "忠邦『上げ米をやるか』…大名からは不満の声。荒れた村はそのまま…。",
+      "note": "それは享保の改革の上げ米の制。"
+     }
+    ],
+    "why": {
+     "q": "忠邦「この命令を何と名づける？（『○○の法』の○○を書こう）」",
+     "choices": [
+      {
+       "t": "人返し",
+       "ok": true
+      },
+      {
+       "t": "旧里帰農",
+       "back": "忠邦「旧里帰農令は、定信どのが村へ帰ることを『すすめた』命令じゃろう？」",
+       "note": "出稼ぎを禁じて村に帰らせたのは人返しの法。"
+      },
+      {
+       "t": "棄捐",
+       "back": "忠邦「棄捐令は、借金を帳消しにする命令じゃろう？」",
+       "note": "出稼ぎを禁じて村に帰らせたのは人返しの法。"
+      },
+      {
+       "t": "上知",
+       "back": "忠邦「上知令は、領地を幕府の直轄地にする命令じゃろう？」",
+       "note": "出稼ぎを禁じて村に帰らせたのは人返しの法。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "人返し",
+       "人返しの法",
+       "人返し令",
+       "人返しの令"
+      ],
+      "kana": [
+       "ひとがえし",
+       "ひとがえしのほう"
+      ]
+     }
+    },
+    "exp": "忠邦は人返しの法で、農民の出稼ぎを禁じ、江戸に出ている農民を村に帰らせた。三大改革の表では『出稼ぎ禁止』とも書かれるよ。",
+    "key": "人返しの法（出稼ぎ禁止）"
+   },
+   {
+    "year": "1841年〜",
+    "text": "ききんで物の値段が上がり、人々の生活が苦しい。どうすればよい？",
+    "q": "忠邦にどう助言する？",
+    "choices": [
+     {
+      "t": "株仲間を解散させ、取り引きを自由にする",
+      "ok": true
+     },
+     {
+      "t": "株仲間の結成を、これまで以上にすすめる",
+      "then": "忠邦『株仲間をもっと増やそう』…組合はますます力を強め、物の値段は下がるどころか…。",
+      "note": "それは田沼意次。天保の改革は正反対の『解散』！"
+     },
+     {
+      "t": "大名に、ききんにそなえて米をたくわえさせる",
+      "then": "忠邦『米をたくわえさせよう』…でも物の値段はちっとも下がらない…。",
+      "note": "それは寛政の改革の囲米。"
+     }
+    ],
+    "why": {
+     "q": "忠邦「株仲間を解散させて、どうなると思う？」",
+     "choices": [
+      {
+       "t": "取り引きは自由になるが、効果は上がらない",
+       "ok": true
+      },
+      {
+       "t": "株仲間から、税がたくさん入るようになる",
+       "back": "忠邦「解散させたら、税は入らぬのでは…？」",
+       "note": "株仲間から税をとったのは田沼意次。"
+      },
+      {
+       "t": "物価がすぐに下がり、すべてうまくいく",
+       "back": "忠邦「…そううまくいけばよいのじゃが」",
+       "note": "実際は、効果は上がらなかったんだ。"
+      }
+     ]
+    },
+    "exp": "物価を引き下げるために株仲間を解散させ、取り引きを自由にしたが、効果は上がらなかったよ。",
+    "key": "株仲間の解散"
+   },
+   {
+    "year": "1843年",
+    "text": "幕府の天領には年貢があまりとれぬやせた土地が多く、大名や旗本の土地のほうが豊かじゃ。江戸・大阪の警備もかためたい。どうすればよいかのう？",
+    "q": "忠邦にどう助言する？",
+    "choices": [
+     {
+      "t": "江戸・大阪周辺の大名領や旗本領を、幕府の直轄地にする",
+      "ok": true
+     },
+     {
+      "t": "大名に、1万石につき50石の米をそれぞれたくわえさせる",
+      "then": "忠邦『米をたくわえさせよう』…でも幕府の土地はやせたまま。収入はちっとも増えない…。",
+      "note": "それは寛政の改革の囲米。"
+     },
+     {
+      "t": "大名に1万石につき100石を出させ、江戸にいる期間を半年に",
+      "then": "忠邦『上げ米をやるか』…でも江戸や大阪のまわりの守りは、かたまらないまま…。",
+      "note": "それは享保の改革の上げ米の制。"
+     }
+    ],
+    "why": {
+     "q": "忠邦「よし。この命令を何と名づける？（漢字3字）」",
+     "choices": [
+      {
+       "t": "上知令",
+       "ok": true
+      },
+      {
+       "t": "囲米",
+       "back": "忠邦「それは定信どのの、米をたくわえさせる策じゃろう？」",
+       "note": "囲米は寛政の改革。"
+      },
+      {
+       "t": "棄捐令",
+       "back": "忠邦「それは定信どのの、借金を帳消しにする命令じゃろう？」",
+       "note": "棄捐令は寛政の改革。"
+      },
+      {
+       "t": "人返しの法",
+       "back": "忠邦「人返しの法は、農民を村に帰す命令じゃろう？」",
+       "note": "領地を直轄地にする命令は上知令。"
+      }
+     ],
+     "input": {
+      "ans": [
+       "上知令",
+       "上地令"
+      ],
+      "kana": [
+       "あげちれい",
+       "じょうちれい"
+      ]
+     }
+    },
+    "exp": "財政建て直しのため、江戸十里・大阪五里四方の大名領や旗本領を幕府の直轄領にしようとして上知令を出したが、関係する大名・旗本や農民の反対にあい、忠邦は2年余りで失脚した。",
+    "key": "上知令"
+   },
+   {
+    "year": "19世紀前半",
+    "who": {
+     "face": "🏯",
+     "name": "ある藩の家老"
+    },
+    "text": "わが藩も財政難で苦しんでおる。幕府にたよらず、藩の財政を立て直したいのだが…。",
+    "q": "家老にどう助言する？",
+    "choices": [
+     {
+      "t": "下級武士を登用し、特産物を専売制にする",
+      "ok": true
+     },
+     {
+      "t": "領地を幕府の直轄領として、さし出す",
+      "then": "家老『幕府に領地を…？』…それでは藩そのものがなくなってしまう！家老は真っ青に…。",
+      "note": "それは上知令。大名たちは猛反対したよ。"
+     },
+     {
+      "t": "藩の学校で、朱子学だけを教えるようにする",
+      "then": "家老『朱子学だけにしよう』…学問はまとまったけれど、藩の財政はちっとも良くならない…。",
+      "note": "それは寛政異学の禁。財政の立て直しにはならないよ。"
+     }
+    ],
+    "why": {
+     "q": "家老「藩政改革で財政を立て直した藩として、有名なのは？」",
+     "choices": [
+      {
+       "t": "薩摩藩（鹿児島県）や長州藩（山口県）",
+       "ok": true
+      },
+      {
+       "t": "白河藩（福島県）や紀伊藩（和歌山県）",
+       "back": "家老「白河は定信どの、紀伊は吉宗公の出身の藩じゃろう？」",
+       "note": "藩政改革で有名なのは薩摩藩や長州藩。"
+      },
+      {
+       "t": "岡山藩（岡山県）や会津藩（福島県）",
+       "back": "家老「岡山藩は、いちばん古い藩校で知られる藩では？」",
+       "note": "藩政改革で有名なのは薩摩藩や長州藩。"
+      }
+     ]
+    },
+    "exp": "財政難を解消するため、多くの藩が藩政改革を行った。有能な下級武士の登用、商人からの借金の棚上げ、特産物の専売制などで、薩摩藩（鹿児島県）や長州藩（山口県）などが財政の建て直しをはかったよ。",
+    "key": "諸藩の改革（薩摩藩・長州藩）"
+   }
+  ]
+ }
+];
+
+const RANKS = [
+  {min:95, name:"大老級の相談役", face:"🏯", msg:"ほぼ完ぺき！この時代はもう得意分野と言っていいね。"},
+  {min:80, name:"名老中", face:"🎖️", msg:"かなりの実力！まちがえたところだけ復習すれば完成だ。"},
+  {min:60, name:"若年寄", face:"📜", msg:"いい調子。まぎらわしい組み合わせをもう一度チェックしよう。"},
+  {min:0,  name:"相談役見習い", face:"🌱", msg:"ここから伸びる！下の復習リストとまとめ表を見て、もう一回挑戦しよう。"}
+];
+
+const app = document.getElementById("app");
+const topEl = document.getElementById("top");
+const pbar = document.getElementById("pbar");
+const pfill = document.getElementById("pfill");
+const TOTAL = CHAPTERS.reduce((a,c)=>a+c.scenes.length,0);
+const MARKS = ["ア","イ","ウ","エ"];
+let state;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toTop(){window.scrollTo({top:0,behavior:"smooth"});}
+
+function renderTop(){
+  if(state.review){topEl.innerHTML=`<span class="pill">🔁 復習モード</span><span class="pill">${ri+1} / ${retryList.length}</span>`;pbar.style.display="block";pfill.style.width=(ri/retryList.length*100)+"%";return;}
+  if(state.mode==="title"){topEl.innerHTML="";pbar.style.display="none";return;}
+  const c = CHAPTERS[state.ci];
+  const label = state.mode==="final" ? "結果発表" : c.no+"　"+c.title;
+  topEl.innerHTML = `<span class="pill" style="border-color:${c?c.color:'var(--line)'}">${label}</span><span class="pill"><span class="stars">★</span> ${state.score} / ${state.total}</span>`;
+  pbar.style.display="block";
+  const planned = state.plan.reduce((a,i)=>a+CHAPTERS[i].scenes.length*2,0);
+  pfill.style.width = (state.total/planned*100)+"%";
+}
+
+function titleScreen(){
+  state = {mode:"title", review:false, tried:[]};
+  renderTop();
+  app.innerHTML = `
+  <div class="card center">
+    <div class="big-emoji">🏯</div>
+    <h1>江戸の相談役<br><span style="font-size:.7em">～江戸時代（2）～</span></h1>
+    <p class="lead">あなたは時をかける『相談役』。<br>将軍や老中、町の人々の相談にのって、ピンチを救う助言をしよう。<br><b>史実どおり</b>の助言ができたら <span class="stars">★</span> ゲット！</p>
+    <div class="flow">
+      <span>三都</span><b>▶</b><span>交通</span><b>▶</b><span>産業</span><b>▶</b><span>元禄文化</span><b>▶</b><span>享保</span><b>▶</b><span>田沼</span><b>▶</b><span>寛政</span><b>▶</b><span>化政文化</span><b>▶</b><span>学問</span><b>▶</b><span>天保</span>
+    </div>
+    <button class="btn main" onclick="startGame(CHAPTERS.map((c,i)=>i))">最初から通しでプレイ（全${TOTAL}場面）</button>
+    <h3 style="text-align:left">📚 章をえらんでプレイ</h3>
+    <div class="chap-list">
+      ${CHAPTERS.map((c,i)=>`<button class="chap-btn" onclick="startGame([${i}])"><i style="background:${c.color}"></i><span>${c.no}　${c.title}</span><span class="small" style="margin-left:auto">${c.scenes.length}場面 ▶</span></button>`).join("")}
+    </div>
+    <p class="small" style="margin-top:14px">✍️マークの問題は、自分で答えを<b>打ちこむ</b>よ（ひらがなだと「漢字で書いてみよう」と教えてくれる）。まちがえたら4択で再チャレンジ。選ぶ問題でまちがえると…しばらく『もしもの歴史』が進んでから失敗！時をまきもどしてこたえなおそう。★は1回目で当てたときだけ（1場面で最大★2つ）。</p>
+  </div>`;
+}
+
+function startGame(plan){
+  state = {mode:"chap", review:false, tried:[], plan, pi:0, ci:plan[0], si:0, score:0, total:0, missed:[], answered:false, chapScore:{}};
+  chapterIntro();
+}
+
+function chapterIntro(){
+  state.mode="chap"; state.si=0; state.chapStart=state.score;
+  const c = CHAPTERS[state.ci];
+  renderTop();
+  app.innerHTML = `
+  <div class="card">
+    <div class="chap-band" style="background:${c.color}">
+      <div class="no">${c.no}</div>
+      <div class="ttl">${c.title}</div>
+      <div class="yr">${c.years}</div>
+    </div>
+    <div class="who"><div class="face">${c.leader.face}</div><div><div class="name">${c.leader.name}</div><div class="role">${c.leader.role}</div></div></div>
+    <p style="font-weight:500">${c.intro}</p>
+    <button class="btn main" onclick="scene()">はじめる（${c.scenes.length}場面）</button>
+  </div>`;
+  toTop();
+}
+
+
+
+function cur(){
+  if(state.review){const r=retryList[ri];return {c:CHAPTERS[r.ci], s:CHAPTERS[r.ci].scenes[r.si], ci:r.ci, si:r.si};}
+  return {c:CHAPTERS[state.ci], s:CHAPTERS[state.ci].scenes[state.si], ci:state.ci, si:state.si};
+}
+function whoOf(c,s){ return s.who || {face:c.leader.face, name:c.leader.name}; }
+function stepList(s, step){ return step===1 ? s.choices : s.why.choices; }
+function stepInput(s, step){ return step===1 ? s.in1 : s.why.input; }
+function SCQ(step){ const x=cur(); const s=x.s; const t=String(s.text||"").replace(/<[^>]+>/g,"").replace(/\s+/g," "); return "[場面"+(x.si+1)+"] "+(s.year||"")+"「"+t.slice(0,45)+(t.length>45?"…":"")+"」"+(step===1?s.q:s.why.q); }
+function stripName(q){ return q.replace(/^[^「]*「([\s\S]*)」$/,"$1"); }
+
+function choicesHTML(list, order, tried, handler){
+  return order.map((idx,k)=>{const t=tried.includes(idx);
+    return `<button class="choice${t?" tried":""}" data-idx="${idx}" ${t?"disabled":""} onclick="${handler}(${idx})"><span class="mk">${t?"✕":MARKS[k]}</span><span>${list[idx].t}${t?'<span class="small">（失敗した答え）</span>':""}</span></button>`}).join("");
+}
+function inputHTML(){
+  return `<div class="inbox">
+    <input id="ansIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここに答えを入力" onkeydown="if(event.key==='Enter'&&!event.isComposing){submitInput()}">
+    <button class="btn main" style="margin-top:10px" onclick="submitInput()">こたえる ✍️</button>
+    <button class="btn sub" style="margin-top:8px;font-size:15px;padding:10px" onclick="giveUp()">わからない…（4択にする）</button>
+    <div id="hint"></div>
+  </div>`;
+}
+
+function sceneHTML(){
+  const {c,s} = cur();
+  const w = whoOf(c,s);
+  const sub = state.review ? `${c.no} ${c.title}` : `場面 ${state.si+1} / ${c.scenes.length}`;
+  const step = state.step;
+  const tried = step===1 ? state.tried1 : state.tried2;
+  const list = stepList(s, step), order = step===1 ? state.order1 : state.order2;
+  const useInput = stepInput(s, step) && !state.fb[step];
+  const rewound = tried.length ? `<div class="rewind">⏪ 時をまきもどした！ もう一度、こたえなおそう</div>` : "";
+  const fbNote = state.fb[step] && !tried.length ? `<div class="rewind" style="background:var(--gold);color:#3b2a05">🔁 4択で再チャレンジ！</div>` : "";
+  const body = useInput ? inputHTML() : `<div>${choicesHTML(list, order, tried, step===1?"pick":"pickWhy")}</div>`;
+  let top;
+  if(step===1){
+    top = `<div class="q">${s.q}${useInput?' <span class="tag">✍️ 書いてこたえる</span>':''}</div>`;
+  }else{
+    const okc = s.choices.find(x=>x.ok);
+    top = `<div class="adopted">✅ あなたのこたえ「${okc.t}」が採用された！</div>
+      <div class="who" style="margin-top:12px"><div class="face">${w.face}</div><div class="name">${w.name}</div></div>
+      <div class="bubble why">${stripName(s.why.q)}</div>
+      <div class="q">${useInput?'書いてこたえよう <span class="tag">✍️</span>':'こたえて、説明しよう'}</div>`;
+  }
+  return `
+  <div class="card">
+    ${rewound}${fbNote}
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="year">${s.year}</span><span class="small">${sub}</span></div>
+    <div class="who"><div class="face">${w.face}</div><div class="name">${w.name}</div></div>
+    <div class="bubble">${s.text}</div>
+    ${top}
+    ${body}
+    <div id="res"></div>
+  </div>`;
+}
+
+function render(){ app.innerHTML = sceneHTML(); renderTop(); toTop(); }
+
+function scene(){
+  state.mode="scene"; state.answered=false; state.step=1; state.tried1=[]; state.tried2=[];
+  state.fb={1:false,2:false}; state.tallied={1:false,2:false};
+  const {s} = cur();
+  state.order1 = shuffle(s.choices.map((x,i)=>i));
+  state.order2 = shuffle(s.why.choices.map((x,i)=>i));
+  render();
+}
+function rewind(){ state.answered=false; render(); }
+
+function showRes(html){
+  const r = document.getElementById("res");
+  r.innerHTML = html;
+  setTimeout(()=>r.scrollIntoView({behavior:"smooth",block:"start"}),80);
+}
+function lockChoices(idx, cls){
+  document.querySelectorAll(".choice").forEach(b=>{ b.disabled=true; if(+b.dataset.idx===idx) b.classList.add(cls); });
+}
+function tally(ok, step, wrong, note){
+  if(state.tallied[step]) return;
+  state.tallied[step]=true;
+  const {ci,si} = cur();
+  if(state.review){ if(ok) rScore++; return; }
+  state.total++;
+  if(ok) state.score++;
+  else state.missed.push({ci, si, step, wrong, note:note||""});
+}
+
+/* 書いてこたえる */
+function norm(t){
+  return (t||"").normalize("NFKC").replace(/[\s　「」『』()（）・、。,.!！?？]/g,"").replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60));
+}
+function submitInput(){
+  if(state.answered) return;
+  const el = document.getElementById("ansIn"); if(!el) return;
+  const v = el.value; const nv = norm(v);
+  if(!nv){ document.getElementById("hint").innerHTML='<div class="hintbox">答えを入力してね</div>'; return; }
+  const {s} = cur(); const step=state.step; const inp = stepInput(s, step);
+  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(step), step:step===1?"判断":"理由", ans:v, ok:inp.ans.some(a=>norm(a)===nv), correct:inp.ans[0], kind:"記述", mode:state.review?"復習":"本番", note:(!inp.ans.some(a=>norm(a)===nv)&&inp.kana.some(k=>norm(k)===nv))?"読みは合っている（漢字で書けず）":""});
+  if(inp.ans.some(a=>norm(a)===nv)){
+    state.answered=true; el.disabled=true;
+    tally(true, step, v);
+    if(step===1){
+      showRes(`<div class="result good"><div class="head">⭐ 正解！「${inp.ans[0]}」</div><div>…でも、まだ終わりじゃない。つぎの質問が来るぞ！</div></div>
+        <button class="btn main" onclick="toWhy()">つぎへ ▶</button>`);
+    } else finishScene(true, `⭐ 正解！「${inp.ans[0]}」`);
+    renderTop();
+    return;
+  }
+  if(inp.kana.some(k=>norm(k)===nv)){
+    document.getElementById("hint").innerHTML='<div class="hintbox">👀 読みはOK！こんどは<b>漢字</b>で書いてみよう</div>';
+    return;
+  }
+  wrongInput(v);
+}
+function giveUp(){ if(state.answered) return; const {c,s}=cur(); HUB.log({sec:c.no+" "+c.title, q:SCQ(state.step), step:state.step===1?"判断":"理由", ans:"（わからない）", ok:false, correct:(stepInput(s,state.step)||{ans:[""]}).ans[0], kind:"記述", mode:state.review?"復習":"本番"}); wrongInput(""); }
+function wrongInput(v){
+  state.answered=true;
+  const {s}=cur(); const step=state.step;
+  tally(false, step, v?v:"（わからない）", "");
+  state.fb[step]=true;
+  renderTop();
+  showRes(`<div class="result bad"><div class="head">${v?`💦 「${v}」はちがうみたい…`:"🤔 だいじょうぶ、ここから思い出そう"}</div><div>4つの中から選んで、再チャレンジ！</div></div>
+    <button class="btn main" onclick="rewind()">🔁 4択で再チャレンジ</button>`);
+}
+
+/* 1段目：選ぶ */
+function pick(idx){
+  if(state.answered) return; state.answered=true;
+  const {s} = cur();
+  const ch = s.choices[idx];
+  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(1), step:"判断", ans:ch.t, ok:!!ch.ok, correct:(s.choices.find(x=>x.ok)||{}).t, kind:"選択", mode:state.review?"復習":"本番"});
+  const first = !state.tallied[1];
+  tally(!!ch.ok, 1, ch.t, ch.note);
+  if(ch.ok){
+    lockChoices(idx,"ok");
+    const head = first ? "⭐ 名助言！" : "✅ こんどは正解！<span class='small'>（★は1回目で当てたときだけ）</span>";
+    showRes(`<div class="result good"><div class="head">${head}</div><div>…でも、まだ終わりじゃない。つぎの質問が来るぞ！</div></div>
+      <button class="btn main" onclick="toWhy()">つぎへ ▶</button>`);
+    renderTop();
+  }else{
+    lockChoices(idx,"picked");
+    renderTop();
+    showRes(`<div class="ifbox"><div class="head">📜 あなたのこたえが採用された…</div><div>${ch.then}</div></div>
+      <button class="btn main" onclick="reveal(${idx})">それで…どうなった？ ▶</button>`);
+  }
+}
+function reveal(idx){
+  const {s} = cur();
+  const ch = s.choices[idx];
+  state.tried1.push(idx);
+  showRes(`<div class="result bad"><div class="head">💥 失敗！歴史はそうは進まなかった…</div>
+      ${ch.note?`<div class="note">${ch.note}</div>`:""}
+      <div class="small">※さっきの話は『もしも』の世界。本当の歴史ではないよ。</div></div>
+      <button class="btn main" onclick="rewind()">⏪ 時をまきもどして、こたえなおす</button>`);
+}
+function toWhy(){ state.step=2; state.answered=false; render(); }
+
+/* 2段目 */
+function pickWhy(idx){
+  if(state.answered) return; state.answered=true;
+  const {s} = cur();
+  const ch = s.why.choices[idx];
+  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(2), step:"理由", ans:ch.t, ok:!!ch.ok, correct:(s.why.choices.find(x=>x.ok)||{}).t, kind:"選択", mode:state.review?"復習":"本番"});
+  const first = !state.tallied[2];
+  tally(!!ch.ok, 2, ch.t, ch.note);
+  renderTop();
+  if(ch.ok){
+    lockChoices(idx,"ok");
+    finishScene(first, first ? "⭐ 見事！" : "✅ こんどは納得してもらえた！");
+  }else{
+    lockChoices(idx,"ng");
+    state.tried2.push(idx);
+    showRes(`<div class="result bad"><div class="head">🤔 ${ch.back}</div>
+      ${ch.note?`<div class="note">${ch.note}</div>`:""}</div>
+      <button class="btn main" onclick="rewind()">⏪ こたえなおす</button>`);
+  }
+}
+function finishScene(first, head){
+  const {c,s} = cur();
+  const isLast = state.review ? ri===retryList.length-1 : state.si===c.scenes.length-1;
+  const next = state.review ? (isLast?"retryEnd()":"ri++;scene()") : (isLast?"chapterEnd()":"nextScene()");
+  const label = state.review ? (isLast?"復習の結果へ":"次へ ▶") : (isLast?"この章のまとめへ":"次の場面へ ▶");
+  showRes(`<div class="result good"><div class="head">${head}</div><div class="exp">${s.exp}</div><span class="key">🔑 ${s.key}</span></div>
+    <button class="btn main" onclick="${next}">${label}</button>`);
+}
+
+function nextScene(){ state.si++; scene(); }
+
+function chapterEnd(){
+  state.mode="chapEnd";
+  const c = CHAPTERS[state.ci];
+  const got = state.score - state.chapStart;
+  HUB.mark("章クリア",{sec:c.no+" "+c.title, note:"1回目で正解 "+got});
+  state.chapScore[state.ci] = got;
+  renderTop();
+  const hasNext = state.pi < state.plan.length-1;
+  const nextIdx = state.ci+1;
+  app.innerHTML = `
+  <div class="card">
+    <div class="chap-band" style="background:${c.color}">
+      <div class="no">${c.no} クリア！</div>
+      <div class="ttl">${c.title}</div>
+    </div>
+    <div class="center"><span class="stars" style="font-size:30px">${"★".repeat(got)}${"☆".repeat(c.scenes.length*2-got)}</span><div style="font-weight:800">★ ${got} / ${c.scenes.length*2}</div></div>
+    <h3>🔑 この章のキーワード</h3>
+    <div class="kw">${c.keywords.map(k=>`<span>${k}</span>`).join("")}</div>
+    ${hasNext
+      ? `<button class="btn main" onclick="nextChapter()">次の時代へ ▶</button><button class="btn sub" onclick="finalScreen()">ここまでの結果を見る</button>`
+      : `<button class="btn main" onclick="finalScreen()">結果を見る 🏆</button>
+         ${state.plan.length===1 && nextIdx<CHAPTERS.length ? `<button class="btn sub" onclick="startGame([${nextIdx}])">続けて${CHAPTERS[nextIdx].no}「${CHAPTERS[nextIdx].title}」へ ▶</button>`:""}`}
+  </div>`;
+  toTop();
+}
+
+function nextChapter(){ state.pi++; state.ci = state.plan[state.pi]; chapterIntro(); }
+
+function summaryTable(){
+  return `
+  <div class="card" style="margin-top:18px">
+    <h2>📋 三大改革と田沼の政治</h2>
+    <p class="small">入試では『どの改革（だれ）の政策か』の組み合わせがねらわれる！</p>
+    <div style="overflow-x:auto">
+    <table>
+      <tr><th style="min-width:96px"></th><th style="min-width:200px">人物・おもな政策・結果</th></tr>
+      <tr><td><b>享保の改革</b><br>1716〜45年<br>（約30年間）</td><td><b>徳川吉宗</b>（8代将軍）<br>・質素・倹約令　・目安箱<br>・公事方御定書　・足高の制<br>・上げ米の制（1万石につき100石）<br>・新田開発、定免法（年貢の率を引き上げ）<br>・青木昆陽にさつまいもの研究<br>・大岡忠相（町奉行）<br>→ 財政再建はしたものの、武士の生活はゆきづまり、百姓一揆がふえた</td></tr>
+      <tr><td><b>田沼の政治</b><br>18世紀後半</td><td><b>田沼意次</b>（老中）<br>・株仲間の結成を<b>すすめ</b>、特権のかわりに税<br>・長崎貿易（俵物の輸出）・印旛沼の干拓<br>→ ワイロ政治と批判、 天明の大ききん・浅間山の大噴火・打ちこわしで職を失う</td></tr>
+      <tr><td><b>寛政の改革</b><br>1787〜93年<br>（約7年間）</td><td><b>松平定信</b>（11代将軍家斉の時の老中）<br>・倹約令　・寛政異学の禁（朱子学）<br>・囲米（1万石につき50石）<br>・旧里帰農令　・棄捐令<br>・出版統制（林子平を罰する）<br>→ 窮屈さに反発が出て、失敗</td></tr>
+      <tr><td><b>天保の改革</b><br>1841〜43年<br>（約3年間）</td><td><b>水野忠邦</b>（12代将軍家慶の時の老中）<br>・倹約令（出版・風俗の取りしまり）<br>・人返しの法（出稼ぎ禁止）<br>・株仲間<b>解散</b>　・上知令<br>→ 大名・旗本が反発し、2年余りで失脚</td></tr>
+    </table>
+    </div>
+    <p class="small" style="margin-top:10px">⚠️ 株仲間：田沼は<b>すすめる</b>、水野は<b>解散</b>。正反対！<br>⚠️ 米：上げ米（吉宗・100石を<b>納めさせる</b>）／囲米（定信・50石を<b>たくわえさせる</b>）。<br>⚠️ 農民を村へ：旧里帰農令（定信・<b>すすめる</b>）／人返しの法（忠邦・<b>強制</b>）。<br>⚠️ 文化：元禄文化＝5代綱吉・上方中心、化政文化＝11代家斉・江戸中心。</p>
+  </div>`;
+}
+
+function finalScreen(){
+  state.mode="final";
+  renderTop();
+  const pct = state.total ? Math.round(state.score/state.total*100) : 0;
+  const r = RANKS.find(x=>pct>=x.min);
+  const played = Object.keys(state.chapScore).map(Number);
+  app.innerHTML = `
+  <div class="card center">
+    <div class="big-emoji">${r.face}</div>
+    <div class="small" style="font-weight:700">あなたの相談役ランク</div>
+    <div class="rank">${r.name}</div>
+    <div class="scorebig">${state.score}<span style="font-size:24px"> / ${state.total}</span></div>
+    <p style="font-weight:700">${r.msg}</p>
+    <div class="chap-list" style="text-align:left">
+      ${played.map(i=>{const c=CHAPTERS[i];const g=state.chapScore[i];return `<div><i style="background:${c.color}"></i>${c.title}<span class="stars" style="margin-left:auto">${"★".repeat(g)}${"☆".repeat(c.scenes.length*2-g)}</span></div>`}).join("")}
+    </div>
+  </div>
+  ${state.missed.length?`
+  <div class="card" style="margin-top:18px">
+    <h2>🔁 復習リスト（${state.missed.length}問）</h2>
+    ${state.missed.map(m=>{const c=CHAPTERS[m.ci], s=c.scenes[m.si]; const list = m.step===1?s.choices:s.why.choices; const ok=list.find(x=>x.ok); const q = m.step===1 ? s.text.replace(/<br>/g," ")+"<br>→ "+s.q : s.why.q;
+      return `<div class="miss"><div class="t">${c.no} ${c.title}・${s.year}・${m.step===1?"助言":"なぜ？"}</div><div style="font-weight:700">${q}</div><div class="small">あなたの答え：${m.wrong}</div><div class="ans">正解：${ok.t}</div>${m.note?`<div class="small" style="color:#5a3a33">${m.note}</div>`:""}</div>`}).join("")}
+  </div>`:`<div class="card center" style="margin-top:18px"><h2>🎉 パーフェクト！</h2><p>選択肢の順番は毎回変わるので、もう一度やっても力だめしになるよ。</p></div>`}
+  ${summaryTable()}
+  ${state.missed.length?`<button class="btn main" onclick="retryMissed()">まちがえた場面だけ挑戦する</button>`:""}
+  <button class="btn ${state.missed.length?"sub":"main"}" onclick="titleScreen()">タイトルにもどる</button>`;
+  toTop();
+}
+
+/* まちがえた場面だけ再挑戦 */
+let retryList = [], ri = 0, rScore = 0;
+function retryMissed(){
+  retryList = []; state.missed.forEach(m=>{ if(!retryList.some(r=>r.ci===m.ci&&r.si===m.si)) retryList.push({ci:m.ci, si:m.si}); });
+  ri = 0; rScore = 0; state.review = true;
+  scene();
+}
+function retryEnd(){
+  topEl.innerHTML = `<span class="pill">🔁 復習モード</span>`; pfill.style.width="100%";
+  app.innerHTML = `
+  <div class="card center">
+    <div class="big-emoji">${rScore===retryList.length*2?"🎉":"💪"}</div>
+    <h2>復習 ★ ${rScore} / ${retryList.length*2}</h2>
+    <p style="font-weight:700">${rScore===retryList.length*2?"苦手を全部つぶせた！":"あと少し。もう一度チャレンジしてみよう。"}</p>
+    <button class="btn main" onclick="titleScreen()">タイトルにもどる</button>
+  </div>`;
+}
+
+titleScreen();
+</script>
+</body>
+</html>

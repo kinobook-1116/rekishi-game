@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>幕末の相談役 ～江戸時代（3）～</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf5e9; --paper:#fffdf7; --ink:#2b2622; --sub:#6d6259;
+  --red:#c8463a; --red-l:#fbe4df; --green:#2f8f5b; --green-l:#e1f3e8;
+  --gold:#e3a72f; --navy:#2d4a7a; --line:#e6dccb;
+  --c1:#d9822b; --c2:#3f8f8a; --c3:#5b6fb5; --c4:#3a7ca5; --c5:#7b8a35; --c6:#a0623a; --c7:#8a6d2f; --c8:#c2577a; --c9:#7a4fa3;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"M PLUS 1p",sans-serif; color:var(--ink); background:var(--bg);
+  background-image:radial-gradient(circle at 10% 10%, #fff3d6 0, transparent 40%),radial-gradient(circle at 90% 80%, #fde8dc 0, transparent 45%);
+  min-height:100vh; line-height:1.7; font-size:17px;
+}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;min-height:36px}
+.pill{background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;white-space:nowrap}
+.stars{color:var(--gold)}
+.progress{height:10px;background:#efe5d3;border-radius:99px;overflow:hidden;margin-bottom:16px}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--gold),var(--red));width:0;transition:width .4s}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:0 6px 0 #eadfcb;animation:pop .35s ease}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;font-weight:800}
+h2{font-size:24px;margin:4px 0 8px;font-weight:800}
+h3{font-size:19px;margin:18px 0 8px;font-weight:800}
+.center{text-align:center}
+.big-emoji{font-size:64px;line-height:1.1}
+.lead{color:var(--sub);font-weight:500}
+.btn{display:block;width:100%;border:none;border-radius:16px;padding:15px 18px;font-family:inherit;font-size:18px;font-weight:800;cursor:pointer;margin-top:16px;transition:transform .1s, filter .1s}
+.btn:active{transform:scale(.98)}
+.btn.main{background:var(--red);color:#fff;box-shadow:0 5px 0 #943127}
+.btn.sub{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 #eadfcb}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:16px 0 4px}
+.flow span{background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px 10px;font-weight:700;font-size:14px}
+.flow b{color:var(--red);font-size:18px}
+.chap-band{border-radius:16px;color:#fff;padding:16px 18px;margin:-4px -2px 16px}
+.chap-band .no{font-weight:800;opacity:.9;font-size:15px}
+.chap-band .ttl{font-weight:800;font-size:26px;line-height:1.3}
+.chap-band .yr{font-weight:700;opacity:.95}
+.who{display:flex;align-items:center;gap:12px;margin:12px 0}
+.who .face{font-size:44px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid var(--line);border-radius:50%;flex-shrink:0}
+.who .name{font-weight:800}
+.who .role{font-size:14px;color:var(--sub)}
+.bubble{position:relative;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0 6px;font-weight:500}
+.bubble:before{content:"";position:absolute;top:-10px;left:26px;border:10px solid transparent;border-bottom-color:var(--line);border-top:0}
+.bubble:after{content:"";position:absolute;top:-7px;left:28px;border:8px solid transparent;border-bottom-color:#fff;border-top:0}
+.year{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:1px 10px;font-weight:700;font-size:14px}
+.q{font-weight:800;font-size:19px;margin:16px 0 6px;padding-left:12px;border-left:6px solid var(--red)}
+.choice{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #eadfcb;transition:transform .1s}
+.choice:hover{border-color:#d8c7a8}
+.choice:active{transform:translateY(2px);box-shadow:0 2px 0 #eadfcb}
+.choice .mk{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800}
+.choice.ok{background:var(--green-l);border-color:var(--green)}
+.choice.ok .mk{background:var(--green);color:#fff}
+.choice.ng{background:var(--red-l);border-color:var(--red)}
+.choice.ng .mk{background:var(--red);color:#fff}
+.choice[disabled]{cursor:default}
+.choice.tried{background:#eeeae3;color:#9a9087;border-style:dashed;box-shadow:none;text-decoration:line-through}
+.choice.tried .mk{background:#c9c0b4;color:#fff}
+.choice.tried .small{text-decoration:none;display:block}
+.choice.picked{background:#fff6dc;border-color:var(--gold)}
+.choice.picked .mk{background:var(--gold);color:#fff}
+.adopted{margin-top:14px;background:var(--green-l);border:2px solid var(--green);border-radius:12px;padding:8px 12px;font-weight:700}
+.bubble.why{border-color:var(--navy)}
+.ifbox{margin-top:16px;border-radius:16px;padding:14px 16px;background:#fffbea;border:2px dashed var(--gold);font-weight:500;animation:pop .3s ease}
+.ifbox .head{font-weight:800;font-size:19px;margin-bottom:6px}
+.rewind{background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;margin-bottom:12px;animation:pop .4s ease}
+.result{margin-top:16px;border-radius:16px;padding:14px 16px;animation:pop .3s ease}
+.result.good{background:var(--green-l);border:2px solid var(--green)}
+.result.bad{background:var(--red-l);border:2px solid var(--red)}
+.result .head{font-weight:800;font-size:20px;margin-bottom:4px}
+.result .note{font-weight:500;margin:2px 0 8px;color:#5a3a33}
+.exp{background:#fff;border-radius:12px;padding:10px 12px;font-weight:500}
+.key{display:inline-block;margin-top:8px;background:var(--gold);color:#3b2a05;border-radius:8px;padding:2px 10px;font-weight:800;font-size:15px}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.kw span{background:#fff;border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:700;font-size:15px}
+.scorebig{font-size:52px;font-weight:800;color:var(--red);line-height:1.2}
+.rank{display:inline-block;background:var(--navy);color:#fff;padding:6px 18px;border-radius:999px;font-weight:800;font-size:20px;margin-top:6px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{border:2px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+th{background:#f6ecda;font-weight:800}
+.miss{background:#fff;border:2px solid var(--line);border-left:6px solid var(--red);border-radius:12px;padding:10px 12px;margin-top:10px}
+.miss .ans{font-weight:800;color:var(--green)}
+.miss .t{font-size:14px;color:var(--sub);font-weight:700}
+.kyoka{background:#fff;border:2px dashed var(--c3);border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:700}
+.chap-list{display:grid;gap:8px;margin-top:14px}
+.chap-list div{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700}
+.chap-btn{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #eadfcb;text-align:left}
+.chap-btn:active{transform:translateY(2px)}
+.inbox{margin-top:12px}
+.inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink)}
+.inbox input:focus{outline:none;border-color:var(--red)}
+.hintbox{margin-top:10px;background:#fff6dc;border:2px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:700}
+.tag{display:inline-block;font-size:13px;background:var(--navy);color:#fff;border-radius:999px;padding:1px 8px;vertical-align:middle;margin-left:4px}
+.chap-list i{font-style:normal;width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.small{font-size:14px;color:var(--sub)}
+@media (max-width:480px){h1{font-size:25px}.chap-band .ttl{font-size:22px}body{font-size:16px}}
+</style>
+</head>
+<body><a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none;letter-spacing:.02em">← 歴史ゲーム館にもどる</a><script>/* ===== 歴史ゲーム館：記録係（Apps Script版） ===== */
+window.HUB = (function () {
+  var GAME = "bakumatsu-soudan", TITLE = "幕末の相談役 ～江戸時代（3）～";
+  var sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  var seq = 0, tries = {}, queue = [], timer = null, sending = false;
+  function ls(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
+  }
+  var player = ls("hub-player") || "（未設定）";
+  function strip(s) {
+    if (s === undefined || s === null) return "";
+    var d = document.createElement("div"); d.innerHTML = String(s);
+    return (d.textContent || "").replace(/\s+/g, " ").trim().slice(0, 400);
+  }
+  function pending() { try { return JSON.parse(ls("hub-pending") || "[]") || []; } catch (e) { return []; } }
+  function savePending(list) { ls("hub-pending", JSON.stringify(list.slice(-500))); }
+  var EXEC = "https://script.google.com/macros/s/AKfycbyks_E5wRd5zxkS967ygYV9CU4fRIAf-Byg20015pfdCqbZtVbaC4eMUg7vy1ENN0HW/exec";
+  function send() {
+    timer = null;
+    if (sending) { timer = setTimeout(send, 1500); return; }
+    var batch = pending().slice(0, 80);
+    if (!batch.length) return;
+    if (!window.fetch) return;
+    sending = true;
+    fetch(EXEC, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ rows: batch }) })
+      .then(function () {
+        var ids = {}; batch.forEach(function (r) { ids[r.id] = 1; });
+        var rest = pending().filter(function (r) { return !ids[r.id]; });
+        savePending(rest); sending = false;
+        if (rest.length) timer = setTimeout(send, 500);
+      })
+      .catch(function () { sending = false; });
+  }
+  function push(row) {
+    var list = pending(); list.push(row); savePending(list);
+    if (!timer) timer = setTimeout(send, 1200);
+  }
+  function base(ev) {
+    seq++;
+    return { id: sid + "-" + seq, ts: new Date().toISOString(), sid: sid, player: player, game: GAME, title: TITLE, ev: ev };
+  }
+  function log(o) {
+    o = o || {};
+    var key = strip(o.sec) + "|" + strip(o.q) + "|" + (o.step || "");
+    tries[key] = (tries[key] || 0) + 1;
+    var r = base("回答");
+    r.sec = strip(o.sec); r.q = strip(o.q); r.step = o.step || "";
+    r.tryNo = tries[key]; r.ans = strip(o.ans);
+    r.ok = o.ok === true ? "○" : o.ok === false ? "×" : "";
+    r.correct = strip(o.correct); r.kind = o.kind || ""; r.note = strip(o.note);
+    r.mode = o.mode || "";
+    push(r);
+  }
+  function mark(ev, o) {
+    o = o || {};
+    var r = base(ev);
+    r.sec = strip(o.sec); r.q = strip(o.q); r.ans = strip(o.ans); r.note = strip(o.note);
+    push(r);
+  }
+  window.addEventListener("pagehide", send);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") send(); });
+  setTimeout(function () { mark("開始"); send(); }, 300);
+  return { log: log, mark: mark, flush: send };
+})();
+</script>
+<div class="wrap">
+  <div class="top" id="top"></div>
+  <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
+  <div id="app"></div>
+</div>
+
+<script>
+/* 幕末編データ。C=選択肢 [文, then, note]（thenなし＝正解）、W=なぜ [文, back, note]（backなし＝正解） */
+function SC(o){
+  const ch=o.c.map(a=>a.length===1?{t:a[0],ok:true}:{t:a[0],then:a[1],note:a[2]});
+  const wy=o.w.map(a=>a.length===1?{t:a[0],ok:true}:{t:a[0],back:a[1],note:a[2]});
+  const s={year:o.y,text:o.t,q:o.q||"どう助言する？",choices:ch,why:{q:o.wq,choices:wy},exp:o.e,key:o.k};
+  if(o.who) s.who={face:o.who[0],name:o.who[1]};
+  return s;
+}
+const CHAPTERS = [
+ {no:"第1章",title:"北からの来航者",years:"1792〜1808年",color:"var(--c4)",
+  leader:{face:"🧓",name:"老中・松平定信",role:"寛政の改革を進めている"},
+  intro:"あなたは時をかける『相談役』。18世紀の終わり、北の海にロシアの船があらわれた。200年近く続いた鎖国が、ゆさぶられはじめる…。幕府の相談にのろう！",
+  keywords:["ラクスマン（1792年・根室）","大黒屋光太夫","林子平『海国兵談』","レザノフ（1804年・長崎）","伊能忠敬","間宮林蔵・間宮海峡"],
+  scenes:[
+   SC({y:"1792年",t:"林子平という者が『海国兵談』という本で、『海に囲まれた日本は、海岸の守りを固めよ』と書いておる。幕府の政治に口を出すとはけしからん…。",
+    c:[["幕府を批判したとして処罰する"],
+       ["本をほめて、海岸防備の役人にする","林子平が海の守りの責任者に！…しかし、史実の幕府はそうしなかった。","幕府（松平定信）は林子平を処罰した。"],
+       ["何もせず、本はそのまま売らせる","本は江戸じゅうで売れた…。しかし、史実の幕府は見のがさなかった。","寛政の改革では出版の取りしまりもきびしかったよ。"]],
+    wq:"定信「ふむ。しかし皮肉なことに、その数か月後、何がおこったか知っておるか？」",
+    w:[["ロシアのラクスマンが根室に来た"],
+       ["アメリカのペリーが浦賀に来た","定信「ペリー？それはずっと先の話じゃ」","ペリー来航は1853年。60年もあと。"],
+       ["イギリスが長崎に攻めこんだ","定信「そのような戦はおこっておらんぞ」","ロシアの使節が根室に来た。"]],
+    e:"林子平は『海国兵談』で海岸防備の必要を説いたが、1792年、寛政の改革を進める老中・松平定信に処罰された。その数か月後にラクスマンが来航し、林子平の心配が現実になった。",k:"林子平『海国兵談』"}),
+   SC({y:"1792年",t:"ロシアの使節ラクスマンが、漂流民の大黒屋光太夫を連れて根室に来た。『日本と通商（貿易）をしたい』と言っておる。",
+    c:[["光太夫を受け取り、通商は断る"],
+       ["通商を認め、ロシアと貿易を始める","ロシアとの貿易がスタート！…しかし、史実の日本は、まだ鎖国を続けていた。","幕府は通商を断った。鎖国が終わるのは60年以上あとのペリー来航のとき。"],
+       ["光太夫ごと船を追い返す","光太夫は日本に帰れず、ロシアへ逆もどり…。","幕府は光太夫を受け取った。断ったのは通商のほう。"]],
+    wq:"定信「うむ。して、なぜ通商は断るのじゃ？」",
+    w:[["鎖国（長崎でオランダ・中国とだけ貿易）を守るため"],
+       ["ロシアの品物は、日本ではだれも買いたがらないから","定信「品物の良し悪しの話ではあるまい？」","問題は幕府の『鎖国』という方針だよ。"],
+       ["ロシアとは、すでに北の島で戦争をしていたから","定信「戦などしておらんぞ？」","このときロシアと戦争はしていない。"]],
+    e:"ラクスマンは根室に来航し、漂流民の大黒屋光太夫を送り届けた。幕府は通商を断り、長崎への入港許可証だけをわたした。",k:"ラクスマン（1792年・根室）"}),
+   SC({y:"1804年",who:["👨‍⚖️","長崎奉行"],t:"ロシアの使節レザノフが、ラクスマンがもらった許可証を持って長崎に来た。『約束どおり通商を』と言っておる。",
+    c:[["半年待たせたうえで、通商を断る"],
+       ["約束どおり、通商を認める","ロシアとの貿易が始まった！…しかし、史実の幕府は断った。","幕府はふたたび通商を断った。"],
+       ["許可証をとりあげて、すぐ砲撃する","大砲を撃ちかけた！…しかし、史実ではそこまでしていない。","幕府は砲撃せず、断って帰らせた。"]],
+    wq:"長崎奉行「断られたロシアは、そのあと北の島々をおそったそうじゃ。幕府はどうしたと思う？」",
+    w:[["蝦夷地を幕府が直接おさめ、守りを固めた"],
+       ["蝦夷地をロシアにゆずり、争いをさけた","長崎奉行「ゆずるわけがなかろう！」","幕府は蝦夷地を直接支配した。"],
+       ["蝦夷地から日本人をすべて引きあげさせた","長崎奉行「それでは守れんではないか」","守りを固めるため、幕府が直接おさめたよ。"]],
+    e:"1804年、ロシア使節レザノフが長崎に来航したが、幕府は通商を断った。ロシアの南下にそなえ、幕府は蝦夷地を直接支配し、北方の探検を進めた。",k:"レザノフ（1804年・長崎）"}),
+   SC({y:"1800年ごろ",who:["👨‍💼","幕府の役人"],t:"外国船にそなえるには、正確な日本地図がいる。だれに測量をまかせればよいかのう？",
+    c:[["50歳すぎから天文学を学んだ伊能忠敬"],
+       ["エレキテルを復元した発明家・平賀源内","源内は発明に夢中で、地図はなかなか進まない…。","日本地図をつくったのは伊能忠敬。平賀源内は田沼時代の発明家。"],
+       ["『解体新書』を出した医者・杉田玄白","玄白は医者。測量の道具の使い方がわからない…。","杉田玄白は医学（蘭学）の人。地図は伊能忠敬だよ。"]],
+    wq:"役人「なるほど。伊能は何年かけて、どこを測ったのじゃ？」",
+    w:[["17年かけて、全国の沿岸（海岸線）を測った"],
+       ["3年かけて、江戸の町だけを測った","役人「江戸だけでは日本地図にならんぞ？」","全国の海岸線を、17年かけて歩いて測ったよ。"],
+       ["40年かけて、全国の山の高さを測った","役人「山ではなく、守りに必要なのは海岸じゃろう」","測ったのは全国の沿岸。"]],
+    e:"伊能忠敬は50歳をすぎて江戸で天文学を学び、1800年の蝦夷地から17年かけて全国の沿岸を測量した。地図『大日本沿海輿地全図』は、忠敬の死後に弟子たちが完成させた。",k:"伊能忠敬『大日本沿海輿地全図』"}),
+   SC({y:"1808年",who:["🧭","探検家・間宮林蔵"],t:"幕府の命令で、蝦夷地のさらに北・樺太を探検することになった。いちばん確かめるべきことは何だろう？",
+    c:[["樺太が島なのか、大陸の一部なのか"],
+       ["樺太に金や銀がとれる山があるか","金山さがしに夢中に…。しかし、史実の林蔵の目的はちがった。","林蔵が確かめたのは、樺太が島かどうか。"],
+       ["樺太で米がつくれるかどうか","田んぼの調査を始めた…。しかし、史実の目的はちがった。","林蔵が確かめたのは、樺太が島かどうか。"]],
+    wq:"林蔵「樺太は島だった！大陸との間の海は、のちに何とよばれる？」",
+    w:[["間宮海峡"],
+       ["宗谷海峡","林蔵「宗谷海峡は、蝦夷地と樺太の間だよ」","大陸と樺太の間＝間宮海峡。"],
+       ["津軽海峡","林蔵「津軽海峡は、本州と蝦夷地の間だよ」","大陸と樺太の間＝間宮海峡。"]],
+    e:"1808年、間宮林蔵は宗谷を出発して樺太を探検し、樺太が島であることを確かめた。大陸と樺太の間の海峡は、間宮海峡とよばれる。",k:"間宮林蔵・間宮海峡"})
+  ]},
+
+ {no:"第2章",title:"打ちはらうか、あたえるか",years:"1825〜1844年",color:"var(--c8)",
+  leader:{face:"👴",name:"幕府の老中",role:"外国船への対応になやむ"},
+  intro:"19世紀になると、イギリスやアメリカの船も日本の近くにあらわれた。幕府はきびしい態度に出るが、海の向こうでは大事件がおこる…。",
+  keywords:["異国船打払令（1825年）","モリソン号事件（1837年）","渡辺崋山『慎機論』・高野長英『戊戌夢物語』","蛮社の獄（1839年）","アヘン戦争（1840〜42年）","薪水給与令（1842年・水野忠邦）"],
+  scenes:[
+   SC({y:"1825年",t:"イギリスの船が勝手に上陸し、事件をおこす。こまったものじゃ。どうしたらよいかのう？",
+    c:[["中国・オランダ以外の船は、打ちはらえと命じる"],
+       ["思いきって開国し、イギリスとも貿易を始める","イギリスと貿易開始！…しかし、史実の幕府は正反対の道をえらんだ。","幕府は鎖国を守るため、きびしい命令を出した。"],
+       ["どの国の船にも、水や燃料をあたえて帰らせる","外国船に親切にした！…しかし、それは17年もあとの方針。","やさしい方針（薪水給与令）は1842年。1825年はきびしい方針。"]],
+    wq:"老中「うむ、異国船打払令じゃな。なぜ中国とオランダはのぞくのじゃ？」",
+    w:[["鎖国中も長崎で貿易をしてきた国だから"],
+       ["中国とオランダの船は、武器をのせていないから","老中「武器の話ではあるまい？」","中国とオランダは、鎖国中も長崎で貿易を認められていた国。"],
+       ["中国とオランダとは、戦争をしていたから","老中「戦をしている国の船こそ打つじゃろう？」","中国とオランダは、長崎で貿易をしていた国。"]],
+    e:"1825年、幕府は異国船打払令（無二念打払令）を出し、中国・オランダ以外の外国船は武力で打ちはらうよう命じて、鎖国を守ろうとした。",k:"異国船打払令（1825年）"}),
+   SC({y:"1837年",who:["👮","浦賀奉行所の役人"],t:"アメリカの商船モリソン号が、日本人の漂流民を乗せて浦賀に来ました。通商も求めているようです。",
+    c:[["打払令どおり、大砲で打ちはらう"],
+       ["漂流民を受け取り、水や食料をあたえる","船は感謝して帰っていった…。しかし、史実はちがった。","このときは打払令がまだ生きていた。モリソン号は砲撃された。"],
+       ["通商を認めて、浦賀を開く","浦賀の港が開かれた！…しかし、史実の幕府は砲撃した。","浦賀が注目されるのは、16年後のペリー来航のとき。"]],
+    wq:"役人「ところが、この砲撃を批判した学者たちがいるそうです。なぜ批判したのでしょう？」",
+    w:[["漂流民を送ってきた船まで打てば、外国を怒らせるから"],
+       ["すぐに幕府をたおし、天皇中心の政治にするべきだから","役人「そこまでは言っておりませんよ？」","批判したのは打払令のやり方。倒幕の主張ではない。"],
+       ["打ちはらうだけでなく、アメリカと戦争して勝つべきだから","役人「戦争をすすめたのではないようですが…」","むしろ外国を怒らせるのを心配したんだよ。"]],
+    e:"1837年、漂流民を乗せて浦賀と薩摩の山川に来たアメリカ商船モリソン号を、幕府は打払令にもとづき砲撃した（モリソン号事件）。",k:"モリソン号事件（1837年）"}),
+   SC({y:"1839年",t:"蘭学者の渡辺崋山が『慎機論』、高野長英が『戊戌夢物語』で、幕府のやり方を批判しておる。",
+    c:[["二人を処罰する"],
+       ["二人を外国との交渉役にとりたてる","蘭学者が外交の担当に！…しかし、史実の幕府はゆるさなかった。","幕府は二人を処罰した。"],
+       ["本をほめて、全国に配る","批判の本が全国へ…。しかし、史実はちがった。","幕府は批判をゆるさず、二人を処罰した。"]],
+    wq:"老中「この処罰を、のちに何とよぶか知っておるか？」",
+    w:[["蛮社の獄"],
+       ["安政の大獄","老中「それは20年ほどあと、井伊直弼のときじゃ」","1839年の蘭学者の処罰は蛮社の獄。"],
+       ["寛政異学の禁","老中「それは松平定信の学問のとりしまりじゃ」","1839年の蘭学者の処罰は蛮社の獄。"]],
+    e:"1839年、渡辺崋山（『慎機論』）と高野長英（『戊戌夢物語』）らが処罰された。これを蛮社の獄という。高野長英は牢から脱獄し、各地にかくれたが、のちに自害した。",k:"蛮社の獄（1839年）"}),
+   SC({y:"1842年",who:["🧐","老中・水野忠邦"],t:"天保の改革のさなかに大事件じゃ。大国の清が、アヘン戦争でイギリスに負けたらしい！打払令はこのままでよいか？",
+    c:[["打払令をやめ、水や燃料をあたえる"],
+       ["打払令をもっときびしくする","さらに強く打ちはらった！…しかし、史実の忠邦は方針をやわらげた。","忠邦は1842年に薪水給与令を出した。"],
+       ["ただちに開国して、貿易を始める","開国した！…しかし、開国はまだ12年先。","この時点では、鎖国はやめずに態度だけやわらげた。"]],
+    wq:"忠邦「なぜ方針を変えるべきなのじゃ？」",
+    w:[["外国船を打てば、清のように戦争で負けるおそれがあるから"],
+       ["清がイギリスに勝ったので、清のやり方をまねしたいから","忠邦「いや、清は負けたのじゃぞ？」","大国の清が負けた→イギリスはおそろしい、と考えたんだよ。"],
+       ["長崎のオランダ商館長に、そうしろと命令されたから","忠邦「オランダに命令されるいわれはない」","清の敗北を知って、自分たちで方針を変えたんだよ。"]],
+    e:"アヘン戦争（1840〜42年）で清がイギリスに負けたことを知った幕府は、1842年、異国船打払令をやわらげ、外国船に水や燃料をあたえる薪水給与令を出した。",k:"アヘン戦争→薪水給与令（1842年）"}),
+   SC({y:"1844年",t:"オランダの国王から手紙が来た。『世界は変わった。日本も開国したほうがよい』とすすめておる。",
+    c:[["すすめを断り、鎖国を続ける"],
+       ["すすめにしたがって開国する","日本は開国した！…しかし、史実の幕府は断った。","幕府は鎖国を守ろうとした。開国はペリー来航のあと。"],
+       ["怒って、オランダとの貿易もやめる","長崎のオランダ商館が閉じられた…。しかし、そんなことはしていない。","オランダとの貿易は続いた。"]],
+    wq:"老中「そのころ、アメリカも日本の開国をのぞんでいたらしい。なぜじゃ？」",
+    w:[["捕鯨船や中国へ行く船が、立ち寄れる港がほしかったから"],
+       ["アメリカで米が不足し、日本の米を大量に買いたかったから","老中「米がめあてではないらしいぞ」","太平洋を行き来する船の寄港地がほしかったんだよ。"],
+       ["佐渡などの日本の金山を、すべて買い取りたかったから","老中「金山の話は聞いておらんぞ」","中国との貿易や捕鯨船のための寄港地がほしかった。"]],
+    e:"産業革命を進めた欧米諸国は、原料や市場を求めてアジアに進出した。とくにアメリカは、中国との貿易や捕鯨船の寄港地として日本の開国を必要としていた。幕府はオランダ国王の開国のすすめも断った。",k:"アメリカが開国を求めた理由"})
+  ]},
+
+ {no:"第3章",title:"黒船来航と開国",years:"1853〜1859年",color:"var(--c3)",
+  leader:{face:"😰",name:"老中・阿部正弘",role:"黒船の対応にあたる"},
+  intro:"1853年、浦賀の沖に、黒くて大きな煙をはく船があらわれた。日本中が大さわぎ！ここから日本は、開国へと動きだす。",
+  keywords:["ペリー（1853年・浦賀）","黒船・上喜撰の狂歌","日米和親条約（1854年・下田・函館）","ハリス","日米修好通商条約（1858年・井伊直弼）","安政の五カ国条約","関税自主権がない・領事裁判権","横浜・生糸・物価の上昇・金の流出"],
+  scenes:[
+   SC({y:"1853年",t:"アメリカのペリーが4隻の黒船で浦賀に来た！大統領の手紙をわたし、開国を求めておる。黒船の大砲はおそろしい…。",
+    c:[["手紙を受け取り、返事は翌年と約束する"],
+       ["打払令のころのように、砲撃する","砲撃を始めた！…黒船の大砲が火をふき、江戸の町はパニックに…。","幕府は戦わず、手紙を受け取って帰ってもらった。"],
+       ["その場で開国を約束する","その場で開国！…しかし、史実の幕府はすぐには決めなかった。","返事は翌年に先のばしした。"]],
+    wq:"阿部「なぜ、その場で答えずに先のばしするのじゃ？」",
+    w:[["戦えば負けるが、鎖国をやめる決心もつかないから"],
+       ["将軍が京都へ出かけていて、すぐに相談できないから","阿部「将軍さまは江戸城におられるぞ？」","戦っても勝てない。でも開国もすぐには決められない…という迷い。"],
+       ["冬が近づき、黒船がまもなく動けなくなるから","阿部「黒船は冬でも動けるぞ」","答えを出せなかったのは、幕府の迷いのため。"]],
+    e:"1853年、アメリカ東インド艦隊司令長官ペリーが軍艦4隻で浦賀に来航し、フィルモア大統領の国書をわたして開国を求めた。人々は『泰平の眠りをさます上喜撰（じょうきせん）たった四はいで夜も寝られず』とよんだ。上喜撰＝上等なお茶と蒸気船をかけている。",k:"ペリー来航（1853年・浦賀）"}),
+   SC({y:"1854年",t:"約束どおり、ペリーが7隻をひきいて、また来た。もう断れそうにない…。どんな条約を結ぶ？",
+    c:[["港を開き、水・食料・燃料をあたえる条約"],
+       ["港を開き、商人どうしで自由に貿易をする条約","貿易がスタート！…しかし、このときの条約では、まだ貿易は始まらない。","貿易が始まるのは、4年後の日米修好通商条約から。"],
+       ["条約は結ばず、浦賀の砲台で黒船と戦う","戦いが始まった！…しかし、史実では戦っていない。","幕府は日米和親条約を結んだ。"]],
+    wq:"阿部「日米和親条約で開く港は、どこじゃ？」",
+    w:[["下田と函館"],
+       ["横浜と長崎","阿部「それは4年後の条約で開く港じゃ」","和親条約＝下田・函館の2港。"],
+       ["浦賀と江戸","阿部「江戸のすぐ近くは、あぶなくて開けんぞ」","和親条約＝下田（静岡県）・函館（北海道）の2港。"]],
+    e:"1854年、幕府（老中・阿部正弘）はペリーと日米和親条約を結び、下田と函館を開いて、水・食料・燃料などをあたえ、下田にアメリカの領事をおくことを認めた。これで鎖国は終わった。",k:"日米和親条約（1854年）"}),
+   SC({y:"1858年",who:["😤","大老・井伊直弼"],t:"アメリカ総領事のハリスが『貿易を始める条約を結べ』とせまっておる。だが天皇（朝廷）は反対じゃ…。",
+    c:[["天皇の許可を待たずに、条約を結ぶ"],
+       ["天皇の許可が出るまで、何年でも待つ","待ちつづけた…。ハリスはしびれをきらし、『イギリスやフランスが攻めてくるぞ』とせまった。","井伊直弼は、天皇の許可なしで条約を結んだ。"],
+       ["ハリスを国へ追い返す","ハリスを追い返した！…しかし、史実では条約が結ばれた。","井伊直弼は日米修好通商条約を結んだ。"]],
+    wq:"直弼「この条約は、日本に不利な点があるそうじゃ。どこが不平等なのじゃ？」",
+    w:[["関税自主権がなく、領事裁判権を認めたこと"],
+       ["日本人がアメリカに行けないこと","直弼「行き来の話ではないぞ」","①輸入品に自由に税をかけられない（関税自主権がない）②外国人を日本の法律で裁けない（領事裁判権）。"],
+       ["日本だけが、アメリカに税をはらうこと","直弼「税をはらう約束などしておらんぞ」","日本が自由に関税をかけられない、が正しい。"]],
+    e:"1858年、大老・井伊直弼はハリスと日米修好通商条約を結んだ。函館・神奈川（横浜）・長崎・新潟・兵庫（神戸）を開き、下田は閉じた。関税自主権がなく、領事裁判権を認める不平等条約だった。同じ内容の条約をオランダ・ロシア・イギリス・フランスとも結んだ（安政の五カ国条約）。",k:"日米修好通商条約（1858年）・安政の五カ国条約"}),
+   SC({y:"1859年",who:["👨‍💼","幕府の役人"],t:"条約では『神奈川を開く』と決まった。神奈川は、東海道の宿場町じゃが…。",
+    c:[["東海道からはなれた横浜村に、港をつくる"],
+       ["神奈川宿を、そのまま港にする","外国人と、大名行列や旅人が同じ道に…。トラブルがあいついだ！","幕府は、はなれた横浜村に港をつくった。"],
+       ["神奈川を開くのをやめ、浦賀を開く","条約とちがう港に…。アメリカがかんかんに怒った！","幕府は、近くの横浜村に港をつくった。"]],
+    wq:"役人「なぜ、神奈川宿ではまずいのじゃ？」",
+    w:[["人通りが多く、外国人とのトラブルがおきやすいから"],
+       ["神奈川の海は浅くて、大きな外国船が入れないから","役人「海の深さの話ではないぞ」","人の多い東海道ぞいで、外国人とのトラブルをさけたかった。"],
+       ["神奈川には、将軍が泊まる大きな城があるから","役人「神奈川に将軍の城はないぞ？」","人の多い東海道の宿場町だったから。"]],
+    e:"幕府は、東海道の宿場町・神奈川をさけ、はなれた横浜村に港をつくった。横浜は貿易額がいちばん多い港になり、相手国はイギリスがいちばん多かった。",k:"横浜港（貿易額1位）・相手国はイギリス"}),
+   SC({y:"1859年〜",who:["🧑‍💼","横浜の商人"],t:"いよいよ貿易が始まりました！外国の商人に、どんな品を売りこめばいいでしょう？",
+    c:[["生糸"],
+       ["毛織物","外国の商人『毛織物なら、こっちが売りたいくらいだよ』…","毛織物は輸入品の1位。輸出の1位は生糸（約8割）。"],
+       ["綿織物","外国の商人『綿織物は、イギリス製のほうが安いよ』…","綿織物は輸入品。国内の綿織物業は打撃を受けた。"]],
+    wq:"商人「生糸が売れて大もうけ！…でも、町の人たちはこまっているそうです。なぜでしょう？」",
+    w:[["品物が国内で足りなくなり、物価が上がったから"],
+       ["安い外国の品が入り、物価が下がったから","商人「下がったなら、みんな喜ぶのでは？」","物価は上がった。だから生活が苦しくなった。"],
+       ["外国人がたくさん来て、仕事をうばったから","商人「外国の働き手は、そんなに来ていませんよ」","生活が苦しくなったのは、物価が上がったから。"]],
+    e:"輸出の1位は生糸（約8割）、2位は茶。輸入は毛織物・綿織物・武器・艦船など。輸出がふえて国内の品物が不足し、物価が上がって人々の生活は苦しくなった。",k:"輸出＝生糸・茶／輸入＝毛織物・綿織物"}),
+   SC({y:"1860年ごろ",who:["💰","幕府の役人"],t:"たいへんじゃ！外国人が銀を持ちこんで金に替え、日本の金が海外へどんどん出ていく！",
+    c:[["小判にふくまれる金の量をへらす"],
+       ["小判にふくまれる金の量をふやす","前より金の多い小判に…。ますます金が流れ出た！","幕府は小判の質を下げた（金をへらした）。"],
+       ["外国との貿易を、すべてやめる","貿易を止めた！…条約違反に外国が怒った。史実ではしていない。","幕府は小判の質を下げて対応した。"]],
+    wq:"役人「そもそも、なぜ金が流れ出たのじゃ？」",
+    w:[["金と銀の交換比率が、日本は1対5、外国は1対15だったから"],
+       ["佐渡金山などがほりつくされ、金がとれなくなったから","役人「金山の話ではないぞ」","日本では外国より少ない銀で金に替えられた。"],
+       ["外国の金貨のほうが、日本の小判より質が悪かったから","役人「外国の金貨の話ではないぞ」","交換比率のちがいが原因だよ。"]],
+    e:"日本では金と銀の交換比率が1対5、外国では1対15だったため、金が大量に流出した。幕府は小判の質を下げたので、物価はさらに上がった。生活苦の原因は開国だと考え、『外国人を打ちはらえ』という考えが強まった。",k:"金の流出・貨幣の改悪→物価上昇"})
+  ]},
+
+ {no:"第4章",title:"尊王攘夷の嵐",years:"1858〜1864年",color:"var(--c1)",
+  leader:{face:"😤",name:"大老・井伊直弼",role:"条約を結んで批判をあびている"},
+  intro:"天皇の許可なく条約を結んだ幕府に、『天皇をうやまい、外国を打ちはらえ』という尊王攘夷の声が高まる。幕府も藩も、大きくゆれる…。",
+  keywords:["尊王攘夷","安政の大獄（吉田松陰・橋本左内）","桜田門外の変（1860年）","公武合体（安藤信正・和宮）","生麦事件→薩英戦争","下関砲撃→四国連合艦隊","奇兵隊（高杉晋作）"],
+  scenes:[
+   SC({y:"1858年",t:"許可なしで条約を結んだと、尊王攘夷を唱える大名や志士がさわいでおる。わしはどうすればよい？",
+    c:[["反対する大名や志士を、きびしく処罰する"],
+       ["アメリカに、条約の取り消しを申し入れる","条約を取り消した！…アメリカとの関係は大混乱。史実ではしていない。","直弼は反対派をおさえこんだ。"],
+       ["反対派の大名を集め、意見を聞く会議をひらく","話し合いが始まった…。しかし、史実の直弼は力でおさえた。","直弼は安政の大獄で反対派を弾圧した。"]],
+    wq:"直弼「処罰した者の中に、長州で塾をひらいていた者がおる。だれじゃ？」",
+    w:[["吉田松陰"],
+       ["高杉晋作","直弼「高杉は、その塾で学んだ弟子のほうじゃ」","松下村塾をひらいたのは吉田松陰。"],
+       ["坂本竜馬","直弼「坂本は土佐の者じゃ」","長州で松下村塾をひらいたのは吉田松陰。"]],
+    e:"井伊直弼は1858年から、越前藩の橋本左内や、長州藩で松下村塾をひらいていた吉田松陰らを処罰した（安政の大獄）。松下村塾からは高杉晋作・伊藤博文らが出た。",k:"安政の大獄（1858〜59年）"}),
+   SC({y:"1860年",who:["😟","老中・安藤信正"],t:"井伊大老が、江戸城の桜田門の外で暗殺された…。幕府の力が弱まっておる。どう立て直す？",
+    c:[["朝廷との結びつきを強める"],
+       ["尊王攘夷派を、もっときびしく弾圧する","さらに弾圧した！…しかし、史実の信正はやり方を変えた。","弾圧が暗殺をまねいた。信正は朝廷と手を組む道をえらんだ。"],
+       ["将軍が政治をやめて、天皇に返す","政権を返した！…それは7年後、15代将軍・慶喜のこと。","この時点では、朝廷と結びつく（公武合体）道をえらんだ。"]],
+    wq:"信正「朝廷と結びつくために、何をしたと思う？」",
+    w:[["孝明天皇の妹・和宮を、将軍家茂の夫人に迎えた"],
+       ["将軍家の娘を、孝明天皇のきさきとしておくった","信正「逆じゃ。天皇家から将軍家へ迎えたのじゃ」","孝明天皇の妹・和宮が、14代将軍家茂の夫人になった。"],
+       ["孝明天皇を、京都から江戸城にうつした","信正「天皇は京都におられるぞ」","和宮を家茂の夫人に迎えた。"]],
+    e:"1860年、井伊直弼は桜田門外の変で暗殺された。そのあと老中・安藤信正は、朝廷と幕府の結びつきを強める公武合体策をとり、孝明天皇の妹・和宮を14代将軍・徳川家茂の夫人に迎えた。",k:"桜田門外の変（1860年）・公武合体"}),
+   SC({y:"1863年",who:["🧔","薩摩藩の家老"],t:"去年の生麦事件の仕返しに、イギリスの艦隊が鹿児島湾に来て戦になった。イギリスの大砲はすさまじかった…。これからどうする？",
+    c:[["攘夷をあきらめ、イギリスに学んで力をつける"],
+       ["もっと大きな大砲をつくって、攘夷を続ける","攘夷を続けた…。しかし、史実の薩摩は考えを変えた。","薩英戦争で、外国を打ちはらうのは無理だと知ったんだよ。"],
+       ["幕府にすべてまかせて、だまっている","幕府にまかせた…。しかし、史実の薩摩は自分たちで動きだした。","薩摩はイギリスに近づき、力をつけていった。"]],
+    wq:"家老「そもそも生麦事件とは、どんな事件じゃったかな？」",
+    w:[["藩主の父の行列を横切ったイギリス人を、藩士が殺傷した"],
+       ["イギリス船が、オランダ船を追って長崎に入った","家老「それはフェートン号事件じゃ。50年以上前のことよ」","生麦事件（1862年）は、行列を横切ったイギリス人を薩摩藩士が殺傷した事件。"],
+       ["漂流民を乗せたアメリカ船を、薩摩の山川で砲撃した","家老「それはモリソン号事件じゃ」","生麦事件は、薩摩藩士がイギリス人を殺傷した事件。"]],
+    e:"1862年、薩摩藩主の父（島津久光）の行列を横切ったイギリス人を藩士が殺傷した（生麦事件・今の横浜市）。翌1863年の薩英戦争で、薩摩藩は攘夷が無理だと知り、イギリスに近づいた。",k:"生麦事件→薩英戦争"}),
+   SC({y:"1864年",who:["😣","長州藩の家老"],t:"去年、攘夷だと下関海峡で外国船を砲撃した。…その仕返しに、4か国の艦隊が下関の砲台を攻撃し、占領されてしまった！",
+    c:[["攘夷は無理だと知り、外国の技術を取り入れる"],
+       ["下関の砲台をもっとふやして、攘夷を続ける","砲台をふやした…。しかし、史実の長州は考えを変えた。","四国連合艦隊に負け、攘夷が無理だと知ったんだよ。"],
+       ["下関を外国にゆずって、ゆるしてもらう","藩をゆずった！…そんなことは、史実ではしていない。","長州藩は外国に学び、力をつけていった。"]],
+    wq:"家老「攻めてきた4か国は、どこじゃった？」",
+    w:[["イギリス・フランス・アメリカ・オランダ"],
+       ["イギリス・ロシア・ドイツ・中国","家老「中国やドイツの船は来ておらんぞ」","四国連合艦隊＝イギリス・フランス・アメリカ・オランダ。"],
+       ["アメリカ・ロシア・フランス・ポルトガル","家老「ロシアやポルトガルではないぞ」","四国連合艦隊＝イギリス・フランス・アメリカ・オランダ。"]],
+    e:"1863年、尊王攘夷運動の中心だった長州藩は下関海峡を通る外国船を砲撃したが、翌1864年、イギリス・フランス・アメリカ・オランダの四国連合艦隊に下関の砲台を攻撃された。",k:"下関砲撃→四国連合艦隊"}),
+   SC({y:"1863年〜",who:["😎","長州藩士・高杉晋作"],t:"武士だけの軍隊では、もう外国にも幕府にも勝てん。どうすれば強い軍隊になる？",
+    c:[["身分に関係なく、能力のある者で軍隊をつくる"],
+       ["お金を出して、外国人の兵士をたくさんやとう","外国の兵がやってきた…。しかし、史実の晋作の考えはちがった。","晋作は農民や町人もふくむ軍隊をつくった。"],
+       ["身分の高い武士だけを、きびしくえりすぐる","武士だけの軍隊のまま…。それでは強くならなかった。","晋作は、身分にかかわらず能力のある者を集めた。"]],
+    wq:"晋作「この新しい軍隊を、何とよぶ？」",
+    w:[["奇兵隊"],
+       ["白虎隊","晋作「白虎隊は、会津藩の少年たちの部隊じゃ」","高杉晋作の軍隊は奇兵隊。"],
+       ["新選組","晋作「新選組は、京都で幕府のために働いた者たちじゃ」","高杉晋作の軍隊は奇兵隊。"]],
+    e:"松下村塾で学んだ長州藩士・高杉晋作は、武士・農民・町人などの身分にかかわらず、能力のある者で奇兵隊をつくった。長州藩はやがて倒幕へと向かう。",k:"高杉晋作・奇兵隊"})
+  ]},
+
+ {no:"第5章",title:"江戸幕府の終わり",years:"1866〜1869年",color:"var(--c2)",
+  leader:{face:"😄",name:"土佐藩出身・坂本竜馬",role:"日本を新しくしたいと考えている"},
+  intro:"攘夷は無理だと知った薩摩と長州。『幕府をたおし、強い国をつくろう』という動きが強まる。260年以上続いた江戸幕府の最後の場面へ！",
+  keywords:["薩長同盟（1866年・坂本竜馬・中岡慎太郎）","世直し一揆・ええじゃないか","大政奉還（1867年・徳川慶喜）","王政復古の大号令","戊辰戦争（1868〜69年）","江戸城の無血開城（勝海舟・西郷隆盛）","白虎隊（会津）・五稜郭（榎本武揚）"],
+  scenes:[
+   SC({y:"1866年",t:"薩摩と長州は、これまでずっと仲が悪かった。でも、このままでは日本は変わらん。どうする？",
+    c:[["薩摩と長州に、手を組ませる"],
+       ["長州を、幕府と仲直りさせる","長州と幕府が仲直り…。しかし、史実の竜馬が結びつけたのは別の組み合わせ。","竜馬は薩摩と長州を結びつけた。"],
+       ["土佐藩だけで、幕府をたおす","土佐藩だけで立ち上がった…。しかし、それでは力が足りない。","竜馬は薩摩と長州の仲立ちをした。"]],
+    wq:"竜馬「なぜ、仲の悪かった2つの藩が手を組めたんじゃろう？」",
+    w:[["どちらも攘夷は無理と知り、幕府をたおそうと考えたから"],
+       ["どちらの藩主も将軍の親せきで、もともと仲間だったから","竜馬「親せきなら、たおそうとはせんじゃろう？」","薩英戦争・下関砲撃で攘夷は無理と知り、倒幕で考えが一致したんだよ。"],
+       ["どちらも幕府から、ほうびの領地をもらったから","竜馬「ほうびをくれる幕府を、たおすかのう？」","攘夷は無理→幕府をたおして強い国に、という考えが一致した。"]],
+    e:"1866年、土佐藩出身の坂本竜馬・中岡慎太郎の仲立ちで、薩摩藩（西郷隆盛ら）と長州藩（桂小五郎ら）が薩長同盟を結んだ。同じ年、物価の上昇などで、各地で世直し一揆や打ちこわしがおこった。",k:"薩長同盟（1866年）"}),
+   SC({y:"1867年",who:["🤔","15代将軍・徳川慶喜"],t:"薩摩と長州が、武力で幕府をたおそうとしておる。土佐藩からは、ある意見が届いた…。どうする？",
+    c:[["政権を、自分から朝廷に返す"],
+       ["薩長と、すぐに全面戦争をする","すぐに戦いを始めた…。しかし、史実の慶喜は先に手を打った。","慶喜は、土佐藩の意見を受け入れて政権を返した（大政奉還）。"],
+       ["将軍をやめて、外国へのがれる","外国へのがれた！…そんなことは、史実ではしていない。","慶喜は大政奉還を行った。"]],
+    wq:"慶喜「なぜ自分から政権を返すのが、よいのじゃ？」",
+    w:[["武力でたおされるのをさけ、力を残せるから"],
+       ["天皇に命令されて、しかたがないから","慶喜「天皇の命令ではないぞ」","武力でたおされる前に返し、新しい政治の中でも力を残そうとした。"],
+       ["重い病気になり、政治を続けられなくなったから","慶喜「わしは元気じゃ」","武力対決をさけようとしたんだよ。"]],
+    e:"1867年、15代将軍・徳川慶喜は、武力対決をさけようとする土佐藩の意見を受け入れ、政権を朝廷に返した（大政奉還）。このころ、民衆が『ええじゃないか』とおどり歩くさわぎが広まった。",k:"大政奉還（1867年）"}),
+   SC({y:"1867年12月",who:["💪","薩摩藩士・西郷隆盛"],t:"慶喜どのは政権を返した。だが、まだ広い領地と大きな力を持っておる。倒幕派としては、どうする？",
+    c:[["新政府を宣言し、慶喜に領地を返させる"],
+       ["慶喜どのを、新政府のリーダーにむかえる","慶喜が新政府のトップに…。しかし、史実の倒幕派はそれをゆるさなかった。","倒幕派は慶喜を新政府から外し、領地と官職の返上をせまった。"],
+       ["薩長の兵を京都から引きあげ、様子を見る","様子を見ていた…。しかし、史実の倒幕派はすぐ動いた。","同じ年の12月に、王政復古の大号令が出された。"]],
+    wq:"西郷「この宣言を、何とよぶ？」",
+    w:[["王政復古の大号令"],
+       ["大政奉還","西郷「それは慶喜どのが政権を返したことじゃ」","天皇中心の新政府をつくる宣言＝王政復古の大号令。"],
+       ["公武合体","西郷「それは朝廷と幕府が手を組むことじゃ」","天皇中心の新政府をつくる宣言＝王政復古の大号令。"]],
+    e:"1867年12月、倒幕派は天皇を中心とする新政府をつくることを宣言した（王政復古の大号令）。そして慶喜に領地と官職を返すようせまったため、旧幕府側ははげしく反発した。",k:"王政復古の大号令（1867年）"}),
+   SC({y:"1868年",who:["🧑‍✈️","幕臣・勝海舟"],t:"京都の鳥羽・伏見の戦いで旧幕府軍は負けた。新政府軍が、江戸総攻撃の準備をしておる！どうする？",
+    c:[["西郷と話し合い、江戸城を明けわたす"],
+       ["江戸の町で、最後の一人まで戦う","江戸の町が戦場に…。100万人の町が火の海に！","勝海舟は西郷隆盛と話し合い、戦わずに江戸城を明けわたした。"],
+       ["江戸城に火をつけて、北へにげる","江戸城が燃えた…。そんなことは、史実ではしていない。","江戸城は無傷のまま明けわたされた（無血開城）。"]],
+    wq:"海舟「なぜ戦わずに明けわたすのが、よいのじゃ？」",
+    w:[["江戸の町と人々を、戦火から守れるから"],
+       ["西郷と自分が、親せきだったから","海舟「親せきではないぞ」","江戸の町と人々の命を守るためだよ。"],
+       ["新政府軍の数が、とても少なかったから","海舟「少なければ、戦って勝てるじゃろう？」","戦えば江戸の町が焼けてしまう。それをさけたんだよ。"]],
+    e:"1868年、鳥羽・伏見の戦いで戊辰戦争が始まった。旧幕府側の勝海舟（1860年に咸臨丸で太平洋を横断）と新政府軍の西郷隆盛が話し合い、江戸城は戦わずに明けわたされた（無血開城）。",k:"戊辰戦争・江戸城の無血開城"}),
+   SC({y:"1869年",who:["⚓","旧幕府軍・榎本武揚"],t:"会津では白虎隊の少年たちも戦ったが、新政府軍に敗れた。わしらは北へのがれ、函館の五稜郭にたてこもったが、もう囲まれた…。",
+    c:[["新政府軍に降伏する"],
+       ["船で外国へにげて、また攻めてくる","外国へのがれた…。しかし、史実の榎本はそうしなかった。","榎本武揚は1869年に降伏した。"],
+       ["蝦夷地を、外国に売ってお金にする","蝦夷地を売った！…そんなことは、史実ではしていない。","榎本武揚は降伏した。"]],
+    wq:"榎本「この降伏で終わった、1年半にわたる戦いを何とよぶ？」",
+    w:[["戊辰戦争"],
+       ["薩英戦争","榎本「それは薩摩藩とイギリスの戦いじゃ」","新政府軍と旧幕府軍の戦い＝戊辰戦争。"],
+       ["アヘン戦争","榎本「それは清とイギリスの戦いじゃ」","新政府軍と旧幕府軍の戦い＝戊辰戦争。"]],
+    e:"戊辰戦争は、鳥羽・伏見の戦い（京都）→江戸城の無血開城→会津の戦い（白虎隊）→五稜郭の戦い（函館）と北へ進み、1869年5月、榎本武揚らの降伏で終わった。",k:"戊辰戦争の終わり（五稜郭・榎本武揚）"})
+  ]}
+];
+
+const RANKS = [
+  {min:95, name:"幕末の名相談役", face:"🏯", msg:"ほぼ完ぺき！この時代はもう得意分野と言っていいね。"},
+  {min:80, name:"名老中", face:"🎖️", msg:"かなりの実力！まちがえたところだけ復習すれば完成だ。"},
+  {min:60, name:"若年寄", face:"📜", msg:"いい調子。まぎらわしい組み合わせをもう一度チェックしよう。"},
+  {min:0,  name:"相談役見習い", face:"🌱", msg:"ここから伸びる！下の復習リストとまとめ表を見て、もう一回挑戦しよう。"}
+];
+
+const app = document.getElementById("app");
+const topEl = document.getElementById("top");
+const pbar = document.getElementById("pbar");
+const pfill = document.getElementById("pfill");
+const TOTAL = CHAPTERS.reduce((a,c)=>a+c.scenes.length,0);
+const MARKS = ["ア","イ","ウ","エ"];
+let state;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toTop(){window.scrollTo({top:0,behavior:"smooth"});}
+
+function renderTop(){
+  if(state.review){topEl.innerHTML=`<span class="pill">🔁 復習モード</span><span class="pill">${ri+1} / ${retryList.length}</span>`;pbar.style.display="block";pfill.style.width=(ri/retryList.length*100)+"%";return;}
+  if(state.mode==="title"){topEl.innerHTML="";pbar.style.display="none";return;}
+  const c = CHAPTERS[state.ci];
+  const label = state.mode==="final" ? "結果発表" : c.no+"　"+c.title;
+  topEl.innerHTML = `<span class="pill" style="border-color:${c?c.color:'var(--line)'}">${label}</span><span class="pill"><span class="stars">★</span> ${state.score} / ${state.total}</span>`;
+  pbar.style.display="block";
+  const planned = state.plan.reduce((a,i)=>a+CHAPTERS[i].scenes.length*2,0);
+  pfill.style.width = (state.total/planned*100)+"%";
+}
+
+function titleScreen(){
+  state = {mode:"title", review:false, tried:[]};
+  renderTop();
+  app.innerHTML = `
+  <div class="card center">
+    <div class="big-emoji">⚓</div>
+    <h1>幕末の相談役<br><span style="font-size:.7em">～江戸時代（3）～</span></h1>
+    <p class="lead">あなたは時をかける『相談役』。<br>老中や将軍、幕末の志士たちの相談にのって、ピンチを救う助言をしよう。<br><b>史実どおり</b>の助言ができたら <span class="stars">★</span> ゲット！</p>
+    <div class="flow">
+      <span>ロシア来航</span><b>▶</b><span>打払令</span><b>▶</b><span>アヘン戦争</span><b>▶</b><span>黒船</span><b>▶</b><span>開国</span><b>▶</b><span>尊王攘夷</span><b>▶</b><span>倒幕</span><b>▶</b><span>戊辰戦争</span>
+    </div>
+    <button class="btn main" onclick="startGame(CHAPTERS.map((c,i)=>i))">最初から通しでプレイ（全${TOTAL}場面）</button>
+    <h3 style="text-align:left">📚 章をえらんでプレイ</h3>
+    <div class="chap-list">
+      ${CHAPTERS.map((c,i)=>`<button class="chap-btn" onclick="startGame([${i}])"><i style="background:${c.color}"></i><span>${c.no}　${c.title}</span><span class="small" style="margin-left:auto">${c.scenes.length}場面 ▶</span></button>`).join("")}
+    </div>
+    <p class="small" style="margin-top:14px">✍️マークの問題は、自分で答えを<b>打ちこむ</b>よ（ひらがなだと「漢字で書いてみよう」と教えてくれる）。まちがえたら4択で再チャレンジ。選ぶ問題でまちがえると…しばらく『もしもの歴史』が進んでから失敗！時をまきもどしてこたえなおそう。★は1回目で当てたときだけ（1場面で最大★2つ）。</p>
+  </div>`;
+}
+
+function startGame(plan){
+  state = {mode:"chap", review:false, tried:[], plan, pi:0, ci:plan[0], si:0, score:0, total:0, missed:[], answered:false, chapScore:{}};
+  chapterIntro();
+}
+
+function chapterIntro(){
+  state.mode="chap"; state.si=0; state.chapStart=state.score;
+  const c = CHAPTERS[state.ci];
+  renderTop();
+  app.innerHTML = `
+  <div class="card">
+    <div class="chap-band" style="background:${c.color}">
+      <div class="no">${c.no}</div>
+      <div class="ttl">${c.title}</div>
+      <div class="yr">${c.years}</div>
+    </div>
+    <div class="who"><div class="face">${c.leader.face}</div><div><div class="name">${c.leader.name}</div><div class="role">${c.leader.role}</div></div></div>
+    <p style="font-weight:500">${c.intro}</p>
+    <button class="btn main" onclick="scene()">はじめる（${c.scenes.length}場面）</button>
+  </div>`;
+  toTop();
+}
+
+
+
+function cur(){
+  if(state.review){const r=retryList[ri];return {c:CHAPTERS[r.ci], s:CHAPTERS[r.ci].scenes[r.si], ci:r.ci, si:r.si};}
+  return {c:CHAPTERS[state.ci], s:CHAPTERS[state.ci].scenes[state.si], ci:state.ci, si:state.si};
+}
+function whoOf(c,s){ return s.who || {face:c.leader.face, name:c.leader.name}; }
+function stepList(s, step){ return step===1 ? s.choices : s.why.choices; }
+function stepInput(s, step){ return step===1 ? s.in1 : s.why.input; }
+function SCQ(step){ const x=cur(); const s=x.s; const t=String(s.text||"").replace(/<[^>]+>/g,"").replace(/\s+/g," "); return "[場面"+(x.si+1)+"] "+(s.year||"")+"「"+t.slice(0,45)+(t.length>45?"…":"")+"」"+(step===1?s.q:s.why.q); }
+function stripName(q){ return q.replace(/^[^「]*「([\s\S]*)」$/,"$1"); }
+
+function choicesHTML(list, order, tried, handler){
+  return order.map((idx,k)=>{const t=tried.includes(idx);
+    return `<button class="choice${t?" tried":""}" data-idx="${idx}" ${t?"disabled":""} onclick="${handler}(${idx})"><span class="mk">${t?"✕":MARKS[k]}</span><span>${list[idx].t}${t?'<span class="small">（失敗した答え）</span>':""}</span></button>`}).join("");
+}
+function inputHTML(){
+  return `<div class="inbox">
+    <input id="ansIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここに答えを入力" onkeydown="if(event.key==='Enter'&&!event.isComposing){submitInput()}">
+    <button class="btn main" style="margin-top:10px" onclick="submitInput()">こたえる ✍️</button>
+    <button class="btn sub" style="margin-top:8px;font-size:15px;padding:10px" onclick="giveUp()">わからない…（4択にする）</button>
+    <div id="hint"></div>
+  </div>`;
+}
+
+function sceneHTML(){
+  const {c,s} = cur();
+  const w = whoOf(c,s);
+  const sub = state.review ? `${c.no} ${c.title}` : `場面 ${state.si+1} / ${c.scenes.length}`;
+  const step = state.step;
+  const tried = step===1 ? state.tried1 : state.tried2;
+  const list = stepList(s, step), order = step===1 ? state.order1 : state.order2;
+  const useInput = stepInput(s, step) && !state.fb[step];
+  const rewound = tried.length ? `<div class="rewind">⏪ 時をまきもどした！ もう一度、こたえなおそう</div>` : "";
+  const fbNote = state.fb[step] && !tried.length ? `<div class="rewind" style="background:var(--gold);color:#3b2a05">🔁 4択で再チャレンジ！</div>` : "";
+  const body = useInput ? inputHTML() : `<div>${choicesHTML(list, order, tried, step===1?"pick":"pickWhy")}</div>`;
+  let top;
+  if(step===1){
+    top = `<div class="q">${s.q}${useInput?' <span class="tag">✍️ 書いてこたえる</span>':''}</div>`;
+  }else{
+    const okc = s.choices.find(x=>x.ok);
+    top = `<div class="adopted">✅ あなたのこたえ「${okc.t}」が採用された！</div>
+      <div class="who" style="margin-top:12px"><div class="face">${w.face}</div><div class="name">${w.name}</div></div>
+      <div class="bubble why">${stripName(s.why.q)}</div>
+      <div class="q">${useInput?'書いてこたえよう <span class="tag">✍️</span>':'こたえて、説明しよう'}</div>`;
+  }
+  return `
+  <div class="card">
+    ${rewound}${fbNote}
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="year">${s.year}</span><span class="small">${sub}</span></div>
+    <div class="who"><div class="face">${w.face}</div><div class="name">${w.name}</div></div>
+    <div class="bubble">${s.text}</div>
+    ${top}
+    ${body}
+    <div id="res"></div>
+  </div>`;
+}
+
+function render(){ app.innerHTML = sceneHTML(); renderTop(); toTop(); }
+
+function scene(){
+  state.mode="scene"; state.answered=false; state.step=1; state.tried1=[]; state.tried2=[];
+  state.fb={1:false,2:false}; state.tallied={1:false,2:false};
+  const {s} = cur();
+  state.order1 = shuffle(s.choices.map((x,i)=>i));
+  state.order2 = shuffle(s.why.choices.map((x,i)=>i));
+  render();
+}
+function rewind(){ state.answered=false; render(); }
+
+function showRes(html){
+  const r = document.getElementById("res");
+  r.innerHTML = html;
+  setTimeout(()=>r.scrollIntoView({behavior:"smooth",block:"start"}),80);
+}
+function lockChoices(idx, cls){
+  document.querySelectorAll(".choice").forEach(b=>{ b.disabled=true; if(+b.dataset.idx===idx) b.classList.add(cls); });
+}
+function tally(ok, step, wrong, note){
+  if(state.tallied[step]) return;
+  state.tallied[step]=true;
+  const {ci,si} = cur();
+  if(state.review){ if(ok) rScore++; return; }
+  state.total++;
+  if(ok) state.score++;
+  else state.missed.push({ci, si, step, wrong, note:note||""});
+}
+
+/* 書いてこたえる */
+function norm(t){
+  return (t||"").normalize("NFKC").replace(/[\s　「」『』()（）・、。,.!！?？]/g,"").replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60));
+}
+function submitInput(){
+  if(state.answered) return;
+  const el = document.getElementById("ansIn"); if(!el) return;
+  const v = el.value; const nv = norm(v);
+  if(!nv){ document.getElementById("hint").innerHTML='<div class="hintbox">答えを入力してね</div>'; return; }
+  const {s} = cur(); const step=state.step; const inp = stepInput(s, step);
+  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(step), step:step===1?"判断":"理由", ans:v, ok:inp.ans.some(a=>norm(a)===nv), correct:inp.ans[0], kind:"記述", mode:state.review?"復習":"本番", note:(!inp.ans.some(a=>norm(a)===nv)&&inp.kana.some(k=>norm(k)===nv))?"読みは合っている（漢字で書けず）":""});
+  if(inp.ans.some(a=>norm(a)===nv)){
+    state.answered=true; el.disabled=true;
+    tally(true, step, v);
+    if(step===1){
+      showRes(`<div class="result good"><div class="head">⭐ 正解！「${inp.ans[0]}」</div><div>…でも、まだ終わりじゃない。つぎの質問が来るぞ！</div></div>
+        <button class="btn main" onclick="toWhy()">つぎへ ▶</button>`);
+    } else finishScene(true, `⭐ 正解！「${inp.ans[0]}」`);
+    renderTop();
+    return;
+  }
+  if(inp.kana.some(k=>norm(k)===nv)){
+    document.getElementById("hint").innerHTML='<div class="hintbox">👀 読みはOK！こんどは<b>漢字</b>で書いてみよう</div>';
+    return;
+  }
+  wrongInput(v);
+}
+function giveUp(){ if(state.answered) return; const {c,s}=cur(); HUB.log({sec:c.no+" "+c.title, q:SCQ(state.step), step:state.step===1?"判断":"理由", ans:"（わからない）", ok:false, correct:(stepInput(s,state.step)||{ans:[""]}).ans[0], kind:"記述", mode:state.review?"復習":"本番"}); wrongInput(""); }
+function wrongInput(v){
+  state.answered=true;
+  const {s}=cur(); const step=state.step;
+  tally(false, step, v?v:"（わからない）", "");
+  state.fb[step]=true;
+  renderTop();
+  showRes(`<div class="result bad"><div class="head">${v?`💦 「${v}」はちがうみたい…`:"🤔 だいじょうぶ、ここから思い出そう"}</div><div>4つの中から選んで、再チャレンジ！</div></div>
+    <button class="btn main" onclick="rewind()">🔁 4択で再チャレンジ</button>`);
+}
+
+/* 1段目：選ぶ */
+function pick(idx){
+  if(state.answered) return; state.answered=true;
+  const {s} = cur();
+  const ch = s.choices[idx];
+  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(1), step:"判断", ans:ch.t, ok:!!ch.ok, correct:(s.choices.find(x=>x.ok)||{}).t, kind:"選択", mode:state.review?"復習":"本番"});
+  const first = !state.tallied[1];
+  tally(!!ch.ok, 1, ch.t, ch.note);
+  if(ch.ok){
+    lockChoices(idx,"ok");
+    const head = first ? "⭐ 名助言！" : "✅ こんどは正解！<span class='small'>（★は1回目で当てたときだけ）</span>";
+    showRes(`<div class="result good"><div class="head">${head}</div><div>…でも、まだ終わりじゃない。つぎの質問が来るぞ！</div></div>
+      <button class="btn main" onclick="toWhy()">つぎへ ▶</button>`);
+    renderTop();
+  }else{
+    lockChoices(idx,"picked");
+    renderTop();
+    showRes(`<div class="ifbox"><div class="head">📜 あなたのこたえが採用された…</div><div>${ch.then}</div></div>
+      <button class="btn main" onclick="reveal(${idx})">それで…どうなった？ ▶</button>`);
+  }
+}
+function reveal(idx){
+  const {s} = cur();
+  const ch = s.choices[idx];
+  state.tried1.push(idx);
+  showRes(`<div class="result bad"><div class="head">💥 失敗！歴史はそうは進まなかった…</div>
+      ${ch.note?`<div class="note">${ch.note}</div>`:""}
+      <div class="small">※さっきの話は『もしも』の世界。本当の歴史ではないよ。</div></div>
+      <button class="btn main" onclick="rewind()">⏪ 時をまきもどして、こたえなおす</button>`);
+}
+function toWhy(){ state.step=2; state.answered=false; render(); }
+
+/* 2段目 */
+function pickWhy(idx){
+  if(state.answered) return; state.answered=true;
+  const {s} = cur();
+  const ch = s.why.choices[idx];
+  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(2), step:"理由", ans:ch.t, ok:!!ch.ok, correct:(s.why.choices.find(x=>x.ok)||{}).t, kind:"選択", mode:state.review?"復習":"本番"});
+  const first = !state.tallied[2];
+  tally(!!ch.ok, 2, ch.t, ch.note);
+  renderTop();
+  if(ch.ok){
+    lockChoices(idx,"ok");
+    finishScene(first, first ? "⭐ 見事！" : "✅ こんどは納得してもらえた！");
+  }else{
+    lockChoices(idx,"ng");
+    state.tried2.push(idx);
+    showRes(`<div class="result bad"><div class="head">🤔 ${ch.back}</div>
+      ${ch.note?`<div class="note">${ch.note}</div>`:""}</div>
+      <button class="btn main" onclick="rewind()">⏪ こたえなおす</button>`);
+  }
+}
+function finishScene(first, head){
+  const {c,s} = cur();
+  const isLast = state.review ? ri===retryList.length-1 : state.si===c.scenes.length-1;
+  const next = state.review ? (isLast?"retryEnd()":"ri++;scene()") : (isLast?"chapterEnd()":"nextScene()");
+  const label = state.review ? (isLast?"復習の結果へ":"次へ ▶") : (isLast?"この章のまとめへ":"次の場面へ ▶");
+  showRes(`<div class="result good"><div class="head">${head}</div><div class="exp">${s.exp}</div><span class="key">🔑 ${s.key}</span></div>
+    <button class="btn main" onclick="${next}">${label}</button>`);
+}
+
+function nextScene(){ state.si++; scene(); }
+
+function chapterEnd(){
+  state.mode="chapEnd";
+  const c = CHAPTERS[state.ci];
+  const got = state.score - state.chapStart;
+  HUB.mark("章クリア",{sec:c.no+" "+c.title, note:"1回目で正解 "+got});
+  state.chapScore[state.ci] = got;
+  renderTop();
+  const hasNext = state.pi < state.plan.length-1;
+  const nextIdx = state.ci+1;
+  app.innerHTML = `
+  <div class="card">
+    <div class="chap-band" style="background:${c.color}">
+      <div class="no">${c.no} クリア！</div>
+      <div class="ttl">${c.title}</div>
+    </div>
+    <div class="center"><span class="stars" style="font-size:30px">${"★".repeat(got)}${"☆".repeat(c.scenes.length*2-got)}</span><div style="font-weight:800">★ ${got} / ${c.scenes.length*2}</div></div>
+    <h3>🔑 この章のキーワード</h3>
+    <div class="kw">${c.keywords.map(k=>`<span>${k}</span>`).join("")}</div>
+    ${hasNext
+      ? `<button class="btn main" onclick="nextChapter()">次の時代へ ▶</button><button class="btn sub" onclick="finalScreen()">ここまでの結果を見る</button>`
+      : `<button class="btn main" onclick="finalScreen()">結果を見る 🏆</button>
+         ${state.plan.length===1 && nextIdx<CHAPTERS.length ? `<button class="btn sub" onclick="startGame([${nextIdx}])">続けて${CHAPTERS[nextIdx].no}「${CHAPTERS[nextIdx].title}」へ ▶</button>`:""}`}
+  </div>`;
+  toTop();
+}
+
+function nextChapter(){ state.pi++; state.ci = state.plan[state.pi]; chapterIntro(); }
+
+function summaryTable(){
+  return `
+  <div class="card" style="margin-top:18px">
+    <h2>📋 2つの条約をくらべよう</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <tr><th></th><th style="min-width:120px">日米和親条約</th><th style="min-width:140px">日米修好通商条約</th></tr>
+      <tr><td><b>年</b></td><td>1854年</td><td>1858年</td></tr>
+      <tr><td><b>日本側</b></td><td>老中・阿部正弘</td><td>大老・井伊直弼（天皇の許可なし）</td></tr>
+      <tr><td><b>アメリカ側</b></td><td>ペリー</td><td>総領事ハリス</td></tr>
+      <tr><td><b>開いた港</b></td><td>下田・函館</td><td>函館・神奈川（横浜）・長崎・新潟・兵庫（神戸）※下田は閉鎖</td></tr>
+      <tr><td><b>内容</b></td><td>水・食料・燃料の供給、下田に領事。<b>貿易はまだ</b></td><td><b>貿易開始</b>（1859年〜）。関税自主権なし・領事裁判権を認める（不平等）</td></tr>
+      <tr><td><b>ほかの国</b></td><td>日露和親条約で択捉島とウルップ島の間を国境に</td><td>オランダ・ロシア・イギリス・フランスとも→安政の五カ国条約</td></tr>
+    </table>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h2>🧭 時代の流れ</h2>
+    <p style="font-weight:700;line-height:2">ロシアが南下（ラクスマン・レザノフ）<br>→ 異国船打払令 → モリソン号事件 → 蛮社の獄<br>→ アヘン戦争で清が負ける → 薪水給与令<br>→ ペリー来航 → 日米和親条約（鎖国の終わり）<br>→ 日米修好通商条約 → 貿易開始・物価上昇<br>→ 尊王攘夷 → 安政の大獄 → 桜田門外の変 → 公武合体<br>→ 薩英戦争・四国連合艦隊（攘夷は無理と知る）<br>→ 薩長同盟 → 大政奉還 → 王政復古の大号令<br>→ 戊辰戦争（鳥羽・伏見→江戸城→会津→五稜郭）</p>
+  </div>`;
+}
+
+function finalScreen(){
+  state.mode="final";
+  renderTop();
+  const pct = state.total ? Math.round(state.score/state.total*100) : 0;
+  const r = RANKS.find(x=>pct>=x.min);
+  const played = Object.keys(state.chapScore).map(Number);
+  app.innerHTML = `
+  <div class="card center">
+    <div class="big-emoji">${r.face}</div>
+    <div class="small" style="font-weight:700">あなたの相談役ランク</div>
+    <div class="rank">${r.name}</div>
+    <div class="scorebig">${state.score}<span style="font-size:24px"> / ${state.total}</span></div>
+    <p style="font-weight:700">${r.msg}</p>
+    <div class="chap-list" style="text-align:left">
+      ${played.map(i=>{const c=CHAPTERS[i];const g=state.chapScore[i];return `<div><i style="background:${c.color}"></i>${c.title}<span class="stars" style="margin-left:auto">${"★".repeat(g)}${"☆".repeat(c.scenes.length*2-g)}</span></div>`}).join("")}
+    </div>
+  </div>
+  ${state.missed.length?`
+  <div class="card" style="margin-top:18px">
+    <h2>🔁 復習リスト（${state.missed.length}問）</h2>
+    ${state.missed.map(m=>{const c=CHAPTERS[m.ci], s=c.scenes[m.si]; const list = m.step===1?s.choices:s.why.choices; const ok=list.find(x=>x.ok); const q = m.step===1 ? s.text.replace(/<br>/g," ")+"<br>→ "+s.q : s.why.q;
+      return `<div class="miss"><div class="t">${c.no} ${c.title}・${s.year}・${m.step===1?"助言":"なぜ？"}</div><div style="font-weight:700">${q}</div><div class="small">あなたの答え：${m.wrong}</div><div class="ans">正解：${ok.t}</div>${m.note?`<div class="small" style="color:#5a3a33">${m.note}</div>`:""}</div>`}).join("")}
+  </div>`:`<div class="card center" style="margin-top:18px"><h2>🎉 パーフェクト！</h2><p>選択肢の順番は毎回変わるので、もう一度やっても力だめしになるよ。</p></div>`}
+  ${summaryTable()}
+  ${state.missed.length?`<button class="btn main" onclick="retryMissed()">まちがえた場面だけ挑戦する</button>`:""}
+  <button class="btn ${state.missed.length?"sub":"main"}" onclick="titleScreen()">タイトルにもどる</button>`;
+  toTop();
+}
+
+/* まちがえた場面だけ再挑戦 */
+let retryList = [], ri = 0, rScore = 0;
+function retryMissed(){
+  retryList = []; state.missed.forEach(m=>{ if(!retryList.some(r=>r.ci===m.ci&&r.si===m.si)) retryList.push({ci:m.ci, si:m.si}); });
+  ri = 0; rScore = 0; state.review = true;
+  scene();
+}
+function retryEnd(){
+  topEl.innerHTML = `<span class="pill">🔁 復習モード</span>`; pfill.style.width="100%";
+  app.innerHTML = `
+  <div class="card center">
+    <div class="big-emoji">${rScore===retryList.length*2?"🎉":"💪"}</div>
+    <h2>復習 ★ ${rScore} / ${retryList.length*2}</h2>
+    <p style="font-weight:700">${rScore===retryList.length*2?"苦手を全部つぶせた！":"あと少し。もう一度チャレンジしてみよう。"}</p>
+    <button class="btn main" onclick="titleScreen()">タイトルにもどる</button>
+  </div>`;
+}
+
+titleScreen();
+</script>
+</body>
+</html>

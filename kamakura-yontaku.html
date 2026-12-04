@@ -1,0 +1,197 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none;letter-spacing:.02em">← 歴史ゲーム館にもどる</a><script>/* ===== 歴史ゲーム館：記録係（Apps Script版） ===== */
+window.HUB = (function () {
+  var GAME = "kamakura-yontaku", TITLE = "鎌倉〜室町 四択クイズ";
+  var sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  var seq = 0, tries = {}, queue = [], timer = null, sending = false;
+  function ls(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
+  }
+  var player = ls("hub-player") || "（未設定）";
+  function strip(s) {
+    if (s === undefined || s === null) return "";
+    var d = document.createElement("div"); d.innerHTML = String(s);
+    return (d.textContent || "").replace(/\s+/g, " ").trim().slice(0, 400);
+  }
+  function pending() { try { return JSON.parse(ls("hub-pending") || "[]") || []; } catch (e) { return []; } }
+  function savePending(list) { ls("hub-pending", JSON.stringify(list.slice(-500))); }
+  var EXEC = "https://script.google.com/macros/s/AKfycbyks_E5wRd5zxkS967ygYV9CU4fRIAf-Byg20015pfdCqbZtVbaC4eMUg7vy1ENN0HW/exec";
+  function send() {
+    timer = null;
+    if (sending) { timer = setTimeout(send, 1500); return; }
+    var batch = pending().slice(0, 80);
+    if (!batch.length) return;
+    if (!window.fetch) return;
+    sending = true;
+    fetch(EXEC, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ rows: batch }) })
+      .then(function () {
+        var ids = {}; batch.forEach(function (r) { ids[r.id] = 1; });
+        var rest = pending().filter(function (r) { return !ids[r.id]; });
+        savePending(rest); sending = false;
+        if (rest.length) timer = setTimeout(send, 500);
+      })
+      .catch(function () { sending = false; });
+  }
+  function push(row) {
+    var list = pending(); list.push(row); savePending(list);
+    if (!timer) timer = setTimeout(send, 1200);
+  }
+  function base(ev) {
+    seq++;
+    return { id: sid + "-" + seq, ts: new Date().toISOString(), sid: sid, player: player, game: GAME, title: TITLE, ev: ev };
+  }
+  function log(o) {
+    o = o || {};
+    var key = strip(o.sec) + "|" + strip(o.q) + "|" + (o.step || "");
+    tries[key] = (tries[key] || 0) + 1;
+    var r = base("回答");
+    r.sec = strip(o.sec); r.q = strip(o.q); r.step = o.step || "";
+    r.tryNo = tries[key]; r.ans = strip(o.ans);
+    r.ok = o.ok === true ? "○" : o.ok === false ? "×" : "";
+    r.correct = strip(o.correct); r.kind = o.kind || ""; r.note = strip(o.note);
+    r.mode = o.mode || "";
+    push(r);
+  }
+  function mark(ev, o) {
+    o = o || {};
+    var r = base(ev);
+    r.sec = strip(o.sec); r.q = strip(o.q); r.ans = strip(o.ans); r.note = strip(o.note);
+    push(r);
+  }
+  window.addEventListener("pagehide", send);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") send(); });
+  setTimeout(function () { mark("開始"); send(); }, 300);
+  return { log: log, mark: mark, flush: send };
+})();
+</script>
+<title>鎌倉〜室町 四択クイズ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* layout: 1カラムのカード式。上に進捗、中央に問題、下に選択肢4つ */
+:root{
+  --bg:#f3f1ec; --surface:#fffdf8; --fg:#24221f; --muted:#6f6a61; --line:#ddd6c9;
+  --accent:#7a2e1f; --ok:#2f6b3f; --okbg:#e3efe4; --ng:#a33a2b; --ngbg:#f6e2de;
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1b1a18; --surface:#24221f; --fg:#eeeae2; --muted:#a59e92; --line:#3a3631;
+  --accent:#e08a6f; --ok:#8fcf9c; --okbg:#1f3324; --ng:#f0998a; --ngbg:#3d2420; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1b1a18; --surface:#24221f; --fg:#eeeae2; --muted:#a59e92; --line:#3a3631;
+  --accent:#e08a6f; --ok:#8fcf9c; --okbg:#1f3324; --ng:#f0998a; --ngbg:#3d2420; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.7}
+.wrap{max-width:620px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:800;font-size:1.5rem;margin:0;letter-spacing:.04em;text-wrap:balance}
+.meta{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.qhead{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.85rem}
+.year{font-family:var(--display);font-weight:600;color:var(--accent);font-size:1rem;font-variant-numeric:tabular-nums}
+.q{font-size:1.12rem;font-weight:500;margin:0}
+.choices{display:grid;gap:10px}
+.choices button{font:inherit;font-size:1.05rem;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);cursor:pointer;display:flex;gap:12px;align-items:center}
+.choices button:hover:not(:disabled){border-color:var(--accent)}
+.choices button:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.choices .k{font-family:var(--display);color:var(--muted);width:1.2em;flex:none}
+.choices button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.choices button.ng{background:var(--ngbg);border-color:var(--ng);color:var(--ng)}
+.choices button:disabled{cursor:default}
+.fb{font-size:.95rem;padding:12px 14px;border-radius:8px;background:var(--bg);border-left:3px solid var(--line)}
+.fb.ok{border-left-color:var(--ok)} .fb.ng{border-left-color:var(--ng)}
+.fb b{display:block;margin-bottom:2px}
+.btn{font:inherit;font-weight:700;padding:12px 18px;border-radius:8px;border:none;background:var(--accent);color:var(--surface);cursor:pointer}
+.btn.sub{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.score{font-family:var(--display);font-size:3rem;font-weight:800;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
+.miss{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.miss li{padding:8px 0;border-top:1px solid var(--line)}
+.miss .a{font-weight:700;color:var(--ng)}
+</style>
+
+<div class="wrap">
+  <header><h1>鎌倉〜室町 四択クイズ</h1><span class="meta" id="meta"></span></header>
+  <div class="bar"><i id="bar"></i></div>
+  <main id="app"></main>
+</div>
+
+<script>
+const Q=[
+ [1,"1192年","征夷大将軍に任じられたのは誰？","源頼朝",["源義経","北条時政","足利尊氏"]],
+ [2,"1221年","後鳥羽上皇が北条義時追討の宣旨を出しておきた戦いは？","承久の乱",["応仁の乱","平治の乱","保元の乱"]],
+ [3,"1221年","承久の乱後、京都に設置され、幕府の西国支配を強めた機関は？","六波羅探題",["鎮西探題","京都所司代","問注所"]],
+ [4,"1232年","武士として最初の成文法は？","御成敗式目（貞永式目）",["武家諸法度","建武式目","大宝律令"]],
+ [5,"1232年","将軍を補佐する鎌倉幕府の役職は？","執権",["管領","大老","関白"]],
+ [6,"1232年","御成敗式目を制定した鎌倉幕府3代執権は？","北条泰時",["北条時政","北条義時","北条時宗"]],
+ [7,"13世紀","13世紀初めにモンゴル帝国を建国したのは？","チンギス=ハン",["フビライ=ハン","オゴタイ=ハン","洪武帝"]],
+ [8,"13世紀","チンギス=ハンの孫で、元を建国したのは？","フビライ=ハン",["チンギス=ハン","永楽帝","洪武帝"]],
+ [9,"1274年","元軍が日本に攻めてきた1度目の戦いは？","文永の役",["弘安の役","応永の外寇","承久の乱"]],
+ [10,"1274年","元寇のとき御家人を率いて戦った8代執権は？","北条時宗",["北条泰時","北条時頼","北条貞時"]],
+ [11,"？","元軍がふたたび日本を攻めた（2度目の元寇）のは何年？","1281年",["1274年","1297年","1333年"]],
+ [12,"1281年","元軍の2度目の襲来を何という？","弘安の役",["文永の役","建武の役","正長の役"]],
+ [13,"1297年","御家人の借金を帳消しにするため幕府が出した法令は？","（永仁の）徳政令",["半済令","撰銭令","分国法"]],
+ [14,"？","鎌倉幕府が滅亡したのは何年？","1333年",["1336年","1338年","1392年"]],
+ [15,"1333年","鎌倉幕府滅亡後、新しい政治をはじめた天皇は？","後醍醐天皇",["後鳥羽上皇","後白河上皇","後小松天皇"]],
+ [16,"1333年","後醍醐天皇による公家優先の新しい政治を何という？","建武の新政",["院政","摂関政治","執権政治"]],
+ [17,"1336年頃","公家優先の政治に反発し、のちに室町幕府をひらいたのは？","足利尊氏",["足利義満","新田義貞","楠木正成"]],
+ [18,"1336年頃","後醍醐天皇がのがれた、大和（奈良県）の地は？","吉野",["鎌倉","比叡山","平泉"]],
+ [19,"1338年〜","京都の朝廷と吉野の朝廷が対立した時代を何という？","南北朝時代",["戦国時代","院政期","北山時代"]],
+ [20,"室町","室町幕府で将軍を補佐するための役職は？","管領",["執権","侍所","老中"]],
+ [21,"？","南北朝が統一されたのは何年？","1392年",["1338年","1404年","1467年"]],
+ [22,"1392年","南北朝を統一した室町幕府3代将軍は？","足利義満",["足利尊氏","足利義政","足利義教"]],
+ [23,"1404年","明との貿易で、正式な貿易船の証として使われた合札は？","勘合",["朱印状","南蛮","日宋"]],
+ [24,"1404年","勘合は何と区別し、とりしまるためのもの？","倭寇",["刀伊","蒙古","村上水軍"]],
+ [25,"1428年","近江の国の馬借がおこした一揆は？","正長の土一揆",["山城の国一揆","加賀の一向一揆","嘉吉の土一揆"]],
+ [26,"1429年","沖縄に成立し、中継貿易で大きく栄えた国は？","琉球王国",["朝鮮王朝","高麗","渤海"]],
+ [27,"1467年","後継者争いが応仁の乱の原因となった室町幕府8代将軍は？","足利義政",["足利義満","足利義教","足利義昭"]],
+ [28,"1467年","のべ11年にわたり京が焼け野原になった、わが国最大の内乱は？","応仁の乱",["承久の乱","嘉吉の乱","島原の乱"]],
+ [29,"1467年","応仁の乱で活躍した軽装の歩兵は？","足軽",["御家人","地頭","僧兵"]],
+ [30,"応仁の乱以後","立場が下のものが実力で上にとって代わる風潮を何という？","下剋上",["尊王攘夷","一所懸命","公武合体"]],
+ [31,"1485年","現在の京都府の国人がおこし、畠山氏を退去させた一揆は？","山城の国一揆",["正長の土一揆","加賀の一向一揆","嘉吉の土一揆"]],
+ [32,"1488年","現在の石川県でおき、以降100年の自治が続いた一揆は？","加賀の一向一揆",["山城の国一揆","島原・天草一揆","正長の土一揆"]]
+];
+const app=document.getElementById('app'),meta=document.getElementById('meta'),bar=document.getElementById('bar');
+let order=[],i=0,correct=0,missed=[];
+const shuffle=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
+function start(list,mode){order=mode==="random"?shuffle(list):list.slice();i=0;correct=0;missed=[];show()}
+function show(){
+  const [n,y,q,a,d]=Q[order[i]];
+  meta.textContent=`${i+1} / ${order.length}　正解 ${correct}`;
+  bar.style.width=(i/order.length*100)+"%";
+  const ch=shuffle([a,...d]);
+  app.innerHTML=`<div class="card"><div class="qhead"><span class="year">${y}</span><span>空欄【${n}】</span></div>
+  <p class="q">${q}</p><div class="choices">${ch.map((c,k)=>`<button id="c${k}" data-c="${c}"><span class="k">${"アイウエ"[k]}</span>${c}</button>`).join("")}</div>
+  <div id="fb"></div></div>`;
+  app.querySelectorAll('.choices button').forEach(b=>b.onclick=()=>answer(b,a));
+}
+function answer(b,a){
+  const ok=b.dataset.c===a;
+  HUB.log({sec:"四択クイズ", q:"【"+Q[order[i]][0]+"】"+Q[order[i]][2], ans:b.dataset.c, ok, correct:a, kind:"選択"});
+  app.querySelectorAll('.choices button').forEach(x=>{x.disabled=true;if(x.dataset.c===a)x.classList.add('ok')});
+  if(ok)correct++;else{b.classList.add('ng');missed.push(order[i])}
+  const last=i===order.length-1;
+  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'ng'}"><b>${ok?'正解':'不正解'}</b>答え：${a}</div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="next">${last?'結果を見る':'次の問題'}</button></div>`;
+  meta.textContent=`${i+1} / ${order.length}　正解 ${correct}`;
+  const nx=document.getElementById('next');nx.focus();
+  nx.onclick=()=>{i++;last?result():show()};
+}
+function result(){ HUB.mark("結果",{note:"正解 "+correct+"/"+order.length});
+  bar.style.width="100%";meta.textContent="";
+  app.innerHTML=`<div class="card"><div class="qhead">結果</div>
+  <div><span class="score">${correct}</span><span class="meta"> / ${order.length} 問</span></div>
+  ${missed.length?`<ul class="miss">${missed.map(m=>`<li>【${Q[m][0]}】${Q[m][2]}<br><span class="a">${Q[m][3]}</span></li>`).join("")}</ul>`:'<p class="q">全問正解です。</p>'}
+  <div class="row">${missed.length?'<button class="btn" id="retry">まちがえた問題だけ解き直す</button>':''}
+  <button class="btn sub" id="again">番号順でもう一度</button><button class="btn sub" id="rand">ランダムでもう一度</button></div></div>`;
+  const ms=missed.slice();
+  document.getElementById('retry')?.addEventListener('click',()=>start(ms,"order"));
+  document.getElementById('again').onclick=()=>start(Q.map((_,k)=>k),"order");
+  document.getElementById('rand').onclick=()=>start(Q.map((_,k)=>k),"random");
+}
+start(Q.map((_,k)=>k),"order");
+</script>
+
+</body></html>
