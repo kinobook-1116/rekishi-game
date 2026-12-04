@@ -606,7 +606,7 @@ function drawPick(st){
 function pPick(i){
   const st=APP.stages[S.si]; const q=st.qs[S.qs[S.qk]];
   const el=document.getElementById("p"+i);
-  HUB.log({sec:st.name, q:(q.q||st.ask)+(q.img?"［画像："+q.img+"］":""), ans:q.opts[i], ok:i===q.ans, correct:q.opts[q.ans], kind:"選択"});
+  HUB.log({sec:st.name, q:(q.q||st.ask)+(st.qs.filter(x=>(x.q||st.ask)===(q.q||st.ask)).length>1?"（"+q.opts.join("／")+"）":"")+(q.img?"［画像："+q.img+"］":""), ans:q.opts[i], ok:i===q.ans, correct:q.opts[q.ans], kind:"選択"});
   if(i===q.ans){
     if(!S.pmiss) mark(true);
     stepDone();
