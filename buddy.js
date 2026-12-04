@@ -1,6 +1,6 @@
 /* ===== 歴史ゲーム館：相棒（育成と相棒カード） =====
    - 保存はこの端末の localStorage（プレイヤーごと）
-   - 経験値は「1回目で正解」のときだけ。同じ問題は1日1回まで。前にまちがえた問題を1回目で正解するとボーナス */
+   - 経験値は「1回目で正解」のときだけ。同じ問題は1日1回まで。前にまちがえた問題を、1時間以上たってから1回目で正解するとボーナス */
 window.BUDDY = (function () {
   var ANIMALS = [["hamster", "ハムスター"], ["mouse", "ねずみ"], ["rabbit", "うさぎ"], ["cat", "ねこ"]];
   var RANKS = ["寺子屋の子", "見習い役人", "若年寄", "老中", "大老"];
@@ -21,18 +21,27 @@ window.BUDDY = (function () {
 
   /* ---------- 見た目（CSS） ---------- */
   var css = "" +
-    ".bd-float{position:fixed;right:14px;bottom:10px;width:112px;z-index:9000;pointer-events:none;text-align:center;font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif}" +
+    ".bd-float{position:fixed;right:8px;bottom:8px;width:150px;z-index:9000;pointer-events:none;text-align:center;font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif}" +
     ".bd-float img{width:100%;height:auto;transform-origin:50% 100%;animation:bd-idle 2.4s ease-in-out infinite}" +
     ".bd-float .bd-tag{display:inline-block;margin-top:-4px;background:#1d3557;color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;white-space:nowrap}" +
     ".bd-float .bd-mini{height:6px;border-radius:9px;background:#fff;border:1px solid #e6d9bf;margin:4px 8px 0;overflow:hidden}" +
     ".bd-float .bd-mini i{display:block;height:100%;background:#e3b23c;transition:width .6s}" +
-    "@media(max-width:820px){.bd-float{width:76px;right:6px}.bd-float .bd-tag{font-size:11px}}" +
+    ".bd-float.bd-corner{width:96px}.bd-float.bd-corner .bd-say{font-size:12px}" +
+    ".bd-say{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:4px;background:#fff;color:#3b2a1e;border:2px solid #e6d9bf;border-radius:14px;padding:4px 10px;font-weight:900;font-size:15px;white-space:nowrap;animation:bd-say 1.8s ease forwards}" +
+    ".bd-say::after{content:'';position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#e6d9bf}" +
+    ".bd-say.sad{background:#eef3f8;border-color:#b9c9dc}.bd-say.sad::after{border-top-color:#b9c9dc}" +
+    "@keyframes bd-say{0%{opacity:0;transform:translate(-50%,6px) scale(.8)}12%{opacity:1;transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0}}" +
+    ".bd-fx{position:absolute;font-size:20px;pointer-events:none;animation:bd-fx 1.2s ease-out forwards}" +
+    "@keyframes bd-fx{from{opacity:1;transform:translate(0,0) scale(.7)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2)}}" +
+    ".bd-tear{position:absolute;width:9px;height:12px;background:#7fb6e8;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;pointer-events:none;animation:bd-tear 1.2s ease-in forwards}" +
+    "@keyframes bd-tear{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(34px)}}" +
+    ".bd-blue{filter:saturate(.6) brightness(.95)}" +
     "@keyframes bd-idle{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,.97)}}" +
     ".bd-joy{animation:bd-joy .7s ease-out!important}" +
     "@keyframes bd-joy{30%{transform:translateY(-40px) rotate(-6deg)}55%{transform:translateY(0) scale(1.08,.9)}75%{transform:translateY(-12px) rotate(4deg)}}" +
     ".bd-sad{animation:bd-sad .9s ease-in-out!important}" +
     "@keyframes bd-sad{20%{transform:translateX(-6px) rotate(-4deg)}40%{transform:translateX(6px) rotate(4deg)}65%{transform:translateY(5px) scale(1,.93)}}" +
-    ".bd-pop{position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-weight:900;font-size:20px;color:#d8452f;animation:bd-pop 1.1s ease-out forwards;text-shadow:0 2px 0 #fff;white-space:nowrap}" +
+    ".bd-pop{position:absolute;left:86%;top:16%;transform:translateX(-50%);font-weight:900;font-size:20px;color:#d8452f;animation:bd-pop 1.1s ease-out forwards;text-shadow:0 2px 0 #fff;white-space:nowrap}" +
     "@keyframes bd-pop{to{opacity:0;transform:translate(-50%,-34px)}}" +
     ".bd-over{position:fixed;inset:0;z-index:9500;background:rgba(29,53,87,.72);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif}" +
     ".bd-box{background:#fbf5e8;border-radius:24px;padding:22px 22px 18px;max-width:380px;width:100%;text-align:center;color:#3b2a1e;animation:bd-in .4s ease-out}" +
@@ -63,19 +72,69 @@ window.BUDDY = (function () {
     if (!floatEl) { floatEl = document.createElement("div"); floatEl.className = "bd-float"; floatEl.setAttribute("aria-hidden", "true"); document.body.appendChild(floatEl); }
     var lv = lvOf(p.xp);
     var pct = lv >= 4 ? 100 : Math.round((p.xp - TH[lv]) / (TH[lv + 1] - TH[lv]) * 100);
-    floatEl.innerHTML = '<img src="' + img(s.cur, lv) + '" alt=""><div><span class="bd-tag">' + esc(p.name || aname(s.cur)) + '</span></div><div class="bd-mini"><i style="width:' + pct + '%"></i></div>';
+    var im0 = floatEl.querySelector("img");
+    if (im0) {
+      if (im0.getAttribute("src") !== img(s.cur, lv)) im0.setAttribute("src", img(s.cur, lv));
+      floatEl.querySelector(".bd-tag").textContent = p.name || aname(s.cur);
+      floatEl.querySelector(".bd-mini i").style.width = pct + "%";
+    } else floatEl.innerHTML = '<img src="' + img(s.cur, lv) + '" alt=""><div><span class="bd-tag">' + esc(p.name || aname(s.cur)) + '</span></div><div class="bd-mini"><i style="width:' + pct + '%"></i></div>';
+    place(); setTimeout(place, 400);
   }
-  function react(cls, text) {
+  var JOY = ["やったー！", "さすが！", "その調子！", "かんぺき！", "やるね！"];
+  var SAD = ["うう…", "おしい…", "つぎはいける！", "いっしょに覚えよ"];
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function react(cls, text, say) {
     var targets = [];
     if (floatEl) targets.push(floatEl);
     if (hubEl) { var h = hubEl.querySelector(".bd-hubpet"); if (h) targets.push(h.parentNode); }
     targets.forEach(function (box) {
       var im = box.querySelector("img"); if (!im) return;
-      im.classList.remove("bd-joy", "bd-sad"); void im.offsetWidth; im.classList.add(cls);
-      setTimeout(function () { im.classList.remove(cls); }, 900);
-      if (text) { var t = document.createElement("div"); t.className = "bd-pop"; t.textContent = text; box.style.position = box.style.position || "relative"; box.appendChild(t); setTimeout(function () { t.remove(); }, 1100); }
+      box.style.position = box.style.position || (box === floatEl ? "fixed" : "relative");
+      im.classList.remove("bd-joy", "bd-sad", "bd-blue"); void im.offsetWidth; im.classList.add(cls);
+      if (cls === "bd-sad") im.classList.add("bd-blue");
+      setTimeout(function () { im.classList.remove(cls, "bd-blue"); }, cls === "bd-sad" ? 1600 : 900);
+      var old = box.querySelector(".bd-say"); if (old) old.remove();
+      var line = say || (cls === "bd-sad" ? pick(SAD) : pick(JOY));
+      var b = document.createElement("div"); b.className = "bd-say" + (cls === "bd-sad" ? " sad" : ""); b.textContent = line;
+      box.appendChild(b); setTimeout(function () { b.remove(); }, 1800);
+      var ir = im.getBoundingClientRect(), br = box.getBoundingClientRect();
+      var cx = ir.left - br.left + ir.width / 2, cy = ir.top - br.top + ir.height * 0.38;
+      if (cls === "bd-joy") {
+        ["♪", "★", "♡", "★", "♪"].forEach(function (ch, i) {
+          var f = document.createElement("span"); f.className = "bd-fx"; f.textContent = ch;
+          f.style.color = ["#e3b23c", "#f08aa8", "#e3b23c", "#7fb6e8", "#f08aa8"][i];
+          f.style.left = (cx - 10) + "px"; f.style.top = (cy - 20) + "px";
+          var ang = -Math.PI / 2 + (i - 2) * 0.55; f.style.setProperty("--dx", Math.cos(ang) * 70 + "px"); f.style.setProperty("--dy", Math.sin(ang) * 70 + "px");
+          box.appendChild(f); setTimeout(function () { f.remove(); }, 1200);
+        });
+      } else {
+        [-0.18, 0.14].forEach(function (dx, i) {
+          var t = document.createElement("span"); t.className = "bd-tear";
+          t.style.left = (cx + dx * ir.width - 4) + "px"; t.style.top = (cy + ir.height * 0.06) + "px"; t.style.animationDelay = (i * 0.25) + "s";
+          box.appendChild(t); setTimeout(function () { t.remove(); }, 1600);
+        });
+      }
+      if (text) { var t2 = document.createElement("div"); t2.className = "bd-pop"; t2.textContent = text; box.appendChild(t2); setTimeout(function () { t2.remove(); }, 1100); }
     });
   }
+  /* 問題の横に置く。横にすきまがなければ右下の小さな相棒にする */
+  function place() {
+    if (!floatEl) return;
+    var W = window.innerWidth, w = 150, host = null;
+    ["#app", "#game", ".wrap", "main"].some(function (sel) {
+      var el = document.querySelector(sel); if (!el) return false;
+      var r = el.getBoundingClientRect(); if (r.width > 0 && r.width < W * 0.86) { host = r; return true; } return false;
+    });
+    if (host && W - host.right >= w + 28) {
+      floatEl.classList.remove("bd-corner");
+      floatEl.style.left = Math.round(host.right + 18) + "px"; floatEl.style.right = "auto";
+      floatEl.style.top = Math.round(Math.max(90, window.innerHeight * 0.24)) + "px"; floatEl.style.bottom = "auto";
+    } else {
+      floatEl.classList.add("bd-corner");
+      floatEl.style.left = "auto"; floatEl.style.right = "8px"; floatEl.style.top = "auto"; floatEl.style.bottom = "8px";
+    }
+  }
+  window.addEventListener("resize", place);
 
   /* ---------- 出世（進化）の演出 ---------- */
   function evolveShow(a, lv, name, onClose) {
@@ -96,17 +155,18 @@ window.BUDDY = (function () {
     if (!p || !r || r.ev !== "回答" || (r.ok !== "○" && r.ok !== "×")) return;
     var qk = [r.game, r.sec, r.q, r.step].join("|");
     s.missed = s.missed || {};
-    if (r.ok === "×") { if (r.tryNo === 1) s.missed[qk] = 1; save(s); react("bd-sad"); return; }
-    if (r.tryNo !== 1) { react("bd-joy"); return; }
+    if (r.ok === "×") { if (r.tryNo === 1) s.missed[qk] = Date.now(); save(s); react("bd-sad"); return; }
+    if (r.tryNo !== 1) { react("bd-joy", null, "とれた！"); return; }
     var d = today();
     if (!s.day || s.day.date !== d) s.day = { date: d, keys: {} };
-    if (s.day.keys[qk]) { react("bd-joy"); save(s); return; }
-    var gain = 10;
-    if (s.missed[qk]) { gain += 10; delete s.missed[qk]; }
+    var review = s.missed[qk] && (Date.now() - Number(s.missed[qk]) >= 3600000);
+    if (s.day.keys[qk] && !review) { react("bd-joy"); save(s); return; }
+    var gain = s.day.keys[qk] ? 0 : 10;
+    if (review) { gain += 10; delete s.missed[qk]; }
     s.day.keys[qk] = 1;
     var before = lvOf(p.xp); p.xp += gain; var after = lvOf(p.xp);
     save(s);
-    react("bd-joy", "+" + gain + (gain > 10 ? " ふくしゅう！" : ""));
+    react("bd-joy", gain ? "+" + gain : null, review ? "思い出せたね！" : null);
     mountFloat(); if (hubEl) renderHub();
     if (after > before) setTimeout(function () { evolveShow(s.cur, after, p.name || aname(s.cur), function () { if (hubEl) renderHub(); }); }, 700);
   }
@@ -134,7 +194,7 @@ window.BUDDY = (function () {
       '<div class="bd-main"><div class="bd-stage"><img class="bd-hubpet" src="' + img(s.cur, lv) + '" alt="' + esc(p.name) + '"></div>' +
       '<div class="bd-info"><div class="bd-rank">' + RANKS[lv] + '</div><div class="bd-name">' + esc(p.name || aname(s.cur)) + '<small>（' + aname(s.cur) + '）</small></div>' +
       '<div class="bd-bar"><i style="width:' + pct + '%"></i></div><div class="bd-next">レベル ' + (lv + 1) + '／5　' + next + '</div>' +
-      '<p class="bd-note">1回目で正解すると経験値+10。まちがえた問題を、べつの日に1回目で正解するとボーナス+10。</p>' +
+      '<p class="bd-note">1回目で正解すると経験値+10。まちがえた問題を、1時間以上たってから1回目で正解するとボーナス+10。</p>' +
       (canNew ? '<button type="button" class="bd-btn" data-act="new">新しい相棒をむかえる</button>' : '') +
       '</div></div>' +
       '<div class="bd-shelfhead">相棒カード　' + nOwned + '／20</div><div class="bd-shelf">' + cards + '</div></div>';
@@ -161,7 +221,7 @@ window.BUDDY = (function () {
       if (!nm) { var er = document.getElementById("bdErr"); if (er) er.textContent = "先に名前を入れてね"; return; }
       s.pets = s.pets || {}; s.pets[b.dataset.a] = { xp: 0, name: nm.slice(0, 10) }; s.cur = b.dataset.a; delete s.choosing;
       save(s); renderHub();
-      setTimeout(function () { react("bd-joy", "よろしくね！"); }, 50);
+      setTimeout(function () { react("bd-joy", null, "よろしくね！"); }, 50);
     }
   }
   var hubCss = "" +
