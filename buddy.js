@@ -196,24 +196,26 @@ window.BUDDY = (function () {
       }).join("") + '</div>';
     }).join("");
     var nOwned = ANIMALS.reduce(function (n, A) { var pp = s.pets[A[0]]; return n + (pp ? plv(pp) + 1 : 0); }, 0);
-    var canNew = lv >= 4 && ANIMALS.some(function (A) { return !s.pets[A[0]]; });
     hubEl.innerHTML = '<div class="bd-hub">' +
       '<div class="bd-main"><div class="bd-stage"><img class="bd-hubpet" src="' + anim(s.cur, lv, "base") + '" data-base="' + anim(s.cur, lv, "base") + '" alt="' + esc(p.name) + '"></div>' +
       '<div class="bd-info"><div class="bd-rank">' + RANKS[lv] + '</div><div class="bd-name">' + esc(p.name || aname(s.cur)) + '<small>（' + aname(s.cur) + '）</small></div>' +
       '<div class="bd-bar"><i style="width:' + pct + '%"></i></div><div class="bd-next">レベル ' + (lv + 1) + '／5　' + next + '</div>' +
       '<p class="bd-note">1回目で正解すると経験値+10。まちがえた問題を、1時間以上たってから1回目で正解するとボーナス+10。</p>' +
-      (canNew ? '<button type="button" class="bd-btn" data-act="new">新しい相棒をむかえる</button>' : '') +
+      '<button type="button" class="bd-btn bd-ghost" data-act="new">相棒をかえる</button>' +
       '</div></div>' +
       '<div class="bd-shelfhead">相棒カード　' + nOwned + '／' + ANIMALS.length * 5 + '</div><div class="bd-shelf">' + cards + '</div></div>';
   }
   function renderChoose(s) {
     var started = (s && s.pets) || {};
-    var opts = ANIMALS.filter(function (A) { return !started[A[0]]; });
-    hubEl.innerHTML = '<div class="bd-hub"><div class="bd-choosehead">' + (s && s.cur ? "新しい相棒をえらんでね" : "いっしょに出世する相棒をえらんでね") + '</div>' +
-      '<div class="bd-choose">' + opts.map(function (A) {
-        return '<button type="button" class="bd-opt" data-a="' + A[0] + '"><img src="' + img(A[0], 0) + '" alt=""><span>' + A[1] + '</span></button>';
+    var anyNew = ANIMALS.some(function (A) { return !started[A[0]]; });
+    hubEl.innerHTML = '<div class="bd-hub"><div class="bd-choosehead">' + (s && s.cur ? "いっしょにあそぶ相棒をえらんでね" : "いっしょに出世する相棒をえらんでね") + '</div>' +
+      (s && s.cur ? '<p class="bd-note">とちゅうでかえても、それぞれの経験値はそのまま残るよ。</p>' : '') +
+      '<div class="bd-choose">' + ANIMALS.map(function (A) {
+        var pp = started[A[0]], l = pp ? plv(pp) : 0;
+        var sub = pp ? '<small class="bd-optsub">' + esc(pp.name || "") + '・' + RANKS[l] + '<br>経験値 ' + pp.xp + '</small>' : '<small class="bd-optsub">はじめから</small>';
+        return '<button type="button" class="bd-opt' + (s && s.cur === A[0] ? " cur" : "") + '" data-a="' + A[0] + '"><img src="' + img(A[0], l) + '" alt=""><span>' + A[1] + '</span>' + sub + '</button>';
       }).join("") + '</div>' +
-      '<div class="bd-namerow"><label for="bdName">名前をつけてね</label><input id="bdName" maxlength="10" placeholder="例：もちまる"></div>' +
+      (anyNew ? '<div class="bd-namerow"><label for="bdName">はじめての動物には名前をつけてね</label><input id="bdName" maxlength="10" placeholder="例：もちまる"></div>' : '') +
       '<p class="bd-err" id="bdErr" role="alert"></p>' +
       (s && s.cur ? '<button type="button" class="bd-btn bd-ghost" data-act="cancel">やめる</button>' : '') + '</div>';
   }
@@ -223,6 +225,12 @@ window.BUDDY = (function () {
     if (b.dataset.act === "new") { s.choosing = true; save(s); renderHub(); return; }
     if (b.dataset.act === "cancel") { delete s.choosing; save(s); renderHub(); return; }
     if (b.dataset.a) {
+      s.pets = s.pets || {};
+      if (s.pets[b.dataset.a]) {
+        var sw = s.cur !== b.dataset.a; s.cur = b.dataset.a; delete s.choosing; save(s); renderHub();
+        if (sw) setTimeout(function () { react("bd-joy", null, "また いっしょだね！"); }, 50);
+        return;
+      }
       var nm = (document.getElementById("bdName") || {}).value || "";
       nm = nm.trim();
       if (!nm) { var er = document.getElementById("bdErr"); if (er) er.textContent = "先に名前を入れてね"; return; }
@@ -248,7 +256,7 @@ window.BUDDY = (function () {
     ".bd-mc.got{background:#fff;border-color:var(--line,#e6d9bf)}.bd-mc.r5{border-color:#e3b23c;background:#fff8e1}.bd-mc img{max-width:92%;max-height:92%}" +
     ".bd-choosehead{font-weight:900;font-size:18px;margin-bottom:10px}" +
     ".bd-choose{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}" +
-    ".bd-opt{font:inherit;font-weight:900;border:2px solid var(--line,#e6d9bf);background:#fff;border-radius:16px;padding:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink,#3b2a1e)}.bd-opt:hover,.bd-opt:focus-visible{border-color:#e3b23c;outline:none}.bd-opt img{height:110px;width:auto}" +
+    ".bd-opt{font:inherit;font-weight:900;border:2px solid var(--line,#e6d9bf);background:#fff;border-radius:16px;padding:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink,#3b2a1e)}.bd-opt:hover,.bd-opt:focus-visible{border-color:#e3b23c;outline:none}.bd-opt img{height:110px;width:auto}.bd-opt.cur{border-color:#e3b23c;background:#fff8e6}.bd-optsub{font-weight:700;font-size:12px;color:#7a6a58;text-align:center;line-height:1.4}" +
     ".bd-namerow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;font-weight:700}.bd-namerow input{font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border-radius:10px;border:2px solid var(--line,#e6d9bf);width:200px}" +
     ".bd-err{color:#d8452f;font-weight:700;font-size:14px;margin:6px 0 0;min-height:1em}";
   function mountHub(el) {
