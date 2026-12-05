@@ -2,7 +2,9 @@
    - 保存はこの端末の localStorage（プレイヤーごと）
    - 経験値は「1回目で正解」のときだけ。同じ問題は1日1回まで。前にまちがえた問題を、1時間以上たってから1回目で正解するとボーナス */
 window.BUDDY = (function () {
-  var ANIMALS = [["hamster", "ハムスター"], ["mouse", "ねずみ"], ["rabbit", "うさぎ"], ["cat", "ねこ"]];
+  var ANIMALS = [["hamster", "ハムスター"], ["mouse", "ねずみ"], ["rabbit", "うさぎ"], ["cat", "ねこ"],
+    ["penguin", "ペンギン"], ["polarbear", "シロクマ"], ["blackcat", "くろねこ"], ["chick", "ひよこ"]];
+  var GEN2 = { penguin: 1, polarbear: 1, blackcat: 1, chick: 1 };
   var RANKS = ["寺子屋の子", "見習い役人", "若年寄", "老中", "大老"];
   var TH = [0, 100, 300, 700, 1500];
   var BASE = (document.currentScript && document.currentScript.src || "").replace(/buddy\.js.*$/, "");
@@ -21,6 +23,7 @@ window.BUDDY = (function () {
   function img(a, l) { return BASE + "img/buddy/" + a + "_" + (l + 1) + ".webp"; }
   function anim(a, l, k) { return BASE + "img/buddy/anim/" + a + "_" + (l + 1) + "_" + k + ".webp"; }
   var CLIPS = { pos1: 1600, pos2: 1330, pos3: 1420, neg1: 2580, neg2: 1080 };
+  var CLIPS2 = { pos1: 2000, pos2: 1670, pos3: 2330, neg1: 1750, neg2: 1750 };
   var preloaded = {};
   function preload(a, l) {
     var k = a + l; if (preloaded[k]) return; preloaded[k] = 1;
@@ -110,11 +113,12 @@ window.BUDDY = (function () {
       box.appendChild(b); setTimeout(function () { b.remove(); }, 1800);
       if (im.dataset.base) {
         var neg = cls === "bd-sad";
-        var clip = neg ? pick(["neg1", "neg1", "neg2"]) : pick(["pos1", "pos2", "pos3"]);
+        var g2 = /\/(penguin|polarbear|blackcat|chick)_/.test(im.dataset.base);
+        var clip = neg ? pick(g2 ? ["neg1", "neg2"] : ["neg1", "neg1", "neg2"]) : pick(["pos1", "pos2", "pos3"]);
         var base = im.dataset.base, src = base.replace(/_base\.webp$/, "_" + clip + ".webp");
         im.classList.remove("bd-joy", "bd-sad", "bd-blue");
         clearTimeout(im._bdT); im.setAttribute("src", src + "?t=" + Date.now());
-        im._bdT = setTimeout(function () { im.setAttribute("src", base); }, CLIPS[clip]);
+        im._bdT = setTimeout(function () { im.setAttribute("src", base); }, (g2 ? CLIPS2 : CLIPS)[clip]);
       }
       if (text) { var t2 = document.createElement("div"); t2.className = "bd-pop"; t2.textContent = text; box.appendChild(t2); setTimeout(function () { t2.remove(); }, 1100); }
     });
@@ -200,7 +204,7 @@ window.BUDDY = (function () {
       '<p class="bd-note">1回目で正解すると経験値+10。まちがえた問題を、1時間以上たってから1回目で正解するとボーナス+10。</p>' +
       (canNew ? '<button type="button" class="bd-btn" data-act="new">新しい相棒をむかえる</button>' : '') +
       '</div></div>' +
-      '<div class="bd-shelfhead">相棒カード　' + nOwned + '／20</div><div class="bd-shelf">' + cards + '</div></div>';
+      '<div class="bd-shelfhead">相棒カード　' + nOwned + '／' + ANIMALS.length * 5 + '</div><div class="bd-shelf">' + cards + '</div></div>';
   }
   function renderChoose(s) {
     var started = (s && s.pets) || {};
@@ -239,7 +243,7 @@ window.BUDDY = (function () {
     ".bd-next{font-weight:700;font-size:14px;margin-top:4px}.bd-note{font-size:14px;color:var(--sub,#6f6151);margin:8px 0}" +
     ".bd-btn{font:inherit;font-weight:900;min-height:44px;padding:6px 18px;border-radius:12px;border:0;background:#e3b23c;color:#3b2a1e;cursor:pointer;margin-top:6px}.bd-ghost{background:transparent;border:2px solid var(--line,#e6d9bf)}" +
     ".bd-shelfhead{font-weight:900;margin:16px 0 8px}" +
-    ".bd-shelf{max-width:520px}.bd-row{display:grid;grid-template-columns:76px repeat(5,minmax(0,1fr));gap:6px;align-items:center;margin-bottom:6px}.bd-rowname{font-size:13px;font-weight:700}" +
+    ".bd-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));column-gap:28px}.bd-row{display:grid;grid-template-columns:76px repeat(5,minmax(0,1fr));gap:6px;align-items:center;margin-bottom:6px}.bd-rowname{font-size:13px;font-weight:700}" +
     ".bd-mc{aspect-ratio:3/4;border-radius:8px;background:#1d3557;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;border:2px solid #1d3557}" +
     ".bd-mc.got{background:#fff;border-color:var(--line,#e6d9bf)}.bd-mc.r5{border-color:#e3b23c;background:#fff8e1}.bd-mc img{max-width:92%;max-height:92%}" +
     ".bd-choosehead{font-weight:900;font-size:18px;margin-bottom:10px}" +
