@@ -1,5 +1,7 @@
 """glossary.js から時代ごとの分野別ドリル drill-<era>.html を作る。python3 drills/build.py"""
-import json,os,random,re
+import json,os,random,re,sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from kind import kind,parent
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 G=json.loads(open(os.path.join(root,'glossary.js'),encoding='utf-8').read().split('=',1)[1].rsplit(';',1)[0])
 tpl=open(os.path.join(root,'drills','template.html'),encoding='utf-8').read()
@@ -16,10 +18,14 @@ def subs(w):
             if re.fullmatch(r'[ぁ-ん・ー]+',t) or t in STOP: continue
             out.add(t)
     return out
+KATA=r'[ァ-ヴー=＝・]'
 def mask(g):
     d=g['d']
     for p in sorted(subs(g['w'])|set(parts(g['w'])),key=len,reverse=True):
-        if p in d: d=d.replace(p,'〇〇')
+        if p not in d: continue
+        if re.match(KATA,p) or re.search(KATA+'$',p):
+            d=re.sub(('(?<!'+KATA+')' if re.match(KATA,p) else '')+re.escape(p)+('(?!'+KATA+')' if re.search(KATA+'$',p) else ''),'〇〇',d)
+        else: d=d.replace(p,'〇〇')
     d=re.sub(r'(〇〇)+','〇〇',d)
     return d
 def first(d):
@@ -42,7 +48,7 @@ def tfq(ws,rnd,cname):
             if true_:
                 opts.append("「"+base(g['w'])+"」は、"+first(g['d']))
             else:
-                cand=[x for x in ws if x not in pick and x['w'] not in used and ok_distr(g,x)] or [x for x in ws if x not in pick[:nt] and x is not g and x['w'] not in used and ok_distr(g,x)]
+                cand=[x for x in ws if x['k']==g['k'] and x not in pick and x['w'] not in used and ok_distr(g,x)] or [x for x in ws if x['k']==g['k'] and x not in pick[:nt] and x is not g and x['w'] not in used and ok_distr(g,x)] or [x for x in G if x['e']==g['e'] and x['k']==g['k'] and x not in pick and x['w'] not in used and ok_distr(g,x)]
                 if not cand: true_=True; opts.append("「"+base(g['w'])+"」は、"+first(g['d']))
                 else:
                     x=rnd.choice(cand); used.add(x['w'])
@@ -59,6 +65,34 @@ def ok_distr(g,x):
     if any(p in g['d'] for p in parts(x['w'])): return False
     if any(p in x['d'] for p in parts(g['w'])): return False
     return True
+EORD=[e[0] for e in ERAS]
+for g in G: g['k']=kind(g)
+def same_kind(g,ws,words,rnd,n):
+    """同じ種類の言葉から n 個：同じ時代・分野 → 同じ時代 → 近い時代"""
+    out=[]
+    def add(c):
+        c=[x for x in c if x['k']==g['k'] and ok_distr(g,x) and x not in out and base(x['w'])!=base(g['w'])]
+        rnd.shuffle(c); out.extend(c[:n-len(out)])
+    add(ws)
+    if len(out)<n: add(words)
+    if len(out)<n:
+        i=EORD.index(g['e']) if g['e'] in EORD else 0
+        near=sorted([x for x in G if x['e']!=g['e']],key=lambda x:abs((EORD.index(x['e']) if x['e'] in EORD else 0)-i))
+        c=[x for x in near if x['k']==g['k'] and ok_distr(g,x) and x not in out]
+        for x in c:
+            if len(out)>=n: break
+            if rnd.random()<0.6 or len(c)<=n*2: out.append(x)
+        if len(out)<n: add(c)
+    EXTRA={"都":["難波宮","大津宮","長岡京","恭仁京"],"一族":["物部氏","大伴氏","平氏","北条氏"]}
+    if len(out)<n and g['k'] in EXTRA:
+        c=[{'w':x,'d':'','k':g['k'],'e':g['e']} for x in EXTRA[g['k']] if x not in g['d'] and x!=base(g['w'])]
+        rnd.shuffle(c); out.extend(c[:n-len(out)])
+    if len(out)<n:
+        # 同じ種類が足りないときだけ、近い種類（場所どうし・制度どうし）から
+        c=[x for x in G if parent(x['k'])==parent(g['k']) and x['k']!=g['k'] and ok_distr(g,x) and x not in out]
+        c.sort(key=lambda x:(x['e']!=g['e'],))
+        out.extend(c[:n-len(out)])
+    return out[:n]
 out={}
 for eid,ename,esub in ERAS:
     rnd=random.Random(eid)
@@ -70,9 +104,7 @@ for eid,ename,esub in ERAS:
         pool=[x for x in words]
         qs=[]; ts=[]
         for g in ws:
-            same=[x for x in ws if ok_distr(g,x)]; other=[x for x in pool if x['c']!=cid and ok_distr(g,x)]
-            rnd.shuffle(same); rnd.shuffle(other)
-            ds=(same+other)[:3]
+            ds=same_kind(g,ws,words,rnd,3)
             if len(ds)<3: continue
             opts=[base(g['w'])]+[base(x['w']) for x in ds]
             qs.append({"q":"この説明にあてはまる言葉は？　"+mask(g),"opts":opts,"ans":0,"exp":base(g['w'])+"（"+g['r']+"）："+g['d']})
