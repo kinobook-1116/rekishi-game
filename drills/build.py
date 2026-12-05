@@ -111,30 +111,32 @@ def tfq(ws,rnd,cname):
     PAT=[("one","{c}について、正しいものを1つえらぼう"),("ng","{c}について、誤っているものを1つえらぼう"),("two","{c}について、正しいものを2つえらぼう"),("all","{c}について、正しいものをすべてえらぼう"),("one","{c}について、正しいものを1つえらぼう"),("ng","{c}について、誤っているものを1つえらぼう"),("all","{c}について、正しいものをすべてえらぼう"),("two","{c}について、正しいものを2つえらぼう")]
     out=[]
     for k,(p,qt) in enumerate(PAT):
-        nt={"one":1,"ng":3,"two":2,"all":rnd.choice([1,2,3,4])}[p]
-        # 4つの言葉の説明が、たがいに答え合わせにならないように（「菅原道真」と「遣唐使の停止」など）
-        for _ in range(40):
-            pick=rnd.sample(ws,4)
-            if not any(related(a['w'],b['w']) or any(p in first(b['d']) for p in parts(a['w'])) for a in pick for b in pick if a is not b): break
-        opts=[]; ans=[]; notes=[]; used=set()
-        for i,g in enumerate(pick):
-            true_=i<nt
-            if true_:
-                opts.append("「"+base(g['w'])+"」は、"+first(g['d']))
-            else:
-                cand=[x for x in ws if x['k']==g['k'] and okc(x,pick) and x not in pick and x['w'] not in used and ok_distr(g,x)] or [x for x in ws if x['k']==g['k'] and okc(x,pick) and x not in pick[:nt] and x is not g and x['w'] not in used and ok_distr(g,x)] or [x for x in G if x['e']==g['e'] and x['k']==g['k'] and okc(x,pick) and x not in pick and x['w'] not in used and ok_distr(g,x)]
-                if not cand: true_=True; opts.append("「"+base(g['w'])+"」は、"+first(g['d']))
-                else:
-                    x=rnd.choice(cand); used.add(x['w'])
-                    cx=clue(x)
-                    opts.append("「"+base(g['w'])+"」は、"+first(cx[1]))
-                    notes.append("「"+base(g['w'])+"」はまちがい。その説明は「"+base(x['w'])+"」のこと。")
-            if (p!="ng" and true_) or (p=="ng" and not true_): ans.append(i)
-        need={"one":1,"ng":1,"two":2}.get(p)
-        if not ans or (need and len(ans)!=need): continue   # 「1つ」「2つ」の数と正解の数がちがう問題は作らない
-        order=list(range(4)); rnd.shuffle(order)
-        o2=[opts[i] for i in order]; a2=sorted(order.index(i) for i in ans)
-        out.append({"q":qt.format(c=cname),"opts":o2,"ans":a2,"exp":"<br>".join(notes) or "4つとも正しい組み合わせ。"})
+      for _try in range(12):
+          nt={"one":1,"ng":3,"two":2,"all":rnd.choice([1,2,3,4])}[p]
+          # 4つの言葉の説明が、たがいに答え合わせにならないように（「菅原道真」と「遣唐使の停止」など）
+          for _ in range(40):
+              pick=rnd.sample(ws,4)
+              if not any(related(a['w'],b['w']) or any(p in first(b['d']) for p in parts(a['w'])) for a in pick for b in pick if a is not b): break
+          opts=[]; ans=[]; notes=[]; used=set()
+          for i,g in enumerate(pick):
+              true_=i<nt
+              if true_:
+                  opts.append("「"+base(g['w'])+"」は、"+first(g['d']))
+              else:
+                  cand=[x for x in ws if x['k']==g['k'] and okc(x,pick) and x not in pick and x['w'] not in used and ok_distr(g,x)] or [x for x in ws if x['k']==g['k'] and okc(x,pick) and x not in pick[:nt] and x is not g and x['w'] not in used and ok_distr(g,x)] or [x for x in G if x['e']==g['e'] and x['k']==g['k'] and okc(x,pick) and x not in pick and x['w'] not in used and ok_distr(g,x)] or sorted([x for x in G if x['e']!=g['e'] and x['k']==g['k'] and okc(x,pick) and x['w'] not in used and ok_distr(g,x)],key=lambda x:abs(EORD.index(x['e'])-EORD.index(g['e'])))[:3]
+                  if not cand: true_=True; opts.append("「"+base(g['w'])+"」は、"+first(g['d']))
+                  else:
+                      x=rnd.choice(cand); used.add(x['w'])
+                      cx=clue(x)
+                      opts.append("「"+base(g['w'])+"」は、"+first(cx[1]))
+                      notes.append("「"+base(g['w'])+"」はまちがい。その説明は「"+base(x['w'])+"」のこと。")
+              if (p!="ng" and true_) or (p=="ng" and not true_): ans.append(i)
+          need={"one":1,"ng":1,"two":2}.get(p)
+          if not ans or (need and len(ans)!=need): continue   # 「1つ」「2つ」の数と正解の数がちがう問題は作らない
+          order=list(range(4)); rnd.shuffle(order)
+          o2=[opts[i] for i in order]; a2=sorted(order.index(i) for i in ans)
+          out.append({"q":qt.format(c=cname),"opts":o2,"ans":a2,"exp":"<br>".join(notes) or "4つとも正しい組み合わせ。"})
+          break
     return out
 # 上位と下位の言葉（「大名」と「外様大名」など）は、同じ問題の選択肢にしない
 HIER={"大名":"親藩 譜代大名 外様大名 戦国大名 守護大名 キリシタン大名","武士":"御家人 旗本 武士団 浪人","百姓":"本百姓 小作人 自作農","一揆":"土一揆 正長の土一揆 山城の国一揆 加賀の一向一揆 百姓一揆 島原・天草一揆",
