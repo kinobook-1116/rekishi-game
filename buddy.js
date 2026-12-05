@@ -17,8 +17,8 @@ window.BUDDY = (function () {
   function save(s) { try { localStorage.setItem(key(), JSON.stringify(s)); } catch (e) { } }
   var OLD_TH = [0, 100, 300, 600, 1000];
   function lvOld(xp) { var l = 0; for (var i = 0; i < OLD_TH.length; i++) if (xp >= OLD_TH[i]) l = i; return l; }
-  /* 出世した位は下がらない（しきい値を変えても、いったん上がった位はそのまま） */
-  function plv(p) { if (p.lv == null) p.lv = lvOld(p.xp); return Math.max(lvOf(p.xp), p.lv); }
+  /* 位は経験値だけで決まる（今のしきい値 TH） */
+  function plv(p) { delete p.lv; return lvOf(p.xp); }
   function lvOf(xp) { var l = 0; for (var i = 0; i < TH.length; i++) if (xp >= TH[i]) l = i; return l; }
   function img(a, l) { return BASE + "img/buddy/" + a + "_" + (l + 1) + ".webp"; }
   function anim(a, l, k) { return BASE + "img/buddy/anim/" + a + "_" + (l + 1) + "_" + k + ".webp"; }
@@ -174,7 +174,7 @@ window.BUDDY = (function () {
     var gain = s.day.keys[qk] ? 0 : pts;
     if (review) { gain += 10; delete s.missed[qk]; }
     s.day.keys[qk] = 1;
-    var before = plv(p); p.xp += gain; var after = plv(p); p.lv = after;
+    var before = plv(p); p.xp += gain; var after = plv(p);
     save(s);
     react("bd-joy", gain ? "+" + gain : null, review ? "思い出せたね！" : null);
     mountFloat(); if (hubEl) renderHub();
