@@ -11,7 +11,7 @@
   window.drawTf=function(st){
     var q=st.qs[S.qs[S.qk]]; S.po=shuffle(q.opts.map(function(x,i){return i;})); S.sel=[]; S.tfDone=false; S.tfMiss=false;
     app.innerHTML='<div class="card"><div class="small">'+(S.qk+1)+' / '+st.qs.length+'</div>'+
-      '<div class="q">'+q.q.replace(/(正しいもの|誤っているもの|2つ|すべて)/g,'<span class="tfq">$1</span>')+'</div>'+
+      '<div class="q">'+q.q.replace(/(正しいもの|誤っているもの|ではないもの|2つ|すべて)/g,'<span class="tfq">$1</span>')+'</div>'+
       S.po.map(function(i,k){return '<button class="opt" id="f'+i+'" onclick="tfTog('+i+')"><span class="mk">'+MK[k]+'</span><span>'+q.opts[i]+'</span></button>';}).join("")+
       '<button class="btn main" id="tfGo" onclick="tfGo()" disabled>こたえる</button><div id="fb"></div></div>';
   };
