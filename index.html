@@ -48,6 +48,25 @@ header p{margin:0;font-size:17px;opacity:.92}
 .howto{background:var(--card);border-top:2px solid var(--line)}
 .howto ul{margin:8px 0 0;padding-left:1.2em;color:var(--sub)}
 .howto h2{font:800 22px/1.2 'Shippori Mincho B1',serif;margin:0}
+.sh{font:800 20px/1.2 'Shippori Mincho B1',serif;margin:26px 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.tile{font:900 17px/1.3 'Zen Maru Gothic',sans-serif;min-height:78px;padding:12px 8px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.tile .i{font-size:26px;line-height:1}
+.tile small{font-weight:700;font-size:12px;color:var(--sub)}
+.tile.on{background:#1d3557;color:#fff;border-color:#1d3557}
+.tile.on small{color:#cfe0f3}
+.tile[disabled]{opacity:.4;cursor:default}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.tool{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font:inherit;cursor:pointer;text-align:left}
+.tool .i{font-size:32px}
+.tool b{display:block;font-size:18px;font-weight:900}
+.tool span.s{color:var(--sub);font-size:14px}
+#list{margin-top:26px}
+.tabs{display:flex;gap:10px;margin:0 0 26px;flex-wrap:wrap}
+.tabs button{font:900 17px/1 'Zen Maru Gothic',sans-serif;min-height:48px;padding:12px 22px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button.on{background:#1d3557;color:#fff;border-color:#1d3557}
+.card .stg{font-size:13.5px;color:var(--sub);margin:2px 0 0;line-height:1.55}
+.card.big{border-width:3px;border-color:var(--c)}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
@@ -55,7 +74,7 @@ header p{margin:0;font-size:17px;opacity:.92}
 <header class="band">
   <div class="wrap">
     <h1>歴史ゲーム館</h1>
-    <p>時代の順にならんでいるよ。新しいゲームができたら、ここにふえていきます。</p>
+    <p>時代をえらんで、分野をえらんでね。新しいゲームができたら、ここにふえていきます。</p>
   </div>
   <svg class="emaki" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
@@ -94,41 +113,93 @@ header p{margin:0;font-size:17px;opacity:.92}
 <main class="band"><div class="wrap">
   <div class="who" id="who"></div>
   <div id="buddy"></div>
+  <div id="tools" class="tools"></div>
+  <h2 class="sh">📜 時代をえらぶ</h2>
+  <div id="eraT" class="tiles"></div>
+  <h2 class="sh">🧭 分野をえらぶ</h2>
+  <div id="catT" class="tiles cats"></div>
   <div id="list"></div>
 </div></main>
 
 <section class="band howto"><div class="wrap">
   <h2>あそびかた</h2>
   <ul>
-    <li>カードをおすと、ゲームがはじまるよ。上の「歴史ゲーム館にもどる」でここに帰ってこられるよ。</li>
+    <li>時代と分野をえらんで、カードをおすとゲームがはじまるよ。上の「歴史ゲーム館にもどる」でここに帰ってこられるよ。</li>
+    <li>まちがえた問題は「復習する」にたまるよ。答えのあとの☆をおすと、言葉が「覚える言葉」に入るよ。どの画面でも左下の📖で開けるよ。</li>
     <li>一度あそんだゲームには「あそんだ」マークがつくよ。</li>
     <li>こたえは、おうちの人が見られるように記録されます。</li>
     <li>このページをホーム画面に追加しておくと、アプリみたいにすぐ開けるよ。</li>
   </ul>
 </div></section>
 
-<script src="buddy.js"></script>
+<script src="buddy.js"></script><script src="hubkit.js"></script>
+<script src="cats.js"></script>
 <script>
 {
-const DATA={"eras": [{"id": "kamakura", "name": "鎌倉", "yr": "1185年ごろ〜1333年", "c": "#3a7d5c"}, {"id": "muromachi", "name": "室町", "yr": "1333年〜1573年", "c": "#7a4f9a"}, {"id": "sengoku", "name": "戦国", "yr": "1467年ごろ〜1590年", "c": "#b5562a"}, {"id": "azuchi", "name": "安土・桃山", "yr": "1573年〜1603年", "c": "#b8862b"}, {"id": "edo", "name": "江戸", "yr": "1603年〜1840年ごろ", "c": "#2f5d9a"}, {"id": "bakumatsu", "name": "幕末", "yr": "1792年〜1869年", "c": "#c0392b"}], "games": [{"id": "kamakura-yontaku", "era": "kamakura", "engine": "kamakura", "file": "kamakura-yontaku.html?r=kamakura", "t": "鎌倉 四択クイズ", "d": "年表チェックの空欄14問（源頼朝〜鎌倉幕府の滅亡）を、四択でこたえよう。", "k": "クイズ", "at": "2026-10-24"}, {"id": "kamakura-gyakubiki", "era": "kamakura", "engine": "kamakura", "file": "kamakura-gyakubiki.html?r=kamakura", "t": "鎌倉 逆引き三択", "d": "用語を見て、正しい説明文をえらぼう。", "k": "クイズ", "at": "2026-10-24"}, {"id": "kamakura-bunka", "era": "kamakura", "engine": "app", "file": "kamakura-bunka.html", "t": "鎌倉の新仏教と文化", "d": "新しい仏教の宗派と開いた人、文学・建築・彫刻をめぐろう。", "k": "ゲーム", "at": "2026-12-05"}, {"id": "muromachi-yontaku", "era": "muromachi", "engine": "kamakura", "file": "kamakura-yontaku.html?r=muromachi", "t": "室町 四択クイズ", "d": "年表チェックの空欄18問（後醍醐天皇〜加賀の一向一揆）を、四択でこたえよう。", "k": "クイズ", "at": "2026-10-24"}, {"id": "muromachi-gyakubiki", "era": "muromachi", "engine": "kamakura", "file": "kamakura-gyakubiki.html?r=muromachi", "t": "室町 逆引き三択", "d": "用語を見て、正しい説明文をえらぼう。", "k": "クイズ", "at": "2026-10-24"}, {"id": "muromachi-soudan", "era": "muromachi", "engine": "soudan", "file": "muromachi-soudan.html", "t": "室町の相談役 ～室町時代～", "d": "後醍醐天皇・足利尊氏・義満・義政や、村の人々の相談にのる物語。助言とその理由をえらぼう。", "k": "物語", "at": "2026-12-05"}, {"id": "muromachi-shiwake", "era": "muromachi", "engine": "app", "file": "muromachi-shiwake.html", "t": "室町の仕分け道場", "d": "年代ならべ・原因→結果・北山か東山か・一揆の仕分け・貿易品など、10ステージで総まとめ。", "k": "ゲーム", "at": "2026-12-05"}, {"id": "hiyoshimaru", "era": "sengoku", "engine": "hiyoshi", "file": "hiyoshimaru.html", "t": "ヒヨシ丸転生記", "d": "戦国時代の百姓の子「ヒヨシ丸」に転生！えらんだ道で人生が変わる物語。", "k": "物語", "at": "2026-11-23"}, {"id": "azuchi", "era": "azuchi", "engine": "app", "file": "azuchi.html", "t": "天下統一への道！安土・桃山時代", "d": "鉄砲とキリスト教・織田信長・豊臣秀吉・桃山文化。信長？秀吉？の仕分けから。", "k": "ゲーム", "at": "2026-12-05"}, {"id": "edo2-soudan", "era": "edo", "engine": "soudan", "file": "edo2-soudan.html", "t": "江戸の相談役 ～江戸時代（2）～", "d": "時をかける相談役になって、助言とその理由をえらぶ物語。", "k": "物語", "at": "2026-11-25"}, {"id": "edo-roju", "era": "edo", "engine": "app", "file": "edo-roju.html", "t": "江戸の老中への道（政治史）", "d": "享保・田沼・寛政・天保の改革をたどろう。", "k": "ゲーム", "at": "2026-11-26"}, {"id": "edo-shonin", "era": "edo", "engine": "app", "file": "edo-shonin.html", "t": "江戸の商人すごろく（社会経済史）", "d": "三都・町・交通・農業・産業をすごろくで。", "k": "ゲーム", "at": "2026-11-27"}, {"id": "edo-bunka", "era": "edo", "engine": "app", "file": "edo-bunka.html", "t": "江戸文化ミュージアム（文化史）", "d": "元禄文化・化政文化・新しい学問をめぐろう。", "k": "ゲーム", "at": "2026-12-01"}, {"id": "roju-junban", "era": "edo", "engine": "app", "file": "roju-junban.html", "t": "江戸の政治 人物ならべ", "d": "新井白石から安藤信正まで、政治の中心にいた人を順番に。役職とできごともセットで。", "k": "ゲーム", "at": "2026-12-04"}, {"id": "kurofune", "era": "bakumatsu", "engine": "app", "file": "kurofune.html", "t": "黒船来航！幕末タイムトラベル", "d": "外国船の出現・開国・江戸幕府の滅亡まで。", "k": "ゲーム", "at": "2026-12-01"}, {"id": "bakumatsu-soudan", "era": "bakumatsu", "engine": "soudan", "file": "bakumatsu-soudan.html", "t": "幕末の相談役 ～江戸時代（3）～", "d": "ラクスマンから五稜郭まで、助言とその理由をえらぶ物語。", "k": "物語", "at": "2026-12-01"}]};
+const DATA={"eras": [{"id": "kamakura", "name": "鎌倉", "yr": "1185年ごろ〜1333年", "c": "#3a7d5c"}, {"id": "muromachi", "name": "室町", "yr": "1333年〜1573年", "c": "#7a4f9a"}, {"id": "sengoku", "name": "戦国", "yr": "1467年ごろ〜1590年", "c": "#b5562a"}, {"id": "azuchi", "name": "安土・桃山", "yr": "1573年〜1603年", "c": "#b8862b"}, {"id": "edo", "name": "江戸", "yr": "1603年〜1840年ごろ", "c": "#2f5d9a"}, {"id": "bakumatsu", "name": "幕末", "yr": "1792年〜1869年", "c": "#c0392b"}, {"id": "all", "name": "総合", "yr": "全部の時代・全部の分野をまぜて", "c": "#6b5a3e"}], "games": [{"id": "kamakura-yontaku", "era": "kamakura", "engine": "kamakura", "file": "kamakura-yontaku.html?r=kamakura", "t": "鎌倉 四択クイズ", "d": "年表チェックの空欄14問（源頼朝〜鎌倉幕府の滅亡）を、四択でこたえよう。", "k": "クイズ", "at": "2026-10-24"}, {"id": "kamakura-gyakubiki", "era": "kamakura", "engine": "kamakura", "file": "kamakura-gyakubiki.html?r=kamakura", "t": "鎌倉 逆引き三択", "d": "用語を見て、正しい説明文をえらぼう。", "k": "クイズ", "at": "2026-10-24"}, {"id": "kamakura-bunka", "era": "kamakura", "engine": "app", "file": "kamakura-bunka.html", "t": "鎌倉の新仏教と文化", "d": "新しい仏教の宗派と開いた人、文学・建築・彫刻をめぐろう。", "k": "ゲーム", "at": "2026-12-05"}, {"id": "muromachi-yontaku", "era": "muromachi", "engine": "kamakura", "file": "kamakura-yontaku.html?r=muromachi", "t": "室町 四択クイズ", "d": "年表チェックの空欄18問（後醍醐天皇〜加賀の一向一揆）を、四択でこたえよう。", "k": "クイズ", "at": "2026-10-24"}, {"id": "muromachi-gyakubiki", "era": "muromachi", "engine": "kamakura", "file": "kamakura-gyakubiki.html?r=muromachi", "t": "室町 逆引き三択", "d": "用語を見て、正しい説明文をえらぼう。", "k": "クイズ", "at": "2026-10-24"}, {"id": "muromachi-soudan", "era": "muromachi", "engine": "soudan", "file": "muromachi-soudan.html", "t": "室町の相談役 ～室町時代～", "d": "後醍醐天皇・足利尊氏・義満・義政や、村の人々の相談にのる物語。助言とその理由をえらぼう。", "k": "物語", "at": "2026-12-05"}, {"id": "muromachi-shiwake", "era": "muromachi", "engine": "app", "file": "muromachi-shiwake.html", "t": "室町の仕分け道場", "d": "年代ならべ・原因→結果・北山か東山か・一揆の仕分け・貿易品など、10ステージで総まとめ。", "k": "ゲーム", "at": "2026-12-05"}, {"id": "hiyoshimaru", "era": "sengoku", "engine": "hiyoshi", "file": "hiyoshimaru.html", "t": "ヒヨシ丸転生記", "d": "戦国時代の百姓の子「ヒヨシ丸」に転生！えらんだ道で人生が変わる物語。", "k": "物語", "at": "2026-11-23"}, {"id": "azuchi", "era": "azuchi", "engine": "app", "file": "azuchi.html", "t": "天下統一への道！安土・桃山時代", "d": "鉄砲とキリスト教・織田信長・豊臣秀吉・桃山文化。信長？秀吉？の仕分けから。", "k": "ゲーム", "at": "2026-12-05"}, {"id": "edo2-soudan", "era": "edo", "engine": "soudan", "file": "edo2-soudan.html", "t": "江戸の相談役 ～江戸時代（2）～", "d": "時をかける相談役になって、助言とその理由をえらぶ物語。", "k": "物語", "at": "2026-11-25"}, {"id": "edo-roju", "era": "edo", "engine": "app", "file": "edo-roju.html", "t": "江戸の老中への道（政治史）", "d": "享保・田沼・寛政・天保の改革をたどろう。", "k": "ゲーム", "at": "2026-11-26"}, {"id": "edo-shonin", "era": "edo", "engine": "app", "file": "edo-shonin.html", "t": "江戸の商人すごろく（社会経済史）", "d": "三都・町・交通・農業・産業をすごろくで。", "k": "ゲーム", "at": "2026-11-27"}, {"id": "edo-bunka", "era": "edo", "engine": "app", "file": "edo-bunka.html", "t": "江戸文化ミュージアム（文化史）", "d": "元禄文化・化政文化・新しい学問をめぐろう。", "k": "ゲーム", "at": "2026-12-01"}, {"id": "roju-junban", "era": "edo", "engine": "app", "file": "roju-junban.html", "t": "江戸の政治 人物ならべ", "d": "新井白石から安藤信正まで、政治の中心にいた人を順番に。役職とできごともセットで。", "k": "ゲーム", "at": "2026-12-04"}, {"id": "kurofune", "era": "bakumatsu", "engine": "app", "file": "kurofune.html", "t": "黒船来航！幕末タイムトラベル", "d": "外国船の出現・開国・江戸幕府の滅亡まで。", "k": "ゲーム", "at": "2026-12-01"}, {"id": "bakumatsu-soudan", "era": "bakumatsu", "engine": "soudan", "file": "bakumatsu-soudan.html", "t": "幕末の相談役 ～江戸時代（3）～", "d": "ラクスマンから五稜郭まで、助言とその理由をえらぶ物語。", "k": "物語", "at": "2026-12-01"}, {"id": "sougou", "era": "all", "engine": "app", "file": "sougou.html", "t": "総合テスト", "d": "これまでの時代から、政治・社会と経済・文化・外交をまぜて出題。毎回ちがう問題になるよ。", "k": "テスト", "at": "2026-12-06"}]};
 const ERAS=DATA.eras.map(e=>({...e,games:DATA.games.filter(g=>g.era===e.id)})).filter(e=>e.games.length);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let played={};
 try{played=JSON.parse(localStorage.getItem("hub-played")||"{}")||{}}catch(e){}
 const now=Date.now(),NEWDAYS=7;
 const isNew=at=>now-new Date(at+"T00:00:00+09:00").getTime()<NEWDAYS*864e5;
-document.getElementById("list").innerHTML=ERAS.map(e=>`
- <section class="era" id="${e.id}" style="--c:${e.c}">
-  <h2><span class="dot"></span>${esc(e.name)}</h2>
-  <p class="yr">${esc(e.yr)}</p>
-  <div class="grid">${e.games.map(g=>`
-   <a class="card" href="${esc(g.file)}" data-f="${esc(g.id)}">
-    <div class="tags"><span class="tag">${esc(g.k)}</span>${isNew(g.at)?'<span class="tag new">NEW</span>':''}${played[g.id]?'<span class="tag done">あそんだ</span>':''}</div>
+const card=(g,href,extra,stg)=>`
+   <a class="card${g.id==="sougou"?" big":""}" href="${esc(href||g.file)}" data-f="${esc(g.id)}">
+    <div class="tags">${extra||`<span class="tag">${esc(g.k)}</span>`}${isNew(g.at)?'<span class="tag new">NEW</span>':''}${played[g.id]?'<span class="tag done">あそんだ</span>':''}</div>
     <h3>${esc(g.t)}</h3>
-    <p>${esc(g.d)}</p>
+    <p>${esc(g.d)}</p>${stg?`<p class="stg">${stg}</p>`:""}
     <span class="go">あそぶ ▶</span>
-   </a>`).join("")}</div>
- </section>`).join('<div style="height:34px"></div>');
+   </a>`;
+const C=window.CATS;
+const ALLERAS=DATA.eras.filter(e=>e.id==="all"||DATA.games.some(g=>g.era===e.id));
+let SEL={era:"",cat:""}; try{SEL=JSON.parse(localStorage.getItem("hub-sel")||"null")||SEL}catch(e){}
+if(!ALLERAS.some(e=>e.id===SEL.era)) SEL.era=(ALLERAS.find(e=>e.id!=="all")||{}).id||"";
+const stOf=(g,cat)=>{const m=C&&C.map[g.file.split("?")[0]]; return m?m.filter(x=>!cat||x[1]===cat):null;};
+function itemsFor(era,cat){
+ const out=[];
+ if(era==="all"){
+  const sg=DATA.games.find(g=>g.id==="sougou");
+  if(!sg) return out;
+  if(cat==="all"||cat==="sougou") out.push(card(sg,"sougou.html",'<span class="tag">全部の時代</span><span class="tag">全部の分野</span>'));
+  else {const c=C.info(cat); out.push(card({...sg,t:"総合テスト："+c.name,d:"鎌倉から幕末まで、"+c.name+"の問題だけを時代をまたいで出すよ。"},"sougou.html?cat="+cat,'<span class="tag">全部の時代</span>'));}
+  return out;
+ }
+ const gs=DATA.games.filter(g=>g.era===era), e=DATA.eras.find(x=>x.id===era)||{};
+ if(cat==="all"){ gs.forEach(g=>out.push(card(g))); return out; }
+ const sg=DATA.games.find(g=>g.id==="sougou");
+ if(cat==="sougou"&&sg) out.push(card({...sg,t:e.name+"の総合テスト",d:e.name+"の問題を、分野をまぜて出すよ。"},"sougou.html?era="+era,'<span class="tag">'+esc(e.name)+'</span><span class="tag">全部の分野</span>'));
+ gs.forEach(g=>{
+  const st=stOf(g,cat);
+  if(!st){ if(cat==="sougou") out.push(card(g,null,`<span class="tag">まるごと</span>`)); return; }
+  if(!st.length) return;
+  const f=g.file.split("?")[0];
+  out.push(card(g,f+"?cat="+cat,`<span class="tag">${st.length}${/soudan/.test(f)?"章":"ステージ"}</span>`,st.map(x=>esc(x[0])).join("／")));
+ });
+ return out;
+}
+function countFor(era,cat){ return itemsFor(era,cat).length; }
+function draw(){
+ document.getElementById("eraT").innerHTML=ALLERAS.map(e=>`<button type="button" class="tile ${SEL.era===e.id?"on":""}" data-era="${e.id}" style="--c:${e.c}"><span>${esc(e.id==="all"?"全部の時代":e.name)}</span><small>${esc(e.id==="all"?"まぜて出題":e.yr)}</small></button>`).join("");
+ const cats=[{id:"all",name:"ぜんぶ",icon:"📚"}].concat(C?C.list:[]);
+ if(!SEL.cat||!cats.some(c=>c.id===SEL.cat)) SEL.cat="all";
+ document.getElementById("catT").innerHTML=cats.map(c=>{const n=countFor(SEL.era,c.id); return `<button type="button" class="tile ${SEL.cat===c.id?"on":""}" data-cat="${c.id}" ${n?"":"disabled"}><span class="i">${c.icon}</span><span>${esc(c.name)}</span>${n?"":"<small>まだないよ</small>"}</button>`;}).join("");
+ if(!countFor(SEL.era,SEL.cat)) SEL.cat="all";
+ const e=ALLERAS.find(x=>x.id===SEL.era)||{c:"#1d3557"}, cc=C&&C.info(SEL.cat);
+ document.getElementById("list").innerHTML=`<section class="era" style="--c:${cc?cc.c:e.c}"><div class="grid">${itemsFor(SEL.era,SEL.cat).join("")}</div></section>`;
+ document.querySelectorAll("#catT .tile").forEach(b=>b.classList.toggle("on",b.dataset.cat===SEL.cat));
+ try{localStorage.setItem("hub-sel",JSON.stringify(SEL))}catch(x){}
+ drawTools();
+}
+function drawTools(){
+ let w=0,h=0,b=0;
+ try{ if(window.HUBKIT){const L=HUBKIT.lists(); w=L.wrong.length; h=L.hard.length; b=HUBKIT.loadBm().length;} }catch(x){}
+ document.getElementById("tools").innerHTML=`<a class="tool" href="sougou.html?mode=review" data-tool="1"><span class="i">🔁</span><span><b>復習する</b><span class="s">まちがえた問題 ${w}問／まちがえやすい問題 ${h}問</span></span></a>
+  <button type="button" class="tool" id="bmOpen"><span class="i">📖</span><span><b>覚える言葉</b><span class="s">ブックマーク ${b}こ。さがして辞書のように使えるよ</span></span></button>`;
+ const bo=document.getElementById("bmOpen"); if(bo) bo.onclick=()=>{ if(window.HUBKIT) HUBKIT.open("bm"); };
+}
+draw();
+document.getElementById("eraT").addEventListener("click",ev=>{const t=ev.target.closest("[data-era]"); if(!t) return; SEL.era=t.dataset.era; draw();});
+document.getElementById("catT").addEventListener("click",ev=>{const t=ev.target.closest("[data-cat]"); if(!t||t.disabled) return; SEL.cat=t.dataset.cat; draw(); document.getElementById("list").scrollIntoView({behavior:"smooth",block:"start"});});
 const PLAYERS=["のん","おとな（ためし）"];
 function drawWho(){
   let p=""; try{p=localStorage.getItem("hub-player")||""}catch(e){}
