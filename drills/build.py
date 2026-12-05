@@ -9,14 +9,22 @@ ERAS=[("genshi","原始","旧石器・縄文・弥生"),("asuka","古墳・飛�
 CAT=[("seiji","政治","🏯"),("keizai","社会・経済","🌾"),("bunka","文化","🎨"),("gaikou","外交","⛵")]
 def base(w): return re.sub(r'（[^）]*）$','',w)
 def parts(w): return [p for p in re.split(r'[・／]',base(w)) if len(p)>=2]+[base(w)]
-STOP={"時代","天皇","文化","政治","改革","戦争","条約","事件","運動","幕府","制度","遺跡","古墳","貿易","大名","将軍","世界","日本","大戦","社会","中国","時代の","上皇"}
+# 「物語」「の乱」のような、どの言葉にもつく部分はかくさない（ほかの選択肢も同じ種類なので答えのヒントにならない）
+SUFFIX=sorted("""物語 和歌集 歌集 日記 草子 絵巻 絵 図 の乱 の変 の役 の戦い 戦い 戦争 大戦 事件 事変 一揆 条約 条規 同盟 宣言 声明 運動 改革 改新 遺跡 古墳 貝塚 寺 神社 城 堂 京 宮 町 港 藩 法 令 律令 式目 法度 制度 制 政治 貿易 時代 文化 天皇 上皇 将軍 大名 幕府 政権 王国 国 党 会 院 所 府 宗 教 学 銭 器 土器 石器 像 書 記 紀 集 伝 論""".split(),key=len,reverse=True)
+GENERIC=set("""時代 天皇 文化 政治 改革 戦争 条約 事件 運動 幕府 制度 遺跡 古墳 貿易 大名 将軍 世界 日本 大戦 社会 中国 上皇 物語 和歌 歌集 日記 労働 労働者 選挙 国民 政府 経済 国際 平和 世界 民主 自由 権利 地方 中央 法律 憲法 農民 商人 武士 貴族 仏教 寺院 朝鮮 朝廷 天下 全国 国家 戦い 反乱 一揆 外国 鎖国 開国 江戸 京都 大阪 奈良 鎌倉 東京 長崎 中国 アメリカ イギリス ロシア ドイツ フランス 主義 文学 産業 工業 農業 生活 平等 組合 内閣 議会 議員 総理 大臣 皇帝 王朝 宣言 共和国 民国 連合 連盟 国連 条例 協定 同盟 時代の 大日本 帝国 日米 日本国 第一 第二 第一次 第二次 普通 基本 教育 家内 工場 手工業 女子 男女 少年 使節 使節団 調査 総司令部 連合国""".split())
+def core(w):
+    w=base(w)
+    for x in SUFFIX:
+        if w.endswith(x) and len(w)-len(x)>=2: return w[:-len(x)]
+    return w
 def subs(w):
-    w=base(w); out=set()
-    for i in range(len(w)):
-        for j in range(i+2,len(w)+1):
-            t=w[i:j]
-            if re.fullmatch(r'[ぁ-ん・ー]+',t) or t in STOP: continue
+    out=set(); w0=base(w); c=core(w)
+    for i in range(len(c)):
+        for j in range(i+2,len(c)+1):
+            t=c[i:j]
+            if re.match(r'[ぁ-ん・ー]',t) or re.search(r'[ぁ-ん・ー]$',t) or t in GENERIC: continue
             out.add(t)
+    out.add(w0)
     return out
 KATA=r'[ァ-ヴー=＝・]'
 def mask(g):
