@@ -96,7 +96,8 @@ def tfq(ws,rnd,cname):
                     opts.append("「"+base(g['w'])+"」は、"+first(cx[1]))
                     notes.append("「"+base(g['w'])+"」はまちがい。その説明は「"+base(x['w'])+"」のこと。")
             if (p!="ng" and true_) or (p=="ng" and not true_): ans.append(i)
-        if not ans or (p=="ng" and len(ans)!=1) or (p=="two" and len(ans)!=2): continue
+        need={"one":1,"ng":1,"two":2}.get(p)
+        if not ans or (need and len(ans)!=need): continue   # 「1つ」「2つ」の数と正解の数がちがう問題は作らない
         order=list(range(4)); rnd.shuffle(order)
         o2=[opts[i] for i in order]; a2=sorted(order.index(i) for i in ans)
         out.append({"q":qt.format(c=cname+"の言葉"),"opts":o2,"ans":a2,"exp":"<br>".join(notes) or "4つとも正しい組み合わせ。"})
