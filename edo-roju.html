@@ -451,7 +451,7 @@ function zoom(src){ let lb=document.getElementById("lb"); if(!lb){lb=document.cr
 
 /* ---------- 仕分け ---------- */
 function playSort(st){
-  S.sq=shuffle(st.items.map((x,i)=>i)); S.sk=0; S.placed=st.bins.map(()=>[]); S.miss1=false; S.sh=0;
+  S.sq=shuffle(st.items.map((x,i)=>i)); S.sk=0; S.placed=st.bins.map(()=>[]); S.miss1=false; S.sh=0; S.boK=-1;
   drawSort(st);
 }
 function drawSort(st,fb){
@@ -460,7 +460,7 @@ function drawSort(st,fb){
     <div class="small">${S.sk+1} / ${st.items.length}　${st.ask||"どのグループ？"}</div>
     ${it[4]?`<div class="itemcard withpic" id="ic"><img src="${IMG(it[4])}" alt="" onclick="zoom(this.src)"><span class="small">🔍タップで拡大</span></div>`:`<div class="itemcard" id="ic">${it[0]}</div>`}
     ${it[3]&&it[3].length?`<div class="shint" id="sh">${sHintHTML(it)}</div>`:""}
-    <div class="bins ${st.bins.length===3?"n3":""}">${st.bins.map((b,i)=>`<button class="bin" id="bin${i}" onclick="sortPick(${i})">${b}</button>`).join("")}</div>
+    <div class="bins ${st.bins.length===3?"n3":""}">${(S.boK===S.sk&&S.bo?S.bo:(S.boK=S.sk,S.bo=shuffle(st.bins.map((b,i)=>i)))).map(i=>`<button class="bin" id="bin${i}" onclick="sortPick(${i})">${st.bins[i]}</button>`).join("")}</div>
     <div id="fb">${fb||""}</div>
     <div class="binlist">${st.bins.map((b,i)=>`<div><b>${b}</b>${S.placed[i].join("・")||"<span class='small'>（まだなし）</span>"}</div>`).join("")}</div>
   </div>`;

@@ -199,13 +199,13 @@ function result(){ HUB.mark("結果",{note:"正解 "+correct+"/"+order.length});
   <div><span class="score">${correct}</span><span class="meta"> / ${order.length} 問</span></div>
   ${missed.length?`<ul class="miss">${missed.map(m=>`<li><b>${Q[m][1]}</b><br>${Q[m][2]}</li>`).join("")}</ul>`:'<p>全問正解です。</p>'}
   <div class="row">${missed.length?'<button class="btn" id="retry">まちがえた問題だけ解き直す</button>':''}
-  <button class="btn sub" id="again">番号順でもう一度</button><button class="btn sub" id="rand">ランダムでもう一度</button></div></div>`;
+  <button class="btn sub" id="again">番号順でもう一度</button><button class="btn sub" id="rand">もう一度（順番バラバラ）</button></div></div>`;
   const ms=missed.slice();
-  document.getElementById('retry')?.addEventListener('click',()=>start(ms,"order"));
-  document.getElementById('again').onclick=()=>start(ALL,"order");
+  document.getElementById('retry')?.addEventListener('click',()=>start(ms,"random"));
+  document.getElementById('again').onclick=()=>start(ALL,"random");
   document.getElementById('rand').onclick=()=>start(ALL,"random");
 }
-start(ALL,"order");
+start(ALL,"random");
 </script>
 
 </body></html>

@@ -4,7 +4,7 @@
 window.BUDDY = (function () {
   var ANIMALS = [["hamster", "ハムスター"], ["mouse", "ねずみ"], ["rabbit", "うさぎ"], ["cat", "ねこ"]];
   var RANKS = ["寺子屋の子", "見習い役人", "若年寄", "老中", "大老"];
-  var TH = [0, 100, 300, 600, 1000];
+  var TH = [0, 100, 300, 700, 1500];
   var BASE = (document.currentScript && document.currentScript.src || "").replace(/buddy\.js.*$/, "");
   var hubEl = null;
 
@@ -13,6 +13,10 @@ window.BUDDY = (function () {
   function key() { return "hub-buddy:" + player(); }
   function load() { try { return JSON.parse(localStorage.getItem(key()) || "null"); } catch (e) { return null; } }
   function save(s) { try { localStorage.setItem(key(), JSON.stringify(s)); } catch (e) { } }
+  var OLD_TH = [0, 100, 300, 600, 1000];
+  function lvOld(xp) { var l = 0; for (var i = 0; i < OLD_TH.length; i++) if (xp >= OLD_TH[i]) l = i; return l; }
+  /* 出世した位は下がらない（しきい値を変えても、いったん上がった位はそのまま） */
+  function plv(p) { if (p.lv == null) p.lv = lvOld(p.xp); return Math.max(lvOf(p.xp), p.lv); }
   function lvOf(xp) { var l = 0; for (var i = 0; i < TH.length; i++) if (xp >= TH[i]) l = i; return l; }
   function img(a, l) { return BASE + "img/buddy/" + a + "_" + (l + 1) + ".webp"; }
   function anim(a, l, k) { return BASE + "img/buddy/anim/" + a + "_" + (l + 1) + "_" + k + ".webp"; }
@@ -77,8 +81,8 @@ window.BUDDY = (function () {
     var s = load(), p = pet(s);
     if (!p) return;
     if (!floatEl) { floatEl = document.createElement("div"); floatEl.className = "bd-float"; floatEl.setAttribute("aria-hidden", "true"); document.body.appendChild(floatEl); }
-    var lv = lvOf(p.xp);
-    var pct = lv >= 4 ? 100 : Math.round((p.xp - TH[lv]) / (TH[lv + 1] - TH[lv]) * 100);
+    var lv = plv(p);
+    var pct = lv >= 4 ? 100 : Math.max(0, Math.round((p.xp - TH[lv]) / (TH[lv + 1] - TH[lv]) * 100));
     var im0 = floatEl.querySelector("img");
     if (im0) {
       if (im0.dataset.base !== anim(s.cur, lv, "base")) { im0.dataset.base = anim(s.cur, lv, "base"); im0.setAttribute("src", im0.dataset.base); }
@@ -162,7 +166,7 @@ window.BUDDY = (function () {
     var gain = s.day.keys[qk] ? 0 : 10;
     if (review) { gain += 10; delete s.missed[qk]; }
     s.day.keys[qk] = 1;
-    var before = lvOf(p.xp); p.xp += gain; var after = lvOf(p.xp);
+    var before = plv(p); p.xp += gain; var after = plv(p); p.lv = after;
     save(s);
     react("bd-joy", gain ? "+" + gain : null, review ? "思い出せたね！" : null);
     mountFloat(); if (hubEl) renderHub();
@@ -176,18 +180,18 @@ window.BUDDY = (function () {
     if (!pl) { hubEl.innerHTML = '<div class="bd-hub"><p class="bd-note">「だれがあそぶ？」をえらぶと、相棒に会えるよ。</p></div>'; return; }
     var s = load();
     if (!s || !s.cur || s.choosing) { renderChoose(s); return; }
-    var p = pet(s), lv = lvOf(p.xp);
+    var p = pet(s), lv = plv(p);
     preload(s.cur, lv);
     var next = lv >= 4 ? "さいこうの位！" : "つぎの出世まで あと " + (TH[lv + 1] - p.xp);
-    var pct = lv >= 4 ? 100 : Math.round((p.xp - TH[lv]) / (TH[lv + 1] - TH[lv]) * 100);
+    var pct = lv >= 4 ? 100 : Math.max(0, Math.round((p.xp - TH[lv]) / (TH[lv + 1] - TH[lv]) * 100));
     var cards = ANIMALS.map(function (A) {
-      var pp = s.pets[A[0]], l = pp ? lvOf(pp.xp) : -1;
+      var pp = s.pets[A[0]], l = pp ? plv(pp) : -1;
       return '<div class="bd-row"><span class="bd-rowname">' + A[1] + '</span>' + RANKS.map(function (r, i) {
         var got = i <= l;
         return '<div class="bd-mc ' + (got ? "got" : "") + (i === 4 && got ? " r5" : "") + '" title="' + (got ? A[1] + "・" + r : "まだ") + '">' + (got ? '<img src="' + img(A[0], i) + '" alt="' + A[1] + r + '">' : "？") + '</div>';
       }).join("") + '</div>';
     }).join("");
-    var nOwned = ANIMALS.reduce(function (n, A) { var pp = s.pets[A[0]]; return n + (pp ? lvOf(pp.xp) + 1 : 0); }, 0);
+    var nOwned = ANIMALS.reduce(function (n, A) { var pp = s.pets[A[0]]; return n + (pp ? plv(pp) + 1 : 0); }, 0);
     var canNew = lv >= 4 && ANIMALS.some(function (A) { return !s.pets[A[0]]; });
     hubEl.innerHTML = '<div class="bd-hub">' +
       '<div class="bd-main"><div class="bd-stage"><img class="bd-hubpet" src="' + anim(s.cur, lv, "base") + '" data-base="' + anim(s.cur, lv, "base") + '" alt="' + esc(p.name) + '"></div>' +
