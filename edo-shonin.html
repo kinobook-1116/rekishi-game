@@ -347,7 +347,7 @@ function hit(list,nv){return (list||[]).some(a=>{const na=norm(a);const L=[...na
 function header(){
   if(!S){topEl.innerHTML="";pbar.style.display="none";return;}
   const st=APP.stages[S.si];
-  topEl.innerHTML=`<button class="home" onclick="goTitle()">🏠</button><span class="pill" style="flex:1">${ICON[st.type]} ${st.name}</span><span class="pill"><span class="stars">★</span> ${S.score} / ${S.total}</span>`;
+  topEl.innerHTML=`<button class="home" onclick="goTitle()" title="ステージ一覧にもどる" aria-label="ステージ一覧にもどる">↩️</button><span class="pill" style="flex:1">${ICON[st.type]} ${st.name}</span><span class="pill"><span class="stars">★</span> ${S.score} / ${S.total}</span>`;
   pbar.style.display="block"; pfill.style.width=(S.done/S.count*100)+"%";
 }
 
@@ -418,7 +418,7 @@ function stageEnd(){
     ${!last?`<button class="btn main" onclick="S.pi++;S.si=S.plan[S.pi];stageIntro()">次のステージへ ▶</button>`:(S.si<APP.stages.length-1?`<button class="btn main" onclick="S.plan.push(${S.si+1});S.pi++;S.si=${S.si+1};stageIntro()">次のステージ「${APP.stages[S.si+1].name}」へ ▶</button>`:"")}
     <button class="btn sub" onclick="finalScreen()">ここで結果を見る 🏆</button>
     <button class="btn sub" onclick="startRun([${S.si}])">このステージをもう一度</button>
-    <button class="btn sub" onclick="goTitle()">🏠 タイトルにもどる</button>
+    <button class="btn sub" onclick="goTitle()">↩️ ステージ一覧にもどる</button>
   </div>`;
   toTop();
 }
@@ -427,7 +427,7 @@ function finalScreen(){
   const r=APP.ranks.find(x=>pct>=x.min);
   const missStages=[...new Set(S.miss.map(m=>m.si))];
   pbar.style.display="none";
-  topEl.innerHTML=`<button class="home" onclick="goTitle()">🏠</button><span class="pill" style="flex:1">🏆 結果発表</span><span class="pill"><span class="stars">★</span> ${S.score} / ${S.total}</span>`;
+  topEl.innerHTML=`<button class="home" onclick="goTitle()" title="ステージ一覧にもどる" aria-label="ステージ一覧にもどる">↩️</button><span class="pill" style="flex:1">🏆 結果発表</span><span class="pill"><span class="stars">★</span> ${S.score} / ${S.total}</span>`;
   app.innerHTML=`<div class="card center">
     <div class="big">${r.face}</div>
     <div class="small" style="font-weight:700">あなたの称号</div>
