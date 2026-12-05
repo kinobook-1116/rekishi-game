@@ -66,29 +66,37 @@ def clue(g):
             t=x[:m.start()]+'（　　　）'+x[m.end():]
             if not hits(g,t.replace('（　　　）','')): return ('blank',t)
     return None
-def okc(x):
-    c=clue(x); return bool(c and c[0]=='desc')
+def okc(x,pick=()):
+    c=clue(x)
+    if not (c and c[0]=='desc'): return False
+    t=first(c[1])
+    return not any(p in t for y in pick for p in parts(y['w']))
 def first(d):
     m=re.match(r'(.+?。)',d); t=m.group(1) if m else d
     return t if len(t)>=12 else d
 def hide(g,d):
     for p in sorted(set(parts(g['w'])),key=len,reverse=True): d=d.replace(p,'これ')
     return d
+ERA_LABEL={"genshi":"旧石器〜弥生時代","asuka":"古墳・飛鳥時代","azuchi":"安土・桃山時代","bakumatsu":"幕末","showa1":"昭和（戦前・戦中）","showa2":"昭和（戦後）"}
+CTOPIC={"seiji":"政治","keizai":"社会・経済","bunka":"文化","gaikou":"外交"}
 def tfq(ws,rnd,cname):
     """正誤問題：「言葉」は、説明。正しい組み合わせ／入れかえた組み合わせ"""
     if len(ws)<5: return []
-    PAT=[("one","{c}の説明として、正しいものを1つえらぼう"),("ng","{c}の説明として、誤っているものを1つえらぼう"),("two","{c}の説明として、正しいものを2つえらぼう"),("all","{c}の説明として、正しいものをすべてえらぼう"),("one","{c}の説明として、正しいものを1つえらぼう"),("ng","{c}の説明として、誤っているものを1つえらぼう"),("all","{c}の説明として、正しいものをすべてえらぼう"),("two","{c}の説明として、正しいものを2つえらぼう")]
+    PAT=[("one","{c}について、正しいものを1つえらぼう"),("ng","{c}について、誤っているものを1つえらぼう"),("two","{c}について、正しいものを2つえらぼう"),("all","{c}について、正しいものをすべてえらぼう"),("one","{c}について、正しいものを1つえらぼう"),("ng","{c}について、誤っているものを1つえらぼう"),("all","{c}について、正しいものをすべてえらぼう"),("two","{c}について、正しいものを2つえらぼう")]
     out=[]
     for k,(p,qt) in enumerate(PAT):
         nt={"one":1,"ng":3,"two":2,"all":rnd.choice([1,2,3,4])}[p]
-        pick=rnd.sample(ws,4)
+        # 4つの言葉の説明が、たがいに答え合わせにならないように（「菅原道真」と「遣唐使の停止」など）
+        for _ in range(40):
+            pick=rnd.sample(ws,4)
+            if not any(related(a['w'],b['w']) or any(p in first(b['d']) for p in parts(a['w'])) for a in pick for b in pick if a is not b): break
         opts=[]; ans=[]; notes=[]; used=set()
         for i,g in enumerate(pick):
             true_=i<nt
             if true_:
                 opts.append("「"+base(g['w'])+"」は、"+first(g['d']))
             else:
-                cand=[x for x in ws if x['k']==g['k'] and okc(x) and x not in pick and x['w'] not in used and ok_distr(g,x)] or [x for x in ws if x['k']==g['k'] and okc(x) and x not in pick[:nt] and x is not g and x['w'] not in used and ok_distr(g,x)] or [x for x in G if x['e']==g['e'] and x['k']==g['k'] and okc(x) and x not in pick and x['w'] not in used and ok_distr(g,x)]
+                cand=[x for x in ws if x['k']==g['k'] and okc(x,pick) and x not in pick and x['w'] not in used and ok_distr(g,x)] or [x for x in ws if x['k']==g['k'] and okc(x,pick) and x not in pick[:nt] and x is not g and x['w'] not in used and ok_distr(g,x)] or [x for x in G if x['e']==g['e'] and x['k']==g['k'] and okc(x,pick) and x not in pick and x['w'] not in used and ok_distr(g,x)]
                 if not cand: true_=True; opts.append("「"+base(g['w'])+"」は、"+first(g['d']))
                 else:
                     x=rnd.choice(cand); used.add(x['w'])
@@ -100,7 +108,7 @@ def tfq(ws,rnd,cname):
         if not ans or (need and len(ans)!=need): continue   # 「1つ」「2つ」の数と正解の数がちがう問題は作らない
         order=list(range(4)); rnd.shuffle(order)
         o2=[opts[i] for i in order]; a2=sorted(order.index(i) for i in ans)
-        out.append({"q":qt.format(c=cname+"の言葉"),"opts":o2,"ans":a2,"exp":"<br>".join(notes) or "4つとも正しい組み合わせ。"})
+        out.append({"q":qt.format(c=cname),"opts":o2,"ans":a2,"exp":"<br>".join(notes) or "4つとも正しい組み合わせ。"})
     return out
 # 上位と下位の言葉（「大名」と「外様大名」など）は、同じ問題の選択肢にしない
 HIER={"大名":"親藩 譜代大名 外様大名 戦国大名 守護大名 キリシタン大名","武士":"御家人 旗本 武士団 浪人","百姓":"本百姓 小作人 自作農","一揆":"土一揆 正長の土一揆 山城の国一揆 加賀の一向一揆 百姓一揆 島原・天草一揆",
@@ -171,7 +179,7 @@ for eid,ename,esub in ERAS:
         stages.append({"type":"pick","name":n1,"intro":f"{ename}の{cname}の言葉。説明を読んで、あてはまる言葉をえらぼう。","ask":"あてはまる言葉は？","qs":qs[:15]})
         stages.append({"type":"type","name":n2,"intro":f"{ename}の{cname}の言葉を漢字で書けるかな？ひらがなで読みが合っていたら教えてくれるよ。","q":"＿＿に入る言葉は？","qs":ts[:10]})
         cats+= [[n1,cid],[n2,cid]]
-        tq=tfq(ws,rnd,cname)
+        tq=tfq(ws,rnd,ERA_LABEL.get(eid,ename+"時代")+"の"+CTOPIC.get(cid,cname))
         if len(tq)>=4:
             n3=f"{cname}のことば③（正誤問題）"
             stages.append({"type":"tf","name":n3,"intro":f"{ename}の{cname}の言葉と説明の組み合わせ。正しい？まちがい？「1つ」「2つ」「すべて」「誤っているもの」をよく読もう。","qs":tq})
