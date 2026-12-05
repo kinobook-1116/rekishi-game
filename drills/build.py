@@ -7,9 +7,20 @@ ERAS=[("genshi","原始","旧石器・縄文・弥生"),("asuka","古墳・飛�
 CAT=[("seiji","政治","🏯"),("keizai","社会・経済","🌾"),("bunka","文化","🎨"),("gaikou","外交","⛵")]
 def base(w): return re.sub(r'（[^）]*）$','',w)
 def parts(w): return [p for p in re.split(r'[・／]',base(w)) if len(p)>=2]+[base(w)]
+STOP={"時代","天皇","文化","政治","改革","戦争","条約","事件","運動","幕府","制度","遺跡","古墳","貿易","大名","将軍","世界","日本","大戦","社会","中国","時代の","上皇"}
+def subs(w):
+    w=base(w); out=set()
+    for i in range(len(w)):
+        for j in range(i+2,len(w)+1):
+            t=w[i:j]
+            if re.fullmatch(r'[ぁ-ん・ー]+',t) or t in STOP: continue
+            out.add(t)
+    return out
 def mask(g):
     d=g['d']
-    for p in sorted(set(parts(g['w'])),key=len,reverse=True): d=d.replace(p,'〇〇')
+    for p in sorted(subs(g['w'])|set(parts(g['w'])),key=len,reverse=True):
+        if p in d: d=d.replace(p,'〇〇')
+    d=re.sub(r'(〇〇)+','〇〇',d)
     return d
 def ok_distr(g,x):
     if x['w']==g['w']: return False
