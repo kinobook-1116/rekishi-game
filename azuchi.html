@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天下統一への道！安土・桃山時代</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf5e9;--paper:#fffdf7;--ink:#2b2622;--sub:#6d6259;--red:#c8463a;--red-l:#fbe4df;--green:#2f8f5b;--green-l:#e1f3e8;--gold:#e3a72f;--navy:#2d4a7a;--line:#e6dccb;--main:#b8862b;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"M PLUS 1p",sans-serif;color:var(--ink);background:var(--bg);background-image:radial-gradient(circle at 10% 10%,#fff3d6 0,transparent 40%),radial-gradient(circle at 90% 80%,#fde8dc 0,transparent 45%);min-height:100vh;line-height:1.6;font-size:17px}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;min-height:34px}
+.pill{background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stars{color:var(--gold)}
+.home{border:2px solid var(--line);background:var(--paper);border-radius:999px;font-size:18px;padding:2px 10px;cursor:pointer;font-family:inherit}
+.progress{height:10px;background:#efe5d3;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--gold),var(--main));width:0;transition:width .3s}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:20px 18px;box-shadow:0 6px 0 #eadfcb;animation:pop .3s ease}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.shake{animation:shake .35s}
+h1{font-size:28px;line-height:1.35;margin:6px 0 8px;font-weight:800}
+h2{font-size:22px;margin:4px 0 8px;font-weight:800}
+.center{text-align:center}
+.big{font-size:60px;line-height:1.1}
+.lead{color:var(--sub);font-weight:500}
+.small{font-size:14px;color:var(--sub)}
+.btn{display:block;width:100%;border:none;border-radius:16px;padding:14px 16px;font-family:inherit;font-size:18px;font-weight:800;cursor:pointer;margin-top:14px}
+.btn:active{transform:scale(.98)}
+.btn.main{background:var(--main);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.btn.sub{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 #eadfcb}
+.stagebtn{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #eadfcb;text-align:left}
+.stagebtn .ic{font-size:24px;width:34px;text-align:center}
+.stagebtn .st{margin-left:auto;font-size:13px;color:var(--gold);white-space:nowrap}
+.band{border-radius:14px;background:var(--main);color:#fff;padding:12px 16px;margin-bottom:14px}
+.band .k{font-size:13px;font-weight:700;opacity:.9}
+.band .t{font-size:22px;font-weight:800;line-height:1.3}
+.host{display:flex;gap:10px;align-items:flex-start;margin:6px 0 12px}
+.host .f{font-size:36px;line-height:1}
+.host .b{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 12px;font-weight:500;font-size:15px}
+.itemcard{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:16px;text-align:center;font-weight:800;font-size:22px;margin:6px 0 14px;min-height:64px;display:flex;align-items:center;justify-content:center}
+.bins{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.bins.n3{grid-template-columns:repeat(3,1fr)}
+.bin{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 6px;font-family:inherit;font-weight:800;font-size:16px;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #eadfcb;min-height:56px}
+.bin:active{transform:translateY(2px)}
+.bin.ng{background:var(--red-l);border-color:var(--red)}
+.bin.ok{background:var(--green-l);border-color:var(--green)}
+.binlist{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.binlist div{background:#fff;border:2px dashed var(--line);border-radius:12px;padding:8px;font-size:13px}
+.binlist b{display:block;font-size:14px;margin-bottom:4px}
+.fb{margin-top:12px;border-radius:14px;padding:10px 12px;font-weight:700;animation:pop .25s}
+.fb.good{background:var(--green-l);border:2px solid var(--green)}
+.fb.bad{background:var(--red-l);border:2px solid var(--red)}
+.fb .n{font-weight:500;font-size:15px;margin-top:2px}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mc{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 8px;font-family:inherit;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;min-height:52px;margin-bottom:8px;width:100%;text-align:center;line-height:1.35}
+.mc.sel{border-color:var(--navy);background:#e7eef9;box-shadow:0 0 0 3px #b9cbe8}
+.mc.done{opacity:.85;cursor:default}
+.mc.ng{background:var(--red-l);border-color:var(--red)}
+.ordlist{list-style:none;padding:0;margin:0 0 12px}
+.ordlist li{display:flex;gap:10px;align-items:center;background:var(--green-l);border:2px solid var(--green);border-radius:12px;padding:8px 10px;margin-bottom:6px;font-weight:700;animation:pop .25s}
+.ordlist li .y{background:var(--navy);color:#fff;border-radius:8px;padding:0 8px;font-size:13px;white-space:nowrap}
+.ordlist li.empty{background:#fff;border:2px dashed var(--line);color:var(--sub);font-weight:500}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #eadfcb;line-height:1.5}
+.opt .mk{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800}
+.opt.ok{background:var(--green-l);border-color:var(--green)}
+.opt.ng{background:var(--red-l);border-color:var(--red)}
+.opt[disabled]{cursor:default}
+.q{font-weight:800;font-size:18px;margin:8px 0 4px}
+.hints{list-style:none;padding:0;margin:8px 0}
+.hints li{background:#fff;border:2px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:8px 10px;margin-bottom:6px;font-weight:700;animation:pop .25s}
+.hints li .hn{color:var(--gold);font-size:13px;margin-right:4px}
+.cloze{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700;font-size:18px;line-height:1.8}
+.cloze .blank{display:inline-block;min-width:4em;border-bottom:3px solid var(--red);color:var(--red);text-align:center;margin:0 2px}
+.inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink);margin-top:10px}
+.inbox input:focus{outline:none;border-color:var(--main)}
+.row2{display:flex;gap:8px}
+.row2 .btn{margin-top:8px}
+.exp{background:#fff;border-radius:12px;padding:10px 12px;font-weight:500;margin-top:8px;font-size:15px}
+.score{font-size:48px;font-weight:800;color:var(--main);line-height:1.2}
+.rank{display:inline-block;background:var(--navy);color:#fff;padding:6px 18px;border-radius:999px;font-weight:800;font-size:19px;margin-top:6px}
+.miss{background:#fff;border:2px solid var(--line);border-left:6px solid var(--red);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:15px}
+.miss b{color:var(--green)}
+.tagline{display:inline-block;background:var(--gold);color:#3b2a05;border-radius:8px;padding:1px 8px;font-weight:800;font-size:13px}
+@media (max-width:420px){.bins.n3{grid-template-columns:repeat(3,1fr)}.bin{font-size:14px}.itemcard{font-size:20px}.mc{font-size:14px}}
+.pic{margin:6px 0 10px;text-align:center}
+.pic img{max-width:100%;max-height:300px;border-radius:10px;border:3px solid var(--line);background:#fff;cursor:zoom-in;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.pic .zm{font-size:12px;color:#888}
+.itemcard.withpic{flex-direction:column;font-size:16px;padding:10px}
+.itemcard.withpic img{max-width:100%;max-height:260px;border-radius:8px;cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:99;padding:10px}
+#lb img{max-width:100%;max-height:100%;border-radius:6px}
+.shint{margin:-4px 0 10px}
+.shint .btn{margin:0}
+.credits{text-align:left;font-size:12px;color:#666;margin-top:12px}
+.credits summary{cursor:pointer;font-weight:700}
+.credits li{margin:3px 0;word-break:break-all}
+</style>
+</head>
+<body><a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none;letter-spacing:.02em">← 歴史ゲーム館にもどる</a><script>/* ===== 歴史ゲーム館：記録係（Apps Script版） ===== */
+window.HUB = (function () {
+  var GAME = "azuchi", TITLE = "天下統一への道！安土・桃山時代";
+  var sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  var seq = 0, tries = {}, queue = [], timer = null, sending = false;
+  function ls(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
+  }
+  var player = ls("hub-player") || "（未設定）";
+  function strip(s) {
+    if (s === undefined || s === null) return "";
+    var d = document.createElement("div"); d.innerHTML = String(s);
+    return (d.textContent || "").replace(/\s+/g, " ").trim().slice(0, 400);
+  }
+  function pending() { try { return JSON.parse(ls("hub-pending") || "[]") || []; } catch (e) { return []; } }
+  function savePending(list) { ls("hub-pending", JSON.stringify(list.slice(-500))); }
+  var EXEC = "https://script.google.com/macros/s/AKfycbyks_E5wRd5zxkS967ygYV9CU4fRIAf-Byg20015pfdCqbZtVbaC4eMUg7vy1ENN0HW/exec";
+  function send() {
+    timer = null;
+    if (sending) { timer = setTimeout(send, 1500); return; }
+    var batch = pending().slice(0, 80);
+    if (!batch.length) return;
+    if (!window.fetch) return;
+    sending = true;
+    fetch(EXEC, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ rows: batch }) })
+      .then(function () {
+        var ids = {}; batch.forEach(function (r) { ids[r.id] = 1; });
+        var rest = pending().filter(function (r) { return !ids[r.id]; });
+        savePending(rest); sending = false;
+        if (rest.length) timer = setTimeout(send, 500);
+      })
+      .catch(function () { sending = false; });
+  }
+  function push(row) {
+    var list = pending(); list.push(row); savePending(list);
+    if (!timer) timer = setTimeout(send, 1200);
+  }
+  function base(ev) {
+    seq++;
+    return { id: sid + "-" + seq, ts: new Date().toISOString(), sid: sid, player: player, game: GAME, title: TITLE, ev: ev };
+  }
+  function log(o) {
+    o = o || {};
+    var key = strip(o.sec) + "|" + strip(o.q) + "|" + (o.step || "");
+    tries[key] = (tries[key] || 0) + 1;
+    var r = base("回答");
+    r.sec = strip(o.sec); r.q = strip(o.q); r.step = o.step || "";
+    r.tryNo = tries[key]; r.ans = strip(o.ans);
+    r.ok = o.ok === true ? "○" : o.ok === false ? "×" : "";
+    r.correct = strip(o.correct); r.kind = o.kind || ""; r.note = strip(o.note);
+    r.mode = o.mode || "";
+    push(r);
+    try { if (window.BUDDY) BUDDY.onAnswer(r); } catch (e) {}
+  }
+  function mark(ev, o) {
+    o = o || {};
+    var r = base(ev);
+    r.sec = strip(o.sec); r.q = strip(o.q); r.ans = strip(o.ans); r.note = strip(o.note);
+    push(r);
+  }
+  window.addEventListener("pagehide", send);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") send(); });
+  setTimeout(function () { mark("開始"); send(); }, 300);
+  return { log: log, mark: mark, flush: send };
+})();
+</script><script src="buddy.js"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+<div class="wrap">
+  <div class="top" id="top"></div>
+  <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
+  <div id="app"></div>
+</div>
+<script>
+const APP = {
+  id:"azuchi", icon:"🏯", title:"天下統一への道！安土・桃山時代", sub:"第6章 安土・桃山時代<br>鉄砲とキリスト教・織田信長・豊臣秀吉・桃山文化",
+  host:{face:"🐒", name:"天下統一の案内人", say:"鉄砲が伝わってから、秀吉が天下を統一するまで約50年。信長と秀吉、それぞれ何をしたのか、いっしょにたどろう！"},
+  ranks:[
+    {min:95,name:"天下人",face:"🏯",msg:"信長も秀吉も、文化までばっちり！天下統一じゃ！"},
+    {min:80,name:"大名級",face:"🎌",msg:"ほとんど頭に入っている。まちがえたところだけ見直そう。"},
+    {min:60,name:"足軽大将",face:"🔫",msg:"いい調子。信長と秀吉のしたことの区別を見直そう。"},
+    {min:0,name:"城下町の見物人",face:"🌱",msg:"ここから！まちがえたステージをもう一度まわろう。"}
+  ],
+  stages:[
+    {type:"sort", name:"信長？秀吉？", intro:"まずはここから！したことを、織田信長と豊臣秀吉に仕分けよう。この章でいちばん大事なところじゃ。", ask:"これをしたのはだれ？",
+     bins:["織田信長","豊臣秀吉"],
+     items:[
+      ["桶狭間の戦いで今川義元を破る",0,"1560年。駿河（静岡県）の大名を、愛知県で破った"],
+      ["将軍・足利義昭を追い出し、室町幕府をほろぼす",0,"1573年"],
+      ["長篠の戦いで、鉄砲隊を使って武田氏を破る",0,"1575年。徳川家康と連合した"],
+      ["近江（滋賀県）に、天守閣をもつ安土城をきずく",0,"1576年。琵琶湖のほとり"],
+      ["楽市・楽座で、市の税をなくし座を廃止する",0,"商工業をさかんにするため。関所も廃止した"],
+      ["比叡山延暦寺を焼き打ちにする",0,"1571年。仏教の勢力をおさえるため"],
+      ["石山本願寺（大阪）を屈服させる",0,"1580年。一向一揆に強い態度でのぞんだ"],
+      ["仏教に対抗するため、キリスト教を保護する",0,"宣教師は南蛮寺やセミナリオをつくった"],
+      ["京都の本能寺で、家来の明智光秀にたおされる",0,"1582年、本能寺の変"],
+      ["山崎の戦いで明智光秀を破る",1,"1582年。本能寺の変のすぐあと"],
+      ["石山本願寺の跡に大阪城をきずく",1,"1583年。ここを根拠地にした"],
+      ["小田原の北条氏を破り、全国統一を完成させる",1,"1590年"],
+      ["幕府は開かず、関白・太政大臣になる",1,"朝廷から豊臣の姓もさずけられた"],
+      ["全国の田畑を調べ、検地帳に記す（太閤検地）",1,"1582年から。年貢を確実にとるため"],
+      ["刀狩で、農民から武器を取り上げる",1,"1588年。一揆を防ぐため"],
+      ["キリスト教を禁止し、宣教師を追放する",1,"1587年。でも貿易は続けた"],
+      ["朱印船（南方へ行く貿易船）を保護する",1,"東南アジア各地に日本町ができた"],
+      ["明を征服しようとして、朝鮮に2度出兵する",1,"文禄の役（1592年）・慶長の役（1597年）"]
+     ]},
+
+    {type:"match", name:"どこでおきた？", intro:"できごとと場所をつなごう。地図を思いうかべてね！", ask:"できごとと場所をつなごう",
+     pairs:[["ポルトガル人が鉄砲を伝える","種子島","鹿児島県の島。1543年"],["ザビエルが上陸してキリスト教を伝える","鹿児島","1549年"],["南蛮人が来て貿易した港","長崎・平戸"],["信長が今川義元を破る","桶狭間"],["信長・家康が武田氏を破る","長篠"],["信長がたおされた寺","本能寺","京都にあった"],["秀吉が北条氏を破り、全国統一","小田原","神奈川県"]]},
+
+    {type:"type", name:"わたしはだれ？", intro:"ヒントを読んで、人物の名前を打ちこもう。外国人はカタカナ、日本人は漢字で！", q:"わたしはだれ？",
+     qs:[
+      {hints:["1549年、鹿児島に上陸した宣教師","スペイン人で、イエズス会の一員","日本に初めてキリスト教を伝えた"],ans:["フランシスコ・ザビエル","フランシスコ＝ザビエル","フランシスコザビエル","ザビエル"],kana:["ふらんしすこざびえる","ざびえる"],choices:["フランシスコ・ザビエル","ルイス・フロイス","ヴァリニャーノ","グレゴリオ13世"],exp:"フランシスコ・ザビエル。"},
+      {hints:["尾張（愛知県）の大名","1560年、桶狭間の戦いで今川義元を破った","楽市・楽座を行い、安土城をきずいた"],ans:["織田信長"],kana:["おだのぶなが"],choices:["織田信長","豊臣秀吉","徳川家康","明智光秀"],exp:"織田信長。"},
+      {hints:["駿河（静岡県）の大名","大軍で京都へ向かう途中、桶狭間で討たれた","破ったのは織田信長"],ans:["今川義元"],kana:["いまがわよしもと"],choices:["今川義元","武田信玄","北条氏政","足利義昭"],exp:"今川義元。"},
+      {hints:["室町幕府の最後の将軍","はじめは織田信長の力で将軍になった","1573年、信長に京都から追い出された"],ans:["足利義昭"],kana:["あしかがよしあき"],choices:["足利義昭","足利義満","足利義政","今川義元"],exp:"足利義昭。これで室町幕府がほろびた。"},
+      {hints:["1575年、長篠の戦いで信長と連合した","甲斐（山梨県）の武田氏を破った","のちに江戸幕府を開く"],ans:["徳川家康"],kana:["とくがわいえやす"],choices:["徳川家康","豊臣秀吉","柴田勝家","今川義元"],exp:"徳川家康。"},
+      {hints:["織田信長の家来","1582年、京都の本能寺で主君をおそった","すぐあと、山崎の戦いで秀吉に破れた"],ans:["明智光秀"],kana:["あけちみつひで"],choices:["明智光秀","柴田勝家","今川義元","石田三成"],exp:"明智光秀。"},
+      {hints:["信長のあとをつぎ、大阪城をきずいた","太閤検地と刀狩を行った","1590年、全国統一を完成させた"],ans:["豊臣秀吉"],kana:["とよとみひでよし"],choices:["豊臣秀吉","織田信長","徳川家康","明智光秀"],exp:"豊臣秀吉。"},
+      {hints:["信長に仕えた絵師","安土城の天守閣の内部に、ふすま絵をかいた","『唐獅子図屏風』をかいた"],ans:["狩野永徳"],kana:["かのうえいとく"],choices:["狩野永徳","狩野山楽","雪舟","尾形光琳"],exp:"狩野永徳。狩野山楽とセットで覚えよう。"},
+      {hints:["堺の大商人","秀吉に仕えた","茶の湯を茶道として完成させた"],ans:["千利休"],kana:["せんのりきゅう"],choices:["千利休","狩野永徳","世阿弥","出雲の阿国"],exp:"千利休。"},
+      {hints:["出雲（島根県）出身の女性","京都でおどりを見せて人気になった","歌舞伎おどりを始めた"],ans:["出雲の阿国","出雲阿国","阿国"],kana:["いずものおくに","おくに"],choices:["出雲の阿国","千利休","世阿弥","観阿弥"],exp:"出雲の阿国。今の歌舞伎のもとになった。"}
+     ]},
+
+    {type:"order", name:"信長の歩み", intro:"信長は何をした順に天下に近づいたのか、古い順にならべよう。", ask:"古い順にタップしよう",
+     items:[["桶狭間の戦い","1560年"],["比叡山延暦寺の焼き打ち","1571年"],["室町幕府をほろぼす","1573年"],["長篠の戦い","1575年"],["安土城をきずく","1576年"],["本能寺の変","1582年"]]},
+
+    {type:"order", name:"秀吉の歩み", intro:"今度は秀吉。天下統一の前とあと、どちらのできごとかも考えながらならべよう。", ask:"古い順にタップしよう",
+     items:[["大阪城をきずく","1583年"],["関白になる","1585年"],["キリスト教を禁止する","1587年"],["刀狩","1588年"],["全国統一を完成させる","1590年"],["文禄の役","1592年"],["慶長の役","1597年"]]},
+
+    {type:"flow", name:"流れをつなげ", intro:"できごとには原因と結果がある。起きた順につなげよう。", qs:[
+      {items:["ポルトガル人が種子島に鉄砲を伝える","鉄砲がたちまち各地に広まる","足軽の鉄砲隊が活躍する集団戦に変わる"],exp:"一騎打ちから集団戦へ。城のつくり方も変わった。"},
+      {items:["ザビエルがキリスト教を伝える","キリスト教の信者になる大名が出てくる","九州のキリシタン大名が少年使節をローマへ送る"],exp:"1549年→→1582年。日本人が初めてヨーロッパにわたった。"},
+      {items:["信長が仏教の勢力と対立する","仏教に対抗するため、キリスト教を保護する","宣教師が南蛮寺やセミナリオをつくる"],exp:"延暦寺の焼き打ちや一向一揆との戦いも、仏教勢力をおさえるため。"},
+      {items:["本能寺の変で信長がたおれる","秀吉が山崎の戦いで明智光秀を破る","秀吉が信長のあとをつぐ"],exp:"どれも1582年のできごと。"},
+      {items:["一揆を防ぎたい","刀狩で農民の武器を取り上げる","武士と農民の身分がはっきり分かれる（兵農分離）"],exp:"太閤検地とあわせて、農民は土地にしばりつけられた。"},
+      {items:["秀吉がキリスト教を禁止する","でも朱印船の貿易は保護する","東南アジア各地に日本町ができる"],exp:"宣教師は追放したが、貿易はやめなかった。"},
+      {items:["秀吉が明を征服しようとする","朝鮮に2度大軍を送る","秀吉が病死し、兵を引きあげる"],exp:"文禄の役（1592年）・慶長の役（1597年）。"}
+     ]},
+
+    {type:"pick", name:"安土・桃山 なるほどクイズ", intro:"ここからは、しくみや理由を考えるクイズ。", ask:"",
+     qs:[
+      {q:"南蛮貿易で、日本が<b>輸出</b>したものは？",opts:["銀","鉄砲","生糸","時計"],ans:0,exp:"日本は銀を輸出し、鉄砲・火薬・毛織物・生糸・時計などを輸入した。"},
+      {q:"南蛮人とよばれたのは、どこの国の人？",opts:["スペイン・ポルトガル","オランダ・イギリス","中国（明）・朝鮮","アメリカ・ロシア"],ans:0,exp:"南の方から来たので南蛮人とよばれた。"},
+      {q:"楽市・楽座の説明として正しいのは？",opts:["市の税をなくし、座を廃止して商工業をさかんにした","市の税を重くし、座の力を強めて収入をふやした","市を城下町だけに集め、ほかの町の市を禁止した","座の商人だけに、城下町で商売することを許した"],ans:0,exp:"座＝同業者の組合。だれでも自由に商売できるようにした。関所も廃止した。"},
+      {q:"太閤検地の結果として正しいのは？",opts:["荘園が完全になくなった","農民が土地を自由に売れるようになった","年貢が全国で半分に減らされた","武士が田畑を耕すようになった"],ans:0,exp:"農民は耕作権を認められたが土地にしばりつけられ、大名が直接支配するようになった。"},
+      {q:"刀狩のねらいは？",opts:["一揆を防ぐため","農民を武士にとり立てるため","朝鮮出兵の武器を集めるため","武士の数を減らすため"],ans:0,exp:"農民と武士の身分がはっきり区別された（兵農分離）。"},
+      {q:"秀吉は天下を統一したあと、どんな立場で政治をした？",opts:["朝廷から関白・太政大臣に任じられた","征夷大将軍になって幕府を開いた","天皇になって朝廷を動かした","執権になって将軍を助けた"],ans:0,exp:"秀吉は幕府を開かなかった。豊臣の姓も朝廷からさずけられた。"},
+      {q:"1582年に九州のキリシタン大名が4人の少年使節を送った相手は？",opts:["ローマ教皇","スペイン国王","ポルトガル国王","明の皇帝"],ans:0,exp:"天正遣欧少年使節。1590年に帰国したときには、キリスト教は禁止されていた。"},
+      {q:"長篠の戦いで、信長が勝てた大きな理由は？",opts:["鉄砲隊を活躍させたから","騎馬隊の一騎打ちが強かったから","城にこもって守りぬいたから","水軍で海から攻めたから"],ans:0,exp:"武田氏の騎馬隊を、鉄砲隊で破った。"},
+      {q:"桃山文化の特色として正しいのは？",opts:["大名や大商人による、雄大ではなやかな文化","貴族による、日本風の優美な文化","武士や庶民による、素朴で力強い文化","仏教の力が強い、落ち着いた文化"],ans:0,exp:"仏教の影響はうすれ、南蛮文化も栄えた。"},
+      {q:"高くそびえる天守閣をもつ城が建てられた理由は？",opts:["支配者の力を示すため","洪水から町を守るため","外国の船を見張るため","寺の代わりに祈るため"],ans:0,exp:"安土城・大阪城・伏見城・姫路城など。"},
+      {q:"金地の上に花や鳥をえがいたふすま絵・びょうぶ絵の作者は？",opts:["狩野永徳・山楽","雪舟","菱川師宣","葛飾北斎"],ans:0,exp:"狩野永徳の『唐獅子図屏風』が有名。雪舟は室町、菱川師宣・北斎は江戸。"},
+      {q:"なかまはずれは？（ほかの3つはポルトガル語から来たことば）",opts:["ゴム","カステラ","パン","テンプラ"],ans:0,exp:"ゴムはオランダ語から。ほかにもボタン・カルタ・タバコなどがポルトガル語。"},
+      {q:"なかまはずれは？（ほかの3つは信長が戦った相手）",opts:["北条氏","今川義元","武田氏","石山本願寺"],ans:0,exp:"北条氏を小田原で破ったのは秀吉（1590年）。"},
+      {q:"信長の妹・市の娘で、秀吉の妻になったのは？",opts:["茶々","初","江","千姫"],ans:0,exp:"茶々（淀殿）。息子が秀頼。江は徳川秀忠の妻。"}
+     ]},
+
+    {type:"type", name:"書いて覚えよう", intro:"最後は用語を漢字で書けるかチャレンジ！ひらがなで読みが合っていたら教えてくれるよ。", q:"＿＿に入る言葉は？",
+     qs:[
+      {cloze:"1543年、鉄砲が伝わった島＝＿＿",ans:["種子島"],kana:["たねがしま"],choices:["種子島","屋久島","対馬","平戸"],exp:"種子島（鹿児島県）。"},
+      {cloze:"スペイン人・ポルトガル人との貿易＝＿＿貿易",ans:["南蛮"],kana:["なんばん"],choices:["南蛮","朱印船","勘合","日明"],exp:"南蛮貿易。"},
+      {cloze:"キリスト教の信者になった戦国大名＝＿＿大名",ans:["キリシタン"],kana:["きりしたん"],choices:["キリシタン","戦国","守護","南蛮"],exp:"キリシタン大名。"},
+      {cloze:"1560年、信長が今川義元を破った＝＿＿の戦い",ans:["桶狭間"],kana:["おけはざま"],choices:["桶狭間","長篠","山崎","関ヶ原"],exp:"桶狭間の戦い。"},
+      {cloze:"1575年、信長が鉄砲隊で武田氏を破った＝＿＿の戦い",ans:["長篠"],kana:["ながしの"],choices:["長篠","桶狭間","川中島","山崎"],exp:"長篠の戦い。"},
+      {cloze:"信長が琵琶湖のほとりにきずいた城＝＿＿城",ans:["安土"],kana:["あづち"],choices:["安土","大阪","姫路","伏見"],exp:"安土城。本能寺の変の直後に焼けた。"},
+      {cloze:"市の税をなくし、座を廃止した政策＝＿＿",ans:["楽市・楽座","楽市楽座","楽市","楽市・楽座令","楽市令"],kana:["らくいちらくざ","らくいち"],choices:["楽市・楽座","太閤検地","刀狩","兵農分離"],exp:"楽市・楽座。"},
+      {cloze:"1582年、信長が明智光秀にたおされた＝＿＿",ans:["本能寺の変"],kana:["ほんのうじのへん"],choices:["本能寺の変","桶狭間の戦い","応仁の乱","山崎の戦い"],exp:"本能寺の変。"},
+      {cloze:"秀吉が石山本願寺の跡にきずいた城＝＿＿城",ans:["大阪","大坂"],kana:["おおさか"],choices:["大阪","安土","姫路","伏見"],exp:"大阪城。"},
+      {cloze:"秀吉が全国の田畑を調べた＝＿＿",ans:["太閤検地","検地"],kana:["たいこうけんち","けんち"],choices:["太閤検地","刀狩","楽市・楽座","兵農分離"],exp:"太閤検地。"},
+      {cloze:"1588年、農民から武器を取り上げた＝＿＿",ans:["刀狩","刀狩令","刀狩り"],kana:["かたながり"],choices:["刀狩","太閤検地","楽市・楽座","兵農分離"],exp:"刀狩。"},
+      {cloze:"武士と農民の身分を区別すること＝＿＿",ans:["兵農分離"],kana:["へいのうぶんり"],choices:["兵農分離","太閤検地","士農工商","刀狩"],exp:"兵農分離。"},
+      {cloze:"秀吉が保護した、南方へ行く貿易船＝＿＿",ans:["朱印船"],kana:["しゅいんせん"],choices:["朱印船","南蛮船","勘合船","黒船"],exp:"朱印船。"},
+      {cloze:"東南アジア各地にできた、日本人の町＝＿＿",ans:["日本町"],kana:["にほんまち"],choices:["日本町","城下町","門前町","南蛮町"],exp:"日本町。"},
+      {cloze:"1592年、1回目の朝鮮出兵＝＿＿の役",ans:["文禄"],kana:["ぶんろく"],choices:["文禄","慶長","弘安","文永"],exp:"文禄の役。2回目は慶長の役（1597年）。"},
+      {cloze:"1597年、2回目の朝鮮出兵＝＿＿の役",ans:["慶長"],kana:["けいちょう"],choices:["慶長","文禄","弘安","文永"],exp:"慶長の役。"},
+      {cloze:"城の中心にそびえる高い建物＝＿＿",ans:["天守閣","天守"],kana:["てんしゅかく","てんしゅ"],choices:["天守閣","書院造","寝殿造","五重塔"],exp:"天守閣。"},
+      {cloze:"千利休が完成させた＝＿＿",ans:["茶道","茶の湯","わび茶"],kana:["さどう","ちゃどう","ちゃのゆ","わびちゃ"],choices:["茶道","華道","能","歌舞伎"],exp:"茶道。"},
+      {cloze:"出雲の阿国が始めた＝＿＿おどり",ans:["歌舞伎"],kana:["かぶき"],choices:["歌舞伎","盆","念仏","田楽"],exp:"歌舞伎おどり。"}
+     ]}
+  ]
+};
+
+</script>
+<script>
+const ICON={sort:"🗂",match:"🔗",order:"⏳",pick:"🔍",type:"✍️",flow:"➡️"};
+const KIND={sort:"仕分け",match:"ペア合わせ",order:"ならべかえ",pick:"さがせ！",type:"書いてこたえる",flow:"流れをつなげ"};
+const MK=["ア","イ","ウ","エ","オ"];
+const app=document.getElementById("app"), topEl=document.getElementById("top"), pbar=document.getElementById("pbar"), pfill=document.getElementById("pfill");
+let G={best:{}}, S=null;
+try{const b=JSON.parse(localStorage.getItem("best_"+APP.id)||"{}");G.best=b;}catch(e){}
+function saveBest(){try{localStorage.setItem("best_"+APP.id,JSON.stringify(G.best));}catch(e){}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toTop(){window.scrollTo({top:0,behavior:"smooth"});}
+function norm(t){return (t||"").normalize("NFKC").replace(/[\s　「」『』()（）・、。,.!！?？]/g,"").replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));}
+function esc(t){return t;}
+function isSub(a,b){let i=0;for(const ch of b){if(ch===[...a][i])i++;}return i===[...a].length;}
+function hit(list,nv){return (list||[]).some(a=>{const na=norm(a);const L=[...na].length,M=[...nv].length;return na===nv||(L>=3&&isSub(na,nv)&&M<=L+4)||(L===2&&nv.startsWith(na)&&M<=L+3);});}
+
+function header(){
+  if(!S){topEl.innerHTML="";pbar.style.display="none";return;}
+  const st=APP.stages[S.si];
+  topEl.innerHTML=`<button class="home" onclick="goTitle()">🏠</button><span class="pill" style="flex:1">${ICON[st.type]} ${st.name}</span><span class="pill"><span class="stars">★</span> ${S.score} / ${S.total}</span>`;
+  pbar.style.display="block"; pfill.style.width=(S.done/S.count*100)+"%";
+}
+
+/* ---------- タイトル ---------- */
+function goTitle(){
+  S=null; header();
+  app.innerHTML=`<div class="card center">
+    <div class="big">${APP.icon}</div>
+    <h1>${APP.title}</h1>
+    <p class="lead">${APP.sub}</p>
+    <div class="host" style="text-align:left"><div class="f">${APP.host.face}</div><div class="b"><b>${APP.host.name}</b><br>${APP.host.say}</div></div>
+    <button class="btn main" onclick="startRun(APP.stages.map((s,i)=>i))">全ステージに挑戦（${APP.stages.length}ステージ）</button>
+    <div style="text-align:left;margin-top:16px;font-weight:800">📚 ステージをえらぶ</div>
+    ${APP.stages.map((s,i)=>`<button class="stagebtn" onclick="startRun([${i}])"><span class="ic">${ICON[s.type]}</span><span><span class="small">${KIND[s.type]}</span><br>${s.name}</span><span class="st">${G.best[i]!=null?"ベスト "+G.best[i]+"%":""}</span></button>`).join("")}
+    <p class="small" style="margin-top:14px">★は1回目で正解したときだけ。まちがえたところは最後にまとめて復習できるよ。</p>
+    ${APP.credits?`<details class="credits"><summary>🖼 画像の出典</summary><ul>${APP.credits.map(c=>`<li>${c}</li>`).join("")}</ul></details>`:""}
+  </div>`;
+}
+
+/* ---------- 進行 ---------- */
+function countOf(st){
+  if(st.type==="sort") return st.items.length;
+  if(st.type==="match") return st.pairs.length;
+  if(st.type==="order") return st.items.length;
+  return st.qs.length;
+}
+function startRun(plan){
+  S={plan,pi:0,si:plan[0],score:0,total:0,miss:[],stageScore:{},done:0,count:0};
+  stageIntro();
+}
+function stageIntro(){
+  const st=APP.stages[S.si];
+  S.count=countOf(st); S.done=0; S.stStart=S.score; S.stTotal=S.total;
+  header();
+  app.innerHTML=`<div class="card">
+    <div class="band"><div class="k">ステージ ${S.pi+1} / ${S.plan.length}　${ICON[st.type]} ${KIND[st.type]}</div><div class="t">${st.name}</div></div>
+    <div class="host"><div class="f">${APP.host.face}</div><div class="b">${st.intro}</div></div>
+    <p class="small">${HOW[st.type]}</p>
+    <button class="btn main" onclick="play()">スタート！</button>
+  </div>`;
+  toTop();
+}
+const HOW={
+  sort:"出てくる言葉を、正しいグループのボタンに入れよう。まちがえたら、もう一度！",
+  match:"左をタップしてから、右のペアをタップしよう。",
+  order:"古いものから順番にタップしよう。",
+  pick:"正しいものを1つえらぼう。",
+  flow:"3つのできごとを、起きた順（原因→結果）にタップしよう。",
+  type:"答えを打ちこもう。ひらがなで読みが合っていたら『漢字で！』と教えてくれるよ。わからなければ4択にできる。"
+};
+function mark(ok, missRec){
+  S.total++; if(ok) S.score++; else if(missRec) S.miss.push(missRec);
+  header();
+}
+function stepDone(){ S.done++; header(); }
+function stageEnd(){
+  const st=APP.stages[S.si];
+  const got=S.score-S.stStart, tot=S.total-S.stTotal;
+  const pct=tot?Math.round(got/tot*100):0;
+  HUB.mark("ステージクリア",{sec:st.name, note:"1回目で正解 "+got+"/"+tot});
+  if(G.best[S.si]==null||pct>G.best[S.si]){G.best[S.si]=pct;saveBest();}
+  const last=S.pi===S.plan.length-1;
+  app.innerHTML=`<div class="card center">
+    <div class="band" style="text-align:left"><div class="k">ステージクリア！</div><div class="t">${st.name}</div></div>
+    <div class="score">${got}<span style="font-size:22px"> / ${tot}</span></div>
+    <div style="font-weight:800">${pct>=90?"🎉 かんぺき！":pct>=70?"👍 いい調子！":"💪 もう一回やると、もっとのびる！"}</div>
+    ${st.summary?`<div class="exp" style="text-align:left">${st.summary}</div>`:""}
+    ${!last?`<button class="btn main" onclick="S.pi++;S.si=S.plan[S.pi];stageIntro()">次のステージへ ▶</button>`:(S.si<APP.stages.length-1?`<button class="btn main" onclick="S.plan.push(${S.si+1});S.pi++;S.si=${S.si+1};stageIntro()">次のステージ「${APP.stages[S.si+1].name}」へ ▶</button>`:"")}
+    <button class="btn sub" onclick="finalScreen()">ここで結果を見る 🏆</button>
+    <button class="btn sub" onclick="startRun([${S.si}])">このステージをもう一度</button>
+    <button class="btn sub" onclick="goTitle()">🏠 タイトルにもどる</button>
+  </div>`;
+  toTop();
+}
+function finalScreen(){
+  const pct=S.total?Math.round(S.score/S.total*100):0;
+  const r=APP.ranks.find(x=>pct>=x.min);
+  const missStages=[...new Set(S.miss.map(m=>m.si))];
+  pbar.style.display="none";
+  topEl.innerHTML=`<button class="home" onclick="goTitle()">🏠</button><span class="pill" style="flex:1">🏆 結果発表</span><span class="pill"><span class="stars">★</span> ${S.score} / ${S.total}</span>`;
+  app.innerHTML=`<div class="card center">
+    <div class="big">${r.face}</div>
+    <div class="small" style="font-weight:700">あなたの称号</div>
+    <div class="rank">${r.name}</div>
+    <div class="score">${pct}<span style="font-size:22px">点</span></div>
+    <p style="font-weight:700">${r.msg}</p>
+  </div>
+  ${S.miss.length?`<div class="card" style="margin-top:16px"><h2>🔁 まちがえたところ（${S.miss.length}）</h2>
+    ${S.miss.map(m=>`<div class="miss"><span class="small">${APP.stages[m.si].name}</span><br>${m.q}<br>→ <b>${m.a}</b></div>`).join("")}
+    </div>`:`<div class="card center" style="margin-top:16px"><h2>🎉 ノーミス！</h2></div>`}
+  ${missStages.length?`<button class="btn main" onclick="startRun(${JSON.stringify(missStages)})">まちがえたステージだけもう一度</button>`:""}
+  <button class="btn ${missStages.length?"sub":"main"}" onclick="goTitle()">タイトルにもどる</button>`;
+  toTop();
+}
+function play(){ const st=APP.stages[S.si]; ({sort:playSort,match:playMatch,order:playOrder,pick:playPick,type:playType,flow:playFlow})[st.type](st); toTop(); }
+
+/* ---------- 画像 ---------- */
+function pic(src,cap){ return src?`<div class="pic"><img src="${IMG(src)}" alt="" onclick="zoom(this.src)"><div class="zm">${cap?cap+"　":""}🔍タップで拡大</div></div>`:""; }
+function zoom(src){ let lb=document.getElementById("lb"); if(!lb){lb=document.createElement("div");lb.id="lb";lb.onclick=()=>lb.style.display="none";document.body.appendChild(lb);} lb.innerHTML=`<img src="${src}">`; lb.style.display="flex"; }
+
+/* ---------- 仕分け ---------- */
+function playSort(st){
+  S.sq=shuffle(st.items.map((x,i)=>i)); S.sk=0; S.placed=st.bins.map(()=>[]); S.miss1=false; S.sh=0;
+  drawSort(st);
+}
+function drawSort(st,fb){
+  const it=st.items[S.sq[S.sk]];
+  app.innerHTML=`<div class="card">
+    <div class="small">${S.sk+1} / ${st.items.length}　${st.ask||"どのグループ？"}</div>
+    ${it[4]?`<div class="itemcard withpic" id="ic"><img src="${IMG(it[4])}" alt="" onclick="zoom(this.src)"><span class="small">🔍タップで拡大</span></div>`:`<div class="itemcard" id="ic">${it[0]}</div>`}
+    ${it[3]&&it[3].length?`<div class="shint" id="sh">${sHintHTML(it)}</div>`:""}
+    <div class="bins ${st.bins.length===3?"n3":""}">${st.bins.map((b,i)=>`<button class="bin" id="bin${i}" onclick="sortPick(${i})">${b}</button>`).join("")}</div>
+    <div id="fb">${fb||""}</div>
+    <div class="binlist">${st.bins.map((b,i)=>`<div><b>${b}</b>${S.placed[i].join("・")||"<span class='small'>（まだなし）</span>"}</div>`).join("")}</div>
+  </div>`;
+}
+function sHintHTML(it){
+  const h=it[3], n=S.sh||0;
+  return (n?`<ul class="hints">${h.slice(0,n).map((x,k)=>`<li><span class="hn">ヒント${k+1}</span>${x}</li>`).join("")}</ul>`:"")+
+    (n<h.length?`<button class="btn sub" onclick="sHint()">ヒント💡（のこり${h.length-n}）</button>`:"");
+}
+function sHint(){ const st=APP.stages[S.si]; const it=st.items[S.sq[S.sk]]; S.sh=(S.sh||0)+1; document.getElementById("sh").innerHTML=sHintHTML(it); }
+function sortPick(b){
+  const st=APP.stages[S.si]; const it=st.items[S.sq[S.sk]];
+  HUB.log({sec:st.name, q:(st.ask||"どのグループ？")+"："+(it[0]||it[4]), ans:st.bins[b], ok:b===it[1], correct:st.bins[it[1]], kind:"仕分け"});
+  if(b===it[1]){
+    if(!S.miss1) mark(true);
+    S.placed[b].push(it[0]); S.sk++; S.miss1=false; S.sh=0; stepDone();
+    const fb=`<div class="fb good">⭕ ${it[4]?`<img src="${IMG(it[4])}" style="height:48px;vertical-align:middle;border-radius:4px;margin-right:6px">`:""}${it[0]} → ${st.bins[b]}${it[2]?`<div class="n">${it[2]}</div>`:""}</div>`;
+    if(S.sk>=st.items.length){ drawSortDone(st,fb); return; }
+    drawSort(st,fb);
+  }else{
+    if(!S.miss1){ mark(false,{si:S.si,q:it[0],a:st.bins[it[1]]}); S.miss1=true; }
+    const btn=document.getElementById("bin"+b); btn.classList.add("ng","shake");
+    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 「${st.bins[b]}」ではないよ。もう一度！${st.binHint&&st.binHint[b]?`<div class="n">${st.binHint[b]}</div>`:""}</div>`;
+  }
+}
+function drawSortDone(st,fb){
+  app.innerHTML=`<div class="card">${fb}
+    <div class="binlist">${st.bins.map((b,i)=>`<div><b>${b}</b>${S.placed[i].join("・")}</div>`).join("")}</div>
+    <button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`;
+}
+
+/* ---------- ペア合わせ ---------- */
+function playMatch(st){
+  S.L=shuffle(st.pairs.map((p,i)=>i)); S.R=shuffle(st.pairs.map((p,i)=>i)); S.sel=null; S.mdone=[]; S.mmiss={};
+  drawMatch(st);
+}
+function drawMatch(st,fb){
+  app.innerHTML=`<div class="card">
+    <div class="small">${st.ask||"ペアになるものをつなごう"}（${S.mdone.length} / ${st.pairs.length}）</div>
+    <div class="mcols" style="margin-top:8px">
+      <div>${S.L.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""} ${S.sel===i?"sel":""}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mL(${i})">${st.pairs[i][0]}</button>`).join("")}</div>
+      <div>${S.R.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""}" id="mr${i}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mR(${i})">${st.pairs[i][1]}</button>`).join("")}</div>
+    </div>
+    <div id="fb">${fb||""}</div>
+  </div>`;
+}
+const PC=["#dff1e6","#e3ecfa","#fbecd2","#f5e1ee","#e8e4f7","#e0f3f2","#f9e3de"];
+function mL(i){ S.sel=i; drawMatch(APP.stages[S.si]); }
+function mR(j){
+  const st=APP.stages[S.si];
+  if(S.sel==null){ document.getElementById("fb").innerHTML=`<div class="fb bad">先に左側をタップしてね</div>`; return; }
+  const i=S.sel;
+  HUB.log({sec:st.name, q:st.pairs[i][0], ans:st.pairs[j][1], ok:i===j, correct:st.pairs[i][1], kind:"ペア"});
+  if(i===j){
+    if(!S.mmiss[i]) mark(true);
+    S.mdone.push(i); S.sel=null; stepDone();
+    const fb=`<div class="fb good">⭕ ${st.pairs[i][0]} ＝ ${st.pairs[i][1]}${st.pairs[i][2]?`<div class="n">${st.pairs[i][2]}</div>`:""}</div>`;
+    if(S.mdone.length===st.pairs.length){ app.innerHTML=`<div class="card">${fb}<div class="exp">${st.pairs.map(p=>`・${p[0]} ＝ ${p[1]}`).join("<br>")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
+    drawMatch(st,fb);
+  }else{
+    if(!S.mmiss[i]){ S.mmiss[i]=1; mark(false,{si:S.si,q:st.pairs[i][0],a:st.pairs[i][1]}); }
+    const el=document.getElementById("mr"+j); el.classList.add("ng","shake");
+    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 「${st.pairs[i][0]}」と「${st.pairs[j][1]}」はペアじゃないよ</div>`;
+    setTimeout(()=>{el.classList.remove("ng","shake");},500);
+  }
+}
+
+/* ---------- ならべかえ ---------- */
+function playOrder(st){ S.os=shuffle(st.items.map((x,i)=>i)); S.on=0; S.omiss={}; drawOrder(st); }
+function drawOrder(st,fb){
+  app.innerHTML=`<div class="card">
+    <div class="small">${st.ask||"古い順にタップしよう"}</div>
+    <ol class="ordlist">${st.items.map((it,i)=>i<S.on?`<li><span class="y">${it[1]}</span>${it[0]}</li>`:(i===S.on?`<li class="empty">${i+1}番目は…？</li>`:"")).join("")}</ol>
+    ${S.os.filter(i=>i>=S.on).map(i=>`<button class="opt" id="o${i}" onclick="oPick(${i})"><span>${st.items[i][0]}</span></button>`).join("")}
+    <div id="fb">${fb||""}</div>
+  </div>`;
+}
+function oPick(i){
+  const st=APP.stages[S.si];
+  HUB.log({sec:st.name, q:(st.ask||"古い順")+"："+(S.on+1)+"番目", ans:st.items[i][0], ok:i===S.on, correct:st.items[S.on][0], kind:"ならべかえ"});
+  if(i===S.on){
+    if(!S.omiss[i]) mark(true);
+    S.on++; stepDone();
+    if(S.on>=st.items.length){ app.innerHTML=`<div class="card"><div class="fb good">⭕ ならべかえ完成！</div><ol class="ordlist">${st.items.map(it=>`<li><span class="y">${it[1]}</span>${it[0]}</li>`).join("")}</ol><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
+    drawOrder(st,`<div class="fb good">⭕ ${st.items[i][1]}：${st.items[i][0]}</div>`);
+  }else{
+    const want=S.on;
+    if(!S.omiss[want]){ S.omiss[want]=1; mark(false,{si:S.si,q:`${want+1}番目`,a:`${st.items[want][1]} ${st.items[want][0]}`}); }
+    const el=document.getElementById("o"+i); el.classList.add("ng","shake");
+    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 「${st.items[i][0]}」はもっとあと！</div>`;
+  }
+}
+
+
+/* ---------- 流れをつなげ（3つ） ---------- */
+function playFlow(st){ S.qk=0; drawFlow(st); }
+function drawFlow(st,fb){
+  const q=st.qs[S.qk];
+  if(fb===undefined){ S.fo=shuffle(q.items.map((x,i)=>i)); S.fn=0; S.fmiss=false; }
+  const N=["①","②","③"];
+  app.innerHTML=`<div class="card">
+    <div class="small">${S.qk+1} / ${st.qs.length}${q.who?`　<span class="tagline">${q.who}</span>`:""}</div>
+    <div class="q">起きた順にタップしよう</div>
+    <ol class="ordlist">${q.items.map((it,i)=>i<S.fn?`<li><span class="y">${N[i]}</span>${it}</li>`:(i===S.fn?`<li class="empty">${N[i]} は…？</li>`:`<li class="empty" style="opacity:.5">${N[i]}</li>`)).join("")}</ol>
+    ${S.fo.filter(i=>i>=S.fn).map(i=>`<button class="opt" id="f${i}" onclick="fPick(${i})"><span>${q.items[i]}</span></button>`).join("")}
+    <div id="fb">${fb||""}</div>
+  </div>`;
+}
+function fPick(i){
+  const st=APP.stages[S.si]; const q=st.qs[S.qk];
+  HUB.log({sec:st.name, q:"流れ「"+q.items.join("→")+"」の"+(S.fn+1)+"番目", ans:q.items[i], ok:i===S.fn, correct:q.items[S.fn], kind:"流れ"});
+  if(i===S.fn){
+    S.fn++;
+    if(S.fn>=q.items.length){
+      mark(!S.fmiss, S.fmiss?null:undefined); stepDone();
+      const last=S.qk===st.qs.length-1;
+      app.innerHTML=`<div class="card">
+        <div class="small">${S.qk+1} / ${st.qs.length}${q.who?`　<span class="tagline">${q.who}</span>`:""}</div>
+        <ol class="ordlist">${q.items.map((it,k)=>`<li><span class="y">${["①","②","③"][k]}</span>${it}</li>`).join("")}</ol>
+        <div class="fb ${S.fmiss?"bad":"good"}">${S.fmiss?"✅ 流れがつながった！":"⭕ ノーミスでつながった！"}${q.exp?`<div class="n">${q.exp}</div>`:""}</div>
+        <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawFlow(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button></div>`;
+      return;
+    }
+    drawFlow(st,`<div class="fb good">⭕ つながった！</div>`);
+  }else{
+    if(!S.fmiss){ S.fmiss=true; S.miss.push({si:S.si,q:"流れ："+q.items.join(" → "),a:q.items.join(" → ")}); }
+    const el=document.getElementById("f"+i); el.classList.add("ng","shake");
+    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 「${q.items[i]}」はもっとあと！</div>`;
+  }
+}
+
+/* ---------- さがせ（まちがいさがし・なかまはずれ・4択） ---------- */
+function playPick(st){ S.qs=shuffle(st.qs.map((x,i)=>i)); S.qk=0; drawPick(st); }
+function drawPick(st){
+  const q=st.qs[S.qs[S.qk]]; S.pmiss=false; S.po=shuffle(q.opts.map((x,i)=>i));
+  app.innerHTML=`<div class="card">
+    <div class="small">${S.qk+1} / ${st.qs.length}</div>
+    <div class="q">${q.q||st.ask}</div>
+    ${pic(q.img,q.cap)}
+    ${S.po.map((i,k)=>`<button class="opt" id="p${i}" onclick="pPick(${i})"><span class="mk">${MK[k]}</span><span>${q.opts[i]}</span></button>`).join("")}
+    <div id="fb"></div>
+  </div>`;
+}
+function pPick(i){
+  const st=APP.stages[S.si]; const q=st.qs[S.qs[S.qk]];
+  const el=document.getElementById("p"+i);
+  HUB.log({sec:st.name, q:(q.q||st.ask)+(st.qs.filter(x=>(x.q||st.ask)===(q.q||st.ask)).length>1?"（"+q.opts.join("／")+"）":"")+(q.img?"［画像："+q.img+"］":""), ans:q.opts[i], ok:i===q.ans, correct:q.opts[q.ans], kind:"選択"});
+  if(i===q.ans){
+    if(!S.pmiss) mark(true);
+    stepDone();
+    document.querySelectorAll(".opt").forEach(b=>b.disabled=true); el.classList.add("ok");
+    const last=S.qk===st.qs.length-1;
+    document.getElementById("fb").innerHTML=`<div class="fb good">⭕ 正解！<div class="n">${q.exp||""}</div></div>
+      <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawPick(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
+    setTimeout(()=>{const f=document.getElementById("fb");f&&f.scrollIntoView({behavior:"smooth",block:"center"});},60);
+  }else{
+    if(!S.pmiss){ S.pmiss=true; mark(false,{si:S.si,q:(q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")}); }
+    el.classList.add("ng","shake"); el.disabled=true;
+    if(q.opts.length===2){
+      stepDone();
+      document.querySelectorAll(".opt").forEach(b=>b.disabled=true); document.getElementById("p"+q.ans).classList.add("ok");
+      const last=S.qk===st.qs.length-1;
+      document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 先なのは「${q.opts[q.ans]}」<div class="n">${q.exp||""}</div></div>
+        <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawPick(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
+      return;
+    }
+    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ ちがうよ。${q.why&&q.why[i]?`<div class="n">${q.why[i]}</div>`:"もう一度！"}</div>`;
+  }
+}
+
+/* ---------- 書いてこたえる（ヒント・穴うめ） ---------- */
+function playType(st){ S.qs=shuffle(st.qs.map((x,i)=>i)); S.qk=0; drawType(st); }
+function drawType(st){
+  const q=st.qs[S.qs[S.qk]]; S.hn=1; S.tmiss=false; S.tfb=false;
+  renderType(st,q);
+}
+function renderType(st,q,msg){
+  const clz=q.cloze?`<div class="cloze">${q.cloze.replace("＿＿",'<span class="blank">？</span>')}</div>`:"";
+  const hints=q.hints?`<ul class="hints" id="hintsUL">${q.hints.slice(0,S.hn).map((h,k)=>`<li><span class="hn">ヒント${k+1}</span>${h}</li>`).join("")}</ul>`:"";
+  const more=q.hints&&S.hn<q.hints.length?`<button class="btn sub" style="flex:1" onclick="S.hn++;renderType(APP.stages[S.si],APP.stages[S.si].qs[S.qs[S.qk]])">ヒントをもう1つ 💡</button>`:"";
+  let body;
+  if(!S.tfb){
+    body=`<div class="inbox"><input id="ansIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここに答えを入力" onkeydown="if(event.key==='Enter'&&!event.isComposing){tSubmit()}"></div>
+      <button class="btn main" onclick="tSubmit()">こたえる ✍️</button>
+      <div class="row2">${more}<button class="btn sub" style="flex:1" onclick="tGive()">わからない（4択に）</button></div>`;
+  }else{
+    S.to=S.to||shuffle(q.choices.map((x,i)=>i));
+    body=`<div class="small" style="margin-top:8px;font-weight:700">🔁 4択で再チャレンジ！</div>`+S.to.map((i,k)=>`<button class="opt" id="t${i}" onclick="tPick(${i})"><span class="mk">${MK[k]}</span><span>${q.choices[i]}</span></button>`).join("");
+  }
+  app.innerHTML=`<div class="card">
+    <div class="small">${S.qk+1} / ${st.qs.length}${q.hints?`　（ヒントが少ないほどすごい！）`:""}</div>
+    <div class="q">${q.q||st.q||st.ask||""}</div>
+    ${pic(q.img,q.cap)}${clz}${hints}${body}
+    <div id="fb">${msg||""}</div>
+  </div>`;
+}
+function tSubmit(){
+  const st=APP.stages[S.si]; const q=st.qs[S.qs[S.qk]];
+  const v=document.getElementById("ansIn").value, nv=norm(v);
+  if(!nv){ document.getElementById("fb").innerHTML=`<div class="fb bad">答えを入力してね</div>`; return; }
+  HUB.log({sec:st.name, q:TQ(st,q), step:"記述", ans:v, ok:hit(q.ans,nv), correct:q.ans[0], kind:"記述", note:((!hit(q.ans,nv)&&hit(q.kana,nv))?"読みは合っている（漢字で書けず）　":"")+(q.hints?"ヒント"+S.hn+"個目まで見た":"")});
+  if(hit(q.ans,nv)){ mark(true); tDone(st,q,`⭕ 正解！「${q.ans[0]}」${q.hints&&S.hn===1?" ヒント1つで当てた！すごい！":""}`); return; }
+  if(hit(q.kana,nv)){ document.getElementById("fb").innerHTML=`<div class="fb" style="background:#fff6dc;border:2px solid var(--gold)">👀 読みはOK！こんどは<b>漢字</b>で書いてみよう</div>`; return; }
+  if(q.hints&&S.hn<q.hints.length){
+    if(!S.tmiss){ S.tmiss=true; }
+    S.hn++; renderType(st,q,`<div class="fb bad">❌ 「${v}」ではないよ。ヒントを1つ追加！</div>`); return;
+  }
+  tFail(st,q,v);
+}
+function TQ(st,q){ return (q.cloze||q.q||st.q||st.ask||"")+(q.hints&&q.hints[0]?"（ヒント1："+q.hints[0]+"）":""); }
+function tGive(){ const st=APP.stages[S.si]; const q=st.qs[S.qs[S.qk]]; HUB.log({sec:st.name, q:TQ(st,q), step:"記述", ans:"（わからない）", ok:false, correct:q.ans[0], kind:"記述"}); tFail(st,q,""); }
+function tFail(st,q,v){
+  mark(false,{si:S.si,q:(q.cloze||q.q||"")+(q.hints?"<br>"+q.hints.join("／"):""),a:q.ans[0]});
+  S.tfb=true; S.to=null;
+  renderType(st,q,`<div class="fb bad">${v?`❌ 「${v}」はちがうみたい…`:"🤔 だいじょうぶ、ここから思い出そう"}</div>`);
+}
+function tPick(i){
+  const st=APP.stages[S.si]; const q=st.qs[S.qs[S.qk]]; const el=document.getElementById("t"+i);
+  HUB.log({sec:st.name, q:TQ(st,q), step:"4択で再挑戦", ans:q.choices[i], ok:i===0, correct:q.choices[0], kind:"選択"});
+  if(i===0){ document.querySelectorAll(".opt").forEach(b=>b.disabled=true); el.classList.add("ok"); tDone(st,q,"✅ 正解！こんどは書けるようにしよう"); }
+  else{ el.classList.add("ng","shake"); el.disabled=true; document.getElementById("fb").innerHTML=`<div class="fb bad">❌ ちがうよ。もう一度！</div>`; }
+}
+function tDone(st,q,head){
+  stepDone(); S.to=null;
+  const ul=document.getElementById("hintsUL");
+  if(ul&&q.hints){ ul.innerHTML=q.hints.map((h,k)=>`<li${k>=S.hn?' style="border-left-color:var(--green)"':''}><span class="hn">ヒント${k+1}</span>${h}${k>=S.hn?' <span class="small">（公開）</span>':''}</li>`).join(""); S.hn=q.hints.length; }
+  const last=S.qk===st.qs.length-1;
+  const inp=document.getElementById("ansIn"); if(inp) inp.disabled=true;
+  document.querySelectorAll(".card .row2, .card .btn.main").forEach(b=>{ if(!b.closest("#fb")) b.style.display="none"; });
+  document.getElementById("fb").innerHTML=`<div class="fb good">${head}<div class="n">${q.exp||""}</div></div>
+    <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawType(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
+  setTimeout(()=>{const f=document.getElementById("fb");f&&f.scrollIntoView({behavior:"smooth",block:"center"});},60);
+}
+
+goTitle();
+</script>
+</body>
+</html>
