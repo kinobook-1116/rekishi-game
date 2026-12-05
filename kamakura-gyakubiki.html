@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none;letter-spacing:.02em">← 歴史ゲーム館にもどる</a><script>/* ===== 歴史ゲーム館：記録係（Apps Script版） ===== */
 window.HUB = (function () {
-  var GAME = "kamakura-gyakubiki", TITLE = "鎌倉〜室町 逆引き三択";
+  var GAME = "kamakura-gyakubiki", TITLE = (function(){var r=(location.search.match(/[?&]r=(\w+)/)||[])[1];return (r==="kamakura"?"鎌倉":r==="muromachi"?"室町":"鎌倉〜室町")+" 逆引き三択"})();
   var sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   var seq = 0, tries = {}, queue = [], timer = null, sending = false;
   function ls(k, v) {
@@ -155,6 +155,11 @@ const Q=[
  [31,"山城の国一揆","1485年、現在の京都府の国人がおこし、畠山氏を退去させた一揆",[32,25]],
  [32,"加賀の一向一揆","1488年、現在の石川県でおき、約100年にわたる自治が続いた一揆",[31,25]]
 ];
+// 範囲：?r=kamakura（1〜14）／?r=muromachi（15〜32）／指定なしは全問
+const RANGE=(new URLSearchParams(location.search).get("r"))||"";
+const LABEL=RANGE==="kamakura"?"鎌倉":RANGE==="muromachi"?"室町":"鎌倉〜室町";
+const ALL=Q.map((_,k)=>k).filter(k=>{const n=Q[k][0];return RANGE==="kamakura"?n<=14:RANGE==="muromachi"?n>=15:true});
+{const h=document.querySelector("h1");if(h)h.innerHTML=h.innerHTML.replace("鎌倉〜室町",LABEL);document.title=document.title.replace("鎌倉〜室町",LABEL);}
 const byNo=n=>Q.find(x=>x[0]===n);
 const app=document.getElementById('app'),meta=document.getElementById('meta'),bar=document.getElementById('bar');
 let order=[],i=0,correct=0,missed=[];
@@ -197,10 +202,10 @@ function result(){ HUB.mark("結果",{note:"正解 "+correct+"/"+order.length});
   <button class="btn sub" id="again">番号順でもう一度</button><button class="btn sub" id="rand">ランダムでもう一度</button></div></div>`;
   const ms=missed.slice();
   document.getElementById('retry')?.addEventListener('click',()=>start(ms,"order"));
-  document.getElementById('again').onclick=()=>start(Q.map((_,k)=>k),"order");
-  document.getElementById('rand').onclick=()=>start(Q.map((_,k)=>k),"random");
+  document.getElementById('again').onclick=()=>start(ALL,"order");
+  document.getElementById('rand').onclick=()=>start(ALL,"random");
 }
-start(Q.map((_,k)=>k),"order");
+start(ALL,"order");
 </script>
 
 </body></html>
