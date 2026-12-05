@@ -42,7 +42,7 @@ def tfq(ws,rnd,cname):
             if true_:
                 opts.append("「"+base(g['w'])+"」は、"+first(g['d']))
             else:
-                cand=[x for x in ws if x not in pick and x['w'] not in used and ok_distr(g,x)] or [x for x in ws if x is not g and x['w'] not in used and ok_distr(g,x)]
+                cand=[x for x in ws if x not in pick and x['w'] not in used and ok_distr(g,x)] or [x for x in ws if x not in pick[:nt] and x is not g and x['w'] not in used and ok_distr(g,x)]
                 if not cand: true_=True; opts.append("「"+base(g['w'])+"」は、"+first(g['d']))
                 else:
                     x=rnd.choice(cand); used.add(x['w'])
