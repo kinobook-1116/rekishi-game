@@ -175,6 +175,13 @@ for eid,ename,esub in ERAS:
             n3=f"{cname}のことば③（正誤問題）"
             stages.append({"type":"tf","name":n3,"intro":f"{ename}の{cname}の言葉と説明の組み合わせ。正しい？まちがい？「1つ」「2つ」「すべて」「誤っているもの」をよく読もう。","qs":tq})
             cats.append([n3,cid])
+    # 手作りの問題（drills/extra/<時代>.json）を、その分野のあとに足す
+    xp=os.path.join(root,'drills','extra',eid+'.json')
+    if os.path.exists(xp):
+        X=json.load(open(xp,encoding='utf-8'))
+        for X1 in (X if isinstance(X,list) else [X]):
+            stages.append({"type":"tf","name":X1['name'],"intro":X1['intro'],"qs":X1['qs']})
+            cats.append([X1['name'],X1['cat']])
     if not stages: continue
     title=f"{ename} 分野別ドリル"
     APP={"id":"drill-"+eid,"icon":"📝","title":title,"sub":(esub or ename)+"<br>政治・社会と経済・文化・外交の言葉を、分野ごとに練習しよう",
