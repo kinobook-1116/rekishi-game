@@ -46,7 +46,7 @@ window.HUBKIT = (function () {
   var recent = [];
   /* 覚える言葉にするもの：仕分けは仕分けた言葉（グループ名は説明に）、ペアは「左 ― 右」、ほかは正解 */
   function termOf(r) {
-    if (!r.correct) return null;
+    if (!r.correct || r.kind === "正誤") return null;
     var t0 = baseTerm(r), g = lookup(t0.w) || (r.kind === "仕分け" ? null : lookup(r.correct));
     if (g) return { w: g.w, pre: "", g: g, src: t0.w };
     return t0;

@@ -248,6 +248,7 @@ function unitsOf(P){
   if(st.type==="pick") return st.qs.map(q=>{ const t=q.q||st.ask; const dup=st.qs.filter(x=>(x.q||st.ask)===t).length>1; return {it:q,keys:[K(t+(dup?"（"+q.opts.join("／")+"）":""))]}; });
   if(st.type==="flow") return st.qs.map(q=>({it:q,keys:q.items.map((x,n)=>K("流れ「"+q.items.join("→")+"」の"+(n+1)+"番目"))}));
   if(st.type==="type") return st.qs.map(q=>{ const t=TQ(st,q); return {it:q,keys:[K(t,"記述"),K(t,"4択で再挑戦")]}; });
+  if(st.type==="tf") return st.qs.map(q=>({it:q,keys:[K(q.q+"（"+q.opts.slice().sort().join("／").slice(0,160)+"）")]}));
   return [];
 }
 function miniStage(P,items,label){
@@ -258,7 +259,7 @@ function miniStage(P,items,label){
   st.name=`【${eraName(P.era)}${c&&P.cat!=="sougou"?"・"+c.name:""}】${P.st.name}`+(label||"");
   return st;
 }
-const TAKE={sort:5,match:4,pick:3,flow:2,type:3};
+const TAKE={sort:5,match:4,pick:3,flow:2,type:3,tf:3};
 function buildTest(eras,cat,n){
   let cand=POOL.filter(P=>eras.includes(P.era)&&(!cat||P.cat===cat));
   const groups={}; cand.forEach(P=>{ const g=cat?P.era:P.cat; (groups[g]=groups[g]||[]).push(P); });
@@ -512,7 +513,7 @@ function finalScreen(){
   <button class="btn ${missStages.length?"sub":"main"}" onclick="goTitle()">タイトルにもどる</button>`;
   toTop();
 }
-function play(){ const st=APP.stages[S.si]; ({map:playMap,sort:playSort,match:playMatch,order:playOrder,pick:playPick,type:playType,flow:playFlow})[st.type](st); toTop(); }
+function play(){ const st=APP.stages[S.si]; ({map:playMap,sort:playSort,match:playMatch,order:playOrder,pick:playPick,type:playType,flow:playFlow,tf:window.playTf})[st.type](st); toTop(); }
 
 /* ---------- 画像 ---------- */
 function pic(src,cap){ return src?`<div class="pic"><img src="${IMG(src)}" alt="" onclick="zoom(this.src)"><div class="zm">${cap?cap+"　":""}🔍タップで拡大</div></div>`:""; }
@@ -767,5 +768,6 @@ function tDone(st,q,head){
 goTitle();
 (function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":"総合テスト"}); return L(o); }; })();
 </script>
+<script src="tf.js"></script>
 </body>
 </html>

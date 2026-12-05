@@ -22,6 +22,38 @@ def mask(g):
         if p in d: d=d.replace(p,'〇〇')
     d=re.sub(r'(〇〇)+','〇〇',d)
     return d
+def first(d):
+    m=re.match(r'(.+?。)',d); t=m.group(1) if m else d
+    return t if len(t)>=12 else d
+def hide(g,d):
+    for p in sorted(set(parts(g['w'])),key=len,reverse=True): d=d.replace(p,'これ')
+    return d
+def tfq(ws,rnd,cname):
+    """正誤問題：「言葉」は、説明。正しい組み合わせ／入れかえた組み合わせ"""
+    if len(ws)<5: return []
+    PAT=[("one","{c}の説明として、正しいものを1つえらぼう"),("ng","{c}の説明として、誤っているものを1つえらぼう"),("two","{c}の説明として、正しいものを2つえらぼう"),("all","{c}の説明として、正しいものをすべてえらぼう"),("one","{c}の説明として、正しいものを1つえらぼう"),("ng","{c}の説明として、誤っているものを1つえらぼう"),("all","{c}の説明として、正しいものをすべてえらぼう"),("two","{c}の説明として、正しいものを2つえらぼう")]
+    out=[]
+    for k,(p,qt) in enumerate(PAT):
+        nt={"one":1,"ng":3,"two":2,"all":rnd.choice([1,2,3,4])}[p]
+        pick=rnd.sample(ws,4)
+        opts=[]; ans=[]; notes=[]; used=set()
+        for i,g in enumerate(pick):
+            true_=i<nt
+            if true_:
+                opts.append("「"+base(g['w'])+"」は、"+first(g['d']))
+            else:
+                cand=[x for x in ws if x not in pick and x['w'] not in used and ok_distr(g,x)] or [x for x in ws if x is not g and x['w'] not in used and ok_distr(g,x)]
+                if not cand: true_=True; opts.append("「"+base(g['w'])+"」は、"+first(g['d']))
+                else:
+                    x=rnd.choice(cand); used.add(x['w'])
+                    opts.append("「"+base(g['w'])+"」は、"+hide(x,first(x['d'])))
+                    notes.append("「"+base(g['w'])+"」はまちがい。その説明は「"+base(x['w'])+"」のこと。")
+            if (p!="ng" and true_) or (p=="ng" and not true_): ans.append(i)
+        if not ans or (p=="ng" and len(ans)!=1) or (p=="two" and len(ans)!=2): continue
+        order=list(range(4)); rnd.shuffle(order)
+        o2=[opts[i] for i in order]; a2=sorted(order.index(i) for i in ans)
+        out.append({"q":qt.format(c=cname+"の言葉"),"opts":o2,"ans":a2,"exp":"<br>".join(notes) or "4つとも正しい組み合わせ。"})
+    return out
 def ok_distr(g,x):
     if x['w']==g['w']: return False
     if any(p in g['d'] for p in parts(x['w'])): return False
@@ -52,6 +84,11 @@ for eid,ename,esub in ERAS:
         stages.append({"type":"pick","name":n1,"intro":f"{ename}の{cname}の言葉。説明を読んで、あてはまる言葉をえらぼう。","ask":"あてはまる言葉は？","qs":qs[:15]})
         stages.append({"type":"type","name":n2,"intro":f"{ename}の{cname}の言葉を漢字で書けるかな？ひらがなで読みが合っていたら教えてくれるよ。","q":"＿＿に入る言葉は？","qs":ts[:10]})
         cats+= [[n1,cid],[n2,cid]]
+        tq=tfq(ws,rnd,cname)
+        if len(tq)>=4:
+            n3=f"{cname}のことば③（正誤問題）"
+            stages.append({"type":"tf","name":n3,"intro":f"{ename}の{cname}の言葉と説明の組み合わせ。正しい？まちがい？「1つ」「2つ」「すべて」「誤っているもの」をよく読もう。","qs":tq})
+            cats.append([n3,cid])
     if not stages: continue
     title=f"{ename} 分野別ドリル"
     APP={"id":"drill-"+eid,"icon":"📝","title":title,"sub":(esub or ename)+"<br>政治・社会と経済・文化・外交の言葉を、分野ごとに練習しよう",

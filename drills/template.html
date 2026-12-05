@@ -340,7 +340,7 @@ function finalScreen(){
   <button class="btn ${missStages.length?"sub":"main"}" onclick="goTitle()">タイトルにもどる</button>`;
   toTop();
 }
-function play(){ const st=APP.stages[S.si]; ({map:playMap,sort:playSort,match:playMatch,order:playOrder,pick:playPick,type:playType,flow:playFlow})[st.type](st); toTop(); }
+function play(){ const st=APP.stages[S.si]; ({map:playMap,sort:playSort,match:playMatch,order:playOrder,pick:playPick,type:playType,flow:playFlow,tf:window.playTf})[st.type](st); toTop(); }
 
 /* ---------- 画像 ---------- */
 function pic(src,cap){ return src?`<div class="pic"><img src="${IMG(src)}" alt="" onclick="zoom(this.src)"><div class="zm">${cap?cap+"　":""}🔍タップで拡大</div></div>`:""; }
@@ -595,5 +595,6 @@ function tDone(st,q,head){
 goTitle();
 if(window.CATS) CATS.auto(APP.stages.map(s=>s.name), startRun);
 </script>
+<script src="tf.js"></script>
 </body>
 </html>
