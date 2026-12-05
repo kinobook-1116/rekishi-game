@@ -49,7 +49,7 @@
     "gaikou"
    ]
   ],
-  "n": 81
+  "n": 80
  },
  "drill-asuka.html": {
   "era": "asuka",
@@ -93,7 +93,7 @@
     "gaikou"
    ]
   ],
-  "n": 75
+  "n": 71
  },
  "drill-nara.html": {
   "era": "nara",
@@ -106,10 +106,6 @@
    ],
    [
     "政治のことば②（書いてみよう）",
-    "seiji"
-   ],
-   [
-    "政治のことば③（正誤問題）",
     "seiji"
    ],
    [
@@ -145,7 +141,7 @@
     "gaikou"
    ]
   ],
-  "n": 95
+  "n": 86
  },
  "drill-heian.html": {
   "era": "heian",
@@ -193,7 +189,7 @@
     "gaikou"
    ]
   ],
-  "n": 80
+  "n": 78
  },
  "drill-kamakura.html": {
   "era": "kamakura",
@@ -221,10 +217,6 @@
     "keizai"
    ],
    [
-    "社会・経済のことば③（正誤問題）",
-    "keizai"
-   ],
-   [
     "文化のことば①（説明→言葉）",
     "bunka"
    ],
@@ -249,7 +241,7 @@
     "gaikou"
    ]
   ],
-  "n": 104
+  "n": 93
  },
  "drill-muromachi.html": {
   "era": "muromachi",
@@ -305,7 +297,7 @@
     "gaikou"
    ]
   ],
-  "n": 110
+  "n": 109
  },
  "drill-azuchi.html": {
   "era": "azuchi",
@@ -361,7 +353,7 @@
     "gaikou"
    ]
   ],
-  "n": 108
+  "n": 98
  },
  "drill-edo.html": {
   "era": "edo",
@@ -417,7 +409,7 @@
     "gaikou"
    ]
   ],
-  "n": 125
+  "n": 122
  },
  "drill-bakumatsu.html": {
   "era": "bakumatsu",
@@ -449,7 +441,7 @@
     "gaikou"
    ]
   ],
-  "n": 64
+  "n": 60
  },
  "drill-meiji.html": {
   "era": "meiji",
@@ -505,7 +497,7 @@
     "gaikou"
    ]
   ],
-  "n": 131
+  "n": 129
  },
  "drill-taisho.html": {
   "era": "taisho",
@@ -553,7 +545,7 @@
     "bunka"
    ]
   ],
-  "n": 81
+  "n": 71
  },
  "drill-showa1.html": {
   "era": "showa1",
@@ -581,10 +573,6 @@
     "keizai"
    ],
    [
-    "社会・経済のことば③（正誤問題）",
-    "keizai"
-   ],
-   [
     "外交のことば①（説明→言葉）",
     "gaikou"
    ],
@@ -601,7 +589,7 @@
     "bunka"
    ]
   ],
-  "n": 82
+  "n": 65
  },
  "drill-showa2.html": {
   "era": "showa2",
@@ -645,6 +633,6 @@
     "gaikou"
    ]
   ],
-  "n": 86
+  "n": 75
  }
 }

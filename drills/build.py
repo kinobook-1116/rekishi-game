@@ -36,7 +36,18 @@ def mask(g):
         else: d=d.replace(p,'〇〇')
     d=re.sub(r'(〇〇)+','〇〇',d)
     return d
+GEN2=set(SUFFIX)|set("文化 政治 天皇 上皇 時代 運動 戦争 条約 貿易 遺跡 土器 石器 大名 制度 工業 工場 憲法 一揆 武士 労働 国際 平和 使節団 製鉄所 教育 仏教 和歌集 物語 律令 幕府 同盟 改革 事件 宣言".split())
+def bigparts(g):
+    """答えの半分以上の長さの固有の部分（「遣唐使の停止」の「遣唐使」、「鎌倉府」の「鎌倉」など）"""
+    w=base(g['w']); out=set()
+    for i in range(len(w)):
+        for j in range(i+2,len(w)+1):
+            t=w[i:j]
+            if (j-i)*2<len(w) or re.match(r'[ぁ-ん・ー]',t) or re.search(r'[ぁ-ん・ー]$',t) or t in GEN2: continue
+            out.add(t)
+    return out
 def hits(g,t):
+    if any(p in t for p in bigparts(g)): return True
     """t の中に答え（またはその固有の部分）が出てくるか"""
     for p in subs(g['w'])|set(parts(g['w'])):
         if p not in t: continue
@@ -55,10 +66,12 @@ def clue(g):
     if clean and clean[0]==ss[0] and len("".join(clean))>=14: return ('desc',"".join(clean))
     # 定義の文（1文目）に答えの一部が入っているとき：答えそのもの・その「・」区切りの部分がなければ、その文は残す
     whole=[p for p in parts(g['w'])]+([core(g['w'])] if len(core(g['w']))>=2 else [])
-    if ss and not any(p in ss[0] for p in whole):
+    # 答えの半分以上の長さの部分（「遣唐使の停止」に対する「遣唐使」など）が入っていたら、その文は使わない
+    big=list(bigparts(g))
+    if ss and not any(p in ss[0] for p in whole) and not any(t in ss[0] for t in big):
         keep=[ss[0]]+[x for x in ss[1:] if not hits(g,x)]
         return ('desc',"".join(keep))
-    if clean and len("".join(clean))>=25: return ('desc',"".join(clean))
+    if clean and len("".join(clean))>=40: return ('desc',"".join(clean))
     K=r'[一-龥々ァ-ヴー]'
     for x in ss:
         m=re.search(('(?<!'+K+')')+re.escape(w)+('(?!'+K+')' if len(w)==1 else ''),x)
@@ -146,7 +159,7 @@ def same_kind(g,ws,words,rnd,n):
             if (rnd.random()<0.6 or len(c)<=n*2) and not any(related(x['w'],y['w']) for y in out): out.append(x)
         if len(out)<n: add(c)
     EXTRA={"都":["難波宮","大津宮","長岡京","恭仁京"],"一族":["物部氏","大伴氏","平氏","北条氏"],
-           "宗派":["浄土宗","浄土真宗","時宗","日蓮宗","臨済宗","曹洞宗"],"仏教の系統":["密教","法華信仰"],"儒学の学派":["陽明学","古学","古文辞学"],"学問":["洋学","心学","漢学"],"時代の仏教":["奈良仏教","平安仏教","国家仏教"],"宗教":["神道","道教","イスラム教"],"遺跡の種類":["円墳","方墳","高地性集落"],"町の種類":["寺内町","門前町","港町"],"改革":["正徳の治","寛政の改革","天保の改革"]}
+           "宗派":["浄土宗","浄土真宗","時宗","日蓮宗","臨済宗","曹洞宗"],"仏教の系統":["密教","法華信仰"],"儒学の学派":["陽明学","古学","古文辞学"],"学問":["洋学","心学","漢学"],"時代の仏教":["奈良仏教","平安仏教","国家仏教"],"宗教":["神道","道教","イスラム教"],"遺跡の種類":["円墳","方墳","高地性集落"],"町の種類":["寺内町","門前町","港町"],"世界のできごと":["フランス革命","アメリカ独立戦争","辛亥革命","名誉革命"],"改革":["正徳の治","寛政の改革","天保の改革"]}
     if len(out)<n and g['k'] in EXTRA:
         c=[{'w':x,'d':'','k':g['k'],'e':g['e']} for x in EXTRA[g['k']] if x not in g['d'] and x!=base(g['w'])]
         rnd.shuffle(c)
