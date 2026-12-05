@@ -1828,11 +1828,30 @@ const APP = {
 }
 ]
 };
+/* 分野ごとに分ける：?cat= の分野のステージだけにする。cat がなければ分野をえらぶ画面 */
+const DRILL_CAT=(function(){
+  let c=""; try{c=new URLSearchParams(location.search).get("cat")||"";}catch(e){}
+  if(!window.CATS) return "";
+  const f=decodeURIComponent(location.pathname.split("/").pop()||"");
+  const keep=APP.stages.filter(s=>CATS.catOf(f,s.name)===c);
+  if(!c||!keep.length) return "";
+  const ci=CATS.info(c); APP.stages=keep; APP.id+="-"+c; APP.icon=ci.icon;
+  APP.title=APP.title.replace("分野別ドリル",ci.name+"ドリル"); document.title=APP.title;
+  APP.sub=APP.sub.replace(/<br>.*$/,"")+"<br>"+ci.name+"の言葉を、3つのやり方で練習しよう";
+  return c;
+})();
+function drillPick(){
+  const f=decodeURIComponent(location.pathname.split("/").pop()||"");
+  const cs=[]; APP.stages.forEach(s=>{const c=CATS.catOf(f,s.name); if(c&&!cs.includes(c)) cs.push(c);});
+  app.innerHTML=`<div class="card center"><div class="big">📝</div><h1>${APP.title.replace(" 分野別ドリル","")}のドリル</h1>
+    <p class="lead">練習する分野をえらぼう</p>
+    ${cs.map(c=>{const ci=CATS.info(c);return `<a class="stagebtn" style="text-decoration:none;color:inherit" href="?cat=${c}"><span class="ic">${ci.icon}</span><span>${ci.name}ドリル</span><span class="st"></span></a>`;}).join("")}</div>`;
+}
 
 </script>
 <script>
-const ICON={map:"🗾",sort:"🗂",match:"🔗",order:"⏳",pick:"🔍",type:"✍️",flow:"➡️"};
-const KIND={map:"地図でさがせ",sort:"仕分け",match:"ペア合わせ",order:"ならべかえ",pick:"さがせ！",type:"書いてこたえる",flow:"流れをつなげ"};
+const ICON={map:"🗾",sort:"🗂",match:"🔗",order:"⏳",pick:"🔍",type:"✍️",flow:"➡️",tf:"⭕"};
+const KIND={map:"地図でさがせ",sort:"仕分け",match:"ペア合わせ",order:"ならべかえ",pick:"さがせ！",type:"書いてこたえる",flow:"流れをつなげ",tf:"正誤問題"};
 const MK=["ア","イ","ウ","エ","オ"];
 const app=document.getElementById("app"), topEl=document.getElementById("top"), pbar=document.getElementById("pbar"), pfill=document.getElementById("pfill");
 let G={best:{}}, S=null;
@@ -2237,8 +2256,7 @@ function tDone(st,q,head){
   setTimeout(()=>{const f=document.getElementById("fb");f&&f.scrollIntoView({behavior:"smooth",block:"center"});},60);
 }
 
-goTitle();
-if(window.CATS) CATS.auto(APP.stages.map(s=>s.name), startRun);
+if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 </script>
 <script src="tf.js"></script>
 </body>
