@@ -20,13 +20,15 @@ if os.path.exists(fp):
 REL="儒教 仏教 天台宗 真言宗 浄土教 鎌倉仏教 禅宗 キリスト教 儒学 国学 蘭学 朱子学 浄土宗 浄土真宗 時宗 法華宗 臨済宗 曹洞宗 民本主義 資本主義 軍国主義 社会主義 平和主義 国民主権 基本的人権の尊重".split()
 WORK="漢書地理志 後漢書東夷伝 魏志倭人伝 古事記 日本書紀 風土記 万葉集 古今和歌集 竹取物語 源氏物語 枕草子 新古今和歌集 徒然草 御伽草子 解体新書 学問のすゝめ 平家物語 金剛力士像 大和絵 水墨画 障壁画 浮世絵 貧窮問答歌 二条河原落書 能 狂言 歌舞伎 人形浄瑠璃 連歌 狂歌 川柳 好太王の碑 土佐日記 往生要集 東海道中膝栗毛 富嶽三十六景 東海道五十三次 青鞜 ラジオ放送 墨ぬり教科書 教育勅語 五日市憲法".split()
 PARENT={}
-for _k in "国 遺跡・古墳 寺社 城・屋敷 施設 都 町 道・航路 藩・領地 地名".split(): PARENT[_k]="場所"
+for _k in "国 遺跡の種類 町の種類 遺跡・古墳 寺社 城・屋敷 施設 都 町 道・航路 藩・領地 地名".split(): PARENT[_k]="場所"
 for _k in "法令 貿易 税・土地 制度・しくみ".split(): PARENT[_k]="法・制度"
-for _k in "戦い・乱 事件 運動 改革".split(): PARENT[_k]="できごと"
+for _k in "戦い・乱 事件 運動 改革 政策".split(): PARENT[_k]="できごと"
 PARENT["一族"]="人物"
-for _k in "学問 宗教 宗派 仏教の系統 時代の仏教".split(): PARENT[_k]="考え・主義"
+for _k in "儒学の学派 学問 宗教 宗派 仏教の系統 時代の仏教".split(): PARENT[_k]="考え・主義"
 def parent(k): return PARENT.get(k,k)
+FINAL={"ソ連の解体":"できごと","天皇の人間宣言":"できごと","全国統一":"できごと"}
 def kind(g):
+    if g['w'] in FINAL: return FINAL[g['w']]
     k=kind0(g)
     if k=="法・制度":
         w=re.sub(r'（[^）]*）$','',g['w'])
@@ -40,16 +42,20 @@ def kind(g):
         if re.search(r'(事件|獄|騒動|大火|震災)$',w): return "事件"
         if re.search(r'(運動|デモクラシー|闘争|争議|一揆|打ちこわし|ええじゃないか|米騒動)$',w): return "運動" if not re.search(r'一揆$',w) else "戦い・乱"
         if re.search(r'(戦い|戦争|の役|乱|変|陣|事変|海戦|戦|出兵|侵略|攻撃|焼き打ち|元寇|大戦|反乱|参戦|空襲)$',w): return "戦い・乱"
-        if re.search(r'(改革|改新|奉還|置県|維新|改正|解体|干渉|併合|統一|開化|検地|刀狩|禁止|大号令|宣言|返還|占領|脱退|撤兵|分離)$',w): return "改革"
+        if re.search(r'(改革|改新|維新)$',w): return "改革"
+        if re.search(r'(奉還|置県|改正|解体|開化|検地|刀狩|禁止|大号令|宣言|分離)$',w): return "政策"
+        if re.search(r'(干渉|併合|統一|返還|占領|脱退|撤兵)$',w): return "できごと"
         return k
     if k!="場所": return k
     w=re.sub(r'（[^）]*）$','',g['w']); f=head(g['d'])
     if w in ("唐","宋","元","明","清","高麗","百済","朝鮮","倭","くに","満州") or re.search(r'(国|王朝|国家|諸国)$',f) or re.search(r'(国|民国|共和国)$',w): return "国"
-    if re.search(r'(遺跡|古墳|墳|貝塚|集落)$',w) or w in ("古墳","前方後円墳","貝塚","環濠集落"): return "遺跡・古墳"
+    if w in ("古墳","前方後円墳","貝塚","環濠集落"): return "遺跡の種類"
+    if re.search(r'(遺跡|古墳|墳|貝塚|集落)$',w): return "遺跡・古墳"
     if re.search(r'(寺|神社|堂|門|院)$',w) or w in ("正倉院",): return "寺社"
     if re.search(r'(城|郭|御所|閣)$',w): return "城・屋敷"
     if w in ("駅","石塁","信玄堤","関所","藩校","官営工場","八幡製鉄所","蔵屋敷","塩田"): return "施設"
     if w in ("藤原京","平城京","平安京"): return "都"
+    if w in ("門前町","港町","城下町","宿場町","自治都市"): return "町の種類"
     if re.search(r'(町|都市)$',w) or w in ("三都","居留地","闇市","出島"): return "町"
     if re.search(r'(街道|航路|切通し)$',w) or w in ("東海道",): return "道・航路"
     if re.search(r'藩$',w) or w in ("幕領",): return "藩・領地"
@@ -59,7 +65,8 @@ def kind0(g):
     w=re.sub(r'（[^）]*）$','',g['w'])
     if w.endswith('時代') or w in ('元禄時代',): return "時代"
     if w.endswith('文化'): return "文化"
-    if w in ("儒学","朱子学","国学","蘭学"): return "学問"
+    if w in ("儒学","国学","蘭学"): return "学問"
+    if w in ("朱子学",): return "儒学の学派"
     if w in ("天台宗","真言宗"): return "宗派"
     if w in ("禅宗","浄土教"): return "仏教の系統"
     if w in ("鎌倉仏教",): return "時代の仏教"

@@ -101,7 +101,16 @@ def tfq(ws,rnd,cname):
         o2=[opts[i] for i in order]; a2=sorted(order.index(i) for i in ans)
         out.append({"q":qt.format(c=cname+"の言葉"),"opts":o2,"ans":a2,"exp":"<br>".join(notes) or "4つとも正しい組み合わせ。"})
     return out
+# 上位と下位の言葉（「大名」と「外様大名」など）は、同じ問題の選択肢にしない
+HIER={"大名":"親藩 譜代大名 外様大名 戦国大名 守護大名 キリシタン大名","武士":"御家人 旗本 武士団 浪人","百姓":"本百姓 小作人 自作農","一揆":"土一揆 正長の土一揆 山城の国一揆 加賀の一向一揆 百姓一揆 島原・天草一揆",
+ "元寇":"文永の役 弘安の役","朝鮮侵略":"文禄の役 慶長の役","儒学":"朱子学","儒教":"朱子学","藩":"対馬藩 薩摩藩 松前藩 親藩","検地":"太閤検地","貝塚":"大森貝塚","古墳":"前方後円墳 大仙古墳 高松塚古墳 円墳 方墳","満州":"満州国","遺跡":"",
+ "仏教":"天台宗 真言宗 禅宗 浄土教 鎌倉仏教","士族の反乱":"西南戦争","不平等条約":"日米修好通商条約","尊王攘夷運動":"","土一揆":"正長の土一揆"}
+def related(a,b):
+    a=base(a); b=base(b)
+    if a in b or b in a: return True
+    return b in HIER.get(a,"").split() or a in HIER.get(b,"").split()
 def ok_distr(g,x):
+    if related(g['w'],x['w']): return False
     if x['w']==g['w']: return False
     if any(p in g['d'] for p in parts(x['w'])): return False
     if any(p in x['d'] for p in parts(g['w'])): return False
@@ -113,7 +122,10 @@ def same_kind(g,ws,words,rnd,n):
     out=[]
     def add(c):
         c=[x for x in c if x['k']==g['k'] and ok_distr(g,x) and x not in out and base(x['w'])!=base(g['w'])]
-        rnd.shuffle(c); out.extend(c[:n-len(out)])
+        rnd.shuffle(c)
+        for x in c:
+            if len(out)>=n: break
+            if not any(related(x['w'],y['w']) for y in out): out.append(x)
     add(ws)
     if len(out)<n: add(words)
     if len(out)<n:
@@ -122,18 +134,15 @@ def same_kind(g,ws,words,rnd,n):
         c=[x for x in near if x['k']==g['k'] and ok_distr(g,x) and x not in out]
         for x in c:
             if len(out)>=n: break
-            if rnd.random()<0.6 or len(c)<=n*2: out.append(x)
+            if (rnd.random()<0.6 or len(c)<=n*2) and not any(related(x['w'],y['w']) for y in out): out.append(x)
         if len(out)<n: add(c)
     EXTRA={"都":["難波宮","大津宮","長岡京","恭仁京"],"一族":["物部氏","大伴氏","平氏","北条氏"],
-           "宗派":["浄土宗","浄土真宗","時宗","日蓮宗","臨済宗","曹洞宗"],"仏教の系統":["密教","法華信仰"],"時代の仏教":["奈良仏教","平安仏教","国家仏教"],"宗教":["神道","道教","イスラム教"]}
+           "宗派":["浄土宗","浄土真宗","時宗","日蓮宗","臨済宗","曹洞宗"],"仏教の系統":["密教","法華信仰"],"儒学の学派":["陽明学","古学","古文辞学"],"学問":["洋学","心学","漢学"],"時代の仏教":["奈良仏教","平安仏教","国家仏教"],"宗教":["神道","道教","イスラム教"],"遺跡の種類":["円墳","方墳","高地性集落"],"町の種類":["寺内町","門前町","港町"],"改革":["正徳の治","寛政の改革","天保の改革"]}
     if len(out)<n and g['k'] in EXTRA:
         c=[{'w':x,'d':'','k':g['k'],'e':g['e']} for x in EXTRA[g['k']] if x not in g['d'] and x!=base(g['w'])]
-        rnd.shuffle(c); out.extend(c[:n-len(out)])
-    if len(out)<n:
-        # 同じ種類が足りないときだけ、近い種類（場所どうし・制度どうし）から
-        c=[x for x in G if parent(x['k'])==parent(g['k']) and x['k']!=g['k'] and ok_distr(g,x) and x not in out]
-        c.sort(key=lambda x:(x['e']!=g['e'],))
-        out.extend(c[:n-len(out)])
+        rnd.shuffle(c)
+        for x in c:
+            if len(out)<n and not any(related(x['w'],y['w']) for y in out): out.append(x)
     return out[:n]
 out={}
 for eid,ename,esub in ERAS:

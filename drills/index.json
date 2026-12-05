@@ -53,7 +53,7 @@
     "gaikou"
    ]
   ],
-  "n": 89
+  "n": 88
  },
  "drill-asuka.html": {
   "era": "asuka",
@@ -313,7 +313,7 @@
     "gaikou"
    ]
   ],
-  "n": 115
+  "n": 116
  },
  "drill-azuchi.html": {
   "era": "azuchi",
@@ -369,7 +369,7 @@
     "gaikou"
    ]
   ],
-  "n": 113
+  "n": 112
  },
  "drill-edo.html": {
   "era": "edo",
@@ -425,7 +425,7 @@
     "gaikou"
    ]
   ],
-  "n": 131
+  "n": 129
  },
  "drill-bakumatsu.html": {
   "era": "bakumatsu",
@@ -457,7 +457,7 @@
     "gaikou"
    ]
   ],
-  "n": 64
+  "n": 63
  },
  "drill-meiji.html": {
   "era": "meiji",
@@ -601,7 +601,7 @@
     "gaikou"
    ]
   ],
-  "n": 71
+  "n": 72
  },
  "drill-showa2.html": {
   "era": "showa2",
@@ -645,6 +645,6 @@
     "gaikou"
    ]
   ],
-  "n": 90
+  "n": 88
  }
 }
