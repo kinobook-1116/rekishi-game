@@ -48,6 +48,7 @@ header p{margin:0;font-size:17px;opacity:.92}
 .howto{background:var(--card);border-top:2px solid var(--line)}
 .howto ul{margin:8px 0 0;padding-left:1.2em;color:var(--sub)}
 .howto h2{font:800 22px/1.2 'Shippori Mincho B1',serif;margin:0}
+.sh small{font:700 14px/1 "Zen Maru Gothic",sans-serif;color:var(--sub);margin-left:6px}
 .sh{font:800 20px/1.2 'Shippori Mincho B1',serif;margin:26px 0 12px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 .tile{font:900 17px/1.3 'Zen Maru Gothic',sans-serif;min-height:78px;padding:12px 8px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
@@ -114,7 +115,7 @@ header p{margin:0;font-size:17px;opacity:.92}
   <div class="who" id="who"></div>
   <div id="buddy"></div>
   <div id="tools" class="tools"></div>
-  <h2 class="sh">📜 時代をえらぶ</h2>
+  <h2 class="sh">📜 時代をえらぶ <small>いくつでもえらべるよ</small></h2>
   <div id="eraT" class="tiles"></div>
   <h2 class="sh">🧭 分野をえらぶ</h2>
   <div id="catT" class="tiles cats"></div>
@@ -151,42 +152,49 @@ const card=(g,href,extra,stg)=>`
     <span class="go">あそぶ ▶</span>
    </a>`;
 const C=window.CATS;
-const ALLERAS=DATA.eras.filter(e=>e.id==="all"||DATA.games.some(g=>g.era===e.id));
-let SEL={era:"",cat:""}; try{SEL=JSON.parse(localStorage.getItem("hub-sel")||"null")||SEL}catch(e){}
-if(!ALLERAS.some(e=>e.id===SEL.era)) SEL.era=(ALLERAS.find(e=>e.id!=="all")||{}).id||"";
+const ALLERAS=DATA.eras.filter(e=>e.id!=="all"&&DATA.games.some(g=>g.era===e.id));
+let SEL={eras:[],cat:""}; try{SEL=JSON.parse(localStorage.getItem("hub-sel")||"null")||SEL}catch(e){}
+if(!Array.isArray(SEL.eras)) SEL.eras=SEL.era&&SEL.era!=="all"?[SEL.era]:(SEL.era==="all"?ALLERAS.map(e=>e.id):[]);
+SEL.eras=SEL.eras.filter(id=>ALLERAS.some(e=>e.id===id));
+if(!SEL.eras.length&&ALLERAS.length) SEL.eras=[ALLERAS[0].id];
 const stOf=(g,cat)=>{const m=C&&C.map[g.file.split("?")[0]]; return m?m.filter(x=>!cat||x[1]===cat):null;};
-function itemsFor(era,cat){
- const out=[];
- if(era==="all"){
-  const sg=DATA.games.find(g=>g.id==="sougou");
-  if(!sg) return out;
-  if(cat==="all"||cat==="sougou") out.push(card(sg,"sougou.html",'<span class="tag">全部の時代</span><span class="tag">全部の分野</span>'));
-  else {const c=C.info(cat); out.push(card({...sg,t:"総合テスト："+c.name,d:"鎌倉から幕末まで、"+c.name+"の問題だけを時代をまたいで出すよ。"},"sougou.html?cat="+cat,'<span class="tag">全部の時代</span>'));}
-  return out;
- }
- const gs=DATA.games.filter(g=>g.era===era), e=DATA.eras.find(x=>x.id===era)||{};
- if(cat==="all"){ gs.forEach(g=>out.push(card(g))); return out; }
- const sg=DATA.games.find(g=>g.id==="sougou");
- if(cat==="sougou"&&sg) out.push(card({...sg,t:e.name+"の総合テスト",d:e.name+"の問題を、分野をまぜて出すよ。"},"sougou.html?era="+era,'<span class="tag">'+esc(e.name)+'</span><span class="tag">全部の分野</span>'));
+const SG=()=>DATA.games.find(g=>g.id==="sougou");
+/* 総合テストに出せるファイル（sougou.html の SRC と同じにする） */
+const SRC_FILES={"kamakura-bunka.html":"kamakura","muromachi-shiwake.html":"muromachi","azuchi.html":"azuchi","edo-roju.html":"edo","edo-shonin.html":"edo","edo-bunka.html":"edo","roju-junban.html":"edo","kurofune.html":"bakumatsu"};
+const canMix=(eras,cat)=>Object.entries(SRC_FILES).some(([f,e])=>eras.includes(e)&&(cat==="all"||cat==="sougou"||(C&&(C.map[f]||[]).some(x=>x[1]===cat))));
+function eraCards(era,cat,multi){
+ const out=[], gs=DATA.games.filter(g=>g.era===era), e=DATA.eras.find(x=>x.id===era)||{};
+ const et=multi?`<span class="tag">${esc(e.name)}</span>`:"";
+ if(cat==="all"){ gs.forEach(g=>out.push(card(g,null,et+`<span class="tag">${esc(g.k)}</span>`))); return out; }
  gs.forEach(g=>{
   const st=stOf(g,cat);
-  if(!st){ if(cat==="sougou") out.push(card(g,null,`<span class="tag">まるごと</span>`)); return; }
+  if(!st){ if(cat==="sougou") out.push(card(g,null,et+`<span class="tag">まるごと</span>`)); return; }
   if(!st.length) return;
   const f=g.file.split("?")[0];
-  out.push(card(g,f+"?cat="+cat,`<span class="tag">${st.length}${/soudan/.test(f)?"章":"ステージ"}</span>`,st.map(x=>esc(x[0])).join("／")));
+  out.push(card(g,f+"?cat="+cat,et+`<span class="tag">${st.length}${/soudan/.test(f)?"章":"ステージ"}</span>`,st.map(x=>esc(x[0])).join("／")));
  });
  return out;
 }
-function countFor(era,cat){ return itemsFor(era,cat).length; }
+function itemsFor(eras,cat){
+ const out=[], sg=SG(), multi=eras.length>1, c=C&&C.info(cat), mixAll=cat==="all"||cat==="sougou";
+ if(sg&&(multi||cat==="sougou")&&canMix(eras,cat)){
+  const names=eras.length===ALLERAS.length?"全部の時代":eras.map(id=>(DATA.eras.find(x=>x.id===id)||{}).name).join("・");
+  out.push(card({...sg,t:names+"の"+(mixAll?"総合テスト":c.name+"テスト"),d:(multi?"えらんだ時代をまぜて、":"")+(mixAll?"分野もまぜて出すよ。":c.name+"の問題だけを出すよ。")},
+   "sougou.html?era="+eras.join(",")+(mixAll?"":"&cat="+cat),`<span class="tag">まぜて出題</span>`));
+ }
+ eras.forEach(id=>out.push(...eraCards(id,cat,multi)));
+ return out;
+}
+function countFor(eras,cat){ return itemsFor(eras,cat).length; }
 function draw(){
- document.getElementById("eraT").innerHTML=ALLERAS.map(e=>`<button type="button" class="tile ${SEL.era===e.id?"on":""}" data-era="${e.id}" style="--c:${e.c}"><span>${esc(e.id==="all"?"全部の時代":e.name)}</span><small>${esc(e.id==="all"?"まぜて出題":e.yr)}</small></button>`).join("");
+ const all=SEL.eras.length===ALLERAS.length;
+ document.getElementById("eraT").innerHTML=ALLERAS.map(e=>`<button type="button" class="tile ${SEL.eras.includes(e.id)?"on":""}" data-era="${e.id}" aria-pressed="${SEL.eras.includes(e.id)}"><span>${esc(e.name)}</span><small>${esc(e.yr)}</small></button>`).join("")+
+  `<button type="button" class="tile ${all?"on":""}" data-era="all" aria-pressed="${all}"><span>全部の時代</span><small>${all?"もう一度おすと解除":"まとめてえらぶ"}</small></button>`;
  const cats=[{id:"all",name:"ぜんぶ",icon:"📚"}].concat(C?C.list:[]);
- if(!SEL.cat||!cats.some(c=>c.id===SEL.cat)) SEL.cat="all";
- document.getElementById("catT").innerHTML=cats.map(c=>{const n=countFor(SEL.era,c.id); return `<button type="button" class="tile ${SEL.cat===c.id?"on":""}" data-cat="${c.id}" ${n?"":"disabled"}><span class="i">${c.icon}</span><span>${esc(c.name)}</span>${n?"":"<small>まだないよ</small>"}</button>`;}).join("");
- if(!countFor(SEL.era,SEL.cat)) SEL.cat="all";
- const e=ALLERAS.find(x=>x.id===SEL.era)||{c:"#1d3557"}, cc=C&&C.info(SEL.cat);
- document.getElementById("list").innerHTML=`<section class="era" style="--c:${cc?cc.c:e.c}"><div class="grid">${itemsFor(SEL.era,SEL.cat).join("")}</div></section>`;
- document.querySelectorAll("#catT .tile").forEach(b=>b.classList.toggle("on",b.dataset.cat===SEL.cat));
+ if(!SEL.cat||!cats.some(c=>c.id===SEL.cat)||!countFor(SEL.eras,SEL.cat)) SEL.cat="all";
+ document.getElementById("catT").innerHTML=cats.map(c=>{const n=countFor(SEL.eras,c.id); return `<button type="button" class="tile ${SEL.cat===c.id?"on":""}" data-cat="${c.id}" ${n?"":"disabled"}><span class="i">${c.icon}</span><span>${esc(c.name)}</span>${n?"":"<small>まだないよ</small>"}</button>`;}).join("");
+ const cc=C&&C.info(SEL.cat);
+ document.getElementById("list").innerHTML=`<section class="era" style="--c:${cc?cc.c:"#1d3557"}"><div class="grid">${itemsFor(SEL.eras,SEL.cat).join("")}</div></section>`;
  try{localStorage.setItem("hub-sel",JSON.stringify(SEL))}catch(x){}
  drawTools();
 }
@@ -198,7 +206,11 @@ function drawTools(){
  const bo=document.getElementById("bmOpen"); if(bo) bo.onclick=()=>{ if(window.HUBKIT) HUBKIT.open("bm"); };
 }
 draw();
-document.getElementById("eraT").addEventListener("click",ev=>{const t=ev.target.closest("[data-era]"); if(!t) return; SEL.era=t.dataset.era; draw();});
+document.getElementById("eraT").addEventListener("click",ev=>{const t=ev.target.closest("[data-era]"); if(!t) return; const id=t.dataset.era;
+ if(id==="all") SEL.eras=SEL.eras.length===ALLERAS.length?[ALLERAS[0].id]:ALLERAS.map(e=>e.id);
+ else if(SEL.eras.includes(id)){ if(SEL.eras.length>1) SEL.eras=SEL.eras.filter(x=>x!==id); }
+ else SEL.eras=ALLERAS.map(e=>e.id).filter(x=>x===id||SEL.eras.includes(x));
+ draw();});
 document.getElementById("catT").addEventListener("click",ev=>{const t=ev.target.closest("[data-cat]"); if(!t||t.disabled) return; SEL.cat=t.dataset.cat; draw(); document.getElementById("list").scrollIntoView({behavior:"smooth",block:"start"});});
 const PLAYERS=["のん","おとな（ためし）"];
 function drawWho(){

@@ -291,7 +291,7 @@ function buildReview(which){
 
 /* ---------- タイトル（範囲をえらぶ） ---------- */
 let PICK={eras:ERAS.map(e=>e[0]),cat:PRM.get("cat")||"",n:8};
-if(PRM.get("era")&&PRM.get("era")!=="all") PICK.eras=[PRM.get("era")];
+if(PRM.get("era")&&PRM.get("era")!=="all"){ const es=PRM.get("era").split(",").filter(x=>ERAS.some(e=>e[0]===x)); if(es.length) PICK.eras=es; }
 async function goTitle(){
   S=null; header();
   if(!POOL){ app.innerHTML=`<div class="card center"><div class="big">⏳</div><p>問題を集めています…</p></div>`; await loadPool(); }
