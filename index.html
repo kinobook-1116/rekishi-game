@@ -114,22 +114,29 @@ header p{margin:0;font-size:17px;opacity:.92}
 
 <main class="band"><div class="wrap">
   <div class="who" id="who"></div>
-  <div id="buddy"></div>
-  <div id="tools" class="tools"></div>
-  <h2 class="sh">🎮 歴史シミュレーション <small>相談役になって、史実どおりに歴史を進めよう</small></h2>
-  <div id="sims" class="grid sims"></div>
+  <section class="view" data-view="home">
   <h2 class="sh">📜 時代をえらぶ <small>いくつでもえらべるよ</small></h2>
   <div id="eraT" class="tiles"></div>
   <h2 class="sh">🧭 分野をえらぶ</h2>
   <div id="catT" class="tiles cats"></div>
   <div id="list"></div>
+  </section>
+  <section class="view" data-view="sim" hidden>
+  <h2 class="sh">🎮 歴史シミュレーション <small>相談役になって、史実どおりに歴史を進めよう</small></h2>
+  <div id="sims" class="grid sims"></div>
+  </section>
+  <section class="view" data-view="buddy" hidden>
+  <h2 class="sh">🐾 相棒</h2>
+  <div id="buddy"></div>
+  </section>
 </div></main>
 
-<section class="band howto"><div class="wrap">
+<section class="band howto view" data-view="home"><div class="wrap">
   <h2>あそびかた</h2>
   <ul>
     <li>時代と分野をえらんで、カードをおすとゲームがはじまるよ。上の「歴史ゲーム館にもどる」でここに帰ってこられるよ。</li>
-    <li>まちがえた問題は「復習する」にたまるよ。答えのあとの☆をおすと、言葉が「覚える言葉」に入るよ。どの画面でも左下の📖で開けるよ。</li>
+    <li>いちばん下のバーで、いつでも ホーム・シミュレーション・復習・ことば（ブックマーク）・相棒 に行けるよ。</li>
+    <li>まちがえた問題は「復習」にたまるよ。答えのあとの☆をおすと、言葉が「ことば」に入るよ。</li>
     <li>一度あそんだゲームには「あそんだ」マークがつくよ。</li>
     <li>こたえは、おうちの人が見られるように記録されます。</li>
     <li>このページをホーム画面に追加しておくと、アプリみたいにすぐ開けるよ。</li>
@@ -205,14 +212,15 @@ function drawSims(){
  const el=document.getElementById("sims"); if(!el) return;
  el.innerHTML=DATA.games.filter(g=>g.era==="sim").sort((a,b)=>(a.o||0)-(b.o||0)).map(g=>card(g,null,`<span class="tag">${esc(g.p||"")}</span><span class="tag">${esc(g.k)}</span>`)).join("");
 }
-function drawTools(){
- let w=0,h=0,b=0;
- try{ if(window.HUBKIT){const L=HUBKIT.lists(); w=L.wrong.length; h=L.hard.length; b=HUBKIT.loadBm().length;} }catch(x){}
- document.getElementById("tools").innerHTML=`<a class="tool" href="sougou.html?mode=review" data-tool="1"><span class="i">🔁</span><span><b>復習する</b><span class="s">まちがえた問題 ${w}問／まちがえやすい問題 ${h}問</span></span></a>
-  <button type="button" class="tool" id="bmOpen"><span class="i">📖</span><span><b>覚える言葉</b><span class="s">ブックマーク ${b}こ。さがして辞書のように使えるよ</span></span></button>`;
- const bo=document.getElementById("bmOpen"); if(bo) bo.onclick=()=>{ if(window.HUBKIT) HUBKIT.open("bm"); };
+function drawTools(){}
+function showView(){
+ const v=(location.hash||"#home").slice(1), ok=["home","sim","buddy"].includes(v)?v:"home";
+ document.querySelectorAll("[data-view]").forEach(el=>el.hidden=el.dataset.view!==ok);
+ if(window.HUBKIT&&HUBKIT.barActive) HUBKIT.barActive(ok);
+ window.scrollTo(0,0);
 }
-draw();
+window.addEventListener("hashchange",showView);
+draw(); showView();
 document.getElementById("eraT").addEventListener("click",ev=>{const t=ev.target.closest("[data-era]"); if(!t) return; const id=t.dataset.era;
  if(id==="all") SEL.eras=SEL.eras.length===ALLERAS.length?[ALLERAS[0].id]:ALLERAS.map(e=>e.id);
  else if(SEL.eras.includes(id)){ if(SEL.eras.length>1) SEL.eras=SEL.eras.filter(x=>x!==id); }

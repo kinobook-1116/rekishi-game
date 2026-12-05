@@ -101,11 +101,19 @@ window.HUBKIT = (function () {
   }
 
   /* ---------- 📖 ボタンと辞書パネル ---------- */
-  var css = ".hk-fab{position:fixed;left:14px;bottom:14px;z-index:9000;width:58px;height:58px;border-radius:50%;border:3px solid #fff;background:#1d3557;color:#fff;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}" +
+  var css = ".hk-bar{position:fixed;left:0;right:0;bottom:0;z-index:9100;display:flex;justify-content:space-around;background:#fffdf7;border-top:2px solid #e6d9bf;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.08)}" +
+    ".hk-bar button{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;border-radius:12px;padding:4px 2px;font:800 12px/1.2 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;color:#6f6151;cursor:pointer}" +
+    ".hk-bar button .i{position:relative;font-size:24px;line-height:28px;height:28px;display:block}" +
+    ".hk-bar button .i.pet img{height:30px;width:auto;margin-top:-2px}" +
+    ".hk-bar button .i b{position:absolute;right:-12px;top:-4px;min-width:18px;height:18px;border-radius:9px;background:#d9a521;color:#2a2118;font:900 11px/18px sans-serif;padding:0 4px}" +
+    ".hk-bar button{white-space:nowrap;min-width:0}.hk-bar .sm{font-size:10px;letter-spacing:-.03em}" +
+    ".hk-bar button.on{color:#1d3557;background:#e8eef5}" +
+    "body.hk-has-bar{padding-bottom:84px}" +
+    ".hk-fab{position:fixed;left:14px;bottom:14px;z-index:9000;width:58px;height:58px;border-radius:50%;border:3px solid #fff;background:#1d3557;color:#fff;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}" +
     ".hk-fab b{position:absolute;right:-6px;top:-6px;min-width:22px;height:22px;border-radius:11px;background:#d9a521;color:#2a2118;font:900 12px/22px sans-serif;padding:0 5px}" +
     ".hk-star{display:block;margin-top:8px;font:800 14px/1.3 'Zen Maru Gothic',sans-serif;padding:7px 12px;border-radius:99px;border:2px solid #d9a521;background:#fffbea;color:#6b4e00;cursor:pointer;text-align:left}" +
     ".hk-star.on{background:#d9a521;color:#2a2118}" +
-    ".hk-over{position:fixed;inset:0;z-index:9500;background:rgba(10,20,35,.45);display:flex;justify-content:flex-start}" +
+    ".hk-over{position:fixed;inset:0;z-index:9600;background:rgba(10,20,35,.45);display:flex;justify-content:flex-start}" +
     ".hk-pan{width:min(440px,100%);height:100%;background:#fffdf7;color:#2a2118;display:flex;flex-direction:column;font:500 15px/1.6 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;box-shadow:4px 0 24px rgba(0,0,0,.3)}" +
     ".hk-pan header{background:#1d3557;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}" +
     ".hk-pan header h2{margin:0;font:800 20px/1.2 'Shippori Mincho B1',serif;flex:1}" +
@@ -122,18 +130,51 @@ window.HUBKIT = (function () {
     ".hk-it .n{color:#4a3f33;font-size:14.5px;margin-top:4px}" +
     ".hk-it .src{color:#8a7c69;font-size:12.5px;margin-top:4px}" +
     ".hk-empty{color:#6f6151;padding:10px 4px}" +
-    "@media (prefers-color-scheme:dark){.hk-pan{background:#1d2c3e;color:#f3ead9}.hk-it{background:#14202e;border-color:#2f425a}.hk-it .n{color:#d8ccb8}.hk-tabs button{background:#14202e;border-color:#2f425a}.hk-tabs button.on{background:#1d2c3e;color:#9fc3ea}.hk-body{border-color:#2f425a}.hk-body input{background:#14202e;color:#f3ead9;border-color:#2f425a}}";
+    "@media (prefers-color-scheme:dark){.hk-bar{background:#1d2c3e;border-color:#2f425a}.hk-bar button{color:#b9ad9a}.hk-bar button.on{color:#9fc3ea;background:#14202e}.hk-pan{background:#1d2c3e;color:#f3ead9}.hk-it{background:#14202e;border-color:#2f425a}.hk-it .n{color:#d8ccb8}.hk-tabs button{background:#14202e;border-color:#2f425a}.hk-tabs button.on{background:#1d2c3e;color:#9fc3ea}.hk-body{border-color:#2f425a}.hk-body input{background:#14202e;color:#f3ead9;border-color:#2f425a}}";
   function addCss() { if (document.getElementById("hk-css")) return; var s = document.createElement("style"); s.id = "hk-css"; s.textContent = css; document.head.appendChild(s); }
-  var fab;
-  function badge() { if (!fab) return; var n = loadBm().length; fab.innerHTML = "📖" + (n ? "<b>" + n + "</b>" : ""); }
+  var bar, bmBtn;
+  function badge() { if (!bmBtn) return; var n = loadBm().length, b = bmBtn.querySelector("b"); if (b) b.textContent = n ? n : ""; b && (b.style.display = n ? "" : "none"); }
+  function petIcon() {
+    try {
+      var s = JSON.parse(ls("hub-buddy:" + player()) || "null");
+      if (s && s.cur && s.pets && s.pets[s.cur]) {
+        var xp = s.pets[s.cur].xp || 0, TH = [0, 100, 300, 700, 1500], lv = 0;
+        for (var i = 0; i < TH.length; i++) if (xp >= TH[i]) lv = i;
+        return '<img src="img/buddy/' + s.cur + '_' + (lv + 1) + '.webp" alt="">';
+      }
+    } catch (e) {}
+    return "🐾";
+  }
+  var IS_HUB = /(^|\/)(index\.html)?$/.test(location.pathname);
+  function go(v) {
+    if (IS_HUB) { if (location.hash !== "#" + v) location.hash = v; else window.dispatchEvent(new HashChangeEvent("hashchange")); }
+    else location.href = "index.html#" + v;
+  }
+  function barActive(v) { if (!bar) return; bar.querySelectorAll("[data-k]").forEach(function (b) { b.classList.toggle("on", b.dataset.k === v); }); }
   function mountFab() {
     addCss();
-    if (fab) return;
-    fab = document.createElement("button");
-    fab.type = "button"; fab.className = "hk-fab"; fab.title = "覚える言葉（ブックマーク）";
-    fab.setAttribute("aria-label", "覚える言葉（ブックマーク）をひらく");
-    fab.onclick = function () { open(); };
-    document.body.appendChild(fab); badge();
+    if (bar) return;
+    bar = document.createElement("nav");
+    bar.className = "hk-bar"; bar.setAttribute("aria-label", "歴史ゲーム館のメニュー");
+    bar.innerHTML =
+      '<button type="button" data-k="home"><span class="i">🏠</span>ホーム</button>' +
+      '<button type="button" data-k="sim"><span class="i">🎮</span><span class="sm">シミュレーション</span></button>' +
+      '<button type="button" data-k="review"><span class="i">🔁</span>復習</button>' +
+      '<button type="button" data-k="bm"><span class="i">📖<b></b></span>ことば</button>' +
+      '<button type="button" data-k="buddy"><span class="i pet">' + petIcon() + '</span>相棒</button>';
+    bar.onclick = function (e) {
+      var b = e.target.closest("[data-k]"); if (!b) return;
+      var k = b.dataset.k;
+      if (k === "bm") { open("bm"); return; }
+      if (k === "review") { location.href = "sougou.html?mode=review"; return; }
+      go(k);
+    };
+    document.body.appendChild(bar);
+    document.body.classList.add("hk-has-bar");
+    bmBtn = bar.querySelector('[data-k="bm"]');
+    badge();
+    if (/sougou\.html/.test(location.pathname) && /mode=review/.test(location.search)) barActive("review");
+    else if (IS_HUB) barActive((location.hash || "#home").slice(1));
   }
   var tab = "bm", query = "";
   function open(t) {
@@ -178,5 +219,5 @@ window.HUBKIT = (function () {
     draw();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountFab); else mountFab();
-  return { onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key };
+  return { onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key, barActive: barActive };
 })();

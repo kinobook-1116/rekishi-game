@@ -41,7 +41,7 @@ window.BUDDY = (function () {
 
   /* ---------- 見た目（CSS） ---------- */
   var css = "" +
-    ".bd-float{position:fixed;right:8px;bottom:8px;width:200px;z-index:9000;pointer-events:none;text-align:center;font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif}" +
+    ".bd-float{position:fixed;right:8px;bottom:78px;width:200px;z-index:9000;pointer-events:none;text-align:center;font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif}" +
     ".bd-float img{width:100%;height:auto;transform-origin:50% 100%;animation:bd-idle 2.4s ease-in-out infinite}" +
     ".bd-float .bd-tag{display:inline-block;margin-top:-4px;background:#1d3557;color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;white-space:nowrap}" +
     ".bd-float .bd-mini{height:6px;border-radius:9px;background:#fff;border:1px solid #e6d9bf;margin:4px 8px 0;overflow:hidden}" +
@@ -144,7 +144,7 @@ window.BUDDY = (function () {
       floatEl.style.top = Math.round(Math.max(90, window.innerHeight * 0.24)) + "px"; floatEl.style.bottom = "auto";
     } else {
       floatEl.classList.add("bd-corner");
-      floatEl.style.left = "auto"; floatEl.style.right = "8px"; floatEl.style.top = "auto"; floatEl.style.bottom = "8px";
+      floatEl.style.left = "auto"; floatEl.style.right = "8px"; floatEl.style.top = "auto"; floatEl.style.bottom = (document.querySelector(".hk-bar") ? 78 : 8) + "px";
     }
   }
   window.addEventListener("resize", place);
