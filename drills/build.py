@@ -105,6 +105,8 @@ def hide(g,d):
     return d
 ERA_LABEL={"genshi":"旧石器〜弥生時代","asuka":"古墳・飛鳥時代","azuchi":"安土・桃山時代","bakumatsu":"幕末","showa1":"昭和（戦前・戦中）","showa2":"昭和（戦後）"}
 CTOPIC={"seiji":"政治","keizai":"社会・経済","bunka":"文化","gaikou":"外交"}
+# 「＿＿時代」のように、決まった後ろの部分は答えの外に出す（読みも分かるものだけ）
+SUFX_KANA=[("時代","じだい"),("文化","ぶんか"),("の乱","のらん"),("の変","のへん"),("の役","のえき"),("の戦い","のたたかい"),("条約","じょうやく"),("戦争","せんそう"),("天皇","てんのう"),("上皇","じょうこう"),("遺跡","いせき"),("古墳","こふん"),("貝塚","かいづか"),("事件","じけん"),("運動","うんどう"),("改革","かいかく"),("一揆","いっき"),("和歌集","わかしゅう"),("物語","ものがたり"),("貿易","ぼうえき"),("文化","ぶんか")]
 def tfq(ws,rnd,cname):
     """正誤問題：「言葉」は、説明。正しい組み合わせ／入れかえた組み合わせ"""
     if len(ws)<5: return []
@@ -200,12 +202,19 @@ for eid,ename,esub in ERAS:
             qtxt=("この説明にあてはまる言葉は？　"+cl[1]) if cl[0]=='desc' else ("（　　　）にあてはまる言葉は？　"+cl[1])
             qs.append({"q":qtxt,"opts":opts,"ans":0,"exp":base(g['w'])+"（"+g['r']+"）："+g['d']})
             kana=[g['r'].replace('・','')]
-            ts.append({"cloze":("＿＿："+cl[1]) if cl[0]=='desc' else cl[1].replace('（　　　）','＿＿'),"ans":[base(g['w'])],"kana":kana,"choices":opts,"exp":base(g['w'])+"（"+g['r']+"）"})
+            w0=base(g['w']); ans=[w0]; kn=list(kana); tail=""
+            for sx,sk in SUFX_KANA:
+                r0=g['r'].replace('・','')
+                if w0.endswith(sx) and len(w0)>len(sx) and r0.endswith(sk):
+                    tail=sx; ans=[w0,w0[:-len(sx)]]; kn=[r0,r0[:-len(sk)]]; break
+            if cl[0]=='desc': cz=cl[1]+"<br>👉 答え：＿＿"+tail
+            else: cz=cl[1].replace('（　　　）','＿＿')
+            ts.append({"cloze":cz,"ans":ans,"kana":kn,"choices":opts,"exp":w0+"（"+g['r']+"）"})
         if len(qs)<3: continue
         rnd.shuffle(qs); rnd.shuffle(ts)
         n1=f"{cname}のことば①（説明→言葉）"; n2=f"{cname}のことば②（書いてみよう）"
         stages.append({"type":"pick","name":n1,"intro":f"{ename}の{cname}の言葉。説明を読んで、あてはまる言葉をえらぼう。","ask":"あてはまる言葉は？","qs":qs[:15]})
-        stages.append({"type":"type","name":n2,"intro":f"{ename}の{cname}の言葉を漢字で書けるかな？ひらがなで読みが合っていたら教えてくれるよ。","q":"＿＿に入る言葉は？","qs":ts[:10]})
+        stages.append({"type":"type","name":n2,"intro":f"{ename}の{cname}の言葉を漢字で書けるかな？ひらがなで読みが合っていたら教えてくれるよ。","q":"説明を読んで、＿＿に入る言葉を書こう","qs":ts[:10]})
         cats+= [[n1,cid],[n2,cid]]
         tq=tfq(ws,rnd,ERA_LABEL.get(eid,ename+"時代")+"の"+CTOPIC.get(cid,cname))
         if len(tq)>=4:
