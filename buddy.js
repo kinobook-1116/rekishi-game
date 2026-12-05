@@ -217,7 +217,9 @@ window.BUDDY = (function () {
       '</div></div>' +
       '<div class="bd-shelfhead">相棒カード　' + nOwned + '／' + ANIMALS.length * 5 + '</div><div class="bd-shelf">' + cards + '</div></div>';
   }
+  var chosen = null;
   function renderChoose(s) {
+    chosen = null;
     var started = (s && s.pets) || {};
     var anyNew = ANIMALS.some(function (A) { return !started[A[0]]; });
     hubEl.innerHTML = '<div class="bd-hub"><div class="bd-choosehead">' + (s && s.cur ? "いっしょにあそぶ相棒をえらんでね" : "いっしょに出世する相棒をえらんでね") + '</div>' +
@@ -227,8 +229,10 @@ window.BUDDY = (function () {
         var sub = pp ? '<small class="bd-optsub">' + esc(pp.name || "") + '・' + RANKS[l] + '<br>経験値 ' + pp.xp + '</small>' : '<small class="bd-optsub">はじめから</small>';
         return '<button type="button" class="bd-opt' + (s && s.cur === A[0] ? " cur" : "") + '" data-a="' + A[0] + '"><img src="' + img(A[0], l) + '" alt=""><span>' + A[1] + '</span>' + sub + '</button>';
       }).join("") + '</div>' +
-      (anyNew ? '<div class="bd-namerow"><label for="bdName">はじめての動物には名前をつけてね</label><input id="bdName" maxlength="10" placeholder="例：もちまる"></div>' : '') +
+      '<div class="bd-namerow" id="bdNameRow" hidden><label for="bdName">名前をつけてね</label><input id="bdName" maxlength="10" placeholder="例：もちまる"></div>' +
       '<p class="bd-err" id="bdErr" role="alert"></p>' +
+      '<p class="bd-picked" id="bdPicked">上から相棒をえらんでね</p>' +
+      '<button type="button" class="bd-btn bd-go" data-act="go" id="bdGo" disabled>これで決定！</button> ' +
       (s && s.cur ? '<button type="button" class="bd-btn bd-ghost" data-act="cancel">やめる</button>' : '') + '</div>';
   }
   function hubClick(e) {
@@ -237,18 +241,30 @@ window.BUDDY = (function () {
     if (b.dataset.act === "new") { s.choosing = true; save(s); renderHub(); return; }
     if (b.dataset.act === "cancel") { delete s.choosing; save(s); renderHub(); return; }
     if (b.dataset.a) {
+      /* えらぶだけ。決定ボタンでセーブ */
+      chosen = b.dataset.a;
+      var isNew = !(s.pets && s.pets[chosen]);
+      hubEl.querySelectorAll(".bd-opt").forEach(function (o) { o.classList.toggle("pick", o.dataset.a === chosen); });
+      var row = document.getElementById("bdNameRow"); if (row) row.hidden = !isNew;
+      var pk = document.getElementById("bdPicked");
+      if (pk) pk.textContent = isNew ? aname(chosen) + "をえらんだよ。名前を入れて「これで決定！」をおしてね" : aname(chosen) + "（" + (s.pets[chosen].name || "") + "）をえらんだよ。「これで決定！」をおしてね";
+      var go = document.getElementById("bdGo"); if (go) go.disabled = false;
+      var er0 = document.getElementById("bdErr"); if (er0) er0.textContent = "";
+      if (isNew) { var inp = document.getElementById("bdName"); if (inp) inp.focus(); }
+      return;
+    }
+    if (b.dataset.act === "go" && chosen) {
       s.pets = s.pets || {};
-      if (s.pets[b.dataset.a]) {
-        var sw = s.cur !== b.dataset.a; s.cur = b.dataset.a; delete s.choosing; save(s); renderHub();
-        if (sw) setTimeout(function () { react("bd-joy", null, "また いっしょだね！"); }, 50);
+      if (s.pets[chosen]) {
+        var sw = s.cur !== chosen; s.cur = chosen; delete s.choosing; save(s); chosen = null; renderHub();
+        setTimeout(function () { react("bd-joy", null, sw ? "また いっしょだね！" : "このまま いっしょにいこう！"); }, 50);
         return;
       }
-      var nm = (document.getElementById("bdName") || {}).value || "";
-      nm = nm.trim();
+      var nm = ((document.getElementById("bdName") || {}).value || "").trim();
       if (!nm) { var er = document.getElementById("bdErr"); if (er) er.textContent = "先に名前を入れてね"; return; }
-      s.pets = s.pets || {}; s.pets[b.dataset.a] = { xp: 0, name: nm.slice(0, 10) }; s.cur = b.dataset.a; delete s.choosing;
-      save(s); renderHub();
-      setTimeout(function () { react("bd-joy", null, "よろしくね！"); }, 50);
+      s.pets[chosen] = { xp: 0, name: nm.slice(0, 10) }; s.cur = chosen; delete s.choosing;
+      save(s); chosen = null; renderHub();
+      setTimeout(function () { react("bd-joy", null, "よろしくね！ セーブしたよ"); }, 50);
     }
   }
   var hubCss = "" +
@@ -270,12 +286,14 @@ window.BUDDY = (function () {
     ".bd-choose{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}" +
     ".bd-opt{font:inherit;font-weight:900;border:2px solid var(--line,#e6d9bf);background:#fff;border-radius:16px;padding:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink,#3b2a1e)}.bd-opt:hover,.bd-opt:focus-visible{border-color:#e3b23c;outline:none}.bd-opt img{height:110px;width:auto}.bd-opt.cur{border-color:#e3b23c;background:#fff8e6}.bd-optsub{font-weight:700;font-size:12px;color:#7a6a58;text-align:center;line-height:1.4}" +
     ".bd-namerow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;font-weight:700}.bd-namerow input{font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border-radius:10px;border:2px solid var(--line,#e6d9bf);width:200px}" +
+    ".bd-opt.pick{border-color:#1d3557;background:#e8eef5;box-shadow:0 0 0 3px #1d3557}.bd-picked{font-weight:700;margin:8px 0 0}.bd-go{font-size:18px;min-width:200px}.bd-go:disabled{opacity:.4;cursor:default}" +
     ".bd-err{color:#d8452f;font-weight:700;font-size:14px;margin:6px 0 0;min-height:1em}";
   function mountHub(el) {
     hubEl = el;
     if (floatEl) { floatEl.remove(); floatEl = null; }
     var s2 = document.createElement("style"); s2.textContent = hubCss; document.head.appendChild(s2);
     el.addEventListener("click", hubClick);
+    el.addEventListener("keydown", function (e) { if (e.target.id === "bdName" && e.key === "Enter" && !e.isComposing) { var g = document.getElementById("bdGo"); if (g && !g.disabled) g.click(); } });
     el.addEventListener("input", function (e) { if (e.target.id === "bdName") { var er = document.getElementById("bdErr"); if (er) er.textContent = ""; } });
     renderHub();
   }
