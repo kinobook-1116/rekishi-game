@@ -162,12 +162,16 @@ window.BUDDY = (function () {
     var qk = [r.game, r.sec, r.q, r.step].join("|");
     s.missed = s.missed || {};
     if (r.ok === "×") { if (r.tryNo === 1) s.missed[qk] = Date.now(); save(s); react("bd-sad"); return; }
-    if (r.tryNo !== 1) { react("bd-joy", null, "とれた！"); return; }
+    /* 「わたしはだれ？」：見たヒントが少ないほど多い（1つ15・2つ13・3つ以上10）。まちがえるとヒントが増えるので、何回目でも数える
+       記述のあとの「4択で再挑戦」は7 */
+    var hm = r.kind === "記述" && /ヒント(\d+)個目まで見た/.exec(r.note || "");
+    var pts = hm ? [15, 13, 10][Math.min(Number(hm[1]), 3) - 1] : (r.step === "4択で再挑戦" ? 7 : 10);
+    if (r.tryNo !== 1 && !hm) { react("bd-joy", null, "とれた！"); return; }
     var d = today();
     if (!s.day || s.day.date !== d) s.day = { date: d, keys: {} };
     var review = s.missed[qk] && (Date.now() - Number(s.missed[qk]) >= 3600000);
     if (s.day.keys[qk] && !review) { react("bd-joy"); save(s); return; }
-    var gain = s.day.keys[qk] ? 0 : 10;
+    var gain = s.day.keys[qk] ? 0 : pts;
     if (review) { gain += 10; delete s.missed[qk]; }
     s.day.keys[qk] = 1;
     var before = plv(p); p.xp += gain; var after = plv(p); p.lv = after;
@@ -200,7 +204,7 @@ window.BUDDY = (function () {
       '<div class="bd-main"><div class="bd-stage"><img class="bd-hubpet" src="' + anim(s.cur, lv, "base") + '" data-base="' + anim(s.cur, lv, "base") + '" alt="' + esc(p.name) + '"></div>' +
       '<div class="bd-info"><div class="bd-rank">' + RANKS[lv] + '</div><div class="bd-name">' + esc(p.name || aname(s.cur)) + '<small>（' + aname(s.cur) + '）</small></div>' +
       '<div class="bd-bar"><i style="width:' + pct + '%"></i></div><div class="bd-next">レベル ' + (lv + 1) + '／5　' + next + '</div>' +
-      '<p class="bd-note">1回目で正解すると経験値+10。まちがえた問題を、1時間以上たってから1回目で正解するとボーナス+10。</p>' +
+      '<p class="bd-note">1回目で正解すると経験値+10。「わたしはだれ？」はヒント1つで当てると+15、2つで+13、3つ以上で+10（4択で再挑戦は+7）。まちがえた問題を、1時間以上たってから1回目で正解するとボーナス+10。</p>' +
       '<button type="button" class="bd-btn bd-ghost" data-act="new">相棒をかえる</button>' +
       '</div></div>' +
       '<div class="bd-shelfhead">相棒カード　' + nOwned + '／' + ANIMALS.length * 5 + '</div><div class="bd-shelf">' + cards + '</div></div>';
