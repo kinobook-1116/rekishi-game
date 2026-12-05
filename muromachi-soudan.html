@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>室町の相談役 ～室町時代～</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf5e9; --paper:#fffdf7; --ink:#2b2622; --sub:#6d6259;
+  --red:#c8463a; --red-l:#fbe4df; --green:#2f8f5b; --green-l:#e1f3e8;
+  --gold:#e3a72f; --navy:#2d4a7a; --line:#e6dccb;
+  --c1:#d9822b; --c2:#3f8f8a; --c3:#5b6fb5; --c4:#3a7ca5; --c5:#7b8a35; --c6:#a0623a; --c7:#8a6d2f; --c8:#c2577a; --c9:#7a4fa3;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"M PLUS 1p",sans-serif; color:var(--ink); background:var(--bg);
+  background-image:radial-gradient(circle at 10% 10%, #fff3d6 0, transparent 40%),radial-gradient(circle at 90% 80%, #fde8dc 0, transparent 45%);
+  min-height:100vh; line-height:1.7; font-size:17px;
+}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;min-height:36px}
+.pill{background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;white-space:nowrap}
+.stars{color:var(--gold)}
+.progress{height:10px;background:#efe5d3;border-radius:99px;overflow:hidden;margin-bottom:16px}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--gold),var(--red));width:0;transition:width .4s}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:0 6px 0 #eadfcb;animation:pop .35s ease}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;font-weight:800}
+h2{font-size:24px;margin:4px 0 8px;font-weight:800}
+h3{font-size:19px;margin:18px 0 8px;font-weight:800}
+.center{text-align:center}
+.big-emoji{font-size:64px;line-height:1.1}
+.lead{color:var(--sub);font-weight:500}
+.btn{display:block;width:100%;border:none;border-radius:16px;padding:15px 18px;font-family:inherit;font-size:18px;font-weight:800;cursor:pointer;margin-top:16px;transition:transform .1s, filter .1s}
+.btn:active{transform:scale(.98)}
+.btn.main{background:var(--red);color:#fff;box-shadow:0 5px 0 #943127}
+.btn.sub{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 #eadfcb}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:16px 0 4px}
+.flow span{background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px 10px;font-weight:700;font-size:14px}
+.flow b{color:var(--red);font-size:18px}
+.chap-band{border-radius:16px;color:#fff;padding:16px 18px;margin:-4px -2px 16px}
+.chap-band .no{font-weight:800;opacity:.9;font-size:15px}
+.chap-band .ttl{font-weight:800;font-size:26px;line-height:1.3}
+.chap-band .yr{font-weight:700;opacity:.95}
+.who{display:flex;align-items:center;gap:12px;margin:12px 0}
+.who .face{font-size:44px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid var(--line);border-radius:50%;flex-shrink:0}
+.who .name{font-weight:800}
+.who .role{font-size:14px;color:var(--sub)}
+.bubble{position:relative;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0 6px;font-weight:500}
+.bubble:before{content:"";position:absolute;top:-10px;left:26px;border:10px solid transparent;border-bottom-color:var(--line);border-top:0}
+.bubble:after{content:"";position:absolute;top:-7px;left:28px;border:8px solid transparent;border-bottom-color:#fff;border-top:0}
+.year{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:1px 10px;font-weight:700;font-size:14px}
+.q{font-weight:800;font-size:19px;margin:16px 0 6px;padding-left:12px;border-left:6px solid var(--red)}
+.choice{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #eadfcb;transition:transform .1s}
+.choice:hover{border-color:#d8c7a8}
+.choice:active{transform:translateY(2px);box-shadow:0 2px 0 #eadfcb}
+.choice .mk{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800}
+.choice.ok{background:var(--green-l);border-color:var(--green)}
+.choice.ok .mk{background:var(--green);color:#fff}
+.choice.ng{background:var(--red-l);border-color:var(--red)}
+.choice.ng .mk{background:var(--red);color:#fff}
+.choice[disabled]{cursor:default}
+.choice.tried{background:#eeeae3;color:#9a9087;border-style:dashed;box-shadow:none;text-decoration:line-through}
+.choice.tried .mk{background:#c9c0b4;color:#fff}
+.choice.tried .small{text-decoration:none;display:block}
+.choice.picked{background:#fff6dc;border-color:var(--gold)}
+.choice.picked .mk{background:var(--gold);color:#fff}
+.adopted{margin-top:14px;background:var(--green-l);border:2px solid var(--green);border-radius:12px;padding:8px 12px;font-weight:700}
+.bubble.why{border-color:var(--navy)}
+.ifbox{margin-top:16px;border-radius:16px;padding:14px 16px;background:#fffbea;border:2px dashed var(--gold);font-weight:500;animation:pop .3s ease}
+.ifbox .head{font-weight:800;font-size:19px;margin-bottom:6px}
+.rewind{background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;margin-bottom:12px;animation:pop .4s ease}
+.result{margin-top:16px;border-radius:16px;padding:14px 16px;animation:pop .3s ease}
+.result.good{background:var(--green-l);border:2px solid var(--green)}
+.result.bad{background:var(--red-l);border:2px solid var(--red)}
+.result .head{font-weight:800;font-size:20px;margin-bottom:4px}
+.result .note{font-weight:500;margin:2px 0 8px;color:#5a3a33}
+.exp{background:#fff;border-radius:12px;padding:10px 12px;font-weight:500}
+.key{display:inline-block;margin-top:8px;background:var(--gold);color:#3b2a05;border-radius:8px;padding:2px 10px;font-weight:800;font-size:15px}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.kw span{background:#fff;border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:700;font-size:15px}
+.scorebig{font-size:52px;font-weight:800;color:var(--red);line-height:1.2}
+.rank{display:inline-block;background:var(--navy);color:#fff;padding:6px 18px;border-radius:999px;font-weight:800;font-size:20px;margin-top:6px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{border:2px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+th{background:#f6ecda;font-weight:800}
+.miss{background:#fff;border:2px solid var(--line);border-left:6px solid var(--red);border-radius:12px;padding:10px 12px;margin-top:10px}
+.miss .ans{font-weight:800;color:var(--green)}
+.miss .t{font-size:14px;color:var(--sub);font-weight:700}
+.kyoka{background:#fff;border:2px dashed var(--c3);border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:700}
+.chap-list{display:grid;gap:8px;margin-top:14px}
+.chap-list div{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700}
+.chap-btn{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #eadfcb;text-align:left}
+.chap-btn:active{transform:translateY(2px)}
+.inbox{margin-top:12px}
+.inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink)}
+.inbox input:focus{outline:none;border-color:var(--red)}
+.hintbox{margin-top:10px;background:#fff6dc;border:2px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:700}
+.tag{display:inline-block;font-size:13px;background:var(--navy);color:#fff;border-radius:999px;padding:1px 8px;vertical-align:middle;margin-left:4px}
+.chap-list i{font-style:normal;width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.small{font-size:14px;color:var(--sub)}
+@media (max-width:480px){h1{font-size:25px}.chap-band .ttl{font-size:22px}body{font-size:16px}}
+</style>
+</head>
+<body><a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none;letter-spacing:.02em">← 歴史ゲーム館にもどる</a><script>/* ===== 歴史ゲーム館：記録係（Apps Script版） ===== */
+window.HUB = (function () {
+  var GAME = "muromachi-soudan", TITLE = "室町の相談役 ～室町時代～";
+  var sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  var seq = 0, tries = {}, queue = [], timer = null, sending = false;
+  function ls(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
+  }
+  var player = ls("hub-player") || "（未設定）";
+  function strip(s) {
+    if (s === undefined || s === null) return "";
+    var d = document.createElement("div"); d.innerHTML = String(s);
+    return (d.textContent || "").replace(/\s+/g, " ").trim().slice(0, 400);
+  }
+  function pending() { try { return JSON.parse(ls("hub-pending") || "[]") || []; } catch (e) { return []; } }
+  function savePending(list) { ls("hub-pending", JSON.stringify(list.slice(-500))); }
+  var EXEC = "https://script.google.com/macros/s/AKfycbyks_E5wRd5zxkS967ygYV9CU4fRIAf-Byg20015pfdCqbZtVbaC4eMUg7vy1ENN0HW/exec";
+  function send() {
+    timer = null;
+    if (sending) { timer = setTimeout(send, 1500); return; }
+    var batch = pending().slice(0, 80);
+    if (!batch.length) return;
+    if (!window.fetch) return;
+    sending = true;
+    fetch(EXEC, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ rows: batch }) })
+      .then(function () {
+        var ids = {}; batch.forEach(function (r) { ids[r.id] = 1; });
+        var rest = pending().filter(function (r) { return !ids[r.id]; });
+        savePending(rest); sending = false;
+        if (rest.length) timer = setTimeout(send, 500);
+      })
+      .catch(function () { sending = false; });
+  }
+  function push(row) {
+    var list = pending(); list.push(row); savePending(list);
+    if (!timer) timer = setTimeout(send, 1200);
+  }
+  function base(ev) {
+    seq++;
+    return { id: sid + "-" + seq, ts: new Date().toISOString(), sid: sid, player: player, game: GAME, title: TITLE, ev: ev };
+  }
+  function log(o) {
+    o = o || {};
+    var key = strip(o.sec) + "|" + strip(o.q) + "|" + (o.step || "");
+    tries[key] = (tries[key] || 0) + 1;
+    var r = base("回答");
+    r.sec = strip(o.sec); r.q = strip(o.q); r.step = o.step || "";
+    r.tryNo = tries[key]; r.ans = strip(o.ans);
+    r.ok = o.ok === true ? "○" : o.ok === false ? "×" : "";
+    r.correct = strip(o.correct); r.kind = o.kind || ""; r.note = strip(o.note);
+    r.mode = o.mode || "";
+    push(r);
+    try { if (window.BUDDY) BUDDY.onAnswer(r); } catch (e) {}
+  }
+  function mark(ev, o) {
+    o = o || {};
+    var r = base(ev);
+    r.sec = strip(o.sec); r.q = strip(o.q); r.ans = strip(o.ans); r.note = strip(o.note);
+    push(r);
+  }
+  window.addEventListener("pagehide", send);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") send(); });
+  setTimeout(function () { mark("開始"); send(); }, 300);
+  return { log: log, mark: mark, flush: send };
+})();
+</script><script src="buddy.js"></script>
+<div class="wrap">
+  <div class="top" id="top"></div>
+  <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
+  <div id="app"></div>
+</div>
+
+<script>
+/* 室町編データ。C=選択肢 [文, then, note]（thenなし＝正解）、W=なぜ [文, back, note]（backなし＝正解） */
+function SC(o){
+  const ch=o.c.map(a=>a.length===1?{t:a[0],ok:true}:{t:a[0],then:a[1],note:a[2]});
+  const wy=o.w.map(a=>a.length===1?{t:a[0],ok:true}:{t:a[0],back:a[1],note:a[2]});
+  const s={year:o.y,text:o.t,q:o.q||"どう助言する？",choices:ch,why:{q:o.wq,choices:wy},exp:o.e,key:o.k};
+  if(o.who) s.who={face:o.who[0],name:o.who[1]};
+  return s;
+}
+const CHAPTERS = [
+ {no:"第1章",title:"建武の新政と南北朝",years:"1333〜1392年",color:"var(--c9)",
+  leader:{face:"👑",name:"後醍醐天皇",role:"鎌倉幕府をたおし、天皇中心の政治をめざす"},
+  intro:"あなたは時をかける『相談役』。1333年、鎌倉幕府がたおれた。これからは天皇の世…のはずが、武士たちの不満がふくらんでいく。天皇と将軍、二つの朝廷の時代へ！",
+  keywords:["建武の新政（1334年・後醍醐天皇）","二条河原落書","足利尊氏が兵をあげる（1335年）","南朝（吉野）と北朝（京都）","南北朝時代（1336〜92年）","義満が南北朝を統一（1392年）"],
+  scenes:[
+   SC({y:"1334年",t:"幕府はたおれた。これからは武士ではなく、わたしがみずから政治を行いたい。まずは何から始めるべきかのう？",
+    c:[["年号を改めて、天皇中心の新しい政治を始める"],
+       ["足利尊氏を将軍にして、新しい幕府を開かせる","尊氏が将軍に！…しかし、史実の後醍醐天皇は幕府をつくらせなかった。","後醍醐天皇は、みずから政治を行おうとした。尊氏が将軍になるのは1338年、天皇と争ったあと。"],
+       ["北条氏をもう一度よびもどして、政治をまかせる","北条氏が復活…。しかし、史実では北条氏は幕府とともにほろんだ。","後醍醐天皇は、天皇中心の政治をめざした。"]],
+    wq:"後醍醐天皇「うむ。では、新しい年号は何とするか？」",
+    w:[["建武"],
+       ["応仁","後醍醐天皇「それは130年以上あとの、大きな戦乱の年号じゃ」","1334年の年号は建武。だから『建武の新政』。"],
+       ["正長","後醍醐天皇「それは最初の土一揆がおきた年号じゃ」","1334年の年号は建武。"]],
+    e:"1334年、後醍醐天皇は年号を建武と改め、みずから政治を始めた（建武の新政）。",k:"建武の新政（1334年）"}),
+   SC({y:"1334年",who:["📜","京都の町の人"],t:"京都の二条河原に、政治をからかう張り紙（落書）が出ておるぞ！何と書いてあると思う？",
+    c:[["夜討ちや強盗、にせの天皇の命令がはやっている"],
+       ["天皇の政治のおかげで、都は平和で豊かになった","…ほめる張り紙？しかし、史実の落書は正反対だった。","落書は世の中の混乱をからかうものだった。"],
+       ["元がまた攻めてくるので、海岸を守れ","元寇の話？それは50年以上前のこと。","落書は建武の新政のころの都の混乱をからかったもの。"]],
+    wq:"町の人「『主人をたおして成り上がる者も多い』とも書いてあったぞ。こういう世の中を、何という？」",
+    w:[["下剋上"],
+       ["一所懸命","町の人「それは、命がけで領地を守る武士の心がまえじゃ」","下の者が上の者をたおす＝下剋上。"],
+       ["御恩と奉公","町の人「それは将軍と御家人の主従関係じゃ」","下の者が上の者をたおす＝下剋上。"]],
+    e:"1334年8月、京都の二条河原に『二条河原落書』がはり出され、建武の新政のころの都の混乱を風刺した。下剋上の世相をなげく内容は、新政の行く末を予告していた。",k:"二条河原落書"}),
+   SC({y:"1335年",who:["🏹","足利尊氏"],t:"幕府をたおすために命がけで戦ったのに、ほうびは公家ばかり…。武士たちが、わしに何とかしてくれと言うてくる。どうしたものか？",
+    c:[["兵をあげ、武士の味方として京都をめざす"],
+       ["天皇にしたがい、武士たちにはがまんさせる","尊氏はがまんを続けた…。しかし、史実の尊氏はちがう道をえらんだ。","尊氏は1335年に兵をあげ、翌年京都を占領した。"],
+       ["武士をやめて、出家する","尊氏はお寺へ…。しかし、史実の尊氏は武士たちのために立ち上がった。","尊氏は1335年に兵をあげた。"]],
+    wq:"尊氏「うむ。では、なぜ武士たちはそれほど不満なのじゃ？」",
+    w:[["倒幕のほうび（恩賞）が公家中心だったから"],
+       ["天皇が年貢を倍にしたから","尊氏「年貢の話ではないぞ」","不満のもとは、恩賞が公家中心だったこと。"],
+       ["天皇が武士をすべてやめさせたから","尊氏「そこまではしておらん」","不満のもとは、恩賞が公家中心だったこと。"]],
+    e:"倒幕の恩賞が公家中心となり、武士の不満が高まった。足利尊氏は1335年に兵をあげ、翌年京都を占領。建武の新政は約2年でくずれた。",k:"建武の新政がくずれる（約2年）"}),
+   SC({y:"1336年",t:"尊氏に京都を追われてしまった…。しかし、わたしはまだあきらめぬ。どこへ移って政治を続けるべきか？",
+    c:[["吉野（奈良県）の山へ移る"],
+       ["鎌倉へ移る","鎌倉へ…。しかし、史実の後醍醐天皇は別の場所へ。","後醍醐天皇は吉野（奈良県）に移った。"],
+       ["博多へ移り、元に助けを求める","博多へ…。しかし、史実ではそうしていない。","後醍醐天皇は吉野（奈良県）に移った。"]],
+    wq:"後醍醐天皇「ところで、京都の尊氏はどうしておる？」",
+    w:[["京都で別の天皇を立てた"],
+       ["自分が天皇になった","後醍醐天皇「武士が天皇になれるはずがなかろう」","尊氏は京都で別の天皇を立てた（北朝）。"],
+       ["京都を焼きはらって鎌倉へ帰った","後醍醐天皇「京都にとどまっておるぞ」","尊氏は京都で別の天皇を立てた（北朝）。"]],
+    e:"後醍醐天皇は吉野（奈良県）に移って政治を続け（南朝）、足利尊氏は京都に別の天皇を立てた（北朝）。2つの朝廷が対立する南北朝時代（1336〜92年）が始まった。",k:"南朝（吉野）と北朝（京都）"}),
+   SC({y:"1392年",who:["🏯","3代将軍・足利義満"],t:"南朝の勢いは、すっかりおとろえておる。この長い争いを、どう終わらせるべきかのう？",
+    c:[["南朝と北朝を、1つにまとめる"],
+       ["北朝をやめて、南朝の天皇だけにする","北朝がなくなった！…しかし、史実の義満は逆の立場。","幕府は北朝の側。義満は南朝と北朝を1つに統一した。"],
+       ["争いはこのまま続けさせる","争いがさらに続く…。しかし、史実の義満は争いを終わらせた。","1392年、義満が南北朝を統一した。"]],
+    wq:"義満「では、南北朝の争いはおよそ何年続いたことになる？」",
+    w:[["約60年（1336〜92年）"],
+       ["約10年","義満「もっと長かったぞ」","1336年から1392年まで、約60年。"],
+       ["約200年","義満「そんなには続いておらん」","1336年から1392年まで、約60年。"]],
+    e:"南朝の勢いがおとろえ、1392年、3代将軍足利義満が南朝と北朝を1つに統一した。",k:"南北朝の統一（1392年・義満）"})
+  ]},
+
+ {no:"第2章",title:"室町幕府のしくみ",years:"1338年〜",color:"var(--c3)",
+  leader:{face:"🏹",name:"足利尊氏",role:"征夷大将軍に任じられた"},
+  intro:"1338年、足利尊氏は征夷大将軍になった。新しい幕府のしくみをどうつくる？鎌倉幕府とくらべながら相談にのろう。",
+  keywords:["征夷大将軍・足利尊氏（1338年）","京都の室町・花の御所（義満）","管領（執権のかわり）","政所・問注所・侍所","鎌倉府・鎌倉公方・関東管領","守護大名"],
+  scenes:[
+   SC({y:"1338年",t:"征夷大将軍に任じられたぞ。さて、幕府はどこに開くべきか？",
+    c:[["京都"],
+       ["鎌倉","鎌倉に幕府を…。しかし、史実の尊氏は別の場所をえらんだ。","尊氏は京都に幕府を開いた。鎌倉には、関東を治める鎌倉府をおいた。"],
+       ["吉野","吉野は後醍醐天皇（南朝）がいる場所…！","尊氏は京都に幕府を開いた。"]],
+    wq:"尊氏「のちにこの幕府は『室町幕府』とよばれる。なぜじゃと思う？」",
+    w:[["3代義満が、京都の室町に『花の御所』を建てて政治をしたから"],
+       ["尊氏の名字が室町だったから","尊氏「わしは足利じゃぞ」","室町は京都の地名。義満がそこに花の御所を建てた。"],
+       ["室町という天皇の時代だったから","尊氏「そのような天皇はおらんぞ」","室町は京都の地名。"]],
+    e:"1338年、征夷大将軍に任じられた足利尊氏は京都に幕府を開いた。3代将軍足利義満は『花の御所』とよばれる屋敷を京都の室町に建て、そこで政治を行った。",k:"室町幕府・花の御所"}),
+   SC({y:"1300年代",t:"政治のしくみは鎌倉幕府にならおうと思う。ただ、将軍を助ける『執権』のかわりの役をおきたい。何という役にする？",
+    c:[["管領"],
+       ["老中","老中が登場…。しかし、それは江戸幕府の役職。","室町幕府で将軍を補佐したのは管領。"],
+       ["摂政","摂政が登場…。しかし、それは朝廷の役職。","室町幕府で将軍を補佐したのは管領。"]],
+    wq:"尊氏「では、管領や幕府の重要な役職には、どんな者をつけるのがよいかのう？」",
+    w:[["有力な守護大名"],
+       ["朝廷の公家","尊氏「公家ばかりでは、武士がまた不満をもつぞ」","有力な守護大名が幕府の重要な役職についた。"],
+       ["将軍の家来ではない、農民の代表","尊氏「それはむずかしかろう」","有力な守護大名が幕府の重要な役職についた。"]],
+    e:"室町幕府のしくみは鎌倉幕府にならったが、執権にかわって管領をおき、有力な守護大名が幕府の重要な役職に任じられた。",k:"管領"}),
+   SC({y:"1300年代",who:["💰","幕府の役人"],t:"幕府のお金の出し入れ（財政）は、どの役所にまかせましょうか？",
+    c:[["政所"],
+       ["侍所","侍所に…。しかし、侍所は別の仕事の役所。","侍所は軍事・警察。財政は政所。"],
+       ["問注所","問注所に…。しかし、問注所は別の仕事の役所。","問注所は記録の保管・裁判。財政は政所。"]],
+    wq:"役人「では、軍事や警察の仕事は、どの役所にしましょう？」",
+    w:[["侍所"],
+       ["政所","役人「政所はお金の係ですぞ」","軍事・警察＝侍所。"],
+       ["問注所","役人「問注所は記録と裁判の係ですぞ」","軍事・警察＝侍所。"]],
+    e:"中央には、政所（幕府の財政）、問注所（記録の保管・裁判）、侍所（軍事・警察）がおかれた。",k:"政所・問注所・侍所"}),
+   SC({y:"1300年代",t:"幕府は京都においた。しかし、武士の多い関東も大切じゃ。関東はどうやって治めようか？",
+    c:[["鎌倉府をおき、関東8か国と甲斐・伊豆を治めさせる"],
+       ["関東は北条氏にまかせる","北条氏が関東に復活…。しかし、史実ではそうしていない。","関東には鎌倉府をおいた。"],
+       ["関東には何もおかず、京都から命令するだけにする","関東が手うすに…。しかし、史実の幕府は関東のための役所をおいた。","関東には鎌倉府をおいた。"]],
+    wq:"尊氏「鎌倉府の長官を鎌倉公方とよぶ。では、その鎌倉公方を補佐する役は？」",
+    w:[["関東管領"],
+       ["六波羅探題","尊氏「それは鎌倉幕府が京都においた役じゃ」","鎌倉公方を補佐したのは関東管領。"],
+       ["京都所司代","尊氏「それはずっとあとの江戸幕府の役じゃ」","鎌倉公方を補佐したのは関東管領。"]],
+    e:"地方には、鎌倉府（長官が鎌倉公方）をおいて関東8か国と甲斐・伊豆を治めさせ、関東管領がそれを補佐した。各国には守護、その下に地頭がおかれた。",k:"鎌倉府・鎌倉公方・関東管領"}),
+   SC({y:"1300年代",who:["⚔️","ある国の守護"],t:"南北朝の争いが続き、わしら守護の力が強くなってきた。この機会に、国の中でどうふるまおうか？",
+    c:[["荘園をうばいとり、国の地頭や武士を家来にする"],
+       ["荘園をすべて天皇に返す","荘園を返した…。しかし、史実の守護はむしろ逆。","守護は荘園をうばい、地頭や武士を家来にした。"],
+       ["守護をやめて、商人になる","商売を始めた…。しかし、史実の守護は力をのばした。","守護は荘園をうばい、地頭や武士を家来にした。"]],
+    wq:"守護「こうして国を自分の領地のように支配するわしらは、何とよばれるようになった？」",
+    w:[["守護大名"],
+       ["戦国大名","守護「それは、もっとあとの時代の大名じゃ」","まずは守護大名。下剋上で戦国大名へ。"],
+       ["御家人","守護「それは鎌倉時代の、将軍の家来のことじゃ」","国を自分の領地のように支配する守護＝守護大名。"]],
+    e:"各地の守護は荘園をうばいとり、国内の地頭や武士を家来とした。こうしてそれぞれの国を自分の領地のように支配する守護大名となっていった。",k:"守護大名"})
+  ]},
+
+ {no:"第3章",title:"海をこえる船",years:"1342〜1457年",color:"var(--c4)",
+  leader:{face:"🏯",name:"3代将軍・足利義満",role:"幕府の力をもっとも強くした将軍"},
+  intro:"日本の外の海では、海賊『倭寇』があばれていた。中国では明という新しい国が生まれる。義満は海の向こうとどうつきあう？琉球や蝦夷地のようすも見てみよう。",
+  keywords:["天竜寺船（1342年）","倭寇（前期・後期）","明（1368年に元をたおす）","日明（勘合）貿易（1404年〜）","輸出：銅・刀・いおう／輸入：銅銭・絹織物・生糸","琉球王国（1429年・尚巴志）","コシャマインの戦い（1457年）"],
+  scenes:[
+   SC({y:"1342年",who:["🏹","足利尊氏"],t:"なくなった後醍醐天皇のめい福を祈る寺（天竜寺）を建てたい。しかし、お金が足りぬ。どうする？",
+    c:[["元に貿易船を送り、そのもうけで建てる"],
+       ["年貢を3倍にして集める","農民たちが苦しむ…。しかし、史実の尊氏は別の方法をとった。","尊氏は元に天竜寺船を送った。"],
+       ["寺を建てるのはあきらめる","寺はできなかった…。しかし、史実では天竜寺はちゃんと建てられた。","尊氏は貿易のもうけで天竜寺を建てた。"]],
+    wq:"尊氏「実は鎌倉幕府も、1325年に同じように船を送っておる。その船の名は？」",
+    w:[["建長寺船"],
+       ["遣唐使船","尊氏「それは奈良・平安時代の船じゃ」","鎌倉幕府は建長寺船を送った。尊氏はそれにならった。"],
+       ["朱印船","尊氏「それは江戸時代のはじめの船じゃ」","鎌倉幕府は建長寺船を送った。"]],
+    e:"日本と元の間に正式な国交はなかったが、私貿易はさかんだった。鎌倉幕府は1325年に建長寺船を、足利尊氏はこれにならって1342年に天竜寺船を派遣した。",k:"天竜寺船（1342年）"}),
+   SC({y:"1370年ごろ",who:["🧧","明の使者"],t:"日本の海賊（倭寇）が、中国や朝鮮の沿岸をあらしまわっておる！1368年に元をたおして建国したわが明は、日本に取りしまりを求めたい。",
+    c:[["倭寇を禁じ、取りしまる"],
+       ["倭寇は日本と関係ないので見のがす","…明はおこってしまった。史実の義満はちがう道をえらんだ。","義満は倭寇を禁じ、明と正式な貿易を始めた。"],
+       ["明と戦って、倭寇を守る","明と戦争に…！しかし、史実ではそうなっていない。","義満は倭寇を禁じた。"]],
+    wq:"明の使者「倭寇の根拠地は、日本のどのあたりに多いのか？」",
+    w:[["対馬・壱岐・肥前松浦地方（九州北部）"],
+       ["蝦夷地・十三湊","使者「そんな北ではないはずじゃ」","根拠地は対馬・壱岐・肥前松浦地方。九州や瀬戸内海の沿岸の人々が多かった。"],
+       ["京都・堺","使者「海賊が都にいるのか？」","根拠地は対馬・壱岐・肥前松浦地方。"]],
+    e:"南北朝のころから、九州や瀬戸内海沿岸の人々の中に、海賊となって中国・朝鮮の沿岸をあらす者があらわれ、倭寇とよばれた。1368年に元をたおした明は、日本に倭寇の取りしまりを求めた。",k:"倭寇"}),
+   SC({y:"1404年",t:"明と正式な貿易を始めることにした。しかし、倭寇の船とまちがえられてはこまる。どう区別させる？",
+    c:[["勘合という合い札を持たせる"],
+       ["船を全部まっ赤にぬる","赤い船が出発…。しかし、海賊もまねできてしまう。","明から交付された勘合（合い札）で区別した。"],
+       ["将軍が自分で船に乗っていく","将軍が海へ…！しかし、史実ではそうしていない。","明から交付された勘合（合い札）を持参した。"]],
+    wq:"義満「そもそも、わしが明と貿易をする一番の目的は何じゃと思う？」",
+    w:[["貿易の利益を、幕府の財源にするため"],
+       ["明の皇帝になりたかったから","義満「さすがにそれは考えておらん」","利益を幕府の財源にした。"],
+       ["日本の銅銭を明で使ってもらうため","義満「逆じゃ。銅銭は明から買うのじゃ」","利益を幕府の財源にした。銅銭は輸入品。"]],
+    e:"義満は倭寇を禁じ、明と正式な貿易を始め、その利益を幕府の財源とした。貿易船は勘合という合い札を使い、倭寇と区別した。1404年に第1回の遣明船が送られ、1547年まで17回派遣された。",k:"日明（勘合）貿易（1404年〜）"}),
+   SC({y:"1400年代",who:["🧑‍💼","博多の商人"],t:"遣明船に積む荷物を用意しております。日本から明へ持っていく品は、何がよいでしょう？",
+    c:[["銅・刀・いおう"],
+       ["銅銭・絹織物・生糸","…それは明から買ってくる品ですぞ！","輸出は銅・刀・いおう。銅銭・絹織物・生糸は輸入品。"],
+       ["生糸・茶","…それは幕末の輸出品！","室町の輸出は銅・刀・いおう。生糸はこの時代は輸入品。"]],
+    wq:"商人「明から買ってきた銅銭（明銭）は、日本でどう使われたでしょう？」",
+    w:[["市などの取り引きで、お金として使われた"],
+       ["溶かしてお寺の鐘にした","商人「せっかくのお金をとかしたりはしませんぞ」","明銭（洪武銭・永楽銭など）は取り引きに使われた。"],
+       ["使われず、将軍の蔵にしまわれた","商人「しまっておくだけでは、もったいない」","明銭は取り引きに使われた。"]],
+    e:"日本からの輸出品は銅・刀・いおうなど、明からの輸入品は銅銭・絹織物・生糸などだった。輸入した明銭（洪武銭・永楽銭）は国内の取り引きで使われた。",k:"輸出：銅・刀・いおう／輸入：銅銭・絹織物・生糸"}),
+   SC({y:"1429年",who:["🌺","尚巴志"],t:"いくつもの勢力に分かれていた沖縄をまとめ、王国をつくった。この国をどうやって豊かにしようか？",
+    c:[["首里を都とし、明や日本と国交を結んで海外貿易をさかんにする"],
+       ["外国との行き来をやめ、島の中だけでくらす","島にこもった…。しかし、史実の琉球は海で栄えた。","琉球王国は海外貿易で栄えた。"],
+       ["日本の将軍に国をさし出す","国をさし出した…。しかし、史実ではそうしていない。","琉球王国は明や日本と国交を結んで貿易を行った。"]],
+    wq:"尚巴志「各国の特産品が集まる、重要な交易の港はどこじゃ？」",
+    w:[["那覇"],
+       ["博多","尚巴志「博多は九州の港じゃな」","琉球の交易の中心は那覇。"],
+       ["十三湊","尚巴志「それはずっと北の、津軽の港じゃ」","琉球の交易の中心は那覇。"]],
+    e:"1429年、尚巴志が琉球王国を建国し、首里を都として明や日本と国交を結び、海外貿易をさかんに行った。那覇には各国の特産品がもたらされ、琉球王国は繁栄した。",k:"琉球王国（1429年・尚巴志）"}),
+   SC({y:"1457年",who:["🐻","蝦夷地のアイヌの人"],t:"和人（本州から来た人）が勢力を広げてきた。交易はするが、いつもわしらに不利な条件ばかりだ…。",
+    c:[["コシャマインを中心に、戦いをおこす"],
+       ["交易をやめて、樺太へ引っこす","…しかし、史実のアイヌの人々は立ち上がった。","1457年、コシャマインの戦いがおこった。"],
+       ["幕府に手紙を書き、助けを待つ","…しかし、史実ではそうしていない。","1457年、コシャマインの戦いがおこった。"]],
+    wq:"アイヌの人「この戦いは、どうなったと思う？」",
+    w:[["しずめられてしまった（鎮圧された）"],
+       ["アイヌ側が勝ち、和人は蝦夷地から出ていった","アイヌの人「…そうなればよかったのだが」","この蜂起は鎮圧されてしまった。"],
+       ["幕府が仲直りさせ、交易の条件が公平になった","アイヌの人「…そうはならなかった」","この蜂起は鎮圧されてしまった。"]],
+    e:"当時、北海道は蝦夷ケ島とよばれ、14世紀には畿内と津軽を結ぶ日本海交易がさかんになって、サケ・コンブなどが京都に運ばれた（津軽の十三湊が拠点）。和人はアイヌの人々と交易したが、アイヌに不利な条件で進められた。1457年、コシャマインの戦いがおこったが、鎮圧された。",k:"コシャマインの戦い（1457年）"})
+  ]},
+
+ {no:"第4章",title:"立ち上がる民衆",years:"1300〜1500年ごろ",color:"var(--c5)",
+  leader:{face:"👴",name:"村の長老",role:"村のまとめ役"},
+  intro:"室町時代、農業や商工業が発達し、村や町の人々は自分たちで団結するようになった。農民・商人たちの相談にのろう！",
+  keywords:["二毛作が関東へ・牛馬耕・水車","寄合・村掟・惣（惣村）","土一揆・徳政一揆","正長の土一揆（1428年）","山城の国一揆（1485年・8年間）","加賀の一向一揆（1488年・約100年）","座・土倉・馬借・問屋・定期市","堺・博多（港町）／門前町"],
+  scenes:[
+   SC({y:"1300年代",t:"同じ田畑で、米をつくったあとにもう一つ作物をつくれたら、村はもっと豊かになるのじゃが…。",
+    c:[["米のあとに麦をつくる二毛作を、関東まで広める"],
+       ["田んぼを全部池にして、魚をとる","魚はとれたが、米がなくなった…。","鎌倉時代に始まった二毛作が、関東まで広まった。"],
+       ["米を年に3回つくる","…日本の気候では、むずかしい。","米のあとに麦をつくる二毛作が広まった。"]],
+    wq:"長老「ほかに、どんなくふうが広まったかのう？」",
+    w:[["牛馬で耕し、水車で田に水を引く"],
+       ["備中ぐわと千歯こきを使う","長老「それは江戸時代の農具じゃ」","室町時代は、牛馬による耕作と水車によるかんがい。"],
+       ["肥料を使わず、自然にまかせる","長老「それでは作物は育たんぞ」","牛馬による耕作と水車によるかんがいが広まった。"]],
+    e:"鎌倉時代に始まった二毛作が関東まで広まり、牛馬による耕作、水車を利用したかんがいが行われた。作物の種類もふえ、麻や綿の栽培も始まった。",k:"二毛作・牛馬耕・水車"}),
+   SC({y:"1400年ごろ",t:"用水の分け方や、山の木の切り方…。村には決めなければならないことがたくさんある。どうやって決めようか？",
+    c:[["神社や寺で寄合を開いて相談し、村掟を決める"],
+       ["何でも守護に決めてもらう","守護まかせ…。しかし、史実の農民は自分たちで決めた。","農民たちは寄合を開いて相談し、村掟を決めた。"],
+       ["くじで決める","…それでは、みんなが納得しない。","農民たちは寄合を開いて相談し、村掟を決めた。"]],
+    wq:"長老「こうして農民たちが自分たちでつくった、自治的な村を何という？」",
+    w:[["惣（惣村）"],
+       ["五人組","長老「それは江戸時代のしくみじゃ」","自治的な村＝惣（惣村）。"],
+       ["座","長老「座は、商工業者の組合じゃ」","自治的な村＝惣（惣村）。"]],
+    e:"村の有力者を中心にまとまった農民たちは、神社や寺で寄合という集会を開き、村の重要な問題を相談したり、村掟を決めて結びつきを強めた。このような自治的な村を惣（惣村）という。",k:"寄合・村掟・惣"}),
+   SC({y:"1428年",who:["👨‍🌾","近江の農民"],t:"土倉や酒屋に借りたお金が返せん…。高い利子で、くらしはもう限界じゃ。どうする？",
+    c:[["団結して土倉や酒屋をおそい、借金の取り消しを求める"],
+       ["あきらめて、村をすてる","村をすてた…。しかし、史実の農民たちは団結して立ち上がった。","1428年、正長の土一揆がおこった。"],
+       ["もっと高い利子で、別の店から借りる","借金がふくらんだ…。","1428年、農民たちは土一揆をおこした。"]],
+    wq:"農民「借金の取り消し（徳政）を求める一揆を、何という？」",
+    w:[["徳政一揆"],
+       ["一向一揆","農民「それは浄土真宗の信者の一揆じゃ」","借金の取り消し＝徳政一揆。"],
+       ["国一揆","農民「それは国人が農民をひきいる一揆じゃ」","借金の取り消し＝徳政一揆。"]],
+    e:"団結した農民は、高利貸を行っていた土倉などをおそう土一揆をおこした。その中には、借金の取り消しを求める徳政一揆もあった。1428年の正長の土一揆が日本で最初の一揆といわれる。",k:"正長の土一揆（1428年）"}),
+   SC({y:"1485年",who:["🗡️","山城の国人"],t:"応仁の乱が終わっても、守護の畠山氏は家の中で争いをやめぬ。山城の国は荒れるばかり。農村に住む武士として、どうするべきか？",
+    c:[["農民をひきいて畠山氏の軍を追い出し、自分たちで国を治める"],
+       ["畠山氏の争いに加わり、片方を勝たせる","争いはますますはげしく…。","国人は農民をひきいて、守護大名に反抗した（山城の国一揆）。"],
+       ["国をはなれ、ほかの国へうつる","国をはなれた…。しかし、史実の国人は国に残って立ち上がった。","1485年、山城の国一揆がおこった。"]],
+    wq:"国人「わしらの自治は、何年間続いたと思う？」",
+    w:[["8年間"],
+       ["約100年間","国人「それは加賀の一向一揆のほうじゃ」","山城の国一揆の自治は8年間。"],
+       ["1年間","国人「もう少し長かったぞ」","山城の国一揆の自治は8年間。"]],
+    e:"国人（農村に住む武士）が農民をひきいて守護大名に反抗したものを国一揆という。1485年の山城（京都府）の国一揆が有名で、8年間にわたって自治を行った。",k:"山城の国一揆（1485年）"}),
+   SC({y:"1488年",who:["🙏","加賀の門徒"],t:"わしらは浄土真宗（一向宗）を信じる者。守護の富樫氏のきびしい支配に、もうがまんならん。どうする？",
+    c:[["信者が団結して一揆をおこし、守護をたおす"],
+       ["信仰をすてて、守護にしたがう","…しかし、史実の門徒たちは信仰を支えに団結した。","1488年、加賀の一向一揆がおこった。"],
+       ["京都の将軍に、守護をかえてくれとたのむ","将軍は動いてくれなかった…。","門徒たちは自分たちで一揆をおこした。"]],
+    wq:"門徒「わしらの国の自治は、およそ何年続いたと思う？」",
+    w:[["約100年間"],
+       ["8年間","門徒「それは山城の国一揆じゃ」","加賀の一向一揆は約100年間の自治。1580年に織田信長が屈服させた。"],
+       ["約300年間","門徒「そこまでは続かなかった」","1580年に織田信長が屈服させるまで、約100年間。"]],
+    e:"一向一揆とは浄土真宗（一向宗）の信者たちがおこしたもの。1488年の加賀（石川県）の一向一揆が有名で、守護をたおし、1580年に織田信長が屈服させるまで約100年間にわたって自治を行った。",k:"加賀の一向一揆（1488年）"}),
+   SC({y:"1400年代",who:["🧑‍🔧","京都の油売り"],t:"商売をしていると、ほかの者に勝手に同じ商売をされたり、関所で通行料をとられたりしてこまる。どうしたものか？",
+    c:[["同業者で座という組合をつくり、営業の安全をはかる"],
+       ["株仲間をつくって、幕府に税をおさめる","株仲間…？それは江戸時代のしくみ。","室町時代の商工業者の組合は座。"],
+       ["商売をやめて農民になる","…しかし、史実の商工業者は力をのばしていった。","商工業者は座をつくった。"]],
+    wq:"油売り「ところで、お金を貸す金融業者として力をもったのは？」",
+    w:[["土倉（質屋）・酒屋"],
+       ["馬借","油売り「馬借は、馬で荷物を運ぶ運送業者じゃ」","高利貸＝土倉（質屋）・酒屋。"],
+       ["問屋","油売り「問屋は、運送や倉庫の仕事じゃ」","高利貸＝土倉（質屋）・酒屋。"]],
+    e:"手工業の発達で各地に特産物がつくられ、定期市の回数も月3回から6回にふえ、明銭が使われた。運送業者として問屋や馬借、高利貸として土倉（質屋）・酒屋があらわれた。商工業者たちは座とよばれる同業者の組合をつくった。",k:"座・土倉・馬借・問屋"}),
+   SC({y:"1550年ごろ",who:["⚓","港町の大商人"],t:"わが町では、36人の有力な商人が相談して町の政治を行っておる。勘合貿易や南蛮貿易の基地として栄える、この港町はどこじゃ？",
+    c:[["堺（大阪府）"],
+       ["長野（長野県）","長野は善光寺の門前町。港町ではない。","36人の会合衆で町を治めたのは堺。"],
+       ["宇治山田（三重県）","宇治山田は伊勢神宮の門前町。","36人の会合衆で町を治めたのは堺。"]],
+    wq:"大商人「では、長野や宇治山田のように、大きな寺や神社のまわりにできた町を何という？」",
+    w:[["門前町"],
+       ["城下町","大商人「城下町は、城のまわりの町じゃ」","寺社のまわり＝門前町。"],
+       ["宿場町","大商人「宿場町は、街道の宿の町じゃ」","寺社のまわり＝門前町。"]],
+    e:"港町のほか、大きな神社や寺には門前町ができ、有力者が寄合を開いて町の自治を行ったところもある。港町では堺（大阪府）・博多（福岡県）、門前町では信濃善光寺の長野、伊勢神宮の宇治山田などが有名。",k:"堺・博多・門前町"})
+  ]},
+
+ {no:"第5章",title:"応仁の乱と戦国時代",years:"1467〜1573年",color:"var(--c6)",
+  leader:{face:"🎐",name:"8代将軍・足利義政",role:"守護大名をおさえきれなくなった将軍"},
+  intro:"8代将軍義政のころ、守護大名の勢いが強くなり、将軍もおさえきれなくなった。そして京都で大きな戦乱が始まる…。下剋上の戦国時代へ！",
+  keywords:["応仁の乱（1467年〜11年間）","東軍（細川氏）・西軍（山名氏）","下剋上","戦国大名","分国法（今川仮名目録・塵芥集）","喧嘩両成敗","城下町"],
+  scenes:[
+   SC({y:"1467年",q:"このあと、どうなった？",t:"わたしのあとつぎをめぐる争いに、有力な守護大名の細川氏と山名氏の対立が結びついてしまった…。",
+    c:[["東軍（細川氏）と西軍（山名氏）に分かれ、11年間の戦乱に"],
+       ["義政が両方をしかり、すぐに平和になった","…そうなればよかったのだが、史実はちがう。","将軍はおさえられず、応仁の乱が11年間続いた。"],
+       ["明の軍が来て、争いを止めた","…明の軍は来ていない。","応仁の乱は11年間続いた。"]],
+    wq:"義政「戦いの中心となった場所はどこじゃ？」",
+    w:[["京都"],
+       ["鎌倉","義政「鎌倉ではないぞ」","戦いは京都を中心に続き、全国に広がった。"],
+       ["吉野","義政「吉野ではないぞ」","戦いは京都を中心に続き、全国に広がった。"]],
+    e:"守護大名の細川氏と山名氏の対立に義政のあとつぎ争いが結びつき、1467年から11年間、応仁の乱がおこった。東軍（細川氏中心）と西軍（山名氏中心）に分かれて京都を中心に戦い、戦乱は全国に広がった。一方で都の文化が地方へ伝えられた。",k:"応仁の乱（1467年）"}),
+   SC({y:"1490年ごろ",who:["🥷","守護大名の家来"],t:"主人の守護大名は京都で戦ってばかり。国を実際に守っておるのは、このわしじゃ…。どうする？",
+    c:[["実力で主人をたおし、自分が国を治める"],
+       ["主人に一生忠実に仕える","…しかし、この時代はそうではない者が多かった。","実力で主人をたおす者があらわれた。"],
+       ["幕府に、自分を守護にしてくれとたのむ","…幕府にはもう、そんな力はない。","実力で守護大名をたおして戦国大名となった。"]],
+    wq:"家来「このように、下の者が実力で上の者をたおすことを何という？」",
+    w:[["下剋上"],
+       ["公武合体","家来「それは幕末のことばじゃ」","下の者が上の者をたおす＝下剋上。"],
+       ["一所懸命","家来「それは領地を命がけで守ることじゃ」","下の者が上の者をたおす＝下剋上。"]],
+    e:"守護大名の家来が実力で守護大名をたおして戦国大名となった（下剋上）。戦国大名は領国を広げるため、周りの戦国大名とはげしく争った。",k:"下剋上・戦国大名"}),
+   SC({y:"1526年",who:["🏯","戦国大名・今川氏"],t:"家来や農民をしっかりまとめて、強い国をつくりたい。何をすればよいかのう？",
+    c:[["分国法というきびしい法律をつくる"],
+       ["法律はつくらず、そのときの気分で決める","…それでは家来も農民もついてこない。","戦国大名は分国法をつくって家来や農民を支配した。"],
+       ["武家諸法度を出す","…それは江戸幕府の法律。","戦国大名は分国法をつくった。"]],
+    wq:"今川氏「家来どうしのけんかは、どうさばくのがよいと思う？」",
+    w:[["けんかをした者を、両方とも処罰する"],
+       ["勝ったほうをほめる","今川氏「それでは、けんかがふえるばかりじゃ」","喧嘩両成敗。争いは大名の裁判にまかせさせた。"],
+       ["けんかは自由にさせる","今川氏「それでは国がまとまらん」","喧嘩両成敗。争いは大名の裁判にまかせさせた。"]],
+    e:"戦国大名は分国法とよばれるきびしい法律をつくって、家来や農民を支配した。今川氏の『今川仮名目録』は喧嘩両成敗を定めたことで有名。伊達氏の『塵芥集』は171もの条文をもつ。",k:"分国法・喧嘩両成敗"}),
+   SC({y:"1550年ごろ",who:["🏯","ある戦国大名"],t:"領地を豊かにし、武力も強めたい。新しい城はどこに築こうか？",
+    c:[["交通の便のよい平地に城を築き、城下町をつくる"],
+       ["人が来られない山おくに城を築き、町はつくらない","…それでは商人も集まらず、国は豊かにならない。","交通の便のよい平地に城を築き、城下町をつくった。"],
+       ["城は築かず、京都の屋敷でくらす","…それでは自分の国を守れない。","戦国大名は平地に城を築き、城下町をつくった。"]],
+    wq:"大名「領地を豊かにするために、ほかに力を入れたことは？」",
+    w:[["産業をさかんにする"],
+       ["年貢を全部なくす","大名「それでは武力を強められんぞ」","産業をさかんにして領地を豊かにした。"],
+       ["外国人をすべて追い出す","大名「それは豊かになることとは関係ないぞ」","産業をさかんにして領地を豊かにした。"]],
+    e:"戦国大名は産業をさかんにして領地を豊かにし、武力を強めることに力を入れ、交通の便のよい平地に城を築いて城下町をつくった。",k:"城下町"}),
+   SC({y:"1560年ごろ",who:["🗺️","戦国の地図係"],t:"戦国大名には、守護大名から戦国大名になった者と、国人から戦国大名になった者がおる。国人から成り上がった大名はどれじゃ？",
+    c:[["毛利氏・伊達氏・長宗我部氏"],
+       ["今川氏・武田氏・島津氏","…それは守護大名から戦国大名になった家。","国人から＝毛利・伊達・浅井・長宗我部・竜造寺。"],
+       ["山名氏・大友氏・佐竹氏","…それは守護大名から戦国大名になった家。","国人から＝毛利・伊達・浅井・長宗我部・竜造寺。"]],
+    wq:"地図係「戦国時代は、何年から何年までとされる？」",
+    w:[["1467年〜1573年"],
+       ["1338年〜1392年","地図係「それは室町幕府の成立から南北朝の統一までじゃ」","戦国時代＝応仁の乱（1467年）から1573年まで。"],
+       ["1573年〜1603年","地図係「それは安土桃山時代じゃ」","戦国時代＝応仁の乱（1467年）から1573年まで。"]],
+    e:"守護大名から戦国大名になった者には今川・武田・島津・大友・山名・佐竹など、国人から戦国大名になった者には伊達・浅井・毛利・長宗我部・竜造寺がいる。戦国時代は1467年から1573年まで。",k:"戦国時代（1467〜1573年）"})
+  ]},
+
+ {no:"第6章",title:"室町の文化",years:"北山文化・東山文化",color:"var(--c8)",
+  leader:{face:"🏯",name:"3代将軍・足利義満",role:"北山文化を栄えさせた"},
+  intro:"室町時代の文化は、公家の文化と武士の文化がとけあい、禅宗の影響を受けて発達した。義満の北山文化と、義政の東山文化。2人の将軍の相談にのろう！",
+  keywords:["北山文化（義満）","金閣（寝殿造と禅宗様）","能楽（観阿弥・世阿弥）・狂言","東山文化（義政）","銀閣・書院造","水墨画（雪舟）","枯山水（竜安寺の石庭）","お伽草子・連歌"],
+  scenes:[
+   SC({y:"1397年",t:"京都の北山に別荘を建てたい。どんな建物にしようかのう？",
+    c:[["寝殿造と禅宗様をあわせた、金ぱくの金閣"],
+       ["書院造と禅寺風の、銀閣","銀閣…？それは80年ほどあとの義政の建物。","義満が建てたのは金閣（鹿苑寺）。"],
+       ["石垣と天守閣のある城","天守閣…？それは戦国時代の終わりから。","義満が建てたのは金閣。"]],
+    wq:"義満「わしのころに栄えた文化を、何とよぶ？」",
+    w:[["北山文化"],
+       ["東山文化","義満「それは義政のころの文化じゃ」","義満＝北山文化、義政＝東山文化。"],
+       ["元禄文化","義満「それは江戸時代の文化じゃ」","義満のころは北山文化。"]],
+    e:"室町文化は、公家の文化と武士の文化がとけあい、禅宗の影響を受けて発達した。足利義満は寝殿造と禅寺風（禅宗様）の金閣（鹿苑寺）を建て、このころの文化を北山文化という。",k:"北山文化・金閣"}),
+   SC({y:"1374年",t:"観阿弥・世阿弥という親子の芸がすばらしい。この2人を保護しようと思う。2人が完成させた芸能は何じゃ？",
+    c:[["能楽"],
+       ["歌舞伎","歌舞伎…？それは江戸時代のはじめに始まる芸能。","観阿弥・世阿弥が完成させたのは能楽。"],
+       ["人形浄瑠璃","人形浄瑠璃…？それは江戸時代に栄えた芸能。","観阿弥・世阿弥が完成させたのは能楽。"]],
+    wq:"義満「能の合い間には、人々を笑わせるこっけいな劇も演じられる。それを何という？」",
+    w:[["狂言"],
+       ["連歌","義満「連歌は、何人かで和歌をよみつなぐものじゃ」","こっけいな劇＝狂言。"],
+       ["落書","義満「落書は、政治をからかう張り紙じゃ」","こっけいな劇＝狂言。"]],
+    e:"観阿弥・世阿弥の父子が能楽を完成させた。また、能楽の合い間にこっけいな劇である狂言が演じられた。",k:"能楽（観阿弥・世阿弥）・狂言"}),
+   SC({y:"1482年ごろ",who:["🎐","8代将軍・足利義政"],t:"応仁の乱で世の中はすっかり荒れてしまった…。わたしは京都の東山に、静かな山荘を建てたい。どんな建物にしようか？",
+    c:[["書院造と禅寺風をあわせた銀閣"],
+       ["寝殿造と禅宗様の金閣","金閣…？それは祖父の義満が建てたもの。","義政が建てたのは銀閣（慈照寺）。"],
+       ["和様の五重塔","五重塔…？それは興福寺など寺の塔。","義政が建てたのは銀閣（慈照寺）。"]],
+    wq:"義政「書院造は、今の日本の何のもとになったと思う？」",
+    w:[["住まい（和室）"],
+       ["お城","義政「城ではないぞ」","書院造（たたみ・障子・違いだな）は、今の和室のもと。"],
+       ["神社","義政「神社ではないぞ」","書院造は、今の日本の住まい（和室）のもと。"]],
+    e:"足利義政は書院造と禅寺風の銀閣（慈照寺）を建てた。書院造は、たたみがしきつめられ、障子や違いだななどがあり、今日の日本の住まいのもとになっている。このころの文化を東山文化という。",k:"東山文化・銀閣・書院造"}),
+   SC({y:"1400年代後半",who:["🖌️","画僧・雪舟"],t:"わたしは中国（明）にわたって絵を学んできた。墨のこい・うすいだけで山や川をえがく絵を、日本で大成させたい。この絵を何という？",
+    c:[["水墨画"],
+       ["浮世絵","浮世絵…？それは江戸時代の版画。","雪舟が大成させたのは水墨画。"],
+       ["大和絵の絵巻物","絵巻物…？それは平安・鎌倉時代にさかんだった。","雪舟が大成させたのは水墨画。"]],
+    wq:"雪舟「わたしの代表作はどれだと思う？」",
+    w:[["秋冬山水図"],
+       ["寒山拾得図","雪舟「それは周文という画僧の作品じゃ（北山文化）」","雪舟の代表作は秋冬山水図。"],
+       ["見返り美人図","雪舟「それは江戸時代の菱川師宣の作品じゃ」","雪舟の代表作は秋冬山水図。"]],
+    e:"水墨画は、中国に渡った雪舟が大成させた。代表作は『秋冬山水図』（国宝）。",k:"水墨画・雪舟"}),
+   SC({y:"1400年代後半",who:["📖","町の物語好き"],t:"『一寸法師』や『浦島太郎』など、絵の入った楽しい物語が人気じゃ。こういう物語を何という？",
+    c:[["お伽草子"],
+       ["浮世草子","浮世草子…？それは江戸時代、井原西鶴の小説。","絵入りの物語＝お伽草子。"],
+       ["枕草子","枕草子…？それは平安時代の清少納言の随筆。","絵入りの物語＝お伽草子。"]],
+    wq:"物語好き「和歌の上の句と下の句を分けて、何人かでよみつなぐ遊びもはやっておる。それは？」",
+    w:[["連歌"],
+       ["狂言","物語好き「狂言は、こっけいな劇じゃ」","何人かでよみつなぐ＝連歌。"],
+       ["俳句","物語好き「俳句は江戸時代に広まったものじゃ」","何人かでよみつなぐ＝連歌。"]],
+    e:"『一寸法師』『浦島太郎』など絵入りの物語であるお伽草子が人々に喜ばれた。また、和歌の上の句と下の句を分けて、いく人かの人がよむ連歌が和歌にかわってさかんになった。竜安寺の石庭のような枯山水の庭園も、このころの文化。",k:"お伽草子・連歌"})
+  ]}
+];
+
+const RANKS = [
+  {min:95, name:"室町の名相談役", face:"🏯", msg:"ほぼ完ぺき！この時代はもう得意分野と言っていいね。"},
+  {min:80, name:"管領", face:"🎖️", msg:"かなりの実力！まちがえたところだけ復習すれば完成だ。"},
+  {min:60, name:"守護大名", face:"📜", msg:"いい調子。まぎらわしい組み合わせをもう一度チェックしよう。"},
+  {min:0,  name:"相談役見習い", face:"🌱", msg:"ここから伸びる！下の復習リストとまとめ表を見て、もう一回挑戦しよう。"}
+];
+
+const app = document.getElementById("app");
+const topEl = document.getElementById("top");
+const pbar = document.getElementById("pbar");
+const pfill = document.getElementById("pfill");
+const TOTAL = CHAPTERS.reduce((a,c)=>a+c.scenes.length,0);
+const MARKS = ["ア","イ","ウ","エ"];
+let state;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toTop(){window.scrollTo({top:0,behavior:"smooth"});}
+
+function renderTop(){
+  if(state.review){topEl.innerHTML=`<span class="pill">🔁 復習モード</span><span class="pill">${ri+1} / ${retryList.length}</span>`;pbar.style.display="block";pfill.style.width=(ri/retryList.length*100)+"%";return;}
+  if(state.mode==="title"){topEl.innerHTML="";pbar.style.display="none";return;}
+  const c = CHAPTERS[state.ci];
+  const label = state.mode==="final" ? "結果発表" : c.no+"　"+c.title;
+  topEl.innerHTML = `<span class="pill" style="border-color:${c?c.color:'var(--line)'}">${label}</span><span class="pill"><span class="stars">★</span> ${state.score} / ${state.total}</span>`;
+  pbar.style.display="block";
+  const planned = state.plan.reduce((a,i)=>a+CHAPTERS[i].scenes.length*2,0);
+  pfill.style.width = (state.total/planned*100)+"%";
+}
+
+function titleScreen(){
+  state = {mode:"title", review:false, tried:[]};
+  renderTop();
+  app.innerHTML = `
+  <div class="card center">
+    <div class="big-emoji">⛩️</div>
+    <h1>室町の相談役<br><span style="font-size:.7em">～室町時代～</span></h1>
+    <p class="lead">あなたは時をかける『相談役』。<br>天皇や将軍、守護大名や村の人々の相談にのって、ピンチを救う助言をしよう。<br><b>史実どおり</b>の助言ができたら <span class="stars">★</span> ゲット！</p>
+    <div class="flow">
+      <span>建武の新政</span><b>▶</b><span>南北朝</span><b>▶</b><span>室町幕府</span><b>▶</b><span>勘合貿易</span><b>▶</b><span>一揆</span><b>▶</b><span>応仁の乱</span><b>▶</b><span>戦国時代</span><b>▶</b><span>北山・東山文化</span>
+    </div>
+    <button class="btn main" onclick="startGame(CHAPTERS.map((c,i)=>i))">最初から通しでプレイ（全${TOTAL}場面）</button>
+    <h3 style="text-align:left">📚 章をえらんでプレイ</h3>
+    <div class="chap-list">
+      ${CHAPTERS.map((c,i)=>`<button class="chap-btn" onclick="startGame([${i}])"><i style="background:${c.color}"></i><span>${c.no}　${c.title}</span><span class="small" style="margin-left:auto">${c.scenes.length}場面 ▶</span></button>`).join("")}
+    </div>
+    <p class="small" style="margin-top:14px">✍️マークの問題は、自分で答えを<b>打ちこむ</b>よ（ひらがなだと「漢字で書いてみよう」と教えてくれる）。まちがえたら4択で再チャレンジ。選ぶ問題でまちがえると…しばらく『もしもの歴史』が進んでから失敗！時をまきもどしてこたえなおそう。★は1回目で当てたときだけ（1場面で最大★2つ）。</p>
+  </div>`;
+}
+
+function startGame(plan){
+  state = {mode:"chap", review:false, tried:[], plan, pi:0, ci:plan[0], si:0, score:0, total:0, missed:[], answered:false, chapScore:{}};
+  chapterIntro();
+}
+
+function chapterIntro(){
+  state.mode="chap"; state.si=0; state.chapStart=state.score;
+  const c = CHAPTERS[state.ci];
+  renderTop();
+  app.innerHTML = `
+  <div class="card">
+    <div class="chap-band" style="background:${c.color}">
+      <div class="no">${c.no}</div>
+      <div class="ttl">${c.title}</div>
+      <div class="yr">${c.years}</div>
+    </div>
+    <div class="who"><div class="face">${c.leader.face}</div><div><div class="name">${c.leader.name}</div><div class="role">${c.leader.role}</div></div></div>
+    <p style="font-weight:500">${c.intro}</p>
+    <button class="btn main" onclick="scene()">はじめる（${c.scenes.length}場面）</button>
+  </div>`;
+  toTop();
+}
+
+
+
+function cur(){
+  if(state.review){const r=retryList[ri];return {c:CHAPTERS[r.ci], s:CHAPTERS[r.ci].scenes[r.si], ci:r.ci, si:r.si};}
+  return {c:CHAPTERS[state.ci], s:CHAPTERS[state.ci].scenes[state.si], ci:state.ci, si:state.si};
+}
+function whoOf(c,s){ return s.who || {face:c.leader.face, name:c.leader.name}; }
+function stepList(s, step){ return step===1 ? s.choices : s.why.choices; }
+function stepInput(s, step){ return step===1 ? s.in1 : s.why.input; }
+function SCQ(step){ const x=cur(); const s=x.s; const t=String(s.text||"").replace(/<[^>]+>/g,"").replace(/\s+/g," "); return "[場面"+(x.si+1)+"] "+(s.year||"")+"「"+t.slice(0,45)+(t.length>45?"…":"")+"」"+(step===1?s.q:s.why.q); }
+function stripName(q){ return q.replace(/^[^「]*「([\s\S]*)」$/,"$1"); }
+
+function choicesHTML(list, order, tried, handler){
+  return order.map((idx,k)=>{const t=tried.includes(idx);
+    return `<button class="choice${t?" tried":""}" data-idx="${idx}" ${t?"disabled":""} onclick="${handler}(${idx})"><span class="mk">${t?"✕":MARKS[k]}</span><span>${list[idx].t}${t?'<span class="small">（失敗した答え）</span>':""}</span></button>`}).join("");
+}
+function inputHTML(){
+  return `<div class="inbox">
+    <input id="ansIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここに答えを入力" onkeydown="if(event.key==='Enter'&&!event.isComposing){submitInput()}">
+    <button class="btn main" style="margin-top:10px" onclick="submitInput()">こたえる ✍️</button>
+    <button class="btn sub" style="margin-top:8px;font-size:15px;padding:10px" onclick="giveUp()">わからない…（4択にする）</button>
+    <div id="hint"></div>
+  </div>`;
+}
+
+function sceneHTML(){
+  const {c,s} = cur();
+  const w = whoOf(c,s);
+  const sub = state.review ? `${c.no} ${c.title}` : `場面 ${state.si+1} / ${c.scenes.length}`;
+  const step = state.step;
+  const tried = step===1 ? state.tried1 : state.tried2;
+  const list = stepList(s, step), order = step===1 ? state.order1 : state.order2;
+  const useInput = stepInput(s, step) && !state.fb[step];
+  const rewound = tried.length ? `<div class="rewind">⏪ 時をまきもどした！ もう一度、こたえなおそう</div>` : "";
+  const fbNote = state.fb[step] && !tried.length ? `<div class="rewind" style="background:var(--gold);color:#3b2a05">🔁 4択で再チャレンジ！</div>` : "";
+  const body = useInput ? inputHTML() : `<div>${choicesHTML(list, order, tried, step===1?"pick":"pickWhy")}</div>`;
+  let top;
+  if(step===1){
+    top = `<div class="q">${s.q}${useInput?' <span class="tag">✍️ 書いてこたえる</span>':''}</div>`;
+  }else{
+    const okc = s.choices.find(x=>x.ok);
+    top = `<div class="adopted">✅ あなたのこたえ「${okc.t}」が採用された！</div>
+      <div class="who" style="margin-top:12px"><div class="face">${w.face}</div><div class="name">${w.name}</div></div>
+      <div class="bubble why">${stripName(s.why.q)}</div>
+      <div class="q">${useInput?'書いてこたえよう <span class="tag">✍️</span>':'こたえて、説明しよう'}</div>`;
+  }
+  return `
+  <div class="card">
+    ${rewound}${fbNote}
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="year">${s.year}</span><span class="small">${sub}</span></div>
+    <div class="who"><div class="face">${w.face}</div><div class="name">${w.name}</div></div>
+    <div class="bubble">${s.text}</div>
+    ${top}
+    ${body}
+    <div id="res"></div>
+  </div>`;
+}
+
+function render(){ app.innerHTML = sceneHTML(); renderTop(); toTop(); }
+
+function scene(){
+  state.mode="scene"; state.answered=false; state.step=1; state.tried1=[]; state.tried2=[];
+  state.fb={1:false,2:false}; state.tallied={1:false,2:false};
+  const {s} = cur();
+  state.order1 = shuffle(s.choices.map((x,i)=>i));
+  state.order2 = shuffle(s.why.choices.map((x,i)=>i));
+  render();
+}
+function rewind(){ state.answered=false; render(); }
+
+function showRes(html){
+  const r = document.getElementById("res");
+  r.innerHTML = html;
+  setTimeout(()=>r.scrollIntoView({behavior:"smooth",block:"start"}),80);
+}
+function lockChoices(idx, cls){
+  document.querySelectorAll(".choice").forEach(b=>{ b.disabled=true; if(+b.dataset.idx===idx) b.classList.add(cls); });
+}
+function tally(ok, step, wrong, note){
+  if(state.tallied[step]) return;
+  state.tallied[step]=true;
+  const {ci,si} = cur();
+  if(state.review){ if(ok) rScore++; return; }
+  state.total++;
+  if(ok) state.score++;
+  else state.missed.push({ci, si, step, wrong, note:note||""});
+}
+
+/* 書いてこたえる */
+function norm(t){
+  return (t||"").normalize("NFKC").replace(/[\s　「」『』()（）・、。,.!！?？]/g,"").replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60));
+}
+function submitInput(){
+  if(state.answered) return;
+  const el = document.getElementById("ansIn"); if(!el) return;
+  const v = el.value; const nv = norm(v);
+  if(!nv){ document.getElementById("hint").innerHTML='<div class="hintbox">答えを入力してね</div>'; return; }
+  const {s} = cur(); const step=state.step; const inp = stepInput(s, step);
+  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(step), step:step===1?"判断":"理由", ans:v, ok:inp.ans.some(a=>norm(a)===nv), correct:inp.ans[0], kind:"記述", mode:state.review?"復習":"本番", note:(!inp.ans.some(a=>norm(a)===nv)&&inp.kana.some(k=>norm(k)===nv))?"読みは合っている（漢字で書けず）":""});
+  if(inp.ans.some(a=>norm(a)===nv)){
+    state.answered=true; el.disabled=true;
+    tally(true, step, v);
+    if(step===1){
+      showRes(`<div class="result good"><div class="head">⭐ 正解！「${inp.ans[0]}」</div><div>…でも、まだ終わりじゃない。つぎの質問が来るぞ！</div></div>
+        <button class="btn main" onclick="toWhy()">つぎへ ▶</button>`);
+    } else finishScene(true, `⭐ 正解！「${inp.ans[0]}」`);
+    renderTop();
+    return;
+  }
+  if(inp.kana.some(k=>norm(k)===nv)){
+    document.getElementById("hint").innerHTML='<div class="hintbox">👀 読みはOK！こんどは<b>漢字</b>で書いてみよう</div>';
+    return;
+  }
+  wrongInput(v);
+}
+function giveUp(){ if(state.answered) return; const {c,s}=cur(); HUB.log({sec:c.no+" "+c.title, q:SCQ(state.step), step:state.step===1?"判断":"理由", ans:"（わからない）", ok:false, correct:(stepInput(s,state.step)||{ans:[""]}).ans[0], kind:"記述", mode:state.review?"復習":"本番"}); wrongInput(""); }
+function wrongInput(v){
+  state.answered=true;
+  const {s}=cur(); const step=state.step;
+  tally(false, step, v?v:"（わからない）", "");
+  state.fb[step]=true;
+  renderTop();
+  showRes(`<div class="result bad"><div class="head">${v?`💦 「${v}」はちがうみたい…`:"🤔 だいじょうぶ、ここから思い出そう"}</div><div>4つの中から選んで、再チャレンジ！</div></div>
+    <button class="btn main" onclick="rewind()">🔁 4択で再チャレンジ</button>`);
+}
+
+/* 1段目：選ぶ */
+function pick(idx){
+  if(state.answered) return; state.answered=true;
+  const {s} = cur();
+  const ch = s.choices[idx];
+  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(1), step:"判断", ans:ch.t, ok:!!ch.ok, correct:(s.choices.find(x=>x.ok)||{}).t, kind:"選択", mode:state.review?"復習":"本番"});
+  const first = !state.tallied[1];
+  tally(!!ch.ok, 1, ch.t, ch.note);
+  if(ch.ok){
+    lockChoices(idx,"ok");
+    const head = first ? "⭐ 名助言！" : "✅ こんどは正解！<span class='small'>（★は1回目で当てたときだけ）</span>";
+    showRes(`<div class="result good"><div class="head">${head}</div><div>…でも、まだ終わりじゃない。つぎの質問が来るぞ！</div></div>
+      <button class="btn main" onclick="toWhy()">つぎへ ▶</button>`);
+    renderTop();
+  }else{
+    lockChoices(idx,"picked");
+    renderTop();
+    showRes(`<div class="ifbox"><div class="head">📜 あなたのこたえが採用された…</div><div>${ch.then}</div></div>
+      <button class="btn main" onclick="reveal(${idx})">それで…どうなった？ ▶</button>`);
+  }
+}
+function reveal(idx){
+  const {s} = cur();
+  const ch = s.choices[idx];
+  state.tried1.push(idx);
+  showRes(`<div class="result bad"><div class="head">💥 失敗！歴史はそうは進まなかった…</div>
+      ${ch.note?`<div class="note">${ch.note}</div>`:""}
+      <div class="small">※さっきの話は『もしも』の世界。本当の歴史ではないよ。</div></div>
+      <button class="btn main" onclick="rewind()">⏪ 時をまきもどして、こたえなおす</button>`);
+}
+function toWhy(){ state.step=2; state.answered=false; render(); }
+
+/* 2段目 */
+function pickWhy(idx){
+  if(state.answered) return; state.answered=true;
+  const {s} = cur();
+  const ch = s.why.choices[idx];
+  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(2), step:"理由", ans:ch.t, ok:!!ch.ok, correct:(s.why.choices.find(x=>x.ok)||{}).t, kind:"選択", mode:state.review?"復習":"本番"});
+  const first = !state.tallied[2];
+  tally(!!ch.ok, 2, ch.t, ch.note);
+  renderTop();
+  if(ch.ok){
+    lockChoices(idx,"ok");
+    finishScene(first, first ? "⭐ 見事！" : "✅ こんどは納得してもらえた！");
+  }else{
+    lockChoices(idx,"ng");
+    state.tried2.push(idx);
+    showRes(`<div class="result bad"><div class="head">🤔 ${ch.back}</div>
+      ${ch.note?`<div class="note">${ch.note}</div>`:""}</div>
+      <button class="btn main" onclick="rewind()">⏪ こたえなおす</button>`);
+  }
+}
+function finishScene(first, head){
+  const {c,s} = cur();
+  const isLast = state.review ? ri===retryList.length-1 : state.si===c.scenes.length-1;
+  const next = state.review ? (isLast?"retryEnd()":"ri++;scene()") : (isLast?"chapterEnd()":"nextScene()");
+  const label = state.review ? (isLast?"復習の結果へ":"次へ ▶") : (isLast?"この章のまとめへ":"次の場面へ ▶");
+  showRes(`<div class="result good"><div class="head">${head}</div><div class="exp">${s.exp}</div><span class="key">🔑 ${s.key}</span></div>
+    <button class="btn main" onclick="${next}">${label}</button>`);
+}
+
+function nextScene(){ state.si++; scene(); }
+
+function chapterEnd(){
+  state.mode="chapEnd";
+  const c = CHAPTERS[state.ci];
+  const got = state.score - state.chapStart;
+  HUB.mark("章クリア",{sec:c.no+" "+c.title, note:"1回目で正解 "+got});
+  state.chapScore[state.ci] = got;
+  renderTop();
+  const hasNext = state.pi < state.plan.length-1;
+  const nextIdx = state.ci+1;
+  app.innerHTML = `
+  <div class="card">
+    <div class="chap-band" style="background:${c.color}">
+      <div class="no">${c.no} クリア！</div>
+      <div class="ttl">${c.title}</div>
+    </div>
+    <div class="center"><span class="stars" style="font-size:30px">${"★".repeat(got)}${"☆".repeat(c.scenes.length*2-got)}</span><div style="font-weight:800">★ ${got} / ${c.scenes.length*2}</div></div>
+    <h3>🔑 この章のキーワード</h3>
+    <div class="kw">${c.keywords.map(k=>`<span>${k}</span>`).join("")}</div>
+    ${hasNext
+      ? `<button class="btn main" onclick="nextChapter()">次の時代へ ▶</button><button class="btn sub" onclick="finalScreen()">ここまでの結果を見る</button>`
+      : `<button class="btn main" onclick="finalScreen()">結果を見る 🏆</button>
+         ${state.plan.length===1 && nextIdx<CHAPTERS.length ? `<button class="btn sub" onclick="startGame([${nextIdx}])">続けて${CHAPTERS[nextIdx].no}「${CHAPTERS[nextIdx].title}」へ ▶</button>`:""}`}
+  </div>`;
+  toTop();
+}
+
+function nextChapter(){ state.pi++; state.ci = state.plan[state.pi]; chapterIntro(); }
+
+function summaryTable(){
+  return `
+  <div class="card" style="margin-top:18px">
+    <h2>📋 北山文化と東山文化をくらべよう</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <tr><th></th><th style="min-width:130px">北山文化</th><th style="min-width:130px">東山文化</th></tr>
+      <tr><td><b>将軍</b></td><td>3代・足利義満</td><td>8代・足利義政</td></tr>
+      <tr><td><b>建築</b></td><td>金閣（鹿苑寺）＝寝殿造＋禅宗様</td><td>銀閣（慈照寺）＝書院造＋禅寺風</td></tr>
+      <tr><td><b>絵・庭</b></td><td>寒山拾得図（周文）</td><td>秋冬山水図（雪舟）・竜安寺の石庭（枯山水）</td></tr>
+      <tr><td><b>芸能・文学</b></td><td>能楽（観阿弥・世阿弥）・狂言</td><td>お伽草子（一寸法師・浦島太郎）・連歌</td></tr>
+    </table>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h2>📋 3つの一揆をくらべよう</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <tr><th style="min-width:110px"></th><th>年</th><th>だれが</th><th>どうなった</th></tr>
+      <tr><td><b>正長の土一揆</b></td><td>1428年</td><td>農民（土倉などをおそう）</td><td>日本で最初の一揆。借金の取り消し（徳政）を求めた</td></tr>
+      <tr><td><b>山城の国一揆</b>（京都府）</td><td>1485年</td><td>国人が農民をひきいる</td><td>守護大名（畠山氏）に反抗し、8年間の自治</td></tr>
+      <tr><td><b>加賀の一向一揆</b>（石川県）</td><td>1488年</td><td>浄土真宗（一向宗）の信者</td><td>守護をたおし、約100年間の自治</td></tr>
+    </table>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h2>🧭 時代の流れ</h2>
+    <p style="font-weight:700;line-height:2">鎌倉幕府がたおれる → 建武の新政（1334年）<br>→ 恩賞が公家中心で武士が不満 → 尊氏が兵をあげる<br>→ 南北朝の対立（1336年〜）→ 尊氏が征夷大将軍（1338年）<br>→ 守護が守護大名に → 義満が南北朝を統一（1392年）<br>→ 倭寇の取りしまり → 勘合貿易（1404年）<br>→ 惣と一揆（1428年 正長の土一揆）<br>→ 応仁の乱（1467年）→ 下剋上・戦国時代<br>→ 山城の国一揆（1485年）・加賀の一向一揆（1488年）</p>
+  </div>`;
+}
+
+function finalScreen(){
+  state.mode="final";
+  renderTop();
+  const pct = state.total ? Math.round(state.score/state.total*100) : 0;
+  const r = RANKS.find(x=>pct>=x.min);
+  const played = Object.keys(state.chapScore).map(Number);
+  app.innerHTML = `
+  <div class="card center">
+    <div class="big-emoji">${r.face}</div>
+    <div class="small" style="font-weight:700">あなたの相談役ランク</div>
+    <div class="rank">${r.name}</div>
+    <div class="scorebig">${state.score}<span style="font-size:24px"> / ${state.total}</span></div>
+    <p style="font-weight:700">${r.msg}</p>
+    <div class="chap-list" style="text-align:left">
+      ${played.map(i=>{const c=CHAPTERS[i];const g=state.chapScore[i];return `<div><i style="background:${c.color}"></i>${c.title}<span class="stars" style="margin-left:auto">${"★".repeat(g)}${"☆".repeat(c.scenes.length*2-g)}</span></div>`}).join("")}
+    </div>
+  </div>
+  ${state.missed.length?`
+  <div class="card" style="margin-top:18px">
+    <h2>🔁 復習リスト（${state.missed.length}問）</h2>
+    ${state.missed.map(m=>{const c=CHAPTERS[m.ci], s=c.scenes[m.si]; const list = m.step===1?s.choices:s.why.choices; const ok=list.find(x=>x.ok); const q = m.step===1 ? s.text.replace(/<br>/g," ")+"<br>→ "+s.q : s.why.q;
+      return `<div class="miss"><div class="t">${c.no} ${c.title}・${s.year}・${m.step===1?"助言":"なぜ？"}</div><div style="font-weight:700">${q}</div><div class="small">あなたの答え：${m.wrong}</div><div class="ans">正解：${ok.t}</div>${m.note?`<div class="small" style="color:#5a3a33">${m.note}</div>`:""}</div>`}).join("")}
+  </div>`:`<div class="card center" style="margin-top:18px"><h2>🎉 パーフェクト！</h2><p>選択肢の順番は毎回変わるので、もう一度やっても力だめしになるよ。</p></div>`}
+  ${summaryTable()}
+  ${state.missed.length?`<button class="btn main" onclick="retryMissed()">まちがえた場面だけ挑戦する</button>`:""}
+  <button class="btn ${state.missed.length?"sub":"main"}" onclick="titleScreen()">タイトルにもどる</button>`;
+  toTop();
+}
+
+/* まちがえた場面だけ再挑戦 */
+let retryList = [], ri = 0, rScore = 0;
+function retryMissed(){
+  retryList = []; state.missed.forEach(m=>{ if(!retryList.some(r=>r.ci===m.ci&&r.si===m.si)) retryList.push({ci:m.ci, si:m.si}); });
+  ri = 0; rScore = 0; state.review = true;
+  scene();
+}
+function retryEnd(){
+  topEl.innerHTML = `<span class="pill">🔁 復習モード</span>`; pfill.style.width="100%";
+  app.innerHTML = `
+  <div class="card center">
+    <div class="big-emoji">${rScore===retryList.length*2?"🎉":"💪"}</div>
+    <h2>復習 ★ ${rScore} / ${retryList.length*2}</h2>
+    <p style="font-weight:700">${rScore===retryList.length*2?"苦手を全部つぶせた！":"あと少し。もう一度チャレンジしてみよう。"}</p>
+    <button class="btn main" onclick="titleScreen()">タイトルにもどる</button>
+  </div>`;
+}
+
+titleScreen();
+</script>
+</body>
+</html>
