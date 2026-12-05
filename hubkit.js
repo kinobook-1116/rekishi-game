@@ -156,6 +156,7 @@ window.HUBKIT = (function () {
     ".hk-it .w button{border:0;background:none;font-size:20px;cursor:pointer;color:#d9a521;padding:0}" +
     ".hk-it .n{color:#4a3f33;font-size:14.5px;margin-top:4px}" +
     ".hk-it .src{color:#8a7c69;font-size:12.5px;margin-top:4px}" +
+    ".hk-go{display:inline-block;margin-top:6px;font-weight:800;font-size:13.5px;color:#1d3557;background:#e8eef5;border-radius:99px;padding:4px 12px;text-decoration:none}" +
     ".hk-empty{color:#6f6151;padding:10px 4px}" +
     "@media (prefers-color-scheme:dark){.hk-bar{background:#1d2c3e;border-color:#2f425a}.hk-bar button{color:#b9ad9a}.hk-bar button.on{color:#9fc3ea;background:#14202e}.hk-pan{background:#1d2c3e;color:#f3ead9}.hk-it{background:#14202e;border-color:#2f425a}.hk-it .n{color:#d8ccb8}.hk-tabs button{background:#14202e;border-color:#2f425a}.hk-tabs button.on{background:#1d2c3e;color:#9fc3ea}.hk-body{border-color:#2f425a}.hk-body input{background:#14202e;color:#f3ead9;border-color:#2f425a}}";
   function addCss() { if (document.getElementById("hk-css")) return; var s = document.createElement("style"); s.id = "hk-css"; s.textContent = css; document.head.appendChild(s); }
@@ -218,6 +219,7 @@ window.HUBKIT = (function () {
       var g = lookup(e.w); if (g) e = { w: e.w, n: g.d, t: e.t || "", sec: e.sec || "", q: e.q, r: g.r, en: g.en };
       return '<div class="hk-it"><div class="w"><span>' + esc(e.w) + (e.r ? '<small style="font-weight:700;font-size:12px;color:#8a7c69;margin-left:6px">' + esc(e.r) + '</small>' : '') + '</span><button type="button" data-w="' + esc(e.w) + '" aria-label="' + (on ? "はずす" : "入れる") + '">' + (on ? "★" : "☆") + '</button></div>' +
         (e.n ? '<div class="n">' + esc(e.n) + '</div>' : "") +
+        '<a class="hk-go" href="sougou.html?mode=word&amp;w=' + encodeURIComponent(e.w) + '">▶ この言葉の問題をとく</a>' +
         '<div class="src">' + esc([e.en, e.t, e.sec].filter(Boolean).join("｜")) + (e.q && e.q !== e.w ? '<br>問題：' + esc(e.q) : "") + '</div></div>';
     }
     function draw() {

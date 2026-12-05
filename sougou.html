@@ -206,7 +206,8 @@ const SRC=[["kamakura-bunka.html","kamakura"],["muromachi-shiwake.html","muromac
 const ERAS=[["kamakura","鎌倉"],["muromachi","室町"],["azuchi","安土・桃山"],["edo","江戸"],["bakumatsu","幕末"]];
 const eraName=id=>(ERAS.find(e=>e[0]===id)||[,""])[1];
 const PRM=new URLSearchParams(location.search);
-const MODE=PRM.get("mode")==="review"?"review":"test";
+const MODE=PRM.get("mode")==="review"?"review":PRM.get("mode")==="word"?"word":"test";
+const WORD=(PRM.get("w")||"").replace(/（[^）]*）$/,"").trim();
 let POOL=null;
 
 function cutObj(code,k){
@@ -277,6 +278,36 @@ function buildTest(eras,cat,n){
   }
   return out;
 }
+/* 言葉が出てくる問題を集める（辞書からのジャンプ） */
+function buildWord(w){
+  const keys=w.split(/[・／]/).map(x=>x.trim()).filter(x=>x.length>=2||x===w);
+  const has=t=>keys.some(k=>String(t).includes(k));
+  const out=[]; let found=0;
+  POOL.forEach(P=>{
+    const st=P.st;
+    const hit=unitsOf(P).filter(u=>{
+      if(has(JSON.stringify(u.it))) return true;
+      if(st.type==="sort"&&st.bins&&has(st.bins[u.it[1]])) return true;
+      return false;
+    });
+    if(!hit.length) return;
+    found+=hit.length;
+    for(let i=0;i<hit.length;i+=6) out.push(miniStage(P,hit.slice(i,i+6).map(u=>u.it)));
+  });
+  return {stages:out,found};
+}
+function wordTitle(){
+  APP.title="「"+WORD+"」の問題"; APP.icon="📖";
+  const R=buildWord(WORD);
+  app.innerHTML=`<div class="card center">
+    <div class="big">📖</div>
+    <h1>「${WORD}」の問題</h1>
+    ${R.found?`<p class="lead">この言葉が出てくる問題を、全部のゲームから${R.found}問集めたよ。</p><button class="btn main" onclick="startWord()">${R.found}問をとく</button>`
+      :`<p class="lead">この言葉が出てくる問題は、まだゲーム館にないよ。<br>新しい時代や分野の問題ができたら、ここで解けるようになるよ。</p>`}
+    <p class="small" style="margin-top:12px">物語のゲーム（シミュレーション）や年表クイズの問題は、ここには出ないよ。</p>
+  </div>`;
+}
+function startWord(){ APP.stages=buildWord(WORD).stages; if(APP.stages.length) startRun(APP.stages.map((s,i)=>i)); }
 function buildReview(which){
   const L=HUBKIT.lists(), list=which==="hard"?L.hard:L.wrong, want=new Set(list.map(x=>x.key));
   const out=[]; let found=0;
@@ -296,6 +327,7 @@ async function goTitle(){
   S=null; header();
   if(!POOL){ app.innerHTML=`<div class="card center"><div class="big">⏳</div><p>問題を集めています…</p></div>`; await loadPool(); }
   if(MODE==="review") return reviewTitle();
+  if(MODE==="word") return wordTitle();
   const cats=window.CATS?CATS.list.filter(c=>c.id!=="sougou"):[];
   const cnt=POOL.filter(P=>PICK.eras.includes(P.era)&&(!PICK.cat||P.cat===PICK.cat)).length;
   app.innerHTML=`<div class="card center">
@@ -734,7 +766,7 @@ function tDone(st,q,head){
 }
 
 goTitle();
-(function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":"総合テスト"}); return L(o); }; })();
+(function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":"総合テスト"}); return L(o); }; })();
 </script>
 </body>
 </html>
