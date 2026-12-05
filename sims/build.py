@@ -1,0 +1,19 @@
+"""sims/<id>.js（META・SUMMARY・CHAPTERS）から <id>.html を作る。使い方: python3 sims/build.py [id ...]"""
+import sys,os,re,glob
+here=os.path.dirname(os.path.abspath(__file__)); root=os.path.dirname(here)
+tpl=open(os.path.join(here,'template.html'),encoding='utf-8').read()
+SC='''function SC(o){
+  const ch=o.c.map(a=>a.length===1?{t:a[0],ok:true}:{t:a[0],then:a[1],note:a[2]});
+  const wy=o.w.map(a=>a.length===1?{t:a[0],ok:true}:{t:a[0],back:a[1],note:a[2]});
+  const s={year:o.y,text:o.t,q:o.q||"どう助言する？",choices:ch,why:{q:o.wq,choices:wy},exp:o.e,key:o.k};
+  if(o.who) s.who={face:o.who[0],name:o.who[1]};
+  return s;
+}
+'''
+ids=sys.argv[1:] or [os.path.basename(f)[:-3] for f in glob.glob(os.path.join(here,'*.js'))]
+for i in ids:
+    d=open(os.path.join(here,i+'.js'),encoding='utf-8').read()
+    m=re.search(r'title:"([^"]+)",\s*sub:"([^"]+)"',d)
+    title=m.group(1)+' ～'+m.group(2)+'～'
+    out=tpl.replace('__TITLE__',title).replace('__ID__',i).replace('__DATA__',SC+d)
+    open(os.path.join(root,i+'.html'),'w',encoding='utf-8').write(out); print('built',i+'.html')

@@ -14,10 +14,6 @@ window.CATS = {
       ["宗派と開いた人", "bunka"], ["念仏？題目？禅？", "bunka"], ["文化の展示室", "bunka"], ["作品と人物", "bunka"],
       ["まちがいさがし", "bunka"], ["わたしはだれ？", "bunka"], ["穴うめに挑戦", "sougou"]
     ],
-    "muromachi-soudan.html": [
-      ["建武の新政と南北朝", "seiji"], ["室町幕府のしくみ", "seiji"], ["海をこえる船", "gaikou"],
-      ["立ち上がる民衆", "keizai"], ["応仁の乱と戦国時代", "seiji"], ["室町の文化", "bunka"]
-    ],
     "muromachi-shiwake.html": [
       ["年代ならべ（1334〜1488年）", "sougou"], ["流れをつなげ（原因→結果）", "sougou"], ["北山文化？東山文化？", "bunka"],
       ["一揆を仕分けよう", "keizai"], ["日明貿易：輸出？輸入？", "gaikou"], ["室町幕府のしくみ", "seiji"],
@@ -26,11 +22,6 @@ window.CATS = {
     "azuchi.html": [
       ["信長？秀吉？", "seiji"], ["どこでおきた？", "sougou"], ["地図でさがせ！", "sougou"], ["わたしはだれ？", "sougou"],
       ["どっちが先？ 信長・秀吉・家康", "seiji"], ["流れをつなげ", "sougou"], ["安土・桃山 なるほどクイズ", "sougou"], ["書いて覚えよう", "sougou"]
-    ],
-    "edo2-soudan.html": [
-      ["三都と商業", "keizai"], ["街道と航路", "keizai"], ["村の名主と産業の発達", "keizai"], ["元禄文化", "bunka"],
-      ["享保の改革", "seiji"], ["田沼意次の政治", "seiji"], ["寛政の改革", "seiji"], ["化政文化", "bunka"],
-      ["新しい学問", "bunka"], ["天保のききんと天保の改革", "seiji"]
     ],
     "edo-roju.html": [
       ["改革の順番", "seiji"], ["だれの時代のできごと？", "seiji"], ["どっちが先？", "seiji"], ["政策はだれのもの？①", "seiji"],
@@ -58,10 +49,6 @@ window.CATS = {
       ["書いて覚えよう①（外国船〜開国）", "gaikou"], ["幕府・薩摩・長州・土佐", "seiji"], ["わたしはだれ？（倒幕）", "seiji"],
       ["流れをつなげ②（幕府がたおれるまで）", "seiji"], ["どこでおきた？", "sougou"], ["なかまはずれ・幕末クイズ", "sougou"],
       ["書いて覚えよう②（幕府の滅亡）", "seiji"]
-    ],
-    "bakumatsu-soudan.html": [
-      ["北からの来航者", "gaikou"], ["打ちはらうか、あたえるか", "gaikou"], ["黒船来航と開国", "gaikou"],
-      ["尊王攘夷の嵐", "seiji"], ["江戸幕府の終わり", "seiji"]
     ]
   },
   catOf: function (file, name) {
