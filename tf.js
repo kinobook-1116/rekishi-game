@@ -27,21 +27,27 @@
     var ok=S.sel.length===q.ans.length&&S.sel.every(function(i){return q.ans.indexOf(i)>=0;});
     var key=q.q+"（"+q.opts.slice().sort().join("／").slice(0,160)+"）";
     HUB.log({sec:st.name,q:key,ans:S.sel.map(function(i){return q.opts[i];}).join(" ／ "),ok:ok,correct:q.ans.map(function(i){return q.opts[i];}).join(" ／ "),kind:"正誤"});
+    var rec={si:S.si,q:q.q+"<br><span class='small'>"+q.opts.join("<br>")+"</span>",a:q.ans.map(function(i){return q.opts[i];}).join("<br>")};
     if(!ok&&!S.tfMiss){
+      /* 1回目のまちがい：えらんだ中でちがうものだけ赤くして、もう1回えらばせる（正解はまだ見せない） */
       S.tfMiss=true; S.tfDone=false;
-      mark(false,{si:S.si,q:q.q+"<br><span class='small'>"+q.opts.join("<br>")+"</span>",a:q.ans.map(function(i){return q.opts[i];}).join("<br>")});
-      S.sel.forEach(function(j){var b=document.getElementById("f"+j); if(b){b.classList.remove("sel"); b.classList.add("shake"); setTimeout(function(){b.classList.remove("shake");},500);}});
-      S.sel=[]; document.getElementById("tfGo").disabled=true;
-      document.getElementById("fb").innerHTML='<div class="fb bad">❌ ちがうよ。もう1回えらんでみよう！</div>';
+      var keep=[];
+      S.sel.forEach(function(j){var b=document.getElementById("f"+j); if(!b) return;
+        if(q.ans.indexOf(j)<0){ b.classList.remove("sel"); b.classList.add("ng","shake"); b.disabled=true; }
+        else keep.push(j); });
+      S.sel=keep; document.getElementById("tfGo").disabled=!keep.length;
+            document.getElementById("fb").innerHTML='<div class="fb bad">❌ 赤いものはちがうよ。'+(keep.length?'のこしたものはそのままで、':'')+'もう1回えらんでみよう！<div class="n">2回目で正解したら ★0.5</div></div>';
       return;
     }
     if(ok&&!S.tfMiss) mark(true);
+    else if(ok){ S.total++; S.score+=0.5; S.miss.push(rec); header(); }
+    else { S.total++; S.miss.push(rec); header(); }
     stepDone();
     q.opts.forEach(function(x,j){ var b=document.getElementById("f"+j); if(!b) return; b.disabled=true;
-      if(q.ans.indexOf(j)>=0) b.classList.add("ok"); else if(S.sel.indexOf(j)>=0) b.classList.add("ng"); b.classList.remove("sel"); });
+      if(q.ans.indexOf(j)>=0) b.classList.add("ok"); else if(S.sel.indexOf(j)>=0) b.classList.add("ng"); b.classList.remove("sel","shake"); });
     document.getElementById("tfGo").style.display="none";
     var last=S.qk===st.qs.length-1;
-    document.getElementById("fb").innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?(S.tfMiss?'⭕ 2回目で正解！':'⭕ 正解！'):'❌ 正解は緑のもの')+(q.exp?'<div class="n">'+q.exp+'</div>':'')+'</div>'+
+    document.getElementById("fb").innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?(S.tfMiss?'⭕ 2回目で正解！ ★0.5':'⭕ 正解！'):'❌ 正解は緑のもの')+(q.exp?'<div class="n">'+q.exp+'</div>':'')+'</div>'+
       '<button class="btn main" onclick="'+(last?'stageEnd()':'S.qk++;drawTf(APP.stages[S.si])')+'">'+(last?'ステージ結果へ ▶':'次へ ▶')+'</button>';
     setTimeout(function(){var f=document.getElementById("fb");f&&f.scrollIntoView({behavior:"smooth",block:"center"});},60);
   };
