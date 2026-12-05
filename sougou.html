@@ -180,7 +180,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612060437"></script><script src="hubkit.js?v=202612060437"></script><script src="cats.js?v=202612060437"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612060444"></script><script src="hubkit.js?v=202612060444"></script><script src="cats.js?v=202612060444"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -260,6 +260,29 @@ function miniStage(P,items,label){
   return st;
 }
 const TAKE={sort:5,match:4,pick:3,flow:2,type:3,tf:3};
+/* えらんだ時代の言葉だけで、選択肢を作り直す（ドリルの4択・書いてみようの4択） */
+function gbase(w){ return String(w).replace(/（[^）]*）$/,""); }
+function related(a,b){
+  if(a.includes(b)||b.includes(a)) return true;
+  return (window.DREL||[]).some(p=>(p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a));
+}
+function reopt(st,eras){
+  if(!window.GLOSSARY||!window.DKIND) return st;
+  const pool=GLOSSARY.filter(g=>eras.includes(g.e)).map(g=>({w:gbase(g.w),d:g.d,e:g.e}));
+  const fix=(text,opts,ansIdx)=>{
+    const a=opts[ansIdx], k=DKIND[a]; if(!k) return null;
+    const G0=GLOSSARY.find(g=>gbase(g.w)===a)||{d:""};
+    const c=shuffle(pool.filter(x=>DKIND[x.w]===k&&x.w!==a&&!related(a,x.w)&&!String(text).includes(x.w)&&!(G0.d||"").includes(x.w)&&!x.d.includes(a)));
+    const out=[];
+    for(const x of c){ if(out.length>=3) break; if(!out.some(y=>related(y,x.w))) out.push(x.w); }
+    if(out.length<3) return null;          // 足りないときは、もとの選択肢のまま
+    return [a].concat(out);
+  };
+  /* えらんだ時代だけで4つそろわない問題は、この総合テストでは出さない */
+  if(st.type==="pick") st.qs=st.qs.map(q=>{ const o=fix(q.q,q.opts,q.ans); return o?Object.assign({},q,{opts:o,ans:0}):null; }).filter(Boolean);
+  if(st.type==="type") st.qs=st.qs.map(q=>{ if(!q.choices) return q; const o=fix(q.cloze||"",q.choices,q.choices.indexOf(q.ans[0])); return o?Object.assign({},q,{choices:o}):null; }).filter(Boolean);
+  return st.qs&&!st.qs.length?null:st;
+}
 function buildTest(eras,cat,n){
   let cand=POOL.filter(P=>eras.includes(P.era)&&(!cat||P.cat===cat));
   const groups={}; cand.forEach(P=>{ const g=cat?P.era:P.cat; (groups[g]=groups[g]||[]).push(P); });
@@ -272,7 +295,9 @@ function buildTest(eras,cat,n){
       let i=a.findIndex(P=>P.era!==last); if(i<0) i=0;
       const P=a.splice(i,1)[0]; last=P.era;
       const arr=P.st.type==="sort"?P.st.items:P.st.type==="match"?P.st.pairs:P.st.qs;
-      out.push(miniStage(P,shuffle(arr).slice(0,TAKE[P.st.type]||3)));
+      const ms=miniStage(P,shuffle(arr).slice(0,TAKE[P.st.type]||3));
+      const rs=/^drill-/.test(P.game)&&eras.length>1?reopt(ms,eras):ms;
+      if(rs) out.push(rs);
     }
     keys=shuffle(keys);
   }
@@ -768,6 +793,6 @@ function tDone(st,q,head){
 goTitle();
 (function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":"総合テスト"}); return L(o); }; })();
 </script>
-<script src="tf.js?v=202612060437"></script>
+<script src="glossary.js?v=202612060444"></script><script src="kinds.js?v=202612060444"></script><script src="tf.js?v=202612060444"></script>
 </body>
 </html>

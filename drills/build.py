@@ -191,5 +191,9 @@ for eid,ename,esub in ERAS:
     html=tpl.replace('__TITLE__',title).replace('__ID__','drill-'+eid).replace('__APP__',json.dumps(APP,ensure_ascii=False,indent=0))
     open(os.path.join(root,f'drill-{eid}.html'),'w',encoding='utf-8').write(html)
     out[f'drill-{eid}.html']={"era":eid,"name":ename,"title":title,"cats":cats,"n":sum(len(s['qs']) for s in stages)}
+# 総合テストで「えらんだ時代だけ」から選択肢を作り直すための表
+KD={base(g['w']):g['k'] for g in G}
+REL=[[a,x] for a,v in HIER.items() for x in v.split()]
+open(os.path.join(root,'kinds.js'),'w',encoding='utf-8').write('/* drills/build.py が書く：言葉の種類と上下関係 */\nwindow.DKIND='+json.dumps(KD,ensure_ascii=False)+';\nwindow.DREL='+json.dumps(REL,ensure_ascii=False)+';\n')
 json.dump(out,open(os.path.join(root,'drills','index.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 for k,v in out.items(): print(k,v['n'],len(v['cats']))
