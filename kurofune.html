@@ -268,7 +268,7 @@ const APP = {
       {cloze:"天皇をうやまい、外国を打ちはらおうという考え＝＿＿論",ans:["尊王攘夷","尊皇攘夷"],kana:["そんのうじょうい"],choices:["尊王攘夷","公武合体","開国和親","王政復古"],exp:"尊王攘夷。"}
      ]},
 
-    {type:"sort", fixBins:true, name:"幕府・薩摩・長州・土佐", intro:"ここからは幕府がたおれるまで。人物やできごとを、どこの側か仕分けよう。", ask:"どこの人・できごと？",
+    {type:"sort", name:"幕府・薩摩・長州・土佐", intro:"ここからは幕府がたおれるまで。人物やできごとを、どこの側か仕分けよう。", ask:"どこの人・できごと？",
      bins:["幕府","薩摩藩","長州藩","土佐藩"],
      items:[
       ["井伊直弼",0,"大老"],["安藤信正",0,"老中。公武合体策"],["徳川慶喜",0,"15代将軍"],["勝海舟",0,"幕臣。咸臨丸で太平洋を横断"],
@@ -461,7 +461,7 @@ function drawSort(st,fb){
     <div class="small">${S.sk+1} / ${st.items.length}　${st.ask||"どのグループ？"}</div>
     ${it[4]?`<div class="itemcard withpic" id="ic"><img src="${IMG(it[4])}" alt="" onclick="zoom(this.src)"><span class="small">🔍タップで拡大</span></div>`:`<div class="itemcard" id="ic">${it[0]}</div>`}
     ${it[3]&&it[3].length?`<div class="shint" id="sh">${sHintHTML(it)}</div>`:""}
-    <div class="bins ${st.bins.length===3?"n3":""}">${(st.fixBins?st.bins.map((b,i)=>i):(S.boK===S.sk&&S.bo?S.bo:(S.boK=S.sk,S.bo=shuffle(st.bins.map((b,i)=>i))))).map(i=>`<button class="bin" id="bin${i}" onclick="sortPick(${i})">${st.bins[i]}</button>`).join("")}</div>
+    <div class="bins ${st.bins.length===3?"n3":""}">${(!st.shuffleBins?st.bins.map((b,i)=>i):(S.boK===S.sk&&S.bo?S.bo:(S.boK=S.sk,S.bo=shuffle(st.bins.map((b,i)=>i))))).map(i=>`<button class="bin" id="bin${i}" onclick="sortPick(${i})">${st.bins[i]}</button>`).join("")}</div>
     <div id="fb">${fb||""}</div>
     <div class="binlist">${st.bins.map((b,i)=>`<div><b>${b}</b>${S.placed[i].join("・")||"<span class='small'>（まだなし）</span>"}</div>`).join("")}</div>
   </div>`;
