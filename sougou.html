@@ -201,9 +201,8 @@ const APP = {
 
 /* ---------- 問題をほかのゲームから集める ---------- */
 /* 新しいapp系ゲームを作ったら、ここに足す（[ファイル, 時代のid]） */
-const SRC=[["kamakura-bunka.html","kamakura"],["muromachi-shiwake.html","muromachi"],["azuchi.html","azuchi"],
-  ["edo-roju.html","edo"],["edo-shonin.html","edo"],["edo-bunka.html","edo"],["roju-junban.html","edo"],["kurofune.html","bakumatsu"]];
-const ERAS=[["kamakura","鎌倉"],["muromachi","室町"],["azuchi","安土・桃山"],["edo","江戸"],["bakumatsu","幕末"]];
+const SRC=[["kamakura-bunka.html", "kamakura"], ["muromachi-shiwake.html", "muromachi"], ["azuchi.html", "azuchi"], ["edo-roju.html", "edo"], ["edo-shonin.html", "edo"], ["edo-bunka.html", "edo"], ["roju-junban.html", "edo"], ["kurofune.html", "bakumatsu"], ["drill-genshi.html", "genshi"], ["drill-asuka.html", "asuka"], ["drill-nara.html", "nara"], ["drill-heian.html", "heian"], ["drill-kamakura.html", "kamakura"], ["drill-muromachi.html", "muromachi"], ["drill-azuchi.html", "azuchi"], ["drill-edo.html", "edo"], ["drill-bakumatsu.html", "bakumatsu"], ["drill-meiji.html", "meiji"], ["drill-taisho.html", "taisho"], ["drill-showa1.html", "showa1"], ["drill-showa2.html", "showa2"]];
+const ERAS=[["genshi", "原始"], ["asuka", "古墳・飛鳥"], ["nara", "奈良"], ["heian", "平安"], ["kamakura", "鎌倉"], ["muromachi", "室町"], ["azuchi", "安土・桃山"], ["edo", "江戸"], ["bakumatsu", "幕末"], ["meiji", "明治"], ["taisho", "大正"], ["showa1", "昭和（戦前・戦中）"], ["showa2", "昭和（戦後）"]];
 const eraName=id=>(ERAS.find(e=>e[0]===id)||[,""])[1];
 const PRM=new URLSearchParams(location.search);
 const MODE=PRM.get("mode")==="review"?"review":PRM.get("mode")==="word"?"word":"test";
