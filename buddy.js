@@ -3,7 +3,8 @@
    - 経験値は「1回目で正解」のときだけ。同じ問題は1日1回まで。前にまちがえた問題を、1時間以上たってから1回目で正解するとボーナス */
 window.BUDDY = (function () {
   var ANIMALS = [["hamster", "ハムスター"], ["mouse", "ねずみ"], ["rabbit", "うさぎ"], ["cat", "ねこ"],
-    ["penguin", "ペンギン"], ["polarbear", "シロクマ"], ["blackcat", "くろねこ"], ["chick", "ひよこ"]];
+    ["penguin", "ペンギン"], ["polarbear", "シロクマ"], ["blackcat", "くろねこ"], ["chick", "ひよこ"],
+    ["momonga", "フクロモモンガ"]];
   var GEN2 = { penguin: 1, polarbear: 1, blackcat: 1, chick: 1 };
   var RANKS = ["寺子屋の子", "見習い役人", "若年寄", "老中", "大老"];
   var TH = [0, 100, 300, 700, 1500];
@@ -24,6 +25,11 @@ window.BUDDY = (function () {
   function anim(a, l, k) { return BASE + "img/buddy/anim/" + a + "_" + (l + 1) + "_" + k + ".webp"; }
   var CLIPS = { pos1: 1600, pos2: 1330, pos3: 1420, neg1: 2580, neg2: 1080 };
   var CLIPS2 = { pos1: 2000, pos2: 1670, pos3: 2330, neg1: 1750, neg2: 1750 };
+  /* 動物ごとの再生時間（動画が別のもの） */
+  var CLIPSBY = {
+    chick: { pos1: 1500, pos2: 1830, pos3: 1750, neg1: 2000, neg2: 1670 },
+    momonga: { pos1: 2170, pos2: 2170, pos3: 2170, neg1: 1830, neg2: 1670 }
+  };
   var preloaded = {};
   function preload(a, l) {
     var k = a + l; if (preloaded[k]) return; preloaded[k] = 1;
@@ -113,12 +119,13 @@ window.BUDDY = (function () {
       box.appendChild(b); setTimeout(function () { b.remove(); }, 1800);
       if (im.dataset.base) {
         var neg = cls === "bd-sad";
-        var g2 = /\/(penguin|polarbear|blackcat|chick)_/.test(im.dataset.base);
+        var am = /\/([a-z]+)_\d_base\.webp$/.exec(im.dataset.base), an = am ? am[1] : "";
+        var g2 = /^(penguin|polarbear|blackcat|chick|momonga)$/.test(an);
         var clip = neg ? pick(g2 ? ["neg1", "neg2"] : ["neg1", "neg1", "neg2"]) : pick(["pos1", "pos2", "pos3"]);
         var base = im.dataset.base, src = base.replace(/_base\.webp$/, "_" + clip + ".webp");
         im.classList.remove("bd-joy", "bd-sad", "bd-blue");
         clearTimeout(im._bdT); im.setAttribute("src", src + "?t=" + Date.now());
-        im._bdT = setTimeout(function () { im.setAttribute("src", base); }, (g2 ? CLIPS2 : CLIPS)[clip]);
+        im._bdT = setTimeout(function () { im.setAttribute("src", base); }, (CLIPSBY[an] || (g2 ? CLIPS2 : CLIPS))[clip]);
       }
       if (text) { var t2 = document.createElement("div"); t2.className = "bd-pop"; t2.textContent = text; box.appendChild(t2); setTimeout(function () { t2.remove(); }, 1100); }
     });
