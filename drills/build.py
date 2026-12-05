@@ -55,7 +55,19 @@ def hits(g,t):
             if re.search(('(?<!'+KATA+')' if re.match(KATA,p) else '')+re.escape(p)+('(?!'+KATA+')' if re.search(KATA+'$',p) else ''),t): return True
         else: return True
     return False
+YEAR=re.compile(r'（\d{3,4}(〜\d{3,4})?年[^）]*）|(?<![約万\d〜])(\d{3,4}(〜\d{3,4})?年)(?![間前代あ以])(\d{1,2}月)?(\d{1,2}日)?(ごろ|ころ)?(に|、|の|から|まで)?')
+def noyear(t):
+    """西暦年を消す（年代で答えが決まる問題にしない）"""
+    t=YEAR.sub('',t)
+    t=re.sub(r'^[、・\s]+','',t); t=re.sub(r'（\s*）','',t); t=re.sub(r'、、','、',t)
+    return t
 def clue(g):
+    c=clue0(g)
+    if not c: return None
+    t=noyear(c[1])
+    if len(t.replace('（　　　）',''))<12: return None
+    return (c[0],t)
+def clue0(g):
     """伏せ字を使わずに問題文をつくる。
        答えが出てこない文だけで説明 → ('desc',文)
        できなければ、答えそのものが出てくる文を空欄に → ('blank',文)
@@ -85,6 +97,7 @@ def okc(x,pick=()):
     t=first(c[1])
     return not any(p in t for y in pick for p in parts(y['w']))
 def first(d):
+    d=noyear(d)
     m=re.match(r'(.+?。)',d); t=m.group(1) if m else d
     return t if len(t)>=12 else d
 def hide(g,d):
