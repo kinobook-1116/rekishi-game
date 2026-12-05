@@ -212,7 +212,7 @@ window.HUBKIT = (function () {
     document.body.appendChild(o);
     o.addEventListener("click", function (e) { if (e.target === o) o.remove(); });
     o.querySelector("header button").onclick = function () { o.remove(); };
-    o.querySelector(".hk-tabs").onclick = function (e) { var b = e.target.closest("[data-t]"); if (b) { tab = b.dataset.t; draw(); } };
+    o.querySelector(".hk-tabs").onclick = function (e) { var b = e.target.closest("[data-t]"); if (b) { tab = b.dataset.t; body.innerHTML = ""; draw(); } };
     var body = o.querySelector(".hk-body");
     function item(e, on) {
       var g = lookup(e.w); if (g) e = { w: e.w, n: g.d, t: e.t || "", sec: e.sec || "", q: e.q, r: g.r, en: g.en };
@@ -223,27 +223,38 @@ window.HUBKIT = (function () {
     function draw() {
       o.querySelectorAll(".hk-tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === tab); });
       if (!player()) { body.innerHTML = '<p class="hk-empty">目次で「だれがあそぶ？」をえらぶと使えるよ。</p>'; return; }
+      var withSearch = tab === "bm" || tab === "dict";
+      if (withSearch && !body.querySelector("input")) {
+        body.innerHTML = '<input type="search" autocomplete="off"><div class="hk-res"></div>';
+        var inp = body.querySelector("input"), comp = false;
+        inp.value = query;
+        inp.addEventListener("compositionstart", function () { comp = true; });
+        inp.addEventListener("compositionend", function () { comp = false; query = inp.value; results(); });
+        inp.addEventListener("input", function (e) { if (comp || e.isComposing) return; query = inp.value; results(); });
+      }
+      if (!withSearch) body.innerHTML = '<div class="hk-res"></div>';
+      var inpEl = body.querySelector("input");
+      if (inpEl) inpEl.placeholder = tab === "bm" ? "🔍 言葉をさがす（例：検地）" : "🔍 言葉や読みでさがす（例：けんち）";
+      results();
+    }
+    function results() {
+      var res = body.querySelector(".hk-res"); if (!res) return;
       if (tab === "bm") {
         var a = loadBm(), qq = query.trim();
         var hit = qq ? a.filter(function (b) { var g = lookup(b.w); return (b.w + " " + (b.n || "") + " " + (b.t || "") + (g ? " " + g.r + " " + g.d : "")).indexOf(qq) >= 0; }) : a;
-        body.innerHTML = '<input type="search" placeholder="🔍 言葉をさがす（例：検地）" value="' + esc(query) + '">' +
-          (a.length ? (hit.length ? hit.map(function (b) { return item(b, true); }).join("") : '<p class="hk-empty">見つからなかったよ。</p>')
-            : '<p class="hk-empty">まだ入っていないよ。問題に答えたあとに出る「☆ 覚える言葉に入れる」をおすと、ここにたまっていくよ。</p>');
-        var inp = body.querySelector("input");
-        inp.oninput = function () { query = inp.value; var p = inp.selectionStart; draw(); var i2 = body.querySelector("input"); i2.focus(); try { i2.setSelectionRange(p, p); } catch (e) {} };
+        res.innerHTML = a.length ? (hit.length ? hit.map(function (b) { return item(b, true); }).join("") : '<p class="hk-empty">見つからなかったよ。</p>')
+            : '<p class="hk-empty">まだ入っていないよ。問題に答えたあとに出る「☆ 覚える言葉に入れる」をおすと、ここにたまっていくよ。</p>';
       } else if (tab === "dict") {
-        if (!GL) { body.innerHTML = '<p class="hk-empty">読みこみ中…</p>'; loadGl(draw); return; }
+        if (!GL) { res.innerHTML = '<p class="hk-empty">読みこみ中…</p>'; loadGl(results); return; }
         var q2 = query.trim(), list = q2 ? GL.filter(function (g) { return (g.w + " " + g.r + " " + g.d).indexOf(q2) >= 0; }) : [];
-        body.innerHTML = '<input type="search" placeholder="🔍 言葉や読みでさがす（例：けんち）" value="' + esc(query) + '">' +
-          (q2 ? (list.length ? list.slice(0, 60).map(function (g) { return item({ w: g.w, t: "", sec: "" }, hasBm(g.w)); }).join("") : '<p class="hk-empty">見つからなかったよ。</p>')
-            : '<p class="hk-empty">' + GL.length + 'この言葉が入っているよ。言葉か読みを入れてさがしてね。☆をおすとブックマークに入るよ。</p>');
-        var inp2 = body.querySelector("input");
-        inp2.oninput = function () { query = inp2.value; var p = inp2.selectionStart; draw(); var i3 = body.querySelector("input"); i3.focus(); try { i3.setSelectionRange(p, p); } catch (e) {} };
+        list.sort(function (x, y) { var p = function (g) { return g.w.indexOf(q2) === 0 || g.r.indexOf(q2) === 0 ? 0 : (g.w + g.r).indexOf(q2) >= 0 ? 1 : 2; }; return p(x) - p(y); });
+        res.innerHTML = q2 ? (list.length ? list.slice(0, 60).map(function (g) { return item({ w: g.w, t: "", sec: "" }, hasBm(g.w)); }).join("") : '<p class="hk-empty">見つからなかったよ。</p>')
+            : '<p class="hk-empty">' + GL.length + 'この言葉が入っているよ。言葉か読みを入れてさがしてね。☆をおすとブックマークに入るよ。</p>';
       } else {
-        body.innerHTML = recent.length ? '<p class="hk-empty">このページで答えた問題の正解だよ。☆をおすとブックマークに入るよ。</p>' + recent.map(function (e) { return item(e, hasBm(e.w)); }).join("")
+        res.innerHTML = recent.length ? '<p class="hk-empty">このページで答えた問題の正解だよ。☆をおすとブックマークに入るよ。</p>' + recent.map(function (e) { return item(e, hasBm(e.w)); }).join("")
           : '<p class="hk-empty">このページで答えると、正解の言葉がここにならぶよ。</p>';
       }
-      body.querySelectorAll("button[data-w]").forEach(function (btn) {
+      res.querySelectorAll("button[data-w]").forEach(function (btn) {
         btn.onclick = function () {
           var w = btn.dataset.w;
           if (hasBm(w)) delBm(w);
@@ -252,7 +263,7 @@ window.HUBKIT = (function () {
             if (e) addBm({ w: e.w, n: g ? g.d : (e.n || ""), t: e.t, sec: e.sec, q: e.q });
             else if (g) addBm({ w: g.w, n: g.d, t: "辞書から", sec: "", q: "" });
           }
-          draw(); badge();
+          results(); badge();
         };
       });
     }
