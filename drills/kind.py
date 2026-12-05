@@ -24,7 +24,7 @@ for _k in "国 遺跡・古墳 寺社 城・屋敷 施設 都 町 道・航路 �
 for _k in "法令 貿易 税・土地 制度・しくみ".split(): PARENT[_k]="法・制度"
 for _k in "戦い・乱 事件 運動 改革".split(): PARENT[_k]="できごと"
 PARENT["一族"]="人物"
-for _k in "学問 宗教・宗派".split(): PARENT[_k]="考え・主義"
+for _k in "学問 宗教 宗派 仏教の教え".split(): PARENT[_k]="考え・主義"
 def parent(k): return PARENT.get(k,k)
 def kind(g):
     k=kind0(g)
@@ -60,7 +60,9 @@ def kind0(g):
     if w.endswith('時代') or w in ('元禄時代',): return "時代"
     if w.endswith('文化'): return "文化"
     if w in ("儒学","朱子学","国学","蘭学"): return "学問"
-    if w in REL and not re.search(r'(主義|主権|尊重)$',w): return "宗教・宗派"
+    if w in ("天台宗","真言宗","禅宗"): return "宗派"
+    if w in ("浄土教","鎌倉仏教"): return "仏教の教え"
+    if w in REL and not re.search(r'(主義|主権|尊重)$',w): return "宗教"
     if w in REL: return "考え・主義"
     if w in WORK: return "作品・芸能"
     if re.search(r'(条約|条規|同盟|声明|共同宣言|ポツダム宣言|二十一か条の要求)$',w): return "条約・外交"

@@ -124,7 +124,8 @@ def same_kind(g,ws,words,rnd,n):
             if len(out)>=n: break
             if rnd.random()<0.6 or len(c)<=n*2: out.append(x)
         if len(out)<n: add(c)
-    EXTRA={"都":["難波宮","大津宮","長岡京","恭仁京"],"一族":["物部氏","大伴氏","平氏","北条氏"]}
+    EXTRA={"都":["難波宮","大津宮","長岡京","恭仁京"],"一族":["物部氏","大伴氏","平氏","北条氏"],
+           "宗派":["浄土宗","浄土真宗","時宗","日蓮宗","臨済宗","曹洞宗"],"仏教の教え":["南都六宗","密教","末法思想"],"宗教":["神道","道教","イスラム教"]}
     if len(out)<n and g['k'] in EXTRA:
         c=[{'w':x,'d':'','k':g['k'],'e':g['e']} for x in EXTRA[g['k']] if x not in g['d'] and x!=base(g['w'])]
         rnd.shuffle(c); out.extend(c[:n-len(out)])
