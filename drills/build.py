@@ -36,6 +36,38 @@ def mask(g):
         else: d=d.replace(p,'〇〇')
     d=re.sub(r'(〇〇)+','〇〇',d)
     return d
+def hits(g,t):
+    """t の中に答え（またはその固有の部分）が出てくるか"""
+    for p in subs(g['w'])|set(parts(g['w'])):
+        if p not in t: continue
+        if re.match(KATA,p) or re.search(KATA+'$',p):
+            if re.search(('(?<!'+KATA+')' if re.match(KATA,p) else '')+re.escape(p)+('(?!'+KATA+')' if re.search(KATA+'$',p) else ''),t): return True
+        else: return True
+    return False
+def clue(g):
+    """伏せ字を使わずに問題文をつくる。
+       答えが出てこない文だけで説明 → ('desc',文)
+       できなければ、答えそのものが出てくる文を空欄に → ('blank',文)
+       それもなければ None（この言葉は出題しない）"""
+    ss=[x for x in re.findall(r'[^。]+。?',g['d']) if x.strip()]
+    clean=[x for x in ss if not hits(g,x)]
+    w=base(g['w'])
+    if clean and clean[0]==ss[0] and len("".join(clean))>=14: return ('desc',"".join(clean))
+    # 定義の文（1文目）に答えの一部が入っているとき：答えそのもの・その「・」区切りの部分がなければ、その文は残す
+    whole=[p for p in parts(g['w'])]+([core(g['w'])] if len(core(g['w']))>=2 else [])
+    if ss and not any(p in ss[0] for p in whole):
+        keep=[ss[0]]+[x for x in ss[1:] if not hits(g,x)]
+        return ('desc',"".join(keep))
+    if clean and len("".join(clean))>=25: return ('desc',"".join(clean))
+    K=r'[一-龥々ァ-ヴー]'
+    for x in ss:
+        m=re.search(('(?<!'+K+')')+re.escape(w)+('(?!'+K+')' if len(w)==1 else ''),x)
+        if m:
+            t=x[:m.start()]+'（　　　）'+x[m.end():]
+            if not hits(g,t.replace('（　　　）','')): return ('blank',t)
+    return None
+def okc(x):
+    c=clue(x); return bool(c and c[0]=='desc')
 def first(d):
     m=re.match(r'(.+?。)',d); t=m.group(1) if m else d
     return t if len(t)>=12 else d
@@ -56,11 +88,12 @@ def tfq(ws,rnd,cname):
             if true_:
                 opts.append("「"+base(g['w'])+"」は、"+first(g['d']))
             else:
-                cand=[x for x in ws if x['k']==g['k'] and x not in pick and x['w'] not in used and ok_distr(g,x)] or [x for x in ws if x['k']==g['k'] and x not in pick[:nt] and x is not g and x['w'] not in used and ok_distr(g,x)] or [x for x in G if x['e']==g['e'] and x['k']==g['k'] and x not in pick and x['w'] not in used and ok_distr(g,x)]
+                cand=[x for x in ws if x['k']==g['k'] and okc(x) and x not in pick and x['w'] not in used and ok_distr(g,x)] or [x for x in ws if x['k']==g['k'] and okc(x) and x not in pick[:nt] and x is not g and x['w'] not in used and ok_distr(g,x)] or [x for x in G if x['e']==g['e'] and x['k']==g['k'] and okc(x) and x not in pick and x['w'] not in used and ok_distr(g,x)]
                 if not cand: true_=True; opts.append("「"+base(g['w'])+"」は、"+first(g['d']))
                 else:
                     x=rnd.choice(cand); used.add(x['w'])
-                    opts.append("「"+base(g['w'])+"」は、"+hide(x,first(x['d'])))
+                    cx=clue(x)
+                    opts.append("「"+base(g['w'])+"」は、"+first(cx[1]))
                     notes.append("「"+base(g['w'])+"」はまちがい。その説明は「"+base(x['w'])+"」のこと。")
             if (p!="ng" and true_) or (p=="ng" and not true_): ans.append(i)
         if not ans or (p=="ng" and len(ans)!=1) or (p=="two" and len(ans)!=2): continue
@@ -115,9 +148,12 @@ for eid,ename,esub in ERAS:
             ds=same_kind(g,ws,words,rnd,3)
             if len(ds)<3: continue
             opts=[base(g['w'])]+[base(x['w']) for x in ds]
-            qs.append({"q":"この説明にあてはまる言葉は？　"+mask(g),"opts":opts,"ans":0,"exp":base(g['w'])+"（"+g['r']+"）："+g['d']})
+            cl=clue(g)
+            if not cl: continue
+            qtxt=("この説明にあてはまる言葉は？　"+cl[1]) if cl[0]=='desc' else ("（　　　）にあてはまる言葉は？　"+cl[1])
+            qs.append({"q":qtxt,"opts":opts,"ans":0,"exp":base(g['w'])+"（"+g['r']+"）："+g['d']})
             kana=[g['r'].replace('・','')]
-            ts.append({"cloze":"＿＿："+mask(g),"ans":[base(g['w'])],"kana":kana,"choices":opts,"exp":base(g['w'])+"（"+g['r']+"）"})
+            ts.append({"cloze":("＿＿："+cl[1]) if cl[0]=='desc' else cl[1].replace('（　　　）','＿＿'),"ans":[base(g['w'])],"kana":kana,"choices":opts,"exp":base(g['w'])+"（"+g['r']+"）"})
         if len(qs)<3: continue
         rnd.shuffle(qs); rnd.shuffle(ts)
         n1=f"{cname}のことば①（説明→言葉）"; n2=f"{cname}のことば②（書いてみよう）"

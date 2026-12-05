@@ -97,7 +97,7 @@
     "gaikou"
    ]
   ],
-  "n": 79
+  "n": 80
  },
  "drill-nara.html": {
   "era": "nara",
@@ -149,7 +149,7 @@
     "gaikou"
    ]
   ],
-  "n": 98
+  "n": 96
  },
  "drill-heian.html": {
   "era": "heian",
@@ -313,7 +313,7 @@
     "gaikou"
    ]
   ],
-  "n": 118
+  "n": 115
  },
  "drill-azuchi.html": {
   "era": "azuchi",
@@ -369,7 +369,7 @@
     "gaikou"
    ]
   ],
-  "n": 115
+  "n": 113
  },
  "drill-edo.html": {
   "era": "edo",
@@ -425,7 +425,7 @@
     "gaikou"
    ]
   ],
-  "n": 130
+  "n": 131
  },
  "drill-bakumatsu.html": {
   "era": "bakumatsu",
@@ -457,7 +457,7 @@
     "gaikou"
    ]
   ],
-  "n": 66
+  "n": 64
  },
  "drill-meiji.html": {
   "era": "meiji",
@@ -513,7 +513,7 @@
     "gaikou"
    ]
   ],
-  "n": 131
+  "n": 132
  },
  "drill-taisho.html": {
   "era": "taisho",
@@ -557,7 +557,7 @@
     "gaikou"
    ]
   ],
-  "n": 82
+  "n": 80
  },
  "drill-showa1.html": {
   "era": "showa1",
@@ -601,7 +601,7 @@
     "gaikou"
    ]
   ],
-  "n": 72
+  "n": 71
  },
  "drill-showa2.html": {
   "era": "showa2",
@@ -645,6 +645,6 @@
     "gaikou"
    ]
   ],
-  "n": 91
+  "n": 90
  }
 }
