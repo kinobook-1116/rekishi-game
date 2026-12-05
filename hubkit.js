@@ -13,6 +13,28 @@ window.HUBKIT = (function () {
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function key(r) { return [r.game, r.sec, r.q, r.step || ""].join("|"); }
 
+  /* ---------- ことばの辞書（glossary.js をあとから読む） ---------- */
+  var GL = null;
+  function loadGl(cb) {
+    if (window.GLOSSARY) { GL = window.GLOSSARY; cb && cb(); return; }
+    if (document.getElementById("hk-gl")) { if (cb) setTimeout(function () { loadGl(cb); }, 200); return; }
+    var sc = document.createElement("script"); sc.id = "hk-gl"; sc.src = "glossary.js";
+    sc.onload = function () { GL = window.GLOSSARY || []; cb && cb(); };
+    document.head.appendChild(sc);
+  }
+  function norm(t) { return String(t || "").replace(/[\s　「」『』（）()]/g, ""); }
+  /* 言葉そのもの、または言葉の中にふくまれるいちばん長い見出し語をさがす */
+  function lookup(t) {
+    if (!GL || !t) return null;
+    var n = norm(t), best = null;
+    for (var i = 0; i < GL.length; i++) {
+      var w = norm(GL[i].w);
+      if (w === n) return GL[i];
+      if (w.length >= 2 && n.indexOf(w) >= 0 && (!best || w.length > norm(best.w).length)) best = GL[i];
+    }
+    return best;
+  }
+
   /* ---------- 復習の記録 ---------- */
   function revKey() { return "hub-review:" + player(); }
   function loadRev() { return jget(revKey(), {}); }
@@ -25,6 +47,11 @@ window.HUBKIT = (function () {
   /* 覚える言葉にするもの：仕分けは仕分けた言葉（グループ名は説明に）、ペアは「左 ― 右」、ほかは正解 */
   function termOf(r) {
     if (!r.correct) return null;
+    var t0 = baseTerm(r), g = lookup(t0.w) || (r.kind === "仕分け" ? null : lookup(r.correct));
+    if (g) return { w: g.w, pre: "", g: g, src: t0.w };
+    return t0;
+  }
+  function baseTerm(r) {
     if (r.kind === "仕分け") { var it = String(r.q).replace(/^[^：]*：/, ""); return { w: it, pre: "【" + r.correct + "】" }; }
     if (r.kind === "ペア") return { w: r.q + " ― " + r.correct, pre: "" };
     return { w: r.correct, pre: "" };
@@ -87,7 +114,7 @@ window.HUBKIT = (function () {
     if (cands.length) box = cands[cands.length - 1];
     if (!box || box.querySelector(".hk-star")) return;
     if (wrongCase && !/正解は|こたえ|答え/.test(textOf(box))) return; /* まちがいの直後で正解が出ていないときは出さない */
-    var n = tm.pre + (textOf(box.querySelector(".n")) || textOf(box).replace(/^[^\s]*\s*/, "").slice(0, 140));
+    var n = tm.g ? tm.g.d : tm.pre + (textOf(box.querySelector(".n")) || textOf(box).replace(/^[^\s]*\s*/, "").slice(0, 140));
     var b = document.createElement("button");
     b.type = "button"; b.className = "hk-star";
     function draw() { var on = hasBm(tm.w); b.classList.toggle("on", on); b.textContent = (on ? "★ 覚える言葉に入れた：" : "☆ 覚える言葉に入れる：") + tm.w; }
@@ -181,28 +208,37 @@ window.HUBKIT = (function () {
     if (t) tab = t;
     var o = document.createElement("div"); o.className = "hk-over";
     o.innerHTML = '<div class="hk-pan" role="dialog" aria-label="覚える言葉"><header><h2>📖 覚える言葉</h2><button type="button" aria-label="とじる">✕</button></header>' +
-      '<div class="hk-tabs"><button type="button" data-t="bm">ブックマーク</button><button type="button" data-t="recent">さっきの答え</button></div><div class="hk-body"></div></div>';
+      '<div class="hk-tabs"><button type="button" data-t="bm">ブックマーク</button><button type="button" data-t="dict">辞書</button><button type="button" data-t="recent">さっきの答え</button></div><div class="hk-body"></div></div>';
     document.body.appendChild(o);
     o.addEventListener("click", function (e) { if (e.target === o) o.remove(); });
     o.querySelector("header button").onclick = function () { o.remove(); };
     o.querySelector(".hk-tabs").onclick = function (e) { var b = e.target.closest("[data-t]"); if (b) { tab = b.dataset.t; draw(); } };
     var body = o.querySelector(".hk-body");
     function item(e, on) {
-      return '<div class="hk-it"><div class="w"><span>' + esc(e.w) + '</span><button type="button" data-w="' + esc(e.w) + '" aria-label="' + (on ? "はずす" : "入れる") + '">' + (on ? "★" : "☆") + '</button></div>' +
+      var g = lookup(e.w); if (g) e = { w: e.w, n: g.d, t: e.t || "", sec: e.sec || "", q: e.q, r: g.r, en: g.en };
+      return '<div class="hk-it"><div class="w"><span>' + esc(e.w) + (e.r ? '<small style="font-weight:700;font-size:12px;color:#8a7c69;margin-left:6px">' + esc(e.r) + '</small>' : '') + '</span><button type="button" data-w="' + esc(e.w) + '" aria-label="' + (on ? "はずす" : "入れる") + '">' + (on ? "★" : "☆") + '</button></div>' +
         (e.n ? '<div class="n">' + esc(e.n) + '</div>' : "") +
-        '<div class="src">' + esc([e.t, e.sec].filter(Boolean).join("｜")) + (e.q && e.q !== e.w ? '<br>問題：' + esc(e.q) : "") + '</div></div>';
+        '<div class="src">' + esc([e.en, e.t, e.sec].filter(Boolean).join("｜")) + (e.q && e.q !== e.w ? '<br>問題：' + esc(e.q) : "") + '</div></div>';
     }
     function draw() {
       o.querySelectorAll(".hk-tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === tab); });
       if (!player()) { body.innerHTML = '<p class="hk-empty">目次で「だれがあそぶ？」をえらぶと使えるよ。</p>'; return; }
       if (tab === "bm") {
         var a = loadBm(), qq = query.trim();
-        var hit = qq ? a.filter(function (b) { return (b.w + " " + (b.n || "") + " " + (b.t || "")).indexOf(qq) >= 0; }) : a;
+        var hit = qq ? a.filter(function (b) { var g = lookup(b.w); return (b.w + " " + (b.n || "") + " " + (b.t || "") + (g ? " " + g.r + " " + g.d : "")).indexOf(qq) >= 0; }) : a;
         body.innerHTML = '<input type="search" placeholder="🔍 言葉をさがす（例：検地）" value="' + esc(query) + '">' +
           (a.length ? (hit.length ? hit.map(function (b) { return item(b, true); }).join("") : '<p class="hk-empty">見つからなかったよ。</p>')
             : '<p class="hk-empty">まだ入っていないよ。問題に答えたあとに出る「☆ 覚える言葉に入れる」をおすと、ここにたまっていくよ。</p>');
         var inp = body.querySelector("input");
         inp.oninput = function () { query = inp.value; var p = inp.selectionStart; draw(); var i2 = body.querySelector("input"); i2.focus(); try { i2.setSelectionRange(p, p); } catch (e) {} };
+      } else if (tab === "dict") {
+        if (!GL) { body.innerHTML = '<p class="hk-empty">読みこみ中…</p>'; loadGl(draw); return; }
+        var q2 = query.trim(), list = q2 ? GL.filter(function (g) { return (g.w + " " + g.r + " " + g.d).indexOf(q2) >= 0; }) : [];
+        body.innerHTML = '<input type="search" placeholder="🔍 言葉や読みでさがす（例：けんち）" value="' + esc(query) + '">' +
+          (q2 ? (list.length ? list.slice(0, 60).map(function (g) { return item({ w: g.w, t: "", sec: "" }, hasBm(g.w)); }).join("") : '<p class="hk-empty">見つからなかったよ。</p>')
+            : '<p class="hk-empty">' + GL.length + 'この言葉が入っているよ。言葉か読みを入れてさがしてね。☆をおすとブックマークに入るよ。</p>');
+        var inp2 = body.querySelector("input");
+        inp2.oninput = function () { query = inp2.value; var p = inp2.selectionStart; draw(); var i3 = body.querySelector("input"); i3.focus(); try { i3.setSelectionRange(p, p); } catch (e) {} };
       } else {
         body.innerHTML = recent.length ? '<p class="hk-empty">このページで答えた問題の正解だよ。☆をおすとブックマークに入るよ。</p>' + recent.map(function (e) { return item(e, hasBm(e.w)); }).join("")
           : '<p class="hk-empty">このページで答えると、正解の言葉がここにならぶよ。</p>';
@@ -211,7 +247,11 @@ window.HUBKIT = (function () {
         btn.onclick = function () {
           var w = btn.dataset.w;
           if (hasBm(w)) delBm(w);
-          else { var e = recent.filter(function (x) { return x.w === w; })[0]; if (e) addBm({ w: e.w, n: e.n || "", t: e.t, sec: e.sec, q: e.q }); }
+          else {
+            var e = recent.filter(function (x) { return x.w === w; })[0], g = lookup(w);
+            if (e) addBm({ w: e.w, n: g ? g.d : (e.n || ""), t: e.t, sec: e.sec, q: e.q });
+            else if (g) addBm({ w: g.w, n: g.d, t: "辞書から", sec: "", q: "" });
+          }
           draw(); badge();
         };
       });
@@ -219,5 +259,6 @@ window.HUBKIT = (function () {
     draw();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountFab); else mountFab();
+  loadGl();
   return { onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key, barActive: barActive };
 })();

@@ -1,0 +1,17 @@
+"""glossary/*.txt から glossary.js（ことばの辞書）を作る。形式: 言葉|よみ|分野|説明。# era=xxx 名前 の行で時代"""
+import glob,json,os,re
+here=os.path.dirname(os.path.abspath(__file__)); out=[]
+for f in sorted(glob.glob(os.path.join(here,'*.txt'))):
+    era=''; ename=''
+    for line in open(f,encoding='utf-8'):
+        line=line.strip()
+        if not line: continue
+        m=re.match(r'#\s*era=(\S+)\s+(\S+)',line)
+        if m: era,ename=m.group(1),m.group(2); continue
+        if line.startswith('#'): continue
+        p=line.split('|')
+        if len(p)!=4: print('skip',f,line[:30]); continue
+        out.append({"w":p[0],"r":p[1],"c":p[2],"e":era,"en":ename,"d":p[3]})
+js='/* ことばの辞書（glossary/*.txt から build.py で作る。教材の本文をもとに書いた説明） */\nwindow.GLOSSARY='+json.dumps(out,ensure_ascii=False,separators=(',',':'))+';\n'
+open(os.path.join(os.path.dirname(here),'glossary.js'),'w',encoding='utf-8').write(js)
+print(len(out),'words')
