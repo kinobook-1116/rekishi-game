@@ -5,18 +5,6 @@
   "title": "原始 分野別ドリル",
   "cats": [
    [
-    "政治のことば①（説明→言葉）",
-    "seiji"
-   ],
-   [
-    "政治のことば②（書いてみよう）",
-    "seiji"
-   ],
-   [
-    "政治のことば③（正誤問題）",
-    "seiji"
-   ],
-   [
     "社会・経済のことば①（説明→言葉）",
     "keizai"
    ],
@@ -49,7 +37,7 @@
     "gaikou"
    ]
   ],
-  "n": 80
+  "n": 62
  },
  "drill-asuka.html": {
   "era": "asuka",
@@ -93,7 +81,7 @@
     "gaikou"
    ]
   ],
-  "n": 71
+  "n": 72
  },
  "drill-nara.html": {
   "era": "nara",
@@ -247,13 +235,9 @@
    [
     "外交のことば②（書いてみよう）",
     "gaikou"
-   ],
-   [
-    "外交のことば③（正誤問題）",
-    "gaikou"
    ]
   ],
-  "n": 93
+  "n": 89
  },
  "drill-muromachi.html": {
   "era": "muromachi",
@@ -309,7 +293,7 @@
     "gaikou"
    ]
   ],
-  "n": 109
+  "n": 107
  },
  "drill-azuchi.html": {
   "era": "azuchi",
@@ -509,7 +493,7 @@
     "gaikou"
    ]
   ],
-  "n": 129
+  "n": 131
  },
  "drill-taisho.html": {
   "era": "taisho",
@@ -557,7 +541,7 @@
     "bunka"
    ]
   ],
-  "n": 71
+  "n": 72
  },
  "drill-showa1.html": {
   "era": "showa1",
@@ -645,6 +629,6 @@
     "gaikou"
    ]
   ],
-  "n": 75
+  "n": 73
  }
 }

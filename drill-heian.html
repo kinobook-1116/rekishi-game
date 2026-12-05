@@ -175,7 +175,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612060453"></script><script src="hubkit.js?v=202612060453"></script><script src="cats.js?v=202612060453"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612060454"></script><script src="hubkit.js?v=202612060454"></script><script src="cats.js?v=202612060454"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1207,12 +1207,23 @@ const APP = {
 "ask": "あてはまる言葉は？",
 "qs": [
 {
+"q": "この説明にあてはまる言葉は？　平清盛が大輪田泊（神戸港の一部）を整えてさかんにした、宋との貿易。日本から硫黄や刀剣を輸出し、宋から宋銭や陶磁器を輸入した。",
+"opts": [
+"日宋貿易",
+"勘合貿易",
+"中継貿易",
+"南蛮貿易"
+],
+"ans": 0,
+"exp": "日宋貿易（にっそうぼうえき）：平清盛が大輪田泊（神戸港の一部）を整えてさかんにした、宋との貿易。日本から硫黄や刀剣を輸出し、宋から宋銭や陶磁器を輸入した。"
+},
+{
 "q": "この説明にあてはまる言葉は？　907年に唐が滅びたあと、979年に中国を統一した王朝。",
 "opts": [
 "宋",
 "元",
-"伽耶諸国",
-"明"
+"明",
+"清"
 ],
 "ans": 0,
 "exp": "宋（そう）：907年に唐が滅びたあと、979年に中国を統一した王朝。"
@@ -1238,17 +1249,6 @@ const APP = {
 ],
 "ans": 0,
 "exp": "大輪田泊（おおわだのとまり）：平清盛が日宋貿易のために整えた港（今の神戸港の一部）。"
-},
-{
-"q": "この説明にあてはまる言葉は？　平清盛が大輪田泊（神戸港の一部）を整えてさかんにした、宋との貿易。日本から硫黄や刀剣を輸出し、宋から宋銭や陶磁器を輸入した。",
-"opts": [
-"日宋貿易",
-"勘合貿易",
-"中継貿易",
-"南蛮貿易"
-],
-"ans": 0,
-"exp": "日宋貿易（にっそうぼうえき）：平清盛が大輪田泊（神戸港の一部）を整えてさかんにした、宋との貿易。日本から硫黄や刀剣を輸出し、宋から宋銭や陶磁器を輸入した。"
 }
 ]
 },
@@ -1275,6 +1275,22 @@ const APP = {
 "exp": "菅原道真（すがわらのみちざね）"
 },
 {
+"cloze": "＿＿：平清盛が日宋貿易のために整えた港（今の神戸港の一部）。",
+"ans": [
+"大輪田泊"
+],
+"kana": [
+"おおわだのとまり"
+],
+"choices": [
+"大輪田泊",
+"種子島",
+"佐渡金山",
+"将軍のおひざもと"
+],
+"exp": "大輪田泊（おおわだのとまり）"
+},
+{
 "cloze": "＿＿：907年に唐が滅びたあと、979年に中国を統一した王朝。",
 "ans": [
 "宋"
@@ -1285,8 +1301,8 @@ const APP = {
 "choices": [
 "宋",
 "元",
-"伽耶諸国",
-"明"
+"明",
+"清"
 ],
 "exp": "宋（そう）"
 },
@@ -1305,22 +1321,6 @@ const APP = {
 "南蛮貿易"
 ],
 "exp": "日宋貿易（にっそうぼうえき）"
-},
-{
-"cloze": "＿＿：平清盛が日宋貿易のために整えた港（今の神戸港の一部）。",
-"ans": [
-"大輪田泊"
-],
-"kana": [
-"おおわだのとまり"
-],
-"choices": [
-"大輪田泊",
-"種子島",
-"佐渡金山",
-"将軍のおひざもと"
-],
-"exp": "大輪田泊（おおわだのとまり）"
 }
 ]
 },
@@ -1902,6 +1902,6 @@ function tDone(st,q,head){
 
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 </script>
-<script src="tf.js?v=202612060453"></script>
+<script src="tf.js?v=202612060454"></script>
 </body>
 </html>
