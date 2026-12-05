@@ -275,7 +275,16 @@ function reopt(st,eras){
     const c=shuffle(pool.filter(x=>DKIND[x.w]===k&&x.w!==a&&!related(a,x.w)&&!String(text).includes(x.w)&&!(G0.d||"").includes(x.w)&&!x.d.includes(a)));
     const out=[];
     for(const x of c){ if(out.length>=3) break; if(!out.some(y=>related(y,x.w))) out.push(x.w); }
-    if(out.length<3) return null;          // 足りないときは、もとの選択肢のまま
+    if(out.length<3){
+      /* そろわないときだけ、えらんだ時代にいちばん近い時代から借りる（種類・階層は同じもの） */
+      const ord=ERAS.map(e=>e[0]), idx=eras.map(e=>ord.indexOf(e));
+      const dist=e=>Math.min(...idx.map(i=>Math.abs(ord.indexOf(e)-i)));
+      const more=GLOSSARY.filter(g=>!eras.includes(g.e)).map(g=>({w:gbase(g.w),d:g.d,e:g.e}))
+        .filter(x=>DKIND[x.w]===k&&x.w!==a&&!related(a,x.w)&&!String(text).includes(x.w)&&!(G0.d||"").includes(x.w)&&!x.d.includes(a));
+      shuffle(more).sort((x,y)=>dist(x.e)-dist(y.e));
+      for(const x of more){ if(out.length>=3) break; if(!out.some(y=>related(y,x.w))) out.push(x.w); }
+    }
+    if(out.length<3) return null;          // それでもそろわない問題は出さない
     return [a].concat(out);
   };
   /* えらんだ時代だけで4つそろわない問題は、この総合テストでは出さない */
