@@ -11,7 +11,7 @@ window.ITEMS = (function () {
     if (DATA) { cb(); return; }
     waiting.push(cb);
     if (waiting.length > 1) return;
-    fetch(BASE + "data/cards.json?v=202612061900").then(function (r) { return r.json(); }).then(function (d) {
+    fetch(BASE + "data/cards.json?v=202612062049").then(function (r) { return r.json(); }).then(function (d) {
       /* 絵がまだないカードは、図鑑・骨董屋・宝箱のどこにも出さない（d.all に全100枚を残す） */
       d.all = d.cards;
       d.cards = d.all.filter(function (c) { return !!c.img; });
