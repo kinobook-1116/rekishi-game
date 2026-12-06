@@ -193,9 +193,11 @@ function draw(){
  document.getElementById("eraT").innerHTML=ALLERAS.map(e=>`<button type="button" class="tile ${SEL.eras.includes(e.id)?"on":""}" data-era="${e.id}" aria-pressed="${SEL.eras.includes(e.id)}"><span>${esc(e.name)}</span><small>${esc(e.yr)}</small></button>`).join("")+
   `<button type="button" class="tile ${all?"on":""}" data-era="all" aria-pressed="${all}"><span>全部の時代</span><small>${all?"もう一度おすと全部解除":"まとめてえらぶ"}</small></button>`;
  /* 時代を1つもえらんでいないときは、分野とカードを出さない */
- const catT=document.getElementById("catT"), catH=catT.previousElementSibling, list=document.getElementById("list");
- catT.hidden=none; if(catH) catH.hidden=none;
- if(none){ list.innerHTML='<p class="hint0">時代をえらぶと、分野とゲームが出てくるよ。</p>'; try{localStorage.setItem("hub-sel",JSON.stringify(SEL))}catch(x){} drawTools(); drawSims(); return; }
+ const catT=document.getElementById("catT"), list=document.getElementById("list");
+ if(none){
+  /* 時代が0のときは、分野をぜんぶグレーにして押せないようにする */
+  catT.innerHTML=(C?C.list:[]).map(c=>`<button type="button" class="tile" data-cat="${c.id}" disabled><span class="i">${c.icon}</span><span>${esc(c.name)}</span></button>`).join("");
+  list.innerHTML='<p class="hint0">先に時代をえらんでね。えらぶと分野が押せるようになるよ。</p>'; try{localStorage.setItem("hub-sel",JSON.stringify(SEL))}catch(x){} drawTools(); drawSims(); return; }
  const cats=C?C.list:[];
  if(!SEL.cat||!cats.some(c=>c.id===SEL.cat)||!countFor(SEL.eras,SEL.cat)){ const f=cats.find(c=>countFor(SEL.eras,c.id)); SEL.cat=f?f.id:"sougou"; }
  document.getElementById("catT").innerHTML=cats.map(c=>{const n=countFor(SEL.eras,c.id); return `<button type="button" class="tile ${SEL.cat===c.id?"on":""}" data-cat="${c.id}" ${n?"":"disabled"}><span class="i">${c.icon}</span><span>${esc(c.name)}</span>${n?"":"<small>まだないよ</small>"}</button>`;}).join("");
