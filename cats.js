@@ -83,6 +83,17 @@ window.CATS = {
     var file = decodeURIComponent(location.pathname.split("/").pop() || "");
     var self = this, plan = [];
     names.forEach(function (n, i) { if (self.catOf(file, n) === c) plan.push(i); });
-    if (plan.length) start(plan);
+    if (!plan.length) return;
+    /* ふつうのゲーム：その分野のステージだけにして、ステージ一覧を出す（ほかの分野はまぜない） */
+    if (typeof APP !== "undefined" && APP.stages && typeof goTitle === "function") {
+      try {
+        APP.stages = plan.map(function (i) { return APP.stages[i]; });
+        APP.id = APP.id + "-" + c;
+        var ci = self.info(c); if (ci) { APP.title = APP.title + "（" + ci.name + "）"; }
+        try { G.best = JSON.parse(localStorage.getItem("best_" + APP.id) || "{}") || {}; } catch (e) { G.best = {}; }
+        goTitle(); return;
+      } catch (e) {}
+    }
+    start(plan);
   }
 };

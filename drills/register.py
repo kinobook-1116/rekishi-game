@@ -35,7 +35,7 @@ for e in d['eras']:
 d['eras']=new
 d['games']=[g for g in d['games'] if not g['id'].startswith('drill-')]
 for f,v in idx.items():
-    d['games'].append({"id":f[:-5],"era":v['era'],"engine":"app","file":f,"t":v['title'],"d":"教材の言葉を、政治・社会と経済・文化・外交に分けて練習（%d問）。"%v['n'],"k":"ドリル","at":"2026-12-06"})
+    d['games'].append({"id":f[:-5],"era":v['era'],"engine":"app","file":f,"t":v['title'],"d":"教材の言葉を、政治・社会と経済・文化・外交に分けて練習。","k":"ドリル","at":"2026-12-01"})
 h=h[:i+11]+json.dumps(d,ensure_ascii=False)+h[j:]
 m=re.search(r'const SRC_FILES=(\{.*?\});',h); sf=json.loads(m.group(1))
 sf={k:v for k,v in sf.items() if not k.startswith('drill-')}; sf.update({f:v['era'] for f,v in idx.items()})
