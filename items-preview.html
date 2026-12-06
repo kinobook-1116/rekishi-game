@@ -27,7 +27,7 @@ h1{font:800 30px/1.2 'Shippori Mincho B1',serif;margin:0 0 6px}
   <div class="who" id="who"></div>
   <div id="items"></div>
 </main>
-<script src="items.js?v=202612070853"></script>
+<script src="items.js?v=202612070857"></script>
 <script>
 const PLAYERS=["のん","おとな（ためし）"];
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -37,7 +37,8 @@ drawWho();
 document.getElementById("who").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;try{localStorage.setItem("hub-player",b.dataset.p)}catch(x){}drawWho();ITEMS.refresh();});
 ITEMS.mount(document.getElementById("items"),{preview:true});
 /* ?demo=gacha：お試しの人で、すぐ出世ガチャの演出を見る */
-if(new URLSearchParams(location.search).get("demo")==="gacha"){try{localStorage.setItem("hub-player","おとな（ためし）")}catch(e){}drawWho();ITEMS.refresh();setTimeout(()=>{const b=document.querySelector('[data-t="gacha"]');b&&b.click();},800);}
+const DEMO=new URLSearchParams(location.search).get("demo")||"";if(DEMO==="gacha4")window.__itForce=4;
+if(DEMO.indexOf("gacha")===0){try{localStorage.setItem("hub-player","おとな（ためし）")}catch(e){}drawWho();ITEMS.refresh();setTimeout(()=>{const b=document.querySelector('[data-t="gacha"]');b&&b.click();},800);}
 </script>
 </body>
 </html>

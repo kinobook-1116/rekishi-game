@@ -180,16 +180,21 @@ window.ITEMS = (function () {
     ".it-chest .row{display:flex;justify-content:center;gap:clamp(0px,2vw,18px);margin-top:8px}" +
     ".it-chest .ch{position:relative;background:none;border:0;padding:0;cursor:pointer;width:clamp(96px,28vw,200px);animation:it-bob 1.6s ease-in-out infinite;border-radius:16px}" +
     ".it-chest .ch:hover,.it-chest .ch:focus-visible{outline:3px solid #f5d77a;outline-offset:-6px}" +
-    ".it-chest .spr{display:block;width:100%;aspect-ratio:1;background-size:2000% 100%;background-position:0 0;background-repeat:no-repeat}" +
+    ".it-chest .spr{display:block;width:100%;mix-blend-mode:lighten;aspect-ratio:1;background-size:2000% 100%;background-position:0 0;background-repeat:no-repeat}" +
     ".it-chest .picked .ch:not(.pick),.it-chest.picked .ch:not(.pick){opacity:.2;filter:grayscale(1);animation:none;transition:opacity .4s}" +
-    ".it-chest.picked .ch.pick{animation:it-shake .6s ease-in-out}" +
-    ".it-chest.picked .ch.pick .spr{animation:it-open 1.6s steps(19) .6s forwards}" +
-    ".it-chest.picked .ch.g4 .spr{animation:it-open 1.6s steps(19) .6s forwards,it-rain 1.2s linear 1s infinite}" +
+    ".it-chest.picked .ch.pick{animation:it-shake .9s ease-in-out}" +
+    ".it-chest .ch::before{content:'';position:absolute;inset:-18%;border-radius:50%;opacity:0;pointer-events:none;-webkit-mask:radial-gradient(circle,transparent 40%,#000 58%);mask:radial-gradient(circle,transparent 40%,#000 58%)}.it-chest .ch.pick{outline:none!important}" +
+    ".it-chest.picked .ch.g3::before{background:radial-gradient(circle,rgba(255,215,90,1) 45%,rgba(255,200,60,.6) 60%,rgba(255,200,60,0) 72%);animation:it-halo 1.4s .9s ease-out forwards}" +
+    ".it-chest.picked .ch.g4::before{background:conic-gradient(#ff8fb1,#ffd36e,#9be7a5,#8fd3ff,#c9a2ff,#ff8fb1);filter:blur(10px);animation:it-halo 1.4s .9s ease-out forwards,it-spin 2s linear .9s infinite}" +
+    ".it-chest.picked .ch.pick .spr{position:relative;animation:it-open 1.6s steps(19) .9s forwards}" +
+    ".it-chest.picked .ch.g4 .spr{position:relative;animation:it-open 1.6s steps(19) .9s forwards,it-rain 1s linear 1.3s infinite}" +
     "@keyframes it-open{from{background-position:0 0}to{background-position:100% 0}}" +
     "@keyframes it-rain{from{filter:hue-rotate(0deg) saturate(1.4)}to{filter:hue-rotate(360deg) saturate(1.4)}}" +
     "@keyframes it-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}" +
-    "@keyframes it-shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}" +
-    "@media(prefers-reduced-motion:reduce){.it-chest .ch{animation:none}.it-chest.picked .ch.pick{animation:none}.it-chest.picked .ch.pick .spr{animation:none;background-position:100% 0}}" +
+    "@keyframes it-shake{0%,100%{transform:rotate(0) scale(1)}15%{transform:rotate(-12deg) scale(1.08)}30%{transform:rotate(11deg) scale(1.08)}45%{transform:rotate(-9deg) scale(1.1)}60%{transform:rotate(8deg) scale(1.1)}75%{transform:rotate(-5deg) scale(1.12)}90%{transform:rotate(3deg) scale(1.15)}}" +
+    "@keyframes it-halo{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1.25)}}" +
+    "@keyframes it-spin{to{rotate:360deg}}" +
+    "@media(prefers-reduced-motion:reduce){.it-chest .ch{animation:none}}" +
     ".it-empty{color:var(--sub,#6f6151);font-weight:700}";
   function addCss() { if (document.getElementById("it-css")) return; var s = document.createElement("style"); s.id = "it-css"; s.textContent = css; document.head.appendChild(s); }
 
@@ -421,7 +426,7 @@ window.ITEMS = (function () {
   function bonus() {
     if (!player()) return;
     loadData(function () {
-      var s = load(), cs = DATA.cards.filter(function (c) { return c.rarity >= 3 && c.rarity < 5; });
+      var s = load(), min = window.__itForce || 3, cs = DATA.cards.filter(function (c) { return c.rarity >= min && c.rarity < 5; });
       var p = cs.filter(function (c) { return !s.own[c.id]; }); if (!p.length) p = cs;
       /* 3つの箱の中身を先に決めておく（同じカードは入れない） */
       var box = [], pool = p.slice();
@@ -454,7 +459,7 @@ window.ITEMS = (function () {
       setTimeout(function () {
         o.remove();
         reveal(grant(c.id), c.rarity === 4 ? "🌈 出世のごほうび！ ★4 虹のカード！" : "✨ 出世のごほうび！ ★3 金のカード！", checkSecret);
-      }, 2600);
+      }, 3000);
     });
   }
   function hook() {
