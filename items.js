@@ -206,7 +206,7 @@ window.ITEMS = (function () {
   }
   function zukan(s) {
     var cs = DATA.cards, own = cs.filter(function (c) { return s.own[c.id]; }).length;
-    var h = '<p class="it-note">クイズで1回目に正解すると 🪙+10。ステージや章をクリアすると、その時代の宝箱があくよ。相棒が出世すると、ガチャが1回まわせるよ。</p><div class="it-prog"><div class="t"><span>あつめたカード</span><span><b>' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
+    var h = '<p class="it-note">クイズで1回目に正解すると 🪙+10。ステージや章をクリアすると、その時代の宝箱があくよ。相棒が出世すると、金以上確定のガチャが1回まわせるよ。</p><div class="it-prog"><div class="t"><span>あつめたカード</span><span><b>' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
     h += '<div class="it-f" data-f="era"><button type="button" data-x="" class="' + (fEra ? "" : "on") + '">ぜんぶ</button>' + DATA.eras.filter(function (e) { return cs.some(function (c) { return c.era === e; }); }).map(function (e) {
       var a = cs.filter(function (c) { return c.era === e; }), n = a.filter(function (c) { return s.own[c.id]; }).length;
       return '<button type="button" data-x="' + esc(e) + '" class="' + (fEra === e ? "on" : "") + '">' + esc(e) + '<small>' + n + '/' + a.length + '</small></button>';
@@ -401,18 +401,18 @@ window.ITEMS = (function () {
       })(0);
     }); });
   }
-  /* 相棒が出世したときのごほうび：まだ持っていないカードから1枚（全部の時代から） */
+  /* 相棒が出世したときのごほうび：金（★3）以上確定。まだ持っていないカードから1枚（全部の時代から） */
   function bonus() {
     if (!player()) return;
     loadData(function () {
-      var s = load(), cs = DATA.cards.filter(function (c) { return c.rarity < 5; });
+      var s = load(), cs = DATA.cards.filter(function (c) { return c.rarity >= 3 && c.rarity < 5; });
       var p = cs.filter(function (c) { return !s.own[c.id]; }); if (!p.length) p = cs;
       var tot = 0; p.forEach(function (c) { tot += rar(c).dropWeight; });
       var r = Math.random() * tot, pick = p[p.length - 1];
       for (var i = 0; i < p.length; i++) { r -= rar(p[i]).dropWeight; if (r < 0) { pick = p[i]; break; } }
       (function wait(n) {
         if (n < 40 && document.querySelector(".bd-over,.it-over")) { setTimeout(function () { wait(n + 1); }, 400); return; }
-        reveal(grant(pick.id), "🎉 相棒の出世ごほうび！ ガチャで出た！", checkSecret);
+        reveal(grant(pick.id), "🎉 相棒の出世ごほうび！ 金以上確定ガチャ！", checkSecret);
       })(0);
     });
   }
