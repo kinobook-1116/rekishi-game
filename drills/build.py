@@ -219,6 +219,13 @@ for eid,ename,esub in ERAS:
             n3=f"{cname}のことば③（正誤問題）"
             stages.append({"type":"tf","name":n3,"intro":f"{ename}の{cname}の言葉と説明の組み合わせ。正しい？まちがい？「1つ」「2つ」「すべて」「誤っているもの」をよく読もう。","qs":tq})
             cats.append([n3,cid])
+    # 地名・地図（drills/maps.json → tools/mkmap.py が maps.js を書く）
+    MJ=json.load(open(os.path.join(root,'drills','maps.json'),encoding='utf-8'))
+    if eid in MJ:
+        mq=[dict(q,v="%s_%d"%(eid,k)) for k,m in enumerate(MJ[eid]) for q in m['qs']]
+        nm="地図でさがせ！"
+        stages.append({"type":"map","name":nm,"intro":f"{ename}の地名を、地図の上でさがそう。●をタップして答えてね。","qs":mq})
+        cats.append([nm,"chimei"])
     # 手作りの問題（drills/extra/<時代>.json）を、その分野のあとに足す
     xp=os.path.join(root,'drills','extra',eid+'.json')
     if os.path.exists(xp):
@@ -231,7 +238,7 @@ for eid,ename,esub in ERAS:
     APP={"id":"drill-"+eid,"icon":"📝","title":title,"sub":(esub or ename)+"<br>政治・社会と経済・文化・外交の言葉を、分野ごとに練習しよう",
          "host":{"face":"🦉","name":"ドリルの先生","say":"分野ごとに言葉を練習するよ。説明を読んで、どの言葉か考えよう！"},
          "ranks":[{"min":95,"name":"ことば博士","face":"🎓","msg":"ほぼ完ぺき！"},{"min":80,"name":"老中級","face":"🎖️","msg":"まちがえたところだけ見直そう。"},{"min":60,"name":"見習い役人","face":"📜","msg":"いい調子。📖の辞書で説明を読み直そう。"},{"min":0,"name":"寺子屋の子","face":"🌱","msg":"ここから！まちがえたステージをもう一度。"}],
-         "stages":stages}
+         "stages":stages,"credits":["地図：地球地図日本（国土地理院）の都道府県境データ（dataofjapan/land）と、Natural Earth の陸地・湖のデータをもとに作成"]}
     html=tpl.replace('__TITLE__',title).replace('__ID__','drill-'+eid).replace('__APP__',json.dumps(APP,ensure_ascii=False,indent=0))
     open(os.path.join(root,f'drill-{eid}.html'),'w',encoding='utf-8').write(html)
     out[f'drill-{eid}.html']={"era":eid,"name":ename,"title":title,"cats":cats,"n":sum(len(s['qs']) for s in stages)}

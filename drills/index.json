@@ -53,11 +53,15 @@
     "gaikou"
    ],
    [
+    "地図でさがせ！",
+    "chimei"
+   ],
+   [
     "社会・経済④（古墳時代のくらし）",
     "keizai"
    ]
   ],
-  "n": 101
+  "n": 110
  },
  "drill-asuka.html": {
   "era": "asuka",
@@ -105,11 +109,15 @@
     "gaikou"
    ],
    [
+    "地図でさがせ！",
+    "chimei"
+   ],
+   [
     "社会・経済④（飛鳥のくらしと土地）",
     "keizai"
    ]
   ],
-  "n": 73
+  "n": 81
  },
  "drill-nara.html": {
   "era": "nara",
@@ -163,9 +171,13 @@
    [
     "外交のことば③（正誤問題）",
     "gaikou"
+   ],
+   [
+    "地図でさがせ！",
+    "chimei"
    ]
   ],
-  "n": 93
+  "n": 99
  },
  "drill-heian.html": {
   "era": "heian",
@@ -221,6 +233,10 @@
     "gaikou"
    ],
    [
+    "地図でさがせ！",
+    "chimei"
+   ],
+   [
     "外交④（なぜ？どうなった？）",
     "gaikou"
    ],
@@ -233,7 +249,7 @@
     "keizai"
    ]
   ],
-  "n": 97
+  "n": 106
  },
  "drill-kamakura.html": {
   "era": "kamakura",
@@ -287,9 +303,13 @@
    [
     "外交のことば③（正誤問題）",
     "gaikou"
+   ],
+   [
+    "地図でさがせ！",
+    "chimei"
    ]
   ],
-  "n": 99
+  "n": 105
  },
  "drill-muromachi.html": {
   "era": "muromachi",
@@ -343,9 +363,13 @@
    [
     "外交のことば③（正誤問題）",
     "gaikou"
+   ],
+   [
+    "地図でさがせ！",
+    "chimei"
    ]
   ],
-  "n": 98
+  "n": 108
  },
  "drill-azuchi.html": {
   "era": "azuchi",
@@ -455,9 +479,13 @@
    [
     "外交のことば③（正誤問題）",
     "gaikou"
+   ],
+   [
+    "地図でさがせ！",
+    "chimei"
    ]
   ],
-  "n": 116
+  "n": 126
  },
  "drill-edo2.html": {
   "era": "edo2",
@@ -511,9 +539,13 @@
    [
     "外交のことば③（正誤問題）",
     "gaikou"
+   ],
+   [
+    "地図でさがせ！",
+    "chimei"
    ]
   ],
-  "n": 79
+  "n": 86
  },
  "drill-bakumatsu.html": {
   "era": "bakumatsu",
@@ -557,11 +589,15 @@
     "gaikou"
    ],
    [
+    "地図でさがせ！",
+    "chimei"
+   ],
+   [
     "文化④（幕末の学問・塾・思想）",
     "bunka"
    ]
   ],
-  "n": 76
+  "n": 86
  },
  "drill-meiji.html": {
   "era": "meiji",
@@ -615,9 +651,13 @@
    [
     "外交のことば③（正誤問題）",
     "gaikou"
+   ],
+   [
+    "地図でさがせ！",
+    "chimei"
    ]
   ],
-  "n": 119
+  "n": 129
  },
  "drill-taisho.html": {
   "era": "taisho",
@@ -673,11 +713,15 @@
     "gaikou"
    ],
    [
+    "地図でさがせ！",
+    "chimei"
+   ],
+   [
     "文化④（時代をまたぐ正誤問題）",
     "bunka"
    ]
   ],
-  "n": 89
+  "n": 94
  },
  "drill-showa1.html": {
   "era": "showa1",
@@ -721,11 +765,15 @@
     "gaikou"
    ],
    [
+    "地図でさがせ！",
+    "chimei"
+   ],
+   [
     "文化④（戦争中のくらし・時代をまたぐ正誤問題）",
     "bunka"
    ]
   ],
-  "n": 75
+  "n": 83
  },
  "drill-showa2.html": {
   "era": "showa2",
@@ -779,8 +827,12 @@
    [
     "外交のことば③（正誤問題）",
     "gaikou"
+   ],
+   [
+    "地図でさがせ！",
+    "chimei"
    ]
   ],
-  "n": 76
+  "n": 84
  }
 }
