@@ -167,7 +167,7 @@ window.ITEMS = (function () {
   function addCss() { if (document.getElementById("it-css")) return; var s = document.createElement("style"); s.id = "it-css"; s.textContent = css; document.head.appendChild(s); }
 
   function face(c, show) {
-    if (show && c.img) return '<div class="face r' + c.rarity + '"><img src="' + BASE + esc(c.img) + '" alt="' + esc(c.name) + '" loading="lazy"></div>';
+    if (show && c.img) return '<div class="face r' + c.rarity + '"><img src="' + BASE + esc(c.img) + '?v=' + esc(DATA.version) + '" alt="' + esc(c.name) + '" loading="lazy"></div>';
     if (show) return '<div class="face ph r' + c.rarity + '"><span class="pn">' + esc(c.name) + '</span><span class="wip">絵はじゅんび中</span></div>';
     return '<div class="face ph r' + c.rarity + '"><span class="q">？</span></div>';
   }
