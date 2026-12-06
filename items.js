@@ -196,7 +196,7 @@ window.ITEMS = (function () {
   function refresh() { if (root && DATA) draw(); }
   function draw() {
     if (!root) return;
-    if (!player()) { root.innerHTML = '<p class="it-empty">上の「だれがあそぶ？」で名前をえらぶと、図鑑と骨董屋が使えるよ。</p>'; return; }
+    if (!player()) { root.innerHTML = '<p class="it-empty">右上で「のん」か「お試し」をえらぶと、図鑑と骨董屋が使えるよ。</p>'; return; }
     var s = load();
     root.innerHTML = '<div class="it"><div class="it-top"><div class="it-seg">' +
       '<button type="button" data-v="zukan" class="' + (view === "zukan" ? "on" : "") + '">📚 図鑑</button>' +
