@@ -203,7 +203,8 @@ window.HUBKIT = (function () {
       '<button type="button" data-k="sim"><span class="i">🎮</span><span class="sm">シミュレーション</span></button>' +
       '<button type="button" data-k="review"><span class="i">🔁</span>復習</button>' +
       '<button type="button" data-k="bm"><span class="i">📖<b></b></span>ことば</button>' +
-      '<button type="button" data-k="buddy"><span class="i pet">' + petIcon() + '</span>相棒</button>';
+      '<button type="button" data-k="buddy"><span class="i pet">' + petIcon() + '</span>相棒</button>' +
+      '<button type="button" data-k="item"><span class="i">🎴</span>アイテム</button>';
     bar.onclick = function (e) {
       var b = e.target.closest("[data-k]"); if (!b) return;
       var k = b.dataset.k;

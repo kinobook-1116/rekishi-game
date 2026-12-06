@@ -11,7 +11,12 @@ window.ITEMS = (function () {
     if (DATA) { cb(); return; }
     waiting.push(cb);
     if (waiting.length > 1) return;
-    fetch(BASE + "data/cards.json?v=202612061800").then(function (r) { return r.json(); }).then(function (d) {
+    fetch(BASE + "data/cards.json?v=202612061900").then(function (r) { return r.json(); }).then(function (d) {
+      /* 絵がまだないカードは、図鑑・骨董屋・宝箱のどこにも出さない（d.all に全100枚を残す） */
+      d.all = d.cards;
+      d.cards = d.all.filter(function (c) { return !!c.img; });
+      var has = {}; d.cards.forEach(function (c) { has[c.id] = 1; });
+      d.sets = d.sets.filter(function (st) { return st.cards.every(function (id) { return has[id]; }); });
       DATA = d; var w = waiting; waiting = []; w.forEach(function (f) { f(); });
     });
   }
@@ -167,7 +172,7 @@ window.ITEMS = (function () {
   function zukan(s) {
     var cs = DATA.cards, own = cs.filter(function (c) { return s.own[c.id]; }).length;
     var h = '<div class="it-prog"><div class="t"><span>あつめたカード</span><span><b>' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
-    h += '<div class="it-f" data-f="era"><button type="button" data-x="" class="' + (fEra ? "" : "on") + '">ぜんぶ</button>' + DATA.eras.map(function (e) {
+    h += '<div class="it-f" data-f="era"><button type="button" data-x="" class="' + (fEra ? "" : "on") + '">ぜんぶ</button>' + DATA.eras.filter(function (e) { return cs.some(function (c) { return c.era === e; }); }).map(function (e) {
       var a = cs.filter(function (c) { return c.era === e; }), n = a.filter(function (c) { return s.own[c.id]; }).length;
       return '<button type="button" data-x="' + esc(e) + '" class="' + (fEra === e ? "on" : "") + '">' + esc(e) + '<small>' + n + '/' + a.length + '</small></button>';
     }).join("") + '</div>';
@@ -183,7 +188,7 @@ window.ITEMS = (function () {
       var y = !!s.own[c.id];
       return '<button type="button" class="it-c ' + (y ? "y" : "no") + '" data-id="' + c.id + '">' + face(c, y) + '<span class="nm">' + (y ? esc(c.name) : "？？？") + '</span></button>';
     }).join("") + '</div>' : '<p class="it-empty">この組み合わせのカードはないよ。</p>';
-    h += '<h3 class="sh">🎴 セットをそろえよう</h3><div class="it-sets">' + DATA.sets.map(function (st) {
+    if (DATA.sets.length) h += '<h3 class="sh">🎴 セットをそろえよう</h3><div class="it-sets">' + DATA.sets.map(function (st) {
       var n = st.cards.filter(function (id) { return s.own[id]; }).length, done = n === st.cards.length;
       return '<div class="it-set' + (done ? " done" : "") + '"><h4>' + esc(st.name) + '<span>' + (done ? "そろった！" : n + "/" + st.cards.length) + '・🪙' + st.rewardCoins + '</span></h4><ul>' +
         st.cards.map(function (id) { var c = byId(id), y = s.own[id]; return '<li class="' + (y ? "y" : "") + '">' + (y ? esc(c.name) : "？") + '</li>'; }).join("") + '</ul></div>';
@@ -193,6 +198,7 @@ window.ITEMS = (function () {
   function shop(s) {
     var h = '<p class="it-note">クイズでためたコインで、まだもっていないカードを買えるよ。時代のクイズをクリアすると、その時代のたなが開くよ。</p>';
     DATA.eras.forEach(function (e) {
+      if (!DATA.cards.some(function (c) { return c.era === e; })) return;
       var open = !!s.shop[e], left = DATA.cards.filter(function (c) { return c.era === e && !s.own[c.id]; });
       h += '<div class="it-shelf"><h3>' + (open ? "🏺 " : "🔒 ") + esc(e) + 'のたな</h3>';
       if (!open) h += '<p class="lock">' + esc(e) + 'のクイズをクリアすると、たなが開くよ。</p>';

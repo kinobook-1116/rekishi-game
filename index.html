@@ -126,6 +126,10 @@ header p{margin:0;font-size:17px;opacity:.92}
   <h2 class="sh">🎮 歴史シミュレーション <small>相談役になって、史実どおりに歴史を進めよう</small></h2>
   <div id="sims" class="grid sims"></div>
   </section>
+  <section class="view" data-view="item" hidden>
+  <h2 class="sh">🎴 アイテム <small>クイズで手に入れたカードをあつめよう</small></h2>
+  <div id="items"></div>
+  </section>
   <section class="view" data-view="buddy" hidden>
   <h2 class="sh">🐾 相棒</h2>
   <div id="buddy"></div>
@@ -133,7 +137,7 @@ header p{margin:0;font-size:17px;opacity:.92}
 </div></main>
 
 
-<script src="buddy.js?v=202612061058"></script><script src="hubkit.js?v=202612061058"></script>
+<script src="buddy.js?v=202612061058"></script><script src="items.js?v=202612061900"></script><script src="hubkit.js?v=202612061900"></script>
 <script src="cats.js?v=202612061058"></script>
 <script>
 {
@@ -221,7 +225,7 @@ function drawSims(){
 }
 function drawTools(){}
 function showView(){
- const v=(location.hash||"#home").slice(1), ok=["home","sim","buddy"].includes(v)?v:"home";
+ const v=(location.hash||"#home").slice(1), ok=["home","sim","buddy","item"].includes(v)?v:"home";
  document.querySelectorAll("[data-view]").forEach(el=>el.hidden=el.dataset.view!==ok);
  if(window.HUBKIT&&HUBKIT.barActive) HUBKIT.barActive(ok);
  window.scrollTo(0,0);
@@ -241,11 +245,13 @@ function drawWho(){
 }
 drawWho();
 if(window.BUDDY) BUDDY.mountHub(document.getElementById("buddy"));
+if(window.ITEMS) ITEMS.mount(document.getElementById("items"));
 document.getElementById("who").addEventListener("click",ev=>{
   const b=ev.target.closest("[data-p]"); if(!b) return;
   try{localStorage.setItem("hub-player",b.dataset.p)}catch(e){}
   drawWho();
   if(window.BUDDY) BUDDY.refresh();
+  if(window.ITEMS) ITEMS.refresh();
 });
 document.getElementById("list").addEventListener("click",ev=>{
   const a=ev.target.closest("a.card");if(!a)return;
