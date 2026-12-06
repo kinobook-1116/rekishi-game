@@ -205,7 +205,7 @@ function draw(){
   list.innerHTML='<p class="hint0">先に時代をえらんでね。えらぶと分野が押せるようになるよ。</p>'; try{localStorage.setItem("hub-sel",JSON.stringify(SEL))}catch(x){} drawTools(); drawSims(); return; }
  const cats=C?C.list:[];
  if(!SEL.cat||!cats.some(c=>c.id===SEL.cat)||!countFor(SEL.eras,SEL.cat)){ const f=cats.find(c=>countFor(SEL.eras,c.id)); SEL.cat=f?f.id:"sougou"; }
- document.getElementById("catT").innerHTML=cats.map(c=>{const n=countFor(SEL.eras,c.id); return `<button type="button" class="tile ${SEL.cat===c.id?"on":""}" data-cat="${c.id}" ${n?"":"disabled"}><span class="i">${c.icon}</span><span>${esc(c.name)}</span>${n?"":"<small>まだないよ</small>"}</button>`;}).join("");
+ document.getElementById("catT").innerHTML=cats.map(c=>{const n=countFor(SEL.eras,c.id); return `<button type="button" class="tile ${SEL.cat===c.id?"on":""}" data-cat="${c.id}" ${n?"":"disabled"}><span class="i">${c.icon}</span><span>${esc(c.name)}</span></button>`;}).join("");
  const cc=C&&C.info(SEL.cat);
  document.getElementById("list").innerHTML=`<section class="era" style="--c:${cc?cc.c:"#1d3557"}"><div class="grid">${itemsFor(SEL.eras,SEL.cat).join("")}</div></section>`;
  try{localStorage.setItem("hub-sel",JSON.stringify(SEL))}catch(x){}
