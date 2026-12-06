@@ -1,13 +1,14 @@
 /* ===== 歴史ゲーム館：相棒（育成と相棒カード） =====
    - 保存はこの端末の localStorage（プレイヤーごと）
-   - 経験値は「1回目で正解」のときだけ。同じ問題は1日1回まで。前にまちがえた問題を、1時間以上たってから1回目で正解するとボーナス */
+   - 経験値は「1回目で正解」で +1 だけ。同じ問題は1日1回まで（v2：前のしくみの10分の1にそろえた）
+   - 出世の知らせは問題のとちゅうでは出さず、ステージや章が終わったとき・ホームを開いたときに出す */
 window.BUDDY = (function () {
   var ANIMALS = [["hamster", "ハムスター"], ["mouse", "ねずみ"], ["rabbit", "うさぎ"], ["cat", "ねこ"],
     ["penguin", "ペンギン"], ["polarbear", "シロクマ"], ["blackcat", "くろねこ"], ["chick", "ひよこ"],
     ["momonga", "フクロモモンガ"]];
   var GEN2 = { penguin: 1, polarbear: 1, blackcat: 1, chick: 1 };
   var RANKS = ["寺子屋の子", "見習い役人", "若年寄", "老中", "大老"];
-  var TH = [0, 100, 300, 700, 1500];
+  var TH = [0, 10, 30, 70, 150];
   var BASE = (document.currentScript && document.currentScript.src || "").replace(/buddy\.js.*$/, "");
   var hubEl = null;
 
@@ -37,7 +38,10 @@ window.BUDDY = (function () {
   }
   function aname(a) { for (var i = 0; i < ANIMALS.length; i++) if (ANIMALS[i][0] === a) return ANIMALS[i][1]; return ""; }
   function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
-  function pet(s) { return s && s.cur ? s.pets[s.cur] : null; }
+  function pet(s) {
+    if (s && s.pets && !s.v2) { Object.keys(s.pets).forEach(function (k) { var p = s.pets[k]; p.xp = Math.round((p.xp || 0) / 10); }); s.v2 = 1; delete s.missed; save(s); }
+    return s && s.cur ? s.pets[s.cur] : null;
+  }
 
   /* ---------- 見た目（CSS） ---------- */
   var css = "" +
@@ -168,26 +172,31 @@ window.BUDDY = (function () {
     var s = load(), p = pet(s);
     if (!p || !r || r.ev !== "回答" || (r.ok !== "○" && r.ok !== "×")) return;
     var qk = [r.game, r.sec, r.q, r.step].join("|");
-    s.missed = s.missed || {};
-    if (r.ok === "×") { if (r.tryNo === 1) s.missed[qk] = Date.now(); save(s); react("bd-sad"); return; }
-    /* 「わたしはだれ？」：見たヒントが少ないほど多い（1つ15・2つ13・3つ以上10）。まちがえるとヒントが増えるので、何回目でも数える
-       記述のあとの「4択で再挑戦」は7 */
-    var hm = r.kind === "記述" && /ヒント(\d+)個目まで見た/.exec(r.note || "");
-    var pts = hm ? [15, 13, 10][Math.min(Number(hm[1]), 3) - 1] : (r.step === "4択で再挑戦" ? 7 : 10);
-    if (r.tryNo !== 1 && !hm) { react("bd-joy", null, "とれた！"); return; }
+    if (r.ok === "×") { react("bd-sad"); return; }
+    if (r.tryNo !== 1) { react("bd-joy", null, "とれた！"); return; }
     var d = today();
     if (!s.day || s.day.date !== d) s.day = { date: d, keys: {} };
-    var review = s.missed[qk] && (Date.now() - Number(s.missed[qk]) >= 3600000);
-    if (s.day.keys[qk] && !review) { react("bd-joy"); save(s); return; }
-    var gain = s.day.keys[qk] ? 0 : pts;
-    if (review) { gain += 10; delete s.missed[qk]; }
+    if (s.day.keys[qk]) { react("bd-joy"); save(s); return; }
     s.day.keys[qk] = 1;
-    var before = plv(p); p.xp += gain; var after = plv(p);
+    var before = plv(p); p.xp += 1; var after = plv(p);
+    if (after > before) s.evo = { a: s.cur, lv: after, name: p.name || aname(s.cur) };
     save(s);
-    react("bd-joy", gain ? "+" + gain : null, review ? "思い出せたね！" : null);
+    react("bd-joy", "+1", after > before ? "出世したよ！あとでカードをあげるね" : null);
     mountFloat(); if (hubEl) renderHub();
-    if (after > before) setTimeout(function () { evolveShow(s.cur, after, p.name || aname(s.cur), function () { if (hubEl) renderHub(); }); }, 700);
   }
+  /* 出世の知らせ：ステージ・章の終わりや、ホームを開いたときにまとめて出す */
+  function showEvo() {
+    var s = load(); if (!s || !s.evo) return;
+    var e = s.evo; delete s.evo; save(s);
+    evolveShow(e.a, e.lv, e.name, function () { if (hubEl) renderHub(); });
+  }
+  window.addEventListener("load", function () { ["stageEnd", "finalScreen", "chapterEnd", "result", "retryEnd"].forEach(function (fn) {
+    (function () {
+      var f = window[fn]; if (typeof f !== "function" || f.__bd) return;
+      var w = function () { var r = f.apply(this, arguments); setTimeout(showEvo, 400); return r; }; w.__bd = 1;
+      try { window[fn] = w; } catch (e) {}
+    })();
+  }); });
 
   /* ---------- 目次ページ：相棒コーナー ---------- */
   function renderHub() {
@@ -198,7 +207,7 @@ window.BUDDY = (function () {
     if (!s || !s.cur || s.choosing) { renderChoose(s); return; }
     var p = pet(s), lv = plv(p);
     preload(s.cur, lv);
-    var next = lv >= 4 ? "さいこうの位！" : "つぎの出世まで あと " + (TH[lv + 1] - p.xp);
+    var next = lv >= 4 ? "さいこうの位！" : "つぎの出世まで あと " + (TH[lv + 1] - p.xp) + "問";
     var pct = lv >= 4 ? 100 : Math.max(0, Math.round((p.xp - TH[lv]) / (TH[lv + 1] - TH[lv]) * 100));
     var cards = ANIMALS.map(function (A) {
       var pp = s.pets[A[0]], l = pp ? plv(pp) : -1;
@@ -212,7 +221,7 @@ window.BUDDY = (function () {
       '<div class="bd-main"><div class="bd-stage"><img class="bd-hubpet" src="' + anim(s.cur, lv, "base") + '" data-base="' + anim(s.cur, lv, "base") + '" alt="' + esc(p.name) + '"></div>' +
       '<div class="bd-info"><div class="bd-rank">' + RANKS[lv] + '</div><div class="bd-name">' + esc(p.name || aname(s.cur)) + '<small>（' + aname(s.cur) + '）</small></div>' +
       '<div class="bd-bar"><i style="width:' + pct + '%"></i></div><div class="bd-next">レベル ' + (lv + 1) + '／5　' + next + '</div>' +
-      '<p class="bd-note">1回目で正解すると経験値+10。「わたしはだれ？」はヒント1つで当てると+15、2つで+13、3つ以上で+10（4択で再挑戦は+7）。まちがえた問題を、1時間以上たってから1回目で正解するとボーナス+10。</p>' +
+      '<p class="bd-note">1回目で正解すると経験値+1（同じ問題は1日1回まで）。経験値10・30・70・150で出世するよ。</p>' +
       '<button type="button" class="bd-btn bd-ghost" data-act="new">相棒をかえる</button>' +
       '</div></div>' +
       '<div class="bd-shelfhead">相棒カード　' + nOwned + '／' + ANIMALS.length * 5 + '</div><div class="bd-shelf">' + cards + '</div></div>';
@@ -293,6 +302,7 @@ window.BUDDY = (function () {
     if (floatEl) { floatEl.remove(); floatEl = null; }
     var s2 = document.createElement("style"); s2.textContent = hubCss; document.head.appendChild(s2);
     el.addEventListener("click", hubClick);
+    setTimeout(showEvo, 600);
     el.addEventListener("keydown", function (e) { if (e.target.id === "bdName" && e.key === "Enter" && !e.isComposing) { var g = document.getElementById("bdGo"); if (g && !g.disabled) g.click(); } });
     el.addEventListener("input", function (e) { if (e.target.id === "bdName") { var er = document.getElementById("bdErr"); if (er) er.textContent = ""; } });
     renderHub();

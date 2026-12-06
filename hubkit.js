@@ -28,8 +28,8 @@ window.HUBKIT = (function () {
     if (!GL || !t) return null;
     var n = norm(t), best = null;
     for (var i = 0; i < GL.length; i++) {
-      var w = norm(GL[i].w);
-      if (w === n) return GL[i];
+      var raw = String(GL[i].w), alt = (raw.match(/（([^）]*)）/) || [])[1], w = norm(raw.replace(/（[^）]*）/g, ""));
+      if (w === n || (alt && norm(alt) === n)) return GL[i];
       if (w.length >= 2 && n.indexOf(w) >= 0 && (!best || w.length > norm(best.w).length)) best = GL[i];
     }
     return best;
@@ -45,11 +45,25 @@ window.HUBKIT = (function () {
   }
   var recent = [];
   /* 覚える言葉にするもの：仕分けは仕分けた言葉（グループ名は説明に）、ペアは「左 ― 右」、ほかは正解 */
+  /* ブックマークは「用語」だけ。答えが文のときは、その中の辞書の言葉が1つだけなら、その言葉にする */
+  function isTerm(t) { t = String(t || ""); return t.length >= 1 && t.length <= 16 && !/[。、！？\s―]/.test(t); }
+  function wordsIn(t) {
+    if (!GL) return [];
+    var n = norm(t), out = [];
+    GL.forEach(function (g) { var w = norm(g.w); if (w.length >= 2 && n.indexOf(w) >= 0) out.push(g); });
+    return out.filter(function (g) { return !out.some(function (h) { return h !== g && norm(h.w).length > norm(g.w).length && norm(h.w).indexOf(norm(g.w)) >= 0; }); });
+  }
   function termOf(r) {
-    if (!r.correct || r.kind === "正誤") return null;
-    var t0 = baseTerm(r), g = lookup(t0.w) || (r.kind === "仕分け" ? null : lookup(r.correct));
-    if (g) return { w: g.w, pre: "", g: g, src: t0.w };
-    return t0;
+    if (!r.correct || r.kind === "正誤" || r.kind === "仕分け" || r.kind === "ペア") return null;
+    var a = String(r.correct).replace(/^[『「]|[』」]$/g, "");
+    if (isTerm(a)) {
+      /* 答えの表記のまま入れる（「天守閣」は「天守閣」）。説明は辞書から */
+      var g = lookup(a);
+      return { w: a, pre: "", g: g };
+    }
+    var ws = wordsIn(a);
+    if (ws.length === 1) return { w: ws[0].w, pre: "", g: ws[0] };
+    return null;
   }
   function baseTerm(r) {
     if (r.kind === "仕分け") { var it = String(r.q).replace(/^[^：]*：/, ""); return { w: it, pre: "【" + r.correct + "】" }; }
