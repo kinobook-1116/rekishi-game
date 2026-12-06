@@ -2,7 +2,7 @@
 import json,os,re
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 idx=json.load(open(os.path.join(root,'drills','index.json'),encoding='utf-8'))
-ERAS=[("genshi","原始","旧石器〜弥生（〜3世紀）","#8a6d3b"),("asuka","古墳・飛鳥","3世紀後半〜710年","#6b8e23"),("nara","奈良","710年〜794年","#b5651d"),("heian","平安","794年〜1185年ごろ","#c2577a"),
+ERAS=[("genshi","原始・古墳","旧石器〜古墳（〜6世紀）","#8a6d3b"),("asuka","飛鳥","6世紀末〜710年","#6b8e23"),("nara","奈良","710年〜794年","#b5651d"),("heian","平安","794年〜1185年ごろ","#c2577a"),
  ("kamakura",None,None,None),("muromachi",None,None,None),("azuchi",None,None,None),("edo1","江戸前期","1603年〜1716年","#2f5d9a"),("edo2","江戸中期","1716年〜1843年ごろ","#3e6fb0"),("bakumatsu","江戸後期（幕末）","1853年〜1867年","#c0392b"),
  ("meiji","明治","1868年〜1912年","#2e6f9e"),("taisho","大正","1912年〜1926年","#7b5ea7"),("showa1","昭和（戦前・戦中）","1926年〜1945年","#5a5a5a"),("showa2","昭和（戦後）","1945年〜","#2a8c82")]
 # cats.js
