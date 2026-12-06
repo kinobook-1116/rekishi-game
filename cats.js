@@ -91,7 +91,11 @@ window.CATS = {
         APP.id = APP.id + "-" + c;
         var ci = self.info(c); if (ci) { APP.title = APP.title + "（" + ci.name + "）"; }
         try { G.best = JSON.parse(localStorage.getItem("best_" + APP.id) || "{}") || {}; } catch (e) { G.best = {}; }
-        goTitle(); return;
+        goTitle();
+        /* ?stage= があれば、そのステージから始める */
+        var sn = ""; try { sn = new URLSearchParams(location.search).get("stage") || ""; } catch (e) {}
+        if (sn) { for (var k = 0; k < APP.stages.length; k++) if (APP.stages[k].name === sn) { start([k]); break; } }
+        return;
       } catch (e) {}
     }
     start(plan);
