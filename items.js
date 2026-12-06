@@ -11,7 +11,7 @@ window.ITEMS = (function () {
     if (DATA) { cb(); return; }
     waiting.push(cb);
     if (waiting.length > 1) return;
-    fetch(BASE + "data/cards.json?v=202612070323").then(function (r) { return r.json(); }).then(function (d) {
+    fetch(BASE + "data/cards.json?v=202612070328").then(function (r) { return r.json(); }).then(function (d) {
       /* 絵がまだないカードは、図鑑・骨董屋・宝箱のどこにも出さない（d.all に全100枚を残す） */
       d.all = d.cards;
       d.cards = d.all.filter(function (c) { return !!c.img; });
@@ -146,6 +146,23 @@ window.ITEMS = (function () {
     ".it-try b{color:#d8452f}" +
     ".it-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9600;background:#fff6d8;border:2px solid #e9c95c;color:#6b4c00;font:900 17px/1 'Zen Maru Gothic',sans-serif;padding:8px 16px;border-radius:99px;box-shadow:0 4px 12px rgba(0,0,0,.12);animation:it-up 1.3s ease-out forwards;pointer-events:none}" +
     "@keyframes it-up{0%{opacity:0;transform:translate(-50%,8px)}15%{opacity:1;transform:translate(-50%,0)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}" +
+    ".it-f .lb{align-self:center;font-weight:800;font-size:14px;color:var(--sub,#6f6151);margin-right:2px}" +
+    ".it-flip{position:relative;width:min(360px,88vw)}" +
+    ".it-flip .x{position:absolute;right:-6px;top:-6px;z-index:3;width:40px;height:40px;border-radius:50%;border:2px solid var(--line,#e6d9bf);background:var(--card,#fffdf7);color:var(--ink,#2a2118);font-size:18px;cursor:pointer}" +
+    ".it-flip .in{position:relative;aspect-ratio:360/495;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.2,.4,1);cursor:pointer;outline:none}" +
+    ".it-flip .in.flip{transform:rotateY(180deg)}" +
+    ".it-flip .in:focus-visible{outline:3px solid var(--kin,#d9a521);outline-offset:6px;border-radius:14px}" +
+    ".it-flip .fr,.it-flip .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}" +
+    ".it-flip .fr .face{height:100%;aspect-ratio:auto;border-radius:14px}" +
+    ".it-flip .bk{transform:rotateY(180deg);background:var(--fr);padding:12px}" +
+    ".it-flip .bi{height:100%;overflow:auto;background:#fffdf7;color:#2a2118;border-radius:10px;padding:16px 16px 14px;text-align:left}" +
+    ".it-flip .bi h3{margin:0;font:900 22px/1.3 'Zen Maru Gothic',sans-serif}" +
+    ".it-flip .bi .rs{color:#c28a00;letter-spacing:2px;margin:2px 0 8px}" +
+    ".it-flip .bi .tg{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}.it-flip .bi .tg span{font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;background:#efe6d3}" +
+    ".it-flip .bi .ex{margin:0 0 10px;line-height:1.75;font-size:15.5px}.it-flip .bi .st2{font-weight:700;font-size:14px;margin:0 0 8px}" +
+    ".it-flip .bi .it-btn{margin:4px 0 0;width:100%}.it-flip .qw{font-size:13px;color:#6f6151;margin:6px 0 0}" +
+    ".it-flip .tip{text-align:center;color:#fff;font-weight:800;margin:12px 0 0;text-shadow:0 1px 3px rgba(0,0,0,.5)}" +
+    "@media(prefers-reduced-motion:reduce){.it-flip .in{transition:none}}" +
     ".it-empty{color:var(--sub,#6f6151);font-weight:700}";
   function addCss() { if (document.getElementById("it-css")) return; var s = document.createElement("style"); s.id = "it-css"; s.textContent = css; document.head.appendChild(s); }
 
@@ -160,7 +177,7 @@ window.ITEMS = (function () {
   }
 
   /* ---------- 画面 ---------- */
-  var root = null, view = "zukan", fEra = "", fField = "";
+  var root = null, view = "zukan", fEra = "", fField = "", fSort = "id", fOwn = "";
   function mount(el, o) {
     root = el; opts = o || {}; addCss();
     loadData(draw);
@@ -186,11 +203,16 @@ window.ITEMS = (function () {
     h += '<div class="it-f" data-f="field"><button type="button" data-x="" class="' + (fField ? "" : "on") + '">すべての分野</button>' + DATA.fields.map(function (f) {
       return '<button type="button" data-x="' + esc(f) + '" class="' + (fField === f ? "on" : "") + '">' + esc(f) + '</button>';
     }).join("") + '</div>';
+    h += '<div class="it-f" data-f="sort"><span class="lb">ならべかた</span>' + [["id", "番号順"], ["hi", "レア度が高い順 ★4→★1"], ["lo", "レア度が低い順 ★1→★4"]].map(function (o) {
+      return '<button type="button" data-x="' + o[0] + '" class="' + (fSort === o[0] ? "on" : "") + '">' + o[1] + '</button>';
+    }).join("") + '<button type="button" data-own="1" class="' + (fOwn ? "on" : "") + '">もっているカードだけ</button></div>';
     var list = cs.filter(function (c) {
       if (fEra && c.era !== fEra) return false;
       if (fField && c.mainField !== fField && c.subFields.indexOf(fField) < 0) return false;
+      if (fOwn && !s.own[c.id]) return false;
       return true;
     });
+    if (fSort !== "id") list = list.slice().sort(function (a, b) { return (fSort === "hi" ? b.rarity - a.rarity : a.rarity - b.rarity) || (a.id < b.id ? -1 : 1); });
     h += list.length ? '<div class="it-grid">' + list.map(function (c) {
       var y = !!s.own[c.id];
       return '<button type="button" class="it-c ' + (y ? "y" : "no") + '" data-id="' + c.id + '">' + face(c, y) + '<span class="nm">' + (y ? esc(c.name) : "？？？") + '</span></button>';
@@ -241,24 +263,40 @@ window.ITEMS = (function () {
   }
   function detail(id) {
     var c = byId(id), s = load(), y = !!s.own[id];
-    var tags = c.rarity === 5 ? "" : '<div class="tg"><span>' + esc(c.era) + '</span><span>' + esc(c.period) + '</span><span>' + esc(c.mainField) + '</span>' +
-      c.subFields.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join("") + '</div>';
-    var body;
-    if (y) {
-      var sets = DATA.sets.filter(function (st) { return st.cards.indexOf(id) >= 0; }).map(function (st) { return "🎴 " + st.name; }).join("　");
-      body = '<h3>' + esc(c.name) + '</h3><div class="rs">' + stars(c) + '</div>' + tags + '<p>' + esc(c.explanation) + '</p>' +
-        (sets ? '<p style="font-weight:700">' + esc(sets) + '</p>' : "") +
-        (s.own[id] > 1 ? '<p style="color:var(--sub,#6f6151);font-size:14px">これまでに ' + s.own[id] + ' 回手に入れたよ</p>' : "") +
-        (c.rarity < 5 ? '<a class="it-btn" href="' + BASE + 'sougou.html?mode=word&amp;w=' + encodeURIComponent(c.name) + '">▶ この言葉の問題をとく</a>' : "");
-    } else {
-      var p = rar(c).shopPrice, open = c.era && s.shop[c.era];
-      body = '<h3>？？？</h3><div class="rs">' + stars(c) + '</div>' + tags + '<p class="it-hint">💡 ' + esc(hintOf(c)) + '</p>' +
-        (p == null ? "" : open
-          ? '<button type="button" class="it-btn" data-buy="' + id + '"' + (s.coins >= p ? "" : " disabled") + '>🏺 骨董屋で買う（🪙' + p + '）</button>' + (s.coins >= p ? "" : '<p style="font-size:14px">あと ' + (p - s.coins) + ' コイン</p>')
-          : '<p style="font-size:14px;color:var(--sub,#6f6151)">' + esc(c.era) + 'のクイズをクリアすると、骨董屋で買えるようになるよ。</p>');
-    }
-    var m = modal(face(c, y) + '<div>' + body + '</div>');
+    if (y) { flipCard(c, s); return; }
+    var tags = c.rarity === 5 ? "" : '<div class="tg"><span>' + esc(c.era) + '</span><span>' + esc(c.mainField) + '</span></div>';
+    var p = rar(c).shopPrice, open = c.era && s.shop[c.era];
+    var body = '<h3>？？？</h3><div class="rs">' + stars(c) + '</div>' + tags + '<p class="it-hint">💡 ' + esc(hintOf(c)) + '</p>' +
+      (p == null ? "" : open
+        ? '<button type="button" class="it-btn" data-buy="' + id + '"' + (s.coins >= p ? "" : " disabled") + '>🏺 骨董屋で買う（🪙' + p + '）</button>' + (s.coins >= p ? "" : '<p style="font-size:14px">あと ' + (p - s.coins) + ' コイン</p>')
+        : '<p style="font-size:14px;color:var(--sub,#6f6151)">' + esc(c.era) + 'のステージをクリアすると、骨董屋で買えるようになるよ。</p>');
+    var m = modal(face(c, false) + '<div>' + body + '</div>');
     m.el.addEventListener("click", function (e) { var b = e.target.closest("[data-buy]"); if (b && !b.disabled) { m.close(); confirmBuy(b.dataset.buy); } });
+  }
+  /* 持っているカード：タップするとめくれて、うらに説明と関連問題 */
+  function flipCard(c, s) {
+    var tags = c.rarity === 5 ? "" : '<div class="tg"><span>' + esc(c.era) + '</span>' + (c.period && c.period !== c.era ? '<span>' + esc(c.period) + '</span>' : "") + '<span>' + esc(c.mainField) + '</span>' +
+      c.subFields.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join("") + '</div>';
+    var sets = DATA.sets.filter(function (st) { return st.cards.indexOf(c.id) >= 0; }).map(function (st) { return "🎴 " + st.name; }).join("　");
+    var q = c.quizWord ? '<a class="it-btn" href="' + BASE + 'sougou.html?mode=word&amp;w=' + encodeURIComponent(c.quizWord) + '">▶ 関連問題をとく（' + c.quizCount + '問）</a>' +
+      (c.quizWord !== c.name ? '<p class="qw">「' + esc(c.quizWord) + '」が出てくる問題</p>' : "") : (c.rarity < 5 ? '<p class="qw">関連問題は、これから増えるよ</p>' : "");
+    var back = '<div class="bk r' + c.rarity + '"><div class="bi"><h3>' + esc(c.name) + '</h3><div class="rs">' + stars(c) + '</div>' + tags +
+      '<p class="ex">' + esc(c.explanation) + '</p>' + (sets ? '<p class="st2">' + esc(sets) + '</p>' : "") + q +
+      (s.own[c.id] > 1 ? '<p class="qw">これまでに ' + s.own[c.id] + ' 回手に入れたよ</p>' : "") + '</div></div>';
+    var o = document.createElement("div"); o.className = "it-over it-flipov";
+    o.innerHTML = '<div class="it-flip" role="dialog" aria-modal="true" aria-label="' + esc(c.name) + '"><button type="button" class="x" aria-label="とじる">✕</button>' +
+      '<div class="in" tabindex="0"><div class="fr">' + face(c, true) + '</div>' + back + '</div><p class="tip">👆 カードをタップするとめくれるよ</p></div>';
+    addCss(); document.body.appendChild(o);
+    var inner = o.querySelector(".in");
+    function close() { o.remove(); document.removeEventListener("keydown", onKey); }
+    function onKey(e) { if (e.key === "Escape") close(); else if ((e.key === "Enter" || e.key === " ") && document.activeElement === inner) { e.preventDefault(); inner.classList.toggle("flip"); } }
+    document.addEventListener("keydown", onKey);
+    o.addEventListener("click", function (e) {
+      if (e.target === o || e.target.closest(".x")) { close(); return; }
+      if (e.target.closest("a")) return;
+      if (e.target.closest(".in")) inner.classList.toggle("flip");
+    });
+    inner.focus();
   }
   function confirmBuy(id) {
     var c = byId(id), s = load(), p = rar(c).shopPrice;
@@ -363,7 +401,8 @@ window.ITEMS = (function () {
     if (!root || !root.contains(e.target)) return;
     var b;
     if ((b = e.target.closest("[data-v]"))) { view = b.dataset.v; draw(); return; }
-    if ((b = e.target.closest(".it-f [data-x]"))) { if (b.parentNode.dataset.f === "era") fEra = b.dataset.x; else fField = b.dataset.x; draw(); return; }
+    if ((b = e.target.closest(".it-f [data-own]"))) { fOwn = fOwn ? "" : "1"; draw(); return; }
+    if ((b = e.target.closest(".it-f [data-x]"))) { var g = b.parentNode.dataset.f; if (g === "era") fEra = b.dataset.x; else if (g === "sort") fSort = b.dataset.x; else fField = b.dataset.x; draw(); return; }
     if ((b = e.target.closest("[data-id]"))) { detail(b.dataset.id); return; }
     if ((b = e.target.closest("[data-buy]"))) { if (b.getAttribute("aria-disabled") === "true") detail(b.dataset.buy); else confirmBuy(b.dataset.buy); return; }
     if ((b = e.target.closest("[data-t]"))) {
