@@ -14,6 +14,9 @@ BASES={  # id: (タイトル, [西,南,東,北], 幅, 使うデータ)
  "kanto":("🔍 関東（拡大）", [138.5,34.45,140.4,36.9],900,"jp"),
  "kyushu":("🔍 九州北部（拡大）", [129.3,31.9,132.2,34.1],900,"jp"),
  "asia": ("🌏 東アジア", [104,20,150,54],900,"world"),
+ "kinki_pf":("🗾 近畿のまわり（都府県をタップ）", [134.0,33.4,137.0,35.85],900,"pref"),
+ "kanto_pf":("🗾 関東のまわり（都県をタップ）", [138.2,34.55,141.0,37.25],900,"pref"),
+ "kyushu_pf":("🗾 九州北部（県をタップ）", [129.4,31.2,132.2,34.1],900,"pref"),
 }
 def load(p): return json.load(open(os.path.join(GEO,p)))
 _cache={}
@@ -52,6 +55,21 @@ def path(g,P,tol):
     return "".join(out)
 def base(bid):
     title,bb,W,kind=BASES[bid]; P,H,sx=proj(bb,W); tol=1.2/sx
+    if kind=="pref":
+        # 都道府県ごとの形（タップして答える）
+        clip=box(bb[0]-1,bb[1]-1,bb[2]+1,bb[3]+1); svg='<rect width="%d" height="%d" class="sea"/><g class="land">'%(W,H)
+        cx={}
+        for f in load('japan.geojson')['features']:
+            g=shape(f['geometry']).buffer(0).intersection(clip)
+            if g.is_empty: continue
+            d=path(g,P,tol)
+            if not d: continue
+            n=f['properties']['nam_ja']; svg+='<path d="%s" class="pf" data-n="%s"/>'%(d,n)
+            c=g.representative_point(); x,y=P(c.x,c.y); cx[n]=[round(x),round(y)]
+        svg+='</g>'
+        polys,lakes=layer("jp",bb)
+        svg+='<g class="lake">'+"".join('<path d="%s" class="lake"/>'%path(g,P,tol) for g in lakes if not g.is_empty and path(g,P,tol))+'</g>'
+        return {"w":W,"h":H,"svg":svg,"title":title,"mode":"pref","cx":cx},P
     polys,lakes=layer(kind,bb)
     svg='<rect width="%d" height="%d" class="sea"/><g class="land">'%(W,H)+"".join('<path d="%s"/>'%path(g,P,tol) for g in polys if not g.is_empty and path(g,P,tol))+'</g>'
     svg+='<g class="lake">'+"".join('<path d="%s" class="lake"/>'%path(g,P,tol) for g in lakes if not g.is_empty and path(g,P,tol))+'</g>'
@@ -64,9 +82,9 @@ def main():
     for eid,maps in spec.items():
         for k,m in enumerate(maps):
             P=PR[m['base']]; pts={}
-            for pid,(lon,lat,lab,*anc) in m['pts'].items():
+            for pid,(lon,lat,lab,*anc) in m.get('pts',{}).items():
                 x,y=P(lon,lat); pts[pid]=[round(x),round(y),lab,(anc[0] if anc else ("end" if x>MAPS[m['base']]['w']*0.7 else "start"))]
-            MAPS["%s_%d"%(eid,k)]={"base":m['base'],"title":m.get('title') or MAPS[m['base']]['title'],"pts":pts}
+            MAPS["%s_%d"%(eid,k)]={"base":m['base'],"title":m.get('title') or MAPS[m['base']]['title'],"pts":pts,"mode":MAPS[m['base']].get('mode','dot')}
     # 近すぎる点を知らせる
     for k,v in MAPS.items():
         if 'pts' not in v: continue

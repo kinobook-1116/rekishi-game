@@ -104,6 +104,7 @@ h2{font-size:22px;margin:4px 0 8px;font-weight:800}
 .mapbox svg{display:block;width:100%;height:auto}
 .mapbox .sea{fill:#cfe6f2}.mapbox .land path{fill:#f6efdf;stroke:#b9ad95;stroke-width:1.2}.mapbox .lake{fill:#cfe6f2;stroke:#9cc3d8;stroke-width:1.2}
 .mapbox .ml{font:700 19px "M PLUS 1p",sans-serif;fill:#9a8c74;text-anchor:middle;pointer-events:none}.mapbox .ml.w{fill:#5b8fae}
+.pfmap .lake{pointer-events:none}.pfmap .pf{cursor:pointer;transition:fill .15s}.pfmap .pf:hover{fill:#efe0bd}.pfmap .pf.ok{fill:#bfe3cc}.pfmap .pf.ng{fill:#f2c9c4}
 .mdot{cursor:pointer}.mdot .hit{fill:transparent}.mdot .dot{fill:#e3a72f;stroke:#fff;stroke-width:5;transition:r .15s}
 .mdot:hover .dot{fill:#c98a14}.mapbox .mlab{font:800 24px "M PLUS 1p",sans-serif;fill:#2b2622;paint-order:stroke;stroke:#fff;stroke-width:6;display:none;pointer-events:none}
 .mapbox .mlab.show{display:block}.mdot.ok .dot{fill:#2f8f5b}.mapbox .mlab.ok{fill:#2f8f5b}.mdot.ng .dot{fill:#c8463a}.mapbox .mlab.ng{fill:#c8463a}.mdot.ng{cursor:default}
@@ -175,7 +176,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612061048"></script><script src="hubkit.js?v=202612061048"></script><script src="maps.js?v=202612061048"></script><script src="cats.js?v=202612061048"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612061052"></script><script src="hubkit.js?v=202612061052"></script><script src="maps.js?v=202612061052"></script><script src="cats.js?v=202612061052"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1463,7 +1464,7 @@ try{const b=JSON.parse(localStorage.getItem("best_"+APP.id)||"{}");G.best=b;}cat
 function saveBest(){try{localStorage.setItem("best_"+APP.id,JSON.stringify(G.best));}catch(e){}}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function toTop(){window.scrollTo({top:0,behavior:"smooth"});}
-function norm(t){return (t||"").normalize("NFKC").replace(/[\s　「」『』()（）・、。,.!！?？]/g,"").replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));}
+function norm(t){return (t||"").normalize("NFKC").replace(/[\s　「」『』()（）・、。,.!！?？]/g,"").replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/龍/g,"竜");}
 function esc(t){return t;}
 function isSub(a,b){let i=0;for(const ch of b){if(ch===[...a][i])i++;}return i===[...a].length;}
 function hit(list,nv){return (list||[]).some(a=>{const na=norm(a);const L=[...na].length,M=[...nv].length;return na===nv||(L>=3&&isSub(na,nv)&&M<=L+4)||(L===2&&nv.startsWith(na)&&M<=L+3);});}
@@ -1495,6 +1496,34 @@ function goTitle(){
 const MAPS=Object.assign({},window.MAPS||{});  /* maps.js（tools/mkmap.py が書く） */
 
 /* ===== 地図でさがせ（map） ===== */
+/* 都道府県をタップするタイプ（近畿・関東・九州のこまかい場所は、都道府県が分かればOK） */
+function drawPref(st,q,M,B){
+  app.innerHTML=`<div class="card">
+    <div class="small">${S.qk+1} / ${st.qs.length}　${M.title||B.title||""}</div>
+    <div class="q">${q.q}</div>
+    <div class="mapbox pfmap"><svg viewBox="0 0 ${B.w} ${B.h}" xmlns="http://www.w3.org/2000/svg" onclick="pTap(event)">${B.svg}<g id="pflab"></g></svg></div>
+    <div id="fb"><div class="small center">都道府県をタップしよう</div></div>
+  </div>`;
+}
+function pLab(B,n,cls){ const c=B.cx[n]; if(!c) return; const g=document.getElementById("pflab"); g.insertAdjacentHTML("beforeend",`<text x="${c[0]}" y="${c[1]}" text-anchor="middle" class="mlab show ${cls}">${n}</text>`); }
+function pTap(ev){
+  const p=ev.target.closest&&ev.target.closest(".pf"); if(!p||S.mdone) return;
+  const st=APP.stages[S.si], q=st.qs[S.mq[S.qk]], M=MAPS[q.v], B=MAPS[M.base], n=p.dataset.n;
+  if(S.mwrong[n]) return;
+  const ok=n===q.pref;
+  HUB.log({sec:st.name, q:q.q, ans:n, ok, correct:q.pref, kind:"地図"});
+  if(ok){
+    S.mdone=true; if(!S.mmiss) mark(true); else if(S.mmiss===1) half({si:S.si,q:q.q,a:q.pref}); else mark(false,{si:S.si,q:q.q,a:q.pref}); stepDone();
+    p.classList.add("ok"); pLab(B,n,"ok");
+    const last=S.qk===st.qs.length-1;
+    document.getElementById("fb").innerHTML=`<div class="fb good">⭕ 正解！「${n}」<div class="n">${q.exp||""}</div></div>
+      <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawMap(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
+    setTimeout(()=>{const f=document.getElementById("fb");f&&f.scrollIntoView({behavior:"smooth",block:"center"});},60);
+  }else{
+    S.mwrong[n]=1; S.mmiss=(S.mmiss||0)+1; p.classList.add("ng"); pLab(B,n,"ng");
+    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ そこは「${n}」。もう一度さがしてみよう！</div>`;
+  }
+}
 function playMap(st){
   /* 地図ごとにまとめて、地図の中では順番をまぜる */
   const vs=[]; st.qs.forEach(q=>{ if(!vs.includes(q.v)) vs.push(q.v); });
@@ -1502,6 +1531,7 @@ function playMap(st){
 }
 function drawMap(st){
   const q=st.qs[S.mq[S.qk]], M=MAPS[q.v], B=M.base?MAPS[M.base]:M; S.mmiss=false; S.mdone=false; S.mwrong={};
+  if(B.mode==="pref") return drawPref(st,q,M,B);
   const dots=Object.entries(M.pts).map(([id,p])=>`<g class="mdot" id="md_${id}" onclick="mTap('${id}')"><circle cx="${p[0]}" cy="${p[1]}" r="34" class="hit"/><circle cx="${p[0]}" cy="${p[1]}" r="15" class="dot"/></g>`).join("")
     +Object.entries(M.pts).map(([id,p])=>`<text id="ml_${id}" x="${p[0]+(p[3]==="end"?-22:22)}" y="${p[1]+8}" text-anchor="${p[3]}" class="mlab">${p[2]}</text>`).join("");
   app.innerHTML=`<div class="card">
@@ -1519,7 +1549,8 @@ function mTap(id){
   const g=document.getElementById("md_"+id);
   if(ok){
     S.mdone=true;
-    if(!S.mmiss) mark(true);
+    const mrec={si:S.si,q:q.q,a:cname+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")};
+    if(!S.mmiss) mark(true); else if(S.mmiss===1) half(mrec); else mark(false,mrec);
     stepDone();
     document.querySelectorAll(".mdot,.mlab").forEach(e=>e.classList.add("show"));
     g.classList.add("ok"); document.getElementById("ml_"+id).classList.add("ok");
@@ -1529,7 +1560,7 @@ function mTap(id){
     setTimeout(()=>{const f=document.getElementById("fb");f&&f.scrollIntoView({behavior:"smooth",block:"center"});},60);
   }else{
     S.mwrong[id]=1;
-    if(!S.mmiss){ S.mmiss=true; mark(false,{si:S.si,q:q.q,a:cname+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")}); }
+    S.mmiss=(S.mmiss||0)+1;
     g.classList.add("ng"); document.getElementById("ml_"+id).classList.add("ng","show");
     document.getElementById("fb").innerHTML=`<div class="fb bad">❌ そこは「${name}」。もう一度さがしてみよう！</div>`;
   }
@@ -1558,7 +1589,7 @@ function stageIntro(){
   </div>`;
   toTop();
 }
-const STARRULE={pick:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",tf:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",type:"1回目に漢字で正解★1。ひらがな→漢字、ヒントを足して正解、4択（1回目）で正解は★0.5。それ以外は★なし。",_:"1回目で正解なら★1。まちがえたものは★なし（あとで復習に出るよ）。"};
+const STARRULE={map:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",pick:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",tf:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",type:"1回目に漢字で正解★1。ひらがな→漢字、ヒントを足して正解、4択（1回目）で正解は★0.5。それ以外は★なし。",_:"1回目で正解なら★1。まちがえたものは★なし（あとで復習に出るよ）。"};
 const HOW={
   sort:"出てくる言葉を、正しいグループのボタンに入れよう。まちがえたら、もう一度！",
   match:"左をタップしてから、右のペアをタップしよう。",
@@ -1870,6 +1901,6 @@ function tDone(st,q,head){
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 (function(){ let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 </script>
-<script src="tf.js?v=202612061048"></script>
+<script src="tf.js?v=202612061052"></script>
 </body>
 </html>
