@@ -11,7 +11,7 @@ window.ITEMS = (function () {
     if (DATA) { cb(); return; }
     waiting.push(cb);
     if (waiting.length > 1) return;
-    fetch(BASE + "data/cards.json?v=202612070336").then(function (r) { return r.json(); }).then(function (d) {
+    fetch(BASE + "data/cards.json?v=202612070347").then(function (r) { return r.json(); }).then(function (d) {
       /* 絵がまだないカードは、図鑑・骨董屋・宝箱のどこにも出さない（d.all に全100枚を残す） */
       d.all = d.cards;
       d.cards = d.all.filter(function (c) { return !!c.img; });
@@ -26,6 +26,7 @@ window.ITEMS = (function () {
   function load() {
     var s = null; try { s = JSON.parse(localStorage.getItem(key()) || "null"); } catch (e) { }
     s = s || {}; s.coins = s.coins || 0; s.own = s.own || {}; s.at = s.at || {}; s.shop = s.shop || {};
+    if (DATA && DATA.eraMerge) for (var k in s.shop) if (DATA.eraMerge[k]) { s.shop[DATA.eraMerge[k]] = 1; delete s.shop[k]; }
     return s;
   }
   function save(s) { try { localStorage.setItem(key(), JSON.stringify(s)); } catch (e) { } }
@@ -49,7 +50,7 @@ window.ITEMS = (function () {
   function pool(era, field) {
     /* 時代・分野は名前でも id（genshi / seiji など）でもよい */
     var en = {}, fn = {}, k;
-    for (k in DATA.eraIds) en[DATA.eraIds[k]] = k;
+    for (k in DATA.eraOfId) en[k] = DATA.eraOfId[k];
     for (k in DATA.fieldIds) fn[DATA.fieldIds[k]] = k;
     era = en[era] || era; field = fn[field] || field;
     var cs = DATA.cards.filter(function (c) { return c.rarity < 5; });
@@ -390,7 +391,7 @@ window.ITEMS = (function () {
       var era = g.era === "sim" ? SIM_ERA[g.id] : g.era;
       var field = "sougou";
       if (window.CATS && g.era !== "sim") { era = CATS.eraOf(gfile, name) || era; field = CATS.catOf(gfile, name) || "sougou"; }
-      var eraName = ""; for (var k in DATA.eraIds) if (DATA.eraIds[k] === era) eraName = k;
+      var eraName = DATA.eraOfId[era] || "";
       if (!eraName || !DATA.cards.some(function (c) { return c.era === eraName; })) return;
       var s = load(), first = !s.shop[eraName]; s.shop[eraName] = 1; save(s);
       var res = drawBox(era, field);
