@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アイテム（ためし）｜歴史ゲーム館</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbf5e8;--card:#fffdf7;--ink:#2a2118;--sub:#6f6151;--kin:#d9a521;--line:#e6d9bf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 40px}
+h1{font:800 30px/1.2 'Shippori Mincho B1',serif;margin:0 0 6px}
+.lead{color:var(--sub);margin:0 0 18px}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 22px;padding:12px 16px;border-radius:16px;background:var(--card);border:2px solid var(--line);font-weight:700}
+.who button{font:inherit;font-weight:900;min-height:44px;padding:8px 18px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.who button.on{background:#1d3557;color:#fff;border-color:#1d3557}
+.sh{font:800 20px/1.2 'Shippori Mincho B1',serif;margin:26px 0 12px}
+</style>
+</head>
+<body>
+<a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none">← 歴史ゲーム館にもどる</a>
+<main>
+  <h1>🎴 アイテム（たたき台）</h1>
+  <p class="lead">図鑑と骨董屋のためしのページです。ここでの記録は本番とは別にしてあるので、自由にためしてOK。</p>
+  <div class="who" id="who"></div>
+  <div id="items"></div>
+</main>
+<script src="items.js?v=202612061800"></script>
+<script>
+const PLAYERS=["のん","おとな（ためし）"];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function drawWho(){let p="";try{p=localStorage.getItem("hub-player")||""}catch(e){}
+ document.getElementById("who").innerHTML=`<span>${p?"いまあそぶ人：":"だれがあそぶ？"}</span>`+PLAYERS.map(n=>`<button type="button" data-p="${esc(n)}" class="${n===p?"on":""}">${esc(n)}</button>`).join("");}
+drawWho();
+document.getElementById("who").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;try{localStorage.setItem("hub-player",b.dataset.p)}catch(x){}drawWho();ITEMS.refresh();});
+ITEMS.mount(document.getElementById("items"),{preview:true});
+</script>
+</body>
+</html>
