@@ -121,7 +121,7 @@ window.HUBKIT = (function () {
   }
   function delBm(w) { saveBm(loadBm().filter(function (b) { return b.w !== w; })); }
 
-  function textOf(el) { return el ? (el.textContent || "").replace(/\s+/g, " ").trim() : ""; }
+  function textOf(el) { if (!el) return ""; var c = el.cloneNode(true); c.querySelectorAll && c.querySelectorAll("rt").forEach(function (x) { x.remove(); }); return (c.textContent || "").replace(/\s+/g, " ").trim(); }
   /* 答えのあとの説明の横に☆をつける */
   function addStar(r, tm, wrongCase) {
     var box = null, cands = document.querySelectorAll("#fb .fb, #res .result, .fb.good, .fb.bad, .result");
@@ -142,7 +142,7 @@ window.HUBKIT = (function () {
   }
 
   /* ---------- 📖 ボタンと辞書パネル ---------- */
-  var css = ".hk-bar{position:fixed;left:0;right:0;bottom:0;z-index:9100;display:flex;justify-content:space-around;background:#fffdf7;border-top:2px solid #e6d9bf;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.08)}" +
+  var css = "rt{font-size:.5em;font-weight:700;color:#7a6a55}ruby{ruby-position:over}.hk-bar{position:fixed;left:0;right:0;bottom:0;z-index:9100;display:flex;justify-content:space-around;background:#fffdf7;border-top:2px solid #e6d9bf;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.08)}" +
     ".hk-bar button{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;border-radius:12px;padding:4px 2px;font:800 12px/1.2 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;color:#6f6151;cursor:pointer}" +
     ".hk-bar button .i{position:relative;font-size:24px;line-height:28px;height:28px;display:block}" +
     ".hk-bar button .i.pet img{height:30px;width:auto;margin-top:-2px}" +
@@ -287,5 +287,50 @@ window.HUBKIT = (function () {
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountFab); else mountFab();
   loadGl();
+
+  /* ---------- ふりがな：小学校で習わない漢字をふくむ言葉に（furigana.js をあとから読む） ---------- */
+  var FU = null, FRE = null, fuBusy = false;
+  function loadFuri() {
+    if (window.FURIGANA) { setFuri(); return; }
+    var sc = document.createElement("script"); sc.src = (document.querySelector('script[src*="hubkit.js"]') || {}).src.replace(/hubkit\.js.*$/, "furigana.js?v=1");
+    sc.onload = setFuri; document.head.appendChild(sc);
+  }
+  function setFuri() {
+    FU = window.FURIGANA || {}; var ks = Object.keys(FU).sort(function (a, b) { return b.length - a.length; });
+    if (!ks.length) return;
+    FRE = new RegExp(ks.map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|"), "g");
+    rubyAll();
+    new MutationObserver(function () { if (!fuBusy) { clearTimeout(window.__fuT); window.__fuT = setTimeout(rubyAll, 30); } }).observe(document.body, { childList: true, subtree: true });
+  }
+  var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, RUBY: 1, RT: 1, OPTION: 1, SELECT: 1 };
+  function rubyAll() {
+    if (!FRE) return; fuBusy = true;
+    var roots = document.querySelectorAll("#app, #game, main, .wrap");
+    var seen = [];
+    roots.forEach(function (r) { if (seen.some(function (x) { return x.contains(r); })) return; seen.push(r); walk(r); });
+    fuBusy = false;
+  }
+  function walk(el) {
+    if (!el || SKIP[el.nodeName] || (el.namespaceURI && el.namespaceURI.indexOf("svg") >= 0) || (el.classList && (el.classList.contains("hk-drawer") || el.classList.contains("hk-bar")))) return;
+    for (var n = el.firstChild; n; ) {
+      var nx = n.nextSibling;
+      if (n.nodeType === 3) { if (FRE.test(n.nodeValue)) { FRE.lastIndex = 0; rubyText(n); } FRE.lastIndex = 0; }
+      else if (n.nodeType === 1) walk(n);
+      n = nx;
+    }
+  }
+  function rubyText(t) {
+    var s = t.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+    FRE.lastIndex = 0;
+    while ((m = FRE.exec(s))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+      var rb = document.createElement("ruby"); rb.textContent = m[0];
+      var rt = document.createElement("rt"); rt.textContent = FU[m[0]]; rb.appendChild(rt); frag.appendChild(rb);
+      last = m.index + m[0].length;
+    }
+    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    t.parentNode.replaceChild(frag, t);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadFuri); else setTimeout(loadFuri, 0);
   return { onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key, barActive: barActive };
 })();
