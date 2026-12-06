@@ -5,7 +5,7 @@ from kind import kind,parent
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 G=json.loads(open(os.path.join(root,'glossary.js'),encoding='utf-8').read().split('=',1)[1].rsplit(';',1)[0])
 tpl=open(os.path.join(root,'drills','template.html'),encoding='utf-8').read()
-ERAS=[("genshi","原始","旧石器・縄文・弥生"),("asuka","古墳・飛鳥",""),("nara","奈良",""),("heian","平安",""),("kamakura","鎌倉",""),("muromachi","室町",""),("azuchi","安土・桃山","戦国〜安土・桃山"),("edo","江戸",""),("bakumatsu","幕末",""),("meiji","明治",""),("taisho","大正",""),("showa1","昭和（戦前・戦中）",""),("showa2","昭和（戦後）","")]
+ERAS=[("genshi","原始","旧石器・縄文・弥生"),("asuka","古墳・飛鳥",""),("nara","奈良",""),("heian","平安",""),("kamakura","鎌倉",""),("muromachi","室町",""),("azuchi","安土・桃山","戦国〜安土・桃山"),("edo1","江戸前期","家康〜7代家継"),("edo2","江戸中期","8代吉宗〜水野忠邦"),("bakumatsu","江戸後期（幕末）","ペリー来航〜江戸幕府の滅亡"),("meiji","明治",""),("taisho","大正",""),("showa1","昭和（戦前・戦中）",""),("showa2","昭和（戦後）","")]
 CAT=[("seiji","政治","🏯"),("keizai","社会・経済","🌾"),("bunka","文化","🎨"),("gaikou","外交","⛵")]
 def base(w): return re.sub(r'（[^）]*）$','',w)
 def parts(w): return [p for p in re.split(r'[・／]|と(?=..)',base(w)) if len(p)>=2]+[base(w)]
@@ -103,7 +103,7 @@ def first(d):
 def hide(g,d):
     for p in sorted(set(parts(g['w'])),key=len,reverse=True): d=d.replace(p,'これ')
     return d
-ERA_LABEL={"genshi":"旧石器〜弥生時代","asuka":"古墳・飛鳥時代","azuchi":"安土・桃山時代","bakumatsu":"幕末","showa1":"昭和（戦前・戦中）","showa2":"昭和（戦後）"}
+ERA_LABEL={"edo1":"江戸時代前期","edo2":"江戸時代中期","bakumatsu":"江戸時代後期（幕末）","genshi":"旧石器〜弥生時代","asuka":"古墳・飛鳥時代","azuchi":"安土・桃山時代","showa1":"昭和（戦前・戦中）","showa2":"昭和（戦後）"}
 CTOPIC={"seiji":"政治","keizai":"社会・経済","bunka":"文化","gaikou":"外交"}
 # 「＿＿時代」のように、決まった後ろの部分は答えの外に出す（読みも分かるものだけ）
 SUFX_KANA=[("時代","じだい"),("文化","ぶんか"),("の乱","のらん"),("の変","のへん"),("の役","のえき"),("の戦い","のたたかい"),("条約","じょうやく"),("戦争","せんそう"),("天皇","てんのう"),("上皇","じょうこう"),("遺跡","いせき"),("古墳","こふん"),("貝塚","かいづか"),("事件","じけん"),("運動","うんどう"),("改革","かいかく"),("一揆","いっき"),("和歌集","わかしゅう"),("物語","ものがたり"),("貿易","ぼうえき"),("文化","ぶんか")]
@@ -185,6 +185,7 @@ for eid,ename,esub in ERAS:
     stages=[]; cats=[]
     for cid,cname,icon in CAT:
         ws=[g for g in words if g['c']==cid]
+        if eid=='bakumatsu' and cid=='gaikou': ws=ws+[g for g in G if g['e']=='edo2' and g['c']=='gaikou']   # 開国より前の外交も、まとめ直しで出す
         if len(ws)<1: continue
         pool=[x for x in words]
         qs=[]; ts=[]

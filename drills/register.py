@@ -3,7 +3,7 @@ import json,os,re
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 idx=json.load(open(os.path.join(root,'drills','index.json'),encoding='utf-8'))
 ERAS=[("genshi","原始","旧石器〜弥生（〜3世紀）","#8a6d3b"),("asuka","古墳・飛鳥","3世紀後半〜710年","#6b8e23"),("nara","奈良","710年〜794年","#b5651d"),("heian","平安","794年〜1185年ごろ","#c2577a"),
- ("kamakura",None,None,None),("muromachi",None,None,None),("azuchi",None,None,None),("edo",None,None,None),("bakumatsu",None,None,None),
+ ("kamakura",None,None,None),("muromachi",None,None,None),("azuchi",None,None,None),("edo1","江戸前期","1603年〜1716年","#2f5d9a"),("edo2","江戸中期","1716年〜1843年ごろ","#3e6fb0"),("bakumatsu","江戸後期（幕末）","1853年〜1867年","#c0392b"),
  ("meiji","明治","1868年〜1912年","#2e6f9e"),("taisho","大正","1912年〜1926年","#7b5ea7"),("showa1","昭和（戦前・戦中）","1926年〜1945年","#5a5a5a"),("showa2","昭和（戦後）","1945年〜","#2a8c82")]
 # cats.js
 c=open(os.path.join(root,'cats.js'),encoding='utf-8').read()
@@ -17,7 +17,7 @@ m=re.search(r'const SRC=\[(.*?)\];',s,re.S); src=json.loads('['+m.group(1)+']')
 src=[x for x in src if not x[0].startswith('drill-')]+[[f,v['era']] for f,v in idx.items()]
 s=s[:m.start()]+'const SRC='+json.dumps(src,ensure_ascii=False)+';'+s[m.end():]
 order=[e[0] for e in ERAS]
-names={"kamakura":"鎌倉","muromachi":"室町","azuchi":"安土・桃山","edo":"江戸","bakumatsu":"幕末"}
+names={"kamakura":"鎌倉","muromachi":"室町","azuchi":"安土・桃山"}
 for e in ERAS:
     if e[1]: names[e[0]]=e[1]
 s=re.sub(r'const ERAS=\[\[.*?\]\];','const ERAS='+json.dumps([[e,names[e]] for e in order],ensure_ascii=False)+';',s,flags=re.S)
@@ -28,10 +28,10 @@ i=h.find('const DATA='); j=h.find(';\n',i); d=json.loads(h[i+11:j])
 have={e['id']:e for e in d['eras']}
 new=[]
 for eid,n,yr,col in ERAS:
-    if eid in have: new.append(have[eid])
+    if eid in have: new.append(dict(have[eid],**({"name":n,"yr":yr,"c":col} if n else {})))
     elif n: new.append({"id":eid,"name":n,"yr":yr,"c":col})
 for e in d['eras']:
-    if e['id'] not in [x['id'] for x in new]: new.append(e)
+    if e['id'] not in [x['id'] for x in new] and e['id']!='edo': new.append(e)
 d['eras']=new
 d['games']=[g for g in d['games'] if not g['id'].startswith('drill-')]
 for f,v in idx.items():
