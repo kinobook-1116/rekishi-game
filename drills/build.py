@@ -185,7 +185,7 @@ for eid,ename,esub in ERAS:
     stages=[]; cats=[]
     for cid,cname,icon in CAT:
         ws=[g for g in words if g['c']==cid]
-        if len(ws)<3: continue
+        if len(ws)<1: continue
         pool=[x for x in words]
         qs=[]; ts=[]
         for g in ws:
@@ -205,14 +205,16 @@ for eid,ename,esub in ERAS:
             if cl[0]=='desc': cz=cl[1]+"<br>👉 答え：＿＿"+tail
             else: cz=cl[1].replace('（　　　）','＿＿')
             ts.append({"cloze":cz,"ans":ans,"kana":kn,"choices":opts,"exp":w0+"（"+g['r']+"）"})
-        if len(qs)<3: continue
         rnd.shuffle(qs); rnd.shuffle(ts)
         n1=f"{cname}のことば①（説明→言葉）"; n2=f"{cname}のことば②（書いてみよう）"
-        stages.append({"type":"pick","name":n1,"intro":f"{ename}の{cname}の言葉。説明を読んで、あてはまる言葉をえらぼう。","ask":"あてはまる言葉は？","qs":qs[:15]})
-        stages.append({"type":"type","name":n2,"intro":f"{ename}の{cname}の言葉を漢字で書けるかな？ひらがなで読みが合っていたら教えてくれるよ。","q":"説明を読んで、＿＿に入る言葉を書こう","qs":ts[:10]})
-        cats+= [[n1,cid],[n2,cid]]
-        tq=tfq(ws,rnd,ERA_LABEL.get(eid,ename+"時代")+"の"+CTOPIC.get(cid,cname))
-        if len(tq)>=4:
+        if qs:
+            stages.append({"type":"pick","name":n1,"intro":f"{ename}の{cname}の言葉。説明を読んで、あてはまる言葉をえらぼう。","ask":"あてはまる言葉は？","qs":qs[:15]})
+            stages.append({"type":"type","name":n2,"intro":f"{ename}の{cname}の言葉を漢字で書けるかな？ひらがなで読みが合っていたら教えてくれるよ。","q":"説明を読んで、＿＿に入る言葉を書こう","qs":ts[:10]})
+            cats+= [[n1,cid],[n2,cid]]
+        # 言葉が少ない分野は、同じ時代のほかの分野の言葉もまぜて正誤問題をつくる（分野がすこし重なってもよい）
+        tws=ws if len(ws)>=5 else ws+[x for x in words if x not in ws]
+        tq=tfq(tws,rnd,ERA_LABEL.get(eid,ename+"時代")+"の"+CTOPIC.get(cid,cname))
+        if len(tq)>=2:
             n3=f"{cname}のことば③（正誤問題）"
             stages.append({"type":"tf","name":n3,"intro":f"{ename}の{cname}の言葉と説明の組み合わせ。正しい？まちがい？「1つ」「2つ」「すべて」「誤っているもの」をよく読もう。","qs":tq})
             cats.append([n3,cid])
