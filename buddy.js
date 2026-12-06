@@ -189,7 +189,7 @@ window.BUDDY = (function () {
   function showEvo() {
     var s = load(); if (!s || !s.evo) return;
     var e = s.evo; delete s.evo; save(s);
-    evolveShow(e.a, e.lv, e.name, function () { if (hubEl) renderHub(); });
+    evolveShow(e.a, e.lv, e.name, function () { if (hubEl) renderHub(); try { if (window.ITEMS) ITEMS.bonus(); } catch (x) {} });
   }
   window.addEventListener("load", function () { ["stageEnd", "finalScreen", "chapterEnd", "result", "retryEnd"].forEach(function (fn) {
     (function () {

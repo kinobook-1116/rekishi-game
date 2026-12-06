@@ -206,7 +206,7 @@ window.ITEMS = (function () {
   }
   function zukan(s) {
     var cs = DATA.cards, own = cs.filter(function (c) { return s.own[c.id]; }).length;
-    var h = '<p class="it-note">クイズで1回目に正解すると 🪙+10。ステージや章をクリアすると、その時代の宝箱があくよ。</p><div class="it-prog"><div class="t"><span>あつめたカード</span><span><b>' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
+    var h = '<p class="it-note">クイズで1回目に正解すると 🪙+10。ステージや章をクリアすると、その時代の宝箱があくよ。相棒が出世すると、ガチャが1回まわせるよ。</p><div class="it-prog"><div class="t"><span>あつめたカード</span><span><b>' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
     h += '<div class="it-f" data-f="era"><button type="button" data-x="" class="' + (fEra ? "" : "on") + '">ぜんぶ</button>' + DATA.eras.filter(function (e) { return cs.some(function (c) { return c.era === e; }); }).map(function (e) {
       var a = cs.filter(function (c) { return c.era === e; }), n = a.filter(function (c) { return s.own[c.id]; }).length;
       return '<button type="button" data-x="' + esc(e) + '" class="' + (fEra === e ? "on" : "") + '">' + esc(e) + '<small>' + n + '/' + a.length + '</small></button>';
@@ -257,7 +257,7 @@ window.ITEMS = (function () {
   function tryPanel() {
     return '<div class="it-try"><b>ためしパネル（このページだけ）</b><br>' +
       '<button type="button" class="it-btn sub" data-t="c100">🪙 +100</button><button type="button" class="it-btn sub" data-t="c1000">🪙 +1000</button>' +
-      '<button type="button" class="it-btn sub" data-t="box">🎁 宝箱をあける（えらんでいる時代・分野）</button>' +
+      '<button type="button" class="it-btn sub" data-t="gacha">🎉 出世ガチャ</button><button type="button" class="it-btn sub" data-t="box">🎁 宝箱をあける（えらんでいる時代・分野）</button>' +
       '<button type="button" class="it-btn sub" data-t="all">🎴 ぜんぶ持っている状態にする</button><button type="button" class="it-btn sub" data-t="open">🏺 たなを全部あける</button><button type="button" class="it-btn sub" data-t="reset">↩ さいしょにもどす</button></div>';
   }
 
@@ -401,6 +401,21 @@ window.ITEMS = (function () {
       })(0);
     }); });
   }
+  /* 相棒が出世したときのごほうび：まだ持っていないカードから1枚（全部の時代から） */
+  function bonus() {
+    if (!player()) return;
+    loadData(function () {
+      var s = load(), cs = DATA.cards.filter(function (c) { return c.rarity < 5; });
+      var p = cs.filter(function (c) { return !s.own[c.id]; }); if (!p.length) p = cs;
+      var tot = 0; p.forEach(function (c) { tot += rar(c).dropWeight; });
+      var r = Math.random() * tot, pick = p[p.length - 1];
+      for (var i = 0; i < p.length; i++) { r -= rar(p[i]).dropWeight; if (r < 0) { pick = p[i]; break; } }
+      (function wait(n) {
+        if (n < 40 && document.querySelector(".bd-over,.it-over")) { setTimeout(function () { wait(n + 1); }, 400); return; }
+        reveal(grant(pick.id), "🎉 相棒の出世ごほうび！ ガチャで出た！", checkSecret);
+      })(0);
+    });
+  }
   function hook() {
     if (!window.HUB || HUB.__it) return;
     var m = HUB.mark;
@@ -428,6 +443,7 @@ window.ITEMS = (function () {
       var t = b.dataset.t;
       if (t === "c100") addCoins(100);
       else if (t === "c1000") addCoins(1000);
+      else if (t === "gacha") bonus();
       else if (t === "all") { var s2 = load(); DATA.cards.forEach(function (c) { if (c.rarity < 5) s2.own[c.id] = s2.own[c.id] || 1; }); save(s2); draw(); }
       else if (t === "open") { var s = load(); DATA.eras.forEach(function (x) { s.shop[x] = 1; }); save(s); draw(); }
       else if (t === "reset") { try { localStorage.removeItem(key()); } catch (x) { } draw(); }
@@ -436,5 +452,5 @@ window.ITEMS = (function () {
   });
 
   return { mount: mount, refresh: refresh, addCoins: addCoins, grant: grant, unlockEra: unlockEra, drawBox: drawBox,
-    state: load, ready: loadData, onAnswer: onAnswer, onClear: onClear };
+    state: load, ready: loadData, onAnswer: onAnswer, onClear: onClear, bonus: bonus };
 })();
