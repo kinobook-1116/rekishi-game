@@ -148,6 +148,17 @@ window.ITEMS = (function () {
     "@keyframes it-up{0%{opacity:0;transform:translate(-50%,8px)}15%{opacity:1;transform:translate(-50%,0)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}" +
     ".it-f .lb{align-self:center;font-weight:800;font-size:14px;color:var(--sub,#6f6151);margin-right:2px}" +
     ".it-flip{position:relative;width:min(360px,88vw)}" +
+    ".it-grid.wide{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}" +
+    ".it-mini{cursor:pointer}.it-mini .in{position:relative;aspect-ratio:360/495;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.2,.4,1)}" +
+    ".it-mini .in.flip{transform:rotateY(180deg)}" +
+    ".it-mini .fr,.it-mini .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px;overflow:hidden}" +
+    ".it-mini .fr .face{height:100%;aspect-ratio:auto}" +
+    ".it-mini .bk{transform:rotateY(180deg);background:var(--fr);padding:8px}" +
+    ".it-mini .bi{height:100%;overflow:auto;background:#fffdf7;color:#2a2118;border-radius:7px;padding:10px;text-align:left}" +
+    ".it-mini .bi h3{margin:0;font:900 16px/1.3 'Zen Maru Gothic',sans-serif}.it-mini .bi .rs{color:#c28a00;font-size:13px;margin:1px 0 5px}" +
+    ".it-mini .bi .tg{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}.it-mini .bi .tg span{font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:#efe6d3}" +
+    ".it-mini .bi .ex{margin:0 0 6px;font-size:13px;line-height:1.6}.it-mini .bi .st2{font-size:12px;font-weight:700;margin:0 0 6px}" +
+    ".it-mini .bi .it-btn{min-height:36px;font-size:13px;padding:6px 10px;width:100%;margin:2px 0 0}.it-mini .qw{font-size:11px;color:#6f6151;margin:4px 0 0}" +
     ".it-flip .x{position:absolute;right:-6px;top:-6px;z-index:3;width:40px;height:40px;border-radius:50%;border:2px solid var(--line,#e6d9bf);background:var(--card,#fffdf7);color:var(--ink,#2a2118);font-size:18px;cursor:pointer}" +
     ".it-flip .in{position:relative;aspect-ratio:360/495;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.2,.4,1);cursor:pointer;outline:none}" +
     ".it-flip .in.flip{transform:rotateY(180deg)}" +
@@ -177,7 +188,7 @@ window.ITEMS = (function () {
   }
 
   /* ---------- 画面 ---------- */
-  var root = null, view = "zukan", fEra = "", fField = "", fSort = "id", fOwn = "";
+  var root = null, view = "zukan", fEra = "", fField = "", fSort = "id", fOwn = "", fAll = false;
   function mount(el, o) {
     root = el; opts = o || {}; addCss();
     loadData(draw);
@@ -205,7 +216,8 @@ window.ITEMS = (function () {
     }).join("") + '</div>';
     h += '<div class="it-f" data-f="sort"><span class="lb">ならべかた</span>' + [["id", "番号順"], ["hi", "レア度が高い順 ★4→★1"], ["lo", "レア度が低い順 ★1→★4"]].map(function (o) {
       return '<button type="button" data-x="' + o[0] + '" class="' + (fSort === o[0] ? "on" : "") + '">' + o[1] + '</button>';
-    }).join("") + '<button type="button" data-own="1" class="' + (fOwn ? "on" : "") + '">もっているカードだけ</button></div>';
+    }).join("") + '<button type="button" data-own="1" class="' + (fOwn ? "on" : "") + '">もっているカードだけ</button>' +
+      (opts.preview ? '<button type="button" data-allflip="1" class="' + (fAll ? "on" : "") + '">🔄 カードを全部めくる</button>' : "") + '</div>';
     var list = cs.filter(function (c) {
       if (fEra && c.era !== fEra) return false;
       if (fField && c.mainField !== fField && c.subFields.indexOf(fField) < 0) return false;
@@ -213,8 +225,9 @@ window.ITEMS = (function () {
       return true;
     });
     if (fSort !== "id") list = list.slice().sort(function (a, b) { return (fSort === "hi" ? b.rarity - a.rarity : a.rarity - b.rarity) || (a.id < b.id ? -1 : 1); });
-    h += list.length ? '<div class="it-grid">' + list.map(function (c) {
+    h += list.length ? '<div class="it-grid' + (fAll ? " wide" : "") + '">' + list.map(function (c) {
       var y = !!s.own[c.id];
+      if (fAll && y) return '<div class="it-c y it-mini" data-mini="' + c.id + '"><div class="in flip"><div class="fr">' + face(c, true) + '</div>' + backHtml(c, s) + '</div></div>';
       return '<button type="button" class="it-c ' + (y ? "y" : "no") + '" data-id="' + c.id + '">' + face(c, y) + '<span class="nm">' + (y ? esc(c.name) : "？？？") + '</span></button>';
     }).join("") + '</div>' : '<p class="it-empty">この組み合わせのカードはないよ。</p>';
     if (DATA.sets.length) h += '<h3 class="sh">🎴 セットをそろえよう</h3><div class="it-sets">' + DATA.sets.map(function (st) {
@@ -274,7 +287,7 @@ window.ITEMS = (function () {
     m.el.addEventListener("click", function (e) { var b = e.target.closest("[data-buy]"); if (b && !b.disabled) { m.close(); confirmBuy(b.dataset.buy); } });
   }
   /* 持っているカード：タップするとめくれて、うらに説明と関連問題 */
-  function flipCard(c, s) {
+  function backHtml(c, s) {
     var tags = c.rarity === 5 ? "" : '<div class="tg"><span>' + esc(c.era) + '</span>' + (c.period && c.period !== c.era ? '<span>' + esc(c.period) + '</span>' : "") + '<span>' + esc(c.mainField) + '</span>' +
       c.subFields.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join("") + '</div>';
     var sets = DATA.sets.filter(function (st) { return st.cards.indexOf(c.id) >= 0; }).map(function (st) { return "🎴 " + st.name; }).join("　");
@@ -283,6 +296,10 @@ window.ITEMS = (function () {
     var back = '<div class="bk r' + c.rarity + '"><div class="bi"><h3>' + esc(c.name) + '</h3><div class="rs">' + stars(c) + '</div>' + tags +
       '<p class="ex">' + esc(c.explanation) + '</p>' + (sets ? '<p class="st2">' + esc(sets) + '</p>' : "") + q +
       (s.own[c.id] > 1 ? '<p class="qw">これまでに ' + s.own[c.id] + ' 回手に入れたよ</p>' : "") + '</div></div>';
+    return back;
+  }
+  function flipCard(c, s) {
+    var back = backHtml(c, s);
     var o = document.createElement("div"); o.className = "it-over it-flipov";
     o.innerHTML = '<div class="it-flip" role="dialog" aria-modal="true" aria-label="' + esc(c.name) + '"><button type="button" class="x" aria-label="とじる">✕</button>' +
       '<div class="in" tabindex="0"><div class="fr">' + face(c, true) + '</div>' + back + '</div><p class="tip">👆 カードをタップするとめくれるよ</p></div>';
@@ -401,6 +418,8 @@ window.ITEMS = (function () {
     if (!root || !root.contains(e.target)) return;
     var b;
     if ((b = e.target.closest("[data-v]"))) { view = b.dataset.v; draw(); return; }
+    if ((b = e.target.closest(".it-f [data-allflip]"))) { fAll = !fAll; draw(); return; }
+    if ((b = e.target.closest("[data-mini]"))) { if (!e.target.closest("a")) b.querySelector(".in").classList.toggle("flip"); return; }
     if ((b = e.target.closest(".it-f [data-own]"))) { fOwn = fOwn ? "" : "1"; draw(); return; }
     if ((b = e.target.closest(".it-f [data-x]"))) { var g = b.parentNode.dataset.f; if (g === "era") fEra = b.dataset.x; else if (g === "sort") fSort = b.dataset.x; else fField = b.dataset.x; draw(); return; }
     if ((b = e.target.closest("[data-id]"))) { detail(b.dataset.id); return; }
