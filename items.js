@@ -444,7 +444,7 @@ window.ITEMS = (function () {
       if (t === "c100") addCoins(100);
       else if (t === "c1000") addCoins(1000);
       else if (t === "gacha") bonus();
-      else if (t === "all") { var s2 = load(); DATA.cards.forEach(function (c) { if (c.rarity < 5) s2.own[c.id] = s2.own[c.id] || 1; }); save(s2); draw(); }
+      else if (t === "all") { var s2 = load(); DATA.cards.forEach(function (c) { if (c.rarity < 5) s2.own[c.id] = s2.own[c.id] || 1; }); save(s2); draw(); checkSecret(); }
       else if (t === "open") { var s = load(); DATA.eras.forEach(function (x) { s.shop[x] = 1; }); save(s); draw(); }
       else if (t === "reset") { try { localStorage.removeItem(key()); } catch (x) { } draw(); }
       else if (t === "box") reveal(drawBox(fEra || DATA.eras[Math.floor(Math.random() * DATA.eras.length)], fField || "総合"), "🎁 宝箱から出た！");
