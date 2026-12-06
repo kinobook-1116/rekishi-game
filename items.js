@@ -245,7 +245,7 @@ window.ITEMS = (function () {
     return '<div class="it-try"><b>ためしパネル（このページだけ）</b><br>' +
       '<button type="button" class="it-btn sub" data-t="c100">🪙 +100</button><button type="button" class="it-btn sub" data-t="c1000">🪙 +1000</button>' +
       '<button type="button" class="it-btn sub" data-t="box">🎁 宝箱をあける（えらんでいる時代・分野）</button>' +
-      '<button type="button" class="it-btn sub" data-t="open">🏺 たなを全部あける</button><button type="button" class="it-btn sub" data-t="reset">↩ さいしょにもどす</button></div>';
+      '<button type="button" class="it-btn sub" data-t="all">🎴 ぜんぶ持っている状態にする</button><button type="button" class="it-btn sub" data-t="open">🏺 たなを全部あける</button><button type="button" class="it-btn sub" data-t="reset">↩ さいしょにもどす</button></div>';
   }
 
   /* ---------- ダイアログ ---------- */
@@ -409,6 +409,7 @@ window.ITEMS = (function () {
       var t = b.dataset.t;
       if (t === "c100") addCoins(100);
       else if (t === "c1000") addCoins(1000);
+      else if (t === "all") { var s2 = load(); DATA.cards.forEach(function (c) { if (c.rarity < 5) s2.own[c.id] = s2.own[c.id] || 1; }); save(s2); draw(); }
       else if (t === "open") { var s = load(); DATA.eras.forEach(function (x) { s.shop[x] = 1; }); save(s); draw(); }
       else if (t === "reset") { try { localStorage.removeItem(key()); } catch (x) { } draw(); }
       else if (t === "box") reveal(drawBox(fEra || DATA.eras[Math.floor(Math.random() * DATA.eras.length)], fField || "総合"), "🎁 宝箱から出た！");
