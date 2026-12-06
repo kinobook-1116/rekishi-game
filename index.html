@@ -70,6 +70,7 @@ header p{margin:0;font-size:17px;opacity:.92}
 .card .stg{font-size:13.5px;color:var(--sub);margin:2px 0 0;line-height:1.55}
 .card.big{border-width:3px;border-color:var(--c)}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
+.hint0{color:#7a6a55;font-weight:700;margin:16px 4px}
 </style>
 </head>
 <body>
@@ -166,7 +167,6 @@ const ALLERAS=DATA.eras.filter(e=>e.id!=="all"&&DATA.games.some(g=>g.era===e.id)
 let SEL={eras:[],cat:""}; try{SEL=JSON.parse(localStorage.getItem("hub-sel")||"null")||SEL}catch(e){}
 if(!Array.isArray(SEL.eras)) SEL.eras=SEL.era&&SEL.era!=="all"?[SEL.era]:(SEL.era==="all"?ALLERAS.map(e=>e.id):[]);
 SEL.eras=SEL.eras.filter(id=>ALLERAS.some(e=>e.id===id));
-if(!SEL.eras.length&&ALLERAS.length) SEL.eras=[ALLERAS[0].id];
 const stOf=(g,cat)=>{const m=C&&C.map[g.file.split("?")[0]]; return m?m.filter(x=>!cat||x[1]===cat):null;};
 const SG=()=>DATA.games.find(g=>g.id==="sougou");
 /* 総合テストに出せるファイル（sougou.html の SRC と同じにする） */
@@ -198,9 +198,13 @@ function itemsFor(eras,cat){
 }
 function countFor(eras,cat){ return itemsFor(eras,cat).length; }
 function draw(){
- const all=SEL.eras.length===ALLERAS.length;
+ const all=SEL.eras.length===ALLERAS.length, none=!SEL.eras.length;
  document.getElementById("eraT").innerHTML=ALLERAS.map(e=>`<button type="button" class="tile ${SEL.eras.includes(e.id)?"on":""}" data-era="${e.id}" aria-pressed="${SEL.eras.includes(e.id)}"><span>${esc(e.name)}</span><small>${esc(e.yr)}</small></button>`).join("")+
-  `<button type="button" class="tile ${all?"on":""}" data-era="all" aria-pressed="${all}"><span>全部の時代</span><small>${all?"もう一度おすと解除":"まとめてえらぶ"}</small></button>`;
+  `<button type="button" class="tile ${all?"on":""}" data-era="all" aria-pressed="${all}"><span>全部の時代</span><small>${all?"もう一度おすと全部解除":"まとめてえらぶ"}</small></button>`;
+ /* 時代を1つもえらんでいないときは、分野とカードを出さない */
+ const catT=document.getElementById("catT"), catH=catT.previousElementSibling, list=document.getElementById("list");
+ catT.hidden=none; if(catH) catH.hidden=none;
+ if(none){ list.innerHTML='<p class="hint0">時代をえらぶと、分野とゲームが出てくるよ。</p>'; try{localStorage.setItem("hub-sel",JSON.stringify(SEL))}catch(x){} drawTools(); drawSims(); return; }
  const cats=C?C.list:[];
  if(!SEL.cat||!cats.some(c=>c.id===SEL.cat)||!countFor(SEL.eras,SEL.cat)){ const f=cats.find(c=>countFor(SEL.eras,c.id)); SEL.cat=f?f.id:"sougou"; }
  document.getElementById("catT").innerHTML=cats.map(c=>{const n=countFor(SEL.eras,c.id); return `<button type="button" class="tile ${SEL.cat===c.id?"on":""}" data-cat="${c.id}" ${n?"":"disabled"}><span class="i">${c.icon}</span><span>${esc(c.name)}</span>${n?"":"<small>まだないよ</small>"}</button>`;}).join("");
@@ -223,8 +227,8 @@ function showView(){
 window.addEventListener("hashchange",showView);
 draw(); showView();
 document.getElementById("eraT").addEventListener("click",ev=>{const t=ev.target.closest("[data-era]"); if(!t) return; const id=t.dataset.era;
- if(id==="all") SEL.eras=SEL.eras.length===ALLERAS.length?[ALLERAS[0].id]:ALLERAS.map(e=>e.id);
- else if(SEL.eras.includes(id)){ if(SEL.eras.length>1) SEL.eras=SEL.eras.filter(x=>x!==id); }
+ if(id==="all") SEL.eras=SEL.eras.length===ALLERAS.length?[]:ALLERAS.map(e=>e.id);
+ else if(SEL.eras.includes(id)) SEL.eras=SEL.eras.filter(x=>x!==id);
  else SEL.eras=ALLERAS.map(e=>e.id).filter(x=>x===id||SEL.eras.includes(x));
  draw();});
 document.getElementById("catT").addEventListener("click",ev=>{const t=ev.target.closest("[data-cat]"); if(!t||t.disabled) return; SEL.cat=t.dataset.cat; draw(); document.getElementById("list").scrollIntoView({behavior:"smooth",block:"start"});});
