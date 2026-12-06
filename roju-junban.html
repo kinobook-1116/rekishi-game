@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612060948"></script><script src="hubkit.js?v=202612060948"></script><script src="cats.js?v=202612060948"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612060950"></script><script src="hubkit.js?v=202612060950"></script><script src="cats.js?v=202612060950"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -238,7 +238,7 @@ const APP = {
       {hints:["井伊直弼が亡くなったあと、幕府の中心になった老中","和宮を将軍家茂の妻に迎えた（公武合体）","坂下門外の変で襲われた"],ans:["安藤信正"],kana:["あんどうのぶまさ"],choices:["安藤信正","井伊直弼","阿部正弘","水野忠邦"],exp:"安藤信正。坂下門外の変のあと老中をやめた。"}
      ]},
 
-    {type:"order", name:"ボス戦：全員ならべ", intro:"最後は9つ全部じゃ！新井白石から安藤信正まで、古い順にならべよ。", ask:"古い順にタップしよう",
+    {type:"order", name:"ボス戦：全員ならべ", intro:"ボス戦じゃ！9つ全部、新井白石から安藤信正まで、古い順にならべよ。", ask:"古い順にタップしよう",
      items:[["新井白石","正徳の治"],["大岡忠相","享保の改革のころの町奉行"],["田沼意次","株仲間をすすめる"],["松平定信","寛政の改革"],["文化・文政時代","家斉の政治・化政文化"],["水野忠邦","天保の改革"],["阿部正弘","ペリー来航"],["井伊直弼","安政の大獄・桜田門外の変"],["安藤信正","公武合体・坂下門外の変"]]}
   ]
 };
@@ -363,11 +363,13 @@ function stageIntro(){
   app.innerHTML=`<div class="card">
     <div class="band"><div class="k">ステージ ${S.pi+1} / ${S.plan.length}　${ICON[st.type]} ${KIND[st.type]}</div><div class="t">${st.name}</div></div>
     <div class="host"><div class="f">${APP.host.face}</div><div class="b">${st.intro}</div></div>
-    <p class="small">${HOW[st.type]}</p>
+    <p class="small">${HOW[st.type]||""}</p>
+    <p class="small">⭐ ${STARRULE[st.type]||STARRULE._}</p>
     <button class="btn main" onclick="play()">スタート！</button>
   </div>`;
   toTop();
 }
+const STARRULE={pick:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",tf:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",type:"1回目に漢字で正解★1。ひらがな→漢字、ヒントを足して正解、4択（1回目）で正解は★0.5。それ以外は★なし。",_:"1回目で正解なら★1。まちがえたものは★なし（あとで復習に出るよ）。"};
 const HOW={
   sort:"出てくる言葉を、正しいグループのボタンに入れよう。まちがえたら、もう一度！",
   match:"左をタップしてから、右のペアをタップしよう。",
@@ -376,6 +378,7 @@ const HOW={
   flow:"3つのできごとを、起きた順（原因→結果）にタップしよう。",
   type:"答えを打ちこもう。ひらがなで読みが合っていたら『漢字で！』と教えてくれるよ。わからなければ4択にできる。"
 };
+function half(missRec){ S.total++; S.score+=0.5; if(missRec) S.miss.push(missRec); header(); }
 function mark(ok, missRec){
   S.total++; if(ok) S.score++; else if(missRec) S.miss.push(missRec);
   header();
@@ -572,7 +575,7 @@ function fPick(i){
 /* ---------- さがせ（まちがいさがし・なかまはずれ・4択） ---------- */
 function playPick(st){ S.qs=shuffle(st.qs.map((x,i)=>i)); S.qk=0; drawPick(st); }
 function drawPick(st){
-  const q=st.qs[S.qs[S.qk]]; S.pmiss=false; S.po=shuffle(q.opts.map((x,i)=>i));
+  const q=st.qs[S.qs[S.qk]]; S.pmiss=0; S.po=shuffle(q.opts.map((x,i)=>i));
   app.innerHTML=`<div class="card">
     <div class="small">${S.qk+1} / ${st.qs.length}</div>
     <div class="q">${q.q||st.ask}</div>
@@ -586,17 +589,19 @@ function pPick(i){
   const el=document.getElementById("p"+i);
   HUB.log({sec:st.name, q:(q.q||st.ask)+(st.qs.filter(x=>(x.q||st.ask)===(q.q||st.ask)).length>1?"（"+q.opts.join("／")+"）":"")+(q.img?"［画像："+q.img+"］":""), ans:q.opts[i], ok:i===q.ans, correct:q.opts[q.ans], kind:"選択"});
   if(i===q.ans){
-    if(!S.pmiss) mark(true);
+    const prec={si:S.si,q:(q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")};
+    if(!S.pmiss) mark(true); else if(S.pmiss===1) half(prec); else mark(false,prec);
     stepDone();
     document.querySelectorAll(".opt").forEach(b=>b.disabled=true); el.classList.add("ok");
     const last=S.qk===st.qs.length-1;
-    document.getElementById("fb").innerHTML=`<div class="fb good">⭕ 正解！<div class="n">${q.exp||""}</div></div>
+    document.getElementById("fb").innerHTML=`<div class="fb good">${!S.pmiss?"⭕ 正解！ ★1":S.pmiss===1?"⭕ 2回目で正解！ ★0.5":"⭕ 正解！（3回目からは★なし）"}<div class="n">${q.exp||""}</div></div>
       <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawPick(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
     setTimeout(()=>{const f=document.getElementById("fb");f&&f.scrollIntoView({behavior:"smooth",block:"center"});},60);
   }else{
-    if(!S.pmiss){ S.pmiss=true; mark(false,{si:S.si,q:(q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")}); }
+    S.pmiss=(S.pmiss||0)+1;
     el.classList.add("ng","shake"); el.disabled=true;
     if(q.opts.length===2){
+      mark(false,{si:S.si,q:(q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")});
       stepDone();
       document.querySelectorAll(".opt").forEach(b=>b.disabled=true); document.getElementById("p"+q.ans).classList.add("ok");
       const last=S.qk===st.qs.length-1;
@@ -611,7 +616,7 @@ function pPick(i){
 /* ---------- 書いてこたえる（ヒント・穴うめ） ---------- */
 function playType(st){ S.qs=shuffle(st.qs.map((x,i)=>i)); S.qk=0; drawType(st); }
 function drawType(st){
-  const q=st.qs[S.qs[S.qk]]; S.hn=1; S.tmiss=false; S.tfb=false;
+  const q=st.qs[S.qs[S.qk]]; S.hn=1; S.tmiss=false; S.tfb=false; S.tpen=false; S.t4=0;
   renderType(st,q);
 }
 function renderType(st,q,msg){
@@ -622,7 +627,7 @@ function renderType(st,q,msg){
   if(!S.tfb){
     body=`<div class="inbox"><input id="ansIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここに答えを入力" onkeydown="if(event.key==='Enter'&&!event.isComposing){tSubmit()}"></div>
       <button class="btn main" onclick="tSubmit()">こたえる ✍️</button>
-      <div class="row2">${more}<button class="btn sub" style="flex:1" onclick="tGive()">わからない（4択に）</button></div>`;
+      <div class="row2">${more}<button class="btn sub" style="flex:1" onclick="tGive()">わからない（4択にする・正解で★0.5）</button></div>`;
   }else{
     S.to=S.to||shuffle(q.choices.map((x,i)=>i));
     body=`<div class="small" style="margin-top:8px;font-weight:700">🔁 4択で再チャレンジ！</div>`+S.to.map((i,k)=>`<button class="opt" id="t${i}" onclick="tPick(${i})"><span class="mk">${MK[k]}</span><span>${q.choices[i]}</span></button>`).join("");
@@ -639,26 +644,27 @@ function tSubmit(){
   const v=document.getElementById("ansIn").value, nv=norm(v);
   if(!nv){ document.getElementById("fb").innerHTML=`<div class="fb bad">答えを入力してね</div>`; return; }
   HUB.log({sec:st.name, q:TQ(st,q), step:"記述", ans:v, ok:hit(q.ans,nv), correct:q.ans[0], kind:"記述", note:((!hit(q.ans,nv)&&hit(q.kana,nv))?"読みは合っている（漢字で書けず）　":"")+(q.hints?"ヒント"+S.hn+"個目まで見た":"")});
-  if(hit(q.ans,nv)){ mark(true); tDone(st,q,`⭕ 正解！「${q.ans[0]}」${q.hints&&S.hn===1?" ヒント1つで当てた！すごい！":""}`); return; }
-  if(hit(q.kana,nv)){ document.getElementById("fb").innerHTML=`<div class="fb" style="background:#fff6dc;border:2px solid var(--gold)">👀 読みはOK！こんどは<b>漢字</b>で書いてみよう</div>`; return; }
+  if(hit(q.ans,nv)){ if(!S.tpen){ mark(true); tDone(st,q,`⭕ 正解！「${q.ans[0]}」 ★1${q.hints&&S.hn===1?" ヒント1つで当てた！すごい！":""}`); } else { half(tRec(q)); tDone(st,q,`⭕ 正解！「${q.ans[0]}」 ★0.5（2回目）`); } return; }
+  if(hit(q.kana,nv)){ S.tpen=true; document.getElementById("fb").innerHTML=`<div class="fb" style="background:#fff6dc;border:2px solid var(--gold)">👀 読みはOK！こんどは<b>漢字</b>で書いてみよう（漢字で正解なら★0.5）</div>`; return; }
   if(q.hints&&S.hn<q.hints.length){
-    if(!S.tmiss){ S.tmiss=true; }
+    if(!S.tmiss){ S.tmiss=true; } S.tpen=true;
     S.hn++; renderType(st,q,`<div class="fb bad">❌ 「${v}」ではないよ。ヒントを1つ追加！</div>`); return;
   }
   tFail(st,q,v);
 }
 function TQ(st,q){ return (q.cloze||q.q||st.q||st.ask||"")+(q.hints&&q.hints[0]?"（ヒント1："+q.hints[0]+"）":""); }
 function tGive(){ const st=APP.stages[S.si]; const q=st.qs[S.qs[S.qk]]; HUB.log({sec:st.name, q:TQ(st,q), step:"記述", ans:"（わからない）", ok:false, correct:q.ans[0], kind:"記述"}); tFail(st,q,""); }
+function tRec(q){ return {si:S.si,q:(q.cloze||q.q||"")+(q.hints?"<br>"+q.hints.join("／"):""),a:q.ans[0]}; }
 function tFail(st,q,v){
-  mark(false,{si:S.si,q:(q.cloze||q.q||"")+(q.hints?"<br>"+q.hints.join("／"):""),a:q.ans[0]});
+  S.tpen=true;
   S.tfb=true; S.to=null;
   renderType(st,q,`<div class="fb bad">${v?`❌ 「${v}」はちがうみたい…`:"🤔 だいじょうぶ、ここから思い出そう"}</div>`);
 }
 function tPick(i){
   const st=APP.stages[S.si]; const q=st.qs[S.qs[S.qk]]; const el=document.getElementById("t"+i);
   HUB.log({sec:st.name, q:TQ(st,q), step:"4択で再挑戦", ans:q.choices[i], ok:i===0, correct:q.choices[0], kind:"選択"});
-  if(i===0){ document.querySelectorAll(".opt").forEach(b=>b.disabled=true); el.classList.add("ok"); tDone(st,q,"✅ 正解！こんどは書けるようにしよう"); }
-  else{ el.classList.add("ng","shake"); el.disabled=true; document.getElementById("fb").innerHTML=`<div class="fb bad">❌ ちがうよ。もう一度！</div>`; }
+  if(i===0){ if(!S.t4) half(tRec(q)); else mark(false,tRec(q)); document.querySelectorAll(".opt").forEach(b=>b.disabled=true); el.classList.add("ok"); tDone(st,q,S.t4?"✅ 正解！（★なし）こんどは書けるようにしよう":"✅ 4択で正解！ ★0.5　こんどは書けるようにしよう"); }
+  else{ S.t4=(S.t4||0)+1; el.classList.add("ng","shake"); el.disabled=true; document.getElementById("fb").innerHTML=`<div class="fb bad">❌ ちがうよ。もう一度！</div>`; }
 }
 function tDone(st,q,head){
   stepDone(); S.to=null;
