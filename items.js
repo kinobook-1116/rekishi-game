@@ -11,7 +11,7 @@ window.ITEMS = (function () {
     if (DATA) { cb(); return; }
     waiting.push(cb);
     if (waiting.length > 1) return;
-    fetch(BASE + "data/cards.json?v=202612062049").then(function (r) { return r.json(); }).then(function (d) {
+    fetch(BASE + "data/cards.json?v=202612070109").then(function (r) { return r.json(); }).then(function (d) {
       /* 絵がまだないカードは、図鑑・骨董屋・宝箱のどこにも出さない（d.all に全100枚を残す） */
       d.all = d.cards;
       d.cards = d.all.filter(function (c) { return !!c.img; });
@@ -31,7 +31,7 @@ window.ITEMS = (function () {
   function save(s) { try { localStorage.setItem(key(), JSON.stringify(s)); } catch (e) { } }
   function byId(id) { for (var i = 0; i < DATA.cards.length; i++) if (DATA.cards[i].id === id) return DATA.cards[i]; return null; }
   function rar(c) { return DATA.rarities[String(c.rarity)]; }
-  function stars(c) { return c.rarity === 5 ? "★★★★★" : new Array(c.rarity + 1).join("★"); }
+  function stars(c) { return c.rarity === 5 ? "✦ シークレット ✦" : new Array(c.rarity + 1).join("★"); }
   var opts = {};
 
   /* ---------- 入手・コイン ---------- */
@@ -47,10 +47,15 @@ window.ITEMS = (function () {
   function unlockEra(era) { var s = load(); s.shop[era] = 1; save(s); refresh(); }
   /* 宝箱：同じ箱の中はレア度の重みで抽選。0枚のマスは時代の総合へ、地図地名は時代をこえて地図のカードも入れる */
   function pool(era, field) {
+    /* 時代・分野は名前でも id（genshi / seiji など）でもよい */
+    var en = {}, fn = {}, k;
+    for (k in DATA.eraIds) en[DATA.eraIds[k]] = k;
+    for (k in DATA.fieldIds) fn[DATA.fieldIds[k]] = k;
+    era = en[era] || era; field = fn[field] || field;
     var cs = DATA.cards.filter(function (c) { return c.rarity < 5; });
-    if (!field || field === "総合") return cs.filter(function (c) { return c.era === era; });
+    if (!field || field === "総合" || field === "sougou") return cs.filter(function (c) { return c.era === era; });
     var p = cs.filter(function (c) { return c.era === era && c.mainField === field; });
-    if (field === "地図地名") {
+    if (field === "地名・地図") {
       cs.forEach(function (c) { if ((c.mainField === field || c.subFields.indexOf(field) >= 0) && p.indexOf(c) < 0) p.push(c); });
     }
     if (!p.length) p = cs.filter(function (c) { return c.era === era; });
