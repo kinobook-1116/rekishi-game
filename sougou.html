@@ -180,7 +180,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612060458"></script><script src="hubkit.js?v=202612060458"></script><script src="cats.js?v=202612060458"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612060947"></script><script src="hubkit.js?v=202612060947"></script><script src="cats.js?v=202612060947"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -276,11 +276,11 @@ function reopt(st,eras){
     const out=[];
     for(const x of c){ if(out.length>=3) break; if(!out.some(y=>related(y,x.w))) out.push(x.w); }
     if(out.length<3){
-      /* そろわないときだけ、えらんだ時代にいちばん近い時代から借りる（種類・階層は同じもの） */
+      /* そろわないときだけ、えらんだ時代のとなりの時代から借りる（種類・階層は同じもの）。遠い時代からは借りない */
       const ord=ERAS.map(e=>e[0]), idx=eras.map(e=>ord.indexOf(e));
       const dist=e=>Math.min(...idx.map(i=>Math.abs(ord.indexOf(e)-i)));
       const more=GLOSSARY.filter(g=>!eras.includes(g.e)).map(g=>({w:gbase(g.w),d:g.d,e:g.e}))
-        .filter(x=>DKIND[x.w]===k&&x.w!==a&&!related(a,x.w)&&!String(text).includes(x.w)&&!(G0.d||"").includes(x.w)&&!x.d.includes(a));
+        .filter(x=>dist(x.e)===1&&DKIND[x.w]===k&&x.w!==a&&!related(a,x.w)&&!String(text).includes(x.w)&&!(G0.d||"").includes(x.w)&&!x.d.includes(a));
       shuffle(more).sort((x,y)=>dist(x.e)-dist(y.e));
       for(const x of more){ if(out.length>=3) break; if(!out.some(y=>related(y,x.w))) out.push(x.w); }
     }
@@ -292,7 +292,16 @@ function reopt(st,eras){
   if(st.type==="type") st.qs=st.qs.map(q=>{ if(!q.choices) return q; const o=fix(q.cloze||"",q.choices,q.choices.indexOf(q.ans[0])); return o?Object.assign({},q,{choices:o}):null; }).filter(Boolean);
   return st.qs&&!st.qs.length?null:st;
 }
+function ansOf(st,it){
+  const t=st.type, f=x=>String(x||"").replace(/（[^）]*）$/,"");
+  if(t==="pick") return f(it.opts&&it.opts[it.ans]);
+  if(t==="type") return f(it.ans&&it.ans[0]);
+  if(t==="match") return f(it[0]);
+  if(t==="sort") return f(Array.isArray(it)?it[0]:it);
+  return "";
+}
 function buildTest(eras,cat,n){
+  const USED=new Set();
   let cand=POOL.filter(P=>eras.includes(P.era)&&(!cat||P.cat===cat));
   const groups={}; cand.forEach(P=>{ const g=cat?P.era:P.cat; (groups[g]=groups[g]||[]).push(P); });
   Object.values(groups).forEach(a=>a.sort(()=>Math.random()-.5));
@@ -304,7 +313,11 @@ function buildTest(eras,cat,n){
       let i=a.findIndex(P=>P.era!==last); if(i<0) i=0;
       const P=a.splice(i,1)[0]; last=P.era;
       const arr=P.st.type==="sort"?P.st.items:P.st.type==="match"?P.st.pairs:P.st.qs;
-      const ms=miniStage(P,shuffle(arr).slice(0,TAKE[P.st.type]||3));
+      /* 同じテストの中で、同じ答えの問題を2回出さない */
+      const fresh=shuffle(arr).filter(it=>{ const a=ansOf(P.st,it); return !a||!USED.has(a); }).slice(0,TAKE[P.st.type]||3);
+      if(!fresh.length) continue;
+      fresh.forEach(it=>{ const a=ansOf(P.st,it); if(a) USED.add(a); });
+      const ms=miniStage(P,fresh);
       const rs=/^drill-/.test(P.game)&&eras.length>1?reopt(ms,eras):ms;
       if(rs) out.push(rs);
     }
@@ -790,7 +803,7 @@ function tPick(i){
 function tDone(st,q,head){
   stepDone(); S.to=null;
   const ul=document.getElementById("hintsUL");
-  if(ul&&q.hints){ ul.innerHTML=q.hints.map((h,k)=>`<li${k>=S.hn?' style="border-left-color:var(--green)"':''}><span class="hn">ヒント${k+1}</span>${h}${k>=S.hn?' <span class="small">（公開）</span>':''}</li>`).join(""); S.hn=q.hints.length; }
+  if(ul&&q.hints){ ul.innerHTML=q.hints.map((h,k)=>`<li${k>=S.hn?' style="border-left-color:var(--green)"':''}><span class="hn">ヒント${k+1}</span>${h}${k>=S.hn?' <span class="small">（答えのあとで表示）</span>':''}</li>`).join(""); S.hn=q.hints.length; }
   const last=S.qk===st.qs.length-1;
   const inp=document.getElementById("ansIn"); if(inp) inp.disabled=true;
   document.querySelectorAll(".card .row2, .card .btn.main").forEach(b=>{ if(!b.closest("#fb")) b.style.display="none"; });
@@ -802,6 +815,6 @@ function tDone(st,q,head){
 goTitle();
 (function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":"総合テスト"}); return L(o); }; })();
 </script>
-<script src="glossary.js?v=202612060458"></script><script src="kinds.js?v=202612060458"></script><script src="tf.js?v=202612060458"></script>
+<script src="glossary.js?v=202612060947"></script><script src="kinds.js?v=202612060947"></script><script src="tf.js?v=202612060947"></script>
 </body>
 </html>

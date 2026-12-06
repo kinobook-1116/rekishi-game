@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612060458"></script><script src="hubkit.js?v=202612060458"></script><script src="cats.js?v=202612060458"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612060947"></script><script src="hubkit.js?v=202612060947"></script><script src="cats.js?v=202612060947"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -191,7 +191,7 @@ const APP = {
     {type:"flow", name:"流れをつなげ（原因→結果）", intro:"できごとには、かならず『なぜ』がある。原因から結果へ、起きた順につなげよう。まん中の『原因』をとばさないように気をつけるのじゃ！",
      qs:[
       {items:["倒幕のほうび（恩賞）が公家中心になる","武士の不満が高まる","足利尊氏が兵をあげ、建武の新政がくずれる"],exp:"新政は約2年でくずれた。原因は『恩賞が公家中心』→『武士の不満』。"},
-      {items:["後醍醐天皇が京都を追われ、吉野に移る","足利尊氏が京都に別の天皇を立てる","南朝と北朝が対立する（南北朝時代）"],exp:"吉野＝南朝、京都＝北朝。1392年に義満が統一するまで約60年続いた。"},
+      {items:["足利尊氏が京都をおさえ、別の天皇を立てる","後醍醐天皇が京都をぬけ出し、吉野に移る","南朝と北朝が対立する（南北朝時代）"],exp:"尊氏が京都で新しい天皇（北朝）を立てたあと、後醍醐天皇が吉野に移って朝廷を開いた（南朝）。吉野＝南朝、京都＝北朝。1392年に義満が統一するまで約60年続いた。"},
       {items:["守護が荘園をうばい、地頭や武士を家来にする","国を自分の領地のように支配する","守護大名とよばれるようになる"],exp:"守護→守護大名→（下剋上で）戦国大名、と変わっていく。"},
       {items:["倭寇が中国や朝鮮の沿岸を荒らす","明が日本に倭寇の取りしまりを求める","義満が倭寇を禁じ、勘合貿易を始める"],exp:"勘合（合い札）で、正式な貿易船と倭寇を区別した。"},
       {items:["義政のあとつぎ争いと、細川氏・山名氏の対立が結びつく","応仁の乱（1467年〜11年間）がおこる","将軍の力がおとろえ、下剋上の戦国時代へ"],exp:"東軍＝細川氏、西軍＝山名氏。戦乱は京都から全国へ広がった。"},
@@ -630,7 +630,7 @@ function tPick(i){
 function tDone(st,q,head){
   stepDone(); S.to=null;
   const ul=document.getElementById("hintsUL");
-  if(ul&&q.hints){ ul.innerHTML=q.hints.map((h,k)=>`<li${k>=S.hn?' style="border-left-color:var(--green)"':''}><span class="hn">ヒント${k+1}</span>${h}${k>=S.hn?' <span class="small">（公開）</span>':''}</li>`).join(""); S.hn=q.hints.length; }
+  if(ul&&q.hints){ ul.innerHTML=q.hints.map((h,k)=>`<li${k>=S.hn?' style="border-left-color:var(--green)"':''}><span class="hn">ヒント${k+1}</span>${h}${k>=S.hn?' <span class="small">（答えのあとで表示）</span>':''}</li>`).join(""); S.hn=q.hints.length; }
   const last=S.qk===st.qs.length-1;
   const inp=document.getElementById("ansIn"); if(inp) inp.disabled=true;
   document.querySelectorAll(".card .row2, .card .btn.main").forEach(b=>{ if(!b.closest("#fb")) b.style.display="none"; });

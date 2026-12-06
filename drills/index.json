@@ -41,7 +41,7 @@
     "gaikou"
    ]
   ],
-  "n": 71
+  "n": 69
  },
  "drill-asuka.html": {
   "era": "asuka",
@@ -85,7 +85,7 @@
     "gaikou"
    ]
   ],
-  "n": 79
+  "n": 71
  },
  "drill-nara.html": {
   "era": "nara",
@@ -127,17 +127,9 @@
    [
     "文化のことば③（正誤問題）",
     "bunka"
-   ],
-   [
-    "外交のことば①（説明→言葉）",
-    "gaikou"
-   ],
-   [
-    "外交のことば②（書いてみよう）",
-    "gaikou"
    ]
   ],
-  "n": 94
+  "n": 83
  },
  "drill-heian.html": {
   "era": "heian",
@@ -157,14 +149,6 @@
     "seiji"
    ],
    [
-    "社会・経済のことば①（説明→言葉）",
-    "keizai"
-   ],
-   [
-    "社会・経済のことば②（書いてみよう）",
-    "keizai"
-   ],
-   [
     "文化のことば①（説明→言葉）",
     "bunka"
    ],
@@ -175,18 +159,6 @@
    [
     "文化のことば③（正誤問題）",
     "bunka"
-   ],
-   [
-    "外交のことば①（説明→言葉）",
-    "gaikou"
-   ],
-   [
-    "外交のことば②（書いてみよう）",
-    "gaikou"
-   ],
-   [
-    "外交のことば③（正誤問題）",
-    "gaikou"
    ],
    [
     "外交④（なぜ？どうなった？）",
@@ -201,7 +173,7 @@
     "keizai"
    ]
   ],
-  "n": 97
+  "n": 75
  },
  "drill-kamakura.html": {
   "era": "kamakura",
@@ -221,18 +193,6 @@
     "seiji"
    ],
    [
-    "社会・経済のことば①（説明→言葉）",
-    "keizai"
-   ],
-   [
-    "社会・経済のことば②（書いてみよう）",
-    "keizai"
-   ],
-   [
-    "社会・経済のことば③（正誤問題）",
-    "keizai"
-   ],
-   [
     "文化のことば①（説明→言葉）",
     "bunka"
    ],
@@ -257,7 +217,7 @@
     "gaikou"
    ]
   ],
-  "n": 109
+  "n": 87
  },
  "drill-muromachi.html": {
   "era": "muromachi",
@@ -313,7 +273,7 @@
     "gaikou"
    ]
   ],
-  "n": 112
+  "n": 98
  },
  "drill-azuchi.html": {
   "era": "azuchi",
@@ -369,7 +329,7 @@
     "gaikou"
    ]
   ],
-  "n": 110
+  "n": 98
  },
  "drill-edo.html": {
   "era": "edo",
@@ -425,7 +385,7 @@
     "gaikou"
    ]
   ],
-  "n": 128
+  "n": 125
  },
  "drill-bakumatsu.html": {
   "era": "bakumatsu",
@@ -457,7 +417,7 @@
     "gaikou"
    ]
   ],
-  "n": 64
+  "n": 61
  },
  "drill-meiji.html": {
   "era": "meiji",
@@ -513,7 +473,7 @@
     "gaikou"
    ]
   ],
-  "n": 132
+  "n": 119
  },
  "drill-taisho.html": {
   "era": "taisho",
@@ -561,7 +521,7 @@
     "bunka"
    ]
   ],
-  "n": 83
+  "n": 79
  },
  "drill-showa1.html": {
   "era": "showa1",
@@ -609,7 +569,7 @@
     "bunka"
    ]
   ],
-  "n": 79
+  "n": 75
  },
  "drill-showa2.html": {
   "era": "showa2",
@@ -653,6 +613,6 @@
     "gaikou"
    ]
   ],
-  "n": 82
+  "n": 72
  }
 }

@@ -8,7 +8,7 @@ tpl=open(os.path.join(root,'drills','template.html'),encoding='utf-8').read()
 ERAS=[("genshi","原始","旧石器・縄文・弥生"),("asuka","古墳・飛鳥",""),("nara","奈良",""),("heian","平安",""),("kamakura","鎌倉",""),("muromachi","室町",""),("azuchi","安土・桃山","戦国〜安土・桃山"),("edo","江戸",""),("bakumatsu","幕末",""),("meiji","明治",""),("taisho","大正",""),("showa1","昭和（戦前・戦中）",""),("showa2","昭和（戦後）","")]
 CAT=[("seiji","政治","🏯"),("keizai","社会・経済","🌾"),("bunka","文化","🎨"),("gaikou","外交","⛵")]
 def base(w): return re.sub(r'（[^）]*）$','',w)
-def parts(w): return [p for p in re.split(r'[・／]',base(w)) if len(p)>=2]+[base(w)]
+def parts(w): return [p for p in re.split(r'[・／]|と(?=..)',base(w)) if len(p)>=2]+[base(w)]
 # 「物語」「の乱」のような、どの言葉にもつく部分はかくさない（ほかの選択肢も同じ種類なので答えのヒントにならない）
 SUFFIX=sorted("""物語 和歌集 歌集 日記 草子 絵巻 絵 図 の乱 の変 の役 の戦い 戦い 戦争 大戦 事件 事変 一揆 条約 条規 同盟 宣言 声明 運動 改革 改新 遺跡 古墳 貝塚 寺 神社 城 堂 京 宮 町 港 藩 法 令 律令 式目 法度 制度 制 政治 貿易 時代 文化 天皇 上皇 将軍 大名 幕府 政権 王国 国 党 会 院 所 府 宗 教 学 銭 器 土器 石器 像 書 記 紀 集 伝 論""".split(),key=len,reverse=True)
 GENERIC=set("""時代 天皇 文化 政治 改革 戦争 条約 事件 運動 幕府 制度 遺跡 古墳 貿易 大名 将軍 世界 日本 大戦 社会 中国 上皇 物語 和歌 歌集 日記 労働 労働者 選挙 国民 政府 経済 国際 平和 世界 民主 自由 権利 地方 中央 法律 憲法 農民 商人 武士 貴族 仏教 寺院 朝鮮 朝廷 天下 全国 国家 戦い 反乱 一揆 外国 鎖国 開国 江戸 京都 大阪 奈良 鎌倉 東京 長崎 中国 アメリカ イギリス ロシア ドイツ フランス 主義 文学 産業 工業 農業 生活 平等 組合 内閣 議会 議員 総理 大臣 皇帝 王朝 宣言 共和国 民国 連合 連盟 国連 条例 協定 同盟 時代の 大日本 帝国 日米 日本国 第一 第二 第一次 第二次 普通 基本 教育 家内 工場 手工業 女子 男女 少年 使節 使節団 調査 総司令部 連合国""".split())
@@ -59,7 +59,7 @@ YEAR=re.compile(r'（\d{3,4}(〜\d{3,4})?年[^）]*）|(?<![約万\d〜])(\d{3,4
 def noyear(t):
     """西暦年を消す（年代で答えが決まる問題にしない）"""
     t=YEAR.sub('',t)
-    t=re.sub(r'^[、・\s]+','',t); t=re.sub(r'（\s*）','',t); t=re.sub(r'、、','、',t)
+    t=re.sub(r'^[、・ ]+','',t); t=re.sub(r'（ *）','',t); t=re.sub(r'、、','、',t)
     return t
 def clue(g):
     c=clue0(g)
@@ -125,7 +125,7 @@ def tfq(ws,rnd,cname):
               if true_:
                   opts.append("「"+base(g['w'])+"」は、"+first(g['d']))
               else:
-                  cand=[x for x in ws if x['k']==g['k'] and okc(x,pick) and x not in pick and x['w'] not in used and ok_distr(g,x)] or [x for x in ws if x['k']==g['k'] and okc(x,pick) and x not in pick[:nt] and x is not g and x['w'] not in used and ok_distr(g,x)] or [x for x in G if x['e']==g['e'] and x['k']==g['k'] and okc(x,pick) and x not in pick and x['w'] not in used and ok_distr(g,x)] or sorted([x for x in G if x['e']!=g['e'] and x['k']==g['k'] and okc(x,pick) and x['w'] not in used and ok_distr(g,x)],key=lambda x:abs(EORD.index(x['e'])-EORD.index(g['e'])))[:3]
+                  cand=[x for x in ws if x['k']==g['k'] and okc(x,pick) and x not in pick and x['w'] not in used and ok_distr(g,x)] or [x for x in ws if x['k']==g['k'] and okc(x,pick) and x not in pick[:nt] and x is not g and x['w'] not in used and ok_distr(g,x)] or [x for x in G if x['e']==g['e'] and x['k']==g['k'] and okc(x,pick) and x not in pick and x['w'] not in used and ok_distr(g,x)] or [x for x in G if x['e']!=g['e'] and x['e'] in EORD and abs(EORD.index(x['e'])-EORD.index(g['e']))==1 and x['k']==g['k'] and okc(x,pick) and x['w'] not in used and ok_distr(g,x)]
                   if not cand: true_=True; opts.append("「"+base(g['w'])+"」は、"+first(g['d']))
                   else:
                       x=rnd.choice(cand); used.add(x['w'])
@@ -156,8 +156,10 @@ def ok_distr(g,x):
     return True
 EORD=[e[0] for e in ERAS]
 for g in G: g['k']=kind(g)
+EXTRA={"都":["難波宮","大津宮","長岡京","恭仁京"],"一族":["物部氏","大伴氏","平氏","北条氏"],
+ "宗派":["浄土宗","浄土真宗","時宗","日蓮宗","臨済宗","曹洞宗"],"仏教の系統":["密教","法華信仰"],"儒学の学派":["陽明学","古学","古文辞学"],"学問":["洋学","心学","漢学"],"時代の仏教":["奈良仏教","平安仏教","国家仏教"],"宗教":["神道","道教"],"遺跡の種類":["円墳","方墳","高地性集落"],"町の種類":["寺内町","門前町","港町"],"周辺の国":["朝鮮","シャム（タイ）","ルソン（フィリピン）"],"中国の王朝":["隋","漢","秦","魏"],"朝鮮半島の国":["新羅","高句麗"],"古代日本の小国":["伊都国","狗奴国"],"世界のできごと":["フランス革命","アメリカ独立戦争","辛亥革命","名誉革命"],"改革":["正徳の治","寛政の改革","天保の改革"],"条約の内容":["最恵国待遇"]}
 def same_kind(g,ws,words,rnd,n):
-    """同じ種類の言葉から n 個：同じ時代・分野 → 同じ時代 → 近い時代"""
+    """同じ種類の言葉から n 個：同じ時代・同じ分野 → 同じ時代 → となりの時代（±1）→ 時代に合う追加語。遠い時代からは借りない"""
     out=[]
     def add(c):
         c=[x for x in c if x['k']==g['k'] and ok_distr(g,x) and x not in out and base(x['w'])!=base(g['w'])]
@@ -169,14 +171,7 @@ def same_kind(g,ws,words,rnd,n):
     if len(out)<n: add(words)
     if len(out)<n:
         i=EORD.index(g['e']) if g['e'] in EORD else 0
-        near=sorted([x for x in G if x['e']!=g['e']],key=lambda x:abs((EORD.index(x['e']) if x['e'] in EORD else 0)-i))
-        c=[x for x in near if x['k']==g['k'] and ok_distr(g,x) and x not in out]
-        for x in c:
-            if len(out)>=n: break
-            if (rnd.random()<0.6 or len(c)<=n*2) and not any(related(x['w'],y['w']) for y in out): out.append(x)
-        if len(out)<n: add(c)
-    EXTRA={"都":["難波宮","大津宮","長岡京","恭仁京"],"一族":["物部氏","大伴氏","平氏","北条氏"],
-           "宗派":["浄土宗","浄土真宗","時宗","日蓮宗","臨済宗","曹洞宗"],"仏教の系統":["密教","法華信仰"],"儒学の学派":["陽明学","古学","古文辞学"],"学問":["洋学","心学","漢学"],"時代の仏教":["奈良仏教","平安仏教","国家仏教"],"宗教":["神道","道教","イスラム教"],"遺跡の種類":["円墳","方墳","高地性集落"],"町の種類":["寺内町","門前町","港町"],"周辺の国":["朝鮮","シャム（タイ）","ルソン（フィリピン）"],"中国の王朝":["隋","漢","秦","魏"],"朝鮮半島の国":["新羅","高句麗"],"古代日本の小国":["伊都国","狗奴国"],"世界のできごと":["フランス革命","アメリカ独立戦争","辛亥革命","名誉革命"],"改革":["正徳の治","寛政の改革","天保の改革"]}
+        add([x for x in G if x['e']!=g['e'] and x['e'] in EORD and abs(EORD.index(x['e'])-i)==1])
     if len(out)<n and g['k'] in EXTRA:
         c=[{'w':x,'d':'','k':g['k'],'e':g['e']} for x in EXTRA[g['k']] if x not in g['d'] and x!=base(g['w'])]
         rnd.shuffle(c)
