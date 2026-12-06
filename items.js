@@ -200,7 +200,7 @@ window.ITEMS = (function () {
       else h += '<div class="it-shop">' + left.map(function (c) {
         var p = rar(c).shopPrice, ok = s.coins >= p;
         return '<button type="button" class="it-item" data-buy="' + c.id + '" aria-disabled="' + (!ok) + '">' + face(c, false) +
-          '<span><b>' + esc(c.name) + '</b><span class="pr">🪙 ' + p + '</span><br><span class="st">' + stars(c) + (ok ? "" : "・あと" + (p - s.coins)) + '</span></span></button>';
+          '<span><b>' + esc(c.name) + '</b><span class="pr">🪙 ' + p + '</span><br><span class="st">' + stars(c) + '</span>' + (ok ? "" : '<br><span class="st">あと ' + (p - s.coins) + ' コイン</span>') + '</span></button>';
       }).join("") + '</div>';
       h += '</div>';
     });
