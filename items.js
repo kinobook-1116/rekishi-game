@@ -175,24 +175,21 @@ window.ITEMS = (function () {
     ".it-flip .bi .it-btn{margin:4px 0 0;width:100%}.it-flip .qw{font-size:13px;color:#6f6151;margin:6px 0 0}" +
     ".it-flip .tip{text-align:center;color:#fff;font-weight:800;margin:12px 0 0;text-shadow:0 1px 3px rgba(0,0,0,.5)}" +
     "@media(prefers-reduced-motion:reduce){.it-flip .in{transition:none}}" +
-    ".it-chest{position:relative;overflow:hidden;background:var(--card,#fffdf7);color:var(--ink,#2a2118);border-radius:24px;padding:22px 18px 26px;width:min(620px,94vw);text-align:center}" +
-    ".it-chest .t1,.it-chest h3,.it-chest .t2{position:relative;z-index:2}.it-chest .t1{margin:0;font-weight:900;color:#c28a00}.it-chest h3{margin:4px 0 2px;font:900 22px/1.35 'Zen Maru Gothic',sans-serif}.it-chest .t2{margin:0 0 6px;color:var(--sub,#6f6151);font-size:14px;min-height:1.2em}" +
-    ".it-chest .row{display:flex;justify-content:center;gap:clamp(8px,3vw,26px);margin-top:14px}" +
-    ".it-chest .ch{position:relative;background:none;border:0;padding:6px;cursor:pointer;width:clamp(90px,26vw,160px);animation:it-bob 1.6s ease-in-out infinite;border-radius:16px}" +
-    ".it-chest .ch:hover,.it-chest .ch:focus-visible{outline:3px solid #e9c95c;outline-offset:2px;transform:scale(1.06)}" +
-    ".it-chest .ch svg{display:block;width:100%;position:relative;z-index:1}" +
-    ".it-chest .lid{transform-origin:12px 44px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}" +
-    ".it-chest .glow{position:absolute;left:50%;top:40%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);opacity:0}" +
-    ".it-chest.picked .ch:not(.pick){opacity:.25;filter:grayscale(1);animation:none;transition:opacity .4s}" +
-    ".it-chest.picked .ch.pick{animation:it-shake .7s ease-in-out}" +
-    ".it-chest .ch.pick .lid{transform:rotate(-38deg);transition-delay:.7s}" +
-    ".it-chest .ch.pick .glow{animation:it-glow 1.1s .75s ease-out forwards}" +
-    ".it-chest .ch.g3 .glow{background:radial-gradient(circle,#fff7c9,#f5d77a 45%,rgba(245,215,122,0) 70%)}" +
-    ".it-chest .ch.g4 .glow{background:radial-gradient(circle,#fff,#f6b6c8 25%,#9fd8c2 45%,#9fc3ea 58%,rgba(212,184,240,0) 72%)}" +
+    ".it-chest{position:relative;overflow:hidden;background:#313131;color:#fff;border-radius:24px;padding:22px 14px 24px;width:min(680px,95vw);text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}" +
+    ".it-chest .t1,.it-chest h3,.it-chest .t2{position:relative;z-index:2}.it-chest .t1{margin:0;font-weight:900;color:#f5d77a}.it-chest h3{margin:4px 0 2px;font:900 22px/1.35 'Zen Maru Gothic',sans-serif}.it-chest .t2{margin:0 0 6px;color:#cfcfcf;font-size:14px;min-height:1.2em}" +
+    ".it-chest .row{display:flex;justify-content:center;gap:clamp(0px,2vw,18px);margin-top:8px}" +
+    ".it-chest .ch{position:relative;background:none;border:0;padding:0;cursor:pointer;width:clamp(96px,28vw,200px);animation:it-bob 1.6s ease-in-out infinite;border-radius:16px}" +
+    ".it-chest .ch:hover,.it-chest .ch:focus-visible{outline:3px solid #f5d77a;outline-offset:-6px}" +
+    ".it-chest .spr{display:block;width:100%;aspect-ratio:1;background-size:2000% 100%;background-position:0 0;background-repeat:no-repeat}" +
+    ".it-chest .picked .ch:not(.pick),.it-chest.picked .ch:not(.pick){opacity:.2;filter:grayscale(1);animation:none;transition:opacity .4s}" +
+    ".it-chest.picked .ch.pick{animation:it-shake .6s ease-in-out}" +
+    ".it-chest.picked .ch.pick .spr{animation:it-open 1.6s steps(19) .6s forwards}" +
+    ".it-chest.picked .ch.g4 .spr{animation:it-open 1.6s steps(19) .6s forwards,it-rain 1.2s linear 1s infinite}" +
+    "@keyframes it-open{from{background-position:0 0}to{background-position:100% 0}}" +
+    "@keyframes it-rain{from{filter:hue-rotate(0deg) saturate(1.4)}to{filter:hue-rotate(360deg) saturate(1.4)}}" +
     "@keyframes it-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}" +
     "@keyframes it-shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}" +
-    "@keyframes it-glow{0%{opacity:1;width:10px;height:10px}100%{opacity:.9;width:200%;height:200%}}" +
-    "@media(prefers-reduced-motion:reduce){.it-chest .ch{animation:none}.it-chest.picked .ch.pick{animation:none}}" +
+    "@media(prefers-reduced-motion:reduce){.it-chest .ch{animation:none}.it-chest.picked .ch.pick{animation:none}.it-chest.picked .ch.pick .spr{animation:none;background-position:100% 0}}" +
     ".it-empty{color:var(--sub,#6f6151);font-weight:700}";
   function addCss() { if (document.getElementById("it-css")) return; var s = document.createElement("style"); s.id = "it-css"; s.textContent = css; document.head.appendChild(s); }
 
@@ -440,17 +437,12 @@ window.ITEMS = (function () {
       })(0);
     });
   }
-  var CHEST = '<svg viewBox="0 0 120 100" aria-hidden="true"><g class="lid"><path d="M10 44 Q10 14 60 14 Q110 14 110 44 Z" fill="#a0522d" stroke="#5a2e12" stroke-width="3"/>' +
-    '<path d="M28 44 Q28 18 34 16 M86 16 Q92 18 92 44" fill="none" stroke="#e9b949" stroke-width="7"/></g>' +
-    '<rect x="10" y="44" width="100" height="48" rx="4" fill="#b5652f" stroke="#5a2e12" stroke-width="3"/>' +
-    '<rect x="24" y="44" width="10" height="48" fill="#e9b949"/><rect x="86" y="44" width="10" height="48" fill="#e9b949"/>' +
-    '<rect x="50" y="38" width="20" height="24" rx="3" fill="#f5d77a" stroke="#8a6200" stroke-width="2.5"/><circle cx="60" cy="50" r="3.5" fill="#5a2e12"/></svg>';
   function chooseChest(box) {
     addCss();
     var o = document.createElement("div"); o.className = "it-over";
     o.innerHTML = '<div class="it-chest" role="dialog" aria-modal="true" aria-label="ごほうびの宝箱">' +
       '<p class="t1">🎉 相棒が出世した！</p><h3>ごほうびの宝箱を ひとつ えらんでね</h3><p class="t2">どの箱にも ★3（金）以上のカードが入っているよ</p>' +
-      '<div class="row">' + box.map(function (c, i) { return '<button type="button" class="ch" data-i="' + i + '" style="animation-delay:' + (i * 0.25) + 's" aria-label="' + (i + 1) + 'ばんめの宝箱">' + CHEST + '<span class="glow"></span></button>'; }).join("") + '</div></div>';
+      '<div class="row">' + box.map(function (c, i) { return '<button type="button" class="ch" data-i="' + i + '" style="animation-delay:' + (i * 0.25) + 's" aria-label="' + (i + 1) + 'ばんめの宝箱"><span class="spr" style="background-image:url(' + BASE + 'img/fx/chest.webp)"></span></button>'; }).join("") + '</div></div>';
     document.body.appendChild(o);
     var done = false;
     o.addEventListener("click", function (e) {
@@ -462,9 +454,8 @@ window.ITEMS = (function () {
       setTimeout(function () {
         o.remove();
         reveal(grant(c.id), c.rarity === 4 ? "🌈 出世のごほうび！ ★4 虹のカード！" : "✨ 出世のごほうび！ ★3 金のカード！", checkSecret);
-      }, 1900);
+      }, 2600);
     });
-    var f = o.querySelector(".ch"); f && f.focus();
   }
   function hook() {
     if (!window.HUB || HUB.__it) return;
