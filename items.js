@@ -11,7 +11,7 @@ window.ITEMS = (function () {
     if (DATA) { cb(); return; }
     waiting.push(cb);
     if (waiting.length > 1) return;
-    fetch(BASE + "data/cards.json?v=202612070328").then(function (r) { return r.json(); }).then(function (d) {
+    fetch(BASE + "data/cards.json?v=202612070331").then(function (r) { return r.json(); }).then(function (d) {
       /* 絵がまだないカードは、図鑑・骨董屋・宝箱のどこにも出さない（d.all に全100枚を残す） */
       d.all = d.cards;
       d.cards = d.all.filter(function (c) { return !!c.img; });
@@ -279,7 +279,7 @@ window.ITEMS = (function () {
       c.subFields.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join("") + '</div>';
     var sets = DATA.sets.filter(function (st) { return st.cards.indexOf(c.id) >= 0; }).map(function (st) { return "🎴 " + st.name; }).join("　");
     var q = c.quizWord ? '<a class="it-btn" href="' + BASE + 'sougou.html?mode=word&amp;w=' + encodeURIComponent(c.quizWord) + '">▶ 関連問題をとく（' + c.quizCount + '問）</a>' +
-      (c.quizWord !== c.name ? '<p class="qw">「' + esc(c.quizWord) + '」が出てくる問題</p>' : "") : (c.rarity < 5 ? '<p class="qw">関連問題は、これから増えるよ</p>' : "");
+      (c.quizWord !== c.name ? '<p class="qw">「' + esc(c.quizWord) + '」が出てくる問題</p>' : "") : "";
     var back = '<div class="bk r' + c.rarity + '"><div class="bi"><h3>' + esc(c.name) + '</h3><div class="rs">' + stars(c) + '</div>' + tags +
       '<p class="ex">' + esc(c.explanation) + '</p>' + (sets ? '<p class="st2">' + esc(sets) + '</p>' : "") + q +
       (s.own[c.id] > 1 ? '<p class="qw">これまでに ' + s.own[c.id] + ' 回手に入れたよ</p>' : "") + '</div></div>';
