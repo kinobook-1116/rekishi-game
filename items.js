@@ -11,7 +11,7 @@ window.ITEMS = (function () {
     if (DATA) { cb(); return; }
     waiting.push(cb);
     if (waiting.length > 1) return;
-    fetch(BASE + "data/cards.json?v=202612070319").then(function (r) { return r.json(); }).then(function (d) {
+    fetch(BASE + "data/cards.json?v=202612070323").then(function (r) { return r.json(); }).then(function (d) {
       /* 絵がまだないカードは、図鑑・骨董屋・宝箱のどこにも出さない（d.all に全100枚を残す） */
       d.all = d.cards;
       d.cards = d.all.filter(function (c) { return !!c.img; });
@@ -144,6 +144,8 @@ window.ITEMS = (function () {
     "@media(prefers-reduced-motion:reduce){.it-get .face{animation:none}.face{transition:none}}" +
     ".it-try{margin:22px 0 0;padding:12px 14px;border:2px dashed #d8452f;border-radius:16px}" +
     ".it-try b{color:#d8452f}" +
+    ".it-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9600;background:#fff6d8;border:2px solid #e9c95c;color:#6b4c00;font:900 17px/1 'Zen Maru Gothic',sans-serif;padding:8px 16px;border-radius:99px;box-shadow:0 4px 12px rgba(0,0,0,.12);animation:it-up 1.3s ease-out forwards;pointer-events:none}" +
+    "@keyframes it-up{0%{opacity:0;transform:translate(-50%,8px)}15%{opacity:1;transform:translate(-50%,0)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}" +
     ".it-empty{color:var(--sub,#6f6151);font-weight:700}";
   function addCss() { if (document.getElementById("it-css")) return; var s = document.createElement("style"); s.id = "it-css"; s.textContent = css; document.head.appendChild(s); }
 
@@ -176,7 +178,7 @@ window.ITEMS = (function () {
   }
   function zukan(s) {
     var cs = DATA.cards, own = cs.filter(function (c) { return s.own[c.id]; }).length;
-    var h = '<div class="it-prog"><div class="t"><span>あつめたカード</span><span><b>' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
+    var h = '<p class="it-note">クイズで1回目に正解すると 🪙+10。ステージや章をクリアすると、その時代の宝箱があくよ。</p><div class="it-prog"><div class="t"><span>あつめたカード</span><span><b>' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
     h += '<div class="it-f" data-f="era"><button type="button" data-x="" class="' + (fEra ? "" : "on") + '">ぜんぶ</button>' + DATA.eras.filter(function (e) { return cs.some(function (c) { return c.era === e; }); }).map(function (e) {
       var a = cs.filter(function (c) { return c.era === e; }), n = a.filter(function (c) { return s.own[c.id]; }).length;
       return '<button type="button" data-x="' + esc(e) + '" class="' + (fEra === e ? "on" : "") + '">' + esc(e) + '<small>' + n + '/' + a.length + '</small></button>';
@@ -226,6 +228,7 @@ window.ITEMS = (function () {
 
   /* ---------- ダイアログ ---------- */
   function modal(html, cls) {
+    addCss();
     var o = document.createElement("div"); o.className = "it-over";
     o.innerHTML = '<div class="it-pan ' + (cls || "") + '" role="dialog" aria-modal="true"><button type="button" class="x" aria-label="とじる">✕</button>' + html + '</div>';
     document.body.appendChild(o);
@@ -264,16 +267,96 @@ window.ITEMS = (function () {
       '<button type="button" class="it-btn" data-ok>買う！</button><button type="button" class="it-btn sub" data-close>やめる</button></div>');
     m.el.querySelector("[data-ok]").onclick = function () {
       var s2 = load(); if (s2.coins < p || s2.own[id]) { m.close(); return; }
-      s2.coins -= p; save(s2); m.close(); reveal(grant(id), "骨董屋で手に入れた！");
+      s2.coins -= p; save(s2); m.close(); reveal(grant(id), "骨董屋で手に入れた！", checkSecret);
     };
   }
-  function reveal(r, title) {
-    if (!r) return;
+  function reveal(r, title, after, extra) {
+    if (!r) { if (after) after(); return; }
     var c = r.card;
-    modal(face(c, true) + '<div><p style="margin:0;font-weight:900;color:#c28a00">' + esc(title || "カードを手に入れた！") + '</p><h3>' + esc(c.name) + '</h3><div class="rs">' + stars(c) + '</div>' +
-      (r.dup ? '<p>もう持っているカードだったので、🪙' + r.coins + ' コインに変わったよ。</p>' : '<p>図鑑に入ったよ！</p>') +
+    var m = modal(face(c, true) + '<div><p style="margin:0;font-weight:900;color:#c28a00">' + esc(title || "カードを手に入れた！") + '</p><h3>' + esc(c.name) + '</h3><div class="rs">' + stars(c) + '</div>' +
+      (r.dup ? '<p>もう持っているカードだったので、🪙' + r.coins + ' コインに変わったよ。</p>' : '<p>図鑑に入ったよ！</p>') + (extra || "") +
       '<button type="button" class="it-btn" data-close>OK</button></div>', "it-get");
+    if (after) { var obs = new MutationObserver(function () { if (!m.el.isConnected) { obs.disconnect(); after(); } }); obs.observe(document.body, { childList: true }); }
   }
+
+  /* ---------- シークレット：ほかのカードがぜんぶそろったら ---------- */
+  function checkSecret() {
+    if (!DATA) return;
+    var s = load(), sec = DATA.cards.filter(function (c) { return c.rarity === 5; })[0];
+    if (!sec || s.own[sec.id]) return;
+    var rest = DATA.cards.filter(function (c) { return c.rarity < 5; });
+    if (rest.length && rest.every(function (c) { return s.own[c.id]; })) {
+      setTimeout(function () { reveal(grant(sec.id), "🎉 ぜんぶあつめた！ なぞのカードがあらわれた！"); }, 300);
+    }
+  }
+
+  /* ---------- ゲームとのつなぎ ---------- */
+  var COIN = 10;
+  var SIM_ERA = { "sim-asuka": "asuka", "sim-nara": "nara", "sim-heian": "heian", "sim-genpei": "kamakura", "sim-mongol": "kamakura",
+    "sim-nanboku": "muromachi", "muromachi-soudan": "muromachi", "sim-tenka": "azuchi", "hiyoshimaru": "azuchi", "sim-sakoku": "edo1",
+    "sim-yoshimune": "edo2", "sim-tanuma": "edo2", "edo2-soudan": "edo2", "bakumatsu-soudan": "bakumatsu" };
+  function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function toast(t) {
+    addCss();
+    var e = document.createElement("div"); e.className = "it-toast"; e.textContent = t; document.body.appendChild(e);
+    setTimeout(function () { e.remove(); }, 1300);
+  }
+  /* 1回目で正解：コイン（同じ問題は1日1回まで。相棒の経験値と同じ考え方） */
+  function onAnswer(r) {
+    if (!player() || !r || r.ev !== "回答" || r.ok !== "○" || r.tryNo !== 1) return;
+    var s = load(), d = today();
+    if (!s.day || s.day.date !== d) s.day = { date: d, keys: {} };
+    var k = [r.game, r.sec, r.q, r.step || ""].join("|");
+    if (s.day.keys[k]) return;
+    s.day.keys[k] = 1; s.coins += COIN; save(s);
+    toast("🪙 +" + COIN); refresh();
+  }
+  var GAMES = null;
+  function loadGames(cb) {
+    if (GAMES) { cb(); return; }
+    fetch(BASE + "index.html", { cache: "no-cache" }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = t.match(/const DATA=(\{[\s\S]*?\});\s*\n/); GAMES = m ? JSON.parse(m[1]).games : []; cb();
+    }).catch(function () { GAMES = []; cb(); });
+  }
+  function pageFile() { return location.pathname.split("/").pop() || "index.html"; }
+  /* ステージをクリアした：その時代のたなを開け、宝箱をあける */
+  function onClear(sec) {
+    if (!player()) return;
+    var file = pageFile(), gid = "", name = sec || "";
+    try { if (file === "sougou.html" && typeof APP !== "undefined" && typeof S !== "undefined" && APP.stages[S.si] && APP.stages[S.si]._game) { gid = APP.stages[S.si]._game; name = APP.stages[S.si]._sec || name; } } catch (e) { }
+    loadGames(function () { loadData(function () {
+      var r = ""; try { r = new URLSearchParams(location.search).get("r") || ""; } catch (e) { }
+      var g = null;
+      GAMES.forEach(function (x) {
+        if (gid ? x.id === gid : x.file.split("?")[0] === file && (!g || (r && x.file.indexOf("r=" + r) >= 0))) g = x;
+      });
+      if (!g) return;
+      var gfile = g.file.split("?")[0];
+      var era = g.era === "sim" ? SIM_ERA[g.id] : g.era;
+      var field = "sougou";
+      if (window.CATS && g.era !== "sim") { era = CATS.eraOf(gfile, name) || era; field = CATS.catOf(gfile, name) || "sougou"; }
+      var eraName = ""; for (var k in DATA.eraIds) if (DATA.eraIds[k] === era) eraName = k;
+      if (!eraName || !DATA.cards.some(function (c) { return c.era === eraName; })) return;
+      var s = load(), first = !s.shop[eraName]; s.shop[eraName] = 1; save(s);
+      var res = drawBox(era, field);
+      var extra = first ? '<p class="it-hint">🏺 骨董屋に「' + esc(eraName) + 'のたな」が開いたよ！</p>' : "";
+      (function wait(n) {
+        if (n < 40 && document.querySelector(".bd-over,.it-over")) { setTimeout(function () { wait(n + 1); }, 500); return; }
+        reveal(res, "🎁 ステージクリア！ 宝箱から出た！", checkSecret, extra);
+      })(0);
+    }); });
+  }
+  function hook() {
+    if (!window.HUB || HUB.__it) return;
+    var m = HUB.mark;
+    HUB.mark = function (ev, o) {
+      var res = m.apply(this, arguments);
+      try { if (/クリア/.test(ev)) setTimeout(function () { onClear(o && o.sec); }, 900); } catch (e) { }
+      return res;
+    };
+    HUB.__it = 1;
+  }
+  hook(); window.addEventListener("load", hook);
 
   /* ---------- 操作 ---------- */
   document.addEventListener("click", function (e) {
@@ -294,5 +377,5 @@ window.ITEMS = (function () {
   });
 
   return { mount: mount, refresh: refresh, addCoins: addCoins, grant: grant, unlockEra: unlockEra, drawBox: drawBox,
-    state: load, ready: loadData };
+    state: load, ready: loadData, onAnswer: onAnswer, onClear: onClear };
 })();

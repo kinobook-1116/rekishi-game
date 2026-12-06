@@ -169,6 +169,7 @@ window.BUDDY = (function () {
   /* ---------- 答えを受け取る（HUB.log から呼ばれる） ---------- */
   function onAnswer(r) {
     try { if (window.HUBKIT) HUBKIT.onAnswer(r); } catch (e) {}
+    try { if (window.ITEMS) ITEMS.onAnswer(r); } catch (e) {}
     var s = load(), p = pet(s);
     if (!p || !r || r.ev !== "回答" || (r.ok !== "○" && r.ok !== "×")) return;
     var qk = [r.game, r.sec, r.q, r.step].join("|");
