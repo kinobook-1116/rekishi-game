@@ -175,6 +175,24 @@ window.ITEMS = (function () {
     ".it-flip .bi .it-btn{margin:4px 0 0;width:100%}.it-flip .qw{font-size:13px;color:#6f6151;margin:6px 0 0}" +
     ".it-flip .tip{text-align:center;color:#fff;font-weight:800;margin:12px 0 0;text-shadow:0 1px 3px rgba(0,0,0,.5)}" +
     "@media(prefers-reduced-motion:reduce){.it-flip .in{transition:none}}" +
+    ".it-chest{position:relative;overflow:hidden;background:var(--card,#fffdf7);color:var(--ink,#2a2118);border-radius:24px;padding:22px 18px 26px;width:min(620px,94vw);text-align:center}" +
+    ".it-chest .t1,.it-chest h3,.it-chest .t2{position:relative;z-index:2}.it-chest .t1{margin:0;font-weight:900;color:#c28a00}.it-chest h3{margin:4px 0 2px;font:900 22px/1.35 'Zen Maru Gothic',sans-serif}.it-chest .t2{margin:0 0 6px;color:var(--sub,#6f6151);font-size:14px;min-height:1.2em}" +
+    ".it-chest .row{display:flex;justify-content:center;gap:clamp(8px,3vw,26px);margin-top:14px}" +
+    ".it-chest .ch{position:relative;background:none;border:0;padding:6px;cursor:pointer;width:clamp(90px,26vw,160px);animation:it-bob 1.6s ease-in-out infinite;border-radius:16px}" +
+    ".it-chest .ch:hover,.it-chest .ch:focus-visible{outline:3px solid #e9c95c;outline-offset:2px;transform:scale(1.06)}" +
+    ".it-chest .ch svg{display:block;width:100%;position:relative;z-index:1}" +
+    ".it-chest .lid{transform-origin:12px 44px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}" +
+    ".it-chest .glow{position:absolute;left:50%;top:40%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);opacity:0}" +
+    ".it-chest.picked .ch:not(.pick){opacity:.25;filter:grayscale(1);animation:none;transition:opacity .4s}" +
+    ".it-chest.picked .ch.pick{animation:it-shake .7s ease-in-out}" +
+    ".it-chest .ch.pick .lid{transform:rotate(-38deg);transition-delay:.7s}" +
+    ".it-chest .ch.pick .glow{animation:it-glow 1.1s .75s ease-out forwards}" +
+    ".it-chest .ch.g3 .glow{background:radial-gradient(circle,#fff7c9,#f5d77a 45%,rgba(245,215,122,0) 70%)}" +
+    ".it-chest .ch.g4 .glow{background:radial-gradient(circle,#fff,#f6b6c8 25%,#9fd8c2 45%,#9fc3ea 58%,rgba(212,184,240,0) 72%)}" +
+    "@keyframes it-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}" +
+    "@keyframes it-shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}" +
+    "@keyframes it-glow{0%{opacity:1;width:10px;height:10px}100%{opacity:.9;width:200%;height:200%}}" +
+    "@media(prefers-reduced-motion:reduce){.it-chest .ch{animation:none}.it-chest.picked .ch.pick{animation:none}}" +
     ".it-empty{color:var(--sub,#6f6151);font-weight:700}";
   function addCss() { if (document.getElementById("it-css")) return; var s = document.createElement("style"); s.id = "it-css"; s.textContent = css; document.head.appendChild(s); }
 
@@ -207,7 +225,7 @@ window.ITEMS = (function () {
   }
   function zukan(s) {
     var cs = DATA.cards, own = cs.filter(function (c) { return s.own[c.id]; }).length;
-    var h = '<p class="it-note">クイズで1回目に正解すると 🪙+10。ステージや章をクリアすると、その時代の宝箱があくよ。相棒が出世すると、金以上確定のガチャが1回まわせるよ。</p><div class="it-prog"><div class="t"><span>あつめたカード</span><span><b>' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
+    var h = '<p class="it-note">クイズで1回目に正解すると 🪙+10。ステージや章をクリアすると、その時代の宝箱があくよ。相棒が出世すると、ごほうびの宝箱（★3以上）を3つの中から1つえらべるよ。</p><div class="it-prog"><div class="t"><span>あつめたカード</span><span><b>' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
     h += '<div class="it-f" data-f="era"><button type="button" data-x="" class="' + (fEra ? "" : "on") + '">ぜんぶ</button>' + DATA.eras.filter(function (e) { return cs.some(function (c) { return c.era === e; }); }).map(function (e) {
       var a = cs.filter(function (c) { return c.era === e; }), n = a.filter(function (c) { return s.own[c.id]; }).length;
       return '<button type="button" data-x="' + esc(e) + '" class="' + (fEra === e ? "on" : "") + '">' + esc(e) + '<small>' + n + '/' + a.length + '</small></button>';
@@ -408,14 +426,45 @@ window.ITEMS = (function () {
     loadData(function () {
       var s = load(), cs = DATA.cards.filter(function (c) { return c.rarity >= 3 && c.rarity < 5; });
       var p = cs.filter(function (c) { return !s.own[c.id]; }); if (!p.length) p = cs;
-      var tot = 0; p.forEach(function (c) { tot += rar(c).dropWeight; });
-      var r = Math.random() * tot, pick = p[p.length - 1];
-      for (var i = 0; i < p.length; i++) { r -= rar(p[i]).dropWeight; if (r < 0) { pick = p[i]; break; } }
+      /* 3つの箱の中身を先に決めておく（同じカードは入れない） */
+      var box = [], pool = p.slice();
+      while (box.length < 3 && pool.length) {
+        var tot = 0; pool.forEach(function (c) { tot += rar(c).dropWeight; });
+        var r = Math.random() * tot, k = pool.length - 1;
+        for (var i = 0; i < pool.length; i++) { r -= rar(pool[i]).dropWeight; if (r < 0) { k = i; break; } }
+        box.push(pool.splice(k, 1)[0]);
+      }
       (function wait(n) {
         if (n < 40 && document.querySelector(".bd-over,.it-over")) { setTimeout(function () { wait(n + 1); }, 400); return; }
-        reveal(grant(pick.id), "🎉 相棒の出世ごほうび！ 金以上確定ガチャ！", checkSecret);
+        chooseChest(box);
       })(0);
     });
+  }
+  var CHEST = '<svg viewBox="0 0 120 100" aria-hidden="true"><g class="lid"><path d="M10 44 Q10 14 60 14 Q110 14 110 44 Z" fill="#a0522d" stroke="#5a2e12" stroke-width="3"/>' +
+    '<path d="M28 44 Q28 18 34 16 M86 16 Q92 18 92 44" fill="none" stroke="#e9b949" stroke-width="7"/></g>' +
+    '<rect x="10" y="44" width="100" height="48" rx="4" fill="#b5652f" stroke="#5a2e12" stroke-width="3"/>' +
+    '<rect x="24" y="44" width="10" height="48" fill="#e9b949"/><rect x="86" y="44" width="10" height="48" fill="#e9b949"/>' +
+    '<rect x="50" y="38" width="20" height="24" rx="3" fill="#f5d77a" stroke="#8a6200" stroke-width="2.5"/><circle cx="60" cy="50" r="3.5" fill="#5a2e12"/></svg>';
+  function chooseChest(box) {
+    addCss();
+    var o = document.createElement("div"); o.className = "it-over";
+    o.innerHTML = '<div class="it-chest" role="dialog" aria-modal="true" aria-label="ごほうびの宝箱">' +
+      '<p class="t1">🎉 相棒が出世した！</p><h3>ごほうびの宝箱を ひとつ えらんでね</h3><p class="t2">どの箱にも ★3（金）以上のカードが入っているよ</p>' +
+      '<div class="row">' + box.map(function (c, i) { return '<button type="button" class="ch" data-i="' + i + '" style="animation-delay:' + (i * 0.25) + 's" aria-label="' + (i + 1) + 'ばんめの宝箱">' + CHEST + '<span class="glow"></span></button>'; }).join("") + '</div></div>';
+    document.body.appendChild(o);
+    var done = false;
+    o.addEventListener("click", function (e) {
+      var b = e.target.closest(".ch"); if (!b || done) return; done = true;
+      var c = box[+b.dataset.i];
+      o.querySelector(".it-chest").classList.add("picked"); b.classList.add("pick", c.rarity === 4 ? "g4" : "g3");
+      o.querySelector("h3").textContent = c.rarity === 4 ? "🌈 虹色にかがやいた！" : "✨ 金色にかがやいた！";
+      o.querySelector(".t2").textContent = "";
+      setTimeout(function () {
+        o.remove();
+        reveal(grant(c.id), c.rarity === 4 ? "🌈 出世のごほうび！ ★4 虹のカード！" : "✨ 出世のごほうび！ ★3 金のカード！", checkSecret);
+      }, 1900);
+    });
+    var f = o.querySelector(".ch"); f && f.focus();
   }
   function hook() {
     if (!window.HUB || HUB.__it) return;
