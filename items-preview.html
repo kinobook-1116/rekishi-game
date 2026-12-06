@@ -36,6 +36,8 @@ function drawWho(){let p="";try{p=localStorage.getItem("hub-player")||""}catch(e
 drawWho();
 document.getElementById("who").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;try{localStorage.setItem("hub-player",b.dataset.p)}catch(x){}drawWho();ITEMS.refresh();});
 ITEMS.mount(document.getElementById("items"),{preview:true});
+/* ?demo=gacha：お試しの人で、すぐ出世ガチャの演出を見る */
+if(new URLSearchParams(location.search).get("demo")==="gacha"){try{localStorage.setItem("hub-player","おとな（ためし）")}catch(e){}drawWho();ITEMS.refresh();setTimeout(()=>{const b=document.querySelector('[data-t="gacha"]');b&&b.click();},800);}
 </script>
 </body>
 </html>
