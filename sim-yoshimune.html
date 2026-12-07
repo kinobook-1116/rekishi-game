@@ -173,7 +173,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612072217"></script><script src="hubkit.js?v=202612072217"></script><script src="items.js?v=202612072217"></script><script src="cats.js?v=202612072217"></script>
+</script><script src="buddy.js?v=202612072258"></script><script src="hubkit.js?v=202612072258"></script><script src="items.js?v=202612072258"></script><script src="cats.js?v=202612072258"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -251,7 +251,7 @@ function renderTop(){
   if(state.mode==="title"){topEl.innerHTML="";pbar.style.display="none";return;}
   const c = CHAPTERS[state.ci];
   const label = state.mode==="final" ? "結果発表" : c.no+"　"+c.title;
-  topEl.innerHTML = `<span class="pill" style="border-color:${c?c.color:'var(--line)'}">${label}</span><span class="pill"><span class="stars">★</span> ${state.score} / ${state.total}</span>`;
+  topEl.innerHTML = `<span class="pill" style="border-color:${c?c.color:'var(--line)'}">${label}</span><span class="pill">🎯 正答率 ${state.total?Math.round(state.score/state.total*100):0}%</span>`;
   pbar.style.display="block";
   const planned = state.plan.reduce((a,i)=>a+CHAPTERS[i].scenes.length*2,0);
   pfill.style.width = (state.total/planned*100)+"%";
@@ -264,14 +264,14 @@ function titleScreen(){
   <div class="card center">
     <div class="big-emoji">${META.icon}</div>
     <h1>${META.title}<br><span style="font-size:.7em">～${META.sub}～</span></h1>
-    <p class="lead">${META.lead}<br><b>史実どおり</b>の助言ができたら <span class="stars">★</span> ゲット！</p>
+    <p class="lead">${META.lead}<br><b>史実どおり</b>の助言ができるかな？</p>
     <div class="flow">${META.flow.map(f=>`<span>${f}</span>`).join("<b>▶</b>")}</div>
     <button class="btn main" onclick="startGame(CHAPTERS.map((c,i)=>i))">最初から通しでプレイ（全${TOTAL}場面）</button>
     <h3 style="text-align:left">📚 章をえらんでプレイ</h3>
     <div class="chap-list">
       ${CHAPTERS.map((c,i)=>`<button class="chap-btn" onclick="startGame([${i}])"><i style="background:${c.color}"></i><span>${c.no}　${c.title}</span><span class="small" style="margin-left:auto">${c.scenes.length}場面 ▶</span></button>`).join("")}
     </div>
-    <p class="small" style="margin-top:14px">✍️マークの問題は、自分で答えを<b>打ちこむ</b>よ（ひらがなだと「漢字で書いてみよう」と教えてくれる）。まちがえたら4択で再チャレンジ。選ぶ問題でまちがえると…しばらく『もしもの歴史』が進んでから失敗！時をまきもどしてこたえなおそう。★は1回目で当てたときだけ（1場面で最大★2つ）。</p>
+    <p class="small" style="margin-top:14px">✍️マークの問題は、自分で答えを<b>打ちこむ</b>よ（ひらがなだと「漢字で書いてみよう」と教えてくれる）。まちがえたら4択で再チャレンジ。選ぶ問題でまちがえると…しばらく『もしもの歴史』が進んでから失敗！時をまきもどしてこたえなおそう。正答率に数えるのは、1回目で当てたときだけ。</p>
   </div>`;
 }
 
@@ -434,7 +434,7 @@ function pick(idx){
   tally(!!ch.ok, 1, ch.t, ch.note);
   if(ch.ok){
     lockChoices(idx,"ok");
-    const head = first ? "⭐ 名助言！" : "✅ こんどは正解！<span class='small'>（★は1回目で当てたときだけ）</span>";
+    const head = first ? "⭐ 名助言！" : "✅ こんどは正解！<span class='small'>（正答率に数えるのは1回目で当てたときだけ）</span>";
     showRes(`<div class="result good"><div class="head">${head}</div><div>…でも、まだ終わりじゃない。つぎの質問が来るぞ！</div></div>
       <button class="btn main" onclick="toWhy()">つぎへ ▶</button>`);
     renderTop();
@@ -502,7 +502,7 @@ function chapterEnd(){
       <div class="no">${c.no} クリア！</div>
       <div class="ttl">${c.title}</div>
     </div>
-    <div class="center"><span class="stars" style="font-size:30px">${"★".repeat(got)}${"☆".repeat(c.scenes.length*2-got)}</span><div style="font-weight:800">★ ${got} / ${c.scenes.length*2}</div></div>
+    <div class="center"><div class="small" style="font-weight:800">この章の正答率</div><div style="font-size:30px;font-weight:900">${Math.round(got/(c.scenes.length*2)*100)}%</div><div class="small">1回目で正解 ${got} / ${c.scenes.length*2}問</div></div>
     <h3>🔑 この章のキーワード</h3>
     <div class="kw">${c.keywords.map(k=>`<span>${k}</span>`).join("")}</div>
     ${hasNext
@@ -531,7 +531,7 @@ function finalScreen(){
     <div class="scorebig">${state.score}<span style="font-size:24px"> / ${state.total}</span></div>
     <p style="font-weight:700">${r.msg}</p>
     <div class="chap-list" style="text-align:left">
-      ${played.map(i=>{const c=CHAPTERS[i];const g=state.chapScore[i];return `<div><i style="background:${c.color}"></i>${c.title}<span class="stars" style="margin-left:auto">${"★".repeat(g)}${"☆".repeat(c.scenes.length*2-g)}</span></div>`}).join("")}
+      ${played.map(i=>{const c=CHAPTERS[i];const g=state.chapScore[i];return `<div><i style="background:${c.color}"></i>${c.title}<span style="margin-left:auto;font-weight:800">${Math.round(g/(c.scenes.length*2)*100)}%</span></div>`}).join("")}
     </div>
   </div>
   ${state.missed.length?`
@@ -558,7 +558,7 @@ function retryEnd(){
   app.innerHTML = `
   <div class="card center">
     <div class="big-emoji">${rScore===retryList.length*2?"🎉":"💪"}</div>
-    <h2>復習 ★ ${rScore} / ${retryList.length*2}</h2>
+    <h2>復習 1回目で正解 ${rScore} / ${retryList.length*2}問</h2>
     <p style="font-weight:700">${rScore===retryList.length*2?"苦手を全部つぶせた！":"あと少し。もう一度チャレンジしてみよう。"}</p>
     <button class="btn main" onclick="titleScreen()">タイトルにもどる</button>
   </div>`;
