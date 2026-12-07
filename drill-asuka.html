@@ -104,6 +104,7 @@ h2{font-size:22px;margin:4px 0 8px;font-weight:800}
 .mapbox svg{display:block;width:100%;height:auto}
 .mapbox .sea{fill:#cfe6f2}.mapbox .land path{fill:#f6efdf;stroke:#b9ad95;stroke-width:1.2}.mapbox .lake{fill:#cfe6f2;stroke:#9cc3d8;stroke-width:1.2}
 .mapbox .ml{font:700 19px "M PLUS 1p",sans-serif;fill:#9a8c74;text-anchor:middle;pointer-events:none}.mapbox .ml.w{fill:#5b8fae}
+.mhint .mh{background:#fff8e1;border:1px solid #f0d58a;border-radius:10px;padding:8px 12px;margin:6px 0;font-weight:700}.mhbtn{margin:6px 0 8px}
 .pfmap .lake{pointer-events:none}.pfmap .pf{cursor:pointer;transition:fill .15s}.pfmap .pf:hover{fill:#efe0bd}.pfmap .pf.ok{fill:#bfe3cc}.pfmap .pf.ng{fill:#f2c9c4}
 .mdot{cursor:pointer}.mdot .hit{fill:transparent}.mdot .dot{fill:#e3a72f;stroke:#fff;stroke-width:5;transition:r .15s}
 .mdot:hover .dot{fill:#c98a14}.mapbox .mlab{font:800 24px "M PLUS 1p",sans-serif;fill:#2b2622;paint-order:stroke;stroke:#fff;stroke-width:6;display:none;pointer-events:none}
@@ -176,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612071743"></script><script src="hubkit.js?v=202612071743"></script><script src="items.js?v=202612071743"></script><script src="maps.js?v=202612071743"></script><script src="cats.js?v=202612071743"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612072101"></script><script src="hubkit.js?v=202612072101"></script><script src="items.js?v=202612072101"></script><script src="maps.js?v=202612072101"></script><script src="cats.js?v=202612072101"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1208,78 +1209,110 @@ const APP = {
 "intro": "飛鳥の地名を、地図の上でさがそう。●をタップして答えてね。",
 "qs": [
 {
-"q": "「長安」はどこ？<br><span class='small'>遣隋使・遣唐使が向かった、中国の都</span>",
+"q": "遣隋使・遣唐使が向かった中国の都は？",
 "ans": [
 "changan"
 ],
 "exp": "長安。隋・唐の都で、平城京や平安京の手本になった。",
-"desc": "遣隋使・遣唐使が向かった、中国の都",
+"hints": [
+"隋・唐の都",
+"平城京や平安京の手本になった",
+"長安だよ"
+],
 "v": "asuka_0"
 },
 {
-"q": "「白村江」はどこ？<br><span class='small'>663年、百済を助けに送った日本の軍が、唐・新羅の軍に敗れた場所</span>",
+"q": "百済を助けるために送った日本の軍が、唐・新羅の軍に敗れた場所は？",
 "ans": [
 "hakusuki"
 ],
 "exp": "白村江（朝鮮半島の南西）。このあと九州に防人や水城をおいて守りを固めた。",
-"desc": "663年、百済を助けに送った日本の軍が、唐・新羅の軍に敗れた場所",
+"hints": [
+"中大兄皇子が軍を送った",
+"朝鮮半島の南西部、川の河口",
+"白村江だよ"
+],
 "v": "asuka_0"
 },
 {
-"q": "「新羅」はどこ？<br><span class='small'>唐と結んで百済や高句麗をほろぼし、朝鮮半島を統一した国</span>",
+"q": "唐と結んで百済や高句麗をほろぼし、朝鮮半島を統一した国は？",
 "ans": [
 "shiragi"
 ],
 "exp": "新羅（都は慶州）。",
-"desc": "唐と結んで百済や高句麗をほろぼし、朝鮮半島を統一した国",
+"hints": [
+"都は慶州",
+"朝鮮半島の南東部",
+"新羅だよ"
+],
 "v": "asuka_0"
 },
 {
-"q": "「大宰府」はどこ？<br><span class='small'>白村江の戦いのあと、守りを固めた九州の役所</span>",
+"q": "白村江の戦いのあと、水城をきずいて守りを固めた九州の役所は？",
 "ans": [
 "dazaifu"
 ],
 "exp": "大宰府（福岡県）。九州の政治と外交・防衛を受けもった。",
-"desc": "白村江の戦いのあと、守りを固めた九州の役所",
+"hints": [
+"九州の政治や外交・防衛を受けもった",
+"防人がおかれた北九州",
+"大宰府だよ"
+],
 "v": "asuka_0"
 },
 {
-"q": "「難波」はどこ？<br><span class='small'>大化の改新のあと、都が移された場所</span>",
+"q": "大化の改新のあと、都が移された場所は？",
 "ans": [
 "naniwa"
 ],
 "exp": "難波（難波宮）。",
-"desc": "大化の改新のあと、都が移された場所",
+"hints": [
+"中大兄皇子と中臣鎌足が改新を進めた",
+"のちの大阪のあたり",
+"難波（難波宮）だよ"
+],
 "v": "asuka_0"
 },
 {
-"q": "「法隆寺」がある都道府県をタップしよう<br><span class='small'>聖徳太子が建てた、現存する世界最古の木造建築がある寺</span>",
+"q": "聖徳太子が建てた、現存する世界最古の木造建築の寺は、どこにある？",
 "ans": [
 "horyuji"
 ],
 "exp": "法隆寺（奈良県斑鳩町）。飛鳥文化の代表。",
-"desc": "聖徳太子が建てた、現存する世界最古の木造建築がある寺",
 "pref": "奈良県",
+"hints": [
+"飛鳥文化の代表",
+"釈迦三尊像や玉虫厨子がある",
+"法隆寺だよ"
+],
 "v": "asuka_1"
 },
 {
-"q": "「藤原京」がある都道府県をタップしよう<br><span class='small'>持統天皇のときにつくられた、日本で初めての本格的な都</span>",
+"q": "持統天皇のときにつくられた、日本で初めての本格的な都は、どこにある？",
 "ans": [
 "fujiwara"
 ],
 "exp": "藤原京（奈良県）。",
-"desc": "持統天皇のときにつくられた、日本で初めての本格的な都",
 "pref": "奈良県",
+"hints": [
+"中国の都にならって、碁盤の目のように道をつくった",
+"平城京に移る前の都",
+"藤原京だよ"
+],
 "v": "asuka_1"
 },
 {
-"q": "「大津宮」がある都道府県をタップしよう<br><span class='small'>白村江の戦いのあと、中大兄皇子が都を移し、天智天皇として即位した場所</span>",
+"q": "白村江の戦いのあと、中大兄皇子が都を移して天智天皇として即位した場所は、どこにある？",
 "ans": [
 "otsu"
 ],
 "exp": "大津宮（滋賀県、琵琶湖のほとり）。",
-"desc": "白村江の戦いのあと、中大兄皇子が都を移し、天智天皇として即位した場所",
 "pref": "滋賀県",
+"hints": [
+"日本最大の湖のほとり",
+"近江の国の都",
+"大津宮だよ"
+],
 "v": "asuka_1"
 }
 ]
@@ -1441,11 +1474,31 @@ function goTitle(){
 const MAPS=Object.assign({},window.MAPS||{});  /* maps.js（tools/mkmap.py が書く） */
 
 /* ===== 地図でさがせ（map） ===== */
+/* ヒント：1つずつ開く。ヒント3は答えの名前なので、見たら「わからない」と同じあつかい */
+function hintBox(q){
+  if(!q.hints||!q.hints.length) return "";
+  return `<div class="mhint" id="mhint"></div><button class="btn sub mhbtn" id="mhbtn" onclick="mHint()">💡 ヒントを見る（あと${q.hints.length}つ）</button>`;
+}
+function mHint(){
+  const st=APP.stages[S.si], q=st.qs[S.mq[S.qk]]; if(S.mdone||!q.hints||S.mh>=q.hints.length) return;
+  S.mh++; const last=S.mh===q.hints.length;
+  document.getElementById("mhint").insertAdjacentHTML("beforeend",`<div class="mh">💡 ヒント${S.mh}：${q.hints[S.mh-1]}</div>`);
+  const b=document.getElementById("mhbtn");
+  if(last){ b.remove(); HUB.log({sec:st.name, q:q.q, ans:"（ヒント"+S.mh+"を見た）", ok:false, correct:q.pref||q.ans.map(a=>MAPS[q.v].pts[a][2]).join("・"), kind:"地図"}); }
+  else b.textContent=S.mh===q.hints.length-1?"💡 最後のヒント（答えの名前）を見る":`💡 次のヒントを見る（あと${q.hints.length-S.mh}つ）`;
+}
+/* ★：ヒントなし1回目★1、ヒント1〜2つまたは2回目★0.5、それ以外（最後のヒントを見た・2回以上まちがえた）は★なし */
+function mapStar(rec){
+  const hb=document.getElementById("mhbtn"); hb&&hb.remove();
+  const p=(S.mmiss||0)+(S.mh>=1?1:0)+(S.mh>=3?1:0);
+  if(p===0) mark(true); else if(p===1) half(rec); else mark(false,rec);
+}
 /* 都道府県をタップするタイプ（近畿・関東・九州のこまかい場所は、都道府県が分かればOK） */
 function drawPref(st,q,M,B){
   app.innerHTML=`<div class="card">
     <div class="small">${S.qk+1} / ${st.qs.length}　${M.title||B.title||""}</div>
     <div class="q">${q.q}</div>
+    ${hintBox(q)}
     <div class="mapbox pfmap"><svg viewBox="0 0 ${B.w} ${B.h}" xmlns="http://www.w3.org/2000/svg" onclick="pTap(event)">${B.svg}<g id="pflab"></g></svg></div>
     <div id="fb"><div class="small center">都道府県をタップしよう</div></div>
   </div>`;
@@ -1456,9 +1509,9 @@ function pTap(ev){
   const st=APP.stages[S.si], q=st.qs[S.mq[S.qk]], M=MAPS[q.v], B=MAPS[M.base], n=p.dataset.n;
   if(S.mwrong[n]) return;
   const ok=n===q.pref;
-  HUB.log({sec:st.name, q:q.q, ans:n, ok, correct:q.pref, kind:"地図"});
+  HUB.log({sec:st.name, q:q.q, ans:n, ok, correct:q.pref, kind:"地図", note:S.mh?"ヒント"+S.mh+"まで見た":""});
   if(ok){
-    S.mdone=true; if(!S.mmiss) mark(true); else if(S.mmiss===1) half({si:S.si,q:q.q,a:q.pref}); else mark(false,{si:S.si,q:q.q,a:q.pref}); stepDone();
+    S.mdone=true; mapStar({si:S.si,q:q.q,a:q.pref+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")}); stepDone();
     p.classList.add("ok"); pLab(B,n,"ok");
     const last=S.qk===st.qs.length-1;
     document.getElementById("fb").innerHTML=`<div class="fb good">⭕ 正解！「${n}」<div class="n">${q.exp||""}</div></div>
@@ -1475,13 +1528,14 @@ function playMap(st){
   S.mq=[].concat(...vs.map(v=>shuffle(st.qs.map((x,i)=>i).filter(i=>st.qs[i].v===v)))); S.qk=0; drawMap(st);
 }
 function drawMap(st){
-  const q=st.qs[S.mq[S.qk]], M=MAPS[q.v], B=M.base?MAPS[M.base]:M; S.mmiss=false; S.mdone=false; S.mwrong={};
+  const q=st.qs[S.mq[S.qk]], M=MAPS[q.v], B=M.base?MAPS[M.base]:M; S.mmiss=false; S.mdone=false; S.mwrong={}; S.mh=0;
   if(B.mode==="pref") return drawPref(st,q,M,B);
   const dots=Object.entries(M.pts).map(([id,p])=>`<g class="mdot" id="md_${id}" onclick="mTap('${id}')"><circle cx="${p[0]}" cy="${p[1]}" r="34" class="hit"/><circle cx="${p[0]}" cy="${p[1]}" r="15" class="dot"/></g>`).join("")
     +Object.entries(M.pts).map(([id,p])=>`<text id="ml_${id}" x="${p[0]+(p[3]==="end"?-22:22)}" y="${p[1]+8}" text-anchor="${p[3]}" class="mlab">${p[2]}</text>`).join("");
   app.innerHTML=`<div class="card">
     <div class="small">${S.qk+1} / ${st.qs.length}　${M.title||B.title||""}</div>
     <div class="q">${q.q}</div>
+    ${hintBox(q)}
     <div class="mapbox"><svg viewBox="0 0 ${B.w} ${B.h}" xmlns="http://www.w3.org/2000/svg">${B.svg}${dots}</svg></div>
     <div id="fb"><div class="small center">●をタップしよう</div></div>
   </div>`;
@@ -1490,15 +1544,14 @@ function mTap(id){
   if(S.mdone||S.mwrong[id]) return;
   const st=APP.stages[S.si], q=st.qs[S.mq[S.qk]], M=MAPS[q.v];
   const ok=q.ans.includes(id), name=M.pts[id][2], cname=q.ans.map(a=>M.pts[a][2]).join("・");
-  HUB.log({sec:st.name, q:q.q, ans:name, ok, correct:cname, kind:"地図"});
+  HUB.log({sec:st.name, q:q.q, ans:name, ok, correct:cname, kind:"地図", note:S.mh?"ヒント"+S.mh+"まで見た":""});
   const g=document.getElementById("md_"+id);
   if(ok){
     S.mdone=true;
     const mrec={si:S.si,q:q.q,a:cname+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")};
-    if(!S.mmiss) mark(true); else if(S.mmiss===1) half(mrec); else mark(false,mrec);
+    mapStar(mrec);
     stepDone();
-    document.querySelectorAll(".mdot,.mlab").forEach(e=>e.classList.add("show"));
-    g.classList.add("ok"); document.getElementById("ml_"+id).classList.add("ok");
+    g.classList.add("ok"); document.getElementById("ml_"+id).classList.add("ok","show");
     const last=S.qk===st.qs.length-1;
     document.getElementById("fb").innerHTML=`<div class="fb good">⭕ 正解！「${name}」<div class="n">${q.exp||""}</div></div>
       <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawMap(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
@@ -1534,7 +1587,7 @@ function stageIntro(){
   </div>`;
   toTop();
 }
-const STARRULE={map:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",pick:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",tf:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",type:"1回目に漢字で正解★1。ひらがな→漢字、ヒントを足して正解、4択（1回目）で正解は★0.5。それ以外は★なし。",_:"1回目で正解なら★1。まちがえたものは★なし（あとで復習に出るよ）。"};
+const STARRULE={map:"ヒントなし・1回目で正解★1。ヒントを1〜2つ見て正解、または2回目で正解は★0.5。最後のヒント（答え）を見たときや、2回以上まちがえたときは★なし。",pick:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",tf:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",type:"1回目に漢字で正解★1。ひらがな→漢字、ヒントを足して正解、4択（1回目）で正解は★0.5。それ以外は★なし。",_:"1回目で正解なら★1。まちがえたものは★なし（あとで復習に出るよ）。"};
 const HOW={
   sort:"出てくる言葉を、正しいグループのボタンに入れよう。まちがえたら、もう一度！",
   match:"左をタップしてから、右のペアをタップしよう。",
@@ -1846,6 +1899,6 @@ function tDone(st,q,head){
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 (function(){ let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 </script>
-<script src="tf.js?v=202612071743"></script>
+<script src="tf.js?v=202612072101"></script>
 </body>
 </html>

@@ -104,6 +104,7 @@ h2{font-size:22px;margin:4px 0 8px;font-weight:800}
 .mapbox svg{display:block;width:100%;height:auto}
 .mapbox .sea{fill:#cfe6f2}.mapbox .land path{fill:#f6efdf;stroke:#b9ad95;stroke-width:1.2}.mapbox .lake{fill:#cfe6f2;stroke:#9cc3d8;stroke-width:1.2}
 .mapbox .ml{font:700 19px "M PLUS 1p",sans-serif;fill:#9a8c74;text-anchor:middle;pointer-events:none}.mapbox .ml.w{fill:#5b8fae}
+.mhint .mh{background:#fff8e1;border:1px solid #f0d58a;border-radius:10px;padding:8px 12px;margin:6px 0;font-weight:700}.mhbtn{margin:6px 0 8px}
 .pfmap .lake{pointer-events:none}.pfmap .pf{cursor:pointer;transition:fill .15s}.pfmap .pf:hover{fill:#efe0bd}.pfmap .pf.ok{fill:#bfe3cc}.pfmap .pf.ng{fill:#f2c9c4}
 .mdot{cursor:pointer}.mdot .hit{fill:transparent}.mdot .dot{fill:#e3a72f;stroke:#fff;stroke-width:5;transition:r .15s}
 .mdot:hover .dot{fill:#c98a14}.mapbox .mlab{font:800 24px "M PLUS 1p",sans-serif;fill:#2b2622;paint-order:stroke;stroke:#fff;stroke-width:6;display:none;pointer-events:none}
@@ -176,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612071743"></script><script src="hubkit.js?v=202612071743"></script><script src="items.js?v=202612071743"></script><script src="maps.js?v=202612071743"></script><script src="cats.js?v=202612071743"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612072101"></script><script src="hubkit.js?v=202612072101"></script><script src="items.js?v=202612072101"></script><script src="maps.js?v=202612072101"></script><script src="cats.js?v=202612072101"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1659,98 +1660,138 @@ const APP = {
 "intro": "室町の地名を、地図の上でさがそう。●をタップして答えてね。",
 "qs": [
 {
-"q": "「京都」がある都道府県をタップしよう<br><span class='small'>足利尊氏が幕府を開き、義満が花の御所を建てた都</span>",
+"q": "足利義満が花の御所を建てた場所は、どこにある？",
 "ans": [
 "kyoto"
 ],
 "exp": "京都。室町に花の御所があったので室町幕府という。",
-"desc": "足利尊氏が幕府を開き、義満が花の御所を建てた都",
 "pref": "京都府",
+"hints": [
+"足利尊氏が幕府を開いた",
+"花の御所が室町にあったので室町幕府という",
+"京都だよ"
+],
 "v": "muromachi_0"
 },
 {
-"q": "「吉野」がある都道府県をタップしよう<br><span class='small'>後醍醐天皇がのがれて南朝を開いた場所</span>",
+"q": "後醍醐天皇がのがれて南朝を開いた場所は、どこにある？",
 "ans": [
 "yoshino"
 ],
 "exp": "吉野（奈良県）。",
-"desc": "後醍醐天皇がのがれて南朝を開いた場所",
 "pref": "奈良県",
+"hints": [
+"足利尊氏と対立した",
+"桜で有名な山",
+"吉野だよ"
+],
 "v": "muromachi_0"
 },
 {
-"q": "「堺」がある都道府県をタップしよう<br><span class='small'>日明貿易・南蛮貿易で栄え、会合衆による自治が行われた町</span>",
+"q": "会合衆による自治が行われた港町は、どこにある？",
 "ans": [
 "sakai"
 ],
 "exp": "堺（大阪府）。",
-"desc": "日明貿易・南蛮貿易で栄え、会合衆による自治が行われた町",
 "pref": "大阪府",
+"hints": [
+"日明貿易・南蛮貿易で栄えた",
+"まわりに堀をめぐらせて町を守った",
+"堺だよ"
+],
 "v": "muromachi_0"
 },
 {
-"q": "「山城」がある都道府県をタップしよう<br><span class='small'>国人と農民が守護の畠山氏を追い出し、8年間自治をした一揆の場所</span>",
+"q": "国人と農民が守護の畠山氏を追い出し、8年間自治をした一揆は、どこでおきた？",
 "ans": [
 "yamashiro"
 ],
 "exp": "山城（京都府南部）の国一揆。",
-"desc": "国人と農民が守護の畠山氏を追い出し、8年間自治をした一揆の場所",
 "pref": "京都府",
+"hints": [
+"応仁の乱のあとにおきた",
+"都のすぐ南の国",
+"山城だよ"
+],
 "v": "muromachi_0"
 },
 {
-"q": "「近江」がある都道府県をタップしよう<br><span class='small'>1428年、馬借が立ち上がった正長の土一揆がおこった国</span>",
+"q": "馬借が立ち上がった正長の土一揆がおきた国は、どこにある？",
 "ans": [
 "sakamoto"
 ],
 "exp": "近江（滋賀県）。",
-"desc": "1428年、馬借が立ち上がった正長の土一揆がおこった国",
 "pref": "滋賀県",
+"hints": [
+"借金の帳消し（徳政）を求めた",
+"日本最大の湖がある国",
+"近江だよ"
+],
 "v": "muromachi_0"
 },
 {
-"q": "「加賀」はどこ？<br><span class='small'>一向宗の信者が守護をたおし、約100年自治をした国</span>",
+"q": "一向宗の信者が守護をたおし、約100年自治をした国は？",
 "ans": [
 "kaga"
 ],
 "exp": "加賀（石川県）の一向一揆。",
-"desc": "一向宗の信者が守護をたおし、約100年自治をした国",
+"hints": [
+"「百姓の持ちたる国」とよばれた",
+"日本海側、北陸の国",
+"加賀だよ"
+],
 "v": "muromachi_1"
 },
 {
-"q": "「首里」はどこ？<br><span class='small'>尚巴志が統一し、中継貿易で栄えた琉球王国の都</span>",
+"q": "中継貿易で栄えた琉球王国の都は？",
 "ans": [
 "shuri"
 ],
 "exp": "首里（沖縄県）。",
-"desc": "尚巴志が統一し、中継貿易で栄えた琉球王国の都",
+"hints": [
+"尚巴志が琉球を統一した",
+"日本・中国・東南アジアを結んだ",
+"首里だよ"
+],
 "v": "muromachi_1"
 },
 {
-"q": "「博多」はどこ？<br><span class='small'>堺とならんで、日明貿易で栄えた九州の港町</span>",
+"q": "堺とならんで、日明貿易で栄えた九州の港町は？",
 "ans": [
 "hakata"
 ],
 "exp": "博多（福岡県）。",
-"desc": "堺とならんで、日明貿易で栄えた九州の港町",
+"hints": [
+"大内氏が貿易の実権をにぎった",
+"元寇のとき元軍がせめてきた湾がある",
+"博多だよ"
+],
 "v": "muromachi_1"
 },
 {
-"q": "「十三湊」はどこ？<br><span class='small'>アイヌの人々との交易で栄えた、津軽の港</span>",
+"q": "アイヌの人々との交易で栄えた、津軽の港は？",
 "ans": [
 "tosa"
 ],
 "exp": "十三湊（青森県）。",
-"desc": "アイヌの人々との交易で栄えた、津軽の港",
+"hints": [
+"安藤（安東）氏が支配した",
+"本州のいちばん北の、日本海側",
+"十三湊だよ"
+],
 "v": "muromachi_1"
 },
 {
-"q": "「足利学校」はどこ？<br><span class='small'>上杉氏が保護し、全国から学ぶ人が集まった学校</span>",
+"q": "上杉氏が保護し、全国から学ぶ人が集まった学校は？",
 "ans": [
 "ashikaga"
 ],
 "exp": "足利学校（栃木県）。",
-"desc": "上杉氏が保護し、全国から学ぶ人が集まった学校",
+"hints": [
+"ザビエルが「坂東の大学」と紹介した",
+"関東地方の北部にある",
+"足利学校だよ"
+],
 "v": "muromachi_1"
 }
 ]
@@ -1824,11 +1865,31 @@ function goTitle(){
 const MAPS=Object.assign({},window.MAPS||{});  /* maps.js（tools/mkmap.py が書く） */
 
 /* ===== 地図でさがせ（map） ===== */
+/* ヒント：1つずつ開く。ヒント3は答えの名前なので、見たら「わからない」と同じあつかい */
+function hintBox(q){
+  if(!q.hints||!q.hints.length) return "";
+  return `<div class="mhint" id="mhint"></div><button class="btn sub mhbtn" id="mhbtn" onclick="mHint()">💡 ヒントを見る（あと${q.hints.length}つ）</button>`;
+}
+function mHint(){
+  const st=APP.stages[S.si], q=st.qs[S.mq[S.qk]]; if(S.mdone||!q.hints||S.mh>=q.hints.length) return;
+  S.mh++; const last=S.mh===q.hints.length;
+  document.getElementById("mhint").insertAdjacentHTML("beforeend",`<div class="mh">💡 ヒント${S.mh}：${q.hints[S.mh-1]}</div>`);
+  const b=document.getElementById("mhbtn");
+  if(last){ b.remove(); HUB.log({sec:st.name, q:q.q, ans:"（ヒント"+S.mh+"を見た）", ok:false, correct:q.pref||q.ans.map(a=>MAPS[q.v].pts[a][2]).join("・"), kind:"地図"}); }
+  else b.textContent=S.mh===q.hints.length-1?"💡 最後のヒント（答えの名前）を見る":`💡 次のヒントを見る（あと${q.hints.length-S.mh}つ）`;
+}
+/* ★：ヒントなし1回目★1、ヒント1〜2つまたは2回目★0.5、それ以外（最後のヒントを見た・2回以上まちがえた）は★なし */
+function mapStar(rec){
+  const hb=document.getElementById("mhbtn"); hb&&hb.remove();
+  const p=(S.mmiss||0)+(S.mh>=1?1:0)+(S.mh>=3?1:0);
+  if(p===0) mark(true); else if(p===1) half(rec); else mark(false,rec);
+}
 /* 都道府県をタップするタイプ（近畿・関東・九州のこまかい場所は、都道府県が分かればOK） */
 function drawPref(st,q,M,B){
   app.innerHTML=`<div class="card">
     <div class="small">${S.qk+1} / ${st.qs.length}　${M.title||B.title||""}</div>
     <div class="q">${q.q}</div>
+    ${hintBox(q)}
     <div class="mapbox pfmap"><svg viewBox="0 0 ${B.w} ${B.h}" xmlns="http://www.w3.org/2000/svg" onclick="pTap(event)">${B.svg}<g id="pflab"></g></svg></div>
     <div id="fb"><div class="small center">都道府県をタップしよう</div></div>
   </div>`;
@@ -1839,9 +1900,9 @@ function pTap(ev){
   const st=APP.stages[S.si], q=st.qs[S.mq[S.qk]], M=MAPS[q.v], B=MAPS[M.base], n=p.dataset.n;
   if(S.mwrong[n]) return;
   const ok=n===q.pref;
-  HUB.log({sec:st.name, q:q.q, ans:n, ok, correct:q.pref, kind:"地図"});
+  HUB.log({sec:st.name, q:q.q, ans:n, ok, correct:q.pref, kind:"地図", note:S.mh?"ヒント"+S.mh+"まで見た":""});
   if(ok){
-    S.mdone=true; if(!S.mmiss) mark(true); else if(S.mmiss===1) half({si:S.si,q:q.q,a:q.pref}); else mark(false,{si:S.si,q:q.q,a:q.pref}); stepDone();
+    S.mdone=true; mapStar({si:S.si,q:q.q,a:q.pref+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")}); stepDone();
     p.classList.add("ok"); pLab(B,n,"ok");
     const last=S.qk===st.qs.length-1;
     document.getElementById("fb").innerHTML=`<div class="fb good">⭕ 正解！「${n}」<div class="n">${q.exp||""}</div></div>
@@ -1858,13 +1919,14 @@ function playMap(st){
   S.mq=[].concat(...vs.map(v=>shuffle(st.qs.map((x,i)=>i).filter(i=>st.qs[i].v===v)))); S.qk=0; drawMap(st);
 }
 function drawMap(st){
-  const q=st.qs[S.mq[S.qk]], M=MAPS[q.v], B=M.base?MAPS[M.base]:M; S.mmiss=false; S.mdone=false; S.mwrong={};
+  const q=st.qs[S.mq[S.qk]], M=MAPS[q.v], B=M.base?MAPS[M.base]:M; S.mmiss=false; S.mdone=false; S.mwrong={}; S.mh=0;
   if(B.mode==="pref") return drawPref(st,q,M,B);
   const dots=Object.entries(M.pts).map(([id,p])=>`<g class="mdot" id="md_${id}" onclick="mTap('${id}')"><circle cx="${p[0]}" cy="${p[1]}" r="34" class="hit"/><circle cx="${p[0]}" cy="${p[1]}" r="15" class="dot"/></g>`).join("")
     +Object.entries(M.pts).map(([id,p])=>`<text id="ml_${id}" x="${p[0]+(p[3]==="end"?-22:22)}" y="${p[1]+8}" text-anchor="${p[3]}" class="mlab">${p[2]}</text>`).join("");
   app.innerHTML=`<div class="card">
     <div class="small">${S.qk+1} / ${st.qs.length}　${M.title||B.title||""}</div>
     <div class="q">${q.q}</div>
+    ${hintBox(q)}
     <div class="mapbox"><svg viewBox="0 0 ${B.w} ${B.h}" xmlns="http://www.w3.org/2000/svg">${B.svg}${dots}</svg></div>
     <div id="fb"><div class="small center">●をタップしよう</div></div>
   </div>`;
@@ -1873,15 +1935,14 @@ function mTap(id){
   if(S.mdone||S.mwrong[id]) return;
   const st=APP.stages[S.si], q=st.qs[S.mq[S.qk]], M=MAPS[q.v];
   const ok=q.ans.includes(id), name=M.pts[id][2], cname=q.ans.map(a=>M.pts[a][2]).join("・");
-  HUB.log({sec:st.name, q:q.q, ans:name, ok, correct:cname, kind:"地図"});
+  HUB.log({sec:st.name, q:q.q, ans:name, ok, correct:cname, kind:"地図", note:S.mh?"ヒント"+S.mh+"まで見た":""});
   const g=document.getElementById("md_"+id);
   if(ok){
     S.mdone=true;
     const mrec={si:S.si,q:q.q,a:cname+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")};
-    if(!S.mmiss) mark(true); else if(S.mmiss===1) half(mrec); else mark(false,mrec);
+    mapStar(mrec);
     stepDone();
-    document.querySelectorAll(".mdot,.mlab").forEach(e=>e.classList.add("show"));
-    g.classList.add("ok"); document.getElementById("ml_"+id).classList.add("ok");
+    g.classList.add("ok"); document.getElementById("ml_"+id).classList.add("ok","show");
     const last=S.qk===st.qs.length-1;
     document.getElementById("fb").innerHTML=`<div class="fb good">⭕ 正解！「${name}」<div class="n">${q.exp||""}</div></div>
       <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawMap(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
@@ -1917,7 +1978,7 @@ function stageIntro(){
   </div>`;
   toTop();
 }
-const STARRULE={map:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",pick:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",tf:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",type:"1回目に漢字で正解★1。ひらがな→漢字、ヒントを足して正解、4択（1回目）で正解は★0.5。それ以外は★なし。",_:"1回目で正解なら★1。まちがえたものは★なし（あとで復習に出るよ）。"};
+const STARRULE={map:"ヒントなし・1回目で正解★1。ヒントを1〜2つ見て正解、または2回目で正解は★0.5。最後のヒント（答え）を見たときや、2回以上まちがえたときは★なし。",pick:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",tf:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",type:"1回目に漢字で正解★1。ひらがな→漢字、ヒントを足して正解、4択（1回目）で正解は★0.5。それ以外は★なし。",_:"1回目で正解なら★1。まちがえたものは★なし（あとで復習に出るよ）。"};
 const HOW={
   sort:"出てくる言葉を、正しいグループのボタンに入れよう。まちがえたら、もう一度！",
   match:"左をタップしてから、右のペアをタップしよう。",
@@ -2229,6 +2290,6 @@ function tDone(st,q,head){
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 (function(){ let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 </script>
-<script src="tf.js?v=202612071743"></script>
+<script src="tf.js?v=202612072101"></script>
 </body>
 </html>

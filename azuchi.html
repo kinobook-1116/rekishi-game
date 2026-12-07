@@ -106,7 +106,8 @@ h2{font-size:22px;margin:4px 0 8px;font-weight:800}
 .mapbox .ml{font:700 19px "M PLUS 1p",sans-serif;fill:#9a8c74;text-anchor:middle;pointer-events:none}.mapbox .ml.w{fill:#5b8fae}
 .mdot{cursor:pointer}.mdot .hit{fill:transparent}.mdot .dot{fill:#e3a72f;stroke:#fff;stroke-width:5;transition:r .15s}
 .mdot:hover .dot{fill:#c98a14}.mapbox .mlab{font:800 24px "M PLUS 1p",sans-serif;fill:#2b2622;paint-order:stroke;stroke:#fff;stroke-width:6;display:none;pointer-events:none}
-.mapbox .mlab.show{display:block}.mdot.ok .dot{fill:#2f8f5b}.mapbox .mlab.ok{fill:#2f8f5b}.mdot.ng .dot{fill:#c8463a}.mapbox .mlab.ng{fill:#c8463a}.mdot.ng{cursor:default}
+.mapbox .mhint .mh{background:#fff8e1;border:1px solid #f0d58a;border-radius:10px;padding:8px 12px;margin:6px 0;font-weight:700}.mhbtn{margin:6px 0 8px}
+.mlab.show{display:block}.mdot.ok .dot{fill:#2f8f5b}.mapbox .mlab.ok{fill:#2f8f5b}.mdot.ng .dot{fill:#c8463a}.mapbox .mlab.ng{fill:#c8463a}.mdot.ng{cursor:default}
 </style>
 </head>
 <body><a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none;letter-spacing:.02em">← 歴史ゲーム館にもどる</a><script>/* ===== 歴史ゲーム館：記録係（Apps Script版） ===== */
@@ -175,7 +176,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612071743"></script><script src="hubkit.js?v=202612071743"></script><script src="items.js?v=202612071743"></script><script src="cats.js?v=202612071743"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612072101"></script><script src="hubkit.js?v=202612072101"></script><script src="items.js?v=202612072101"></script><script src="cats.js?v=202612072101"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -221,20 +222,20 @@ const APP = {
 
     {type:"map", name:"地図でさがせ！", intro:"今度は地図の上で場所をさがそう。●をタップして答えてね。前半は西日本全体、後半は京都のまわり〜東海の拡大地図じゃ。", 
      qs:[
-      {v:"nat",q:"1543年、ポルトガル人が鉄砲を伝えた島は？",ans:["tanegashima"],exp:"種子島（鹿児島県）。九州の南の島。"},
-      {v:"nat",q:"1549年、ザビエルが上陸してキリスト教を伝えた場所は？",ans:["kagoshima"],exp:"鹿児島。種子島と同じく、九州の南。"},
-      {v:"nat",q:"南蛮人がやってきて、南蛮貿易をした港は？（2つあるよ。どちらでも正解）",ans:["nagasaki","hirado"],exp:"長崎と平戸。どちらも九州の西のはし。"},
-      {v:"nat",q:"1568年に信長が入った、朝廷や室町幕府のある都は？",ans:["kyoto"],exp:"京都。天下をとるには、まず京都をおさえることが大事だった。"},
-      {v:"nat",q:"1590年、秀吉が北条氏を破って全国統一を完成させた場所は？",ans:["odawara"],exp:"小田原（神奈川県）。関東の北条氏の城があった。"},
-      {v:"nat",q:"桃山文化を代表する、今も天守閣が残る白い城は？",ans:["himeji"],exp:"姫路城（兵庫県）。世界遺産。"},
-      {v:"kinki",q:"信長が焼き打ちにした延暦寺がある山は？",ans:["hiei"],exp:"比叡山。京都と琵琶湖の間にある。"},
-      {v:"kinki",q:"信長が琵琶湖のほとりにきずいた城は？",ans:["azuchi"],exp:"安土城（近江＝滋賀県）。京都に近く、東へも行きやすい場所。"},
-      {v:"kinki",q:"1582年、信長が明智光秀におそわれた本能寺がある場所は？",ans:["honnoji"],exp:"京都の本能寺。"},
-      {v:"kinki",q:"本能寺の変のあと、秀吉が明智光秀を破った戦いの場所は？",ans:["yamazaki"],exp:"山崎（京都府）。京都と大阪の間。"},
-      {v:"kinki",q:"秀吉が石山本願寺の跡にきずいた城は？",ans:["osaka"],exp:"大阪城。ここを天下統一の根拠地にした。"},
-      {v:"kinki",q:"鉄砲鍛冶がいて、千利休も生まれた商人の町は？",ans:["sakai"],exp:"堺（大阪府）。信長は堺を勢力下においた。"},
-      {v:"kinki",q:"1560年、信長が今川義元を破った戦いの場所は？",ans:["okehazama"],exp:"桶狭間（愛知県）。信長の地元・尾張。"},
-      {v:"kinki",q:"1575年、信長・家康が鉄砲隊で武田氏を破った戦いの場所は？",ans:["nagashino"],exp:"長篠（愛知県）。桶狭間より東。"}
+      {v:"nat",q:"ポルトガル人が鉄砲を伝えた島は？",hints:["中国の船に乗っていたポルトガル人が流れついた","九州の南にある島","種子島だよ"],ans:["tanegashima"],exp:"種子島（鹿児島県）。九州の南の島。"},
+      {v:"nat",q:"ザビエルが上陸して、キリスト教を伝えた場所は？",hints:["ザビエルはイエズス会の宣教師","九州の南のはし","鹿児島だよ"],ans:["kagoshima"],exp:"鹿児島。種子島と同じく、九州の南。"},
+      {v:"nat",q:"南蛮人がやってきて、南蛮貿易をした港は？（2つあるよ。どちらでも正解）",hints:["ポルトガル船やスペイン船が来た","九州の西のはし","長崎や平戸だよ"],ans:["nagasaki","hirado"],exp:"長崎と平戸。どちらも九州の西のはし。"},
+      {v:"nat",q:"信長が足利義昭をたてて入った、朝廷や室町幕府のある都は？",hints:["天下をとるには、まずここをおさえることが大事だった","天皇がいた都","京都だよ"],ans:["kyoto"],exp:"京都。天下をとるには、まず京都をおさえることが大事だった。"},
+      {v:"nat",q:"秀吉が北条氏を破って、全国統一を完成させた場所は？",hints:["北条氏は関東を支配していた戦国大名","関東地方の西のはし、箱根の近く","小田原だよ"],ans:["odawara"],exp:"小田原（神奈川県）。関東の北条氏の城があった。"},
+      {v:"nat",q:"桃山文化を代表する、今も天守閣が残る白い城は？",hints:["世界遺産になっている","「白鷺城」ともよばれる","姫路城だよ"],ans:["himeji"],exp:"姫路城（兵庫県）。世界遺産。"},
+      {v:"kinki",q:"信長が焼き打ちにした延暦寺がある山は？",hints:["最澄が天台宗を開いた寺がある","京都と琵琶湖のあいだ","比叡山だよ"],ans:["hiei"],exp:"比叡山。京都と琵琶湖の間にある。"},
+      {v:"kinki",q:"信長がきずいた、天下統一の拠点となった城は？",hints:["城下で楽市・楽座を行った","琵琶湖のほとり","安土城だよ"],ans:["azuchi"],exp:"安土城（近江＝滋賀県）。京都に近く、東へも行きやすい場所。"},
+      {v:"kinki",q:"信長が明智光秀におそわれた寺がある場所は？",hints:["中国地方へ向かうとちゅう、この寺にとまっていた","都の中にある寺","本能寺だよ"],ans:["honnoji"],exp:"京都の本能寺。"},
+      {v:"kinki",q:"本能寺の変のあと、秀吉が明智光秀を破った戦いの場所は？",hints:["秀吉は中国地方からいそいでもどった（中国大返し）","京都と大阪のあいだ","山崎だよ"],ans:["yamazaki"],exp:"山崎（京都府）。京都と大阪の間。"},
+      {v:"kinki",q:"秀吉が石山本願寺の跡にきずいた城は？",hints:["ここを天下統一の根拠地にした","のちに大坂の陣で豊臣氏がほろびた城","大阪城だよ"],ans:["osaka"],exp:"大阪城。ここを天下統一の根拠地にした。"},
+      {v:"kinki",q:"鉄砲鍛冶がいて、千利休も生まれた商人の町は？",hints:["会合衆による自治が行われていた","大阪湾に面した港町","堺だよ"],ans:["sakai"],exp:"堺（大阪府）。信長は堺を勢力下においた。"},
+      {v:"kinki",q:"信長が今川義元を破った戦いの場所は？",hints:["大軍で都へ向かう今川軍を、少ない兵でおそった","信長の地元・尾張","桶狭間だよ"],ans:["okehazama"],exp:"桶狭間（愛知県）。信長の地元・尾張。"},
+      {v:"kinki",q:"信長・家康が鉄砲隊で武田氏を破った戦いの場所は？",hints:["馬防柵をつくり、鉄砲をたくさん使った","尾張より東、三河の国","長篠だよ"],ans:["nagashino"],exp:"長篠（愛知県）。桶狭間より東。"}
      ]},
 
     {type:"type", name:"わたしはだれ？", intro:"ヒントを読んで、人物の名前を打ちこもう。外国人はカタカナ、日本人は漢字で！", q:"わたしはだれ？",
@@ -365,35 +366,54 @@ function playMap(st){
   S.mq=a.concat(b); S.qk=0; drawMap(st);
 }
 function drawMap(st){
-  const q=st.qs[S.mq[S.qk]], M=MAPS[q.v]; S.mmiss=false; S.mdone=false; S.mwrong={};
+  const q=st.qs[S.mq[S.qk]], M=MAPS[q.v]; S.mmiss=false; S.mdone=false; S.mwrong={}; S.mh=0;
   const dots=Object.entries(M.pts).map(([id,p])=>`<g class="mdot" id="md_${id}" onclick="mTap('${id}')"><circle cx="${p[0]}" cy="${p[1]}" r="34" class="hit"/><circle cx="${p[0]}" cy="${p[1]}" r="15" class="dot"/></g>`).join("")
     +Object.entries(M.pts).map(([id,p])=>`<text id="ml_${id}" x="${p[0]+(p[3]==="end"?-22:22)}" y="${p[1]+8}" text-anchor="${p[3]}" class="mlab">${p[2]}</text>`).join("");
   app.innerHTML=`<div class="card">
     <div class="small">${S.qk+1} / ${st.qs.length}　${q.v==="nat"?"🗾 西日本":"🔍 京都のまわり〜東海（拡大）"}</div>
     <div class="q">${q.q}</div>
+    ${hintBox(q)}
     <div class="mapbox"><svg viewBox="0 0 ${M.w} ${M.h}" xmlns="http://www.w3.org/2000/svg">${M.svg}${dots}</svg></div>
     <div id="fb"><div class="small center">●をタップしよう</div></div>
   </div>`;
+}
+/* ヒント：1つずつ開く。ヒント3は答えの名前なので、見たら「わからない」と同じあつかい */
+function hintBox(q){
+  if(!q.hints||!q.hints.length) return "";
+  return `<div class="mhint" id="mhint"></div><button class="btn sub mhbtn" id="mhbtn" onclick="mHint()">💡 ヒントを見る（あと${q.hints.length}つ）</button>`;
+}
+function mHint(){
+  const st=APP.stages[S.si], q=st.qs[S.mq[S.qk]]; if(S.mdone||!q.hints||S.mh>=q.hints.length) return;
+  S.mh++; const last=S.mh===q.hints.length;
+  document.getElementById("mhint").insertAdjacentHTML("beforeend",`<div class="mh">💡 ヒント${S.mh}：${q.hints[S.mh-1]}</div>`);
+  const b=document.getElementById("mhbtn");
+  if(last){ b.remove(); HUB.log({sec:st.name, q:q.q, ans:"（ヒント"+S.mh+"を見た）", ok:false, correct:q.pref||q.ans.map(a=>MAPS[q.v].pts[a][2]).join("・"), kind:"地図"}); }
+  else b.textContent=S.mh===q.hints.length-1?"💡 最後のヒント（答えの名前）を見る":`💡 次のヒントを見る（あと${q.hints.length-S.mh}つ）`;
+}
+/* ★：ヒントなし1回目★1、ヒント1〜2つまたは2回目★0.5、それ以外（最後のヒントを見た・2回以上まちがえた）は★なし */
+function mapStar(rec){
+  const hb=document.getElementById("mhbtn"); hb&&hb.remove();
+  const p=(S.mmiss||0)+(S.mh>=1?1:0)+(S.mh>=3?1:0);
+  if(p===0) mark(true); else if(p===1) half(rec); else mark(false,rec);
 }
 function mTap(id){
   if(S.mdone||S.mwrong[id]) return;
   const st=APP.stages[S.si], q=st.qs[S.mq[S.qk]], M=MAPS[q.v];
   const ok=q.ans.includes(id), name=M.pts[id][2], cname=q.ans.map(a=>M.pts[a][2]).join("・");
-  HUB.log({sec:st.name, q:q.q, ans:name, ok, correct:cname, kind:"地図"});
+  HUB.log({sec:st.name, q:q.q, ans:name, ok, correct:cname, kind:"地図", note:S.mh?"ヒント"+S.mh+"まで見た":""});
   const g=document.getElementById("md_"+id);
   if(ok){
     S.mdone=true;
-    if(!S.mmiss) mark(true);
+    mapStar({si:S.si,q:q.q,a:cname+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")});
     stepDone();
-    document.querySelectorAll(".mdot,.mlab").forEach(e=>e.classList.add("show"));
-    g.classList.add("ok"); document.getElementById("ml_"+id).classList.add("ok");
+    g.classList.add("ok"); document.getElementById("ml_"+id).classList.add("ok","show");
     const last=S.qk===st.qs.length-1;
     document.getElementById("fb").innerHTML=`<div class="fb good">⭕ 正解！「${name}」<div class="n">${q.exp||""}</div></div>
       <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawMap(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
     setTimeout(()=>{const f=document.getElementById("fb");f&&f.scrollIntoView({behavior:"smooth",block:"center"});},60);
   }else{
     S.mwrong[id]=1;
-    if(!S.mmiss){ S.mmiss=true; mark(false,{si:S.si,q:q.q,a:cname+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")}); }
+    S.mmiss=(S.mmiss||0)+1;
     g.classList.add("ng"); document.getElementById("ml_"+id).classList.add("ng","show");
     document.getElementById("fb").innerHTML=`<div class="fb bad">❌ そこは「${name}」。もう一度さがしてみよう！</div>`;
   }
@@ -422,7 +442,7 @@ function stageIntro(){
   </div>`;
   toTop();
 }
-const STARRULE={pick:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",tf:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",type:"1回目に漢字で正解★1。ひらがな→漢字、ヒントを足して正解、4択（1回目）で正解は★0.5。それ以外は★なし。",_:"1回目で正解なら★1。まちがえたものは★なし（あとで復習に出るよ）。"};
+const STARRULE={map:"ヒントなし・1回目で正解★1。ヒントを1〜2つ見て正解、または2回目で正解は★0.5。最後のヒント（答え）を見たときや、2回以上まちがえたときは★なし。",pick:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",tf:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",type:"1回目に漢字で正解★1。ひらがな→漢字、ヒントを足して正解、4択（1回目）で正解は★0.5。それ以外は★なし。",_:"1回目で正解なら★1。まちがえたものは★なし（あとで復習に出るよ）。"};
 const HOW={
   sort:"出てくる言葉を、正しいグループのボタンに入れよう。まちがえたら、もう一度！",
   match:"左をタップしてから、右のペアをタップしよう。",

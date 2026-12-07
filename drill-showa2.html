@@ -104,6 +104,7 @@ h2{font-size:22px;margin:4px 0 8px;font-weight:800}
 .mapbox svg{display:block;width:100%;height:auto}
 .mapbox .sea{fill:#cfe6f2}.mapbox .land path{fill:#f6efdf;stroke:#b9ad95;stroke-width:1.2}.mapbox .lake{fill:#cfe6f2;stroke:#9cc3d8;stroke-width:1.2}
 .mapbox .ml{font:700 19px "M PLUS 1p",sans-serif;fill:#9a8c74;text-anchor:middle;pointer-events:none}.mapbox .ml.w{fill:#5b8fae}
+.mhint .mh{background:#fff8e1;border:1px solid #f0d58a;border-radius:10px;padding:8px 12px;margin:6px 0;font-weight:700}.mhbtn{margin:6px 0 8px}
 .pfmap .lake{pointer-events:none}.pfmap .pf{cursor:pointer;transition:fill .15s}.pfmap .pf:hover{fill:#efe0bd}.pfmap .pf.ok{fill:#bfe3cc}.pfmap .pf.ng{fill:#f2c9c4}
 .mdot{cursor:pointer}.mdot .hit{fill:transparent}.mdot .dot{fill:#e3a72f;stroke:#fff;stroke-width:5;transition:r .15s}
 .mdot:hover .dot{fill:#c98a14}.mapbox .mlab{font:800 24px "M PLUS 1p",sans-serif;fill:#2b2622;paint-order:stroke;stroke:#fff;stroke-width:6;display:none;pointer-events:none}
@@ -176,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612071743"></script><script src="hubkit.js?v=202612071743"></script><script src="items.js?v=202612071743"></script><script src="maps.js?v=202612071743"></script><script src="cats.js?v=202612071743"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612072101"></script><script src="hubkit.js?v=202612072101"></script><script src="items.js?v=202612072101"></script><script src="maps.js?v=202612072101"></script><script src="cats.js?v=202612072101"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1354,75 +1355,107 @@ const APP = {
 "intro": "昭和（戦後）の地名を、地図の上でさがそう。●をタップして答えてね。",
 "qs": [
 {
-"q": "「沖縄」はどこ？<br><span class='small'>戦後もアメリカに統治され、佐藤栄作内閣のときに日本に返還された場所</span>",
+"q": "戦後もアメリカに統治され、佐藤栄作内閣のときに日本に返還された場所は？",
 "ans": [
 "okinawa"
 ],
 "exp": "沖縄（1972年に返還）。いまもアメリカ軍の基地が多く残る。",
-"desc": "戦後もアメリカに統治され、佐藤栄作内閣のときに日本に返還された場所",
+"hints": [
+"いまもアメリカ軍の基地が多く残る",
+"太平洋戦争で地上戦が行われた",
+"沖縄だよ"
+],
 "v": "showa2_0"
 },
 {
-"q": "「北方領土」はどこ？<br><span class='small'>いまもロシアとの間で返還を求めている島々</span>",
+"q": "いまもロシアとの間で返還を求めている島々は？",
 "ans": [
 "hoppo"
 ],
 "exp": "北方領土（択捉島・国後島・色丹島・歯舞群島）。",
-"desc": "いまもロシアとの間で返還を求めている島々",
+"hints": [
+"日ソ共同宣言で、一部を返す話が出た",
+"択捉島・国後島・色丹島・歯舞群島",
+"北方領土だよ"
+],
 "v": "showa2_0"
 },
 {
-"q": "「東京」はどこ？<br><span class='small'>1964年、アジアで初めてオリンピックが開かれた都市</span>",
+"q": "アジアで初めてオリンピックが開かれた都市は？",
 "ans": [
 "tokyo"
 ],
 "exp": "東京。東海道新幹線も開通した。",
-"desc": "1964年、アジアで初めてオリンピックが開かれた都市",
+"hints": [
+"同じ年に東海道新幹線が開通した",
+"日本の首都",
+"東京だよ"
+],
 "v": "showa2_0"
 },
 {
-"q": "「大阪」はどこ？<br><span class='small'>1970年、日本万国博覧会が開かれた都市</span>",
+"q": "日本万国博覧会が開かれた都市は？",
 "ans": [
 "osaka"
 ],
 "exp": "大阪。",
-"desc": "1970年、日本万国博覧会が開かれた都市",
+"hints": [
+"「人類の進歩と調和」がテーマ",
+"太陽の塔が建てられた",
+"大阪だよ"
+],
 "v": "showa2_0"
 },
 {
-"q": "「四日市」はどこ？<br><span class='small'>四大公害病のうち、ぜんそくの公害がおきた都市</span>",
+"q": "四大公害病のうち、ぜんそくがおきた都市は？",
 "ans": [
 "yokkaichi"
 ],
 "exp": "四日市ぜんそく（三重県）。",
-"desc": "四大公害病のうち、ぜんそくの公害がおきた都市",
+"hints": [
+"石油化学コンビナートのけむりが原因",
+"伊勢湾に面した工業都市",
+"四日市だよ"
+],
 "v": "showa2_0"
 },
 {
-"q": "「水俣」はどこ？<br><span class='small'>四大公害病のうち、水俣病がおきた都市</span>",
+"q": "工場の排水にふくまれた有機水銀で、多くの人が苦しんだ公害が最初におきた所は？",
 "ans": [
 "minamata"
 ],
 "exp": "水俣（熊本県）。",
-"desc": "四大公害病のうち、水俣病がおきた都市",
+"hints": [
+"四大公害病の1つ",
+"九州の八代海に面した町",
+"水俣だよ"
+],
 "v": "showa2_0"
 },
 {
-"q": "「新潟」はどこ？<br><span class='small'>四大公害病のうち、第二水俣病がおきた県</span>",
+"q": "四大公害病のうち、第二水俣病がおきた県は？",
 "ans": [
 "niigata"
 ],
 "exp": "新潟（阿賀野川流域）。",
-"desc": "四大公害病のうち、第二水俣病がおきた県",
+"hints": [
+"阿賀野川の流域でおきた",
+"日本海側の県",
+"新潟だよ"
+],
 "v": "showa2_0"
 },
 {
-"q": "「富山」はどこ？<br><span class='small'>四大公害病のうち、イタイイタイ病がおきた県</span>",
+"q": "四大公害病のうち、イタイイタイ病がおきた県は？",
 "ans": [
 "toyama"
 ],
 "exp": "富山（神通川流域）。",
-"desc": "四大公害病のうち、イタイイタイ病がおきた県",
+"hints": [
+"神通川の流域でおきた",
+"カドミウムが原因",
+"富山だよ"
+],
 "v": "showa2_0"
 }
 ]
@@ -1496,11 +1529,31 @@ function goTitle(){
 const MAPS=Object.assign({},window.MAPS||{});  /* maps.js（tools/mkmap.py が書く） */
 
 /* ===== 地図でさがせ（map） ===== */
+/* ヒント：1つずつ開く。ヒント3は答えの名前なので、見たら「わからない」と同じあつかい */
+function hintBox(q){
+  if(!q.hints||!q.hints.length) return "";
+  return `<div class="mhint" id="mhint"></div><button class="btn sub mhbtn" id="mhbtn" onclick="mHint()">💡 ヒントを見る（あと${q.hints.length}つ）</button>`;
+}
+function mHint(){
+  const st=APP.stages[S.si], q=st.qs[S.mq[S.qk]]; if(S.mdone||!q.hints||S.mh>=q.hints.length) return;
+  S.mh++; const last=S.mh===q.hints.length;
+  document.getElementById("mhint").insertAdjacentHTML("beforeend",`<div class="mh">💡 ヒント${S.mh}：${q.hints[S.mh-1]}</div>`);
+  const b=document.getElementById("mhbtn");
+  if(last){ b.remove(); HUB.log({sec:st.name, q:q.q, ans:"（ヒント"+S.mh+"を見た）", ok:false, correct:q.pref||q.ans.map(a=>MAPS[q.v].pts[a][2]).join("・"), kind:"地図"}); }
+  else b.textContent=S.mh===q.hints.length-1?"💡 最後のヒント（答えの名前）を見る":`💡 次のヒントを見る（あと${q.hints.length-S.mh}つ）`;
+}
+/* ★：ヒントなし1回目★1、ヒント1〜2つまたは2回目★0.5、それ以外（最後のヒントを見た・2回以上まちがえた）は★なし */
+function mapStar(rec){
+  const hb=document.getElementById("mhbtn"); hb&&hb.remove();
+  const p=(S.mmiss||0)+(S.mh>=1?1:0)+(S.mh>=3?1:0);
+  if(p===0) mark(true); else if(p===1) half(rec); else mark(false,rec);
+}
 /* 都道府県をタップするタイプ（近畿・関東・九州のこまかい場所は、都道府県が分かればOK） */
 function drawPref(st,q,M,B){
   app.innerHTML=`<div class="card">
     <div class="small">${S.qk+1} / ${st.qs.length}　${M.title||B.title||""}</div>
     <div class="q">${q.q}</div>
+    ${hintBox(q)}
     <div class="mapbox pfmap"><svg viewBox="0 0 ${B.w} ${B.h}" xmlns="http://www.w3.org/2000/svg" onclick="pTap(event)">${B.svg}<g id="pflab"></g></svg></div>
     <div id="fb"><div class="small center">都道府県をタップしよう</div></div>
   </div>`;
@@ -1511,9 +1564,9 @@ function pTap(ev){
   const st=APP.stages[S.si], q=st.qs[S.mq[S.qk]], M=MAPS[q.v], B=MAPS[M.base], n=p.dataset.n;
   if(S.mwrong[n]) return;
   const ok=n===q.pref;
-  HUB.log({sec:st.name, q:q.q, ans:n, ok, correct:q.pref, kind:"地図"});
+  HUB.log({sec:st.name, q:q.q, ans:n, ok, correct:q.pref, kind:"地図", note:S.mh?"ヒント"+S.mh+"まで見た":""});
   if(ok){
-    S.mdone=true; if(!S.mmiss) mark(true); else if(S.mmiss===1) half({si:S.si,q:q.q,a:q.pref}); else mark(false,{si:S.si,q:q.q,a:q.pref}); stepDone();
+    S.mdone=true; mapStar({si:S.si,q:q.q,a:q.pref+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")}); stepDone();
     p.classList.add("ok"); pLab(B,n,"ok");
     const last=S.qk===st.qs.length-1;
     document.getElementById("fb").innerHTML=`<div class="fb good">⭕ 正解！「${n}」<div class="n">${q.exp||""}</div></div>
@@ -1530,13 +1583,14 @@ function playMap(st){
   S.mq=[].concat(...vs.map(v=>shuffle(st.qs.map((x,i)=>i).filter(i=>st.qs[i].v===v)))); S.qk=0; drawMap(st);
 }
 function drawMap(st){
-  const q=st.qs[S.mq[S.qk]], M=MAPS[q.v], B=M.base?MAPS[M.base]:M; S.mmiss=false; S.mdone=false; S.mwrong={};
+  const q=st.qs[S.mq[S.qk]], M=MAPS[q.v], B=M.base?MAPS[M.base]:M; S.mmiss=false; S.mdone=false; S.mwrong={}; S.mh=0;
   if(B.mode==="pref") return drawPref(st,q,M,B);
   const dots=Object.entries(M.pts).map(([id,p])=>`<g class="mdot" id="md_${id}" onclick="mTap('${id}')"><circle cx="${p[0]}" cy="${p[1]}" r="34" class="hit"/><circle cx="${p[0]}" cy="${p[1]}" r="15" class="dot"/></g>`).join("")
     +Object.entries(M.pts).map(([id,p])=>`<text id="ml_${id}" x="${p[0]+(p[3]==="end"?-22:22)}" y="${p[1]+8}" text-anchor="${p[3]}" class="mlab">${p[2]}</text>`).join("");
   app.innerHTML=`<div class="card">
     <div class="small">${S.qk+1} / ${st.qs.length}　${M.title||B.title||""}</div>
     <div class="q">${q.q}</div>
+    ${hintBox(q)}
     <div class="mapbox"><svg viewBox="0 0 ${B.w} ${B.h}" xmlns="http://www.w3.org/2000/svg">${B.svg}${dots}</svg></div>
     <div id="fb"><div class="small center">●をタップしよう</div></div>
   </div>`;
@@ -1545,15 +1599,14 @@ function mTap(id){
   if(S.mdone||S.mwrong[id]) return;
   const st=APP.stages[S.si], q=st.qs[S.mq[S.qk]], M=MAPS[q.v];
   const ok=q.ans.includes(id), name=M.pts[id][2], cname=q.ans.map(a=>M.pts[a][2]).join("・");
-  HUB.log({sec:st.name, q:q.q, ans:name, ok, correct:cname, kind:"地図"});
+  HUB.log({sec:st.name, q:q.q, ans:name, ok, correct:cname, kind:"地図", note:S.mh?"ヒント"+S.mh+"まで見た":""});
   const g=document.getElementById("md_"+id);
   if(ok){
     S.mdone=true;
     const mrec={si:S.si,q:q.q,a:cname+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")};
-    if(!S.mmiss) mark(true); else if(S.mmiss===1) half(mrec); else mark(false,mrec);
+    mapStar(mrec);
     stepDone();
-    document.querySelectorAll(".mdot,.mlab").forEach(e=>e.classList.add("show"));
-    g.classList.add("ok"); document.getElementById("ml_"+id).classList.add("ok");
+    g.classList.add("ok"); document.getElementById("ml_"+id).classList.add("ok","show");
     const last=S.qk===st.qs.length-1;
     document.getElementById("fb").innerHTML=`<div class="fb good">⭕ 正解！「${name}」<div class="n">${q.exp||""}</div></div>
       <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawMap(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
@@ -1589,7 +1642,7 @@ function stageIntro(){
   </div>`;
   toTop();
 }
-const STARRULE={map:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",pick:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",tf:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",type:"1回目に漢字で正解★1。ひらがな→漢字、ヒントを足して正解、4択（1回目）で正解は★0.5。それ以外は★なし。",_:"1回目で正解なら★1。まちがえたものは★なし（あとで復習に出るよ）。"};
+const STARRULE={map:"ヒントなし・1回目で正解★1。ヒントを1〜2つ見て正解、または2回目で正解は★0.5。最後のヒント（答え）を見たときや、2回以上まちがえたときは★なし。",pick:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",tf:"1回目で正解★1、2回目で正解★0.5、それ以外は★なし。",type:"1回目に漢字で正解★1。ひらがな→漢字、ヒントを足して正解、4択（1回目）で正解は★0.5。それ以外は★なし。",_:"1回目で正解なら★1。まちがえたものは★なし（あとで復習に出るよ）。"};
 const HOW={
   sort:"出てくる言葉を、正しいグループのボタンに入れよう。まちがえたら、もう一度！",
   match:"左をタップしてから、右のペアをタップしよう。",
@@ -1901,6 +1954,6 @@ function tDone(st,q,head){
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 (function(){ let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 </script>
-<script src="tf.js?v=202612071743"></script>
+<script src="tf.js?v=202612072101"></script>
 </body>
 </html>
