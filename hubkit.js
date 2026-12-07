@@ -346,10 +346,12 @@ window.HUBKIT = (function () {
 
 /* 地図でさがせ：1問ごとに出す●をえらぶ（2026-12-07 木野さんの指摘から）
    ・同じ都道府県の点は、いっしょに出さない（山崎と京都、大阪城と堺など。県の中の位置までは問わない）
-   ・日本の点どうしは35km以上、海外の点は400km以上はなれたものだけ（奉天と長春、遼東半島と旅順なども同時に出ない）
+   ・日本の点どうしは35km以上はなれたものだけ
+   ・海外の点は地域（朝鮮・中国・満州・ロシア・台湾）がちがうものだけ。白村江・新羅は「朝鮮半島」とわかれば十分（木野さん）
+     問題文で地域がわかってしまう問題（遣唐使が向かった都、清の貿易港）は same:true にして、同じ地域の点も400km以上はなれていれば出す
    ・答えに近い順に、条件に合う点を4つまで出す（遠い点ばかりで簡単すぎないように）
    ・答えが2つある問題（長崎・平戸）は、どちらか1つだけ出す
-   点は [x, y, 名前, ラベルの向き, 都道府県（海外は空）, 経度, 緯度]。経度がない古い地図は全部の点を出す */
+   点は [x, y, 名前, ラベルの向き, 都道府県（海外は空）, 経度, 緯度, 海外の地域]。経度がない古い地図は全部の点を出す */
 window.mapEntries = function (q, M) {
   var P = M.pts, all = Object.keys(P);
   if (!all.length || P[all[0]][5] == null) return all.map(function (id) { return [id, P[id]]; });
@@ -361,7 +363,10 @@ window.mapEntries = function (q, M) {
   function apart(a, b) {
     var pa = P[a][4], pb = P[b][4];
     if (pa && pb) return pa !== pb && km(a, b) >= 35;
-    return km(a, b) >= 400;
+    if (pa || pb) return true;
+    var ra = P[a][7], rb = P[b][7];
+    if (ra && rb && ra !== rb) return true;
+    return !!q.same && km(a, b) >= 400;
   }
   var ans = (q.ans || []).filter(function (a) { return P[a]; });
   if (!ans.length) return all.map(function (id) { return [id, P[id]]; });

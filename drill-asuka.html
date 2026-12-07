@@ -177,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612072308"></script><script src="hubkit.js?v=202612072308"></script><script src="items.js?v=202612072308"></script><script src="maps.js?v=202612072308"></script><script src="cats.js?v=202612072308"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612072312"></script><script src="hubkit.js?v=202612072312"></script><script src="items.js?v=202612072312"></script><script src="maps.js?v=202612072312"></script><script src="cats.js?v=202612072312"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1221,6 +1221,7 @@ const APP = {
 "平城京や平安京の手本になった",
 "長安だよ"
 ],
+"same": true,
 "v": "asuka_0"
 },
 {
@@ -1237,7 +1238,7 @@ const APP = {
 "v": "asuka_0"
 },
 {
-"q": "唐と結んで百済や高句麗をほろぼし、朝鮮半島を統一した国は？",
+"q": "唐と結んで百済や高句麗をほろぼした国は？",
 "ans": [
 "shiragi"
 ],
@@ -1902,6 +1903,6 @@ function tDone(st,q,head){
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 (function(){ let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 </script>
-<script src="tf.js?v=202612072308"></script>
+<script src="tf.js?v=202612072312"></script>
 </body>
 </html>

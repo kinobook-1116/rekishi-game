@@ -177,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612072308"></script><script src="hubkit.js?v=202612072308"></script><script src="items.js?v=202612072308"></script><script src="maps.js?v=202612072308"></script><script src="cats.js?v=202612072308"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612072312"></script><script src="hubkit.js?v=202612072312"></script><script src="items.js?v=202612072312"></script><script src="maps.js?v=202612072312"></script><script src="cats.js?v=202612072312"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1606,6 +1606,7 @@ const APP = {
 "シルクロードの東のはし",
 "長安だよ"
 ],
+"same": true,
 "v": "nara_0"
 },
 {
@@ -1635,7 +1636,7 @@ const APP = {
 "v": "nara_0"
 },
 {
-"q": "奈良時代に、日本と使いを送りあった中国東北部の国は？",
+"q": "奈良時代に日本と使いを送りあい、毛皮などをもたらした国は？",
 "ans": [
 "bokkai"
 ],
@@ -1648,7 +1649,7 @@ const APP = {
 "v": "nara_0"
 },
 {
-"q": "朝鮮半島を統一し、奈良時代の日本とも交流した国は？",
+"q": "唐と結んで百済をほろぼし、奈良時代の日本とも交流した国は？",
 "ans": [
 "shiragi"
 ],
@@ -2157,6 +2158,6 @@ function tDone(st,q,head){
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 (function(){ let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 </script>
-<script src="tf.js?v=202612072308"></script>
+<script src="tf.js?v=202612072312"></script>
 </body>
 </html>

@@ -177,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612072308"></script><script src="hubkit.js?v=202612072308"></script><script src="items.js?v=202612072308"></script><script src="maps.js?v=202612072308"></script><script src="cats.js?v=202612072308"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612072312"></script><script src="hubkit.js?v=202612072312"></script><script src="items.js?v=202612072312"></script><script src="maps.js?v=202612072312"></script><script src="cats.js?v=202612072312"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1425,7 +1425,7 @@ const APP = {
 "intro": "大正の地名を、地図の上でさがそう。●をタップして答えてね。",
 "qs": [
 {
-"q": "第一次世界大戦で、日本がドイツから攻めとった中国の半島は？",
+"q": "第一次世界大戦で、日本がドイツから攻めとった半島は？",
 "ans": [
 "seito"
 ],
@@ -1438,7 +1438,7 @@ const APP = {
 "v": "taisho_0"
 },
 {
-"q": "三・一独立運動がおきた朝鮮の都市は？",
+"q": "三・一独立運動がおきた都市は？",
 "ans": [
 "keijo"
 ],
@@ -1451,7 +1451,7 @@ const APP = {
 "v": "taisho_0"
 },
 {
-"q": "シベリア出兵で日本軍が上陸した、ロシアの港は？",
+"q": "シベリア出兵で日本軍が上陸した港は？",
 "ans": [
 "vlad"
 ],
@@ -2104,6 +2104,6 @@ function tDone(st,q,head){
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 (function(){ let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 </script>
-<script src="tf.js?v=202612072308"></script>
+<script src="tf.js?v=202612072312"></script>
 </body>
 </html>

@@ -87,6 +87,13 @@ def pref_of(lon,lat):
         d=g.distance(pt)
         if d<best[1]: best=(n,d)
     return best[0]
+def region_of(lon,lat):
+    """海外の地点の地域。同じ地域の点は1つの問題にいっしょに出さない（白村江・新羅・百済は「朝鮮半島」とわかれば十分）"""
+    if lat>=45 or (lon>=130.5 and lat>=42.5): return "ロシア"
+    if lat<26 and lon>=119: return "台湾"
+    if lon>=124.6 and 33<=lat<=43: return "朝鮮"
+    if lat>=38.7 and lon>=120.5: return "満州"
+    return "中国"
 def main():
     spec=json.load(open(os.path.join(root,'drills','maps.json'),encoding='utf-8'))
     used=sorted({m['base'] for era in spec.values() for m in era})
@@ -101,7 +108,7 @@ def main():
         for k,m in enumerate(maps):
             P=PR[m['base']]; pts={}
             for pid,(lon,lat,lab,*anc) in m.get('pts',{}).items():
-                x,y=P(lon,lat); pts[pid]=[round(x),round(y),lab,(anc[0] if anc else ("end" if x>MAPS[m['base']]['w']*0.7 else "start")),pref_of(lon,lat),lon,lat]
+                x,y=P(lon,lat); pts[pid]=[round(x),round(y),lab,(anc[0] if anc else ("end" if x>MAPS[m['base']]['w']*0.7 else "start")),pref_of(lon,lat),lon,lat,("" if pref_of(lon,lat) else region_of(lon,lat))]
             MAPS["%s_%d"%(eid,k)]={"base":m['base'],"title":m.get('title') or MAPS[m['base']]['title'],"pts":pts,"mode":MAPS[m['base']].get('mode','dot')}
     # 近すぎる点を知らせる
     for k,v in MAPS.items():
