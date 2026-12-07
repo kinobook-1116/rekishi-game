@@ -37,14 +37,38 @@ window.ITEMS = (function () {
 
   /* ---------- 入手・コイン ---------- */
   function addCoins(n) { var s = load(); s.coins = Math.max(0, s.coins + n); save(s); refresh(); return s.coins; }
-  function grant(id) {
+  function grant(id, how, memo) {
     var s = load(), c = byId(id); if (!c) return null;
     var dup = !!s.own[id], coins = 0;
     s.own[id] = (s.own[id] || 0) + 1;
     if (dup) { coins = rar(c).duplicateCoins || 0; s.coins += coins; } else s.at[id] = Date.now();
     save(s); refresh();
+    if (how) logGet(c, how, (memo ? memo + " " : "") + (dup ? "（もう持っていたので 🪙+" + coins + "）" : ""));
     return { card: c, dup: dup, coins: coins };
   }
+  /* 手に入れたカードを記録用スプレッドシート（ログ）へ。できごと「アイテム入手」。ためしページでは送らない */
+  var EXEC = "https://script.google.com/macros/s/AKfycbyks_E5wRd5zxkS967ygYV9CU4fRIAf-Byg20015pfdCqbZtVbaC4eMUg7vy1ENN0HW/exec";
+  var SID = Date.now().toString(36) + Math.random().toString(36).slice(2, 6), SEQ = 0, sendT = null, sending = false;
+  function q8() { try { return JSON.parse(localStorage.getItem("hub-items-pending") || "[]") || []; } catch (e) { return []; } }
+  function q8save(l) { try { localStorage.setItem("hub-items-pending", JSON.stringify(l.slice(-300))); } catch (e) { } }
+  function logGet(c, how, memo) {
+    if (opts.preview || !player()) return;
+    var l = q8(); SEQ++;
+    l.push({ id: SID + "-it" + SEQ, ts: new Date().toISOString(), sid: SID, player: player(), game: "items", title: "アイテム", ev: "アイテム入手",
+      sec: how, q: c.name, step: "", tryNo: "", ans: c.rarity === 5 ? "シークレット" : "★" + c.rarity, ok: "", correct: c.era || "",
+      kind: c.mainField || "", note: memo || "", mode: "" });
+    q8save(l); if (!sendT) sendT = setTimeout(flushGet, 800);
+  }
+  function flushGet() {
+    sendT = null; if (sending) { sendT = setTimeout(flushGet, 1500); return; }
+    var batch = q8().slice(0, 50); if (!batch.length || !window.fetch) return;
+    sending = true;
+    fetch(EXEC, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ rows: batch }) })
+      .then(function () { var ids = {}; batch.forEach(function (r) { ids[r.id] = 1; }); var rest = q8().filter(function (r) { return !ids[r.id]; }); q8save(rest); sending = false; if (rest.length) sendT = setTimeout(flushGet, 500); })
+      .catch(function () { sending = false; });
+  }
+  setTimeout(flushGet, 1500);
+  window.addEventListener("pagehide", flushGet);
   function unlockEra(era) { var s = load(); s.shop[era] = 1; save(s); refresh(); }
   /* 宝箱：同じ箱の中はレア度の重みで抽選。0枚のマスは時代の総合へ、地図地名は時代をこえて地図のカードも入れる */
   function pool(era, field) {
@@ -62,12 +86,12 @@ window.ITEMS = (function () {
     if (!p.length) p = cs.filter(function (c) { return c.era === era; });
     return p;
   }
-  function drawBox(era, field) {
+  function drawBox(era, field, how, memo) {
     var p = pool(era, field), tot = 0;
     p.forEach(function (c) { tot += rar(c).dropWeight; });
     var r = Math.random() * tot;
-    for (var i = 0; i < p.length; i++) { r -= rar(p[i]).dropWeight; if (r < 0) return grant(p[i].id); }
-    return p.length ? grant(p[p.length - 1].id) : null;
+    for (var i = 0; i < p.length; i++) { r -= rar(p[i]).dropWeight; if (r < 0) return grant(p[i].id, how, memo); }
+    return p.length ? grant(p[p.length - 1].id, how, memo) : null;
   }
 
   /* ---------- 見た目 ---------- */
@@ -343,7 +367,7 @@ window.ITEMS = (function () {
       '<button type="button" class="it-btn" data-ok>買う！</button><button type="button" class="it-btn sub" data-close>やめる</button></div>');
     m.el.querySelector("[data-ok]").onclick = function () {
       var s2 = load(); if (s2.coins < p || s2.own[id]) { m.close(); return; }
-      s2.coins -= p; save(s2); m.close(); reveal(grant(id), "骨董屋で手に入れた！", checkSecret);
+      s2.coins -= p; save(s2); m.close(); reveal(grant(id, "骨董屋で買った", "🪙" + p + " つかった"), "骨董屋で手に入れた！", checkSecret);
     };
   }
   function reveal(r, title, after, extra) {
@@ -362,7 +386,7 @@ window.ITEMS = (function () {
     if (!sec || s.own[sec.id]) return;
     var rest = DATA.cards.filter(function (c) { return c.rarity < 5; });
     if (rest.length && rest.every(function (c) { return s.own[c.id]; })) {
-      setTimeout(function () { reveal(grant(sec.id), "🎉 ぜんぶあつめた！ なぞのカードがあらわれた！"); }, 300);
+      setTimeout(function () { reveal(grant(sec.id, "ぜんぶあつめた（シークレット）"), "🎉 ぜんぶあつめた！ なぞのカードがあらわれた！"); }, 300);
     }
   }
 
@@ -414,7 +438,8 @@ window.ITEMS = (function () {
       var eraName = DATA.eraOfId[era] || "";
       if (!eraName || !DATA.cards.some(function (c) { return c.era === eraName; })) return;
       var s = load(), first = !s.shop[eraName]; s.shop[eraName] = 1; save(s);
-      var res = drawBox(era, field);
+      var fname = field === "sougou" ? "総合" : (function () { for (var k in DATA.fieldIds) if (DATA.fieldIds[k] === field) return k; return field; })();
+      var res = drawBox(era, field, "ステージクリアの宝箱", g.t + (name ? "／" + name : "") + "（" + fname + "）");
       var extra = first ? '<p class="it-hint">🏺 骨董屋に「' + esc(eraName) + 'のたな」が開いたよ！</p>' : "";
       (function wait(n) {
         if (n < 40 && document.querySelector(".bd-over,.it-over")) { setTimeout(function () { wait(n + 1); }, 500); return; }
@@ -458,7 +483,7 @@ window.ITEMS = (function () {
       o.querySelector(".t2").textContent = "";
       setTimeout(function () {
         o.remove();
-        reveal(grant(c.id), c.rarity === 4 ? "🌈 出世のごほうび！ ★4 虹のカード！" : "✨ 出世のごほうび！ ★3 金のカード！", checkSecret);
+        reveal(grant(c.id, "相棒の出世ガチャ"), c.rarity === 4 ? "🌈 出世のごほうび！ ★4 虹のカード！" : "✨ 出世のごほうび！ ★3 金のカード！", checkSecret);
       }, 3000);
     });
   }
