@@ -491,7 +491,7 @@ window.ITEMS = (function () {
     });
   }
   /* ふしぎな宝箱：骨董屋で買う。開いているたなのカードから、レア度の重み（★1 50／★2 30／★3 15／★4 5）で。被りはコインにもどる */
-  var BOX_PRICE = 200;
+  var BOX_PRICE = 300;
   function buyBox() {
     loadData(function () {
       var s = load();
