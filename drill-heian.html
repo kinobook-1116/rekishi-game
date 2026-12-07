@@ -177,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612072258"></script><script src="hubkit.js?v=202612072258"></script><script src="items.js?v=202612072258"></script><script src="maps.js?v=202612072258"></script><script src="cats.js?v=202612072258"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612072302"></script><script src="hubkit.js?v=202612072302"></script><script src="items.js?v=202612072302"></script><script src="maps.js?v=202612072302"></script><script src="cats.js?v=202612072302"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -401,12 +401,14 @@ const APP = {
 "q": "説明を読んで、＿＿に入る言葉を書こう",
 "qs": [
 {
-"cloze": "娘を天皇の后にして生まれた子を天皇にし、摂政・関白として政治の実権をにぎった。荘園の寄進でも大きな収入を得た。<br>👉 答え：＿＿",
+"cloze": "中臣鎌足の子孫の一族。娘を天皇の后にして生まれた子を天皇にし、摂政・関白として政治の実権をにぎった。荘園の寄進でも大きな収入を得た。<br>👉 答え：＿＿氏",
 "ans": [
-"藤原氏"
+"藤原氏",
+"藤原"
 ],
 "kana": [
-"ふじわらし"
+"ふじわらし",
+"ふじわら"
 ],
 "choices": [
 "藤原氏",
@@ -417,12 +419,14 @@ const APP = {
 "exp": "藤原氏（ふじわらし）"
 },
 {
-"cloze": "11世紀末ごろから平泉（岩手県）を中心に、3代約100年にわたって東北地方で栄えた一族。中尊寺金色堂を建てた。<br>👉 答え：＿＿",
+"cloze": "11世紀末ごろから平泉（岩手県）を中心に、3代約100年にわたって東北地方で栄えた一族。中尊寺金色堂を建てた。<br>👉 答え：＿＿氏",
 "ans": [
-"奥州藤原氏"
+"奥州藤原氏",
+"奥州藤原"
 ],
 "kana": [
-"おうしゅうふじわらし"
+"おうしゅうふじわらし",
+"おうしゅうふじわら"
 ],
 "choices": [
 "奥州藤原氏",
@@ -669,7 +673,7 @@ const APP = {
 "q": "平安時代の政治について、正しいものを2つえらぼう",
 "opts": [
 "「平将門の乱」は、平清盛と源義朝が対立して起きた争い。",
-"「藤原氏」は、中臣鎌足（藤原鎌足）の子孫。",
+"「藤原氏」は、中臣鎌足の子孫の一族。娘を天皇の后にして生まれた子を天皇にし、摂政・関白として政治の実権をにぎった。荘園の寄進でも大きな収入を得た。",
 "「平安時代」は、平城京に都が移されてから、平安京に移るまでの約80年間。",
 "「僧兵」は、興福寺や延暦寺などの大寺院の武装した僧。"
 ],
@@ -2258,6 +2262,6 @@ function tDone(st,q,head){
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 (function(){ let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 </script>
-<script src="tf.js?v=202612072258"></script>
+<script src="tf.js?v=202612072302"></script>
 </body>
 </html>
