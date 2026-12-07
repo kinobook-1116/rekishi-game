@@ -252,7 +252,7 @@ window.ITEMS = (function () {
   }
   function zukan(s) {
     var cs = DATA.cards, own = cs.filter(function (c) { return s.own[c.id]; }).length;
-    var h = '<p class="it-note">クイズで1回目に正解すると 🪙+10。きのうより前にまちがえた問題を1回目で正解すると「思い出せた！」で 🪙+10 のおまけ。相棒が出世してもコインがもらえるよ。カードは骨董屋で買おう。' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
+    var h = '<p class="it-note">クイズで1回目に正解すると 🪙+10（正誤問題は2倍の 🪙+20）。きのうより前にまちがえた問題を1回目で正解すると「思い出せた！」で 🪙+10 のおまけ。相棒が出世してもコインがもらえるよ。カードは骨董屋で買おう。' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
     h += '<div class="it-f" data-f="era"><button type="button" data-x="" class="' + (fEra ? "" : "on") + '">ぜんぶ</button>' + DATA.eras.filter(function (e) { return cs.some(function (c) { return c.era === e; }); }).map(function (e) {
       var a = cs.filter(function (c) { return c.era === e; }), n = a.filter(function (c) { return s.own[c.id]; }).length;
       return '<button type="button" data-x="' + esc(e) + '" class="' + (fEra === e ? "on" : "") + '">' + esc(e) + '<small>' + n + '/' + a.length + '</small></button>';
@@ -418,15 +418,18 @@ window.ITEMS = (function () {
     if (r.ok === "×") { if (!s.recall[k]) s.miss[k] = s.miss[k] || now; save(s); return; }
     if (r.ok !== "○") return;
     if (!s.day || s.day.date !== d) s.day = { date: d, keys: {} };
+    /* 正誤問題（説明文を読んでえらぶ）はコイン2倍 */
+    var mul = r.kind === "正誤" ? 2 : 1;
     var got = 0, msg = "";
-    if (!s.day.keys[k]) { s.day.keys[k] = 1; got += COIN; }
+    if (!s.day.keys[k]) { s.day.keys[k] = 1; got += COIN * mul; }
     /* 思い出せたボーナス：きのうより前にまちがえた問題を1回目で正解。1問につき1回だけ（わざとまちがえても得をしないように） */
     var rv = null; try { rv = (JSON.parse(localStorage.getItem("hub-review:" + player()) || "{}") || {})[k]; } catch (x) { }
     var old = (s.miss[k] && s.miss[k] < dayStart()) || (rv && rv.lastFirst === "×" && (rv.at || 0) < dayStart());
-    if (old && !s.recall[k]) { s.recall[k] = 1; got += RECALL; msg = " 思い出せた！"; }
+    if (old && !s.recall[k]) { s.recall[k] = 1; got += RECALL * mul; msg = " 思い出せた！"; }
     delete s.miss[k];
     if (!got) { save(s); return; }
     s.coins += got; save(s);
+    if (mul > 1) msg += " 正誤問題は2倍！";
     toast("🪙 +" + got + msg); refresh();
   }
   var GAMES = null;
