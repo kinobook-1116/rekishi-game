@@ -343,3 +343,36 @@ window.HUBKIT = (function () {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadFuri); else setTimeout(loadFuri, 0);
   return { onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key, barActive: barActive };
 })();
+
+/* 地図でさがせ：1問ごとに出す●をえらぶ（2026-12-07 木野さんの指摘から）
+   ・同じ都道府県の点は、いっしょに出さない（山崎と京都、大阪城と堺など。県の中の位置までは問わない）
+   ・日本の点どうしは35km以上、海外の点は400km以上はなれたものだけ（奉天と長春、遼東半島と旅順なども同時に出ない）
+   ・答えに近い順に、条件に合う点を4つまで出す（遠い点ばかりで簡単すぎないように）
+   ・答えが2つある問題（長崎・平戸）は、どちらか1つだけ出す
+   点は [x, y, 名前, ラベルの向き, 都道府県（海外は空）, 経度, 緯度]。経度がない古い地図は全部の点を出す */
+window.mapEntries = function (q, M) {
+  var P = M.pts, all = Object.keys(P);
+  if (!all.length || P[all[0]][5] == null) return all.map(function (id) { return [id, P[id]]; });
+  function km(a, b) {
+    var x = P[a], y = P[b], r = Math.PI / 180, la = (x[6] + y[6]) / 2 * r;
+    var dx = (x[5] - y[5]) * Math.cos(la), dy = x[6] - y[6];
+    return Math.sqrt(dx * dx + dy * dy) * 111;
+  }
+  function apart(a, b) {
+    var pa = P[a][4], pb = P[b][4];
+    if (pa && pb) return pa !== pb && km(a, b) >= 35;
+    return km(a, b) >= 400;
+  }
+  var ans = (q.ans || []).filter(function (a) { return P[a]; });
+  if (!ans.length) return all.map(function (id) { return [id, P[id]]; });
+  var a0 = ans[Math.floor(Math.random() * ans.length)];
+  var pool = all.filter(function (id) { return ans.indexOf(id) < 0; })
+    .map(function (id) { return [id, km(a0, id) * (0.75 + Math.random() * 0.5)]; })
+    .sort(function (x, y) { return x[1] - y[1]; });
+  var pick = [a0];
+  for (var i = 0; i < pool.length && pick.length < 5; i++) {
+    var id = pool[i][0];
+    if (pick.every(function (c) { return apart(c, id); })) pick.push(id);
+  }
+  return pick.map(function (id) { return [id, P[id]]; });
+};

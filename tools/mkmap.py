@@ -1,7 +1,8 @@
 """地名クイズの地図をつくる → maps.js（window.MAPS）
    もと：地球地図日本（国土地理院）の都道府県境データ（dataofjapan/land の japan.geojson）、
          Natural Earth の陸地・湖（パブリックドメイン）。地図データは /home/claude/geo に置く（リポジトリには入れない）
-   使い方：python3 tools/mkmap.py  （drills/maps.json の地図と地点を読む）"""
+   使い方：python3 tools/mkmap.py  （drills/maps.json の地図と地点を読む）
+         python3 tools/mkmap.py --pts （地点だけ変えたとき。地図の形は今の maps.js のまま）"""
 import json,math,os,sys
 from shapely.geometry import shape,box,mapping
 from shapely.ops import unary_union
@@ -74,16 +75,33 @@ def base(bid):
     svg='<rect width="%d" height="%d" class="sea"/><g class="land">'%(W,H)+"".join('<path d="%s"/>'%path(g,P,tol) for g in polys if not g.is_empty and path(g,P,tol))+'</g>'
     svg+='<g class="lake">'+"".join('<path d="%s" class="lake"/>'%path(g,P,tol) for g in lakes if not g.is_empty and path(g,P,tol))+'</g>'
     return {"w":W,"h":H,"svg":svg,"title":title},P
+_PF=None
+def pref_of(lon,lat):
+    """地点のある都道府県（海外は空）。同じ都道府県の点は、1つの問題にいっしょに出さない（hubkit.js の mapEntries）"""
+    global _PF
+    from shapely.geometry import Point
+    if _PF is None: _PF=[(f['properties']['nam_ja'],shape(f['geometry']).buffer(0)) for f in load('japan.geojson')['features']]
+    pt=Point(lon,lat); best=("",0.08)
+    for n,g in _PF:
+        if g.contains(pt): return n
+        d=g.distance(pt)
+        if d<best[1]: best=(n,d)
+    return best[0]
 def main():
     spec=json.load(open(os.path.join(root,'drills','maps.json'),encoding='utf-8'))
     used=sorted({m['base'] for era in spec.values() for m in era})
     MAPS={}; PR={}
-    for b in used: MAPS[b],PR[b]=base(b)
+    if '--pts' in sys.argv:   # 地図の形は作り直さず、地点だけ入れなおす（陸地データがなくてもよい）
+        old=json.loads(open(os.path.join(root,'maps.js'),encoding='utf-8').read().split('window.MAPS=',1)[1].rsplit(';',1)[0])
+        for b in used:
+            MAPS[b]=old[b]; t,bb,W,k=BASES[b]; PR[b]=proj(bb,W)[0]
+    else:
+        for b in used: MAPS[b],PR[b]=base(b)
     for eid,maps in spec.items():
         for k,m in enumerate(maps):
             P=PR[m['base']]; pts={}
             for pid,(lon,lat,lab,*anc) in m.get('pts',{}).items():
-                x,y=P(lon,lat); pts[pid]=[round(x),round(y),lab,(anc[0] if anc else ("end" if x>MAPS[m['base']]['w']*0.7 else "start"))]
+                x,y=P(lon,lat); pts[pid]=[round(x),round(y),lab,(anc[0] if anc else ("end" if x>MAPS[m['base']]['w']*0.7 else "start")),pref_of(lon,lat),lon,lat]
             MAPS["%s_%d"%(eid,k)]={"base":m['base'],"title":m.get('title') or MAPS[m['base']]['title'],"pts":pts,"mode":MAPS[m['base']].get('mode','dot')}
     # 近すぎる点を知らせる
     for k,v in MAPS.items():
