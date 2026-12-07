@@ -182,14 +182,14 @@ window.BUDDY = (function () {
     var before = plv(p); p.xp += 1; var after = plv(p);
     if (after > before) s.evo = { a: s.cur, lv: after, name: p.name || aname(s.cur) };
     save(s);
-    react("bd-joy", "+1", after > before ? "出世したよ！あとでカードをあげるね" : null);
+    react("bd-joy", "+1", after > before ? "出世したよ！あとでごほうびをあげるね" : null);
     mountFloat(); if (hubEl) renderHub();
   }
   /* 出世の知らせ：ステージ・章の終わりや、ホームを開いたときにまとめて出す */
   function showEvo() {
     var s = load(); if (!s || !s.evo) return;
     var e = s.evo; delete s.evo; save(s);
-    evolveShow(e.a, e.lv, e.name, function () { if (hubEl) renderHub(); try { if (window.ITEMS) ITEMS.bonus(); } catch (x) {} });
+    evolveShow(e.a, e.lv, e.name, function () { if (hubEl) renderHub(); try { if (window.ITEMS) ITEMS.bonus(e.lv); } catch (x) {} });
   }
   window.addEventListener("load", function () { ["stageEnd", "finalScreen", "chapterEnd", "result", "retryEnd"].forEach(function (fn) {
     (function () {

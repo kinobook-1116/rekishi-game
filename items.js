@@ -209,6 +209,7 @@ window.ITEMS = (function () {
     ".it-chest.picked .ch.pick{animation:it-shake .9s ease-in-out}" +
     ".it-chest .ch::before{content:'';position:absolute;inset:-18%;border-radius:50%;opacity:0;pointer-events:none;-webkit-mask:radial-gradient(circle,transparent 40%,#000 58%);mask:radial-gradient(circle,transparent 40%,#000 58%)}.it-chest .ch.pick{outline:none!important}" +
     ".it-chest.picked .ch.g3::before{background:radial-gradient(circle,rgba(255,215,90,1) 45%,rgba(255,200,60,.6) 60%,rgba(255,200,60,0) 72%);animation:it-halo 1.4s .9s ease-out forwards}" +
+    ".it-chest.picked .ch.g2::before{background:radial-gradient(circle,rgba(220,232,245,1) 45%,rgba(200,215,230,.6) 60%,rgba(200,215,230,0) 72%);animation:it-halo 1.4s .9s ease-out forwards}" +
     ".it-chest.picked .ch.g4::before{background:conic-gradient(#ff8fb1,#ffd36e,#9be7a5,#8fd3ff,#c9a2ff,#ff8fb1);filter:blur(10px);animation:it-halo 1.4s .9s ease-out forwards,it-spin 2s linear .9s infinite}" +
     ".it-chest.picked .ch.pick .spr{position:relative;animation:it-open 1.6s steps(19) .9s forwards}" +
     ".it-chest.picked .ch.g4 .spr{position:relative;animation:it-open 1.6s steps(19) .9s forwards,it-rain 1s linear 1.3s infinite}" +
@@ -229,7 +230,7 @@ window.ITEMS = (function () {
   }
   function hintOf(c) {
     if (c.rarity === 5) return "なぞのカード。ほかのカードをぜんぶあつめると…？";
-    return "【" + c.era + "】の【" + c.mainField + "】の宝箱から出るよ。" + (c.subFields.length ? "（" + c.subFields.join("・") + "の手がかりもあり）" : "");
+    return "【" + c.era + "】のカード。" + c.era + "のステージをクリアすると、骨董屋にたなが開いて買えるようになるよ。";
   }
 
   /* ---------- 画面 ---------- */
@@ -251,7 +252,7 @@ window.ITEMS = (function () {
   }
   function zukan(s) {
     var cs = DATA.cards, own = cs.filter(function (c) { return s.own[c.id]; }).length;
-    var h = '<p class="it-note">クイズで1回目に正解すると 🪙+10。ステージや章をクリアすると、その時代の宝箱があくよ。相棒が出世すると、ごほうびの宝箱（★3以上）を3つの中から1つえらべるよ。</p><div class="it-prog"><div class="t"><span>あつめたカード</span><span><b>' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
+    var h = '<p class="it-note">クイズで1回目に正解すると 🪙+10。まちがえた問題を、時間をおいて1回目で正解すると「思い出せた！」で 🪙+10 のおまけ。相棒が出世してもコインがもらえるよ。カードは骨董屋で買おう。' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
     h += '<div class="it-f" data-f="era"><button type="button" data-x="" class="' + (fEra ? "" : "on") + '">ぜんぶ</button>' + DATA.eras.filter(function (e) { return cs.some(function (c) { return c.era === e; }); }).map(function (e) {
       var a = cs.filter(function (c) { return c.era === e; }), n = a.filter(function (c) { return s.own[c.id]; }).length;
       return '<button type="button" data-x="' + esc(e) + '" class="' + (fEra === e ? "on" : "") + '">' + esc(e) + '<small>' + n + '/' + a.length + '</small></button>';
@@ -283,7 +284,11 @@ window.ITEMS = (function () {
     return h;
   }
   function shop(s) {
-    var h = '<p class="it-note">クイズでためたコインで、まだもっていないカードを買えるよ。時代のクイズをクリアすると、その時代のたなが開くよ。</p>';
+    var h = '<p class="it-note">クイズでためたコインで、まだもっていないカードを買えるよ。時代のステージをクリアすると、その時代のたなが開くよ。</p>';
+    var nOpen = DATA.cards.filter(function (c) { return c.rarity < 5 && s.shop[c.era]; }).length;
+    h += '<div class="it-shelf it-mys"><h3>🎁 ふしぎな宝箱</h3><p class="lock">開いているたなのカードから1枚。★1〜★4のどれが出るかはお楽しみ。もう持っているカードが出たら、コインにもどるよ。</p>' +
+      (nOpen ? '<button type="button" class="it-btn" data-boxbuy="1"' + (s.coins >= BOX_PRICE ? "" : " disabled") + '>🎁 ' + BOX_PRICE + ' コインで買う</button>' + (s.coins >= BOX_PRICE ? "" : '<span class="lock" style="margin-left:6px">あと ' + (BOX_PRICE - s.coins) + ' コイン</span>')
+        : '<p class="lock">まだ開いているたながないよ。ステージをクリアしよう。</p>') + '</div>';
     DATA.eras.forEach(function (e) {
       if (!DATA.cards.some(function (c) { return c.era === e; })) return;
       var open = !!s.shop[e], left = DATA.cards.filter(function (c) { return c.era === e && !s.own[c.id]; });
@@ -302,7 +307,7 @@ window.ITEMS = (function () {
   function tryPanel() {
     return '<div class="it-try"><b>ためしパネル（このページだけ）</b><br>' +
       '<button type="button" class="it-btn sub" data-t="c100">🪙 +100</button><button type="button" class="it-btn sub" data-t="c1000">🪙 +1000</button>' +
-      '<button type="button" class="it-btn sub" data-t="gacha">🎉 出世ガチャ</button><button type="button" class="it-btn sub" data-t="box">🎁 宝箱をあける（えらんでいる時代・分野）</button>' +
+      '<button type="button" class="it-btn sub" data-t="promo">🎉 出世ボーナス（若年寄）</button><button type="button" class="it-btn sub" data-t="gacha">🎉 大老の宝箱</button>' +
       '<button type="button" class="it-btn sub" data-t="all">🎴 ぜんぶ持っている状態にする</button><button type="button" class="it-btn sub" data-t="open">🏺 たなを全部あける</button><button type="button" class="it-btn sub" data-t="reset">↩ さいしょにもどす</button></div>';
   }
 
@@ -402,14 +407,23 @@ window.ITEMS = (function () {
     setTimeout(function () { e.remove(); }, 1300);
   }
   /* 1回目で正解：コイン（同じ問題は1日1回まで。相棒の経験値と同じ考え方） */
+  var RECALL = 10, RECALL_WAIT = 60 * 60 * 1000;
   function onAnswer(r) {
-    if (!player() || !r || r.ev !== "回答" || r.ok !== "○" || r.tryNo !== 1) return;
-    var s = load(), d = today();
-    if (!s.day || s.day.date !== d) s.day = { date: d, keys: {} };
+    if (!player() || !r || r.ev !== "回答" || r.tryNo !== 1) return;
+    var s = load(), d = today(), now = Date.now();
     var k = [r.game, r.sec, r.q, r.step || ""].join("|");
-    if (s.day.keys[k]) return;
-    s.day.keys[k] = 1; s.coins += COIN; save(s);
-    toast("🪙 +" + COIN); refresh();
+    s.miss = s.miss || {}; s.recall = s.recall || {};
+    /* 1回目でまちがえた問題をおぼえておく（思い出せたボーナス用） */
+    if (r.ok === "×") { if (!s.recall[k]) s.miss[k] = s.miss[k] || now; save(s); return; }
+    if (r.ok !== "○") return;
+    if (!s.day || s.day.date !== d) s.day = { date: d, keys: {} };
+    var got = 0, msg = "";
+    if (!s.day.keys[k]) { s.day.keys[k] = 1; got += COIN; }
+    /* 思い出せたボーナス：まちがえてから1時間以上たって1回目で正解。1問につき1回だけ（わざとまちがえても得をしないように） */
+    if (s.miss[k] && now - s.miss[k] >= RECALL_WAIT && !s.recall[k]) { s.recall[k] = 1; delete s.miss[k]; got += RECALL; msg = " 思い出せた！"; }
+    if (!got) { save(s); return; }
+    s.coins += got; save(s);
+    toast("🪙 +" + got + msg); refresh();
   }
   var GAMES = null;
   function loadGames(cb) {
@@ -437,19 +451,24 @@ window.ITEMS = (function () {
       if (window.CATS && g.era !== "sim") { era = CATS.eraOf(gfile, name) || era; field = CATS.catOf(gfile, name) || "sougou"; }
       var eraName = DATA.eraOfId[era] || "";
       if (!eraName || !DATA.cards.some(function (c) { return c.era === eraName; })) return;
-      var s = load(), first = !s.shop[eraName]; s.shop[eraName] = 1; save(s);
-      var fname = field === "sougou" ? "総合" : (function () { for (var k in DATA.fieldIds) if (DATA.fieldIds[k] === field) return k; return field; })();
-      var res = drawBox(era, field, "ステージクリアの宝箱", g.t + (name ? "／" + name : "") + "（" + fname + "）");
-      var extra = first ? '<p class="it-hint">🏺 骨董屋に「' + esc(eraName) + 'のたな」が開いたよ！</p>' : "";
-      (function wait(n) {
-        if (n < 40 && document.querySelector(".bd-over,.it-over")) { setTimeout(function () { wait(n + 1); }, 500); return; }
-        reveal(res, "🎁 ステージクリア！ 宝箱から出た！", checkSecret, extra);
-      })(0);
+      var s = load(); if (s.shop[eraName]) return;
+      s.shop[eraName] = 1; save(s);
+      toast("🏺 骨董屋に「" + eraName + "のたな」が開いたよ！"); refresh();
     }); });
   }
-  /* 相棒が出世したときのごほうび：金（★3）以上確定。まだ持っていないカードから1枚（全部の時代から） */
-  function bonus() {
+  /* 相棒が出世したときのごほうび：見習い役人 +100・若年寄 +200・老中 +400 コイン、大老は ★3以上確定の宝箱 */
+  var PROMO = [0, 100, 200, 400];
+  function bonus(lv) {
     if (!player()) return;
+    lv = lv || 4;
+    if (lv < 4) {
+      var n = PROMO[lv] || 100, s0 = load(); s0.coins += n; save(s0); refresh();
+      (function wait(k) {
+        if (k < 40 && document.querySelector(".bd-over,.it-over")) { setTimeout(function () { wait(k + 1); }, 400); return; }
+        modal('<div style="grid-column:1/-1;text-align:center"><p style="margin:0;font-weight:900;color:#c28a00">🎉 相棒が出世した！</p><h3 style="margin:6px 0">出世ボーナス 🪙 +' + n + '</h3><p>大老まで育てると、★3以上確定の宝箱がもらえるよ。</p><button type="button" class="it-btn" data-close>OK</button></div>');
+      })(0);
+      return;
+    }
     loadData(function () {
       var s = load(), min = window.__itForce || 3, cs = DATA.cards.filter(function (c) { return c.rarity >= min && c.rarity < 5; });
       var p = cs.filter(function (c) { return !s.own[c.id]; }); if (!p.length) p = cs;
@@ -463,27 +482,46 @@ window.ITEMS = (function () {
       }
       (function wait(n) {
         if (n < 40 && document.querySelector(".bd-over,.it-over")) { setTimeout(function () { wait(n + 1); }, 400); return; }
-        chooseChest(box);
+        chooseChest(box, { t1: "🎉 相棒が大老に出世した！", t2: "どの箱にも ★3（金）以上のカードが入っているよ", how: "大老の宝箱", title: "出世のごほうび！" });
       })(0);
     });
   }
-  function chooseChest(box) {
+  /* ふしぎな宝箱：骨董屋で買う。開いているたなのカードから、レア度の重み（★1 50／★2 30／★3 15／★4 5）で。被りはコインにもどる */
+  var BOX_PRICE = 200;
+  function buyBox() {
+    loadData(function () {
+      var s = load();
+      var p = DATA.cards.filter(function (c) { return c.rarity < 5 && s.shop[c.era]; });
+      if (!p.length || s.coins < BOX_PRICE) return;
+      s.coins -= BOX_PRICE; save(s); refresh();
+      var box = [];
+      for (var j = 0; j < 3; j++) {
+        var tot = 0; p.forEach(function (c) { tot += rar(c).dropWeight; });
+        var r = Math.random() * tot, k = p.length - 1;
+        for (var i = 0; i < p.length; i++) { r -= rar(p[i]).dropWeight; if (r < 0) { k = i; break; } }
+        box.push(p[k]);
+      }
+      chooseChest(box, { t1: "🎁 ふしぎな宝箱", t2: "★1〜★4、なにが出るかな？", how: "ふしぎな宝箱", memo: "🪙" + BOX_PRICE + " つかった", title: "ふしぎな宝箱から出た！" });
+    });
+  }
+  function chooseChest(box, o2) {
+    o2 = o2 || {};
     addCss();
     var o = document.createElement("div"); o.className = "it-over";
     o.innerHTML = '<div class="it-chest" role="dialog" aria-modal="true" aria-label="ごほうびの宝箱">' +
-      '<p class="t1">🎉 相棒が出世した！</p><h3>ごほうびの宝箱を ひとつ えらんでね</h3><p class="t2">どの箱にも ★3（金）以上のカードが入っているよ</p>' +
+      '<p class="t1">' + esc(o2.t1 || "") + '</p><h3>宝箱を ひとつ えらんでね</h3><p class="t2">' + esc(o2.t2 || "") + '</p>' +
       '<div class="row">' + box.map(function (c, i) { return '<button type="button" class="ch" data-i="' + i + '" style="animation-delay:' + (i * 0.25) + 's" aria-label="' + (i + 1) + 'ばんめの宝箱"><span class="spr" style="background-image:url(' + BASE + 'img/fx/chest.webp)"></span></button>'; }).join("") + '</div></div>';
     document.body.appendChild(o);
     var done = false;
     o.addEventListener("click", function (e) {
       var b = e.target.closest(".ch"); if (!b || done) return; done = true;
       var c = box[+b.dataset.i];
-      o.querySelector(".it-chest").classList.add("picked"); b.classList.add("pick", c.rarity === 4 ? "g4" : "g3");
-      o.querySelector("h3").textContent = c.rarity === 4 ? "🌈 虹色にかがやいた！" : "✨ 金色にかがやいた！";
+      o.querySelector(".it-chest").classList.add("picked"); b.classList.add("pick", "g" + c.rarity);
+      o.querySelector("h3").textContent = ["", "🌿 木の箱だった", "🥈 銀色に光った！", "✨ 金色にかがやいた！", "🌈 虹色にかがやいた！"][c.rarity];
       o.querySelector(".t2").textContent = "";
       setTimeout(function () {
         o.remove();
-        reveal(grant(c.id, "相棒の出世ガチャ"), c.rarity === 4 ? "🌈 出世のごほうび！ ★4 虹のカード！" : "✨ 出世のごほうび！ ★3 金のカード！", checkSecret);
+        reveal(grant(c.id, o2.how || "宝箱", o2.memo), (["", "", "", "✨ ", "🌈 "][c.rarity]) + (o2.title || "宝箱から出た！") + " ★" + c.rarity, checkSecret);
       }, 3000);
     });
   }
@@ -509,19 +547,20 @@ window.ITEMS = (function () {
     if ((b = e.target.closest(".it-f [data-own]"))) { fOwn = fOwn ? "" : "1"; draw(); return; }
     if ((b = e.target.closest(".it-f [data-x]"))) { var g = b.parentNode.dataset.f; if (g === "era") fEra = b.dataset.x; else if (g === "sort") fSort = b.dataset.x; else fField = b.dataset.x; draw(); return; }
     if ((b = e.target.closest("[data-id]"))) { detail(b.dataset.id); return; }
+    if ((b = e.target.closest("[data-boxbuy]"))) { if (!b.disabled) buyBox(); return; }
     if ((b = e.target.closest("[data-buy]"))) { if (b.getAttribute("aria-disabled") === "true") detail(b.dataset.buy); else confirmBuy(b.dataset.buy); return; }
     if ((b = e.target.closest("[data-t]"))) {
       var t = b.dataset.t;
       if (t === "c100") addCoins(100);
       else if (t === "c1000") addCoins(1000);
-      else if (t === "gacha") bonus();
+      else if (t === "gacha") bonus(4);
+      else if (t === "promo") bonus(2);
       else if (t === "all") { var s2 = load(); DATA.cards.forEach(function (c) { if (c.rarity < 5) s2.own[c.id] = s2.own[c.id] || 1; }); save(s2); draw(); checkSecret(); }
       else if (t === "open") { var s = load(); DATA.eras.forEach(function (x) { s.shop[x] = 1; }); save(s); draw(); }
       else if (t === "reset") { try { localStorage.removeItem(key()); } catch (x) { } draw(); }
-      else if (t === "box") reveal(drawBox(fEra || DATA.eras[Math.floor(Math.random() * DATA.eras.length)], fField || "総合"), "🎁 宝箱から出た！");
     }
   });
 
   return { mount: mount, refresh: refresh, addCoins: addCoins, grant: grant, unlockEra: unlockEra, drawBox: drawBox,
-    state: load, ready: loadData, onAnswer: onAnswer, onClear: onClear, bonus: bonus };
+    state: load, ready: loadData, onAnswer: onAnswer, onClear: onClear, bonus: bonus, buyBox: buyBox };
 })();
