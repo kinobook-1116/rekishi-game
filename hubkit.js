@@ -36,6 +36,7 @@ window.HUBKIT = (function () {
   }
 
   /* ---------- 復習の記録 ---------- */
+  var COOL = 60 * 60 * 1000;
   function revKey() { return "hub-review:" + player(); }
   function loadRev() { return jget(revKey(), {}); }
   function saveRev(o) {
@@ -74,7 +75,12 @@ window.HUBKIT = (function () {
     if (!r || r.ev !== "回答" || (r.ok !== "○" && r.ok !== "×") || !player()) return;
     var o = loadRev(), k = key(r), x = o[k] || { g: r.game, t: r.title, sec: r.sec, q: r.q, step: r.step || "", n: 0, miss: 0, fn: 0, fmiss: 0 };
     x.c = r.correct; x.t = r.title; x.n++; if (r.ok === "×") x.miss++;
-    if (r.tryNo === 1) { x.fn++; if (r.ok === "×") x.fmiss++; x.lastFirst = r.ok; }
+    if (r.tryNo === 1) {
+      x.fn++; if (r.ok === "×") x.fmiss++;
+      /* 2回続けて1回目でまちがえたら、1時間は復習で選べない（ひと休み） */
+      if (r.ok === "×" && x.lastFirst === "×") x.cool = Date.now(); else if (r.ok === "○") delete x.cool;
+      x.lastFirst = r.ok;
+    }
     x.at = Date.now();
     o[k] = x; saveRev(o);
     var tm = termOf(r);
@@ -103,6 +109,8 @@ window.HUBKIT = (function () {
       });
     } catch (e) {}
     wrong.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+    var now = Date.now();
+    [wrong, hard].forEach(function (l) { l.forEach(function (x) { x.rest = x.cool && now - x.cool < COOL ? Math.ceil((COOL - (now - x.cool)) / 60000) : 0; }); });
     hard.sort(function (a, b) { return (b.fmiss - a.fmiss) || (b.miss - a.miss); });
     return { wrong: wrong, hard: hard, all: o };
   }

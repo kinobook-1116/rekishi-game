@@ -112,6 +112,7 @@ h2{font-size:22px;margin:4px 0 8px;font-weight:800}
 .chip{font:800 15px/1 inherit;font-family:inherit;min-height:44px;padding:10px 14px;border-radius:99px;border:2px solid var(--line,#e6d9bf);background:transparent;color:inherit;cursor:pointer}
 .chip.on{background:#1d3557;color:#fff;border-color:#1d3557}
 .btn[disabled]{opacity:.5}
+.rest{margin-top:18px;text-align:left;border-top:1px dashed #ccc;padding-top:12px}.rest-h{font-weight:800;color:#888;margin-bottom:6px}.rest-h .small{display:block;font-weight:600}.rest-i{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;margin:4px 0;border-radius:10px;background:#eee;color:#999;font-size:14px;cursor:not-allowed;filter:grayscale(1)}.rest-i b{white-space:nowrap;font-size:12px}
 </style>
 </head>
 <body><a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none;letter-spacing:.02em">← 歴史ゲーム館にもどる</a><script>/* ===== 歴史ゲーム館：記録係（Apps Script版） ===== */
@@ -181,7 +182,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612072153"></script><script src="hubkit.js?v=202612072153"></script><script src="items.js?v=202612072153"></script><script src="cats.js?v=202612072153"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612072200"></script><script src="hubkit.js?v=202612072200"></script><script src="items.js?v=202612072200"></script><script src="cats.js?v=202612072200"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -357,7 +358,7 @@ function wordTitle(){
 }
 function startWord(){ APP.stages=buildWord(WORD).stages; if(APP.stages.length) startRun(APP.stages.map((s,i)=>i)); }
 function buildReview(which){
-  const L=HUBKIT.lists(), list=which==="hard"?L.hard:L.wrong, want=new Set(list.map(x=>x.key));
+  const L=HUBKIT.lists(), list=(which==="hard"?L.hard:L.wrong).filter(x=>!x.rest), want=new Set(list.map(x=>x.key));
   const out=[]; let found=0;
   POOL.forEach(P=>{
     const hit=unitsOf(P).filter(u=>u.keys.some(k=>want.has(k)));
@@ -407,11 +408,17 @@ function reviewTitle(){
   app.innerHTML=`<div class="card center">
     <div class="big">🔁</div>
     <h1>まちがえた問題の復習</h1>
-    <p class="lead">前にまちがえた問題だけを集めたよ。1時間以上たってから正解すると、相棒に「思い出せたね！」ボーナス。</p>
+    <p class="lead">前にまちがえた問題だけを集めたよ。すぐやり直してOK。<br>きのうより前にまちがえた問題に正解すると「思い出せた！」で 🪙+10 のおまけ。<br>2回続けてまちがえた問題は、1時間ひと休みしてからね。</p>
     <div class="chips"><button type="button" class="chip ${RV==="wrong"?"on":""}" onclick="RV='wrong';goTitle()">まちがえた問題（${L.wrong.length}）</button><button type="button" class="chip ${RV==="hard"?"on":""}" onclick="RV='hard';goTitle()">まちがえやすい問題（${L.hard.length}）</button></div>
-    ${R.stages.length?`<button class="btn main" onclick="startReview()">${R.found}問を復習する</button>`:`<p style="margin-top:16px">${R.total?"ここで復習できる問題はないよ。":"まだないよ。ゲームで遊ぶと、まちがえた問題がここにたまるよ。"}</p>`}
+    ${R.stages.length?`<button class="btn main" onclick="startReview()">${R.found}問を復習する</button>`:`<p style="margin-top:16px">${R.total?"ここで復習できる問題はないよ。":L[RV].some(x=>x.rest)?"いまは全部ひと休み中。ほかのゲームで遊んでから、また来てね。":"まだないよ。ゲームで遊ぶと、まちがえた問題がここにたまるよ。"}</p>`}
     ${left>0?`<p class="small" style="margin-top:12px">ほかに${left}問あるよ（物語のゲームや年表クイズの問題、直す前の問題など）。それはもとのゲームでやり直そう。</p>`:""}
+    ${restList()}
   </div>`;
+}
+function restList(){
+  const L=HUBKIT.lists(), r=(RV==="hard"?L.hard:L.wrong).filter(x=>x.rest);
+  if(!r.length) return "";
+  return `<div class="rest"><div class="rest-h">⏳ ひと休み中（${r.length}問）<span class="small">2回続けてまちがえた問題。時間がたつと、また選べるよ</span></div>${r.slice(0,12).map(x=>`<div class="rest-i" aria-disabled="true"><span>${String(x.q||"").replace(/</g,"&lt;").slice(0,60)}</span><b>あと${x.rest}分</b></div>`).join("")}${r.length>12?`<div class="small">ほか${r.length-12}問</div>`:""}</div>`;
 }
 function startReview(){
   APP.stages=buildReview(RV).stages;
@@ -841,6 +848,6 @@ function tDone(st,q,head){
 goTitle();
 (function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":"総合テスト"}); return L(o); }; })();
 </script>
-<script src="glossary.js?v=202612072153"></script><script src="kinds.js?v=202612072153"></script><script src="tf.js?v=202612072153"></script>
+<script src="glossary.js?v=202612072200"></script><script src="kinds.js?v=202612072200"></script><script src="tf.js?v=202612072200"></script>
 </body>
 </html>

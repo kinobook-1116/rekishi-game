@@ -11,7 +11,7 @@ window.ITEMS = (function () {
     if (DATA) { cb(); return; }
     waiting.push(cb);
     if (waiting.length > 1) return;
-    fetch(BASE + "data/cards.json?v=202612070347").then(function (r) { return r.json(); }).then(function (d) {
+    fetch(BASE + "data/cards.json?v=202612072215").then(function (r) { return r.json(); }).then(function (d) {
       /* 絵がまだないカードは、図鑑・骨董屋・宝箱のどこにも出さない（d.all に全100枚を残す） */
       d.all = d.cards;
       d.cards = d.all.filter(function (c) { return !!c.img; });
@@ -252,7 +252,7 @@ window.ITEMS = (function () {
   }
   function zukan(s) {
     var cs = DATA.cards, own = cs.filter(function (c) { return s.own[c.id]; }).length;
-    var h = '<p class="it-note">クイズで1回目に正解すると 🪙+10。まちがえた問題を、時間をおいて1回目で正解すると「思い出せた！」で 🪙+10 のおまけ。相棒が出世してもコインがもらえるよ。カードは骨董屋で買おう。' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
+    var h = '<p class="it-note">クイズで1回目に正解すると 🪙+10。きのうより前にまちがえた問題を1回目で正解すると「思い出せた！」で 🪙+10 のおまけ。相棒が出世してもコインがもらえるよ。カードは骨董屋で買おう。' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
     h += '<div class="it-f" data-f="era"><button type="button" data-x="" class="' + (fEra ? "" : "on") + '">ぜんぶ</button>' + DATA.eras.filter(function (e) { return cs.some(function (c) { return c.era === e; }); }).map(function (e) {
       var a = cs.filter(function (c) { return c.era === e; }), n = a.filter(function (c) { return s.own[c.id]; }).length;
       return '<button type="button" data-x="' + esc(e) + '" class="' + (fEra === e ? "on" : "") + '">' + esc(e) + '<small>' + n + '/' + a.length + '</small></button>';
@@ -286,7 +286,7 @@ window.ITEMS = (function () {
   function shop(s) {
     var h = '<p class="it-note">クイズでためたコインで、まだもっていないカードを買えるよ。時代のステージをクリアすると、その時代のたなが開くよ。</p>';
     var nOpen = DATA.cards.filter(function (c) { return c.rarity < 5 && s.shop[c.era]; }).length;
-    h += '<div class="it-shelf it-mys"><h3>🎁 ふしぎな宝箱</h3><p class="lock">開いているたなのカードから1枚。★1〜★4のどれが出るかはお楽しみ。もう持っているカードが出たら、コインにもどるよ。</p>' +
+    h += '<div class="it-shelf it-mys"><h3>🎁 ふしぎな宝箱</h3><p class="lock">開いているたなのカードから1枚。★1〜★4のどれが出るかはお楽しみ。もう持っているカードが出たら、骨董屋の値段の半分がコインでもどるよ。</p>' +
       (nOpen ? '<button type="button" class="it-btn" data-boxbuy="1"' + (s.coins >= BOX_PRICE ? "" : " disabled") + '>🎁 ' + BOX_PRICE + ' コインで買う</button>' + (s.coins >= BOX_PRICE ? "" : '<span class="lock" style="margin-left:6px">あと ' + (BOX_PRICE - s.coins) + ' コイン</span>')
         : '<p class="lock">まだ開いているたながないよ。ステージをクリアしよう。</p>') + '</div>';
     DATA.eras.forEach(function (e) {
@@ -407,7 +407,8 @@ window.ITEMS = (function () {
     setTimeout(function () { e.remove(); }, 1300);
   }
   /* 1回目で正解：コイン（同じ問題は1日1回まで。相棒の経験値と同じ考え方） */
-  var RECALL = 10, RECALL_WAIT = 60 * 60 * 1000;
+  var RECALL = 10;
+  function dayStart() { var d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
   function onAnswer(r) {
     if (!player() || !r || r.ev !== "回答" || r.tryNo !== 1) return;
     var s = load(), d = today(), now = Date.now();
@@ -419,8 +420,11 @@ window.ITEMS = (function () {
     if (!s.day || s.day.date !== d) s.day = { date: d, keys: {} };
     var got = 0, msg = "";
     if (!s.day.keys[k]) { s.day.keys[k] = 1; got += COIN; }
-    /* 思い出せたボーナス：まちがえてから1時間以上たって1回目で正解。1問につき1回だけ（わざとまちがえても得をしないように） */
-    if (s.miss[k] && now - s.miss[k] >= RECALL_WAIT && !s.recall[k]) { s.recall[k] = 1; delete s.miss[k]; got += RECALL; msg = " 思い出せた！"; }
+    /* 思い出せたボーナス：きのうより前にまちがえた問題を1回目で正解。1問につき1回だけ（わざとまちがえても得をしないように） */
+    var rv = null; try { rv = (JSON.parse(localStorage.getItem("hub-review:" + player()) || "{}") || {})[k]; } catch (x) { }
+    var old = (s.miss[k] && s.miss[k] < dayStart()) || (rv && rv.lastFirst === "×" && (rv.at || 0) < dayStart());
+    if (old && !s.recall[k]) { s.recall[k] = 1; got += RECALL; msg = " 思い出せた！"; }
+    delete s.miss[k];
     if (!got) { save(s); return; }
     s.coins += got; save(s);
     toast("🪙 +" + got + msg); refresh();
