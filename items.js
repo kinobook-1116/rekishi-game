@@ -1,7 +1,7 @@
 /* ===== 歴史ゲーム館：アイテム（図鑑と骨董屋） =====
    - カードの正本は data/cards.json（100枚）。画像がまだないカードは枠と名前だけの仮カードで表示
    - 保存はこの端末の localStorage（プレイヤーごと）
-     hub-items:<名前> … {coins, own:{id:枚数}, at:{id:手に入れた時刻}, shop:{時代:1}}
+     hub-items:<名前> … {coins, own:{id:枚数}, at:{id:手に入れた時刻}, shop:{時代:1}, sets:{セットid:ボーナスをわたした時刻}}
    - 骨董屋のたなは時代ごと。その時代のクイズをクリアすると開く（つなぎこみは宝箱と一緒にあとで）
    - ITEMS.drawBox(時代, 分野) が宝箱の抽選。まだどのゲームからも呼んでいない */
 window.ITEMS = (function () {
@@ -42,9 +42,43 @@ window.ITEMS = (function () {
     var dup = !!s.own[id], coins = 0;
     s.own[id] = (s.own[id] || 0) + 1;
     if (dup) { coins = rar(c).duplicateCoins || 0; s.coins += coins; } else s.at[id] = Date.now();
+    var done = dup ? [] : setsDone(s);
     save(s); refresh();
     if (how) logGet(c, how, (memo ? memo + " " : "") + (dup ? "（もう持っていたので 🪙+" + coins + "）" : ""));
-    return { card: c, dup: dup, coins: coins };
+    logSets(done);
+    return { card: c, dup: dup, coins: coins, sets: done };
+  }
+  /* セットがそろったら rewardCoins をわたす。s.sets に {セットid: 時刻} で1回だけ（s は呼んだ側で save する） */
+  function setsDone(s) {
+    s.sets = s.sets || {};
+    var got = [];
+    (DATA && DATA.sets || []).forEach(function (st) {
+      if (s.sets[st.id] || !st.cards.every(function (id) { return s.own[id]; })) return;
+      s.sets[st.id] = Date.now(); s.coins += st.rewardCoins || 0; got.push(st);
+    });
+    return got;
+  }
+  function setsHtml(list) {
+    return list.map(function (st) { return '<p style="font-weight:900;color:#c28a00">🎴 セット「' + esc(st.name) + '」がそろった！ 🪙+' + st.rewardCoins + '</p>'; }).join("");
+  }
+  function logSets(list) {
+    if (opts.preview || !player() || !list.length) return;
+    var l = q8();
+    list.forEach(function (st) {
+      SEQ++;
+      l.push({ id: SID + "-it" + SEQ, ts: new Date().toISOString(), sid: SID, player: player(), game: "items", title: "アイテム", ev: "セットボーナス",
+        sec: "セットがそろった", q: st.name, step: "", tryNo: "", ans: "🪙+" + st.rewardCoins, ok: "", correct: "", kind: "", note: "", mode: "" });
+    });
+    q8save(l); if (!sendT) sendT = setTimeout(flushGet, 800);
+  }
+  /* 前からそろっていたのに、まだボーナスをもらっていないセット（2026-12-09 より前にそろえた分）をまとめてわたす */
+  function claimSets() {
+    if (!DATA || !player()) return;
+    var s = load(), done = setsDone(s);
+    if (!done.length) return;
+    save(s); logSets(done); refresh();
+    var sum = done.reduce(function (a, st) { return a + (st.rewardCoins || 0); }, 0);
+    modal('<div style="grid-column:1/-1"><h3>🎉 セットボーナス！</h3>' + setsHtml(done) + '<p>あわせて 🪙' + sum + ' コインもらったよ（いま ' + s.coins + '）</p><button type="button" class="it-btn" data-close>OK</button></div>');
   }
   /* 手に入れたカードを記録用スプレッドシート（ログ）へ。できごと「アイテム入手」。ためしページでは送らない */
   var EXEC = "https://script.google.com/macros/s/AKfycbyks_E5wRd5zxkS967ygYV9CU4fRIAf-Byg20015pfdCqbZtVbaC4eMUg7vy1ENN0HW/exec";
@@ -237,7 +271,7 @@ window.ITEMS = (function () {
   var root = null, view = "zukan", fEra = "", fField = "", fSort = "id", fOwn = "", fAll = false;
   function mount(el, o) {
     root = el; opts = o || {}; addCss();
-    loadData(draw);
+    loadData(function () { draw(); claimSets(); });
   }
   function refresh() { if (root && DATA) draw(); }
   function draw() {
@@ -379,7 +413,7 @@ window.ITEMS = (function () {
     if (!r) { if (after) after(); return; }
     var c = r.card;
     var m = modal(face(c, true) + '<div><p style="margin:0;font-weight:900;color:#c28a00">' + esc(title || "カードを手に入れた！") + '</p><h3>' + esc(c.name) + '</h3><div class="rs">' + stars(c) + '</div>' +
-      (r.dup ? '<p>もう持っているカードだったので、🪙' + r.coins + ' コインに変わったよ。</p>' : '<p>図鑑に入ったよ！</p>') + (extra || "") +
+      (r.dup ? '<p>もう持っているカードだったので、🪙' + r.coins + ' コインに変わったよ。</p>' : '<p>図鑑に入ったよ！</p>') + setsHtml(r.sets || []) + (extra || "") +
       '<button type="button" class="it-btn" data-close>OK</button></div>', "it-get");
     if (after) { var obs = new MutationObserver(function () { if (!m.el.isConnected) { obs.disconnect(); after(); } }); obs.observe(document.body, { childList: true }); }
   }
@@ -562,7 +596,7 @@ window.ITEMS = (function () {
       else if (t === "c1000") addCoins(1000);
       else if (t === "gacha") bonus(4);
       else if (t === "promo") bonus(2);
-      else if (t === "all") { var s2 = load(); DATA.cards.forEach(function (c) { if (c.rarity < 5) s2.own[c.id] = s2.own[c.id] || 1; }); save(s2); draw(); checkSecret(); }
+      else if (t === "all") { var s2 = load(); DATA.cards.forEach(function (c) { if (c.rarity < 5) s2.own[c.id] = s2.own[c.id] || 1; }); save(s2); draw(); claimSets(); checkSecret(); }
       else if (t === "open") { var s = load(); DATA.eras.forEach(function (x) { s.shop[x] = 1; }); save(s); draw(); }
       else if (t === "reset") { try { localStorage.removeItem(key()); } catch (x) { } draw(); }
     }
