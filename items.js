@@ -11,7 +11,7 @@ window.ITEMS = (function () {
     if (DATA) { cb(); return; }
     waiting.push(cb);
     if (waiting.length > 1) return;
-    fetch(BASE + "data/cards.json?v=202612072215").then(function (r) { return r.json(); }).then(function (d) {
+    fetch(BASE + "data/cards.json?v=202612092130").then(function (r) { return r.json(); }).then(function (d) {
       /* 絵がまだないカードは、図鑑・骨董屋・宝箱のどこにも出さない（d.all に全100枚を残す） */
       d.all = d.cards;
       d.cards = d.all.filter(function (c) { return !!c.img; });
@@ -52,9 +52,14 @@ window.ITEMS = (function () {
   function setsDone(s) {
     s.sets = s.sets || {};
     var got = [];
+    s.setPay = s.setPay || {};
     (DATA && DATA.sets || []).forEach(function (st) {
-      if (s.sets[st.id] || !st.cards.every(function (id) { return s.own[id]; })) return;
-      s.sets[st.id] = Date.now(); s.coins += st.rewardCoins || 0; got.push(st);
+      if (!st.cards.every(function (id) { return s.own[id]; })) return;
+      /* もらった額を s.setPay に。セットの額が上がったら差の分だけたす（2026-12-09 に一律300から枚数×100へ） */
+      var paid = s.sets[st.id] ? (s.setPay[st.id] || 300) : 0, add = (st.rewardCoins || 0) - paid;
+      if (add <= 0) return;
+      s.sets[st.id] = s.sets[st.id] || Date.now(); s.setPay[st.id] = st.rewardCoins; s.coins += add;
+      got.push({ id: st.id, name: st.name, rewardCoins: add });
     });
     return got;
   }
