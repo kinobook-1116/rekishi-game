@@ -11,7 +11,7 @@ window.ITEMS = (function () {
     if (DATA) { cb(); return; }
     waiting.push(cb);
     if (waiting.length > 1) return;
-    fetch(BASE + "data/cards.json?v=202612092300").then(function (r) { return r.json(); }).then(function (d) {
+    fetch(BASE + "data/cards.json?v=202612092340").then(function (r) { return r.json(); }).then(function (d) {
       /* 絵がまだないカードは、図鑑・骨董屋・宝箱のどこにも出さない（d.all に全100枚を残す） */
       d.all = d.cards;
       d.cards = d.all.filter(function (c) { return !!c.img; });
@@ -57,7 +57,7 @@ window.ITEMS = (function () {
     s.setPay = s.setPay || {};
     (DATA && DATA.sets || []).forEach(function (st) {
       if (!st.cards.every(function (id) { return s.own[id]; })) return;
-      /* もらった額を s.setPay に。セットの額が上がったら差の分だけたす（2026-12-09 に一律300から枚数×100へ） */
+      /* もらった額を s.setPay に。セットの額が上がったら差の分だけたす（2026-12-09 に一律300 → 枚数×100 → 枚数×200−100） */
       var paid = s.sets[st.id] ? (s.setPay[st.id] || 300) : 0, add = (st.rewardCoins || 0) - paid;
       if (add <= 0) return;
       s.sets[st.id] = s.sets[st.id] || Date.now(); s.setPay[st.id] = st.rewardCoins; s.coins += add;
