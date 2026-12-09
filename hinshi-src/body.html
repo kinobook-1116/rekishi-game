@@ -1,0 +1,26 @@
+<div id="app">
+ <section id="vMap">
+  <h1 class="ttl"><small>国語・知識</small>🗝️ 品詞クエスト</h1>
+  <p class="lead">クエストを全問正解でクリアすると、つぎのクエストの鍵が開くよ。</p>
+  <button type="button" class="ghost" id="btnTable">📋 品詞分類表を見る</button>
+  <div id="table" hidden></div>
+  <ol id="quests" class="quests"></ol>
+ </section>
+
+ <section id="vPlay" hidden>
+  <div class="top"><span id="qNo"></span><span id="qLife"></span></div>
+  <div class="prog"><i id="qBar"></i></div>
+  <p class="sent" id="qSent"></p>
+  <p class="word">この単語は？　<b id="qWord"></b></p>
+  <div class="path" id="qPath" aria-label="ここまでの分類"></div>
+  <h2 class="ask" id="qAsk"></h2>
+  <p class="hint" id="qHint"></p>
+  <div class="choices" id="qChoices"></div>
+  <div class="fb" id="qFb" hidden></div>
+  <button type="button" class="next" id="qNext" hidden>つぎへ ▶</button>
+ </section>
+
+ <section id="vResult" hidden>
+  <div id="rBody"></div>
+ </section>
+</div>
