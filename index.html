@@ -273,7 +273,7 @@ const SUBJ=[
  {id:"rika",name:"理科",icon:"🔬",groups:[
   {name:"物理",units:[{name:"運動と力"},{name:"電気"},{name:"光と音"}]},
   {name:"化学",units:[{name:"熱と燃焼"},{name:"気体と水溶液"}]},
-  {name:"生物",units:[{name:"植物"},{name:"動物"},{name:"ヒトのからだ"}]},
+  {name:"生物",units:[{name:"植物"},{name:"動物"},{id:"hito",name:"ヒトのからだ",on:1}]},
   {name:"地学",units:[{name:"天体"},{name:"気象"},{name:"大地の変化"}]}]}
 ];
 let SS={subj:"shakai",unit:{shakai:"rekishi",kokugo:"hinshi"}};
@@ -290,6 +290,7 @@ function drawSubj(){
  document.getElementById("paneRekishi").hidden=cur!=="rekishi";
  const po=document.getElementById("paneOther");
  if(cur==="hinshi") po.innerHTML=hinshiCards();
+ else if(cur==="hito") po.innerHTML=hitoCards();
  else if(!cur) po.innerHTML='<p class="hint0">この教科は、いま問題をじゅんびしているところだよ。</p>';
  else po.innerHTML="";
  try{localStorage.setItem("hub-subj",JSON.stringify(SS))}catch(e){}
@@ -304,6 +305,18 @@ function hinshiCards(){
   <h3>品詞クエスト</h3>
   <p>単語を「自立語？付属語？」「活用は？」と分類表のとおりに分けて、何詞かを当てよう。全問正解で次のクエストへ。</p>
   <div class="bar"><i style="width:${pct}%"></i></div><p class="stg">クリアしたクエスト ${cl}</p>
+  <span class="go">クエストへ ▶</span></a></div></section>`;
+}
+function hitoCards(){
+ let who="",cl=0; try{who=localStorage.getItem("hub-player")||""; cl=(JSON.parse(localStorage.getItem("rika-hito:"+who)||"{}").cleared||[]).length;}catch(e){}
+ const n=7, pct=Math.round(Math.min(cl,n)/n*100);
+ return `<h2 class="sh">🫀 ヒトのからだ <small>クリアすると、つぎのクエストの鍵が開くよ</small></h2>
+ <section class="era" style="--c:#2e8b57"><div class="grid" style="border-left:0;margin-left:0;padding-left:0">
+ <a class="card big qcard" href="rika-hito.html" data-f="rika-hito">
+  <div class="tags"><span class="tag">クエスト</span><span class="tag">理科・生物</span>${played["rika-hito"]?'<span class="tag done">あそんだ</span>':'<span class="tag new">NEW</span>'}</div>
+  <h3>呼吸・血液の循環クエスト</h3>
+  <p>心臓・肺・血液の循環・排出器官・いろいろな動物を、図・4択・正誤問題で。全問正解で次のクエストへ。</p>
+  <div class="bar"><i style="width:${pct}%"></i></div><p class="stg">クリアしたクエスト ${cl}／${n}</p>
   <span class="go">クエストへ ▶</span></a></div></section>`;
 }
 document.getElementById("subjT").addEventListener("click",ev=>{const b=ev.target.closest("[data-subj]"); if(!b) return; SS.subj=b.dataset.subj; drawSubj();});

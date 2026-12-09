@@ -1,0 +1,23 @@
+<div id="app">
+ <section id="vMap">
+  <h1 class="ttl"><small>理科・生物・ヒトのからだ</small>🫀 呼吸・血液の循環クエスト</h1>
+  <p class="lead">クエストを全問正解でクリアすると、つぎのクエストの鍵が開くよ。</p>
+  <ol id="quests" class="quests"></ol>
+ </section>
+
+ <section id="vPlay" hidden>
+  <div class="top"><span id="qNo"></span><span id="qLife"></span></div>
+  <div class="prog"><i id="qBar"></i></div>
+  <div class="fig" id="qFig" hidden></div>
+  <h2 class="ask" id="qAsk"></h2>
+  <p class="hint" id="qHint"></p>
+  <div class="choices" id="qChoices"></div>
+  <button type="button" class="go decide" id="qDecide" hidden>これで決定</button>
+  <div class="fb" id="qFb" hidden></div>
+  <button type="button" class="next" id="qNext" hidden>つぎへ ▶</button>
+ </section>
+
+ <section id="vResult" hidden>
+  <div id="rBody"></div>
+ </section>
+</div>

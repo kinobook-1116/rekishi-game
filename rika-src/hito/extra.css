@@ -1,0 +1,16 @@
+/* ===== 理科クエストで足したもの ===== */
+.fig{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px;margin:0 0 12px;text-align:center}
+.fig svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.fig .lb.hl circle{fill:#ffe08a;stroke:var(--shu);stroke-width:3.5}
+.fig .lb.hl line{stroke:var(--shu);stroke-width:3}
+.ask{font-size:21px;line-height:1.6}
+.ask .lbl{display:inline-grid;place-items:center;width:1.6em;height:1.6em;margin:0 2px;border-radius:50%;background:#ffe08a;border:2px solid var(--shu);font-size:.9em}
+.choices.c1{grid-template-columns:1fr}
+.choices.tf{grid-template-columns:1fr}
+.choices.tf button{text-align:left;font-weight:700;font-size:17px;display:flex;align-items:center;gap:12px;min-height:58px}
+.choices.tf .ck{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);background:#fff}
+.choices.tf button.sel{border-color:var(--ai);background:#e8eef5}
+.choices.tf button.sel .ck{background:var(--ai);border-color:var(--ai)}
+.choices.tf button.sel .ck::after{content:"✓";color:#fff;display:block;text-align:center;font-weight:900;line-height:22px}
+.decide{display:block;margin:14px auto 0}
+.decide:disabled{opacity:.45;box-shadow:none}
