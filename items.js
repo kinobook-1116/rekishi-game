@@ -36,7 +36,7 @@ window.ITEMS = (function () {
   var opts = {};
 
   /* ---------- 入手・コイン ---------- */
-  function addCoins(n) { var s = load(); s.coins = Math.max(0, s.coins + n); save(s); refresh(); return s.coins; }
+  function addCoins(n, kind, detail) { var s = load(), b = s.coins; s.coins = Math.max(0, s.coins + n); save(s); coinLog(kind || "ためし", detail, s.coins - b, s.coins); refresh(); return s.coins; }
   function grant(id, how, memo) {
     var s = load(), c = byId(id); if (!c) return null;
     var dup = !!s.own[id], coins = 0;
@@ -46,6 +46,8 @@ window.ITEMS = (function () {
     save(s); refresh();
     if (how) logGet(c, how, (memo ? memo + " " : "") + (dup ? "（もう持っていたので 🪙+" + coins + "）" : ""));
     logSets(done);
+    if (dup) coinLog("被り（コインに変わった）", c.name, coins, s.coins - done.reduce(function (a, st) { return a + st.rewardCoins; }, 0));
+    done.forEach(function (st, i) { coinLog("セットボーナス", st.name, st.rewardCoins, s.coins - done.slice(i + 1).reduce(function (a, x) { return a + x.rewardCoins; }, 0)); });
     return { card: c, dup: dup, coins: coins, sets: done };
   }
   /* セットがそろったら rewardCoins をわたす。s.sets に {セットid: 時刻} で1回だけ（s は呼んだ側で save する） */
@@ -81,7 +83,9 @@ window.ITEMS = (function () {
     if (!DATA || !player()) return;
     var s = load(), done = setsDone(s);
     if (!done.length) return;
-    save(s); logSets(done); refresh();
+    save(s); logSets(done);
+    done.forEach(function (st, i) { coinLog("セットボーナス", st.name, st.rewardCoins, s.coins - done.slice(i + 1).reduce(function (a, x) { return a + x.rewardCoins; }, 0), "前にそろえた分"); });
+    refresh();
     var sum = done.reduce(function (a, st) { return a + (st.rewardCoins || 0); }, 0);
     modal('<div style="grid-column:1/-1"><h3>🎉 セットボーナス！</h3>' + setsHtml(done) + '<p>あわせて 🪙' + sum + ' コインもらったよ（いま ' + s.coins + '）</p><button type="button" class="it-btn" data-close>OK</button></div>');
   }
@@ -98,6 +102,40 @@ window.ITEMS = (function () {
       kind: c.mainField || "", note: memo || "", mode: "" });
     q8save(l); if (!sendT) sendT = setTimeout(flushGet, 800);
   }
+  /* コインの出納：増えた・減ったたびに「ログ」へ ev「コイン」の1行。章・ステージ＝種類、問題＝くわしく、選んだ答え＝増減、正解＝そのあとの残高。
+     問題の正解でもらう分は1行ずつだと多いので、ページごとにまとめて送る（ほかの出入りの前・ページを閉じるとき・3分ごと） */
+  var ansAgg = null, ansT = null;
+  function coinLog(kind, detail, delta, bal, memo) {
+    if (opts.preview || !player() || !delta) return;
+    if (kind !== "問題に正解") flushAns();
+    startLedger(bal - delta);
+    var l = q8(); SEQ++;
+    l.push({ id: SID + "-it" + SEQ, ts: new Date().toISOString(), sid: SID, player: player(), game: "items", title: "アイテム", ev: "コイン",
+      sec: kind, q: detail || "", step: "", tryNo: "", ans: delta, ok: "", correct: bal, kind: "", note: memo || "", mode: "" });
+    q8save(l); if (!sendT) sendT = setTimeout(flushGet, 800);
+  }
+  function flushAns() {
+    if (ansT) { clearTimeout(ansT); ansT = null; }
+    var a = ansAgg; ansAgg = null;
+    if (!a || !a.sum) return;
+    var memo = [];
+    if (a.recall) memo.push("思い出せた " + a.recall + "問");
+    if (a.tf) memo.push("正誤問題 " + a.tf + "問（2倍）");
+    coinLog("問題に正解", a.n + "問（" + a.games.join("・") + "）", a.sum, a.bal, memo.join("、"));
+  }
+  /* はじめて記録するとき、そのときの残高を1行（これより前の出入りは残っていない） */
+  function startLedger(before) {
+    if (opts.preview || !player()) return;
+    var s = load(); if (s.ledger) return;
+    s.ledger = Date.now(); save(s);
+    if (before === undefined) before = s.coins || 0;
+    var l = q8(); SEQ++;
+    l.push({ id: SID + "-it" + SEQ, ts: new Date().toISOString(), sid: SID, player: player(), game: "items", title: "アイテム", ev: "コイン",
+      sec: "記録を始めたときの残高", q: "", step: "", tryNo: "", ans: before, ok: "", correct: before, kind: "", note: "これより前の出入りは記録なし", mode: "" });
+    q8save(l); if (!sendT) sendT = setTimeout(flushGet, 800);
+  }
+  window.addEventListener("pagehide", flushAns);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flushAns(); });
   function flushGet() {
     sendT = null; if (sending) { sendT = setTimeout(flushGet, 1500); return; }
     var batch = q8().slice(0, 50); if (!batch.length || !window.fetch) return;
@@ -276,7 +314,7 @@ window.ITEMS = (function () {
   var root = null, view = "zukan", fEra = "", fField = "", fSort = "id", fOwn = "", fAll = false;
   function mount(el, o) {
     root = el; opts = o || {}; addCss();
-    loadData(function () { draw(); claimSets(); });
+    loadData(function () { startLedger(); draw(); claimSets(); });
   }
   function refresh() { if (root && DATA) draw(); }
   function draw() {
@@ -411,7 +449,7 @@ window.ITEMS = (function () {
       '<button type="button" class="it-btn" data-ok>買う！</button><button type="button" class="it-btn sub" data-close>やめる</button></div>');
     m.el.querySelector("[data-ok]").onclick = function () {
       var s2 = load(); if (s2.coins < p || s2.own[id]) { m.close(); return; }
-      s2.coins -= p; save(s2); m.close(); reveal(grant(id, "骨董屋で買った", "🪙" + p + " つかった"), "骨董屋で手に入れた！", checkSecret);
+      s2.coins -= p; save(s2); coinLog("骨董屋で買った", c.name, -p, s2.coins); m.close(); reveal(grant(id, "骨董屋で買った", "🪙" + p + " つかった"), "骨董屋で手に入れた！", checkSecret);
     };
   }
   function reveal(r, title, after, extra) {
@@ -468,6 +506,10 @@ window.ITEMS = (function () {
     delete s.miss[k];
     if (!got) { save(s); return; }
     s.coins += got; save(s);
+    ansAgg = ansAgg || { n: 0, sum: 0, recall: 0, tf: 0, games: [] };
+    ansAgg.n++; ansAgg.sum += got; ansAgg.bal = s.coins; if (msg.indexOf("思い出せた") >= 0) ansAgg.recall++; if (mul > 1) ansAgg.tf++;
+    if (ansAgg.games.indexOf(r.title || r.game) < 0) ansAgg.games.push(r.title || r.game);
+    if (!ansT) ansT = setTimeout(flushAns, 180000);
     if (mul > 1) msg += " 正誤問題は2倍！";
     toast("🪙 +" + got + msg); refresh();
   }
@@ -508,7 +550,7 @@ window.ITEMS = (function () {
     if (!player()) return;
     lv = lv || 4;
     if (lv < 4) {
-      var n = PROMO[lv] || 100, s0 = load(); s0.coins += n; save(s0); refresh();
+      var n = PROMO[lv] || 100, s0 = load(); s0.coins += n; save(s0); coinLog("出世ボーナス", ["", "見習い役人", "若年寄", "老中"][lv] || "", n, s0.coins); refresh();
       (function wait(k) {
         if (k < 40 && document.querySelector(".bd-over,.it-over")) { setTimeout(function () { wait(k + 1); }, 400); return; }
         modal('<div style="grid-column:1/-1;text-align:center"><p style="margin:0;font-weight:900;color:#c28a00">🎉 相棒が出世した！</p><h3 style="margin:6px 0">出世ボーナス 🪙 +' + n + '</h3><p>大老まで育てると、★3以上確定の宝箱がもらえるよ。</p><button type="button" class="it-btn" data-close>OK</button></div>');
@@ -539,7 +581,7 @@ window.ITEMS = (function () {
       var s = load();
       var p = DATA.cards.filter(function (c) { return c.rarity < 5 && s.shop[c.era]; });
       if (!p.length || s.coins < BOX_PRICE) return;
-      s.coins -= BOX_PRICE; save(s); refresh();
+      s.coins -= BOX_PRICE; save(s); coinLog("ふしぎな宝箱", "", -BOX_PRICE, s.coins); refresh();
       var box = [];
       for (var j = 0; j < 3; j++) {
         var tot = 0; p.forEach(function (c) { tot += rar(c).dropWeight; });
