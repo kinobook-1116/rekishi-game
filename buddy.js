@@ -7,8 +7,12 @@ window.BUDDY = (function () {
     ["penguin", "ペンギン"], ["polarbear", "シロクマ"], ["blackcat", "くろねこ"], ["chick", "ひよこ"],
     ["momonga", "フクロモモンガ"]];
   var GEN2 = { penguin: 1, polarbear: 1, blackcat: 1, chick: 1 };
-  var RANKS = ["寺子屋の子", "見習い役人", "若年寄", "老中", "大老"];
-  var TH = [0, 10, 30, 70, 150];
+  var RANKS = ["寺子屋の子", "見習い役人", "若年寄", "老中", "大老", "征夷大将軍", "関白", "太政大臣", "天下人"];
+  /* 大老までは倍々、その先は +80・+90・+100・+110（2026-12-09） */
+  var TH = [0, 10, 30, 70, 150, 230, 320, 420, 530];
+  var MAX = RANKS.length - 1;
+  /* 絵があるのは5段階目（大老）まで。6段階目からは絵ができるまで大老の絵＋かんむりの印で仮表示 */
+  var IMGMAX = 4;
   var BASE = (document.currentScript && document.currentScript.src || "").replace(/buddy\.js.*$/, "");
   var hubEl = null;
 
@@ -22,8 +26,9 @@ window.BUDDY = (function () {
   /* 位は経験値だけで決まる（今のしきい値 TH） */
   function plv(p) { delete p.lv; return lvOf(p.xp); }
   function lvOf(xp) { var l = 0; for (var i = 0; i < TH.length; i++) if (xp >= TH[i]) l = i; return l; }
-  function img(a, l) { return BASE + "img/buddy/" + a + "_" + (l + 1) + ".webp"; }
-  function anim(a, l, k) { return BASE + "img/buddy/anim/" + a + "_" + (l + 1) + "_" + k + ".webp"; }
+  function img(a, l) { return BASE + "img/buddy/" + a + "_" + (Math.min(l, IMGMAX) + 1) + ".webp"; }
+  function anim(a, l, k) { return BASE + "img/buddy/anim/" + a + "_" + (Math.min(l, IMGMAX) + 1) + "_" + k + ".webp"; }
+  function tmp(l) { return l > IMGMAX ? '<span class="bd-tmp" title="絵はじゅんび中">👑</span>' : ""; }
   var CLIPS = { pos1: 1600, pos2: 1330, pos3: 1420, neg1: 2580, neg2: 1080 };
   var CLIPS2 = { pos1: 2000, pos2: 1670, pos3: 2330, neg1: 1750, neg2: 1750 };
   /* 動物ごとの再生時間（動画が別のもの） */
@@ -95,7 +100,7 @@ window.BUDDY = (function () {
     if (!p) return;
     if (!floatEl) { floatEl = document.createElement("div"); floatEl.className = "bd-float"; floatEl.setAttribute("aria-hidden", "true"); document.body.appendChild(floatEl); }
     var lv = plv(p);
-    var pct = lv >= 4 ? 100 : Math.max(0, Math.round((p.xp - TH[lv]) / (TH[lv + 1] - TH[lv]) * 100));
+    var pct = lv >= MAX ? 100 : Math.max(0, Math.round((p.xp - TH[lv]) / (TH[lv + 1] - TH[lv]) * 100));
     var im0 = floatEl.querySelector("img");
     if (im0) {
       if (im0.dataset.base !== anim(s.cur, lv, "base")) { im0.dataset.base = anim(s.cur, lv, "base"); im0.setAttribute("src", im0.dataset.base); }
@@ -158,8 +163,8 @@ window.BUDDY = (function () {
     var o = document.createElement("div"); o.className = "bd-over";
     o.innerHTML = '<div class="bd-box" role="dialog" aria-label="出世した"><h3>出世した！</h3>' +
       '<p>' + esc(name) + 'は「' + RANKS[lv] + '」になった</p>' +
-      '<div class="bd-card ' + (lv === 4 ? "bd-r5" : "") + '"><div class="in"><div class="bd-face bd-back">？</div>' +
-      '<div class="bd-face bd-front"><img src="' + img(a, lv) + '" alt=""><b>' + esc(aname(a)) + '<br>' + RANKS[lv] + '</b></div></div></div>' +
+      '<div class="bd-card ' + (lv >= 4 ? "bd-r5" : "") + '"><div class="in"><div class="bd-face bd-back">？</div>' +
+      '<div class="bd-face bd-front">' + tmp(lv) + '<img src="' + img(a, lv) + '" alt=""><b>' + esc(aname(a)) + '<br>' + RANKS[lv] + '</b></div></div></div>' +
       '<p style="font-size:14px">相棒カードを手に入れた！</p><button type="button">やったね！</button></div>';
     document.body.appendChild(o);
     setTimeout(function () { var c = o.querySelector(".bd-card"); if (c) c.classList.add("got"); }, 50);
@@ -208,24 +213,24 @@ window.BUDDY = (function () {
     if (!s || !s.cur || s.choosing) { renderChoose(s); return; }
     var p = pet(s), lv = plv(p);
     preload(s.cur, lv);
-    var next = lv >= 4 ? "さいこうの位！" : "つぎの出世まで あと " + (TH[lv + 1] - p.xp) + "問";
-    var pct = lv >= 4 ? 100 : Math.max(0, Math.round((p.xp - TH[lv]) / (TH[lv + 1] - TH[lv]) * 100));
+    var next = lv >= MAX ? "さいこうの位！" : "つぎの出世まで あと " + (TH[lv + 1] - p.xp) + "問";
+    var pct = lv >= MAX ? 100 : Math.max(0, Math.round((p.xp - TH[lv]) / (TH[lv + 1] - TH[lv]) * 100));
     var cards = ANIMALS.map(function (A) {
       var pp = s.pets[A[0]], l = pp ? plv(pp) : -1;
       return '<div class="bd-row"><span class="bd-rowname">' + A[1] + '</span>' + RANKS.map(function (r, i) {
         var got = i <= l;
-        return '<div class="bd-mc ' + (got ? "got" : "") + (i === 4 && got ? " r5" : "") + '" title="' + (got ? A[1] + "・" + r : "まだ") + '">' + (got ? '<img src="' + img(A[0], i) + '" alt="' + A[1] + r + '">' : "？") + '</div>';
+        return '<div class="bd-mc ' + (got ? "got" : "") + (i >= 4 && got ? " r5" : "") + '" title="' + (got ? A[1] + "・" + r : "まだ") + '">' + (got ? tmp(i) + '<img src="' + img(A[0], i) + '" alt="' + A[1] + r + '">' : "？") + '</div>';
       }).join("") + '</div>';
     }).join("");
     var nOwned = ANIMALS.reduce(function (n, A) { var pp = s.pets[A[0]]; return n + (pp ? plv(pp) + 1 : 0); }, 0);
     hubEl.innerHTML = '<div class="bd-hub">' +
       '<div class="bd-main"><div class="bd-stage"><img class="bd-hubpet" src="' + anim(s.cur, lv, "base") + '" data-base="' + anim(s.cur, lv, "base") + '" alt="' + esc(p.name) + '"></div>' +
       '<div class="bd-info"><div class="bd-rank">' + RANKS[lv] + '</div><div class="bd-name">' + esc(p.name || aname(s.cur)) + '<small>（' + aname(s.cur) + '）</small></div>' +
-      '<div class="bd-bar"><i style="width:' + pct + '%"></i></div><div class="bd-next">レベル ' + (lv + 1) + '／5　' + next + '</div>' +
-      '<p class="bd-note">1回目で正解すると経験値+1（同じ問題は1日1回まで）。経験値10・30・70・150で出世するよ。</p>' +
+      '<div class="bd-bar"><i style="width:' + pct + '%"></i></div><div class="bd-next">レベル ' + (lv + 1) + '／' + RANKS.length + '　' + next + '</div>' +
+      '<p class="bd-note">1回目で正解すると経験値+1（同じ問題は1日1回まで）。経験値10・30・70・150・230・320・420・530で出世して、天下人をめざそう。</p>' +
       '<button type="button" class="bd-btn bd-ghost" data-act="new">相棒をかえる</button>' +
       '</div></div>' +
-      '<div class="bd-shelfhead">相棒カード　' + nOwned + '／' + ANIMALS.length * 5 + '</div><div class="bd-shelf">' + cards + '</div></div>';
+      '<div class="bd-shelfhead">相棒カード　' + nOwned + '／' + ANIMALS.length * RANKS.length + '</div><div class="bd-shelf">' + cards + '</div></div>';
   }
   var chosen = null;
   function renderChoose(s) {
@@ -289,7 +294,8 @@ window.BUDDY = (function () {
     ".bd-next{font-weight:700;font-size:14px;margin-top:4px}.bd-note{font-size:14px;color:var(--sub,#6f6151);margin:8px 0}" +
     ".bd-btn{font:inherit;font-weight:900;min-height:44px;padding:6px 18px;border-radius:12px;border:0;background:#e3b23c;color:#3b2a1e;cursor:pointer;margin-top:6px}.bd-ghost{background:transparent;border:2px solid var(--line,#e6d9bf)}" +
     ".bd-shelfhead{font-weight:900;margin:16px 0 8px}" +
-    ".bd-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));column-gap:28px}.bd-row{display:grid;grid-template-columns:76px repeat(5,minmax(0,1fr));gap:6px;align-items:center;margin-bottom:6px}.bd-rowname{font-size:13px;font-weight:700}" +
+    ".bd-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,620px),1fr));column-gap:28px}.bd-row{display:grid;grid-template-columns:76px repeat(9,minmax(0,1fr));gap:6px;align-items:center;margin-bottom:6px}.bd-rowname{font-size:13px;font-weight:700}" +
+    ".bd-mc{position:relative}.bd-tmp{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:16px;line-height:1;z-index:2}" +
     ".bd-mc{aspect-ratio:3/4;border-radius:8px;background:#1d3557;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;border:2px solid #1d3557}" +
     ".bd-mc.got{background:#fff;border-color:var(--line,#e6d9bf)}.bd-mc.r5{border-color:#e3b23c;background:#fff8e1}.bd-mc img{max-width:92%;max-height:92%}" +
     ".bd-choosehead{font-weight:900;font-size:18px;margin-bottom:10px}" +

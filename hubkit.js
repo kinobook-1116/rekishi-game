@@ -16,11 +16,15 @@ window.HUBKIT = (function () {
   /* ---------- ことばの辞書（glossary.js をあとから読む） ---------- */
   var GL = null;
   function loadGl(cb) {
-    if (window.GLOSSARY) { GL = window.GLOSSARY; cb && cb(); return; }
+    if (GL) { cb && cb(); return; }
     if (document.getElementById("hk-gl")) { if (cb) setTimeout(function () { loadGl(cb); }, 200); return; }
-    var sc = document.createElement("script"); sc.id = "hk-gl"; sc.src = "glossary.js";
-    sc.onload = function () { GL = window.GLOSSARY || []; cb && cb(); };
-    document.head.appendChild(sc);
+    /* 社会（歴史）の glossary.js と、国語（品詞）の glossary-kokugo.js をあわせて使う */
+    var n = 0, done = function () { if (++n < 2) return; GL = (window.GLOSSARY || []).concat(window.GLOSSARY_KOKUGO || []); cb && cb(); };
+    ["glossary.js", "glossary-kokugo.js"].forEach(function (f, i) {
+      if (i === 0 && window.GLOSSARY) { done(); return; }
+      var sc = document.createElement("script"); if (!i) sc.id = "hk-gl"; sc.src = f;
+      sc.onload = done; sc.onerror = done; document.head.appendChild(sc);
+    });
   }
   function norm(t) { return String(t || "").replace(/[\s　「」『』（）()]/g, ""); }
   /* 言葉そのもの、または言葉の中にふくまれるいちばん長い見出し語をさがす */
@@ -168,6 +172,8 @@ window.HUBKIT = (function () {
     ".hk-pan header h2{margin:0;font:800 20px/1.2 'Shippori Mincho B1',serif;flex:1}" +
     ".hk-pan header button{font-size:22px;background:none;border:0;color:#fff;cursor:pointer}" +
     ".hk-tabs{display:flex;gap:6px;padding:10px 12px 0}" +
+    ".hk-subj,.hk-unit{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.hk-subj button,.hk-unit button{font:800 14px/1 inherit;font-family:inherit;padding:9px 14px;border-radius:99px;border:2px solid #e6d9bf;background:#fffdf7;color:#2a2118;cursor:pointer}" +
+    ".hk-subj button{font-size:15px;padding:10px 18px}.hk-subj button.on{background:#1d3557;color:#fff;border-color:#1d3557}.hk-unit button.on{background:#d9a521;border-color:#d9a521;color:#2a2118}.hk-unit button:disabled{opacity:.4;cursor:default}" +
     ".hk-tabs button{flex:1;font:800 14px/1 inherit;font-family:inherit;padding:10px 6px;border-radius:10px 10px 0 0;border:2px solid #e6d9bf;border-bottom:0;background:#f3ead9;color:#6f6151;cursor:pointer}" +
     ".hk-tabs button.on{background:#fffdf7;color:#1d3557}" +
     ".hk-body{flex:1;overflow:auto;padding:12px 14px 30px;border-top:2px solid #e6d9bf}" +
@@ -205,10 +211,9 @@ window.HUBKIT = (function () {
     addCss();
     if (bar) return;
     bar = document.createElement("nav");
-    bar.className = "hk-bar"; bar.setAttribute("aria-label", "歴史ゲーム館のメニュー");
+    bar.className = "hk-bar"; bar.setAttribute("aria-label", "寺子屋クエストのメニュー");
     bar.innerHTML =
       '<button type="button" data-k="home"><span class="i">🏠</span>ホーム</button>' +
-      '<button type="button" data-k="sim"><span class="i">🎮</span><span class="sm">シミュレーション</span></button>' +
       '<button type="button" data-k="review"><span class="i">🔁</span>復習</button>' +
       '<button type="button" data-k="bm"><span class="i">📖<b></b></span>ことば</button>' +
       '<button type="button" data-k="buddy"><span class="i pet">' + petIcon() + '</span>相棒</button>' +
@@ -228,6 +233,21 @@ window.HUBKIT = (function () {
     else if (IS_HUB) barActive((location.hash || "#home").slice(1));
   }
   var tab = "bm", query = "";
+  /* 教科 → 単元のタブ（2026-12-09）。データがない単元はグレー */
+  var SUBJ = [
+    { id: "kokugo", n: "国語", u: [["hinshi", "品詞"]] },
+    { id: "shakai", n: "社会", u: [["", "地理"], ["rekishi", "歴史"], ["", "公民"]] },
+    { id: "rika", n: "理科", u: [["", "物理"], ["", "化学"], ["", "生物"], ["", "地学"]] }
+  ];
+  var dsel = jget("hk-dsel", { s: "shakai", u: "rekishi" });
+  function subjOf(e) { return e.s || "shakai"; }
+  function unitOf(e) { return e.u || "rekishi"; }
+  function inSel(e) { return subjOf(e) === dsel.s && unitOf(e) === dsel.u; }
+  function subjBar() {
+    var sj = SUBJ.filter(function (x) { return x.id === dsel.s; })[0] || SUBJ[1];
+    return '<div class="hk-subj">' + SUBJ.map(function (x) { return '<button type="button" data-s="' + x.id + '" class="' + (x.id === sj.id ? "on" : "") + '">' + x.n + '</button>'; }).join("") + '</div>' +
+      '<div class="hk-unit">' + sj.u.map(function (u) { return u[0] ? '<button type="button" data-u="' + u[0] + '" class="' + (u[0] === dsel.u ? "on" : "") + '">' + u[1] + '</button>' : '<button type="button" disabled>' + u[1] + '</button>'; }).join("") + '</div>';
+  }
   function open(t) {
     if (t) tab = t;
     var o = document.createElement("div"); o.className = "hk-over";
@@ -239,10 +259,10 @@ window.HUBKIT = (function () {
     o.querySelector(".hk-tabs").onclick = function (e) { var b = e.target.closest("[data-t]"); if (b) { tab = b.dataset.t; body.innerHTML = ""; draw(); } };
     var body = o.querySelector(".hk-body");
     function item(e, on) {
-      var g = lookup(e.w); if (g) e = { w: e.w, n: g.d, t: e.t || "", sec: e.sec || "", q: e.q, r: g.r, en: g.en };
+      var g = lookup(e.w); if (g) e = { w: e.w, n: g.d, t: e.t || "", sec: e.sec || "", q: e.q, r: g.r, en: g.en, s: g.s };
       return '<div class="hk-it"><div class="w"><span>' + esc(e.w) + (e.r ? '<small style="font-weight:700;font-size:12px;color:#8a7c69;margin-left:6px">' + esc(e.r) + '</small>' : '') + '</span><button type="button" data-w="' + esc(e.w) + '" aria-label="' + (on ? "はずす" : "入れる") + '">' + (on ? "★" : "☆") + '</button></div>' +
         (e.n ? '<div class="n">' + esc(e.n) + '</div>' : "") +
-        '<a class="hk-go" href="sougou.html?mode=word&amp;w=' + encodeURIComponent(e.w) + '">▶ この言葉の問題をとく</a>' +
+        (e.s === "kokugo" ? "" : '<a class="hk-go" href="sougou.html?mode=word&amp;w=' + encodeURIComponent(e.w) + '">▶ この言葉の問題をとく</a>') +
         '<div class="src">' + esc([e.en, e.t, e.sec].filter(Boolean).join("｜")) + (e.q && e.q !== e.w ? '<br>問題：' + esc(e.q) : "") + '</div></div>';
     }
     function draw() {
@@ -250,7 +270,13 @@ window.HUBKIT = (function () {
       if (!player()) { body.innerHTML = '<p class="hk-empty">目次で「だれがあそぶ？」をえらぶと使えるよ。</p>'; return; }
       var withSearch = tab === "bm" || tab === "dict";
       if (withSearch && !body.querySelector("input")) {
-        body.innerHTML = '<input type="search" autocomplete="off"><div class="hk-res"></div>';
+        body.innerHTML = '<div class="hk-sel"></div><input type="search" autocomplete="off"><div class="hk-res"></div>';
+        body.querySelector(".hk-sel").addEventListener("click", function (e) {
+          var b = e.target.closest("button"); if (!b || b.disabled) return;
+          if (b.dataset.s) { dsel.s = b.dataset.s; var sj = SUBJ.filter(function (x) { return x.id === dsel.s; })[0]; var f = sj.u.filter(function (u) { return u[0]; })[0]; dsel.u = f ? f[0] : ""; }
+          if (b.dataset.u) dsel.u = b.dataset.u;
+          ls("hk-dsel", JSON.stringify(dsel)); draw();
+        });
         var inp = body.querySelector("input"), comp = false;
         inp.value = query;
         inp.addEventListener("compositionstart", function () { comp = true; });
@@ -258,23 +284,26 @@ window.HUBKIT = (function () {
         inp.addEventListener("input", function (e) { if (comp || e.isComposing) return; query = inp.value; results(); });
       }
       if (!withSearch) body.innerHTML = '<div class="hk-res"></div>';
+      var selEl = body.querySelector(".hk-sel"); if (selEl) selEl.innerHTML = subjBar();
       var inpEl = body.querySelector("input");
-      if (inpEl) inpEl.placeholder = tab === "bm" ? "🔍 言葉をさがす（例：検地）" : "🔍 言葉や読みでさがす（例：けんち）";
+      if (inpEl) { inpEl.placeholder = dsel.s === "kokugo" ? "🔍 言葉や読みでさがす（例：どうし）" : tab === "bm" ? "🔍 言葉をさがす（例：検地）" : "🔍 言葉や読みでさがす（例：けんち）"; inpEl.hidden = !dsel.u; }
       results();
     }
     function results() {
       var res = body.querySelector(".hk-res"); if (!res) return;
+      if ((tab === "bm" || tab === "dict") && !dsel.u) { res.innerHTML = '<p class="hk-empty">この教科の言葉は、いまじゅんびしているところだよ。</p>'; return; }
       if (tab === "bm") {
-        var a = loadBm(), qq = query.trim();
+        var a = loadBm().filter(function (b) { var g = lookup(b.w); return inSel(g || b); }), qq = query.trim();
         var hit = qq ? a.filter(function (b) { var g = lookup(b.w); return (b.w + " " + (b.n || "") + " " + (b.t || "") + (g ? " " + g.r + " " + g.d : "")).indexOf(qq) >= 0; }) : a;
         res.innerHTML = a.length ? (hit.length ? hit.map(function (b) { return item(b, true); }).join("") : '<p class="hk-empty">見つからなかったよ。</p>')
             : '<p class="hk-empty">まだ入っていないよ。問題に答えたあとに出る「☆ 覚える言葉に入れる」をおすと、ここにたまっていくよ。</p>';
       } else if (tab === "dict") {
         if (!GL) { res.innerHTML = '<p class="hk-empty">読みこみ中…</p>'; loadGl(results); return; }
-        var q2 = query.trim(), list = q2 ? GL.filter(function (g) { return (g.w + " " + g.r + " " + g.d).indexOf(q2) >= 0; }) : [];
+        var GLS = GL.filter(inSel), small = GLS.length <= 60;
+        var q2 = query.trim(), list = q2 ? GLS.filter(function (g) { return (g.w + " " + g.r + " " + g.d).indexOf(q2) >= 0; }) : (small ? GLS.slice() : []);
         list.sort(function (x, y) { var p = function (g) { return g.w.indexOf(q2) === 0 || g.r.indexOf(q2) === 0 ? 0 : (g.w + g.r).indexOf(q2) >= 0 ? 1 : 2; }; return p(x) - p(y); });
-        res.innerHTML = q2 ? (list.length ? list.slice(0, 60).map(function (g) { return item({ w: g.w, t: "", sec: "" }, hasBm(g.w)); }).join("") : '<p class="hk-empty">見つからなかったよ。</p>')
-            : '<p class="hk-empty">' + GL.length + 'この言葉が入っているよ。言葉か読みを入れてさがしてね。☆をおすとブックマークに入るよ。</p>';
+        res.innerHTML = q2 || small ? (list.length ? list.slice(0, 60).map(function (g) { return item({ w: g.w, t: "", sec: "" }, hasBm(g.w)); }).join("") : '<p class="hk-empty">見つからなかったよ。</p>')
+            : '<p class="hk-empty">' + GLS.length + 'この言葉が入っているよ。言葉か読みを入れてさがしてね。☆をおすとブックマークに入るよ。</p>';
       } else {
         res.innerHTML = recent.length ? '<p class="hk-empty">このページで答えた問題の正解だよ。☆をおすとブックマークに入るよ。</p>' + recent.map(function (e) { return item(e, hasBm(e.w)); }).join("")
           : '<p class="hk-empty">このページで答えると、正解の言葉がここにならぶよ。</p>';

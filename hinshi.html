@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>品詞クエスト｜寺子屋クエスト</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbf5e8;--card:#fffdf7;--ink:#2a2118;--sub:#6f6151;--ai:#1d3557;--shu:#c0392b;--kin:#d9a521;--line:#e6d9bf;--ok:#2e8b57;--ng:#c0392b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.7 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif}
+#app{max-width:760px;margin:0 auto;padding:22px 16px 120px}
+.ttl{font:900 clamp(28px,5vw,38px)/1.2 'Zen Maru Gothic',sans-serif;margin:6px 0 6px}
+.ttl small{display:block;font-size:15px;color:var(--sub);font-weight:700}
+.lead{margin:0 0 14px;color:var(--sub)}
+button{font:inherit;cursor:pointer}
+.ghost{font-weight:900;min-height:44px;padding:8px 18px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.go{font-weight:900;min-height:48px;padding:10px 22px;border-radius:99px;border:0;background:var(--shu);color:#fff;box-shadow:0 4px 0 #8e2a1f}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 #8e2a1f}
+.tbl{display:grid;gap:12px;margin:14px 0;padding:14px;border:2px solid var(--line);border-radius:16px;background:var(--card)}
+.tc>b{display:inline-block;background:var(--ai);color:#fff;border-radius:8px;padding:2px 12px;margin-bottom:6px}
+.tc2{margin:4px 0 8px 14px;padding-left:12px;border-left:3px solid var(--line)}
+.tc2>b{display:block;font-size:15px;color:var(--ai)}
+.tc2 span{display:block;font-size:15px}
+.tc2 em{font-style:normal;font-weight:900;color:var(--shu)}
+.quests{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.quest{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;border:2px solid var(--line);background:var(--card);box-shadow:0 4px 0 var(--line)}
+.quest .qn{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:900 22px/1 'Zen Maru Gothic',sans-serif;background:var(--ai);color:#fff}
+.quest .qb{flex:1}
+.quest .qb b{font-size:19px}
+.quest .qb p{margin:0;color:var(--sub);font-size:14.5px;line-height:1.5}
+.badge{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:#f1e7d2}
+.best{margin-left:8px;font-size:13px;color:var(--sub);font-weight:700}
+.quest.lock{opacity:.55;box-shadow:none}
+.quest.lock .qn{background:#9b8f7e}
+.quest.done{border-color:var(--kin)}
+.quest.done .qn{background:var(--kin);color:#2a2118}
+.quest.open{border-color:var(--shu)}
+.top{display:flex;justify-content:space-between;font-weight:700;color:var(--sub);font-size:15px}
+.prog{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 18px}
+.prog i{display:block;height:100%;background:var(--kin);transition:width .4s}
+.sent{font-size:clamp(22px,4vw,28px);font-weight:700;line-height:1.7;margin:0 0 6px;padding:18px 20px;background:var(--card);border:2px solid var(--line);border-radius:18px}
+.sent mark,.miss mark{background:#ffe08a;color:inherit;padding:0 4px;border-radius:6px;box-shadow:inset 0 -4px 0 var(--kin)}
+.word{margin:0 0 10px;font-weight:700;color:var(--sub)}
+.word b{font-size:22px;color:var(--ink)}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:34px;margin:0 0 8px}
+.path span{background:var(--ai);color:#fff;font-weight:700;font-size:14px;padding:3px 12px;border-radius:99px}
+.path i{font-style:normal;color:var(--sub);font-weight:900}
+.ask{font:900 22px/1.4 'Zen Maru Gothic',sans-serif;margin:8px 0 2px}
+.hint{margin:0 0 12px;color:var(--sub);font-size:14.5px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choices.c3{grid-template-columns:repeat(3,1fr)}
+.choices button{min-height:64px;padding:10px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:900;font-size:18px;box-shadow:0 4px 0 var(--line)}
+.choices button:hover:not(:disabled){border-color:var(--ai)}
+.choices button.right{background:#e3f4ea;border-color:var(--ok);color:#1d5c39}
+.choices button.wrong{background:#fbe5e1;border-color:var(--ng);color:#8e2a1f}
+.choices button:disabled{cursor:default}
+@media(max-width:520px){.choices.c3{grid-template-columns:1fr}}
+.fb{margin:16px 0 0;padding:14px 16px;border-radius:16px;font-weight:900;font-size:19px}
+.fb.ok{background:#e3f4ea;color:#1d5c39}
+.fb.ng{background:#fbe5e1;color:#8e2a1f}
+.fb .sub{font-size:14.5px;font-weight:700}
+.fb .why{margin-top:8px;padding-top:8px;border-top:2px dashed rgba(0,0,0,.12);font-size:16px;font-weight:500;color:var(--ink)}
+.next{display:block;margin:14px 0 0 auto;font-weight:900;min-height:52px;padding:10px 28px;border-radius:99px;border:0;background:var(--ai);color:#fff;font-size:18px}
+.res{text-align:center;padding:26px 16px;border-radius:22px;background:var(--card);border:3px solid var(--line)}
+.res.win{border-color:var(--kin);background:#fff8e1}
+.res .big{font:900 64px/1 'Zen Maru Gothic',sans-serif}
+.res .big small{font-size:28px;color:var(--sub)}
+.res h2{font-size:28px;margin:8px 0 4px}
+.mh{margin:24px 0 8px}
+.miss{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.miss li{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.miss p{margin:0}
+.miss b{color:var(--shu)}
+.miss span{display:block;font-size:14px;color:var(--sub)}
+.rbtn{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body><a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none;letter-spacing:.02em">← 寺子屋クエストにもどる</a><script>/* ===== 歴史ゲーム館：記録係（Apps Script版） ===== */
+window.HUB = (function () {
+  var GAME = "hinshi-quest", TITLE = "品詞クエスト";
+  var sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  var seq = 0, tries = {}, queue = [], timer = null, sending = false;
+  function ls(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
+  }
+  var player = ls("hub-player") || "（未設定）";
+  function strip(s) {
+    if (s === undefined || s === null) return "";
+    var d = document.createElement("div"); d.innerHTML = String(s);
+    return (d.textContent || "").replace(/\s+/g, " ").trim().slice(0, 400);
+  }
+  function pending() { try { return JSON.parse(ls("hub-pending") || "[]") || []; } catch (e) { return []; } }
+  function savePending(list) { ls("hub-pending", JSON.stringify(list.slice(-500))); }
+  var EXEC = "https://script.google.com/macros/s/AKfycbyks_E5wRd5zxkS967ygYV9CU4fRIAf-Byg20015pfdCqbZtVbaC4eMUg7vy1ENN0HW/exec";
+  function send() {
+    timer = null;
+    if (sending) { timer = setTimeout(send, 1500); return; }
+    var batch = pending().slice(0, 80);
+    if (!batch.length) return;
+    if (!window.fetch) return;
+    sending = true;
+    fetch(EXEC, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ rows: batch }) })
+      .then(function () {
+        var ids = {}; batch.forEach(function (r) { ids[r.id] = 1; });
+        var rest = pending().filter(function (r) { return !ids[r.id]; });
+        savePending(rest); sending = false;
+        if (rest.length) timer = setTimeout(send, 500);
+      })
+      .catch(function () { sending = false; });
+  }
+  function push(row) {
+    var list = pending(); list.push(row); savePending(list);
+    if (!timer) timer = setTimeout(send, 1200);
+  }
+  function base(ev) {
+    seq++;
+    return { id: sid + "-" + seq, ts: new Date().toISOString(), sid: sid, player: player, game: GAME, title: TITLE, ev: ev };
+  }
+  function log(o) {
+    o = o || {};
+    var key = strip(o.sec) + "|" + strip(o.q) + "|" + (o.step || "");
+    tries[key] = (tries[key] || 0) + 1;
+    var r = base("回答");
+    r.sec = strip(o.sec); r.q = strip(o.q); r.step = o.step || "";
+    r.tryNo = tries[key]; r.ans = strip(o.ans);
+    r.ok = o.ok === true ? "○" : o.ok === false ? "×" : "";
+    r.correct = strip(o.correct); r.kind = o.kind || ""; r.note = strip(o.note);
+    r.mode = o.mode || "";
+    push(r);
+    try { if (window.BUDDY) BUDDY.onAnswer(r); } catch (e) {}
+  }
+  function mark(ev, o) {
+    o = o || {};
+    var r = base(ev);
+    r.sec = strip(o.sec); r.q = strip(o.q); r.ans = strip(o.ans); r.note = strip(o.note);
+    push(r);
+  }
+  window.addEventListener("pagehide", send);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") send(); });
+  setTimeout(function () { mark("開始"); send(); }, 300);
+  return { log: log, mark: mark, flush: send };
+})();
+</script><script src="buddy.js?v=202612091941"></script><script src="hubkit.js?v=202612091941"></script><script src="items.js?v=202612091941"></script>
+<div id="app">
+ <section id="vMap">
+  <h1 class="ttl"><small>国語・知識</small>🗝️ 品詞クエスト</h1>
+  <p class="lead">クエストを全問正解でクリアすると、つぎのクエストの鍵が開くよ。</p>
+  <button type="button" class="ghost" id="btnTable">📋 品詞分類表を見る</button>
+  <div id="table" hidden></div>
+  <ol id="quests" class="quests"></ol>
+ </section>
+
+ <section id="vPlay" hidden>
+  <div class="top"><span id="qNo"></span><span id="qLife"></span></div>
+  <div class="prog"><i id="qBar"></i></div>
+  <p class="sent" id="qSent"></p>
+  <p class="word">この単語は？　<b id="qWord"></b></p>
+  <div class="path" id="qPath" aria-label="ここまでの分類"></div>
+  <h2 class="ask" id="qAsk"></h2>
+  <p class="hint" id="qHint"></p>
+  <div class="choices" id="qChoices"></div>
+  <div class="fb" id="qFb" hidden></div>
+  <button type="button" class="next" id="qNext" hidden>つぎへ ▶</button>
+ </section>
+
+ <section id="vResult" hidden>
+  <div id="rBody"></div>
+ </section>
+</div>
+
+<script>
+window.WORDS={"動詞": [["毎朝、犬と公園を{歩く}。", "歩く", "歩く"], ["弟が大きな声で{笑っ}た。", "笑っ", "笑う"], ["図書館で本を{借り}た。", "借り", "借りる"], ["明日は早く{起きる}つもりだ。", "起きる", "起きる"], ["先生が黒板に字を{書い}た。", "書い", "書く"], ["雨が{降れ}ば、試合は中止だ。", "降れ", "降る"], ["姉はピアノを{ひく}のが上手だ。", "ひく", "ひく"], ["庭に赤い花が{咲い}ている。", "咲い", "咲く"], ["宿題を{すれ}ば、遊びに行ける。", "すれ", "する"], ["友だちが家に{来る}。", "来る", "来る"], ["窓を{開け}てください。", "開け", "開ける"], ["川で魚を{つる}。", "つる", "つる"], ["夜空に星が{光る}。", "光る", "光る"], ["ぼくは毎日牛乳を{飲む}。", "飲む", "飲む"], ["机の上に辞書が{ある}。", "ある", "ある"], ["母が台所で料理を{作っ}ている。", "作っ", "作る"], ["みんなで歌を{歌お}う。", "歌お", "歌う"], ["電車がホームに{着い}た。", "着い", "着く"], ["ボールを遠くまで{投げる}。", "投げる", "投げる"], ["山の頂上から海が{見える}。", "見える", "見える"], ["寒いので上着を{着る}。", "着る", "着る"], ["新しいくつを{買い}たい。", "買い", "買う"], ["鳥が空を{飛ん}でいる。", "飛ん", "飛ぶ"], ["毎晩九時に{寝る}。", "寝る", "寝る"], ["失敗の原因をよく{考える}。", "考える", "考える"], ["この本なら一日で{読める}。", "読める", "読める"], ["ドアを静かに{閉め}た。", "閉め", "閉める"], ["妹が泣きながら{走っ}てきた。", "走っ", "走る"]], "形容詞": [["今日はとても{暑い}。", "暑い", "暑い"], ["この山はとても{高い}。", "高い", "高い"], ["{赤い}りんごを買った。", "赤い", "赤い"], ["夏休みは{楽しかっ}た。", "楽しかっ", "楽しい"], ["部屋が{明るく}なった。", "明るく", "明るい"], ["{安けれ}ば買おう。", "安けれ", "安い"], ["妹の手は{小さい}。", "小さい", "小さい"], ["この問題は{難しい}。", "難しい", "難しい"], ["川の水が{冷たい}。", "冷たい", "冷たい"], ["{やさしい}先生に習った。", "やさしい", "やさしい"], ["夜道は{暗く}てこわい。", "暗く", "暗い"], ["弟は足が{速い}。", "速い", "速い"], ["このケーキは{甘い}。", "甘い", "甘い"], ["財布にお金が{ない}。", "ない", "ない"], ["{白い}雲が流れていく。", "白い", "白い"], ["駅までの道は{遠い}。", "遠い", "遠い"], ["冬の朝は{寒い}。", "寒い", "寒い"], ["{古い}お寺をたずねた。", "古い", "古い"], ["プールの水が{ぬるかっ}た。", "ぬるかっ", "ぬるい"], ["この荷物は{重い}。", "重い", "重い"], ["{新しい}自転車に乗る。", "新しい", "新しい"], ["おばあさんの話は{おもしろい}。", "おもしろい", "おもしろい"], ["春の風は{あたたかい}。", "あたたかい", "あたたかい"], ["この部屋は{広く}て気持ちがいい。", "広く", "広い"], ["{美しい}景色が広がる。", "美しい", "美しい"]], "形容動詞": [["森の中はとても{静かだ}。", "静かだ", "静かだ"], ["祖父は今も{元気だ}。", "元気だ", "元気だ"], ["{きれいな}花がさいた。", "きれいな", "きれいだ"], ["この町は{にぎやかだ}。", "にぎやかだ", "にぎやかだ"], ["海は{おだやかだっ}た。", "おだやかだっ", "おだやかだ"], ["{大切な}本をなくした。", "大切な", "大切だ"], ["弟はサッカーが{好きだ}。", "好きだ", "好きだ"], ["ぼくは虫が{きらいだ}。", "きらいだ", "きらいだ"], ["{有名な}画家の絵を見た。", "有名な", "有名だ"], ["この問題は{簡単だ}。", "簡単だ", "簡単だ"], ["{親切な}人に道を教えてもらった。", "親切な", "親切だ"], ["部屋を{きれいに}かたづけた。", "きれいに", "きれいだ"], ["姉は計算が{正確だ}。", "正確だ", "正確だ"], ["{さわやかな}秋の朝だ。", "さわやかな", "さわやかだ"], ["この服は{すてきだ}。", "すてきだ", "すてきだ"], ["{まじめな}態度で話を聞く。", "まじめな", "まじめだ"], ["テストの前は{不安だ}。", "不安だ", "不安だ"], ["{平和な}世の中を願う。", "平和な", "平和だ"], ["この道は夜も{安全だ}。", "安全だ", "安全だ"], ["{不思議な}夢を見た。", "不思議な", "不思議だ"], ["{りっぱな}家が建った。", "りっぱな", "りっぱだ"], ["先生の説明は{ていねいだっ}た。", "ていねいだっ", "ていねいだ"], ["{自由に}絵をかいてよい。", "自由に", "自由だ"], ["妹はピアノが{上手だ}。", "上手だ", "上手だ"], ["{豊かな}自然を守る。", "豊かな", "豊かだ"], ["兄は字が{下手だ}。", "下手だ", "下手だ"]], "名詞": [["{犬}が庭を走る。", "犬", "犬"], ["{桜}の花がさいた。", "桜", "桜"], ["{富士山}は日本一高い山だ。", "富士山", "富士山"], ["{ぼく}は野球が好きだ。", "ぼく", "ぼく"], ["{かばん}に教科書を入れる。", "かばん", "かばん"], ["{友情}は大切だ。", "友情", "友情"], ["えんぴつが{三本}ある。", "三本", "三本"], ["{これ}はわたしの本だ。", "これ", "これ"], ["{東京}は日本の首都だ。", "東京", "東京"], ["{先生}が教室に入ってきた。", "先生", "先生"], ["{空}がとても青い。", "空", "空"], ["{雨}が急に降りだした。", "雨", "雨"], ["{ここ}が駅の入り口だ。", "ここ", "ここ"], ["{時間}がたつのは早い。", "時間", "時間"], ["{夏目漱石}は明治の作家だ。", "夏目漱石", "夏目漱石"], ["{机}の上に花びんを置く。", "机", "机"], ["{喜び}が胸にあふれた。", "喜び", "喜び"], ["{だれ}が窓を開けたの。", "だれ", "だれ"], ["{海}は広くて大きい。", "海", "海"], ["{図書館}で宿題をする。", "図書館", "図書館"], ["{家族}で旅行に出かけた。", "家族", "家族"], ["{音楽}を聞くのが好きだ。", "音楽", "音楽"], ["{あなた}の意見を聞かせてほしい。", "あなた", "あなた"], ["川の{流れ}が速い。", "流れ", "流れ"], ["{太平洋}はとても広い。", "太平洋", "太平洋"], ["{二人}で公園に行った。", "二人", "二人"]], "副詞": [["道を{ゆっくり}歩く。", "ゆっくり", "ゆっくり"], ["今日は{とても}寒い。", "とても", "とても"], ["{かなり}遠くまで来た。", "かなり", "かなり"], ["星が{きらきら}光る。", "きらきら", "きらきら"], ["ここで{すこし}休もう。", "すこし", "すこし"], ["{もし}雨が降ったら中止だ。", "もし", "もし"], ["そのことは{まったく}知らなかった。", "まったく", "まったく"], ["{たぶん}明日は晴れるだろう。", "たぶん", "たぶん"], ["{決して}うそはつかない。", "決して", "決して"], ["{ふと}昔のことを思い出す。", "ふと", "ふと"], ["大きな声で{はっきり}答えなさい。", "はっきり", "はっきり"], ["雷が{ゴロゴロと}鳴った。", "ゴロゴロと", "ゴロゴロと"], ["{まるで}夢のようだ。", "まるで", "まるで"], ["{どうか}許してください。", "どうか", "どうか"], ["{ぜひ}遊びに来てください。", "ぜひ", "ぜひ"], ["{すぐ}行きます。", "すぐ", "すぐ"], ["宿題は{もう}終わった。", "もう", "もう"], ["朝から{ずっと}待っていた。", "ずっと", "ずっと"], ["このスープは{たいへん}おいしい。", "たいへん", "たいへん"], ["{なぜ}遅れたのですか。", "なぜ", "なぜ"], ["{きっと}成功するにちがいない。", "きっと", "きっと"], ["{しばらく}ここで待とう。", "しばらく", "しばらく"], ["{ずいぶん}大きくなったね。", "ずいぶん", "ずいぶん"], ["赤ちゃんが{にこにこ}笑う。", "にこにこ", "にこにこ"], ["{やがて}春が来る。", "やがて", "やがて"], ["{おそらく}雨になるだろう。", "おそらく", "おそらく"]], "連体詞": [["{この}本はおもしろい。", "この", "この"], ["{その}かばんはだれのですか。", "その", "その"], ["{あの}山に登りたい。", "あの", "あの"], ["{どの}色が好きですか。", "どの", "どの"], ["{ある}日、手紙がとどいた。", "ある", "ある"], ["{あらゆる}方法をためした。", "あらゆる", "あらゆる"], ["彼は{いわゆる}天才だ。", "いわゆる", "いわゆる"], ["{大きな}木の下で休む。", "大きな", "大きな"], ["{小さな}花を見つけた。", "小さな", "小さな"], ["{おかしな}話を聞いた。", "おかしな", "おかしな"], ["{いろんな}国の人と話す。", "いろんな", "いろんな"], ["{たいした}けがではない。", "たいした", "たいした"], ["{とんだ}失敗をしてしまった。", "とんだ", "とんだ"], ["{わが}国は島国だ。", "わが", "わが"], ["{ほんの}気持ちです。", "ほんの", "ほんの"], ["{例の}問題が解決した。", "例の", "例の"], ["{来る}五月五日はこどもの日だ。", "来る", "来る"], ["{去る}三月に卒業した。", "去る", "去る"], ["{いかなる}理由があっても許さない。", "いかなる", "いかなる"], ["{あくる}朝、雪が積もっていた。", "あくる", "あくる"]], "接続詞": [["雨が降った。{だから}遠足は中止だ。", "だから", "だから"], ["一生けんめい走った。{しかし}間に合わなかった。", "しかし", "しかし"], ["熱がある。{それで}学校を休んだ。", "それで", "それで"], ["ボタンを押した。{すると}ドアが開いた。", "すると", "すると"], ["たくさん練習した。{けれども}負けてしまった。", "けれども", "けれども"], ["ノート{および}えんぴつを用意する。", "および", "および"], ["兄は歌がうまい。{また}ピアノもひける。", "また", "また"], ["店に入った。{そして}パンを買った。", "そして", "そして"], ["雨が降ってきた。{そのうえ}風も強くなった。", "そのうえ", "そのうえ"], ["彼は頭がいい。{しかも}やさしい。", "しかも", "しかも"], ["学校を休んだ。{なぜなら}熱があったからだ。", "なぜなら", "なぜなら"], ["入場は無料だ。{ただし}予約が必要だ。", "ただし", "ただし"], ["ジュース{または}お茶をどうぞ。", "または", "または"], ["電車で行くか、{それとも}バスで行くか。", "それとも", "それとも"], ["宿題は終わった。{ところで}明日の予定は。", "ところで", "ところで"], ["時間になりました。{それでは}始めます。", "それでは", "それでは"], ["説明は終わった。{さて}次の問題に進もう。", "さて", "さて"], ["道に迷った。{そこで}交番でたずねた。", "そこで", "そこで"], ["よく練習した。{ところが}本番で失敗した。", "ところが", "ところが"], ["宿題をした。{それから}遊びに行った。", "それから", "それから"], ["母の姉、{すなわち}おばが来た。", "すなわち", "すなわち"], ["急いで走った。{でも}間に合わなかった。", "でも", "でも"], ["鉛筆{あるいは}ペンで書きなさい。", "あるいは", "あるいは"], ["外は寒い。{だが}外で遊びたい。", "だが", "だが"], ["よく勉強した。{したがって}よい点がとれた。", "したがって", "したがって"]], "感動詞": [["{ああ}、きれいな夕焼けだ。", "ああ", "ああ"], ["{おい}、こっちへ来い。", "おい", "おい"], ["{はい}、わたしです。", "はい", "はい"], ["{いいえ}、ちがいます。", "いいえ", "いいえ"], ["{もしもし}、聞こえますか。", "もしもし", "もしもし"], ["{おはよう}、今日もいい天気だね。", "おはよう", "おはよう"], ["{さあ}、出発しよう。", "さあ", "さあ"], ["{えっ}、本当なの。", "えっ", "えっ"], ["{おや}、どうしましたか。", "おや", "おや"], ["{やあ}、元気かい。", "やあ", "やあ"], ["{うん}、いっしょに行こう。", "うん", "うん"], ["{こんにちは}、お元気ですか。", "こんにちは", "こんにちは"], ["{よいしょ}、重い荷物だ。", "よいしょ", "よいしょ"], ["{ありがとう}、助かったよ。", "ありがとう", "ありがとう"], ["{あっ}、忘れてた。", "あっ", "あっ"], ["{ええ}、そうです。", "ええ", "ええ"], ["{まあ}、すてきな服ね。", "まあ", "まあ"], ["{いや}、ちがうよ。", "いや", "いや"], ["{そら}、がんばれ。", "そら", "そら"], ["{おお}、すばらしい。", "おお", "おお"]], "助動詞": [["雨はまだ降ら{ない}。", "ない", "ない"], ["きのう映画を見{た}。", "た", "た"], ["これはぼくの本{だ}。", "だ", "だ"], ["明日は雨が降る{らしい}。", "らしい", "らしい"], ["今にも雨が降り{そうだ}。", "そうだ", "そうだ"], ["まるで雪の{ようだ}。", "ようだ", "ようだ"], ["先生にほめ{られる}。", "られる", "られる"], ["犬にかま{れる}。", "れる", "れる"], ["いっしょに行こ{う}。", "う", "う"], ["明日こそ早く起き{よう}。", "よう", "よう"], ["弟に荷物を持た{せる}。", "せる", "せる"], ["毎朝六時に起き{ます}。", "ます", "ます"], ["冷たい水が飲み{たい}。", "たい", "たい"], ["これは妹の絵{です}。", "です", "です"], ["二度とうそはつく{まい}。", "まい", "まい"], ["夏休みに海で泳い{だ}。", "だ", "だ"], ["子どもに本を読ま{せる}。", "せる", "せる"], ["明日は晴れる{そうだ}。", "そうだ", "そうだ"], ["校長先生が話さ{れる}。", "れる", "れる"], ["もう宿題は終わっ{た}。", "た", "た"], ["だれも来{ない}。", "ない", "ない"], ["父は毎日会社に行き{ます}。", "ます", "ます"]], "助詞": [["犬{が}ほえる。", "が", "が"], ["毎晩、本{を}読む。", "を", "を"], ["明日、学校{へ}行く。", "へ", "へ"], ["公園{で}遊ぶ。", "で", "で"], ["母{と}買い物に行く。", "と", "と"], ["桜{の}花がさく。", "の", "の"], ["ぼく{は}小学生だ。", "は", "は"], ["りんご{も}好きだ。", "も", "も"], ["駅{まで}歩く。", "まで", "まで"], ["朝{から}雨が降っている。", "から", "から"], ["友だち{に}手紙を書く。", "に", "に"], ["これは何です{か}。", "か", "か"], ["春が来る{と}、花がさく。", "と", "と"], ["寒い{けれど}、外で遊ぶ。", "けれど", "けれど"], ["水{さえ}あれば生きられる。", "さえ", "さえ"], ["一時間{ほど}待った。", "ほど", "ほど"], ["きみ{だけ}に話す。", "だけ", "だけ"], ["雨が降っ{て}きた。", "て", "て"], ["いい天気だ{ね}。", "ね", "ね"], ["早く行こう{よ}。", "よ", "よ"], ["本{や}ノートを買う。", "や", "や"], ["弟{より}兄のほうが背が高い。", "より", "より"], ["走った{が}、間に合わなかった。", "が", "が"], ["のこりは五分{しか}ない。", "しか", "しか"], ["りんご{など}を買った。", "など", "など"]]};
+</script>
+<script>
+/* ===== 品詞クエスト =====
+   クエスト1「品詞分類表の道」：単語を分類表のとおりに分けて、最後に何詞か4択。10問全問正解でクリア */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  var who = ls("hub-player") || "";
+  var SKEY = "hinshi-quest:" + who;
+  function load() { try { return JSON.parse(ls(SKEY) || "null") || { cleared: [], best: {} }; } catch (e) { return { cleared: [], best: {} }; } }
+  function save(s) { ls(SKEY, JSON.stringify(s)); }
+
+  /* ---------- 単語（WORDS は {品詞: [[文, 単語, 言い切り], ...]}） ---------- */
+  var HS = ["動詞", "形容詞", "形容動詞", "名詞", "副詞", "連体詞", "接続詞", "感動詞", "助動詞", "助詞"];
+  /* 分類表の道すじ */
+  var ROUTE = {
+    "動詞": ["自立語", "活用がある", "ウ段の音で終わる"],
+    "形容詞": ["自立語", "活用がある", "「い」で終わる"],
+    "形容動詞": ["自立語", "活用がある", "「だ」で終わる"],
+    "名詞": ["自立語", "活用がない", "主語になる"],
+    "副詞": ["自立語", "活用がない", "修飾語になる", "主に用言を修飾する"],
+    "連体詞": ["自立語", "活用がない", "修飾語になる", "体言だけを修飾する"],
+    "接続詞": ["自立語", "活用がない", "接続語になる"],
+    "感動詞": ["自立語", "活用がない", "独立語になる"],
+    "助動詞": ["付属語", "活用がある"],
+    "助詞": ["付属語", "活用がない"]
+  };
+  var WHY = {
+    "動詞": "動作・作用・存在を表す。言い切りの形がウ段の音（例：走る・読む）で終わる用言。",
+    "形容詞": "性質・状態を表す。言い切りの形が「い」（例：楽しい・高い）で終わる用言。",
+    "形容動詞": "性質・状態を表す。言い切りの形が「だ」（例：静かだ・元気だ）で終わる用言。",
+    "名詞": "ものやことがらの名前。「が」「は」をつけると主語になれる（体言）。",
+    "副詞": "動きの様子や程度を表し、主に用言（動詞・形容詞・形容動詞）をくわしくする。",
+    "連体詞": "体言（名詞）だけをくわしくする。活用しない。",
+    "接続詞": "語と語、文と文などをつなぐ。",
+    "感動詞": "感動・呼びかけ・応答・あいさつなど。ふつう文の初めにあって、独立語になる。",
+    "助動詞": "ほかの単語のあとについて意味をそえる。付属語で、活用がある。",
+    "助詞": "ほかの単語のあとについて、語と語の関係を示したり意味をそえたりする。付属語で、活用がない。"
+  };
+  var STEPS = {
+    jf: { ask: "自立語？ それとも 付属語？", hint: "それだけで意味がわかって文節をつくれる → 自立語", ch: ["自立語", "付属語"], step: "自立語か付属語か" },
+    kt: { ask: "活用はある？", hint: "あとに続く言葉によって、単語の終わりの形が変わる → 活用がある", ch: ["活用がある", "活用がない"], step: "活用があるか" },
+    yg: { ask: "言い切りの形は、どれで終わる？", hint: "「。」で終わる形（言い切りの形）にして考えよう", ch: ["ウ段の音で終わる", "「い」で終わる", "「だ」で終わる"], step: "言い切りの形" },
+    yk: { ask: "文の中で、どんな役目になる？", hint: "分類表の「活用がない」自立語の4つのうち、どれ？", ch: ["主語になる", "修飾語になる", "接続語になる", "独立語になる"], step: "文の中での役目" },
+    sy: { ask: "何をくわしくする（修飾する）？", hint: "動詞・形容詞・形容動詞が用言、名詞が体言", ch: ["主に用言を修飾する", "体言だけを修飾する"], step: "何を修飾するか" }
+  };
+  function stepsFor(h) {
+    var r = ROUTE[h], out = [["jf", r[0]], ["kt", r[1]]];
+    if (r[0] === "自立語") {
+      if (r[1] === "活用がある") out.push(["yg", r[2]]);
+      else { out.push(["yk", r[2]]); if (r[3]) out.push(["sy", r[3]]); }
+    }
+    out.push(["hs", h]);
+    return out;
+  }
+  var GROUP = { "動詞": "y", "形容詞": "y", "形容動詞": "y", "名詞": "n", "副詞": "n", "連体詞": "n", "接続詞": "n", "感動詞": "n", "助動詞": "f", "助詞": "f" };
+  function hsChoices(h) {
+    var same = shuffle(HS.filter(function (x) { return x !== h && GROUP[x] === GROUP[h]; }));
+    var other = shuffle(HS.filter(function (x) { return x !== h && GROUP[x] !== GROUP[h]; }));
+    return shuffle([h].concat(same.concat(other).slice(0, 3)));
+  }
+
+  /* ---------- クエストの一覧 ---------- */
+  var QUESTS = [
+    { n: 1, t: "品詞分類表の道", d: "単語を分類表のとおりに分けて、何詞かを当てよう（10問・全問正解でクリア）", ready: 1 },
+    { n: 2, t: "名詞", d: "普通名詞・固有名詞・数詞・代名詞・形式名詞" },
+    { n: 3, t: "動詞", d: "活用・自動詞と他動詞・可能動詞" },
+    { n: 4, t: "形容詞・形容動詞", d: "「ない」と「だ」の見分け方" },
+    { n: 5, t: "副詞・連体詞", d: "呼応の副詞・まぎらわしい連体詞" },
+    { n: 6, t: "接続詞・感動詞", d: "接続詞のはたらき（順接・逆接など）" },
+    { n: 7, t: "助動詞①", d: "れる・られる／う・よう／た／ない" },
+    { n: 8, t: "助動詞②", d: "そうだ／ようだ／らしい" },
+    { n: 9, t: "助詞①", d: "の／が／さえ" },
+    { n: 10, t: "助詞②", d: "と／で" }
+  ];
+  window.HINSHI_N = QUESTS.length;
+  function show(v) { ["vMap", "vPlay", "vResult"].forEach(function (id) { $(id).hidden = id !== v; }); window.scrollTo(0, 0); }
+
+  function drawMap() {
+    var s = load();
+    $("quests").innerHTML = QUESTS.map(function (q) {
+      var done = s.cleared.indexOf(q.n) >= 0;
+      var open = q.n === 1 || s.cleared.indexOf(q.n - 1) >= 0;
+      var cls = done ? "done" : open && q.ready ? "open" : "lock";
+      var badge = done ? "🏅 クリア" : !open ? "🔒 前のクエストをクリアすると開く" : q.ready ? "▶ 挑戦できる" : "🛠️ じゅんび中";
+      var btn = open && q.ready ? '<button type="button" class="go" data-q="' + q.n + '">' + (done ? "もう一度" : "挑戦する") + '</button>' : "";
+      var best = s.best[q.n] != null ? '<span class="best">さいこう ' + s.best[q.n] + '／10</span>' : "";
+      return '<li class="quest ' + cls + '"><div class="qn">' + q.n + '</div><div class="qb"><b>' + esc(q.t) + '</b><p>' + esc(q.d) + '</p><span class="badge">' + badge + '</span>' + best + '</div>' + btn + '</li>';
+    }).join("");
+    show("vMap");
+  }
+  $("quests").addEventListener("click", function (e) { var b = e.target.closest("[data-q]"); if (b) start(+b.dataset.q); });
+
+  /* 分類表 */
+  $("table").innerHTML = '<div class="tbl">' +
+    '<div class="tc"><b>自立語</b><div class="tc2"><b>活用がある（用言）</b><span>ウ段の音で終わる … <em>動詞</em></span><span>「い」で終わる … <em>形容詞</em></span><span>「だ」で終わる … <em>形容動詞</em></span></div>' +
+    '<div class="tc2"><b>活用がない</b><span>主語になる（体言） … <em>名詞</em></span><span>修飾語になる：主に用言を修飾 … <em>副詞</em></span><span>修飾語になる：体言を修飾 … <em>連体詞</em></span><span>接続語になる … <em>接続詞</em></span><span>独立語になる … <em>感動詞</em></span></div></div>' +
+    '<div class="tc"><b>付属語</b><div class="tc2"><span>活用がある … <em>助動詞</em></span><span>活用がない … <em>助詞</em></span></div></div></div>';
+  $("btnTable").onclick = function () { var t = $("table"); t.hidden = !t.hidden; this.textContent = t.hidden ? "📋 品詞分類表を見る" : "📋 分類表をとじる"; };
+
+  /* ---------- クエスト1 ---------- */
+  var SEC = "品詞分類表の道", RUN = null;
+  var recent = [];
+  try { recent = JSON.parse(ls("hinshi-recent:" + who) || "[]") || []; } catch (e) {}
+  function pickWord(h) {
+    var all = WORDS[h], pool = all.filter(function (w) { return recent.indexOf(w[0]) < 0; });
+    if (!pool.length) pool = all;
+    var w = pool[Math.floor(Math.random() * pool.length)];
+    recent.push(w[0]); if (recent.length > 120) recent = recent.slice(-120);
+    return w;
+  }
+  function start(n) {
+    if (n !== 1) return;
+    var qs = shuffle(HS).map(function (h) { var w = pickWord(h); return { h: h, s: w[0], w: w[1], base: w[2], steps: stepsFor(h), miss: false }; });
+    ls("hinshi-recent:" + who, JSON.stringify(recent));
+    RUN = { qs: qs, i: 0, k: 0, ok: 0 }; window.__RUN = RUN;
+    show("vPlay"); drawQ();
+  }
+  function plain(s) { return s.replace(/[{}]/g, ""); }
+  function drawQ() {
+    var q = RUN.qs[RUN.i], st = q.steps[RUN.k];
+    $("qNo").textContent = "クエスト1　" + (RUN.i + 1) + " ／ " + RUN.qs.length + " 問め";
+    $("qLife").textContent = "正解 " + RUN.ok;
+    $("qBar").style.width = (RUN.i / RUN.qs.length * 100) + "%";
+    $("qSent").innerHTML = esc(q.s).replace(/\{(.+?)\}/, '<mark>$1</mark>');
+    $("qWord").textContent = "「" + q.w + "」";
+    $("qPath").innerHTML = q.steps.slice(0, RUN.k).map(function (x) { return '<span>' + esc(x[1]) + '</span>'; }).join('<i>→</i>');
+    var def = st[0] === "hs" ? { ask: "つまり、何詞？", hint: "ここまでの分類から考えよう", ch: hsChoices(q.h), step: "何詞か" } : STEPS[st[0]];
+    q.cur = def;
+    $("qAsk").textContent = def.ask;
+    $("qHint").textContent = def.hint;
+    $("qChoices").className = "choices" + (def.ch.length === 4 ? " c4" : def.ch.length === 3 ? " c3" : "");
+    $("qChoices").innerHTML = def.ch.map(function (c) { return '<button type="button" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join("");
+    $("qFb").hidden = true; $("qNext").hidden = true;
+  }
+  $("qChoices").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-c]"); if (!b || b.disabled) return;
+    var q = RUN.qs[RUN.i], st = q.steps[RUN.k], ans = b.dataset.c, ok = ans === st[1];
+    [].forEach.call($("qChoices").children, function (x) { x.disabled = true; if (x.dataset.c === st[1]) x.classList.add("right"); });
+    if (!ok) { b.classList.add("wrong"); q.miss = true; }
+    try { HUB.log({ sec: SEC, q: q.w + "（" + plain(q.s) + "）", step: q.cur.step, ans: ans, ok: ok, correct: st[1], kind: "選択" }); } catch (x) {}
+    var last = RUN.k === q.steps.length - 1;
+    var fb = ok ? "⭕ せいかい！" : "❌ 正しくは「" + st[1] + "」";
+    if (st[0] === "yg" && q.base) fb += '<br><span class="sub">言い切りの形は「' + esc(q.base) + '」</span>';
+    if (last) fb += '<div class="why"><b>' + esc(q.h) + '</b>：' + esc(WHY[q.h]) + '<br><span class="sub">分類：' + q.steps.slice(0, -1).map(function (x) { return esc(x[1]); }).join(" → ") + ' → ' + esc(q.h) + '</span></div>';
+    $("qFb").innerHTML = fb; $("qFb").className = "fb " + (ok ? "ok" : "ng"); $("qFb").hidden = false;
+    if (last && !q.miss) RUN.ok++;
+    $("qLife").textContent = "正解 " + RUN.ok;
+    if (ok && !last) { var tok = RUN; var ti = RUN.i, tk = RUN.k; setTimeout(function () { if (RUN !== tok || RUN.i !== ti || RUN.k !== tk) return; RUN.k++; drawQ(); }, 650); return; }
+    $("qNext").hidden = false; $("qNext").textContent = last ? (RUN.i === RUN.qs.length - 1 ? "結果を見る ▶" : "つぎの単語へ ▶") : "つづける ▶";
+    $("qNext").focus();
+  });
+  $("qNext").onclick = function () {
+    var q = RUN.qs[RUN.i];
+    if (RUN.k < q.steps.length - 1) { RUN.k++; drawQ(); return; }
+    RUN.i++; RUN.k = 0;
+    if (RUN.i >= RUN.qs.length) { window.stageEnd(); return; }
+    drawQ();
+  };
+  window.stageEnd = function () {
+    var s = load(), n = RUN.ok, all = RUN.qs.length, clear = n === all;
+    s.best[1] = Math.max(s.best[1] || 0, n);
+    var first = clear && s.cleared.indexOf(1) < 0;
+    if (clear && s.cleared.indexOf(1) < 0) s.cleared.push(1);
+    save(s);
+    try { HUB.mark(clear ? "ステージクリア" : "ステージ終了", { sec: SEC, note: n + "/" + all }); } catch (x) {}
+    var miss = RUN.qs.filter(function (q) { return q.miss; });
+    $("rBody").innerHTML = (clear
+      ? '<div class="res win"><div class="big">🏅</div><h2>クエスト1 クリア！</h2><p>' + all + '問ぜんぶ正解。分類表の道を歩ききったね！' + (first ? "<br>つぎのクエストの鍵が開いたよ。" : "") + '</p></div>'
+      : '<div class="res"><div class="big">' + n + '<small>／' + all + '</small></div><h2>あと ' + (all - n) + '問！</h2><p>全問正解でクリアだよ。毎回ちがう単語が出るから、もう一度挑戦しよう。</p></div>') +
+      (miss.length ? '<h3 class="mh">まちがえた単語</h3><ul class="miss">' + miss.map(function (q) {
+        return '<li><p>' + esc(q.s).replace(/\{(.+?)\}/, '<mark>$1</mark>') + '</p><b>' + esc(q.w) + ' … ' + esc(q.h) + '</b><span>' + q.steps.slice(0, -1).map(function (x) { return esc(x[1]); }).join(" → ") + '</span></li>';
+      }).join("") + '</ul>' : "") +
+      '<div class="rbtn"><button type="button" class="go" id="rAgain">もう一度挑戦する</button><button type="button" class="ghost" id="rMap">クエストの一覧へ</button></div>';
+    show("vResult");
+    $("rAgain").onclick = function () { start(1); };
+    $("rMap").onclick = drawMap;
+  };
+  drawMap();
+  if (window.CATS && CATS.auto) {}
+})();
+</script>
+</body>
+</html>
