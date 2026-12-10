@@ -330,7 +330,7 @@ window.ITEMS = (function () {
   }
   function zukan(s) {
     var cs = DATA.cards, own = cs.filter(function (c) { return s.own[c.id]; }).length;
-    var h = '<p class="it-note">クイズで1回目に正解すると 🪙+10（正誤問題は2倍の 🪙+20）。きのうより前にまちがえた問題を1回目で正解すると「思い出せた！」で 🪙+10 のおまけ。<b>朝6:00〜7:30 は「朝のボーナスタイム」で、問題のコインがさらに2倍！</b>相棒が出世してもコインがもらえるよ。カードは骨董屋で買おう。' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
+    var h = '<p class="it-note">クイズで1回目に正解すると 🪙+10（正誤問題は2倍の 🪙+20）。きのうより前にまちがえた問題を1回目で正解すると「思い出せた！」で 🪙+10 のおまけ。<b>朝6:00〜7:30 は「朝のボーナスタイム」で、問題のコインがさらに2倍！</b>90秒以内に答えつづけて15分たつと「集中ボーナス」🪙+50。相棒が出世してもコインがもらえるよ。カードは骨董屋で買おう。' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
     h += '<div class="it-f" data-f="era"><button type="button" data-x="" class="' + (fEra ? "" : "on") + '">ぜんぶ</button>' + DATA.eras.filter(function (e) { return cs.some(function (c) { return c.era === e; }); }).map(function (e) {
       var a = cs.filter(function (c) { return c.era === e; }), n = a.filter(function (c) { return s.own[c.id]; }).length;
       return '<button type="button" data-x="' + esc(e) + '" class="' + (fEra === e ? "on" : "") + '">' + esc(e) + '<small>' + n + '/' + a.length + '</small></button>';
@@ -479,10 +479,10 @@ window.ITEMS = (function () {
     "sim-nanboku": "muromachi", "muromachi-soudan": "muromachi", "sim-tenka": "azuchi", "hiyoshimaru": "azuchi", "sim-sakoku": "edo1",
     "sim-yoshimune": "edo2", "sim-tanuma": "edo2", "edo2-soudan": "edo2", "bakumatsu-soudan": "bakumatsu" };
   function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
-  function toast(t) {
+  function toast(t, ms) {
     addCss();
     var e = document.createElement("div"); e.className = "it-toast"; e.textContent = t; document.body.appendChild(e);
-    setTimeout(function () { e.remove(); }, 1300);
+    setTimeout(function () { e.remove(); }, ms || 1300);
   }
   /* 1回目で正解：コイン（同じ問題は1日1回まで。相棒の経験値と同じ考え方） */
   var RECALL = 10;
@@ -490,7 +490,24 @@ window.ITEMS = (function () {
   var MORNING = [6 * 60, 7 * 60 + 30];
   function isMorning() { var d = new Date(), m = d.getHours() * 60 + d.getMinutes(); return m >= MORNING[0] && m < MORNING[1]; }
   function dayStart() { var d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  /* 集中ボーナス（2026-12-10 木野さん）：答えと答えの間が90秒以内のまま15分続いたら 🪙+50。続ければ15分ごとに何回でも。
+     ほかのタブで動画を見はじめるなどして90秒あくと、そこから数えなおし。ページをまたいでも続く（localStorage の s.focus {start, last}） */
+  var FOCUS_GAP = 90000, FOCUS_LEN = 15 * 60000, FOCUS_COIN = 50;
+  function focusTick() {
+    if (opts.preview || !player()) return;
+    var s = load(), now = Date.now(), f = s.focus;
+    if (!f || now - f.last > FOCUS_GAP || now < f.last) f = { start: now, last: now };
+    f.last = now;
+    if (now - f.start >= FOCUS_LEN) {
+      f.start = now; s.focus = f; s.coins += FOCUS_COIN; save(s);
+      coinLog("集中ボーナス", "15分つづけて答えた", FOCUS_COIN, s.coins);
+      setTimeout(function () { toast("⏱ 15分集中できた！ 集中ボーナス 🪙+" + FOCUS_COIN, 3000); }, 1400);
+      refresh(); return;
+    }
+    s.focus = f; save(s);
+  }
   function onAnswer(r) {
+    if (player() && r && r.ev === "回答") { try { focusTick(); } catch (e) { } }
     if (!player() || !r || r.ev !== "回答" || r.tryNo !== 1) return;
     var s = load(), d = today(), now = Date.now();
     var k = [r.game, r.sec, r.q, r.step || ""].join("|");
