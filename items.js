@@ -247,6 +247,8 @@ window.ITEMS = (function () {
     "@media(prefers-reduced-motion:reduce){.it-get .face{animation:none}.face{transition:none}}" +
     ".it-try{margin:22px 0 0;padding:12px 14px;border:2px dashed #d8452f;border-radius:16px}" +
     ".it-try b{color:#d8452f}" +
+    ".it-nudge{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:9550;background:#1d3557;color:#fff;font:800 17px/1.5 'Zen Maru Gothic',sans-serif;padding:12px 22px;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.25);text-align:center;max-width:92vw;pointer-events:none}" +
+    ".it-nudge b{color:#f5d77a;font-size:20px}.it-nudge span{font-size:15px;font-weight:700}" +
     ".it-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9600;background:#fff6d8;border:2px solid #e9c95c;color:#6b4c00;font:900 17px/1 'Zen Maru Gothic',sans-serif;padding:8px 16px;border-radius:99px;box-shadow:0 4px 12px rgba(0,0,0,.12);animation:it-up 1.3s ease-out forwards;pointer-events:none}" +
     "@keyframes it-up{0%{opacity:0;transform:translate(-50%,8px)}15%{opacity:1;transform:translate(-50%,0)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}" +
     ".it-f .lb{align-self:center;font-weight:800;font-size:14px;color:var(--sub,#6f6151);margin-right:2px}" +
@@ -330,7 +332,7 @@ window.ITEMS = (function () {
   }
   function zukan(s) {
     var cs = DATA.cards, own = cs.filter(function (c) { return s.own[c.id]; }).length;
-    var h = '<p class="it-note">クイズで1回目に正解すると 🪙+10（正誤問題は2倍の 🪙+20）。きのうより前にまちがえた問題を1回目で正解すると「思い出せた！」で 🪙+10 のおまけ。<b>朝6:00〜7:30 は「朝のボーナスタイム」で、問題のコインがさらに2倍！</b>90秒以内に答えつづけて15分たつと「集中ボーナス」🪙+50。相棒が出世してもコインがもらえるよ。カードは骨董屋で買おう。' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
+    var h = '<p class="it-note">クイズで1回目に正解すると 🪙+10（正誤問題は2倍の 🪙+20）。きのうより前にまちがえた問題を1回目で正解すると「思い出せた！」で 🪙+10 のおまけ。<b>朝6:00〜7:30 は「朝のボーナスタイム」で、問題のコインがさらに2倍！</b>90秒以内に答えつづけて15分たつと「集中ボーナス」🪙+50（ほかのタブに行くと0から）。相棒が出世してもコインがもらえるよ。カードは骨董屋で買おう。' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
     h += '<div class="it-f" data-f="era"><button type="button" data-x="" class="' + (fEra ? "" : "on") + '">ぜんぶ</button>' + DATA.eras.filter(function (e) { return cs.some(function (c) { return c.era === e; }); }).map(function (e) {
       var a = cs.filter(function (c) { return c.era === e; }), n = a.filter(function (c) { return s.own[c.id]; }).length;
       return '<button type="button" data-x="' + esc(e) + '" class="' + (fEra === e ? "on" : "") + '">' + esc(e) + '<small>' + n + '/' + a.length + '</small></button>';
@@ -497,6 +499,7 @@ window.ITEMS = (function () {
     if (opts.preview || !player()) return;
     var s = load(), now = Date.now(), f = s.focus;
     if (!f || now - f.last > FOCUS_GAP || now < f.last) f = { start: now, last: now };
+    delete f.away;
     f.last = now;
     if (now - f.start >= FOCUS_LEN) {
       f.start = now; s.focus = f; s.coins += FOCUS_COIN; save(s);
@@ -506,7 +509,53 @@ window.ITEMS = (function () {
     }
     s.focus = f; save(s);
   }
+  /* 別のタブに移ったら（2026-12-10 木野さん）集中タイムはリセット。ページの移動（ゲームを変える）は数えない：
+     かくれた時刻を f.away に残し、同じページにもどったら（2秒以上はなれていたら）リセット。
+     つぎのページが開いたときは、5秒以内ならページの移動とみなして away を消す */
+  function focusAway() {
+    if (opts.preview || !player()) return;
+    var s = load(); if (!s.focus) return;
+    s.focus.away = Date.now(); save(s);
+  }
+  function focusBack(nav) {
+    if (opts.preview || !player()) return;
+    var s = load(), f = s.focus; if (!f || !f.away) return;
+    var gone = Date.now() - f.away;
+    delete f.away;
+    if (gone >= (nav ? 5000 : 2000)) {
+      var had = Date.now() - f.start >= 60000;
+      s.focus = null; save(s);
+      if (had) setTimeout(function () { toast("👀 ほかのタブに行ったので、集中タイムは0からやりなおし", 3500); }, 300);
+      return;
+    }
+    save(s);
+  }
+  document.addEventListener("visibilitychange", function () {
+    try { if (document.visibilityState === "hidden") { nudgeOff(); focusAway(); } else focusBack(false); } catch (e) { }
+  });
+  document.addEventListener("DOMContentLoaded", function () { try { focusBack(true); } catch (e) { } });
+  /* ステージが終わったとき（2026-12-10 木野さん：終わると動画を見に行ってしまう）：集中タイムの残りを下に出しつづけ、
+     「あと◯秒で次の問題を答えれば続く」をカウントダウン。次に答えるか、タブを離れると消える */
+  var nudgeEl = null, nudgeT = null;
+  function nudgeOff() { if (nudgeT) { clearInterval(nudgeT); nudgeT = null; } if (nudgeEl) { nudgeEl.remove(); nudgeEl = null; } }
+  function focusNudge() {
+    if (opts.preview || !player()) return;
+    var f = load().focus; if (!f) return;
+    nudgeOff(); addCss();
+    nudgeEl = document.createElement("div"); nudgeEl.className = "it-nudge"; nudgeEl.setAttribute("role", "status");
+    document.body.appendChild(nudgeEl);
+    function tick() {
+      var f2 = load().focus, now = Date.now();
+      if (!f2) { nudgeOff(); return; }
+      var left = Math.ceil((FOCUS_GAP - (now - f2.last)) / 1000);
+      if (left <= 0) { nudgeEl.innerHTML = "⏱ 集中タイムがきれちゃった… つぎの問題からまた0分スタート"; clearInterval(nudgeT); nudgeT = null; setTimeout(nudgeOff, 5000); return; }
+      var min = Math.floor((now - f2.start) / 60000), rest = Math.max(1, Math.ceil((FOCUS_LEN - (now - f2.start)) / 60000));
+      nudgeEl.innerHTML = "⏱ 集中タイム <b>" + min + "分</b>　あと" + rest + "分で 🪙+" + FOCUS_COIN + "！<br><span>つぎのステージへ。<b>" + left + "秒</b>以内に答えれば つづくよ</span>";
+    }
+    tick(); nudgeT = setInterval(tick, 1000);
+  }
   function onAnswer(r) {
+    if (r && r.ev === "回答") nudgeOff();
     if (player() && r && r.ev === "回答") { try { focusTick(); } catch (e) { } }
     if (!player() || !r || r.ev !== "回答" || r.tryNo !== 1) return;
     var s = load(), d = today(), now = Date.now();
@@ -642,6 +691,7 @@ window.ITEMS = (function () {
     HUB.mark = function (ev, o) {
       var res = m.apply(this, arguments);
       try { if (/クリア/.test(ev)) setTimeout(function () { onClear(o && o.sec); }, 900); } catch (e) { }
+      try { if (/クリア|終了|結果/.test(ev)) setTimeout(focusNudge, 1200); } catch (e) { }
       return res;
     };
     HUB.__it = 1;
