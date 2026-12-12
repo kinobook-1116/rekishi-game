@@ -198,7 +198,7 @@ for eid,ename,esub in ERAS:
             cl=clue(g)
             if not cl: continue
             qtxt=("この説明にあてはまる言葉は？　"+cl[1]) if cl[0]=='desc' else ("（　　　）にあてはまる言葉は？　"+cl[1])
-            qs.append({"q":qtxt,"opts":opts,"ans":0,"exp":base(g['w'])+"（"+g['r']+"）："+g['d']})
+            qs.append({"q":qtxt,"opts":opts,"ans":0,"exp":base(g['w'])+"（"+g['r']+"）："+g['d']+("<br>💡"+g['x'] if g.get('x') else "")})
             kana=[g['r'].replace('・','')]
             w0=base(g['w']); ans=[w0]; kn=list(kana); tail=""
             for sx,sk in SUFX_KANA:
@@ -209,7 +209,7 @@ for eid,ename,esub in ERAS:
                 if w0==a0: ans=ans+[a1]; kn=kn+[k1]
             if cl[0]=='desc': cz=cl[1]+"<br>👉 答え：＿＿"+tail
             else: cz=cl[1].replace('（　　　）','＿＿'+tail)
-            ts.append({"cloze":cz,"ans":ans,"kana":kn,"choices":opts,"exp":w0+"（"+g['r']+"）"})
+            ts.append({"cloze":cz,"ans":ans,"kana":kn,"choices":opts,"exp":w0+"（"+g['r']+"）"+("<br>💡"+g['x'] if g.get('x') else "")})
         rnd.shuffle(qs); rnd.shuffle(ts)
         n1=f"{cname}のことば①（説明→言葉）"; n2=f"{cname}のことば②（書いてみよう）"
         if qs:

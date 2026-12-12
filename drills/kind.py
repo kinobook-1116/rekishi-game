@@ -56,7 +56,7 @@ def kind(g):
     if re.search(r'(城|郭|御所|閣)$',w): return "城・屋敷"
     if w in ("駅","石塁","信玄堤","関所","藩校","官営工場","八幡製鉄所","蔵屋敷","塩田"): return "施設"
     if w in ("藤原京","平城京","平安京"): return "都"
-    if w in ("門前町","港町","城下町","宿場町","自治都市"): return "町の種類"
+    if w in ("門前町","港町","城下町","宿場町"): return "町の種類"
     if re.search(r'(町|都市)$',w) or w in ("三都","居留地","闇市","出島"): return "町"
     if re.search(r'(街道|航路|切通し)$',w) or w in ("東海道",): return "道・航路"
     if re.search(r'藩$',w) or w in ("幕領",): return "藩・領地"
