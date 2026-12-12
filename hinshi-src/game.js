@@ -233,10 +233,18 @@
       return '<button type="button" class="tk" data-i="' + i + '">' + esc(x[0]) + '</button>';
     }).join("");
   }
+  /* 一度でもまちがえた問題に、その問題の正答率を出す（hubkit.js）。HUB.log と同じ q を作る */
+  function QR(sec, q, step) { try { return window.HUBKIT && HUBKIT.qrate ? HUBKIT.qrate({ game: "hinshi-quest", sec: sec, q: q, step: step }) : ""; } catch (x) { return ""; } }
+  function dqText(q) {
+    if (q.type === "sagase") return toksPlain(q.toks) + "（" + q.h + "を探す）";
+    if (q.type === "soto") return q.it.ask + "：" + q.it.ss.map(plainS).join("／");
+    if (q.type === "ateA") return q.it.ask + "：" + plainS(q.it.s);
+    return "何詞：" + q.toks.map(function (x, i) { return i === q.idx ? "［" + x[0] + "］" : x[0]; }).join("");
+  }
   function dq() {
     var q = DR.qs[DR.i], n = DR.qs.length;
+    $("dQr").innerHTML = QR(DR.sec, dqText(q));
     $("dNo").textContent = (DR.h === "全部" ? "総まとめ" : DR.h) + "・" + MODES[DR.m].i + MODES[DR.m].t + "　" + (DR.i + 1) + " ／ " + n + " 問め";
-    $("dScore").textContent = "正解 " + DR.ok;
     $("dBar").style.width = (DR.i / n * 100) + "%";
     $("dFb").hidden = true; $("dNext").hidden = true; $("dDone").hidden = true;
     $("dChoices").innerHTML = ""; $("dChoices").className = "choices";
@@ -265,7 +273,6 @@
     $("dFb").innerHTML = (ok ? "⭕ せいかい！" : "❌ ざんねん") + (html ? '<div class="naze">' + html + '</div>' : "");
     $("dFb").className = "fb " + (ok ? "ok" : "ng"); $("dFb").hidden = false;
     if (ok) DR.ok++;
-    $("dScore").textContent = "正解 " + DR.ok;
     $("dNext").hidden = false; $("dNext").textContent = DR.i === DR.qs.length - 1 ? "結果を見る ▶" : "つぎへ ▶"; $("dNext").focus();
   }
   function labeled(t, h) {
@@ -368,13 +375,13 @@
   function drawQ() {
     var q = RUN.qs[RUN.i], st = q.steps[RUN.k];
     $("qNo").textContent = "分類表の道　" + (RUN.i + 1) + " ／ " + RUN.qs.length + " 問め";
-    $("qLife").textContent = "正解 " + RUN.ok;
     $("qBar").style.width = (RUN.i / RUN.qs.length * 100) + "%";
     $("qSent").innerHTML = esc(q.s).replace(/\{(.+?)\}/, '<mark>$1</mark>');
     $("qWord").textContent = "「" + q.w + "」";
     $("qPath").innerHTML = q.steps.slice(0, RUN.k).map(function (x) { return '<span>' + esc(x[1]) + '</span>'; }).join('<i>→</i>');
     var def = st[0] === "hs" ? { ask: "つまり、何詞？", hint: "ここまでの分類から考えよう", ch: hsChoices(q.h), step: "何詞か" } : STEPS[st[0]];
     q.cur = def;
+    $("qQr").innerHTML = QR(SEC, q.w + "（" + plain(q.s) + "）", def.step);
     $("qAsk").textContent = def.ask;
     $("qHint").textContent = def.hint;
     $("qChoices").className = "choices" + (def.ch.length === 4 ? " c4" : def.ch.length === 3 ? " c3" : "");
@@ -394,7 +401,6 @@
     if (last) fb += '<div class="why"><b>' + esc(q.h) + '</b>：' + esc(WHY[q.h]) + '<br><span class="sub">分類：' + q.steps.slice(0, -1).map(function (x) { return esc(x[1]); }).join(" → ") + ' → ' + esc(q.h) + '</span></div>';
     $("qFb").innerHTML = fb; $("qFb").className = "fb " + (ok ? "ok" : "ng"); $("qFb").hidden = false;
     if (last && !q.miss) RUN.ok++;
-    $("qLife").textContent = "正解 " + RUN.ok;
     if (ok && !last) { var tok = RUN; var ti = RUN.i, tk = RUN.k; setTimeout(function () { if (RUN !== tok || RUN.i !== ti || RUN.k !== tk) return; RUN.k++; drawQ(); }, 650); return; }
     $("qNext").hidden = false; $("qNext").textContent = last ? (RUN.i === RUN.qs.length - 1 ? "結果を見る ▶" : "つぎの単語へ ▶") : "つづける ▶";
     $("qNext").focus();

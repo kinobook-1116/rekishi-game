@@ -211,7 +211,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612122259"></script><script src="hubkit.js?v=202612122259"></script><script src="items.js?v=202612122259"></script>
+</script><script src="buddy.js?v=202612122305"></script><script src="hubkit.js?v=202612122305"></script><script src="items.js?v=202612122305"></script>
 <div id="app">
  <section id="vMap">
   <h1 class="ttl"><small>理科・生物・ヒトのからだ</small>🫀 呼吸・血液の循環</h1>
@@ -223,7 +223,7 @@ window.HUB = (function () {
   <div class="top"><span id="qNo"></span><span id="qLife"></span></div>
   <div class="prog"><i id="qBar"></i></div>
   <div class="fig" id="qFig" hidden></div>
-  <h2 class="ask" id="qAsk"></h2>
+  <h2 class="ask" id="qAsk"></h2><div id="qQr"></div>
   <p class="hint" id="qHint"></p>
   <div class="choices" id="qChoices"></div>
   <button type="button" class="go decide" id="qDecide" hidden>これで決定</button>
@@ -577,10 +577,12 @@ window.FIG = (function () {
     window.__RUN = RUN;
     show("vPlay"); drawQ();
   }
+  /* 一度でもまちがえた問題に、その問題の正答率を出す（hubkit.js）。HUB.log と同じ sec・q */
+  function QR(sec, q) { try { return window.HUBKIT && HUBKIT.qrate ? HUBKIT.qrate({ game: "rika-hito", sec: sec, q: q }) : ""; } catch (x) { return ""; } }
   function drawQ() {
     var it = RUN.qs[RUN.i], q = it.d;
+    $("qQr").innerHTML = QR(RUN.Q.t, q.q);
     $("qNo").textContent = RUN.Q.t + "　" + (RUN.i + 1) + " ／ " + RUN.qs.length + " 問め";
-    $("qLife").textContent = "正解 " + RUN.ok;
     $("qBar").style.width = (RUN.i / RUN.qs.length * 100) + "%";
     var f = $("qFig");
     if (q.fig && FIG[q.fig]) {
@@ -640,7 +642,6 @@ window.FIG = (function () {
     var fb = ok ? "⭕ せいかい！" : "❌ 正しくは「" + esc(q.tf ? correct : q.a) + "」";
     if (q.y) fb += '<div class="naze"><span class="nz">💡 ' + (ok ? "ポイント" : "なぜ？") + '</span>' + esc(q.y) + '</div>';
     $("qFb").innerHTML = fb; $("qFb").className = "fb " + (ok ? "ok" : "ng"); $("qFb").hidden = false;
-    $("qLife").textContent = "正解 " + RUN.ok;
     $("qNext").hidden = false; $("qNext").textContent = RUN.i === RUN.qs.length - 1 ? "結果を見る ▶" : "つぎの問題へ ▶";
     $("qNext").focus();
   }

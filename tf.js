@@ -6,12 +6,14 @@
   var css=document.createElement("style");
   css.textContent=".opt.sel{border-color:#1d3557!important;background:#e8eef5!important}.opt.sel .mk{background:#1d3557;color:#fff}.tfq{font-weight:900;color:#d8452f}.tfx{margin:6px 0 0;padding-left:1.1em;font-size:14px}";
   document.head.appendChild(css);
+  function tfKey(q){ return q.q+"（"+q.opts.slice().sort().join("／").slice(0,160)+"）"; }
   function cur(){ var st=APP.stages[S.si]; return {st:st,q:st.qs[S.qs[S.qk]]}; }
   window.playTf=function(st){ S.qs=shuffle(st.qs.map(function(x,i){return i;})); S.qk=0; drawTf(st); };
   window.drawTf=function(st){
     var q=st.qs[S.qs[S.qk]]; S.po=shuffle(q.opts.map(function(x,i){return i;})); S.sel=[]; S.tfDone=false; S.tfMiss=false;
+    var qr=typeof QR==="function"?QR(st,tfKey(q)):"";
     app.innerHTML='<div class="card"><div class="small">'+(S.qk+1)+' / '+st.qs.length+'</div>'+
-      '<div class="q">'+q.q.replace(/(正しいもの|誤っているもの|ではないもの|2つ|すべて)/g,'<span class="tfq">$1</span>')+'</div>'+
+      '<div class="q">'+q.q.replace(/(正しいもの|誤っているもの|ではないもの|2つ|すべて)/g,'<span class="tfq">$1</span>')+'</div>'+qr+
       S.po.map(function(i,k){return '<button class="opt" id="f'+i+'" onclick="tfTog('+i+')"><span class="mk">'+MK[k]+'</span><span>'+q.opts[i]+'</span></button>';}).join("")+
       '<button class="btn main" id="tfGo" onclick="tfGo()" disabled>こたえる</button><div id="fb"></div></div>';
   };
@@ -25,7 +27,7 @@
   window.tfGo=function(){
     var c=cur(), st=c.st, q=c.q; if(S.tfDone||!S.sel.length) return; S.tfDone=true;
     var ok=S.sel.length===q.ans.length&&S.sel.every(function(i){return q.ans.indexOf(i)>=0;});
-    var key=q.q+"（"+q.opts.slice().sort().join("／").slice(0,160)+"）";
+    var key=tfKey(q);
     HUB.log({sec:st.name,q:key,ans:S.sel.map(function(i){return q.opts[i];}).join(" ／ "),ok:ok,correct:q.ans.map(function(i){return q.opts[i];}).join(" ／ "),kind:"正誤"});
     var rec={si:S.si,q:q.q+"<br><span class='small'>"+q.opts.join("<br>")+"</span>",a:q.ans.map(function(i){return q.opts[i];}).join("<br>")};
     if(!ok&&!S.tfMiss){

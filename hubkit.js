@@ -75,11 +75,40 @@ window.HUBKIT = (function () {
     if (r.kind === "ペア") return { w: r.q + " ― " + r.correct, pre: "" };
     return { w: r.correct, pre: "" };
   }
+  /* ---------- 問題ごとの正答率（一度でもまちがえた問題だけ、問題の画面に出す） ----------
+     HUBKIT.qrate({sec, q, step, game}) … 問題を出すときに1回だけ呼ぶ。HUB.log に渡すのと同じ sec・q・step を渡す。
+       これまでの「1回目の答え」の正解数 / 出題数を、まちがえたことがあれば html で返す（なければ ""）。
+       呼んだ問題は「新しく出した」と覚えておき、次の答えを1回目として数える
+       （同じページで同じ問題をもう一度出したときも、出題回数に入るように） */
+  var shown = {}, lastGame = "";
+  function hstrip(s) {
+    if (s === undefined || s === null) return "";
+    var d = document.createElement("div"); d.innerHTML = String(s);
+    return (d.textContent || "").replace(/\s+/g, " ").trim().slice(0, 400);
+  }
+  function pageGame() { return lastGame || (location.pathname.split("/").pop() || "").replace(/\.html?$/, ""); }
+  function qkey(o) { return [o.game || pageGame(), hstrip(o.sec), hstrip(o.q), o.step || ""].join("|"); }
+  function qstat(o) {
+    var x = loadRev()[qkey(o)];
+    if (!x || !x.miss || !x.fn) return null;
+    return { n: x.fn, ok: Math.max(0, x.fn - x.fmiss), miss: x.miss };
+  }
+  function qrate(o) {
+    o = o || {}; if (!player()) return "";
+    var k = qkey(o), st = qstat(o); shown[k] = 1;
+    if (!st) return "";
+    addCss();
+    var pct = Math.round(st.ok / st.n * 100), cls = pct >= 80 ? "hi" : pct >= 50 ? "mid" : "lo";
+    if (o.mini) return ' <span class="hk-qrate mini ' + cls + '" title="この問題の正答率（これまで ' + st.n + '回中 ' + st.ok + '回正解）">📊' + pct + '%</span>';
+    return '<div class="hk-qrate ' + cls + '">📊 この問題の正答率 <b>' + pct + '%</b><span>（これまで ' + st.n + '回中 ' + st.ok + '回正解）</span></div>';
+  }
   function onAnswer(r) {
+    if (r && r.game) lastGame = r.game;
     if (!r || r.ev !== "回答" || (r.ok !== "○" && r.ok !== "×") || !player()) return;
     var o = loadRev(), k = key(r), x = o[k] || { g: r.game, t: r.title, sec: r.sec, q: r.q, step: r.step || "", n: 0, miss: 0, fn: 0, fmiss: 0 };
     x.c = r.correct; x.t = r.title; x.n++; if (r.ok === "×") x.miss++;
-    if (r.tryNo === 1) {
+    var first = r.tryNo === 1 || shown[k]; delete shown[k];
+    if (first) {
       x.fn++; if (r.ok === "×") x.fmiss++;
       /* 2回続けて1回目でまちがえたら、1時間は復習で選べない（ひと休み） */
       if (r.ok === "×" && x.lastFirst === "×") x.cool = Date.now(); else if (r.ok === "○") delete x.cool;
@@ -154,7 +183,8 @@ window.HUBKIT = (function () {
   }
 
   /* ---------- 📖 ボタンと辞書パネル ---------- */
-  var css = "rt{font-size:.5em;font-weight:700;color:#7a6a55}ruby{ruby-position:over}.hk-bar{position:fixed;left:0;right:0;bottom:0;z-index:9100;display:flex;justify-content:space-around;background:#fffdf7;border-top:2px solid #e6d9bf;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.08)}" +
+  var css = ".hk-qrate{display:inline-block;margin:6px 0 2px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#fdecea;color:#a23b2a;border:1.5px solid #f0b8ad}.hk-qrate b{font-size:15px;margin:0 2px}.hk-qrate span{font-weight:600;font-size:12px;opacity:.85}.hk-qrate.mini{margin:0 0 0 4px;padding:0 6px;font-size:11px;vertical-align:middle;white-space:nowrap}.hk-qrate.mid{background:#fff4dc;color:#8a5a00;border-color:#efd28f}.hk-qrate.hi{background:#e6f4ea;color:#2d6a3e;border-color:#aed8b9}" +
+    "rt{font-size:.5em;font-weight:700;color:#7a6a55}ruby{ruby-position:over}.hk-bar{position:fixed;left:0;right:0;bottom:0;z-index:9100;display:flex;justify-content:space-around;background:#fffdf7;border-top:2px solid #e6d9bf;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.08)}" +
     ".hk-bar button{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;border-radius:12px;padding:4px 2px;font:800 12px/1.2 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;color:#6f6151;cursor:pointer}" +
     ".hk-bar button .i{position:relative;font-size:24px;line-height:28px;height:28px;display:block}" +
     ".hk-bar button .i.pet img{height:30px;width:auto;margin-top:-2px}" +
@@ -370,7 +400,7 @@ window.HUBKIT = (function () {
     t.parentNode.replaceChild(frag, t);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadFuri); else setTimeout(loadFuri, 0);
-  return { onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key, barActive: barActive };
+  return { qrate: qrate, qstat: qstat, onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key, barActive: barActive };
 })();
 
 /* 地図でさがせ：1問ごとに出す●をえらぶ（2026-12-07 木野さんの指摘から）

@@ -242,7 +242,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612121210"></script><script src="hubkit.js?v=202612121210"></script><script src="items.js?v=202612121210"></script>
+</script><script src="buddy.js?v=202612122305"></script><script src="hubkit.js?v=202612122305"></script><script src="items.js?v=202612122305"></script>
 <div class="game" id="game" aria-live="polite"></div>
 
 <script>
@@ -1186,7 +1186,7 @@ window.HUB = (function () {
       ${hud("豊臣秀吉")}
       ${scene("秀吉博士クイズ", `第${i + 1}問 / ${QUIZ.length}`, "bg-end", false)}
       <div class="window">
-        <p class="msg"><b>第${i + 1}問</b>　${Q.q}</p>
+        <p class="msg"><b>第${i + 1}問</b>　${Q.q}</p>${(() => { try { return window.HUBKIT && HUBKIT.qrate ? HUBKIT.qrate({ sec: "秀吉博士クイズ", q: Q.q }) : ""; } catch (e) { return ""; } })()}
         <div class="choices">${opts.map((o, k) => `<button class="choice" type="button" data-q="${k}">${esc(o.t)}</button>`).join("")}</div>
         <div id="qres"></div>
       </div>`);

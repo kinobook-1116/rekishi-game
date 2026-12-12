@@ -173,7 +173,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612121210"></script><script src="hubkit.js?v=202612121210"></script><script src="items.js?v=202612121210"></script><script src="cats.js?v=202612121210"></script>
+</script><script src="buddy.js?v=202612122305"></script><script src="hubkit.js?v=202612122305"></script><script src="items.js?v=202612122305"></script><script src="cats.js?v=202612122305"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -251,7 +251,7 @@ function renderTop(){
   if(state.mode==="title"){topEl.innerHTML="";pbar.style.display="none";return;}
   const c = CHAPTERS[state.ci];
   const label = state.mode==="final" ? "結果発表" : c.no+"　"+c.title;
-  topEl.innerHTML = `<span class="pill" style="border-color:${c?c.color:'var(--line)'}">${label}</span><span class="pill">🎯 正答率 ${state.total?Math.round(state.score/state.total*100):0}%</span>`;
+  topEl.innerHTML = `<span class="pill" style="border-color:${c?c.color:'var(--line)'}">${label}</span>`;
   pbar.style.display="block";
   const planned = state.plan.reduce((a,i)=>a+CHAPTERS[i].scenes.length*2,0);
   pfill.style.width = (state.total/planned*100)+"%";
@@ -350,7 +350,7 @@ function sceneHTML(){
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="year">${s.year}</span><span class="small">${sub}</span></div>
     <div class="who"><div class="face">${w.face}</div><div class="name">${w.name}</div></div>
     <div class="bubble">${s.text}</div>
-    ${top}
+    ${top}${(state.qr&&state.qr[step])||""}
     ${body}
     <div id="res"></div>
   </div>`;
@@ -361,7 +361,10 @@ function render(){ app.innerHTML = sceneHTML(); renderTop(); toTop(); }
 function scene(){
   state.mode="scene"; state.answered=false; state.step=1; state.tried1=[]; state.tried2=[];
   state.fb={1:false,2:false}; state.tallied={1:false,2:false};
-  const {s} = cur();
+  const {s,c} = cur();
+  /* 一度でもまちがえた問題に、その問題の正答率を出す（hubkit.js）。HUB.log と同じ sec・q・step */
+  state.qr={1:"",2:""};
+  try{ if(window.HUBKIT&&HUBKIT.qrate) state.qr={1:HUBKIT.qrate({sec:c.no+" "+c.title,q:SCQ(1),step:"判断"}),2:HUBKIT.qrate({sec:c.no+" "+c.title,q:SCQ(2),step:"理由"})}; }catch(e){}
   state.order1 = shuffle(s.choices.map((x,i)=>i));
   state.order2 = shuffle(s.why.choices.map((x,i)=>i));
   render();

@@ -72,10 +72,12 @@
     window.__RUN = RUN;
     show("vPlay"); drawQ();
   }
+  /* 一度でもまちがえた問題に、その問題の正答率を出す（hubkit.js）。HUB.log と同じ sec・q */
+  function QR(sec, q) { try { return window.HUBKIT && HUBKIT.qrate ? HUBKIT.qrate({ game: "rika-hito", sec: sec, q: q }) : ""; } catch (x) { return ""; } }
   function drawQ() {
     var it = RUN.qs[RUN.i], q = it.d;
+    $("qQr").innerHTML = QR(RUN.Q.t, q.q);
     $("qNo").textContent = RUN.Q.t + "　" + (RUN.i + 1) + " ／ " + RUN.qs.length + " 問め";
-    $("qLife").textContent = "正解 " + RUN.ok;
     $("qBar").style.width = (RUN.i / RUN.qs.length * 100) + "%";
     var f = $("qFig");
     if (q.fig && FIG[q.fig]) {
@@ -135,7 +137,6 @@
     var fb = ok ? "⭕ せいかい！" : "❌ 正しくは「" + esc(q.tf ? correct : q.a) + "」";
     if (q.y) fb += '<div class="naze"><span class="nz">💡 ' + (ok ? "ポイント" : "なぜ？") + '</span>' + esc(q.y) + '</div>';
     $("qFb").innerHTML = fb; $("qFb").className = "fb " + (ok ? "ok" : "ng"); $("qFb").hidden = false;
-    $("qLife").textContent = "正解 " + RUN.ok;
     $("qNext").hidden = false; $("qNext").textContent = RUN.i === RUN.qs.length - 1 ? "結果を見る ▶" : "つぎの問題へ ▶";
     $("qNext").focus();
   }

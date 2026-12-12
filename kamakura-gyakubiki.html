@@ -64,7 +64,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612121210"></script><script src="hubkit.js?v=202612121210"></script><script src="items.js?v=202612121210"></script>
+</script><script src="buddy.js?v=202612122305"></script><script src="hubkit.js?v=202612122305"></script><script src="items.js?v=202612122305"></script>
 <title>鎌倉〜室町 逆引き三択</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -163,13 +163,15 @@ const app=document.getElementById('app'),meta=document.getElementById('meta'),ba
 let order=[],i=0,correct=0,missed=[];
 const shuffle=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
 function start(list,mode){order=mode==="random"?shuffle(list):list.slice();i=0;correct=0;missed=[];show()}
+/* 一度でもまちがえた問題に、その問題の正答率を出す（hubkit.js） */
+function QR(sec,q){try{return window.HUBKIT&&HUBKIT.qrate?HUBKIT.qrate({sec:sec,q:q}):""}catch(e){return ""}}
 function show(){
   const [n,term,desc,ds]=Q[order[i]];
-  meta.textContent=`${i+1} / ${order.length}　正解 ${correct}`;
+  meta.textContent=`${i+1} / ${order.length}`;
   bar.style.width=(i/order.length*100)+"%";
   const ch=shuffle([n,...ds]);
   app.innerHTML=`<div class="card"><div class="qhead">空欄【${n}】</div>
-  <p class="term">${term}</p><p class="ask">これを説明しているものはどれ？</p>
+  <p class="term">${term}</p>${QR("逆引き三択",term)}<p class="ask">これを説明しているものはどれ？</p>
   <div class="choices">${ch.map((c,k)=>`<button id="c${k}" data-n="${c}"><span class="k">${"アイウ"[k]}</span><span>${byNo(c)[2]}</span></button>`).join("")}</div>
   <div id="fb"></div></div>`;
   app.querySelectorAll('.choices button').forEach(b=>b.onclick=()=>answer(b,n));
@@ -187,7 +189,7 @@ function answer(b,n){
   const last=i===order.length-1;
   document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'ng'}"><b>${ok?'正解':'不正解'}</b>　ほかの選択肢が何の説明かも確認しておこう</div>
   <div class="row" style="margin-top:12px"><button class="btn" id="next">${last?'結果を見る':'次の問題'}</button></div>`;
-  meta.textContent=`${i+1} / ${order.length}　正解 ${correct}`;
+  meta.textContent=`${i+1} / ${order.length}`;
   const nx=document.getElementById('next');nx.focus();
   nx.onclick=()=>{i++;last?result():show()};
 }
