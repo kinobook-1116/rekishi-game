@@ -321,7 +321,7 @@ window.ITEMS = (function () {
     root = el; opts = o || {}; addCss();
     loadData(function () { startLedger(); draw(); claimSets(); });
   }
-  function refresh() { try { boostStart(); } catch (e) { } if (root && DATA) draw(); }
+  function refresh() { try { boostBadge(); } catch (e) { } if (root && DATA) draw(); }
   function draw() {
     if (!root) return;
     if (!player()) { root.innerHTML = '<p class="it-empty">右上で「のん」か「お試し」をえらぶと、図鑑と骨董屋が使えるよ。</p>'; return; }
@@ -493,7 +493,7 @@ window.ITEMS = (function () {
   /* 朝のボーナスタイム：6:00〜7:30 は問題に正解したときのコイン（思い出せたボーナスもふくむ）が2倍（2026-12-09 木野さん）。端末の時計で判定 */
   var MORNING = [6 * 60, 7 * 60 + 30];
   function isMorning() { var d = new Date(), m = d.getHours() * 60 + d.getMinutes(); return m >= MORNING[0] && m < MORNING[1]; }
-  /* はじめの15分ボーナス（2026-12-12 木野さん）：その日はじめてゲーム館を開いてから（プレイヤーが決まってから）15分間は、
+  /* はじめの15分ボーナス（2026-12-12 木野さん）：その日はじめて問題に答えたとき（正誤は問わない）から15分間は、
      問題に正解したときのコインが2倍。朝のボーナスタイムと重なれば 2倍×2倍＝4倍。端末の時計で判定（s.boost {date, start}） */
   var BOOST_LEN = 15 * 60000;
   function boostStart() {
@@ -501,7 +501,7 @@ window.ITEMS = (function () {
     var s = load(), d = today();
     if (!s.boost || s.boost.date !== d) {
       s.boost = { date: d, start: Date.now() }; save(s);
-      setTimeout(function () { toast("🌟 今日はじめてのログイン！ 15分間コイン" + (isMorning() ? "4倍（朝のボーナスつき）" : "2倍"), 3500); }, 600);
+      setTimeout(function () { toast("🌟 今日はじめての回答！ ここから15分間コイン" + (isMorning() ? "4倍（朝のボーナスつき）" : "2倍"), 3500); }, 600);
     }
     boostBadge();
     return s.boost;
@@ -567,7 +567,7 @@ window.ITEMS = (function () {
   document.addEventListener("visibilitychange", function () {
     try { if (document.visibilityState === "hidden") { nudgeOff(); focusAway(); } else focusBack(false); } catch (e) { }
   });
-  document.addEventListener("DOMContentLoaded", function () { try { focusBack(true); } catch (e) { } try { boostStart(); } catch (e) { } });
+  document.addEventListener("DOMContentLoaded", function () { try { focusBack(true); } catch (e) { } try { boostBadge(); } catch (e) { } });
   /* ステージが終わったとき（2026-12-10 木野さん：終わると動画を見に行ってしまう）：集中タイムの残りを下に出しつづけ、
      「あと◯秒で次の問題を答えれば続く」をカウントダウン。次に答えるか、タブを離れると消える */
   var nudgeEl = null, nudgeT = null;
@@ -590,9 +590,8 @@ window.ITEMS = (function () {
   }
   function onAnswer(r) {
     if (r && r.ev === "回答") nudgeOff();
-    if (player() && r && r.ev === "回答") { try { focusTick(); } catch (e) { } }
+    if (player() && r && r.ev === "回答") { try { focusTick(); } catch (e) { } try { boostStart(); } catch (e) { } }
     if (!player() || !r || r.ev !== "回答" || r.tryNo !== 1) return;
-    try { boostStart(); } catch (e) { }
     var s = load(), d = today(), now = Date.now();
     var k = [r.game, r.sec, r.q, r.step || ""].join("|");
     s.miss = s.miss || {}; s.recall = s.recall || {};
