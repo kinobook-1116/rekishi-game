@@ -121,7 +121,8 @@ window.ITEMS = (function () {
     var memo = [];
     if (a.recall) memo.push("思い出せた " + a.recall + "問");
     if (a.tf) memo.push("正誤問題 " + a.tf + "問（2倍）");
-    coinLog("問題に正解", a.n + "問（" + a.games.join("・") + "）", a.sum, a.bal - (a.extra || 0), memo.join("、"));
+    coinLog("問題に正解", a.n + "問（" + a.games.join("・") + "）", a.sum, a.bal - (a.extra || 0) - (a.bx || 0), memo.join("、"));
+    if (a.bx) coinLog("はじめの15分ボーナス", a.bn + "問ぶんが2倍", a.bx, a.bal - (a.extra || 0), "その日はじめてのログインから15分");
     if (a.extra) coinLog("朝のボーナスタイム", a.mn + "問ぶんが2倍", a.extra, a.bal, "6:00〜7:30");
   }
   /* はじめて記録するとき、そのときの残高を1行（これより前の出入りは残っていない） */
@@ -248,6 +249,7 @@ window.ITEMS = (function () {
     ".it-try{margin:22px 0 0;padding:12px 14px;border:2px dashed #d8452f;border-radius:16px}" +
     ".it-try b{color:#d8452f}" +
     ".it-nudge{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:9550;background:#1d3557;color:#fff;font:800 17px/1.5 'Zen Maru Gothic',sans-serif;padding:12px 22px;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.25);text-align:center;max-width:92vw;pointer-events:none}" +
+    ".it-boost{position:fixed;right:10px;top:10px;z-index:9500;background:#fff6d8;border:2px solid #e9c95c;color:#6b4c00;font:800 14px/1 'Zen Maru Gothic',sans-serif;padding:7px 12px;border-radius:99px;box-shadow:0 3px 10px rgba(0,0,0,.15);pointer-events:none}.it-boost b{color:#c0392b;font-size:16px}" +
     ".it-nudge b{color:#f5d77a;font-size:20px}.it-nudge span{font-size:15px;font-weight:700}" +
     ".it-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9600;background:#fff6d8;border:2px solid #e9c95c;color:#6b4c00;font:900 17px/1 'Zen Maru Gothic',sans-serif;padding:8px 16px;border-radius:99px;box-shadow:0 4px 12px rgba(0,0,0,.12);animation:it-up 1.3s ease-out forwards;pointer-events:none}" +
     "@keyframes it-up{0%{opacity:0;transform:translate(-50%,8px)}15%{opacity:1;transform:translate(-50%,0)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}" +
@@ -319,7 +321,7 @@ window.ITEMS = (function () {
     root = el; opts = o || {}; addCss();
     loadData(function () { startLedger(); draw(); claimSets(); });
   }
-  function refresh() { if (root && DATA) draw(); }
+  function refresh() { try { boostStart(); } catch (e) { } if (root && DATA) draw(); }
   function draw() {
     if (!root) return;
     if (!player()) { root.innerHTML = '<p class="it-empty">右上で「のん」か「お試し」をえらぶと、図鑑と骨董屋が使えるよ。</p>'; return; }
@@ -491,6 +493,38 @@ window.ITEMS = (function () {
   /* 朝のボーナスタイム：6:00〜7:30 は問題に正解したときのコイン（思い出せたボーナスもふくむ）が2倍（2026-12-09 木野さん）。端末の時計で判定 */
   var MORNING = [6 * 60, 7 * 60 + 30];
   function isMorning() { var d = new Date(), m = d.getHours() * 60 + d.getMinutes(); return m >= MORNING[0] && m < MORNING[1]; }
+  /* はじめの15分ボーナス（2026-12-12 木野さん）：その日はじめてゲーム館を開いてから（プレイヤーが決まってから）15分間は、
+     問題に正解したときのコインが2倍。朝のボーナスタイムと重なれば 2倍×2倍＝4倍。端末の時計で判定（s.boost {date, start}） */
+  var BOOST_LEN = 15 * 60000;
+  function boostStart() {
+    if (opts.preview || !player()) return null;
+    var s = load(), d = today();
+    if (!s.boost || s.boost.date !== d) {
+      s.boost = { date: d, start: Date.now() }; save(s);
+      setTimeout(function () { toast("🌟 今日はじめてのログイン！ 15分間コイン" + (isMorning() ? "4倍（朝のボーナスつき）" : "2倍"), 3500); }, 600);
+    }
+    boostBadge();
+    return s.boost;
+  }
+  function boostLeft() {
+    var s = load(), b = s.boost;
+    if (!b || b.date !== today()) return 0;
+    var left = b.start + BOOST_LEN - Date.now();
+    return left > 0 && left <= BOOST_LEN ? left : 0;
+  }
+  var badgeEl = null, badgeT = null;
+  function boostBadge() {
+    if (badgeT || !document.body) return;
+    addCss();
+    function tick() {
+      var left = boostLeft();
+      if (!left || opts.preview || !player()) { clearInterval(badgeT); badgeT = null; if (badgeEl) { badgeEl.remove(); badgeEl = null; } return; }
+      if (!badgeEl) { badgeEl = document.createElement("div"); badgeEl.className = "it-boost"; badgeEl.setAttribute("role", "status"); document.body.appendChild(badgeEl); }
+      var sec = Math.ceil(left / 1000), mm = Math.floor(sec / 60), ss = sec % 60;
+      badgeEl.innerHTML = "🪙 <b>" + (isMorning() ? "4" : "2") + "倍</b>タイム あと" + mm + ":" + (ss < 10 ? "0" : "") + ss;
+    }
+    tick(); if (badgeEl) badgeT = setInterval(tick, 1000);
+  }
   function dayStart() { var d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
   /* 集中ボーナス（2026-12-10 木野さん）：答えと答えの間が90秒以内のまま15分続いたら 🪙+50。続ければ15分ごとに何回でも。
      ほかのタブで動画を見はじめるなどして90秒あくと、そこから数えなおし。ページをまたいでも続く（localStorage の s.focus {start, last}） */
@@ -533,7 +567,7 @@ window.ITEMS = (function () {
   document.addEventListener("visibilitychange", function () {
     try { if (document.visibilityState === "hidden") { nudgeOff(); focusAway(); } else focusBack(false); } catch (e) { }
   });
-  document.addEventListener("DOMContentLoaded", function () { try { focusBack(true); } catch (e) { } });
+  document.addEventListener("DOMContentLoaded", function () { try { focusBack(true); } catch (e) { } try { boostStart(); } catch (e) { } });
   /* ステージが終わったとき（2026-12-10 木野さん：終わると動画を見に行ってしまう）：集中タイムの残りを下に出しつづけ、
      「あと◯秒で次の問題を答えれば続く」をカウントダウン。次に答えるか、タブを離れると消える */
   var nudgeEl = null, nudgeT = null;
@@ -558,6 +592,7 @@ window.ITEMS = (function () {
     if (r && r.ev === "回答") nudgeOff();
     if (player() && r && r.ev === "回答") { try { focusTick(); } catch (e) { } }
     if (!player() || !r || r.ev !== "回答" || r.tryNo !== 1) return;
+    try { boostStart(); } catch (e) { }
     var s = load(), d = today(), now = Date.now();
     var k = [r.game, r.sec, r.q, r.step || ""].join("|");
     s.miss = s.miss || {}; s.recall = s.recall || {};
@@ -575,15 +610,19 @@ window.ITEMS = (function () {
     if (old && !s.recall[k]) { s.recall[k] = 1; got += RECALL * mul; msg = " 思い出せた！"; }
     delete s.miss[k];
     if (!got) { save(s); return; }
-    var extra = isMorning() ? got : 0;
-    s.coins += got + extra; save(s);
-    ansAgg = ansAgg || { n: 0, sum: 0, recall: 0, tf: 0, games: [], extra: 0, mn: 0 };
-    ansAgg.n++; ansAgg.sum += got; ansAgg.bal = s.coins; if (extra) { ansAgg.extra += extra; ansAgg.mn++; } if (msg.indexOf("思い出せた") >= 0) ansAgg.recall++; if (mul > 1) ansAgg.tf++;
+    /* はじめの15分で2倍、朝のボーナスタイムでさらに2倍（重なれば4倍） */
+    var bx = boostLeft() ? got : 0;
+    var extra = isMorning() ? got + bx : 0;
+    s.coins += got + bx + extra; save(s);
+    ansAgg = ansAgg || { n: 0, sum: 0, recall: 0, tf: 0, games: [], extra: 0, mn: 0, bx: 0, bn: 0 };
+    ansAgg.n++; ansAgg.sum += got; ansAgg.bal = s.coins; if (extra) { ansAgg.extra += extra; ansAgg.mn++; } if (bx) { ansAgg.bx = (ansAgg.bx || 0) + bx; ansAgg.bn = (ansAgg.bn || 0) + 1; } if (msg.indexOf("思い出せた") >= 0) ansAgg.recall++; if (mul > 1) ansAgg.tf++;
     if (ansAgg.games.indexOf(r.title || r.game) < 0) ansAgg.games.push(r.title || r.game);
     if (!ansT) ansT = setTimeout(flushAns, 180000);
     if (mul > 1) msg += " 正誤問題は2倍！";
-    if (extra) msg += " 朝のボーナスタイムでさらに2倍！";
-    toast("🪙 +" + (got + extra) + msg); refresh();
+    if (bx && extra) msg += " はじめの15分×朝のボーナスタイムで4倍！";
+    else if (bx) msg += " はじめの15分で2倍！";
+    else if (extra) msg += " 朝のボーナスタイムでさらに2倍！";
+    toast("🪙 +" + (got + bx + extra) + msg); refresh();
   }
   var GAMES = null;
   function loadGames(cb) {
