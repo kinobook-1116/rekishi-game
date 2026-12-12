@@ -121,8 +121,9 @@ window.ITEMS = (function () {
     var memo = [];
     if (a.recall) memo.push("思い出せた " + a.recall + "問");
     if (a.tf) memo.push("正誤問題 " + a.tf + "問（2倍）");
-    coinLog("問題に正解", a.n + "問（" + a.games.join("・") + "）", a.sum, a.bal - (a.extra || 0) - (a.bx || 0), memo.join("、"));
-    if (a.bx) coinLog("はじめの15分ボーナス", a.bn + "問ぶんが2倍", a.bx, a.bal - (a.extra || 0), "その日はじめてのログインから15分");
+    coinLog("問題に正解", a.n + "問（" + a.games.join("・") + "）", a.sum, a.bal - (a.extra || 0) - (a.bx || 0) - (a.kx || 0), memo.join("、"));
+    if (a.bx) coinLog("はじめの15分ボーナス", a.bn + "問ぶんが2倍", a.bx, a.bal - (a.extra || 0) - (a.kx || 0), "その日はじめて答えてから15分");
+    if (a.kx) coinLog("打ち出の小槌", a.kn + "問ぶんが2倍", a.kx, a.bal - (a.extra || 0), "小槌を使ってから15分");
     if (a.extra) coinLog("朝のボーナスタイム", a.mn + "問ぶんが2倍", a.extra, a.bal, "6:00〜7:30");
   }
   /* はじめて記録するとき、そのときの残高を1行（これより前の出入りは残っていない） */
@@ -249,6 +250,7 @@ window.ITEMS = (function () {
     ".it-try{margin:22px 0 0;padding:12px 14px;border:2px dashed #d8452f;border-radius:16px}" +
     ".it-try b{color:#d8452f}" +
     ".it-nudge{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:9550;background:#1d3557;color:#fff;font:800 17px/1.5 'Zen Maru Gothic',sans-serif;padding:12px 22px;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.25);text-align:center;max-width:92vw;pointer-events:none}" +
+    ".it-kozuchi.off{filter:grayscale(1);opacity:.6}" +
     ".it-boost{position:fixed;right:10px;top:10px;z-index:9500;background:#fff6d8;border:2px solid #e9c95c;color:#6b4c00;font:800 14px/1 'Zen Maru Gothic',sans-serif;padding:7px 12px;border-radius:99px;box-shadow:0 3px 10px rgba(0,0,0,.15);pointer-events:none}.it-boost b{color:#c0392b;font-size:16px}" +
     ".it-nudge b{color:#f5d77a;font-size:20px}.it-nudge span{font-size:15px;font-weight:700}" +
     ".it-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9600;background:#fff6d8;border:2px solid #e9c95c;color:#6b4c00;font:900 17px/1 'Zen Maru Gothic',sans-serif;padding:8px 16px;border-radius:99px;box-shadow:0 4px 12px rgba(0,0,0,.12);animation:it-up 1.3s ease-out forwards;pointer-events:none}" +
@@ -371,6 +373,7 @@ window.ITEMS = (function () {
     h += '<div class="it-shelf it-mys"><h3>🎁 ふしぎな宝箱</h3><p class="lock">開いているたなのカードから1枚。★1〜★4のどれが出るかはお楽しみ。もう持っているカードが出たら、骨董屋の値段の半分がコインでもどるよ。</p>' +
       (nOpen ? '<button type="button" class="it-btn" data-boxbuy="1"' + (s.coins >= BOX_PRICE ? "" : " disabled") + '>🎁 ' + BOX_PRICE + ' コインで買う</button>' + (s.coins >= BOX_PRICE ? "" : '<span class="lock" style="margin-left:6px">あと ' + (BOX_PRICE - s.coins) + ' コイン</span>')
         : '<p class="lock">まだ開いているたながないよ。ステージをクリアしよう。</p>') + '</div>';
+    h += kozuchiShelf(s);
     DATA.eras.forEach(function (e) {
       if (!DATA.cards.some(function (c) { return c.era === e; })) return;
       var open = !!s.shop[e], left = DATA.cards.filter(function (c) { return c.era === e && !s.own[c.id]; });
@@ -499,6 +502,7 @@ window.ITEMS = (function () {
   function boostStart() {
     if (opts.preview || !player()) return null;
     var s = load(), d = today();
+    if (kozuchiLeft()) { boostBadge(); return null; }
     if (!s.boost || s.boost.date !== d) {
       s.boost = { date: d, start: Date.now() }; save(s);
       setTimeout(function () { toast("🌟 今日はじめての回答！ ここから15分間コイン" + (isMorning() ? "4倍（朝のボーナスつき）" : "2倍"), 3500); }, 600);
@@ -512,16 +516,53 @@ window.ITEMS = (function () {
     var left = b.start + BOOST_LEN - Date.now();
     return left > 0 && left <= BOOST_LEN ? left : 0;
   }
+  /* 打ち出の小槌（2026-12-12 木野さん）：骨董屋で1日1回だけ 200コイン。買ってから15分間、問題に正解したときのコインが2倍（朝のボーナスタイムと重なれば4倍）。
+     はじめの15分ボーナスとはいっしょに使えない：ボーナス中は売り場をグレーアウト。小槌を先に使ったら、はじめの15分は小槌が終わってから次に答えたときに始まる（s.kozuchi {date, start}） */
+  var KOZUCHI_PRICE = 200, KOZUCHI_LEN = 15 * 60000, kozuchiT = null;
+  function kozuchiLeft() {
+    var k = load().kozuchi;
+    if (!k || k.date !== today()) return 0;
+    var left = k.start + KOZUCHI_LEN - Date.now();
+    return left > 0 && left <= KOZUCHI_LEN ? left : 0;
+  }
+  function mmss(ms) { var sec = Math.ceil(ms / 1000); return Math.floor(sec / 60) + ":" + (sec % 60 < 10 ? "0" : "") + sec % 60; }
+  function kozuchiShelf(s) {
+    var used = s.kozuchi && s.kozuchi.date === today(), kl = kozuchiLeft(), bl = boostLeft(), ok = s.coins >= KOZUCHI_PRICE;
+    var why = kl ? "🔨 小槌タイム中！ あと " + mmss(kl) : used ? "今日はもう使ったよ。また明日！"
+      : bl ? "はじめの15分ボーナス中は使えないよ（あと " + mmss(bl) + "）" : !ok ? "あと " + (KOZUCHI_PRICE - s.coins) + " コイン" : "";
+    var can = !used && !bl && ok;
+    /* ボーナスや小槌が終わったら、売り場をかきなおす */
+    if ((bl || kl) && !kozuchiT) kozuchiT = setTimeout(function () { kozuchiT = null; refresh(); }, (bl || kl) + 500);
+    return '<div class="it-shelf it-mys it-kozuchi' + (can ? "" : " off") + '"><h3>🔨 打ち出の小槌</h3>' +
+      '<p class="lock">ふれば宝が出てくる、昔話の小槌。使ってから15分間、問題に正解したときのコインが2倍になるよ。朝のボーナスタイム（6:00〜7:30）なら4倍！ 1日1回だけ。はじめの15分ボーナスとはいっしょに使えないよ。</p>' +
+      '<p class="lock" style="font-size:13px">📜 おとぎ話「一寸法師」で、鬼が落としていった宝の小槌。ふると、のぞみのものが出てくるといわれ、一寸法師はこの小槌で大きな体になった。一寸法師の話は、室町時代につくられた『御伽草子』に収められている。</p>' +
+      '<button type="button" class="it-btn" data-kozuchi="1"' + (can ? "" : " disabled") + '>🔨 ' + KOZUCHI_PRICE + ' コインで使う</button>' +
+      (why ? '<span class="lock" style="margin-left:6px">' + why + '</span>' : "") + '</div>';
+  }
+  function buyKozuchi() {
+    var s = load();
+    if (s.coins < KOZUCHI_PRICE || (s.kozuchi && s.kozuchi.date === today()) || boostLeft()) return;
+    var m = modal('<div style="grid-column:1/-1"><h3>🔨 打ち出の小槌を使う？</h3><p>🪙 ' + KOZUCHI_PRICE + ' コインつかうよ（いま ' + s.coins + ' → ' + (s.coins - KOZUCHI_PRICE) + '）</p>' +
+      '<p style="font-size:14px">すぐに15分のカウントが始まるよ。問題をとけるときに使おう！</p>' +
+      '<button type="button" class="it-btn" data-ok>使う！</button><button type="button" class="it-btn sub" data-close>やめる</button></div>');
+    m.el.querySelector("[data-ok]").onclick = function () {
+      var s2 = load(); m.close();
+      if (s2.coins < KOZUCHI_PRICE || (s2.kozuchi && s2.kozuchi.date === today()) || boostLeft()) return;
+      s2.coins -= KOZUCHI_PRICE; s2.kozuchi = { date: today(), start: Date.now() }; save(s2);
+      coinLog("骨董屋で買った", "打ち出の小槌", -KOZUCHI_PRICE, s2.coins);
+      toast("🔨 打ち出の小槌！ 15分間コイン" + (isMorning() ? "4倍" : "2倍"), 3000);
+      boostBadge(); refresh();
+    };
+  }
   var badgeEl = null, badgeT = null;
   function boostBadge() {
     if (badgeT || !document.body) return;
     addCss();
     function tick() {
-      var left = boostLeft();
+      var kl = kozuchiLeft(), left = kl || boostLeft();
       if (!left || opts.preview || !player()) { clearInterval(badgeT); badgeT = null; if (badgeEl) { badgeEl.remove(); badgeEl = null; } return; }
       if (!badgeEl) { badgeEl = document.createElement("div"); badgeEl.className = "it-boost"; badgeEl.setAttribute("role", "status"); document.body.appendChild(badgeEl); }
-      var sec = Math.ceil(left / 1000), mm = Math.floor(sec / 60), ss = sec % 60;
-      badgeEl.innerHTML = "🪙 <b>" + (isMorning() ? "4" : "2") + "倍</b>タイム あと" + mm + ":" + (ss < 10 ? "0" : "") + ss;
+      badgeEl.innerHTML = (kl ? "🔨 小槌" : "🪙 ") + "<b>" + (isMorning() ? "4" : "2") + "倍</b>タイム あと" + mmss(left);
     }
     tick(); if (badgeEl) badgeT = setInterval(tick, 1000);
   }
@@ -610,16 +651,18 @@ window.ITEMS = (function () {
     delete s.miss[k];
     if (!got) { save(s); return; }
     /* はじめの15分で2倍、朝のボーナスタイムでさらに2倍（重なれば4倍） */
-    var bx = boostLeft() ? got : 0;
+    var kz = kozuchiLeft() ? 1 : 0;
+    var bx = (kz || boostLeft()) ? got : 0;
     var extra = isMorning() ? got + bx : 0;
     s.coins += got + bx + extra; save(s);
     ansAgg = ansAgg || { n: 0, sum: 0, recall: 0, tf: 0, games: [], extra: 0, mn: 0, bx: 0, bn: 0 };
-    ansAgg.n++; ansAgg.sum += got; ansAgg.bal = s.coins; if (extra) { ansAgg.extra += extra; ansAgg.mn++; } if (bx) { ansAgg.bx = (ansAgg.bx || 0) + bx; ansAgg.bn = (ansAgg.bn || 0) + 1; } if (msg.indexOf("思い出せた") >= 0) ansAgg.recall++; if (mul > 1) ansAgg.tf++;
+    ansAgg.n++; ansAgg.sum += got; ansAgg.bal = s.coins; if (extra) { ansAgg.extra += extra; ansAgg.mn++; } if (bx && kz) { ansAgg.kx = (ansAgg.kx || 0) + bx; ansAgg.kn = (ansAgg.kn || 0) + 1; } else if (bx) { ansAgg.bx = (ansAgg.bx || 0) + bx; ansAgg.bn = (ansAgg.bn || 0) + 1; } if (msg.indexOf("思い出せた") >= 0) ansAgg.recall++; if (mul > 1) ansAgg.tf++;
     if (ansAgg.games.indexOf(r.title || r.game) < 0) ansAgg.games.push(r.title || r.game);
     if (!ansT) ansT = setTimeout(flushAns, 180000);
     if (mul > 1) msg += " 正誤問題は2倍！";
-    if (bx && extra) msg += " はじめの15分×朝のボーナスタイムで4倍！";
-    else if (bx) msg += " はじめの15分で2倍！";
+    var bname = kz ? "打ち出の小槌" : "はじめの15分";
+    if (bx && extra) msg += " " + bname + "×朝のボーナスタイムで4倍！";
+    else if (bx) msg += " " + bname + "で2倍！";
     else if (extra) msg += " 朝のボーナスタイムでさらに2倍！";
     toast("🪙 +" + (got + bx + extra) + msg); refresh();
   }
@@ -747,6 +790,7 @@ window.ITEMS = (function () {
     if ((b = e.target.closest(".it-f [data-x]"))) { var g = b.parentNode.dataset.f; if (g === "era") fEra = b.dataset.x; else if (g === "sort") fSort = b.dataset.x; else fField = b.dataset.x; draw(); return; }
     if ((b = e.target.closest("[data-id]"))) { detail(b.dataset.id); return; }
     if ((b = e.target.closest("[data-boxbuy]"))) { if (!b.disabled) buyBox(); return; }
+    if ((b = e.target.closest("[data-kozuchi]"))) { if (!b.disabled) buyKozuchi(); return; }
     if ((b = e.target.closest("[data-buy]"))) { if (b.getAttribute("aria-disabled") === "true") detail(b.dataset.buy); else confirmBuy(b.dataset.buy); return; }
     if ((b = e.target.closest("[data-t]"))) {
       var t = b.dataset.t;
