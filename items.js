@@ -250,7 +250,10 @@ window.ITEMS = (function () {
     ".it-try{margin:22px 0 0;padding:12px 14px;border:2px dashed #d8452f;border-radius:16px}" +
     ".it-try b{color:#d8452f}" +
     ".it-nudge{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:9550;background:#1d3557;color:#fff;font:800 17px/1.5 'Zen Maru Gothic',sans-serif;padding:12px 22px;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.25);text-align:center;max-width:92vw;pointer-events:none}" +
-    ".it-kozuchi.off{filter:grayscale(1);opacity:.6}" +
+    ".it-kozuchi:after{content:'';display:block;clear:both}.it-kozuchi img.kz{float:left;width:110px;margin:0 14px 6px 0;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:zoom-in}" +
+    ".it-kozuchi.off>*:not(img.kz){filter:grayscale(1);opacity:.6}.it-kozuchi.off img.kz{filter:grayscale(1);opacity:.6}" +
+    ".it-kzcard{position:fixed;right:10px;top:52px;z-index:9500;width:104px;background:#fff6d8;border:2px solid #e9c95c;border-radius:12px;padding:5px;box-shadow:0 4px 14px rgba(0,0,0,.22);text-align:center;pointer-events:none;font:800 13px/1.35 'Zen Maru Gothic',sans-serif;color:#6b4c00}" +
+    ".it-kzcard img{display:block;width:100%;border-radius:7px}.it-kzcard span{display:block;margin-top:4px}.it-kzcard b{color:#c0392b;font-size:15px}" +
     ".it-boost{position:fixed;right:10px;top:10px;z-index:9500;background:#fff6d8;border:2px solid #e9c95c;color:#6b4c00;font:800 14px/1 'Zen Maru Gothic',sans-serif;padding:7px 12px;border-radius:99px;box-shadow:0 3px 10px rgba(0,0,0,.15);pointer-events:none}.it-boost b{color:#c0392b;font-size:16px}" +
     ".it-nudge b{color:#f5d77a;font-size:20px}.it-nudge span{font-size:15px;font-weight:700}" +
     ".it-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9600;background:#fff6d8;border:2px solid #e9c95c;color:#6b4c00;font:900 17px/1 'Zen Maru Gothic',sans-serif;padding:8px 16px;border-radius:99px;box-shadow:0 4px 12px rgba(0,0,0,.12);animation:it-up 1.3s ease-out forwards;pointer-events:none}" +
@@ -519,7 +522,7 @@ window.ITEMS = (function () {
   /* 打ち出の小槌（2026-12-12 木野さん）：骨董屋で1日1回だけ 200コイン。買ってから15分間、問題に正解したときのコインが2倍。
      ほかのボーナスタイム（はじめの15分・朝のボーナスタイム）とはいっしょに使えない：その間は売り場をグレーアウト。
      小槌の15分が朝のボーナスタイムにかかったら、その間は朝の2倍だけ（小槌の分はつかない）。小槌を先に使ったら、はじめの15分は小槌が終わってから次に答えたときに始まる（s.kozuchi {date, start}） */
-  var KOZUCHI_PRICE = 200, KOZUCHI_LEN = 15 * 60000, kozuchiT = null;
+  var KOZUCHI_PRICE = 200, KOZUCHI_LEN = 15 * 60000, kozuchiT = null, KOZUCHI_IMG = BASE + "img/items/kozuchi.webp";
   function kozuchiLeft() {
     var k = load().kozuchi;
     if (!k || k.date !== today()) return 0;
@@ -536,7 +539,7 @@ window.ITEMS = (function () {
     /* ボーナスや小槌が終わったら、売り場をかきなおす */
     var wait = bl || kl || (mo ? (function () { var d = new Date(); return (MORNING[1] - d.getHours() * 60 - d.getMinutes()) * 60000 - d.getSeconds() * 1000; })() : 0);
     if (wait > 0 && !kozuchiT) kozuchiT = setTimeout(function () { kozuchiT = null; refresh(); }, wait + 500);
-    return '<div class="it-shelf it-mys it-kozuchi' + (can ? "" : " off") + '"><h3>🔨 打ち出の小槌</h3>' +
+    return '<div class="it-shelf it-mys it-kozuchi' + (can ? "" : " off") + '"><img class="kz" src="' + KOZUCHI_IMG + '" alt="打ち出の小槌のカード" data-kzzoom="1"><h3>🔨 打ち出の小槌</h3>' +
       '<p class="lock">ふれば宝が出てくる、昔話の小槌。使ってから15分間、問題に正解したときのコインが2倍になるよ。1日1回だけ。ほかのボーナスタイムとはいっしょに使えないよ。</p>' +
       '<p class="lock" style="font-size:13px">📜 おとぎ話「一寸法師」で、鬼が落としていった宝の小槌。ふると、お望みの物が出てくるといわれ、一寸法師はこの小槌で大きな体になった。一寸法師の話は、室町時代につくられた『御伽草子』に収められている。</p>' +
       '<button type="button" class="it-btn" data-kozuchi="1"' + (can ? "" : " disabled") + '>🔨 ' + KOZUCHI_PRICE + ' コインで使う</button>' +
@@ -564,8 +567,16 @@ window.ITEMS = (function () {
     function tick() {
       var kl = kozuchiLeft(), left = kl || boostLeft();
       if (!left || opts.preview || !player()) { clearInterval(badgeT); badgeT = null; if (badgeEl) { badgeEl.remove(); badgeEl = null; } return; }
-      if (!badgeEl) { badgeEl = document.createElement("div"); badgeEl.className = "it-boost"; badgeEl.setAttribute("role", "status"); document.body.appendChild(badgeEl); }
-      badgeEl.innerHTML = (kl ? "🔨 小槌" : "🪙 ") + "<b>" + (isMorning() && !kl ? "4" : "2") + "倍</b>タイム あと" + mmss(left);
+      var cls = kl ? "it-kzcard" : "it-boost";
+      if (badgeEl && badgeEl.className !== cls) { badgeEl.remove(); badgeEl = null; }
+      if (!badgeEl) {
+        badgeEl = document.createElement("div"); badgeEl.className = cls; badgeEl.setAttribute("role", "status");
+        /* 小槌の効果中は、画面の右上に小槌のカードと、のこり時間（2026-12-12 木野さん） */
+        if (kl) badgeEl.innerHTML = '<img src="' + KOZUCHI_IMG + '" alt="打ち出の小槌"><span></span>';
+        document.body.appendChild(badgeEl);
+      }
+      if (kl) badgeEl.querySelector("span").innerHTML = "コイン<b>2倍</b><br>あと <b>" + mmss(left) + "</b>";
+      else badgeEl.innerHTML = "🪙 <b>" + (isMorning() ? "4" : "2") + "倍</b>タイム あと" + mmss(left);
     }
     tick(); if (badgeEl) badgeT = setInterval(tick, 1000);
   }
@@ -794,6 +805,7 @@ window.ITEMS = (function () {
     if ((b = e.target.closest("[data-id]"))) { detail(b.dataset.id); return; }
     if ((b = e.target.closest("[data-boxbuy]"))) { if (!b.disabled) buyBox(); return; }
     if ((b = e.target.closest("[data-kozuchi]"))) { if (!b.disabled) buyKozuchi(); return; }
+    if ((b = e.target.closest("[data-kzzoom]"))) { modal('<img src="' + KOZUCHI_IMG + '" alt="打ち出の小槌" style="grid-column:1/-1;width:100%;max-width:420px;margin:auto;display:block;border-radius:12px">'); return; }
     if ((b = e.target.closest("[data-buy]"))) { if (b.getAttribute("aria-disabled") === "true") detail(b.dataset.buy); else confirmBuy(b.dataset.buy); return; }
     if ((b = e.target.closest("[data-t]"))) {
       var t = b.dataset.t;
