@@ -165,7 +165,13 @@ def ok_distr(g,x):
 EORD=[e[0] for e in ERAS]
 for g in G: g['k']=kind(g)
 EXTRA={"都":["難波宮","大津宮","長岡京","恭仁京"],"一族":["物部氏","大伴氏","平氏","北条氏"],
- "宗派":["浄土宗","浄土真宗","時宗","日蓮宗","臨済宗","曹洞宗"],"仏教の系統":["密教","法華信仰"],"儒学の学派":["陽明学","古学","古文辞学"],"学問":["洋学","心学","漢学"],"時代の仏教":["奈良仏教","平安仏教","国家仏教"],"宗教":["神道","道教"],"遺跡の種類":["円墳","方墳","高地性集落"],"町の種類":["寺内町","門前町","港町"],"周辺の国":["朝鮮","シャム（タイ）","ルソン（フィリピン）"],"中国の王朝":["隋","漢","秦","魏"],"朝鮮半島の国":["新羅","高句麗"],"古代日本の小国":["伊都国","狗奴国"],"世界のできごと":["フランス革命","アメリカ独立戦争","辛亥革命","名誉革命"],"改革":["正徳の治","寛政の改革","天保の改革"],"条約の内容":["最恵国待遇"]}
+ "宗派":["浄土宗","浄土真宗","時宗","日蓮宗","臨済宗","曹洞宗"],"仏教の系統":["密教","法華信仰"],"儒学の学派":["陽明学","古学","古文辞学"],"学問":["洋学","心学","漢学"],"時代の仏教":["奈良仏教","平安仏教","国家仏教"],"宗教":["神道","道教"],"遺跡の種類":["円墳","方墳","高地性集落"],"町の種類":["寺内町","門前町","港町"],"周辺の国":["朝鮮","シャム（タイ）","ルソン（フィリピン）"],"中国の王朝":["隋","漢","秦","魏"],"朝鮮半島の国":["新羅","高句麗"],"古代日本の小国":["伊都国","狗奴国"],"世界のできごと":["フランス革命","アメリカ独立戦争","辛亥革命","名誉革命"],"改革":["正徳の治","寛政の改革","天保の改革"],"条約の内容":["最恵国待遇"],
+ # 人物（@のあとは、使ってよい時代）
+ "将軍":["徳川秀忠@edo1","徳川家宣@edo1","徳川家斉@edo2,bakumatsu","徳川家茂@bakumatsu","源実朝@kamakura","足利義昭@muromachi,azuchi"],
+ "執権":["北条時政@kamakura"],"幕府の政治家":["大岡忠相@edo2"],"一揆・反乱の指導者":["大塩平八郎@edo1,edo2,bakumatsu"],
+ "武士・武将":["今川義元@azuchi","武田勝頼@azuchi"],"幕末の人物":["高杉晋作@bakumatsu"],"近代の政治家":["桂太郎@meiji,taisho"],
+ "外国人":["チンギス=ハン@kamakura","レザノフ@edo2,bakumatsu","ビッドル@edo2,bakumatsu","ルーズベルト@showa1,showa2","スターリン@showa1,showa2","毛沢東@showa2"]}
+from kind import NEAR
 def same_kind(g,ws,words,rnd,n):
     """同じ種類の言葉から n 個：同じ時代・同じ分野 → 同じ時代 → となりの時代（±1）→ 時代に合う追加語。遠い時代からは借りない"""
     out=[]
@@ -181,9 +187,24 @@ def same_kind(g,ws,words,rnd,n):
         i=EORD.index(g['e']) if g['e'] in EORD else 0
         add([x for x in G if x['e']!=g['e'] and x['e'] in EORD and abs(EORD.index(x['e'])-i)==1])
     if len(out)<n and g['k'] in EXTRA:
-        c=[{'w':x,'d':'','k':g['k'],'e':g['e']} for x in EXTRA[g['k']] if x not in g['d'] and x!=base(g['w'])]
+        c=[]
+        for x in EXTRA[g['k']]:
+            x,_,es=x.partition('@')
+            if es and g['e'] not in es.split(','): continue
+            if x not in g['d'] and x!=base(g['w']) and not any(base(y['w'])==x for y in out): c.append({'w':x,'d':'','k':g['k'],'e':g['e']})
         rnd.shuffle(c)
         for x in c:
+            if len(out)<n and not any(related(x['w'],y['w']) for y in out): out.append(x)
+    # 人物は、同じ立場なら2〜3つはなれた時代からも借りる（将軍なら将軍、外国人なら外国人）
+    if len(out)<n and g['k'] in NEAR:
+        i=EORD.index(g['e']) if g['e'] in EORD else 0
+        for dd in (2,3): add([x for x in G if x['e'] in EORD and abs(EORD.index(x['e'])-i)==dd])
+    # それでも足りない人物は、近い立場（NEAR）の人物から、同じ時代・となりの時代だけ借りる（日本人と外国人はまぜない）
+    if len(out)<n and g['k'] in NEAR:
+        i=EORD.index(g['e']) if g['e'] in EORD else 0
+        near=[x for x in G if x['k'] in NEAR[g['k']] and x['e'] in EORD and abs(EORD.index(x['e'])-i)<=1 and ok_distr(g,x) and x not in out]
+        near.sort(key=lambda x:(NEAR[g['k']].index(x['k']),abs(EORD.index(x['e'])-i),rnd.random()))
+        for x in near:
             if len(out)<n and not any(related(x['w'],y['w']) for y in out): out.append(x)
     return out[:n]
 out={}
