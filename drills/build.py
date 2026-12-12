@@ -170,7 +170,9 @@ EXTRA={"都":["難波宮","大津宮","長岡京","恭仁京"],"一族":["物部
  "将軍":["徳川秀忠@edo1","徳川家宣@edo1","徳川家斉@edo2,bakumatsu","徳川家茂@bakumatsu","源実朝@kamakura","足利義昭@muromachi,azuchi"],
  "執権":["北条時政@kamakura"],"幕府の政治家":["大岡忠相@edo2"],"一揆・反乱の指導者":["大塩平八郎@edo1,edo2,bakumatsu"],
  "武士・武将":["今川義元@azuchi","武田勝頼@azuchi"],"幕末の人物":["高杉晋作@bakumatsu"],"近代の政治家":["桂太郎@meiji,taisho"],
- "外国人":["チンギス=ハン@kamakura","レザノフ@edo2,bakumatsu","ビッドル@edo2,bakumatsu","ルーズベルト@showa1,showa2","スターリン@showa1,showa2","毛沢東@showa2"]}
+ "来航した欧米の使節":["レザノフ@edo2,bakumatsu","ビッドル@edo2,bakumatsu"],"アジアの人物":["チンギス=ハン@kamakura","李成桂@kamakura,muromachi,azuchi","尚巴志@kamakura,muromachi,azuchi","李鴻章@meiji","孫文@meiji,taisho","袁世凱@meiji,taisho","蒋介石@showa1,showa2","毛沢東@showa2"],
+ "来日した欧米人":["ルイス=フロイス@kamakura,azuchi,edo1,edo2","コロンブス@kamakura,muromachi,azuchi","バスコ=ダ=ガマ@kamakura,muromachi,azuchi"],
+ "世界の指導者":["ルーズベルト@showa1,showa2","スターリン@showa1,showa2"]}
 from kind import NEAR
 def same_kind(g,ws,words,rnd,n):
     """同じ種類の言葉から n 個：同じ時代・同じ分野 → 同じ時代 → となりの時代（±1）→ 時代に合う追加語。遠い時代からは借りない"""
