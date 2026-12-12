@@ -296,16 +296,17 @@ function drawSubj(){
  try{localStorage.setItem("hub-subj",JSON.stringify(SS))}catch(e){}
 }
 function hinshiCards(){
- let who="",cl=0; try{who=localStorage.getItem("hub-player")||""; cl=(JSON.parse(localStorage.getItem("hinshi-quest:"+who)||"{}").cleared||[]).length;}catch(e){}
- const n=(window.HINSHI_N||1), pct=Math.round(Math.min(cl,n)/n*100);
- return `<h2 class="sh">🗝️ 品詞クエスト <small>クリアすると、つぎのクエストの鍵が開くよ</small></h2>
+ let who="",n=0,rd=null; try{who=localStorage.getItem("hub-player")||""; const b=(JSON.parse(localStorage.getItem("hinshi-drill:"+who)||"{}").best)||{};
+  n=["名詞","動詞","形容詞","形容動詞","副詞","連体詞","接続詞","感動詞","助動詞","助詞"].filter(h=>b[h+"|soto"]!=null).length;}catch(e){}
+ const pct=Math.round(n/10*100);
+ return `<h2 class="sh">📝 品詞ドリル <small>名詞から助詞まで、品詞ごとに「探せ・当てろ・仲間外れ」</small></h2>
  <section class="era" style="--c:#c0392b"><div class="grid" style="border-left:0;margin-left:0;padding-left:0">
  <a class="card big qcard" href="hinshi.html" data-f="hinshi">
-  <div class="tags"><span class="tag">クエスト</span><span class="tag">国語・知識</span>${played.hinshi?'<span class="tag done">あそんだ</span>':'<span class="tag new">NEW</span>'}</div>
-  <h3>品詞クエスト</h3>
-  <p>単語を「自立語？付属語？」「活用は？」と分類表のとおりに分けて、何詞かを当てよう。全問正解で次のクエストへ。</p>
-  <div class="bar"><i style="width:${pct}%"></i></div><p class="stg">クリアしたクエスト ${cl}</p>
-  <span class="go">クエストへ ▶</span></a></div></section>`;
+  <div class="tags"><span class="tag">ドリル</span><span class="tag">国語・知識</span>${played.hinshi?'<span class="tag done">あそんだ</span>':'<span class="tag new">NEW</span>'}</div>
+  <h3>品詞ドリル</h3>
+  <p>名詞→動詞→形容詞→…→助詞の順に、文の中から探す・品詞を当てる・仲間外れを選ぶ練習。分類表の道（分類問題）もここから。</p>
+  <div class="bar"><i style="width:${pct}%"></i></div><p class="stg">仲間外れをやった品詞 ${n}／10</p>
+  <span class="go">ドリルへ ▶</span></a></div></section>`;
 }
 function hitoCards(){
  let who="",cl=0; try{who=localStorage.getItem("hub-player")||""; cl=(JSON.parse(localStorage.getItem("rika-hito:"+who)||"{}").cleared||[]).length;}catch(e){}

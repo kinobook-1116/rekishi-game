@@ -1,5 +1,5 @@
-/* ===== 品詞クエスト =====
-   クエスト1「品詞分類表の道」：単語を分類表のとおりに分けて、最後に何詞か4択。10問全問正解でクリア */
+/* ===== 品詞ドリル =====
+   品詞ごと（名詞→…→助詞）に 探せ・当てろ・仲間外れ。下に「品詞分類表の道」（もとのクエスト1） */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -136,37 +136,209 @@
   }
 
   window.HINSHI_WHY = why;
-  /* ---------- クエストの一覧 ---------- */
-  var QUESTS = [
-    { n: 1, t: "品詞分類表の道", d: "単語を分類表のとおりに分けて、何詞かを当てよう（10問・全問正解でクリア）", ready: 1 },
-    { n: 2, t: "名詞", d: "普通名詞・固有名詞・数詞・代名詞・形式名詞" },
-    { n: 3, t: "動詞", d: "活用・自動詞と他動詞・可能動詞" },
-    { n: 4, t: "形容詞・形容動詞", d: "「ない」と「だ」の見分け方" },
-    { n: 5, t: "副詞・連体詞", d: "呼応の副詞・まぎらわしい連体詞" },
-    { n: 6, t: "接続詞・感動詞", d: "接続詞のはたらき（順接・逆接など）" },
-    { n: 7, t: "助動詞①", d: "れる・られる／う・よう／た／ない" },
-    { n: 8, t: "助動詞②", d: "そうだ／ようだ／らしい" },
-    { n: 9, t: "助詞①", d: "の／が／さえ" },
-    { n: 10, t: "助詞②", d: "と／で" }
-  ];
-  window.HINSHI_N = QUESTS.length;
-  function show(v) { ["vMap", "vPlay", "vResult"].forEach(function (id) { $(id).hidden = id !== v; }); window.scrollTo(0, 0); }
+  /* ---------- 品詞ドリル（2026-12-12 作り替え）：品詞ごとに 探せ・当てろ・仲間外れ ---------- */
+  var ORDER = ["名詞", "動詞", "形容詞", "形容動詞", "副詞", "連体詞", "接続詞", "感動詞", "助動詞", "助詞"];
+  var ICON = { "名詞": "🏷️", "動詞": "🏃", "形容詞": "🌸", "形容動詞": "✨", "副詞": "🎐", "連体詞": "🔗", "接続詞": "🌉", "感動詞": "😮", "助動詞": "🧩", "助詞": "📎" };
+  var SUB = {
+    "名詞": "体言。もの・ことがらの名前（普通・固有・数詞・代名詞・形式名詞）",
+    "動詞": "言い切りがウ段。自動詞・他動詞、可能動詞",
+    "形容詞": "言い切りが「い」。「ない」の見分け方",
+    "形容動詞": "言い切りが「だ」。「だ」の見分け方",
+    "副詞": "主に用言をくわしくする。状態・程度・呼応",
+    "連体詞": "体言だけをくわしくする（大きな・ある・この）",
+    "接続詞": "つなぐ言葉。順接・逆接などのはたらき",
+    "感動詞": "感動・呼びかけ・応答・あいさつ・かけ声",
+    "助動詞": "付属語で活用あり。れる・られる／う・よう／た／そうだ／ようだ／らしい",
+    "助詞": "付属語で活用なし。の／が／と／で／さえ"
+  };
+  var MODES = { sagase: { n: 5, t: "探せ", i: "🔍" }, ateru: { n: 10, t: "当てろ", i: "🎯" }, soto: { n: 8, t: "仲間外れ", i: "🧩" } };
+  var NEAR = {
+    "名詞": ["副詞", "形容動詞", "動詞", "連体詞"], "動詞": ["名詞", "形容詞", "助動詞", "連体詞"],
+    "形容詞": ["形容動詞", "助動詞", "連体詞", "動詞"], "形容動詞": ["形容詞", "名詞", "連体詞", "副詞"],
+    "副詞": ["連体詞", "形容詞", "形容動詞", "接続詞"], "連体詞": ["形容詞", "副詞", "動詞", "名詞"],
+    "接続詞": ["副詞", "助詞", "感動詞", "名詞"], "感動詞": ["副詞", "接続詞", "名詞", "助詞"],
+    "助動詞": ["助詞", "形容詞", "動詞", "形容動詞"], "助詞": ["助動詞", "接続詞", "名詞", "副詞"]
+  };
+  var DKEY = "hinshi-drill:" + who;
+  function dload() { try { return JSON.parse(ls(DKEY) || "null") || { best: {} }; } catch (e) { return { best: {} }; } }
+  var KANA = ["ア", "イ", "ウ", "エ"];
+  function mk(s) { return esc(s).replace(/\{(.+?)\}/g, '<mark>$1</mark>'); }
+  function plainS(s) { return String(s).replace(/\{(.+?)\}/g, "［$1］"); }
+  function toksPlain(t) { return t.map(function (x) { return x[0]; }).join(""); }
+  function pick(a, n) { return shuffle(a).slice(0, n); }
+  function nOf(h, m) { return m === "soto" ? (h === "全部" ? 10 : Math.min(MODES.soto.n, (DRILL.soto[h] || []).length)) : MODES[m].n; }
 
   function drawMap() {
-    var s = load();
-    $("quests").innerHTML = QUESTS.map(function (q) {
-      var done = s.cleared.indexOf(q.n) >= 0;
-      var open = q.n === 1 || s.cleared.indexOf(q.n - 1) >= 0;
-      var cls = done ? "done" : open && q.ready ? "open" : "lock";
-      var badge = done ? "🏅 クリア" : !open ? "🔒 前のクエストをクリアすると開く" : q.ready ? "▶ 挑戦できる" : "🛠️ じゅんび中";
-      var btn = open && q.ready ? '<button type="button" class="go" data-q="' + q.n + '">' + (done ? "もう一度" : "挑戦する") + '</button>' : "";
-      var best = s.best[q.n] != null ? '<span class="best">さいこう ' + s.best[q.n] + '／10</span>' : "";
-      return '<li class="quest ' + cls + '"><div class="qn">' + q.n + '</div><div class="qb"><b>' + esc(q.t) + '</b><p>' + esc(q.d) + '</p><span class="badge">' + badge + '</span>' + best + '</div>' + btn + '</li>';
+    var b = dload().best, rd = load().best[1];
+    $("hlist").innerHTML = ORDER.map(function (h, i) {
+      var btns = Object.keys(MODES).map(function (m) {
+        var M = MODES[m], k = h + "|" + m, N = nOf(h, m), sc = b[k] != null ? '<small>' + b[k] + '／' + N + '</small>' : '<small>まだ</small>';
+        return '<button type="button" class="md' + (m === "soto" ? " soto" : "") + (b[k] === N ? " full" : "") + '" data-h="' + h + '" data-m="' + m + '">' + M.i + ' ' + M.t + sc + '</button>';
+      }).join("");
+      return '<li class="hcard"><div class="hn">' + (i + 1) + '</div><div class="hb"><b>' + ICON[h] + ' ' + h + '</b><p>' + esc(SUB[h]) + '</p><div class="mds">' + btns + '</div></div></li>';
     }).join("");
+    var ab = b["全部|soto"];
+    $("extra").innerHTML =
+      '<div class="xcard soto"><div class="hb"><b>🧩 仲間外れ 総まとめ</b><p>10品詞ぜんぶから、仲間外れ問題をまぜて10問。テスト前の仕上げに。</p>' +
+      '<div class="mds"><button type="button" class="md soto' + (ab === 10 ? " full" : "") + '" data-h="全部" data-m="soto">🧩 挑戦する<small>' + (ab != null ? ab + "／10" : "まだ") + '</small></button></div></div></div>' +
+      '<div class="xcard"><div class="hb"><b>🧭 品詞分類表の道（分類問題）</b><p>単語を「自立語？付属語？」「活用は？」と分類表のとおりに分けて、何詞かを当てる10問。</p>' +
+      '<div class="mds"><button type="button" class="md" id="goRoad">🧭 挑戦する<small>' + (rd != null ? "さいこう " + rd + "／10" : "まだ") + '</small></button></div></div></div>';
+    $("goRoad").onclick = function () { start(1); };
     show("vMap");
   }
-  $("quests").addEventListener("click", function (e) { var b = e.target.closest("[data-q]"); if (b) start(+b.dataset.q); });
+  $("app").addEventListener("click", function (e) { var b = e.target.closest("[data-m]"); if (b) dstart(b.dataset.h, b.dataset.m); });
 
+  var DR = null;
+  function show(v) { ["vMap", "vPlay", "vDrill", "vResult"].forEach(function (id) { $(id).hidden = id !== v; }); window.scrollTo(0, 0); }
+
+  function makeSagase(h) {
+    var pool = DRILL.corpus.filter(function (t) { return t.some(function (x) { return x[1] === h; }); });
+    return pick(pool, MODES.sagase.n).map(function (t) { return { type: "sagase", h: h, toks: t }; });
+  }
+  function corpusAte(h, n) {
+    var own = [], near = [];
+    DRILL.corpus.forEach(function (t) { t.forEach(function (x, i) { if (x[1] === h) own.push([t, i]); else if (NEAR[h].indexOf(x[1]) >= 0) near.push([t, i]); }); });
+    var out = [], nn = Math.round(n * 0.4);
+    pick(near, nn).forEach(function (p) { out.push(p); });
+    pick(own, n - out.length).forEach(function (p) { out.push(p); });
+    return out.map(function (p) {
+      var act = p[0][p[1]][1], ch = [act];
+      if (ch.indexOf(h) < 0) ch.push(h);
+      NEAR[h].concat(ORDER).forEach(function (x) { if (ch.length < 4 && ch.indexOf(x) < 0) ch.push(x); });
+      return { type: "ateC", h: h, toks: p[0], idx: p[1], a: act, ch: shuffle(ch) };
+    });
+  }
+  function makeAteru(h) {
+    var au = pick(DRILL.ate[h] || [], 5).map(function (x) { return { type: "ateA", h: h, it: x, a: x.a, ch: x.ch.length <= 3 ? x.ch.slice() : shuffle(x.ch) }; });
+    return shuffle(au.concat(corpusAte(h, MODES.ateru.n - au.length)));
+  }
+  function makeSoto(h, n) {
+    var src = [];
+    if (h === "全部") ORDER.forEach(function (k) { (DRILL.soto[k] || []).forEach(function (x) { src.push([k, x]); }); });
+    else (DRILL.soto[h] || []).forEach(function (x) { src.push([h, x]); });
+    return pick(src, n).map(function (p) {
+      var ord = shuffle([0, 1, 2, 3]);
+      return { type: "soto", h: p[0], it: p[1], ord: ord, a: ord.indexOf(p[1].a) };
+    });
+  }
+  function dstart(h, m) {
+    var qs = m === "sagase" ? makeSagase(h) : m === "ateru" ? makeAteru(h) : makeSoto(h, nOf(h, "soto"));
+    DR = { h: h, m: m, qs: qs, i: 0, ok: 0, sec: (h === "全部" ? "総まとめ" : h) + "・" + MODES[m].t };
+    show("vDrill"); dq();
+  }
+  function tokHTML(t, opt) {
+    return t.map(function (x, i) {
+      if (!x[1]) return '<span class="pu">' + esc(x[0]) + '</span>';
+      if (opt.mark != null) return i === opt.mark ? '<mark>' + esc(x[0]) + '</mark>' : esc(x[0]);
+      return '<button type="button" class="tk" data-i="' + i + '">' + esc(x[0]) + '</button>';
+    }).join("");
+  }
+  function dq() {
+    var q = DR.qs[DR.i], n = DR.qs.length;
+    $("dNo").textContent = (DR.h === "全部" ? "総まとめ" : DR.h) + "・" + MODES[DR.m].i + MODES[DR.m].t + "　" + (DR.i + 1) + " ／ " + n + " 問め";
+    $("dScore").textContent = "正解 " + DR.ok;
+    $("dBar").style.width = (DR.i / n * 100) + "%";
+    $("dFb").hidden = true; $("dNext").hidden = true; $("dDone").hidden = true;
+    $("dChoices").innerHTML = ""; $("dChoices").className = "choices";
+    var body = "";
+    if (q.type === "sagase") {
+      $("dAsk").textContent = "この文から「" + q.h + "」をぜんぶ選ぼう";
+      $("dHint").textContent = "単語をタップして選び、「これで決定」をおす（もう一度タップで取り消し）。" + (q.h === "名詞" ? "名詞＝体言。「が」「は」をつけて主語になれる言葉。" : "");
+      body = '<p class="sent tks">' + tokHTML(q.toks, {}) + '</p>';
+      $("dDone").hidden = false;
+    } else if (q.type === "ateC" || q.type === "ateA") {
+      $("dAsk").textContent = q.type === "ateC" ? "線の言葉は何詞？" : q.it.ask;
+      $("dHint").textContent = "";
+      body = '<p class="sent">' + (q.type === "ateC" ? tokHTML(q.toks, { mark: q.idx }) : mk(q.it.s)) + '</p>';
+      $("dChoices").className = "choices" + (q.ch.length === 3 ? " c3" : q.ch.length > 4 ? " c3" : "");
+      $("dChoices").innerHTML = q.ch.map(function (c) { return '<button type="button" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join("");
+    } else {
+      $("dAsk").textContent = "🧩 " + q.it.ask;
+      $("dHint").textContent = "線の言葉をくらべて、ひとつだけちがうものを選ぼう。";
+      $("dChoices").className = "choices soto1";
+      $("dChoices").innerHTML = q.ord.map(function (oi, k) { return '<button type="button" data-c="' + k + '"><span class="kn">' + KANA[k] + '</span>' + mk(q.it.ss[oi]) + '</button>'; }).join("");
+    }
+    $("dBody").innerHTML = body;
+  }
+  $("dBody").addEventListener("click", function (e) { var b = e.target.closest(".tk"); if (b && !b.disabled) b.classList.toggle("sel"); });
+  function fbShow(ok, html) {
+    $("dFb").innerHTML = (ok ? "⭕ せいかい！" : "❌ ざんねん") + (html ? '<div class="naze">' + html + '</div>' : "");
+    $("dFb").className = "fb " + (ok ? "ok" : "ng"); $("dFb").hidden = false;
+    if (ok) DR.ok++;
+    $("dScore").textContent = "正解 " + DR.ok;
+    $("dNext").hidden = false; $("dNext").textContent = DR.i === DR.qs.length - 1 ? "結果を見る ▶" : "つぎへ ▶"; $("dNext").focus();
+  }
+  function labeled(t, h) {
+    return '<p class="lab">' + t.map(function (x) { return x[1] ? '<span class="lw' + (x[1] === h ? " hit" : "") + '">' + esc(x[0]) + '<small>' + esc(x[1]) + '</small></span>' : esc(x[0]); }).join("") + '</p>';
+  }
+  $("dDone").onclick = function () {
+    var q = DR.qs[DR.i], sel = [], right = [], ok = true;
+    [].forEach.call($("dBody").querySelectorAll(".tk"), function (b) {
+      var i = +b.dataset.i, want = q.toks[i][1] === q.h, s = b.classList.contains("sel");
+      b.disabled = true;
+      if (s) sel.push(q.toks[i][0]);
+      if (want) right.push(q.toks[i][0]);
+      if (want && s) b.classList.add("right");
+      else if (want && !s) { b.classList.add("missd"); ok = false; }
+      else if (!want && s) { b.classList.add("wrong"); ok = false; }
+    });
+    $("dDone").hidden = true;
+    q.miss = !ok; q.note = "「" + q.h + "」は " + right.join("・");
+    try { HUB.log({ sec: DR.sec, q: toksPlain(q.toks) + "（" + q.h + "を探す）", ans: sel.join("・") || "（なし）", ok: ok, correct: right.join("・"), kind: "探す" }); } catch (x) {}
+    fbShow(ok, (ok ? "" : "「" + esc(q.h) + "」は <b>" + esc(right.join("・")) + "</b>（点線の言葉が見落とし、赤がよけいに選んだ言葉）<br>") + '<span class="sub">ぜんぶの単語の品詞：</span>' + labeled(q.toks, q.h) + '<span class="sub">' + esc(WHY[q.h]) + '</span>');
+  };
+  $("dChoices").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-c]"); if (!b || b.disabled || !DR) return;
+    var q = DR.qs[DR.i], ans = b.dataset.c, ok, ex = "", qtext, correct, ansT;
+    if (q.type === "soto") {
+      ok = +ans === q.a; correct = KANA[q.a]; ansT = KANA[+ans];
+      ex = q.it.ex.replace(/[1-4]〜[1-4]は/g, "ほかは").replace(/([1-4])(?=は|の|だけ)/g, function (m, d) { return KANA[q.ord.indexOf(+d - 1)]; });
+      qtext = q.it.ask + "：" + q.it.ss.map(plainS).join("／");
+      ansT = ansT + " " + plainS(q.it.ss[q.ord[+ans]]); correct = correct + " " + plainS(q.it.ss[q.it.a]);
+      [].forEach.call($("dChoices").children, function (x) { x.disabled = true; if (+x.dataset.c === q.a) x.classList.add("right"); });
+    } else {
+      ok = ans === q.a; correct = q.a; ansT = ans;
+      [].forEach.call($("dChoices").children, function (x) { x.disabled = true; if (x.dataset.c === q.a) x.classList.add("right"); });
+      if (q.type === "ateA") { ex = q.it.ex || ""; qtext = q.it.ask + "：" + plainS(q.it.s); }
+      else {
+        ex = "<b>" + esc(q.toks[q.idx][0]) + "</b> は <b>" + esc(q.a) + "</b>。" + esc(WHY[q.a]) + labeled(q.toks, q.a);
+        qtext = "何詞：" + q.toks.map(function (x, i) { return i === q.idx ? "［" + x[0] + "］" : x[0]; }).join("");
+      }
+    }
+    if (!ok) b.classList.add("wrong");
+    q.miss = !ok; q.note = ex;
+    try { HUB.log({ sec: DR.sec, q: qtext, ans: ansT, ok: ok, correct: correct, kind: "選択" }); } catch (x) {}
+    fbShow(ok, (ok ? "" : "正しくは <b>" + esc(correct) + "</b><br>") + ex);
+  });
+  $("dNext").onclick = function () { DR.i++; if (DR.i >= DR.qs.length) dend(); else dq(); };
+  $("dQuit").onclick = function () { DR = null; drawMap(); };
+  function qView(q) {
+    if (q.type === "sagase") return '<p>' + esc(toksPlain(q.toks)) + '</p><b>' + esc(q.note) + '</b>';
+    if (q.type === "ateC") return '<p>' + tokHTML(q.toks, { mark: q.idx }) + '</p><b>' + esc(q.toks[q.idx][0]) + ' … ' + esc(q.a) + '</b>';
+    if (q.type === "ateA") return '<p>' + mk(q.it.s) + '</p><b>' + esc(q.it.ask) + ' … ' + esc(q.a) + '</b>' + (q.it.ex ? '<span>' + q.it.ex + '</span>' : "");
+    return '<p>' + esc(q.it.ask) + '</p><p>' + q.ord.map(function (oi, k) { return KANA[k] + ' ' + mk(q.it.ss[oi]); }).join("　") + '</p><b>答え：' + KANA[q.a] + '</b><span>' + q.note + '</span>';
+  }
+  function dend() {
+    var s = dload(), k = DR.h + "|" + DR.m, n = DR.ok, all = DR.qs.length;
+    s.best[k] = Math.max(s.best[k] || 0, n); ls(DKEY, JSON.stringify(s));
+    try { HUB.mark(n === all ? "ステージクリア" : "ステージ終了", { sec: DR.sec, note: n + "/" + all }); } catch (x) {}
+    var miss = DR.qs.filter(function (q) { return q.miss; });
+    var nx = ORDER[ORDER.indexOf(DR.h) + 1];
+    $("rBody").innerHTML = (n === all
+      ? '<div class="res win"><div class="big">🏅</div><h2>' + esc(DR.sec) + ' 全問正解！</h2><p>' + all + '問ぜんぶ正解。</p></div>'
+      : '<div class="res"><div class="big">' + n + '<small>／' + all + '</small></div><h2>' + esc(DR.sec) + '</h2><p>まちがえたところを見直して、もう一度やってみよう。毎回ちがう問題が出るよ。</p></div>') +
+      (miss.length ? '<h3 class="mh">まちがえた問題</h3><ul class="miss">' + miss.map(function (q) { return '<li>' + qView(q) + '</li>'; }).join("") + '</ul>' : "") +
+      '<div class="rbtn"><button type="button" class="go" id="rAgain">もう一度</button>' +
+      (DR.m !== "soto" && DR.h !== "全部" ? '<button type="button" class="go" id="rNextM">つぎ：' + (DR.m === "sagase" ? "🎯 当てろ" : "🧩 仲間外れ") + '</button>' : "") +
+      (DR.m === "soto" && nx ? '<button type="button" class="go" id="rNextH">つぎの品詞：' + nx + '</button>' : "") +
+      '<button type="button" class="ghost" id="rMap">品詞の一覧へ</button></div>';
+    show("vResult");
+    var h = DR.h, m = DR.m;
+    $("rAgain").onclick = function () { dstart(h, m); };
+    if ($("rNextM")) $("rNextM").onclick = function () { dstart(h, m === "sagase" ? "ateru" : "soto"); };
+    if ($("rNextH")) $("rNextH").onclick = function () { dstart(nx, "sagase"); };
+    $("rMap").onclick = drawMap;
+  }
   /* 分類表 */
   $("table").innerHTML = '<div class="tbl">' +
     '<div class="tc"><b>自立語</b><div class="tc2"><b>活用がある（用言）</b><span>ウ段の音で終わる … <em>動詞</em></span><span>「い」で終わる … <em>形容詞</em></span><span>「だ」で終わる … <em>形容動詞</em></span></div>' +
@@ -174,7 +346,7 @@
     '<div class="tc"><b>付属語</b><div class="tc2"><span>活用がある … <em>助動詞</em></span><span>活用がない … <em>助詞</em></span></div></div></div>';
   $("btnTable").onclick = function () { var t = $("table"); t.hidden = !t.hidden; this.textContent = t.hidden ? "📋 品詞分類表を見る" : "📋 分類表をとじる"; };
 
-  /* ---------- クエスト1 ---------- */
+  /* ---------- 品詞分類表の道（もとのクエスト1。2026-12-12 からは鍵なしで下に置いている） ---------- */
   var SEC = "品詞分類表の道", RUN = null;
   var recent = [];
   try { recent = JSON.parse(ls("hinshi-recent:" + who) || "[]") || []; } catch (e) {}
@@ -195,7 +367,7 @@
   function plain(s) { return s.replace(/[{}]/g, ""); }
   function drawQ() {
     var q = RUN.qs[RUN.i], st = q.steps[RUN.k];
-    $("qNo").textContent = "クエスト1　" + (RUN.i + 1) + " ／ " + RUN.qs.length + " 問め";
+    $("qNo").textContent = "分類表の道　" + (RUN.i + 1) + " ／ " + RUN.qs.length + " 問め";
     $("qLife").textContent = "正解 " + RUN.ok;
     $("qBar").style.width = (RUN.i / RUN.qs.length * 100) + "%";
     $("qSent").innerHTML = esc(q.s).replace(/\{(.+?)\}/, '<mark>$1</mark>');
@@ -243,16 +415,15 @@
     try { HUB.mark(clear ? "ステージクリア" : "ステージ終了", { sec: SEC, note: n + "/" + all }); } catch (x) {}
     var miss = RUN.qs.filter(function (q) { return q.miss; });
     $("rBody").innerHTML = (clear
-      ? '<div class="res win"><div class="big">🏅</div><h2>クエスト1 クリア！</h2><p>' + all + '問ぜんぶ正解。分類表の道を歩ききったね！' + (first ? "<br>つぎのクエストの鍵が開いたよ。" : "") + '</p></div>'
-      : '<div class="res"><div class="big">' + n + '<small>／' + all + '</small></div><h2>あと ' + (all - n) + '問！</h2><p>全問正解でクリアだよ。毎回ちがう単語が出るから、もう一度挑戦しよう。</p></div>') +
+      ? '<div class="res win"><div class="big">🏅</div><h2>分類表の道 クリア！</h2><p>' + all + '問ぜんぶ正解。分類表の道を歩ききったね！</p></div>'
+      : '<div class="res"><div class="big">' + n + '<small>／' + all + '</small></div><h2>あと ' + (all - n) + '問！</h2><p>毎回ちがう単語が出るから、もう一度挑戦しよう。</p></div>') +
       (miss.length ? '<h3 class="mh">まちがえた単語</h3><ul class="miss">' + miss.map(function (q) {
         return '<li><p>' + esc(q.s).replace(/\{(.+?)\}/, '<mark>$1</mark>') + '</p><b>' + esc(q.w) + ' … ' + esc(q.h) + '</b><span>' + q.steps.slice(0, -1).map(function (x) { return esc(x[1]); }).join(" → ") + '</span></li>';
       }).join("") + '</ul>' : "") +
-      '<div class="rbtn"><button type="button" class="go" id="rAgain">もう一度挑戦する</button><button type="button" class="ghost" id="rMap">クエストの一覧へ</button></div>';
+      '<div class="rbtn"><button type="button" class="go" id="rAgain">もう一度挑戦する</button><button type="button" class="ghost" id="rMap">品詞の一覧へ</button></div>';
     show("vResult");
     $("rAgain").onclick = function () { start(1); };
     $("rMap").onclick = drawMap;
   };
   drawMap();
-  if (window.CATS && CATS.auto) {}
 })();

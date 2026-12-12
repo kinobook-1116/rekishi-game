@@ -1,10 +1,25 @@
 <div id="app">
  <section id="vMap">
-  <h1 class="ttl"><small>国語・知識</small>🗝️ 品詞クエスト</h1>
-  <p class="lead">クエストを全問正解でクリアすると、つぎのクエストの鍵が開くよ。</p>
+  <h1 class="ttl"><small>国語・知識</small>📝 品詞ドリル</h1>
+  <p class="lead">名詞から順に、品詞ごとに練習しよう。<br>🔍<b>探せ</b>＝文の中からその品詞をぜんぶ選ぶ　🎯<b>当てろ</b>＝線の言葉の品詞や種類を答える　🧩<b>仲間外れ</b>＝ひとつだけちがうものを選ぶ（テストによく出る！）</p>
   <button type="button" class="ghost" id="btnTable">📋 品詞分類表を見る</button>
   <div id="table" hidden></div>
-  <ol id="quests" class="quests"></ol>
+  <ol id="hlist" class="hlist"></ol>
+  <h2 class="sh2">まとめ・分類問題</h2>
+  <div id="extra" class="extra"></div>
+ </section>
+
+ <section id="vDrill" hidden>
+  <div class="top"><span id="dNo"></span><span id="dScore"></span></div>
+  <div class="prog"><i id="dBar"></i></div>
+  <h2 class="ask" id="dAsk"></h2>
+  <p class="hint" id="dHint"></p>
+  <div id="dBody"></div>
+  <div class="choices" id="dChoices"></div>
+  <button type="button" class="go done" id="dDone" hidden>これで決定</button>
+  <div class="fb" id="dFb" hidden></div>
+  <button type="button" class="next" id="dNext" hidden>つぎへ ▶</button>
+  <button type="button" class="ghost quit" id="dQuit">やめて一覧へ</button>
  </section>
 
  <section id="vPlay" hidden>
