@@ -11,7 +11,7 @@ css=open(os.path.join(H,'hinshi-src','style.css'),encoding='utf8').read()+rd('ex
 back='''<a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none;letter-spacing:.02em">← 寺子屋クエストにもどる</a>'''
 html=f'''<!DOCTYPE html>
 <html lang="ja">
-<head>
+<head><script src="cloud.js?v=202612122328"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>呼吸・血液の循環｜寺子屋クエスト</title>

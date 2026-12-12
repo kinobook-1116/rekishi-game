@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head>
+<head><script src="cloud.js?v=202612122328"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>寺子屋クエスト</title>
@@ -88,6 +88,11 @@ header .who button{min-height:40px;padding:6px 16px;border:0;color:#fff;font-siz
 header .who button.on{background:#fff;color:#1d3557;border:0}
 header .who.need{border-color:#f5d77a;box-shadow:0 0 0 3px #d8452f}
 .hint0{color:#7a6a55;font-weight:700;margin:16px 4px}
+.cloud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#fff;font-size:13px;font-weight:700;width:100%}
+.cloud:empty{display:none}
+.cloud .cl-ic{font-size:18px}.cloud .cl-st{opacity:.8;font-weight:500}.cloud .cl-st[data-st=error]{color:#ffd28a;opacity:1}
+.cloud .cl-out{font:inherit;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:4px 12px;cursor:pointer}
+.cloud .cl-msg{color:#ffd28a;width:100%}
 </style>
 </head>
 <body>
@@ -95,6 +100,7 @@ header .who.need{border-color:#f5d77a;box-shadow:0 0 0 3px #d8452f}
   <div class="wrap htop">
     <h1><small class="kicker">めざせ天下人！</small>寺子屋クエスト</h1>
     <div class="who" id="who" role="group" aria-label="あそぶ人"></div>
+    <div class="cloud" id="cloud" aria-live="polite"></div>
   </div>
   <svg class="emaki" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
@@ -336,6 +342,7 @@ function drawWho(){
   document.getElementById("who").innerHTML=`<span>${p?"いまあそぶ人：":"だれがあそぶ？"}</span>`+PLAYERS.map(n=>`<button type="button" data-p="${esc(n)}" class="${n===p?"on":""}" aria-pressed="${n===p}">${n==="のん"?"のん":"お試し"}</button>`).join("");
 }
 drawWho();
+if(window.CLOUD) CLOUD.mount(document.getElementById("cloud"));
 if(window.BUDDY) BUDDY.mountHub(document.getElementById("buddy"));
 if(window.ITEMS) ITEMS.mount(document.getElementById("items"));
 document.getElementById("who").addEventListener("click",ev=>{
