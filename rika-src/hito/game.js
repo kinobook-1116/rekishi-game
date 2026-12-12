@@ -1,6 +1,6 @@
-/* ===== 理科クエスト：ヒトのからだ「呼吸・血液の循環」 =====
-   クエストを全問正解でクリアすると、つぎのクエストの鍵が開く（品詞クエストと同じしくみ）
-   進みぐあい：localStorage rika-hito:プレイヤー名 {cleared:[], best:{}} */
+/* ===== 理科：ヒトのからだ「呼吸・血液の循環」 =====
+   鍵なし。単元ごとに「ランダム10問」「ぜんぶ」「問題をえらぶ」で好きな問題を解ける（2026-12-13 木野さんの依頼）
+   記録：localStorage rika-hito:プレイヤー名 {cleared:[全問正解した単元], best:{単元:最高正解数}} */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -13,40 +13,68 @@
   window.RIKA_N = QUESTS.length;
   function show(v) { ["vMap", "vPlay", "vResult"].forEach(function (id) { $(id).hidden = id !== v; }); window.scrollTo(0, 0); }
 
-  /* ---------- 一覧 ---------- */
+  /* ---------- 一覧（2026-12-13 クエスト方式をやめ、好きな単元・問題を選んで解けるように） ---------- */
+  var OPEN = {};
   function drawMap() {
     var s = load();
-    $("quests").innerHTML = QUESTS.map(function (q) {
-      var done = s.cleared.indexOf(q.n) >= 0, open = q.n === 1 || s.cleared.indexOf(q.n - 1) >= 0;
-      var cls = done ? "done" : open ? "open" : "lock";
-      var badge = done ? "🏅 クリア" : open ? "▶ 挑戦できる" : "🔒 前のクエストをクリアすると開く";
-      var btn = open ? '<button type="button" class="go" data-q="' + q.n + '">' + (done ? "もう一度" : "挑戦する") + '</button>' : "";
-      var best = s.best[q.n] != null ? '<span class="best">さいこう ' + s.best[q.n] + '／' + count(q) + '</span>' : "";
-      return '<li class="quest ' + cls + '"><div class="qn">' + q.n + '</div><div class="qb"><b>' + esc(q.t) + '</b><p>' + esc(q.d) + '（' + count(q) + '問・全問正解でクリア）</p><span class="badge">' + badge + '</span>' + best + '</div>' + btn + '</li>';
+    $("quests").innerHTML = QUESTS.map(function (Q) {
+      var N = Q.n, all = poolAll(Q).length, done = s.cleared.indexOf(N) >= 0;
+      var best = s.best[N] != null ? '<span class="best">さいこう ' + s.best[N] + '問正解</span>' : "";
+      var list = OPEN[N] ? '<div class="pick"><div class="pk-top"><button type="button" class="ghost sm" data-all="' + N + '">ぜんぶ選ぶ</button><button type="button" class="ghost sm" data-none="' + N + '">選ぶのをやめる</button></div><ol class="pk">' +
+        poolAll(Q).map(function (q, i) { return '<li><label><input type="checkbox" data-n="' + N + '" value="' + i + '"><span>' + (q.fig ? "🖼 " : q.tf ? "⭕ " : "") + esc(q.q) + '</span></label></li>'; }).join("") +
+        '</ol><button type="button" class="go" data-sel="' + N + '" disabled>えらんだ問題を解く</button></div>' : "";
+      return '<li class="quest open' + (done ? " done" : "") + '"><div class="qn">' + N + '</div><div class="qb"><b>' + esc(Q.t) + '</b><p>' + esc(Q.d) + '（' + all + '問）</p>' + (done ? '<span class="badge">🏅 全問正解したことがある</span>' : "") + best +
+        '<div class="qbtn"><button type="button" class="go" data-q="' + N + '" data-k="10">' + (all > PICK ? "ランダム10問" : "全" + all + "問") + '</button>' +
+        (all > PICK ? '<button type="button" class="ghost" data-q="' + N + '" data-k="all">ぜんぶ（' + all + '問）</button>' : "") +
+        '<button type="button" class="ghost" data-open="' + N + '">' + (OPEN[N] ? "とじる" : "問題をえらぶ") + '</button></div>' + list + '</div></li>';
     }).join("");
     show("vMap");
   }
-  function count(q) { return q.mix ? PICK : Math.min(PICK, q.qs.length); }
-  $("quests").addEventListener("click", function (e) { var b = e.target.closest("[data-q]"); if (b) start(+b.dataset.q); });
+  function poolAll(Q) {
+    if (!Q.mix) return Q.qs;
+    var all = Q.qs.slice();
+    QUESTS.forEach(function (x) { if (x.n < Q.n && !x.mix) x.qs.forEach(function (q) { if (!q.tf) all.push(q); }); });
+    return all;
+  }
+  function selCount(N) { return document.querySelectorAll('input[data-n="' + N + '"]:checked').length; }
+  $("quests").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.q) return start(+b.dataset.q, b.dataset.k);
+    if (b.dataset.open) { var n = +b.dataset.open; OPEN[n] = !OPEN[n]; var y = window.scrollY; drawMap(); window.scrollTo(0, y); return; }
+    if (b.dataset.all || b.dataset.none) {
+      var m = b.dataset.all || b.dataset.none;
+      [].forEach.call(document.querySelectorAll('input[data-n="' + m + '"]'), function (c) { c.checked = !!b.dataset.all; });
+      document.querySelector('[data-sel="' + m + '"]').disabled = !b.dataset.all; return;
+    }
+    if (b.dataset.sel) {
+      var k = +b.dataset.sel, pick = [].map.call(document.querySelectorAll('input[data-n="' + k + '"]:checked'), function (c) { return +c.value; });
+      if (pick.length) start(k, pick);
+    }
+  });
+  $("quests").addEventListener("change", function (e) {
+    var c = e.target.closest("input[data-n]"); if (!c) return;
+    document.querySelector('[data-sel="' + c.dataset.n + '"]').disabled = selCount(c.dataset.n) === 0;
+  });
 
   /* ---------- 出題 ---------- */
   var RUN = null;
-  function poolOf(Q) {
-    if (!Q.mix) return shuffle(Q.qs).slice(0, PICK);
-    /* まとめ：計算など自分の問題から2問＋クエスト1〜5の4択・図から8問 */
-    var others = [];
-    QUESTS.forEach(function (x) { if (x.n < Q.n && !x.mix) x.qs.forEach(function (q) { if (!q.tf) others.push(q); }); });
-    return shuffle(shuffle(Q.qs).slice(0, 2).concat(shuffle(others).slice(0, PICK - 2)));
+  function poolOf(Q, k) {
+    var all = poolAll(Q);
+    if (Array.isArray(k)) return k.map(function (i) { return all[i]; });
+    if (k === "all") return shuffle(all);
+    if (!Q.mix) return shuffle(all).slice(0, PICK);
+    /* まとめ：計算など自分の問題から2問＋ほかの単元から8問 */
+    return shuffle(shuffle(Q.qs).slice(0, 2).concat(shuffle(all.slice(Q.qs.length)).slice(0, PICK - 2)));
   }
-  function start(n) {
+  function start(n, k) {
     var Q = QUESTS.filter(function (x) { return x.n === n; })[0]; if (!Q) return;
-    RUN = { Q: Q, qs: poolOf(Q).map(function (q) { return { d: q, miss: false }; }), i: 0, ok: 0 };
+    RUN = { Q: Q, k: k, qs: poolOf(Q, k).map(function (q) { return { d: q, miss: false }; }), i: 0, ok: 0 };
     window.__RUN = RUN;
     show("vPlay"); drawQ();
   }
   function drawQ() {
     var it = RUN.qs[RUN.i], q = it.d;
-    $("qNo").textContent = "クエスト" + RUN.Q.n + "　" + (RUN.i + 1) + " ／ " + RUN.qs.length + " 問め";
+    $("qNo").textContent = RUN.Q.t + "　" + (RUN.i + 1) + " ／ " + RUN.qs.length + " 問め";
     $("qLife").textContent = "正解 " + RUN.ok;
     $("qBar").style.width = (RUN.i / RUN.qs.length * 100) + "%";
     var f = $("qFig");
@@ -117,25 +145,26 @@
   function end() {
     var s = load(), n = RUN.ok, all = RUN.qs.length, clear = n === all, N = RUN.Q.n;
     s.best[N] = Math.max(s.best[N] || 0, n);
-    var first = clear && s.cleared.indexOf(N) < 0;
-    if (first) s.cleared.push(N);
+    if (clear && all >= Math.min(PICK, poolAll(RUN.Q).length) && s.cleared.indexOf(N) < 0) s.cleared.push(N);
     save(s);
     try { HUB.mark(clear ? "ステージクリア" : "ステージ終了", { sec: RUN.Q.t, note: n + "/" + all }); } catch (x) {}
     var miss = RUN.qs.filter(function (x) { return x.miss; });
-    var last = N === QUESTS.length;
     $("rBody").innerHTML = (clear
-      ? '<div class="res win"><div class="big">🏅</div><h2>クエスト' + N + ' クリア！</h2><p>' + all + '問ぜんぶ正解！' + (first && !last ? "<br>つぎのクエストの鍵が開いたよ。" : "") + (first && last ? "<br>「呼吸・血液の循環」のクエストをぜんぶクリアしたね！" : "") + '</p></div>'
-      : '<div class="res"><div class="big">' + n + '<small>／' + all + '</small></div><h2>あと ' + (all - n) + '問！</h2><p>全問正解でクリアだよ。まちがえたところを見直して、もう一度挑戦しよう。</p></div>') +
+      ? '<div class="res win"><div class="big">🏅</div><h2>全問正解！</h2><p>' + esc(RUN.Q.t) + 'の' + all + '問、ぜんぶ正解だよ。</p></div>'
+      : '<div class="res"><div class="big">' + n + '<small>／' + all + '</small></div><h2>' + esc(RUN.Q.t) + '</h2><p>まちがえたところを見直して、もう一度やってみよう。</p></div>') +
       (miss.length ? '<h3 class="mh">まちがえた問題</h3><ul class="miss">' + miss.map(function (x) {
         var q = x.d, a = q.tf ? q.o.filter(function (o) { return o[1]; }).map(function (o) { return o[0]; }).join("／") : q.a;
         return '<li><p>' + esc(q.q) + '</p><b>' + esc(a) + '</b>' + (q.y ? '<span>' + esc(q.y) + '</span>' : "") + '</li>';
       }).join("") + '</ul>' : "") +
-      '<div class="rbtn">' + (clear && !last ? '<button type="button" class="go" id="rNext">つぎのクエストへ ▶</button>' : "") +
-      '<button type="button" class="' + (clear && !last ? "ghost" : "go") + '" id="rAgain">もう一度挑戦する</button><button type="button" class="ghost" id="rMap">クエストの一覧へ</button></div>';
+      '<div class="rbtn">' + (miss.length ? '<button type="button" class="go" id="rMiss">まちがえた問題だけ解く</button>' : "") +
+      '<button type="button" class="' + (miss.length ? "ghost" : "go") + '" id="rAgain">もう一度</button><button type="button" class="ghost" id="rMap">単元の一覧へ</button></div>';
     show("vResult");
-    $("rAgain").onclick = function () { start(N); };
+    var Q = RUN.Q, k = RUN.k, mq = miss.map(function (x) { return x.d; });
+    $("rAgain").onclick = function () { start(Q.n, k); };
     $("rMap").onclick = drawMap;
-    if ($("rNext")) $("rNext").onclick = function () { start(N + 1); };
+    if ($("rMiss")) $("rMiss").onclick = function () {
+      RUN = { Q: Q, k: k, qs: shuffle(mq).map(function (q) { return { d: q, miss: false }; }), i: 0, ok: 0 }; window.__RUN = RUN; show("vPlay"); drawQ();
+    };
   }
   drawMap();
 })();

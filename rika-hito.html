@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>呼吸・血液の循環クエスト｜寺子屋クエスト</title>
+<title>呼吸・血液の循環｜寺子屋クエスト</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -81,6 +81,42 @@ button{font:inherit;cursor:pointer}
 .fb .naze u{text-decoration:underline;text-decoration-color:var(--shu);text-decoration-thickness:3px;text-underline-offset:5px;font-weight:900}
 .fb .naze b{color:var(--shu)}
 [hidden]{display:none!important}
+/* ===== 品詞ドリル（2026-12-12） ===== */
+.hlist{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.hcard,.xcard{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border-radius:18px;border:2px solid var(--line);background:var(--card);box-shadow:0 4px 0 var(--line)}
+.xcard{margin-bottom:12px}
+.xcard.soto{border-color:var(--shu)}
+.hcard .hn{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:900 20px/1 'Zen Maru Gothic',sans-serif;background:var(--ai);color:#fff}
+.hb{flex:1}
+.hb>b{font-size:20px}
+.hb p{margin:0 0 8px;color:var(--sub);font-size:14.5px;line-height:1.5}
+.mds{display:flex;flex-wrap:wrap;gap:8px}
+.md{display:flex;flex-direction:column;align-items:center;min-width:96px;min-height:52px;padding:6px 12px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);font-weight:900;font-size:16px;box-shadow:0 3px 0 var(--line)}
+.md small{font-size:12px;color:var(--sub);font-weight:700}
+.md.soto{border-color:var(--shu);background:#fff5f2}
+.md.full{border-color:var(--kin);background:#fff8e1}
+.md:hover{border-color:var(--ai)}
+.sh2{margin:28px 0 10px;font-size:20px}
+.sent.tks{line-height:2.4}
+.tk{font:inherit;font-weight:700;padding:2px 3px;margin:0 1px;border:0;border-bottom:3px dotted #cdbf9f;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+.tk:hover:not(:disabled){background:#f1e7d2}
+.tk.sel{background:#ffe08a;box-shadow:inset 0 -4px 0 var(--kin)}
+.tk.right{background:#e3f4ea;color:#1d5c39;border-bottom-color:var(--ok)}
+.tk.wrong{background:#fbe5e1;color:#8e2a1f;border-bottom-color:var(--ng)}
+.tk.missd{outline:3px dashed var(--ok);outline-offset:1px}
+.tk:disabled{cursor:default}
+.pu{margin-right:2px}
+.done{display:block;margin:14px 0 0 auto}
+.quit{display:block;margin:26px auto 0;font-size:14px;min-height:38px}
+.choices.soto1{grid-template-columns:1fr}
+.choices.soto1 button{text-align:left;font-size:19px;font-weight:700;padding:12px 16px;min-height:56px}
+.choices.soto1 mark,.miss mark,.sent mark{background:#ffe08a;color:inherit;padding:0 3px;border-radius:5px;box-shadow:inset 0 -4px 0 var(--kin)}
+.kn{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:10px;border-radius:50%;background:var(--ai);color:#fff;font-weight:900;font-size:15px;vertical-align:2px}
+.lab{margin:6px 0;line-height:2.6}
+.lw{display:inline-flex;flex-direction:column;align-items:center;line-height:1.3;margin:0 2px;padding:2px 3px;border-radius:6px}
+.lw small{font-size:10.5px;color:var(--sub);font-weight:700}
+.lw.hit{background:#ffe08a}
+.miss .naze,.miss span{display:block;font-size:14px;color:var(--sub)}
 /* ===== 理科クエストで足したもの ===== */
 .fig{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px;margin:0 0 12px;text-align:center}
 .fig svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
@@ -97,11 +133,21 @@ button{font:inherit;cursor:pointer}
 .choices.tf button.sel .ck::after{content:"✓";color:#fff;display:block;text-align:center;font-weight:900;line-height:22px}
 .decide{display:block;margin:14px auto 0}
 .decide:disabled{opacity:.45;box-shadow:none}
+.qbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.qbtn .go,.qbtn .ghost{min-height:42px;padding:6px 16px;font-size:15px}
+.quest{align-items:flex-start}
+.ghost.sm{min-height:36px;padding:4px 14px;font-size:14px}
+.pick{margin-top:12px;padding:12px;border:2px dashed var(--line);border-radius:14px;background:#fff}
+.pk-top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pk{margin:0 0 12px;padding-left:1.6em;display:grid;gap:4px}
+.pk label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:15px;line-height:1.5}
+.pk input{margin-top:4px;width:18px;height:18px;flex:none}
+.pick .go:disabled{opacity:.45;box-shadow:none}
 </style>
 </head>
 <body><a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none;letter-spacing:.02em">← 寺子屋クエストにもどる</a><script>/* ===== 歴史ゲーム館：記録係（Apps Script版） ===== */
 window.HUB = (function () {
-  var GAME = "rika-hito", TITLE = "呼吸・血液の循環クエスト";
+  var GAME = "rika-hito", TITLE = "呼吸・血液の循環";
   var sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   var seq = 0, tries = {}, queue = [], timer = null, sending = false;
   function ls(k, v) {
@@ -165,11 +211,11 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612121210"></script><script src="hubkit.js?v=202612121210"></script><script src="items.js?v=202612121210"></script>
+</script><script src="buddy.js?v=202612122259"></script><script src="hubkit.js?v=202612122259"></script><script src="items.js?v=202612122259"></script>
 <div id="app">
  <section id="vMap">
-  <h1 class="ttl"><small>理科・生物・ヒトのからだ</small>🫀 呼吸・血液の循環クエスト</h1>
-  <p class="lead">クエストを全問正解でクリアすると、つぎのクエストの鍵が開くよ。</p>
+  <h1 class="ttl"><small>理科・生物・ヒトのからだ</small>🫀 呼吸・血液の循環</h1>
+  <p class="lead">好きな単元をえらんで解こう。「問題をえらぶ」で、解きたい問題だけ選ぶこともできるよ。</p>
   <ol id="quests" class="quests"></ol>
  </section>
 
@@ -279,7 +325,7 @@ window.QUESTS = [
   { q: "魚のえらは、左右に何枚ずつある？", a: "4枚", w: ["1枚", "2枚", "8枚"], y: "くしの歯のような形で表面積が大きく、左右4枚ずつある。" },
   { q: "エビやカニの血液が青く見えるのは、何をふくむから？", a: "ヘモシアニン", w: ["ヘモグロビン", "グリコーゲン", "葉緑素"], y: "ヘモシアニンは銅をふくみ、酸素と結びつくと青色になる。甘エビの青い卵もこの色！" }
  ]},
- { n: 6, t: "まとめ4択＋計算", d: "クエスト1〜5の問題から出るよ。計算問題もあるよ", mix: 1, qs: [
+ { n: 6, t: "まとめ4択＋計算", d: "単元1〜5の問題から出るよ。計算問題もあるよ", mix: 1, qs: [
   { q: "1回の呼吸で500cm³の空気が出入りし、1分間に20回呼吸する。吸う息の酸素が21％、はく息の酸素が16％のとき、1分間にからだにとり入れる酸素は？", a: "500cm³", w: ["100cm³", "1600cm³", "2100cm³"], y: "1回でとり入れる酸素は 500×(0.21−0.16)＝25cm³。20回で 25×20＝500cm³。" },
   { q: "体重50kgの人の血液は体重の7％。1mL＝1gとすると、血液は何L？", a: "3.5L", w: ["0.35L", "7L", "35L"], y: "50kg×0.07＝3.5kg＝3500g＝3500mL＝3.5L。" },
   { q: "心臓から送り出される血液のうち、腎臓に流れるのは約何％？", a: "約20％", w: ["約5％", "約50％", "約80％"], y: "内臓35％、腎臓20％、脳15％、筋15％、心臓の筋肉5％、その他10％。" }
@@ -457,9 +503,9 @@ window.FIG = (function () {
 
 </script>
 <script>
-/* ===== 理科クエスト：ヒトのからだ「呼吸・血液の循環」 =====
-   クエストを全問正解でクリアすると、つぎのクエストの鍵が開く（品詞クエストと同じしくみ）
-   進みぐあい：localStorage rika-hito:プレイヤー名 {cleared:[], best:{}} */
+/* ===== 理科：ヒトのからだ「呼吸・血液の循環」 =====
+   鍵なし。単元ごとに「ランダム10問」「ぜんぶ」「問題をえらぶ」で好きな問題を解ける（2026-12-13 木野さんの依頼）
+   記録：localStorage rika-hito:プレイヤー名 {cleared:[全問正解した単元], best:{単元:最高正解数}} */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -472,40 +518,68 @@ window.FIG = (function () {
   window.RIKA_N = QUESTS.length;
   function show(v) { ["vMap", "vPlay", "vResult"].forEach(function (id) { $(id).hidden = id !== v; }); window.scrollTo(0, 0); }
 
-  /* ---------- 一覧 ---------- */
+  /* ---------- 一覧（2026-12-13 クエスト方式をやめ、好きな単元・問題を選んで解けるように） ---------- */
+  var OPEN = {};
   function drawMap() {
     var s = load();
-    $("quests").innerHTML = QUESTS.map(function (q) {
-      var done = s.cleared.indexOf(q.n) >= 0, open = q.n === 1 || s.cleared.indexOf(q.n - 1) >= 0;
-      var cls = done ? "done" : open ? "open" : "lock";
-      var badge = done ? "🏅 クリア" : open ? "▶ 挑戦できる" : "🔒 前のクエストをクリアすると開く";
-      var btn = open ? '<button type="button" class="go" data-q="' + q.n + '">' + (done ? "もう一度" : "挑戦する") + '</button>' : "";
-      var best = s.best[q.n] != null ? '<span class="best">さいこう ' + s.best[q.n] + '／' + count(q) + '</span>' : "";
-      return '<li class="quest ' + cls + '"><div class="qn">' + q.n + '</div><div class="qb"><b>' + esc(q.t) + '</b><p>' + esc(q.d) + '（' + count(q) + '問・全問正解でクリア）</p><span class="badge">' + badge + '</span>' + best + '</div>' + btn + '</li>';
+    $("quests").innerHTML = QUESTS.map(function (Q) {
+      var N = Q.n, all = poolAll(Q).length, done = s.cleared.indexOf(N) >= 0;
+      var best = s.best[N] != null ? '<span class="best">さいこう ' + s.best[N] + '問正解</span>' : "";
+      var list = OPEN[N] ? '<div class="pick"><div class="pk-top"><button type="button" class="ghost sm" data-all="' + N + '">ぜんぶ選ぶ</button><button type="button" class="ghost sm" data-none="' + N + '">選ぶのをやめる</button></div><ol class="pk">' +
+        poolAll(Q).map(function (q, i) { return '<li><label><input type="checkbox" data-n="' + N + '" value="' + i + '"><span>' + (q.fig ? "🖼 " : q.tf ? "⭕ " : "") + esc(q.q) + '</span></label></li>'; }).join("") +
+        '</ol><button type="button" class="go" data-sel="' + N + '" disabled>えらんだ問題を解く</button></div>' : "";
+      return '<li class="quest open' + (done ? " done" : "") + '"><div class="qn">' + N + '</div><div class="qb"><b>' + esc(Q.t) + '</b><p>' + esc(Q.d) + '（' + all + '問）</p>' + (done ? '<span class="badge">🏅 全問正解したことがある</span>' : "") + best +
+        '<div class="qbtn"><button type="button" class="go" data-q="' + N + '" data-k="10">' + (all > PICK ? "ランダム10問" : "全" + all + "問") + '</button>' +
+        (all > PICK ? '<button type="button" class="ghost" data-q="' + N + '" data-k="all">ぜんぶ（' + all + '問）</button>' : "") +
+        '<button type="button" class="ghost" data-open="' + N + '">' + (OPEN[N] ? "とじる" : "問題をえらぶ") + '</button></div>' + list + '</div></li>';
     }).join("");
     show("vMap");
   }
-  function count(q) { return q.mix ? PICK : Math.min(PICK, q.qs.length); }
-  $("quests").addEventListener("click", function (e) { var b = e.target.closest("[data-q]"); if (b) start(+b.dataset.q); });
+  function poolAll(Q) {
+    if (!Q.mix) return Q.qs;
+    var all = Q.qs.slice();
+    QUESTS.forEach(function (x) { if (x.n < Q.n && !x.mix) x.qs.forEach(function (q) { if (!q.tf) all.push(q); }); });
+    return all;
+  }
+  function selCount(N) { return document.querySelectorAll('input[data-n="' + N + '"]:checked').length; }
+  $("quests").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.q) return start(+b.dataset.q, b.dataset.k);
+    if (b.dataset.open) { var n = +b.dataset.open; OPEN[n] = !OPEN[n]; var y = window.scrollY; drawMap(); window.scrollTo(0, y); return; }
+    if (b.dataset.all || b.dataset.none) {
+      var m = b.dataset.all || b.dataset.none;
+      [].forEach.call(document.querySelectorAll('input[data-n="' + m + '"]'), function (c) { c.checked = !!b.dataset.all; });
+      document.querySelector('[data-sel="' + m + '"]').disabled = !b.dataset.all; return;
+    }
+    if (b.dataset.sel) {
+      var k = +b.dataset.sel, pick = [].map.call(document.querySelectorAll('input[data-n="' + k + '"]:checked'), function (c) { return +c.value; });
+      if (pick.length) start(k, pick);
+    }
+  });
+  $("quests").addEventListener("change", function (e) {
+    var c = e.target.closest("input[data-n]"); if (!c) return;
+    document.querySelector('[data-sel="' + c.dataset.n + '"]').disabled = selCount(c.dataset.n) === 0;
+  });
 
   /* ---------- 出題 ---------- */
   var RUN = null;
-  function poolOf(Q) {
-    if (!Q.mix) return shuffle(Q.qs).slice(0, PICK);
-    /* まとめ：計算など自分の問題から2問＋クエスト1〜5の4択・図から8問 */
-    var others = [];
-    QUESTS.forEach(function (x) { if (x.n < Q.n && !x.mix) x.qs.forEach(function (q) { if (!q.tf) others.push(q); }); });
-    return shuffle(shuffle(Q.qs).slice(0, 2).concat(shuffle(others).slice(0, PICK - 2)));
+  function poolOf(Q, k) {
+    var all = poolAll(Q);
+    if (Array.isArray(k)) return k.map(function (i) { return all[i]; });
+    if (k === "all") return shuffle(all);
+    if (!Q.mix) return shuffle(all).slice(0, PICK);
+    /* まとめ：計算など自分の問題から2問＋ほかの単元から8問 */
+    return shuffle(shuffle(Q.qs).slice(0, 2).concat(shuffle(all.slice(Q.qs.length)).slice(0, PICK - 2)));
   }
-  function start(n) {
+  function start(n, k) {
     var Q = QUESTS.filter(function (x) { return x.n === n; })[0]; if (!Q) return;
-    RUN = { Q: Q, qs: poolOf(Q).map(function (q) { return { d: q, miss: false }; }), i: 0, ok: 0 };
+    RUN = { Q: Q, k: k, qs: poolOf(Q, k).map(function (q) { return { d: q, miss: false }; }), i: 0, ok: 0 };
     window.__RUN = RUN;
     show("vPlay"); drawQ();
   }
   function drawQ() {
     var it = RUN.qs[RUN.i], q = it.d;
-    $("qNo").textContent = "クエスト" + RUN.Q.n + "　" + (RUN.i + 1) + " ／ " + RUN.qs.length + " 問め";
+    $("qNo").textContent = RUN.Q.t + "　" + (RUN.i + 1) + " ／ " + RUN.qs.length + " 問め";
     $("qLife").textContent = "正解 " + RUN.ok;
     $("qBar").style.width = (RUN.i / RUN.qs.length * 100) + "%";
     var f = $("qFig");
@@ -576,25 +650,26 @@ window.FIG = (function () {
   function end() {
     var s = load(), n = RUN.ok, all = RUN.qs.length, clear = n === all, N = RUN.Q.n;
     s.best[N] = Math.max(s.best[N] || 0, n);
-    var first = clear && s.cleared.indexOf(N) < 0;
-    if (first) s.cleared.push(N);
+    if (clear && all >= Math.min(PICK, poolAll(RUN.Q).length) && s.cleared.indexOf(N) < 0) s.cleared.push(N);
     save(s);
     try { HUB.mark(clear ? "ステージクリア" : "ステージ終了", { sec: RUN.Q.t, note: n + "/" + all }); } catch (x) {}
     var miss = RUN.qs.filter(function (x) { return x.miss; });
-    var last = N === QUESTS.length;
     $("rBody").innerHTML = (clear
-      ? '<div class="res win"><div class="big">🏅</div><h2>クエスト' + N + ' クリア！</h2><p>' + all + '問ぜんぶ正解！' + (first && !last ? "<br>つぎのクエストの鍵が開いたよ。" : "") + (first && last ? "<br>「呼吸・血液の循環」のクエストをぜんぶクリアしたね！" : "") + '</p></div>'
-      : '<div class="res"><div class="big">' + n + '<small>／' + all + '</small></div><h2>あと ' + (all - n) + '問！</h2><p>全問正解でクリアだよ。まちがえたところを見直して、もう一度挑戦しよう。</p></div>') +
+      ? '<div class="res win"><div class="big">🏅</div><h2>全問正解！</h2><p>' + esc(RUN.Q.t) + 'の' + all + '問、ぜんぶ正解だよ。</p></div>'
+      : '<div class="res"><div class="big">' + n + '<small>／' + all + '</small></div><h2>' + esc(RUN.Q.t) + '</h2><p>まちがえたところを見直して、もう一度やってみよう。</p></div>') +
       (miss.length ? '<h3 class="mh">まちがえた問題</h3><ul class="miss">' + miss.map(function (x) {
         var q = x.d, a = q.tf ? q.o.filter(function (o) { return o[1]; }).map(function (o) { return o[0]; }).join("／") : q.a;
         return '<li><p>' + esc(q.q) + '</p><b>' + esc(a) + '</b>' + (q.y ? '<span>' + esc(q.y) + '</span>' : "") + '</li>';
       }).join("") + '</ul>' : "") +
-      '<div class="rbtn">' + (clear && !last ? '<button type="button" class="go" id="rNext">つぎのクエストへ ▶</button>' : "") +
-      '<button type="button" class="' + (clear && !last ? "ghost" : "go") + '" id="rAgain">もう一度挑戦する</button><button type="button" class="ghost" id="rMap">クエストの一覧へ</button></div>';
+      '<div class="rbtn">' + (miss.length ? '<button type="button" class="go" id="rMiss">まちがえた問題だけ解く</button>' : "") +
+      '<button type="button" class="' + (miss.length ? "ghost" : "go") + '" id="rAgain">もう一度</button><button type="button" class="ghost" id="rMap">単元の一覧へ</button></div>';
     show("vResult");
-    $("rAgain").onclick = function () { start(N); };
+    var Q = RUN.Q, k = RUN.k, mq = miss.map(function (x) { return x.d; });
+    $("rAgain").onclick = function () { start(Q.n, k); };
     $("rMap").onclick = drawMap;
-    if ($("rNext")) $("rNext").onclick = function () { start(N + 1); };
+    if ($("rMiss")) $("rMiss").onclick = function () {
+      RUN = { Q: Q, k: k, qs: shuffle(mq).map(function (q) { return { d: q, miss: false }; }), i: 0, ok: 0 }; window.__RUN = RUN; show("vPlay"); drawQ();
+    };
   }
   drawMap();
 })();

@@ -14,3 +14,13 @@
 .choices.tf button.sel .ck::after{content:"✓";color:#fff;display:block;text-align:center;font-weight:900;line-height:22px}
 .decide{display:block;margin:14px auto 0}
 .decide:disabled{opacity:.45;box-shadow:none}
+.qbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.qbtn .go,.qbtn .ghost{min-height:42px;padding:6px 16px;font-size:15px}
+.quest{align-items:flex-start}
+.ghost.sm{min-height:36px;padding:4px 14px;font-size:14px}
+.pick{margin-top:12px;padding:12px;border:2px dashed var(--line);border-radius:14px;background:#fff}
+.pk-top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pk{margin:0 0 12px;padding-left:1.6em;display:grid;gap:4px}
+.pk label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:15px;line-height:1.5}
+.pk input{margin-top:4px;width:18px;height:18px;flex:none}
+.pick .go:disabled{opacity:.45;box-shadow:none}
