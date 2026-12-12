@@ -538,7 +538,7 @@ window.ITEMS = (function () {
     if (wait > 0 && !kozuchiT) kozuchiT = setTimeout(function () { kozuchiT = null; refresh(); }, wait + 500);
     return '<div class="it-shelf it-mys it-kozuchi' + (can ? "" : " off") + '"><h3>🔨 打ち出の小槌</h3>' +
       '<p class="lock">ふれば宝が出てくる、昔話の小槌。使ってから15分間、問題に正解したときのコインが2倍になるよ。1日1回だけ。ほかのボーナスタイムとはいっしょに使えないよ。</p>' +
-      '<p class="lock" style="font-size:13px">📜 おとぎ話「一寸法師」で、鬼が落としていった宝の小槌。ふると、のぞみのものが出てくるといわれ、一寸法師はこの小槌で大きな体になった。一寸法師の話は、室町時代につくられた『御伽草子』に収められている。</p>' +
+      '<p class="lock" style="font-size:13px">📜 おとぎ話「一寸法師」で、鬼が落としていった宝の小槌。ふると、お望みの物が出てくるといわれ、一寸法師はこの小槌で大きな体になった。一寸法師の話は、室町時代につくられた『御伽草子』に収められている。</p>' +
       '<button type="button" class="it-btn" data-kozuchi="1"' + (can ? "" : " disabled") + '>🔨 ' + KOZUCHI_PRICE + ' コインで使う</button>' +
       (why ? '<span class="lock" style="margin-left:6px">' + why + '</span>' : "") + '</div>';
   }
