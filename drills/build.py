@@ -174,11 +174,15 @@ EXTRA={"都":["難波宮","大津宮","長岡京","恭仁京"],"一族":["物部
  "開国前後に来た欧米人":["レザノフ@edo2,bakumatsu"],"日本と関わった欧米人":["ガスパル=ヴィレラ@kamakura,azuchi","イグナティウス=ロヨラ@kamakura,azuchi","ルイス=フロイス@kamakura,azuchi"],"アジアの人物":["チンギス=ハン","李成桂","尚巴志"],
  "世界の指導者":["ルーズベルト@showa1,showa2","毛沢東@showa1,showa2"]}
 from kind import NEAR
+PREFER={"台場":["五稜郭","出島","居留地"]}
 # 外国人は数が少ないので、同じグループならどの時代からでも借りる
 FOREIGN={"開国前後に来た欧米人","日本と関わった欧米人","アジアの人物","世界の指導者"}
 def same_kind(g,ws,words,rnd,n):
     """同じ種類の言葉から n 個：同じ時代・同じ分野 → 同じ時代 → となりの時代（±1）→ 時代に合う追加語。遠い時代からは借りない"""
     out=[]
+    # 種類の自動判定ではそろわない言葉は、まちがえやすい言葉をここで決める
+    if base(g['w']) in PREFER:
+        out=[x for w in PREFER[base(g['w'])] for x in G if base(x['w'])==w][:n]
     def add(c):
         c=[x for x in c if x['k']==g['k'] and ok_distr(g,x) and x not in out and base(x['w'])!=base(g['w'])]
         rnd.shuffle(c)
