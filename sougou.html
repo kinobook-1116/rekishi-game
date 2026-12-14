@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612140121"></script>
+<head><script src="cloud.js?v=202612140149"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>総合テスト</title>
@@ -182,7 +182,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612140121"></script><script src="hubkit.js?v=202612140121"></script><script src="items.js?v=202612140121"></script><script src="cats.js?v=202612140121"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612140149"></script><script src="hubkit.js?v=202612140149"></script><script src="items.js?v=202612140149"></script><script src="cats.js?v=202612140149"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -342,6 +342,8 @@ function buildWord(w){
       return false;
     });
     if(!hit.length) return;
+    /* ペア合わせは1対1にならないよう、組を全部出す（復習と同じ） */
+    if(st.type==="match"){ found++; out.push(miniStage(P,unitsOf(P).map(u=>u.it))); return; }
     found+=hit.length;
     for(let i=0;i<hit.length;i+=6) out.push(miniStage(P,hit.slice(i,i+6).map(u=>u.it)));
   });
@@ -361,14 +363,18 @@ function wordTitle(){
 function startWord(){ APP.stages=buildWord(WORD).stages; if(APP.stages.length) startRun(APP.stages.map((s,i)=>i)); }
 function buildReview(which){
   const L=HUBKIT.lists(), list=(which==="hard"?L.hard:L.wrong).filter(x=>!x.rest), want=new Set(list.map(x=>x.key));
-  const out=[]; let found=0;
+  const out=[]; let found=0, cov=0;
   POOL.forEach(P=>{
-    const hit=unitsOf(P).filter(u=>u.keys.some(k=>want.has(k)));
+    const us=unitsOf(P), hit=us.filter(u=>u.keys.some(k=>want.has(k)));
     if(!hit.length) return;
+    cov+=hit.length;
+    /* ペア合わせ（組み合わせ問題）は、1つでもまちがえたら組を全部まとめて出し直す。
+       まちがえたペアだけだと1対1になって答えがわかってしまうから（2026-12-14 木野さん）。組ぜんぶで1問と数える */
+    if(P.st.type==="match"){ found++; out.push(miniStage(P,us.map(u=>u.it))); return; }
     found+=hit.length;
     for(let i=0;i<hit.length;i+=6) out.push(miniStage(P,hit.slice(i,i+6).map(u=>u.it)));
   });
-  return {stages:out,found,total:list.length};
+  return {stages:out,found,cov,total:list.length};
 }
 
 /* ---------- タイトル（範囲をえらぶ） ---------- */
@@ -406,11 +412,11 @@ let RV="wrong";
 function reviewTitle(){
   APP.title="復習"; APP.icon="🔁";
   const L=HUBKIT.lists(), R=buildReview(RV);
-  const left=R.total-R.found;
+  const left=R.total-R.cov;
   app.innerHTML=`<div class="card center">
     <div class="big">🔁</div>
     <h1>まちがえた問題の復習</h1>
-    <p class="lead">前にまちがえた問題だけを集めたよ。すぐやり直してOK。<br>きのうより前にまちがえた問題に正解すると「思い出せた！」で 🪙+10 のおまけ。<br>2回続けてまちがえた問題は、1時間ひと休みしてからね。</p>
+    <p class="lead">前にまちがえた問題だけを集めたよ。すぐやり直してOK。<br>きのうより前にまちがえた問題に正解すると「思い出せた！」で 🪙+10 のおまけ。<br>ペア合わせは、組をまるごと出し直すよ。全部1回で合わせたら（完答）正解。<br>2回続けてまちがえた問題は、1時間ひと休みしてからね。</p>
     <div class="chips"><button type="button" class="chip ${RV==="wrong"?"on":""}" onclick="RV='wrong';goTitle()">まちがえた問題（${L.wrong.length}）</button><button type="button" class="chip ${RV==="hard"?"on":""}" onclick="RV='hard';goTitle()">まちがえやすい問題（${L.hard.length}）</button></div>
     ${R.stages.length?`<button class="btn main" onclick="startReview()">${R.found}問を復習する</button>`:`<p style="margin-top:16px">${R.total?"ここで復習できる問題はないよ。":L[RV].some(x=>x.rest)?"いまは全部ひと休み中。ほかのゲームで遊んでから、また来てね。":"まだないよ。ゲームで遊ぶと、まちがえた問題がここにたまるよ。"}</p>`}
     ${left>0?`<p class="small" style="margin-top:12px">ほかに${left}問あるよ（物語のゲームや年表クイズの問題、直す前の問題など）。それはもとのゲームでやり直そう。</p>`:""}
@@ -671,7 +677,7 @@ function mR(j){
     if(!S.mmiss[i]) mark(true);
     S.mdone.push(i); S.sel=null; stepDone();
     const fb=`<div class="fb good">⭕ ${st.pairs[i][0]} ＝ ${st.pairs[i][1]}${st.pairs[i][2]?`<div class="n">${st.pairs[i][2]}</div>`:""}</div>`;
-    if(S.mdone.length===st.pairs.length){ app.innerHTML=`<div class="card">${fb}<div class="exp">${st.pairs.map(p=>`・${p[0]} ＝ ${p[1]}`).join("<br>")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
+    if(S.mdone.length===st.pairs.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.pairs.map(p=>p[0]),!Object.keys(S.mmiss).length); }catch(e){} app.innerHTML=`<div class="card">${fb}<div class="exp">${st.pairs.map(p=>`・${p[0]} ＝ ${p[1]}`).join("<br>")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
     drawMatch(st,fb);
   }else{
     if(!S.mmiss[i]){ S.mmiss[i]=1; mark(false,{si:S.si,q:st.pairs[i][0],a:st.pairs[i][1]}); }
@@ -855,6 +861,6 @@ function tDone(st,q,head){
 goTitle();
 (function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":"総合テスト"}); return L(o); }; })();
 </script>
-<script src="glossary.js?v=202612140121"></script><script src="kinds.js?v=202612140121"></script><script src="tf.js?v=202612140121"></script>
+<script src="glossary.js?v=202612140149"></script><script src="kinds.js?v=202612140149"></script><script src="tf.js?v=202612140149"></script>
 </body>
 </html>

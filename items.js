@@ -693,9 +693,9 @@ window.ITEMS = (function () {
     }
     tick(); nudgeT = setInterval(tick, 1000);
   }
-  function onAnswer(r) {
-    if (r && r.ev === "回答") nudgeOff();
-    if (player() && r && r.ev === "回答") { try { focusTick(); } catch (e) { } try { boostStart(); } catch (e) { } }
+  function onAnswer(r, quiet) {
+    if (r && r.ev === "回答" && !r.setDone) nudgeOff();
+    if (player() && r && r.ev === "回答" && !r.setDone) { try { focusTick(); } catch (e) { } try { boostStart(); } catch (e) { } }
     if (!player() || !r || r.ev !== "回答" || r.tryNo !== 1) return;
     var s = load(), d = today(), now = Date.now();
     var k = [r.game, r.sec, r.q, r.step || ""].join("|");
@@ -703,6 +703,8 @@ window.ITEMS = (function () {
     /* 1回目でまちがえた問題をおぼえておく（思い出せたボーナス用） */
     if (r.ok === "×") { if (!s.recall[k]) s.miss[k] = s.miss[k] || now; save(s); return; }
     if (r.ok !== "○") return;
+    /* ペア合わせは完答のときだけ（組が終わったら buddy.js の pairDone → pairSet でまとめてわたす） */
+    if (r.kind === "ペア" && !r.setDone) return;
     if (!s.day || s.day.date !== d) s.day = { date: d, keys: {} };
     /* 正誤問題（説明文を読んでえらぶ）はコイン2倍 */
     var mul = r.kind === "正誤" ? 2 : 1;
@@ -728,7 +730,21 @@ window.ITEMS = (function () {
     if (bx && extra) msg += " " + bname + "×朝のボーナスタイムで4倍！";
     else if (bx) msg += " " + bname + "で2倍！";
     else if (extra) msg += " 朝のボーナスタイムでさらに2倍！";
+    if (quiet) return { got: got + bx + extra, msg: msg };
     toast("🪙 +" + (got + bx + extra) + msg); refresh();
+  }
+  /* ペア合わせの組が終わったとき（buddy.js の pairDone から）。完答なら、組のペアごとのコインをまとめて1回だけ知らせる。
+     まちがえがあった組はコインなし（2026-12-14 木野さん：組み合わせ問題は完答で正解） */
+  function pairSet(rows, perfect) {
+    if (!player()) return;
+    if (!perfect) { toast("🔗 ペアは全部1回で合わせると（完答）コインがもらえるよ", 2600); return; }
+    var sum = 0, recall = 0, bonus = "";
+    (rows || []).forEach(function (r) {
+      var o = onAnswer(Object.assign({}, r, { setDone: 1 }), true); if (!o) return;
+      sum += o.got; if (o.msg.indexOf("思い出せた") >= 0) recall++;
+      if (!bonus) bonus = o.msg.replace(" 思い出せた！", "");
+    });
+    if (sum) { toast("🔗 完答！ 🪙 +" + sum + (recall ? " 思い出せた×" + recall : "") + bonus, 2200); refresh(); }
   }
   var GAMES = null;
   function loadGames(cb) {
@@ -869,6 +885,6 @@ window.ITEMS = (function () {
     }
   });
 
-  return { mount: mount, refresh: refresh, addCoins: addCoins, grant: grant, unlockEra: unlockEra, drawBox: drawBox,
+  return { mount: mount, refresh: refresh, addCoins: addCoins, pairSet: pairSet, grant: grant, unlockEra: unlockEra, drawBox: drawBox,
     state: load, ready: loadData, onAnswer: onAnswer, onClear: onClear, bonus: bonus, buyBox: buyBox };
 })();

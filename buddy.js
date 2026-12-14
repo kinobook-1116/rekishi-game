@@ -1,6 +1,8 @@
 /* ===== 歴史ゲーム館：相棒（育成と相棒カード） =====
    - 保存はこの端末の localStorage（プレイヤーごと）
    - 経験値は「1回目で正解」で +1 だけ。同じ問題は1日1回まで（v2：前のしくみの10分の1にそろえた）
+   - ペア合わせ（組み合わせ問題）は完答のときだけ。組の全部のペアを1回もまちがえずに合わせたら、
+     ペアごとに +1（同じペアは1日1回まで）。ページの mR が組の終わりに BUDDY.pairDone(左の言葉の配列, ノーミスか) を呼ぶ（2026-12-14 木野さん）
    - 出世の知らせは問題のとちゅうでは出さず、ステージや章が終わったとき・ホームを開いたときに出す */
 window.BUDDY = (function () {
   var ANIMALS = [["hamster", "ハムスター"], ["mouse", "ねずみ"], ["rabbit", "うさぎ"], ["cat", "ねこ"],
@@ -172,9 +174,17 @@ window.BUDDY = (function () {
   }
 
   /* ---------- 答えを受け取る（HUB.log から呼ばれる） ---------- */
+  var pairBuf = [];
+  function hstrip(t) { var d = document.createElement("div"); d.innerHTML = String(t == null ? "" : t); return (d.textContent || "").replace(/\s+/g, " ").trim().slice(0, 400); }
   function onAnswer(r) {
     try { if (window.ITEMS) ITEMS.onAnswer(r); } catch (e) {}
     try { if (window.HUBKIT) HUBKIT.onAnswer(r); } catch (e) {}
+    /* ペア合わせの正解は、組が完答になるまでためておく（ごほうびは pairDone で） */
+    if (r && r.ev === "回答" && r.kind === "ペア" && r.ok === "○") {
+      if (r.tryNo === 1) pairBuf.push(r);
+      if (pet(load())) react("bd-joy");
+      return;
+    }
     var s = load(), p = pet(s);
     if (!p || !r || r.ev !== "回答" || (r.ok !== "○" && r.ok !== "×")) return;
     var qk = [r.game, r.sec, r.q, r.step].join("|");
@@ -188,6 +198,25 @@ window.BUDDY = (function () {
     if (after > before) s.evo = { a: s.cur, lv: after, name: p.name || aname(s.cur) };
     save(s);
     react("bd-joy", "+1", after > before ? "出世したよ！あとでごほうびをあげるね" : null);
+    mountFloat(); if (hubEl) renderHub();
+  }
+  /* ペア合わせの組が終わったとき。perfect（1回もまちがえなかった）ときだけ、ためておいたペアの経験値とコインをわたす */
+  function pairDone(lefts, perfect) {
+    var want = {}; (lefts || []).forEach(function (q) { want[hstrip(q)] = 1; });
+    var rows = pairBuf.filter(function (r) { return want[r.q]; });
+    pairBuf = pairBuf.filter(function (r) { return !want[r.q]; });
+    try { if (window.ITEMS && ITEMS.pairSet) ITEMS.pairSet(perfect ? rows : [], perfect); } catch (e) {}
+    if (!perfect || !rows.length) return;
+    var s = load(), p = pet(s); if (!p) return;
+    var d = today();
+    if (!s.day || s.day.date !== d) s.day = { date: d, keys: {} };
+    var add = 0;
+    rows.forEach(function (r) { var qk = [r.game, r.sec, r.q, r.step].join("|"); if (!s.day.keys[qk]) { s.day.keys[qk] = 1; add++; } });
+    if (!add) { save(s); react("bd-joy"); return; }
+    var before = plv(p); p.xp += add; var after = plv(p);
+    if (after > before) s.evo = { a: s.cur, lv: after, name: p.name || aname(s.cur) };
+    save(s);
+    react("bd-joy", "+" + add, after > before ? "出世したよ！あとでごほうびをあげるね" : "完答！");
     mountFloat(); if (hubEl) renderHub();
   }
   /* 出世の知らせ：ステージ・章の終わりや、ホームを開いたときにまとめて出す */
@@ -316,5 +345,5 @@ window.BUDDY = (function () {
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountFloat); else mountFloat();
-  return { onAnswer: onAnswer, mountHub: mountHub, refresh: function () { mountFloat(); renderHub(); } };
+  return { onAnswer: onAnswer, pairDone: pairDone, mountHub: mountHub, refresh: function () { mountFloat(); renderHub(); } };
 })();
