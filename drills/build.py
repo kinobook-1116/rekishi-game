@@ -4,9 +4,9 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from kind import kind,parent
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 G=json.loads(open(os.path.join(root,'glossary.js'),encoding='utf-8').read().split('=',1)[1].rsplit(';',1)[0])
-# 正式な歴史用語でない言葉（説明の言い回し）は、ドリルの答えにも選択肢にもしない（辞書にはのこす）
+# 正式な歴史用語でない言葉（説明の言い回し）は、言葉をえらぶ・書く問題の答えにも語句の選択肢にもしない。
+# 出来事の理解は必要なので、正誤問題（文の形）には使う。辞書にものこす
 NOTERM=set("""室町幕府の滅亡 キリスト教の禁止 下関砲台の占領 鉄道の開通 国会開設の約束 日本の参戦 市民生活の変化 国際連盟からの脱退 ソ連の参戦 連合国軍の占領 男女平等の普通選挙 ソ連の解体 士族の反乱""".split())
-G=[g for g in G if re.sub(r'（[^）]*）$','',g['w']) not in NOTERM]
 # 問題用の説明（drills/qtext.txt）：辞書の説明に答えの一部・略称が入っているものを書きかえる
 QTEXT={}
 for _l in open(os.path.join(root,'drills','qtext.txt'),encoding='utf-8'):
@@ -214,7 +214,7 @@ def same_kind(g,ws,words,rnd,n):
     if base(g['w']) in PREFER:
         out=[x for w in PREFER[base(g['w'])] for x in G if base(x['w'])==w][:n]
     def add(c):
-        c=[x for x in c if x['k']==g['k'] and ok_distr(g,x) and x not in out and base(x['w'])!=base(g['w'])]
+        c=[x for x in c if base(x['w']) not in NOTERM and x['k']==g['k'] and ok_distr(g,x) and x not in out and base(x['w'])!=base(g['w'])]
         rnd.shuffle(c)
         for x in c:
             if len(out)>=n: break
@@ -240,7 +240,7 @@ def same_kind(g,ws,words,rnd,n):
     # それでも足りない人物は、近い立場（NEAR）の人物から、同じ時代・となりの時代だけ借りる（日本人と外国人はまぜない）
     if len(out)<n and g['k'] in NEAR:
         i=EORD.index(g['e']) if g['e'] in EORD else 0
-        near=[x for x in G if x['k'] in NEAR[g['k']] and x['e'] in EORD and (abs(EORD.index(x['e'])-i)<=1 or g['k'] in FOREIGN) and ok_distr(g,x) and x not in out]
+        near=[x for x in G if base(x['w']) not in NOTERM and x['k'] in NEAR[g['k']] and x['e'] in EORD and (abs(EORD.index(x['e'])-i)<=1 or g['k'] in FOREIGN) and ok_distr(g,x) and x not in out]
         near.sort(key=lambda x:(NEAR[g['k']].index(x['k']),abs(EORD.index(x['e'])-i),rnd.random()))
         for x in near:
             if len(out)<n and not any(related(x['w'],y['w']) for y in out): out.append(x)
@@ -257,6 +257,7 @@ for eid,ename,esub in ERAS:
         pool=[x for x in words]
         qs=[]; ts=[]
         for g in ws:
+            if base(g['w']) in NOTERM: continue
             ds=same_kind(g,ws,words,rnd,3)
             if len(ds)<3: continue
             opts=[base(g['w'])]+[base(x['w']) for x in ds]
@@ -314,7 +315,7 @@ for eid,ename,esub in ERAS:
     open(os.path.join(root,f'drill-{eid}.html'),'w',encoding='utf-8').write(html)
     out[f'drill-{eid}.html']={"era":eid,"name":ename,"title":title,"cats":cats,"n":sum(len(s['qs']) for s in stages)}
 # 総合テストで「えらんだ時代だけ」から選択肢を作り直すための表
-KD={base(g['w']):g['k'] for g in G}
+KD={base(g['w']):g['k'] for g in G if base(g['w']) not in NOTERM}
 REL=[[a,x] for a,v in HIER.items() for x in v.split()]
 open(os.path.join(root,'kinds.js'),'w',encoding='utf-8').write('/* drills/build.py が書く：言葉の種類と上下関係 */\nwindow.DKIND='+json.dumps(KD,ensure_ascii=False)+';\nwindow.DREL='+json.dumps(REL,ensure_ascii=False)+';\n')
 json.dump(out,open(os.path.join(root,'drills','index.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
