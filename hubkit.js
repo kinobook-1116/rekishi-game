@@ -414,7 +414,7 @@ window.HUBKIT = (function () {
   var IS_HUB = /(^|\/)(index\.html)?$/.test(location.pathname);
   function go(v) {
     if (IS_HUB) { if (location.hash !== "#" + v) location.hash = v; else window.dispatchEvent(new HashChangeEvent("hashchange")); }
-    else location.href = "index.html#" + v;
+    else { if (v === "home" && window.HUBRET) HUBRET.setRet(); location.href = "index.html#" + v; }
   }
   function barActive(v) { if (!bar) return; bar.querySelectorAll("[data-k]").forEach(function (b) { b.classList.toggle("on", b.dataset.k === v); }); }
   function mountFab() {
@@ -620,3 +620,58 @@ window.mapEntries = function (q, M) {
   }
   return pick.map(function (id) { return [id, P[id]]; });
 };
+
+/* ===== ホームで選んだ道をそのまま戻る（2026-12-14 木野さん） =====
+   ホームのステージカード（?stage= つき）から入ったときは、
+   ↩️・「ステージ一覧にもどる」・「タイトルにもどる」でゲーム内の一覧ではなくホームの同じ場所に戻す。
+   ゲーム内の一覧から入ったとき（?stage= なし）は今までどおり。
+   ホームへ戻るとき sessionStorage "hub-ret" に今のページ（file?search）を入れ、ホームはそのカードまでスクロールする。 */
+(function () {
+  var IS_HUB = /(^|\/)(index\.html)?$/.test(location.pathname);
+  function here() { return decodeURIComponent(location.pathname.split("/").pop() || "") + location.search; }
+  function setRet() { try { sessionStorage.setItem("hub-ret", here()); } catch (e) {} }
+  function goHome() { setRet(); location.href = "index.html#home"; }
+  window.HUBRET = { goHome: goHome, setRet: setRet };
+  if (IS_HUB) {
+    /* ホーム：戻ってきたら、さっきのカードを画面のまん中に出して光らせる */
+    var ret = ""; try { ret = sessionStorage.getItem("hub-ret") || ""; sessionStorage.removeItem("hub-ret"); } catch (e) {}
+    if (!ret) return;
+    var norm = function (h) {
+      try { var u = new URL(h, location.href); var p = new URLSearchParams(u.search), a = [];
+        p.forEach(function (v, k) { a.push(k + "=" + v); }); a.sort();
+        return decodeURIComponent(u.pathname.split("/").pop() || "") + "?" + a.join("&"); } catch (e) { return h; }
+    };
+    var want = norm(ret);
+    var find = function () {
+      var cs = document.querySelectorAll("a.card[href]");
+      for (var i = 0; i < cs.length; i++) if (norm(cs[i].getAttribute("href")) === want) return cs[i];
+      return null;
+    };
+    var show = function () {
+      if ((location.hash || "#home") !== "#home") return;
+      var el = find(); if (!el) return;
+      el.scrollIntoView({ block: "center" });
+      el.style.transition = "box-shadow .3s";
+      el.style.boxShadow = "0 0 0 4px #e9b949";
+      setTimeout(function () { el.style.boxShadow = ""; }, 1800);
+    };
+    /* index の showView が先頭へスクロールするので、そのあとに動かす */
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(show, 0); });
+    else setTimeout(show, 0);
+    return;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="index.html"]');
+    if (a) setRet();
+  }, true);
+  var stage = ""; try { stage = new URLSearchParams(location.search).get("stage") || ""; } catch (e) {}
+  if (!stage) return;
+  /* ページの最初の処理（?stage= のステージを始める）が終わってから、goTitle をすりかえる */
+  function hook() {
+    var started = false; try { started = !!S; } catch (e) {}
+    if (!started || typeof window.goTitle !== "function") return;
+    window.goTitle = goHome;
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hook);
+  else hook();
+})();
