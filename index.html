@@ -279,7 +279,7 @@ const SUBJ=[
  {id:"rika",name:"理科",icon:"🔬",groups:[
   {name:"物理",units:[{name:"運動と力"},{name:"電気"},{name:"光と音"}]},
   {name:"化学",units:[{name:"熱と燃焼"},{name:"気体と水溶液"}]},
-  {name:"生物",units:[{name:"植物"},{name:"動物"},{id:"hito",name:"ヒトのからだ",on:1}]},
+  {name:"生物",units:[{id:"shokubutsu",name:"植物",on:1},{name:"動物"},{id:"hito",name:"ヒトのからだ",on:1}]},
   {name:"地学",units:[{name:"天体"},{name:"気象"},{name:"大地の変化"}]}]}
 ];
 let SS={subj:"shakai",unit:{shakai:"rekishi",kokugo:"hinshi"}};
@@ -297,6 +297,7 @@ function drawSubj(){
  const po=document.getElementById("paneOther");
  if(cur==="hinshi") po.innerHTML=hinshiCards();
  else if(cur==="hito") po.innerHTML=hitoCards();
+ else if(cur==="shokubutsu") po.innerHTML=shokubutsuCards();
  else if(!cur) po.innerHTML='<p class="hint0">この教科は、いま問題をじゅんびしているところだよ。</p>';
  else po.innerHTML="";
  try{localStorage.setItem("hub-subj",JSON.stringify(SS))}catch(e){}
@@ -313,6 +314,18 @@ function hinshiCards(){
   <p>名詞→動詞→形容詞→…→助詞の順に、文の中から探す・品詞を当てる・仲間外れを選ぶ練習。分類表の道（分類問題）もここから。</p>
   <div class="bar"><i style="width:${pct}%"></i></div><p class="stg">仲間外れをやった品詞 ${n}／10</p>
   <span class="go">ドリルへ ▶</span></a></div></section>`;
+}
+function shokubutsuCards(){
+ let who="",cl=0; try{who=localStorage.getItem("hub-player")||""; cl=(JSON.parse(localStorage.getItem("rika-shokubutsu:"+who)||"{}").cleared||[]).length;}catch(e){}
+ const n=9, pct=Math.round(Math.min(cl,n)/n*100);
+ return `<h2 class="sh">🌱 植物 <small>好きな単元をえらんで解こう</small></h2>
+ <section class="era" style="--c:#2e8b57"><div class="grid" style="border-left:0;margin-left:0;padding-left:0">
+ <a class="card big qcard" href="rika-shokubutsu.html" data-f="rika-shokubutsu">
+  <div class="tags"><span class="tag">ドリル</span><span class="tag">理科・生物</span>${played["rika-shokubutsu"]?'<span class="tag done">あそんだ</span>':'<span class="tag new">NEW</span>'}</div>
+  <h3>植物の増え方と分類</h3>
+  <p>花のつくり・受粉と果実・虫媒花と風媒花・なかま分け・マツ・森林の移り変わり・光周性を、図・4択・正誤問題で。好きな単元から解けるよ。</p>
+  <div class="bar"><i style="width:${pct}%"></i></div><p class="stg">全問正解した単元 ${cl}／${n}</p>
+  <span class="go">問題へ ▶</span></a></div></section>`;
 }
 function hitoCards(){
  let who="",cl=0; try{who=localStorage.getItem("hub-player")||""; cl=(JSON.parse(localStorage.getItem("rika-hito:"+who)||"{}").cleared||[]).length;}catch(e){}

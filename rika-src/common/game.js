@@ -1,13 +1,13 @@
-/* ===== 理科：ヒトのからだ「呼吸・血液の循環」 =====
+/* ===== 理科の問題ページ（共通）：window.UNIT と window.QUESTS（各単元の data.js）で動く =====
    鍵なし。どの単元からでも、ランダム10問で解ける（2026-12-13 木野さんの依頼）
-   記録：localStorage rika-hito:プレイヤー名 {cleared:[全問正解した単元], best:{単元:最高正解数}} */
+   記録：localStorage <UNIT.id>:プレイヤー名 {cleared:[全問正解した単元], best:{単元:最高正解数}} */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   var who = ls("hub-player") || "";
-  var SKEY = "rika-hito:" + who, PICK = 10;
+  var GID = (window.UNIT && UNIT.id) || "rika-hito", SKEY = GID + ":" + who, PICK = 10;
   function load() { try { return JSON.parse(ls(SKEY) || "null") || { cleared: [], best: {} }; } catch (e) { return { cleared: [], best: {} }; } }
   function save(s) { ls(SKEY, JSON.stringify(s)); }
   window.RIKA_N = QUESTS.length;
@@ -66,18 +66,19 @@
     show("vPlay"); drawQ();
   }
   /* 一度でもまちがえた問題に、その問題の正答率を出す（hubkit.js）。HUB.log と同じ sec・q */
-  function QR(sec, q) { try { return window.HUBKIT && HUBKIT.qrate ? HUBKIT.qrate({ game: "rika-hito", sec: sec, q: q }) : ""; } catch (x) { return ""; } }
+  function QR(sec, q) { try { return window.HUBKIT && HUBKIT.qrate ? HUBKIT.qrate({ game: GID, sec: sec, q: q }) : ""; } catch (x) { return ""; } }
   function drawQ() {
     var it = RUN.qs[RUN.i], q = it.d;
     $("qQr").innerHTML = QR(RUN.Q.t, q.q);
     $("qNo").textContent = RUN.Q.t + "　" + (RUN.i + 1) + " ／ " + RUN.qs.length + " 問め";
     $("qBar").style.width = (RUN.i / RUN.qs.length * 100) + "%";
     var f = $("qFig");
-    if (q.fig && FIG[q.fig]) {
-      f.innerHTML = FIG[q.fig](); f.hidden = false;
+    var fn = q.fig ? String(q.fig).split(":")[0] : "", fa = q.fig ? String(q.fig).split(":").slice(1).join(":") : "";
+    if (fn && FIG[fn]) {
+      f.innerHTML = FIG[fn](fa); f.hidden = false;
       [].forEach.call(f.querySelectorAll(".lb"), function (g) { if (q.hl && g.getAttribute("data-l") === q.hl) g.classList.add("hl"); });
     } else { f.innerHTML = ""; f.hidden = true; }
-    $("qAsk").innerHTML = esc(q.q).replace(/（([ア-ン①-④A-C])）/g, '<span class="lbl">$1</span>');
+    $("qAsk").innerHTML = esc(q.q).replace(/（([ア-ン①-⑨A-F])）/g, '<span class="lbl">$1</span>');
     $("qHint").textContent = q.tf ? "あてはまるものを全部えらんでから「これで決定」をおそう" : "";
     it.done = false;
     if (q.tf) {
@@ -87,7 +88,7 @@
       $("qDecide").hidden = false; $("qDecide").disabled = true;
     } else {
       var ch = shuffle([q.a].concat(q.w));
-      if (/^[ア-ン①-④A-C]$/.test(q.a)) ch.sort();
+      if (/^[ア-ン①-⑨A-F]$/.test(q.a)) ch.sort();
       $("qChoices").className = "choices" + (ch.length === 2 ? "" : ch.some(function (c) { return c.length > 9; }) ? " c1" : "");
       $("qChoices").innerHTML = ch.map(function (c) { return '<button type="button" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join("");
       $("qDecide").hidden = true;
