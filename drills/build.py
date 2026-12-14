@@ -4,6 +4,16 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from kind import kind,parent
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 G=json.loads(open(os.path.join(root,'glossary.js'),encoding='utf-8').read().split('=',1)[1].rsplit(';',1)[0])
+# 正式な歴史用語でない言葉（説明の言い回し）は、ドリルの答えにも選択肢にもしない（辞書にはのこす）
+NOTERM=set("""室町幕府の滅亡 キリスト教の禁止 下関砲台の占領 鉄道の開通 国会開設の約束 日本の参戦 市民生活の変化 国際連盟からの脱退 ソ連の参戦 連合国軍の占領 男女平等の普通選挙 ソ連の解体""".split())
+G=[g for g in G if re.sub(r'（[^）]*）$','',g['w']) not in NOTERM]
+# 問題用の説明（drills/qtext.txt）：辞書の説明に答えの一部・略称が入っているものを書きかえる
+QTEXT={}
+for _l in open(os.path.join(root,'drills','qtext.txt'),encoding='utf-8'):
+    _l=_l.strip()
+    if _l and not _l.startswith('#'): _a,_b=_l.split('|',1); QTEXT[_a]=_b
+# 答えの略称・別名（説明に入っていたら答えがばれる）
+ABBR={"大韓民国":"韓国 日韓","朝鮮民主主義人民共和国":"北朝鮮","冷たい戦争":"冷戦","ヤマト政権":"大和政権","大仙古墳":"大山古墳","薩長同盟":"薩摩 長州","薩英戦争":"薩摩","魏志倭人伝":"魏志","極東国際軍事裁判":"東京裁判","御成敗式目":"貞永式目","日米和親条約":"神奈川条約","日中平和友好条約":"中国 友好","日中共同声明":"中華人民共和国","日ソ共同宣言":"ソ連","日韓基本条約":"韓国","中華民国":"中華","中華人民共和国":"中華"}
 tpl=open(os.path.join(root,'drills','template.html'),encoding='utf-8').read()
 ERAS=[("genshi","原始・古墳","旧石器・縄文・弥生・古墳"),("asuka","飛鳥",""),("nara","奈良",""),("heian","平安",""),("kamakura","鎌倉",""),("muromachi","室町",""),("azuchi","安土・桃山","戦国〜安土・桃山"),("edo1","江戸前期","家康〜7代家継"),("edo2","江戸中期","8代吉宗〜水野忠邦"),("bakumatsu","江戸後期（幕末）","ペリー来航〜江戸幕府の滅亡"),("meiji","明治",""),("taisho","大正",""),("showa1","昭和（戦前・戦中）",""),("showa2","昭和（戦後）","")]
 CAT=[("seiji","政治","🏯"),("keizai","社会・経済","🌾"),("bunka","文化","🎨"),("gaikou","外交","⛵")]
@@ -63,6 +73,7 @@ def noyear(t):
     t=re.sub(r'^[、・ ]+','',t); t=re.sub(r'（ *）','',t); t=re.sub(r'、、','、',t)
     return t
 def clue(g):
+    if base(g['w']) in QTEXT: return ('desc',QTEXT[base(g['w'])])
     c=clue0(g)
     if not c: return None
     t=noyear(c[1])
@@ -92,6 +103,25 @@ def clue0(g):
             t=x[:m.start()]+'（　　　）'+x[m.end():]
             if not hits(g,t.replace('（　　　）','')): return ('blank',t)
     return None
+KTOK=r'[一-龥々ヶァ-ヴーA-ZＡ-Ｚ]'
+def leaks(text,ans,others):
+    """説明 text に、正解 ans にしかない言葉（ほかの選択肢にはない2字以上の部分）や略称が入っていないか"""
+    res=[]
+    toks=set(ans[i:j] for i in range(len(ans)) for j in range(i+2,len(ans)+1) if re.fullmatch(KTOK+'+',ans[i:j]))
+    for t in sorted(toks,key=len,reverse=True):
+        if t in text and not any(t in o for o in others) and not any(t in r for r in res): res.append(t)
+    for t in ABBR.get(ans,"").split():
+        if t in text and not any(t in o for o in others): res.append(t)
+    # 国の略字（日米・日ソ・日中・薩英・遣隋使など）：説明にその国の名があり、略字が正解にしかないとき
+    m=re.match(r'日([米ソ中韓朝清英露独伊宋明]+)|薩(英)|遣([隋唐])使',ans)
+    if m:
+        for c in "".join(x for x in m.groups() if x):
+            if any(c in o for o in others): continue
+            for nm in COUNTRY[c]:
+                if (len(nm)>1 and nm in text) or (len(nm)==1 and re.search(r'(?<![一-龥])'+nm+r'(?![一-龥])',text)): res.append(nm); break
+    return res
+COUNTRY={'米':['アメリカ','米'],'ソ':['ソ連','ソビエト'],'中':['中国','中華','北京'],'韓':['韓国','韓'],'朝':['朝鮮'],'清':['清'],'英':['イギリス','英'],'露':['ロシア','露'],'独':['ドイツ'],'伊':['イタリア'],'宋':['宋'],'明':['明'],'隋':['隋'],'唐':['唐']}
+LEAKS=[]
 def okc(x,pick=()):
     c=clue(x)
     if not (c and c[0]=='desc'): return False
@@ -232,6 +262,8 @@ for eid,ename,esub in ERAS:
             opts=[base(g['w'])]+[base(x['w']) for x in ds]
             cl=clue(g)
             if not cl: continue
+            lk=leaks(cl[1],base(g['w']),opts[1:])
+            if lk: LEAKS.append(f"{eid} {cname} {base(g['w'])} {lk} 説明：{cl[1][:40]}")
             qtxt=("この説明にあてはまる言葉は？　"+cl[1]) if cl[0]=='desc' else ("（　　　）にあてはまる言葉は？　"+cl[1])
             qs.append({"q":qtxt,"opts":opts,"ans":0,"exp":base(g['w'])+"（"+g['r']+"）："+g['d']+("<br>💡"+g['x'] if g.get('x') else "")})
             kana=[g['r'].replace('・','')]
@@ -287,3 +319,6 @@ REL=[[a,x] for a,v in HIER.items() for x in v.split()]
 open(os.path.join(root,'kinds.js'),'w',encoding='utf-8').write('/* drills/build.py が書く：言葉の種類と上下関係 */\nwindow.DKIND='+json.dumps(KD,ensure_ascii=False)+';\nwindow.DREL='+json.dumps(REL,ensure_ascii=False)+';\n')
 json.dump(out,open(os.path.join(root,'drills','index.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 for k,v in out.items(): print(k,v['n'],len(v['cats']))
+if LEAKS:
+    print("\n⚠ 説明に答えの一部・略称が入っている問題（drills/qtext.txt で書きかえる）:",len(LEAKS))
+    for x in LEAKS: print("  ",x)

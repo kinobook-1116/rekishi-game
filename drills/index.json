@@ -433,7 +433,7 @@
     "keizai"
    ]
   ],
-  "n": 108
+  "n": 105
  },
  "drill-edo1.html": {
   "era": "edo1",
@@ -493,7 +493,7 @@
     "chimei"
    ]
   ],
-  "n": 126
+  "n": 124
  },
  "drill-edo2.html": {
   "era": "edo2",
@@ -605,7 +605,7 @@
     "bunka"
    ]
   ],
-  "n": 88
+  "n": 86
  },
  "drill-meiji.html": {
   "era": "meiji",
@@ -729,7 +729,7 @@
     "bunka"
    ]
   ],
-  "n": 94
+  "n": 92
  },
  "drill-showa1.html": {
   "era": "showa1",
@@ -781,7 +781,7 @@
     "bunka"
    ]
   ],
-  "n": 83
+  "n": 81
  },
  "drill-showa2.html": {
   "era": "showa2",
@@ -841,6 +841,6 @@
     "chimei"
    ]
   ],
-  "n": 84
+  "n": 81
  }
 }
