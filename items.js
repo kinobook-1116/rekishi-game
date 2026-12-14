@@ -697,8 +697,32 @@ window.ITEMS = (function () {
     }
     tick(); nudgeT = setInterval(tick, 1000);
   }
+  /* ---------- 稼げる問題の目印（2026-12-14 木野さん：稼げる問題がひと目でわかるように） ----------
+     ITEMS.earn(key) … key は「ゲーム|ステージ|問題|段階」（HUB.log の記録と同じ形）。
+       "coin"   … きょうはまだ。1回目で正解すると 🪙（と経験値）がもらえる
+       "recall" … そのうえ「思い出せた！」のおまけもつく（きのうより前にまちがえた問題）
+       "done"   … きょうはもうもらった（くり返しはれんしゅう）
+       "page"   … このページでもう答えた（ページの中の2回目からは、コインは出ない）
+       ""       … あそぶ人が決まっていない */
+  var pageSeen = {};
+  function earn(k) {
+    if (!player()) return "";
+    if (ADM()) return "coin";
+    if (pageSeen[k]) return "page";
+    var s = load(), d = today();
+    if (s.day && s.day.date === d && s.day.keys && s.day.keys[k]) return "done";
+    var rv = null; try { rv = (JSON.parse(localStorage.getItem("hub-review:" + player()) || "{}") || {})[k]; } catch (x) { }
+    var old = (s.miss && s.miss[k] && s.miss[k] < dayStart()) || (rv && rv.lastFirst === "×" && (rv.at || 0) < dayStart());
+    return old && !(s.recall && s.recall[k]) ? "recall" : "coin";
+  }
+  /* かたまり（1問が段階に分かれる問題）は、どれか1つでも「もらえる」ならもらえる */
+  function earnAny(keys) {
+    var R = { "": 0, page: 1, done: 2, coin: 3, recall: 4 }, best = "";
+    (keys || []).forEach(function (k) { var e = earn(k); if (R[e] > R[best]) best = e; });
+    return best;
+  }
   function onAnswer(r, quiet) {
-    if (r && r.ev === "回答" && !r.setDone) nudgeOff();
+    if (r && r.ev === "回答" && !r.setDone) { nudgeOff(); pageSeen[[r.game, r.sec, r.q, r.step || ""].join("|")] = 1; }
     if (player() && r && r.ev === "回答" && !r.setDone) { try { focusTick(); } catch (e) { } try { boostStart(); } catch (e) { } }
     if (!player() || !r || r.ev !== "回答" || (r.tryNo !== 1 && !ADM())) return;
     var s = load(), d = today(), now = Date.now();
@@ -892,5 +916,5 @@ window.ITEMS = (function () {
   });
 
   return { mount: mount, refresh: refresh, addCoins: addCoins, pairSet: pairSet, grant: grant, unlockEra: unlockEra, drawBox: drawBox,
-    state: load, ready: loadData, onAnswer: onAnswer, onClear: onClear, bonus: bonus, buyBox: buyBox };
+    state: load, ready: loadData, onAnswer: onAnswer, earn: earn, earnAny: earnAny, onClear: onClear, bonus: bonus, buyBox: buyBox };
 })();

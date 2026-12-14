@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612140158"></script><script src="admin.js?v=202612140158"></script>
+<head><script src="cloud.js?v=202612140533"></script><script src="admin.js?v=202612140533"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>飛鳥 分野別ドリル</title>
@@ -177,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612140158"></script><script src="hubkit.js?v=202612140158"></script><script src="items.js?v=202612140158"></script><script src="maps.js?v=202612140158"></script><script src="cats.js?v=202612140158"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612140533"></script><script src="hubkit.js?v=202612140533"></script><script src="items.js?v=202612140533"></script><script src="maps.js?v=202612140533"></script><script src="cats.js?v=202612140533"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1427,7 +1427,7 @@ function drillPick(){
   const cs=[]; APP.stages.forEach(s=>{const c=CATS.catOf(f,s.name); if(c&&!cs.includes(c)) cs.push(c);});
   app.innerHTML=`<div class="card center"><div class="big">📝</div><h1>${APP.title.replace(" 分野別ドリル","")}のドリル</h1>
     <p class="lead">練習する分野をえらぼう</p>
-    ${cs.map(c=>{const ci=CATS.info(c);return `<a class="stagebtn" style="text-decoration:none;color:inherit" href="?cat=${c}"><span class="ic">${ci.icon}</span><span>${ci.name}ドリル</span><span class="st"></span></a>`;}).join("")}</div>`;
+    ${cs.map(c=>{const ci=CATS.info(c);return `<a class="stagebtn" style="text-decoration:none;color:inherit" href="?cat=${c}"><span class="ic">${ci.icon}</span><span>${ci.name}ドリル</span><span class="st">${earnBadge(APP.stages.filter(s=>CATS.catOf(f,s.name)===c))}</span></a>`;}).join("")}</div>`;
 }
 
 </script>
@@ -1448,6 +1448,22 @@ function hit(list,nv){return (list||[]).some(a=>{const na=norm(a);const L=[...na
 
 /* 一度でもまちがえた問題に、その問題の正答率を出す（hubkit.js）。HUB.log と同じ sec・q・step をわたす */
 function QR(st,q,step,mini){ try{ return window.HUBKIT&&HUBKIT.qrate?HUBKIT.qrate({game:st._game,sec:st._sec||st.name,q:q,step:step,mini:mini}):""; }catch(e){ return ""; } }
+/* 稼げる問題の目印（hubkit.js の earnBadge）：ステージの問題ごとの記録の key（HUB.log と同じ「ゲーム|ステージ|問題|段階」） */
+const GAME_ID="drill-asuka";
+function stageKeys(st){
+  const hs=t=>{const d=document.createElement("div");d.innerHTML=String(t==null?"":t);return (d.textContent||"").replace(/\s+/g," ").trim().slice(0,400);};
+  const K=(q,step)=>[st._game||GAME_ID,hs(st._sec||st.name),hs(q),step||""].join("|");
+  if(st.type==="sort") return st.items.map(it=>[K((st.ask||"どのグループ？")+"："+(it[0]||it[4]))]);
+  if(st.type==="match") return st.pairs.map(it=>[K(it[0])]);
+  if(st.type==="order") return st.items.map((x,i)=>[K((st.ask||"古い順")+"："+(i+1)+"番目")]);
+  if(st.type==="map") return st.qs.map(q=>[K(q.q)]);
+  if(st.type==="pick") return st.qs.map(q=>[K(pickQ(st,q))]);
+  if(st.type==="flow") return st.qs.map(q=>q.items.map((x,n)=>K("流れ「"+q.items.join("→")+"」の"+(n+1)+"番目")));
+  if(st.type==="type") return st.qs.map(q=>[K(TQ(st,q),"記述")]);
+  if(st.type==="tf") return st.qs.map(q=>[K(q.q+"（"+q.opts.slice().sort().join("／").slice(0,160)+"）")]);
+  return [];
+}
+function earnBadge(stages,long){ try{ return window.HUBKIT&&HUBKIT.earnBadge?HUBKIT.earnBadge([].concat(...stages.map(stageKeys)),long):""; }catch(e){ return ""; } }
 function header(){
   if(!S){topEl.innerHTML=`<a class="home" href="index.html" title="時代・分野えらびにもどる" aria-label="時代・分野えらびにもどる" style="text-decoration:none;display:flex;align-items:center;justify-content:center">↩️</a><a class="pill" href="index.html" style="flex:1;text-decoration:none;color:inherit">時代・分野えらびにもどる</a>`;pbar.style.display="none";return;}
   const st=APP.stages[S.si];
@@ -1464,8 +1480,9 @@ function goTitle(){
     <p class="lead">${APP.sub}</p>
     <div class="host" style="text-align:left"><div class="f">${APP.host.face}</div><div class="b"><b>${APP.host.name}</b><br>${APP.host.say}</div></div>
     <button class="btn main" onclick="startRun(APP.stages.map((s,i)=>i))">全ステージに挑戦（${APP.stages.length}ステージ）</button>
+    ${earnBadge(APP.stages)?`<div class="small" style="margin-top:6px">${earnBadge(APP.stages)}　<span style="opacity:.8">きょう、1回目で正解するとコインがもらえる問題の数</span></div>`:""}
     <div style="text-align:left;margin-top:16px;font-weight:800">📚 ステージをえらぶ</div>
-    ${APP.stages.map((s,i)=>`<button class="stagebtn" onclick="startRun([${i}])"><span class="ic">${ICON[s.type]}</span><span><span class="small">${KIND[s.type]}</span><br>${s.name}</span><span class="st">${G.best[i]!=null?"ベスト "+G.best[i]+"%":""}</span></button>`).join("")}
+    ${APP.stages.map((s,i)=>`<button class="stagebtn" onclick="startRun([${i}])"><span class="ic">${ICON[s.type]}</span><span><span class="small">${KIND[s.type]}</span><br>${s.name}</span><span class="st">${G.best[i]!=null?"ベスト "+G.best[i]+"%":""}${earnBadge([s])?"<br>"+earnBadge([s]):""}</span></button>`).join("")}
     <p class="small" style="margin-top:14px">1回目で正解した問題の割合が「正答率」だよ。まちがえたところは最後にまとめて復習できるよ。</p>
     ${APP.credits?`<details class="credits"><summary>🖼 画像の出典</summary><ul>${APP.credits.map(c=>`<li>${c}</li>`).join("")}</ul></details>`:""}
   </div>`;
@@ -1616,9 +1633,9 @@ function stageEnd(){
     <div class="small" style="font-weight:800">正答率</div><div class="score">${pct}<span style="font-size:22px">%</span></div><div class="small">1回目で正解 ${got} / ${tot}問</div>
     <div style="font-weight:800">${pct>=90?"🎉 かんぺき！":pct>=70?"👍 いい調子！":"💪 もう一回やると、もっとのびる！"}</div>
     ${st.summary?`<div class="exp" style="text-align:left">${st.summary}</div>`:""}
-    ${!last?`<button class="btn main" onclick="S.pi++;S.si=S.plan[S.pi];stageIntro()">次のステージへ ▶</button>`:(S.si<APP.stages.length-1?`<button class="btn main" onclick="S.plan.push(${S.si+1});S.pi++;S.si=${S.si+1};stageIntro()">次のステージ「${APP.stages[S.si+1].name}」へ ▶</button>`:"")}
+    ${!last?`<button class="btn main" onclick="S.pi++;S.si=S.plan[S.pi];stageIntro()">次のステージへ ▶</button>`:(S.si<APP.stages.length-1?`<button class="btn main" onclick="S.plan.push(${S.si+1});S.pi++;S.si=${S.si+1};stageIntro()">次のステージ「${APP.stages[S.si+1].name}」へ ▶${earnBadge([APP.stages[S.si+1]])?"<br>"+earnBadge([APP.stages[S.si+1]]):""}</button>`:"")}
     <button class="btn sub" onclick="finalScreen()">ここで結果を見る 🏆</button>
-    <button class="btn sub" onclick="startRun([${S.si}])">このステージをもう一度</button>
+    <button class="btn sub" onclick="startRun([${S.si}])">このステージをもう一度${earnBadge([st],1)?" "+earnBadge([st],1):""}</button>
     <button class="btn sub" onclick="goTitle()">↩️ ステージ一覧にもどる</button>
   </div>`;
   toTop();
@@ -1903,6 +1920,6 @@ function tDone(st,q,head){
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 (function(){ let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 </script>
-<script src="tf.js?v=202612140158"></script>
+<script src="tf.js?v=202612140533"></script>
 </body>
 </html>

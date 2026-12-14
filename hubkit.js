@@ -96,11 +96,37 @@ window.HUBKIT = (function () {
   function qrate(o) {
     o = o || {}; if (!player()) return "";
     var k = qkey(o), st = qstat(o); shown[k] = 1;
-    if (!st) return "";
     addCss();
+    var cn = o.mini ? "" : coinTag(k);
+    if (!st) return cn ? '<div class="hk-qline">' + cn + '</div>' : "";
     var pct = Math.round(st.ok / st.n * 100), cls = pct >= 80 ? "hi" : pct >= 50 ? "mid" : "lo";
     if (o.mini) return ' <span class="hk-qrate mini ' + cls + '" title="この問題の正答率（これまで ' + st.n + '回中 ' + st.ok + '回正解）">📊' + pct + '%</span>';
-    return '<div class="hk-qrate ' + cls + '">📊 この問題の正答率 <b>' + pct + '%</b><span>（これまで ' + st.n + '回中 ' + st.ok + '回正解）</span></div>';
+    return '<div class="hk-qline">' + cn + '<span class="hk-qrate ' + cls + '">📊 この問題の正答率 <b>' + pct + '%</b><span>（これまで ' + st.n + '回中 ' + st.ok + '回正解）</span></span></div>';
+  }
+  /* 稼げる問題の目印（items.js の ITEMS.earn）。1回目で正解するとコインがもらえるか、きょうはもうもらったか */
+  var EARN = {
+    coin: ["on", "🪙 1回目で正解すると コイン"],
+    recall: ["on rc", "🪙✨ 思い出せたら おまけつき"],
+    done: ["off", "✔ きょうの コインはもらったよ（れんしゅう）"],
+    page: ["off", "🔁 れんしゅう（コインはなし）"]
+  };
+  function earnOf(k) { try { return window.ITEMS && ITEMS.earn ? ITEMS.earn(k) : ""; } catch (e) { return ""; } }
+  function coinTag(k) { var e = EARN[earnOf(k)]; return e ? '<span class="hk-earn ' + e[0] + '">' + e[1] + '</span>' : ""; }
+  /* ステージやリストの横に出す小さい目印。keysList は問題ごとの key の配列の配列（1問が段階に分かれるときのため） */
+  function earnCount(keysList) {
+    var n = 0, rc = 0, all = 0;
+    (keysList || []).forEach(function (ks) {
+      all++;
+      var e = ""; try { e = window.ITEMS && ITEMS.earnAny ? ITEMS.earnAny(ks) : ""; } catch (x) { }
+      if (e === "coin" || e === "recall") n++; if (e === "recall") rc++;
+    });
+    return { n: n, recall: rc, all: all, on: !!(player() && window.ITEMS && ITEMS.earn) };
+  }
+  function earnBadge(keysList, long) {
+    var c = earnCount(keysList); if (!c.on || !c.all) return "";
+    addCss();
+    if (!c.n) return '<span class="hk-earn off sm">' + (long ? "✔ きょうはコインなし（れんしゅう）" : "✔ きょうは おしまい") + '</span>';
+    return '<span class="hk-earn on sm">🪙 あと ' + c.n + (c.n === c.all ? "" : "/" + c.all) + '問' + (c.recall ? " ✨" + c.recall : "") + '</span>';
   }
   function onAnswer(r) {
     if (r && r.game) lastGame = r.game;
@@ -183,7 +209,7 @@ window.HUBKIT = (function () {
   }
 
   /* ---------- 📖 ボタンと辞書パネル ---------- */
-  var css = ".hk-qrate{display:inline-block;margin:6px 0 2px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#fdecea;color:#a23b2a;border:1.5px solid #f0b8ad}.hk-qrate b{font-size:15px;margin:0 2px}.hk-qrate span{font-weight:600;font-size:12px;opacity:.85}.hk-qrate.mini{margin:0 0 0 4px;padding:0 6px;font-size:11px;vertical-align:middle;white-space:nowrap}.hk-qrate.mid{background:#fff4dc;color:#8a5a00;border-color:#efd28f}.hk-qrate.hi{background:#e6f4ea;color:#2d6a3e;border-color:#aed8b9}" +
+  var css = ".hk-qline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px}.hk-qline .hk-qrate{margin:0}.hk-earn{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:800;border:1.5px solid}.hk-earn.on{background:#fff6d6;color:#6b4e00;border-color:#e2bf55}.hk-earn.rc{background:#fff0c2;border-color:#d9a521}.hk-earn.off{background:#f1efeb;color:#8a8175;border-color:#dcd6cc;font-weight:700}.hk-earn.sm{font-size:12px;padding:1px 8px;white-space:nowrap}.hk-qrate{display:inline-block;margin:6px 0 2px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#fdecea;color:#a23b2a;border:1.5px solid #f0b8ad}.hk-qrate b{font-size:15px;margin:0 2px}.hk-qrate span{font-weight:600;font-size:12px;opacity:.85}.hk-qrate.mini{margin:0 0 0 4px;padding:0 6px;font-size:11px;vertical-align:middle;white-space:nowrap}.hk-qrate.mid{background:#fff4dc;color:#8a5a00;border-color:#efd28f}.hk-qrate.hi{background:#e6f4ea;color:#2d6a3e;border-color:#aed8b9}" +
     "rt{font-size:.5em;font-weight:700;color:#7a6a55}ruby{ruby-position:over}.hk-bar{position:fixed;left:0;right:0;bottom:0;z-index:9100;display:flex;justify-content:space-around;background:#fffdf7;border-top:2px solid #e6d9bf;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.08)}" +
     ".hk-bar button{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;border-radius:12px;padding:4px 2px;font:800 12px/1.2 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;color:#6f6151;cursor:pointer}" +
     ".hk-bar button .i{position:relative;font-size:24px;line-height:28px;height:28px;display:block}" +
@@ -400,7 +426,7 @@ window.HUBKIT = (function () {
     t.parentNode.replaceChild(frag, t);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadFuri); else setTimeout(loadFuri, 0);
-  return { qrate: qrate, qstat: qstat, onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key, barActive: barActive };
+  return { qrate: qrate, qstat: qstat, earnCount: earnCount, earnBadge: earnBadge, onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key, barActive: barActive };
 })();
 
 /* 地図でさがせ：1問ごとに出す●をえらぶ（2026-12-07 木野さんの指摘から）
