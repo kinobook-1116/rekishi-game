@@ -171,9 +171,25 @@ window.HUBKIT = (function () {
       loadApp(file).then(function (A) {
         if (!A) return;
         var st = A.stages.filter(function (x) { return x.name === name; })[0];
-        if (st) el.innerHTML = earnBadge(stageKeys(A.game, st));
+        if (!st) return;
+        var ks = stageKeys(A.game, st);
+        el.innerHTML = el.hasAttribute("data-only") ? (earnCount(ks).n ? earnBadge(ks) : "") : earnBadge(ks);
       });
     });
+  }
+  /* ステージの組 [[ファイル, ステージ名], …] のうち、きょうまだコインがもらえる問題の数（Promise） */
+  function earnFor(list) {
+    if (!player() || !window.ITEMS || !ITEMS.earn) return Promise.resolve(0);
+    var files = {}; (list || []).forEach(function (x) { files[x[0]] = 1; });
+    return Promise.all(Object.keys(files).map(loadApp)).then(function () {
+      return Promise.all((list || []).map(function (x) {
+        return loadApp(x[0]).then(function (A) {
+          if (!A) return 0;
+          var st = A.stages.filter(function (y) { return y.name === x[1]; })[0];
+          return st ? earnCount(stageKeys(A.game, st)).n : 0;
+        });
+      }));
+    }).then(function (ns) { return ns.reduce(function (a, b) { return a + b; }, 0); });
   }
   function earnBadge(keysList, long) {
     var c = earnCount(keysList); if (!c.on || !c.all) return "";
@@ -479,7 +495,7 @@ window.HUBKIT = (function () {
     t.parentNode.replaceChild(frag, t);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadFuri); else setTimeout(loadFuri, 0);
-  return { qrate: qrate, qstat: qstat, earnCount: earnCount, earnBadge: earnBadge, stageKeys: stageKeys, fillEarn: fillEarn, onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key, barActive: barActive };
+  return { qrate: qrate, qstat: qstat, earnCount: earnCount, earnBadge: earnBadge, stageKeys: stageKeys, fillEarn: fillEarn, earnFor: earnFor, onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key, barActive: barActive };
 })();
 
 /* 地図でさがせ：1問ごとに出す●をえらぶ（2026-12-07 木野さんの指摘から）
