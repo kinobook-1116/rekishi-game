@@ -44,6 +44,8 @@ window.BUDDY = (function () {
     ["base", "pos1", "pos2", "pos3", "neg1", "neg2"].forEach(function (c) { var i = new Image(); i.src = anim(a, l, c); });
   }
   function aname(a) { for (var i = 0; i < ANIMALS.length; i++) if (ANIMALS[i][0] === a) return ANIMALS[i][1]; return ""; }
+  /* 管理人モード（admin.js）：経験値の「1日1回」「1回目だけ」なし */
+  function ADM() { return !!(window.ADMIN && ADMIN.on); }
   function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
   function pet(s) {
     if (s && s.pets && !s.v2) { Object.keys(s.pets).forEach(function (k) { var p = s.pets[k]; p.xp = Math.round((p.xp || 0) / 10); }); s.v2 = 1; delete s.missed; save(s); }
@@ -181,7 +183,7 @@ window.BUDDY = (function () {
     try { if (window.HUBKIT) HUBKIT.onAnswer(r); } catch (e) {}
     /* ペア合わせの正解は、組が完答になるまでためておく（ごほうびは pairDone で） */
     if (r && r.ev === "回答" && r.kind === "ペア" && r.ok === "○") {
-      if (r.tryNo === 1) pairBuf.push(r);
+      if (r.tryNo === 1 || ADM()) pairBuf.push(r);
       if (pet(load())) react("bd-joy");
       return;
     }
@@ -189,10 +191,10 @@ window.BUDDY = (function () {
     if (!p || !r || r.ev !== "回答" || (r.ok !== "○" && r.ok !== "×")) return;
     var qk = [r.game, r.sec, r.q, r.step].join("|");
     if (r.ok === "×") { react("bd-sad"); return; }
-    if (r.tryNo !== 1) { react("bd-joy", null, "とれた！"); return; }
+    if (r.tryNo !== 1 && !ADM()) { react("bd-joy", null, "とれた！"); return; }
     var d = today();
     if (!s.day || s.day.date !== d) s.day = { date: d, keys: {} };
-    if (s.day.keys[qk]) { react("bd-joy"); save(s); return; }
+    if (s.day.keys[qk] && !ADM()) { react("bd-joy"); save(s); return; }
     s.day.keys[qk] = 1;
     var before = plv(p); p.xp += 1; var after = plv(p);
     if (after > before) s.evo = { a: s.cur, lv: after, name: p.name || aname(s.cur) };
@@ -211,7 +213,7 @@ window.BUDDY = (function () {
     var d = today();
     if (!s.day || s.day.date !== d) s.day = { date: d, keys: {} };
     var add = 0;
-    rows.forEach(function (r) { var qk = [r.game, r.sec, r.q, r.step].join("|"); if (!s.day.keys[qk]) { s.day.keys[qk] = 1; add++; } });
+    rows.forEach(function (r) { var qk = [r.game, r.sec, r.q, r.step].join("|"); if (!s.day.keys[qk] || ADM()) { s.day.keys[qk] = 1; add++; } });
     if (!add) { save(s); react("bd-joy"); return; }
     var before = plv(p); p.xp += add; var after = plv(p);
     if (after > before) s.evo = { a: s.cur, lv: after, name: p.name || aname(s.cur) };
@@ -345,5 +347,14 @@ window.BUDDY = (function () {
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountFloat); else mountFloat();
-  return { onAnswer: onAnswer, pairDone: pairDone, mountHub: mountHub, refresh: function () { mountFloat(); renderHub(); } };
+  /* 管理人パネルから（items.js の管理人パネル）。相棒がいないときは何もしない */
+  function addXp(n) {
+    if (!ADM()) return;
+    var s = load(), p = pet(s); if (!p) { alert("先に相棒をえらんでね"); return; }
+    var before = plv(p); p.xp += n; var after = plv(p);
+    if (after > before) s.evo = { a: s.cur, lv: after, name: p.name || aname(s.cur) };
+    save(s); react("bd-joy", "+" + n, after > before ? "出世したよ！" : null);
+    mountFloat(); if (hubEl) renderHub();
+  }
+  return { addXp: addXp, onAnswer: onAnswer, pairDone: pairDone, mountHub: mountHub, refresh: function () { mountFloat(); renderHub(); } };
 })();

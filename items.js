@@ -27,6 +27,7 @@ window.ITEMS = (function () {
     var s = null; try { s = JSON.parse(localStorage.getItem(key()) || "null"); } catch (e) { }
     s = s || {}; s.coins = s.coins || 0; s.own = s.own || {}; s.at = s.at || {}; s.shop = s.shop || {};
     if (DATA && DATA.eraMerge) for (var k in s.shop) if (DATA.eraMerge[k]) { s.shop[DATA.eraMerge[k]] = 1; delete s.shop[k]; }
+    if (ADM() && DATA) DATA.eras.forEach(function (e) { s.shop[e] = 1; });
     return s;
   }
   function save(s) { try { localStorage.setItem(key(), JSON.stringify(s)); } catch (e) { } try { if (statEl) statEl.querySelector(".c b").textContent = s.coins; } catch (e) { } }
@@ -34,6 +35,8 @@ window.ITEMS = (function () {
   function rar(c) { return DATA.rarities[String(c.rarity)]; }
   function stars(c) { return c.rarity === 5 ? "✦ シークレット ✦" : new Array(c.rarity + 1).join("★"); }
   var opts = {};
+  /* 管理人モード（admin.js）：たなは全部開く・コインの「1日1回」「1回目だけ」なし・小槌はいつでも・ためしパネルを出す */
+  function ADM() { return !!(window.ADMIN && ADMIN.on); }
 
   /* ---------- 入手・コイン ---------- */
   function addCoins(n, kind, detail) { var s = load(), b = s.coins; s.coins = Math.max(0, s.coins + n); save(s); coinLog(kind || "ためし", detail, s.coins - b, s.coins); refresh(); return s.coins; }
@@ -344,7 +347,7 @@ window.ITEMS = (function () {
       '<button type="button" data-v="zukan" class="' + (view === "zukan" ? "on" : "") + '">📚 図鑑</button>' +
       '<button type="button" data-v="shop" class="' + (view === "shop" ? "on" : "") + '">🏺 骨董屋</button></div>' +
       '<div class="it-coin" title="クイズでたまるコイン">🪙 <b>' + s.coins + '</b><small>コイン</small></div></div>' +
-      '<div class="it-body">' + (view === "zukan" ? zukan(s) : shop(s)) + '</div>' + (opts.preview ? tryPanel() : "") + '</div>';
+      '<div class="it-body">' + (view === "zukan" ? zukan(s) : shop(s)) + '</div>' + (opts.preview || ADM() ? tryPanel() : "") + '</div>';
   }
   function zukan(s) {
     var cs = DATA.cards, own = cs.filter(function (c) { return s.own[c.id]; }).length;
@@ -402,7 +405,8 @@ window.ITEMS = (function () {
     return h;
   }
   function tryPanel() {
-    return '<div class="it-try"><b>ためしパネル（このページだけ）</b><br>' +
+    return '<div class="it-try"><b>' + (ADM() ? "🔑 管理人パネル（管理人の記録だけが変わる）" : "ためしパネル（このページだけ）") + '</b><br>' +
+      (ADM() && window.BUDDY && BUDDY.addXp ? '<button type="button" class="it-btn sub" data-t="xp10">🐾 相棒の経験値 +10</button><button type="button" class="it-btn sub" data-t="xp100">🐾 経験値 +100</button>' : "") +
       '<button type="button" class="it-btn sub" data-t="c100">🪙 +100</button><button type="button" class="it-btn sub" data-t="c1000">🪙 +1000</button>' +
       '<button type="button" class="it-btn sub" data-t="promo">🎉 出世ボーナス（若年寄）</button><button type="button" class="it-btn sub" data-t="gacha">🎉 大老の宝箱</button>' +
       '<button type="button" class="it-btn sub" data-t="all">🎴 ぜんぶ持っている状態にする</button><button type="button" class="it-btn sub" data-t="open">🏺 たなを全部あける</button><button type="button" class="it-btn sub" data-t="reset">↩ さいしょにもどす</button></div>';
@@ -540,8 +544,8 @@ window.ITEMS = (function () {
   }
   function mmss(ms) { var sec = Math.ceil(ms / 1000); return Math.floor(sec / 60) + ":" + (sec % 60 < 10 ? "0" : "") + sec % 60; }
   function kozuchiShelf(s) {
-    var used = s.kozuchi && s.kozuchi.date === today(), kl = kozuchiLeft(), bl = boostLeft(), ok = s.coins >= KOZUCHI_PRICE;
-    var mo = isMorning();
+    var A = ADM(), used = !A && s.kozuchi && s.kozuchi.date === today(), kl = kozuchiLeft(), bl = A ? 0 : boostLeft(), ok = s.coins >= KOZUCHI_PRICE;
+    var mo = !A && isMorning();
     var why = kl ? "🔨 小槌タイム中！ あと " + mmss(kl) : used ? "今日はもう使ったよ。また明日！"
       : bl ? "はじめの15分ボーナス中は使えないよ（あと " + mmss(bl) + "）" : mo ? "朝のボーナスタイム中（7:30まで）は使えないよ" : !ok ? "あと " + (KOZUCHI_PRICE - s.coins) + " コイン" : "";
     var can = !used && !bl && !mo && ok;
@@ -556,13 +560,13 @@ window.ITEMS = (function () {
   }
   function buyKozuchi() {
     var s = load();
-    if (s.coins < KOZUCHI_PRICE || (s.kozuchi && s.kozuchi.date === today()) || boostLeft() || isMorning()) return;
+    if (s.coins < KOZUCHI_PRICE || (!ADM() && ((s.kozuchi && s.kozuchi.date === today()) || boostLeft() || isMorning()))) return;
     var m = modal('<div style="grid-column:1/-1"><h3>🔨 打ち出の小槌を使う？</h3><p>🪙 ' + KOZUCHI_PRICE + ' コインつかうよ（いま ' + s.coins + ' → ' + (s.coins - KOZUCHI_PRICE) + '）</p>' +
       '<p style="font-size:14px">すぐに15分のカウントが始まるよ。問題をとけるときに使おう！</p>' +
       '<button type="button" class="it-btn" data-ok>使う！</button><button type="button" class="it-btn sub" data-close>やめる</button></div>');
     m.el.querySelector("[data-ok]").onclick = function () {
       var s2 = load(); m.close();
-      if (s2.coins < KOZUCHI_PRICE || (s2.kozuchi && s2.kozuchi.date === today()) || boostLeft() || isMorning()) return;
+      if (s2.coins < KOZUCHI_PRICE || (!ADM() && ((s2.kozuchi && s2.kozuchi.date === today()) || boostLeft() || isMorning()))) return;
       s2.coins -= KOZUCHI_PRICE; s2.kozuchi = { date: today(), start: Date.now() }; save(s2);
       coinLog("骨董屋で買った", "打ち出の小槌", -KOZUCHI_PRICE, s2.coins);
       toast("🔨 打ち出の小槌！ 15分間コイン2倍", 3000);
@@ -696,7 +700,7 @@ window.ITEMS = (function () {
   function onAnswer(r, quiet) {
     if (r && r.ev === "回答" && !r.setDone) nudgeOff();
     if (player() && r && r.ev === "回答" && !r.setDone) { try { focusTick(); } catch (e) { } try { boostStart(); } catch (e) { } }
-    if (!player() || !r || r.ev !== "回答" || r.tryNo !== 1) return;
+    if (!player() || !r || r.ev !== "回答" || (r.tryNo !== 1 && !ADM())) return;
     var s = load(), d = today(), now = Date.now();
     var k = [r.game, r.sec, r.q, r.step || ""].join("|");
     s.miss = s.miss || {}; s.recall = s.recall || {};
@@ -709,7 +713,7 @@ window.ITEMS = (function () {
     /* 正誤問題（説明文を読んでえらぶ）はコイン2倍 */
     var mul = r.kind === "正誤" ? 2 : 1;
     var got = 0, msg = "";
-    if (!s.day.keys[k]) { s.day.keys[k] = 1; got += COIN * mul; }
+    if (!s.day.keys[k] || ADM()) { s.day.keys[k] = 1; got += COIN * mul; }
     /* 思い出せたボーナス：きのうより前にまちがえた問題を1回目で正解。1問につき1回だけ（わざとまちがえても得をしないように） */
     var rv = null; try { rv = (JSON.parse(localStorage.getItem("hub-review:" + player()) || "{}") || {})[k]; } catch (x) { }
     var old = (s.miss[k] && s.miss[k] < dayStart()) || (rv && rv.lastFirst === "×" && (rv.at || 0) < dayStart());
@@ -881,6 +885,8 @@ window.ITEMS = (function () {
       else if (t === "promo") bonus(2);
       else if (t === "all") { var s2 = load(); DATA.cards.forEach(function (c) { if (c.rarity < 5) s2.own[c.id] = s2.own[c.id] || 1; }); save(s2); draw(); claimSets(); checkSecret(); }
       else if (t === "open") { var s = load(); DATA.eras.forEach(function (x) { s.shop[x] = 1; }); save(s); draw(); }
+      else if (t === "xp10" && window.BUDDY) BUDDY.addXp(10);
+      else if (t === "xp100" && window.BUDDY) BUDDY.addXp(100);
       else if (t === "reset") { try { localStorage.removeItem(key()); } catch (x) { } draw(); }
     }
   });
