@@ -190,7 +190,11 @@ window.BUDDY = (function () {
     var s = load(), p = pet(s);
     if (!p || !r || r.ev !== "回答" || (r.ok !== "○" && r.ok !== "×")) return;
     var qk = [r.game, r.sec, r.q, r.step].join("|");
-    if (r.ok === "×") { react("bd-sad"); return; }
+    if (r.ok === "×") {
+      /* その日の1回目でまちがえたら、その日の経験値は使い切り（コインと同じ。2026-12-14 木野さん） */
+      if (r.tryNo === 1 && !ADM()) { var d0 = today(); if (!s.day || s.day.date !== d0) s.day = { date: d0, keys: {} }; if (!s.day.keys[qk]) { s.day.keys[qk] = "x"; save(s); } }
+      react("bd-sad"); return;
+    }
     if (r.tryNo !== 1 && !ADM()) { react("bd-joy", null, "とれた！"); return; }
     var d = today();
     if (!s.day || s.day.date !== d) s.day = { date: d, keys: {} };

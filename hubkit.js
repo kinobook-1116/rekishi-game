@@ -108,6 +108,7 @@ window.HUBKIT = (function () {
     coin: ["on", "🪙 1回目で正解すると コイン"],
     recall: ["on rc", "🪙✨ 思い出せたら おまけつき"],
     done: ["off", "✔ きょうの コインはもらったよ（れんしゅう）"],
+    used: ["off", "✔ きょうは おしまい（れんしゅう）"],
     page: ["off", "🔁 れんしゅう（コインはなし）"]
   };
   function earnOf(k) { try { return window.ITEMS && ITEMS.earn ? ITEMS.earn(k) : ""; } catch (e) { return ""; } }

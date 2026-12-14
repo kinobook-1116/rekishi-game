@@ -702,6 +702,7 @@ window.ITEMS = (function () {
        "coin"   … きょうはまだ。1回目で正解すると 🪙（と経験値）がもらえる
        "recall" … そのうえ「思い出せた！」のおまけもつく（きのうより前にまちがえた問題）
        "done"   … きょうはもうもらった（くり返しはれんしゅう）
+       "used"   … きょうの1回目でまちがえた（その日は使い切り）
        "page"   … このページでもう答えた（ページの中の2回目からは、コインは出ない）
        ""       … あそぶ人が決まっていない */
   var pageSeen = {};
@@ -710,14 +711,14 @@ window.ITEMS = (function () {
     if (ADM()) return "coin";
     if (pageSeen[k]) return "page";
     var s = load(), d = today();
-    if (s.day && s.day.date === d && s.day.keys && s.day.keys[k]) return "done";
+    if (s.day && s.day.date === d && s.day.keys && s.day.keys[k]) return s.day.keys[k] === "x" ? "used" : "done";
     var rv = null; try { rv = (JSON.parse(localStorage.getItem("hub-review:" + player()) || "{}") || {})[k]; } catch (x) { }
     var old = (s.miss && s.miss[k] && s.miss[k] < dayStart()) || (rv && rv.lastFirst === "×" && (rv.at || 0) < dayStart());
     return old && !(s.recall && s.recall[k]) ? "recall" : "coin";
   }
   /* かたまり（1問が段階に分かれる問題）は、どれか1つでも「もらえる」ならもらえる */
   function earnAny(keys) {
-    var R = { "": 0, page: 1, done: 2, coin: 3, recall: 4 }, best = "";
+    var R = { "": 0, page: 1, used: 2, done: 2, coin: 3, recall: 4 }, best = "";
     (keys || []).forEach(function (k) { var e = earn(k); if (R[e] > R[best]) best = e; });
     return best;
   }
@@ -729,7 +730,12 @@ window.ITEMS = (function () {
     var k = [r.game, r.sec, r.q, r.step || ""].join("|");
     s.miss = s.miss || {}; s.recall = s.recall || {};
     /* 1回目でまちがえた問題をおぼえておく（思い出せたボーナス用） */
-    if (r.ok === "×") { if (!s.recall[k]) s.miss[k] = s.miss[k] || now; save(s); return; }
+    /* その日の1回目でまちがえたら、その日のコインは使い切り（ページを開き直しても復活しない。2026-12-14 木野さん） */
+    if (r.ok === "×") {
+      if (!s.recall[k]) s.miss[k] = s.miss[k] || now;
+      if (!ADM()) { if (!s.day || s.day.date !== d) s.day = { date: d, keys: {} }; if (!s.day.keys[k]) s.day.keys[k] = "x"; }
+      save(s); return;
+    }
     if (r.ok !== "○") return;
     /* ペア合わせは完答のときだけ（組が終わったら buddy.js の pairDone → pairSet でまとめてわたす） */
     if (r.kind === "ペア" && !r.setDone) return;
