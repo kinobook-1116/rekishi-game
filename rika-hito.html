@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612140553"></script><script src="admin.js?v=202612140553"></script>
+<head><script src="cloud.js?v=202612122328"></script><script src="admin.js?v=202612140155"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>呼吸・血液の循環｜寺子屋クエスト</title>
@@ -211,7 +211,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612140553"></script><script src="hubkit.js?v=202612140553"></script><script src="items.js?v=202612140553"></script>
+</script><script src="buddy.js?v=202612140558"></script><script src="hubkit.js?v=202612140558"></script><script src="items.js?v=202612140558"></script>
 <div id="app">
  <section id="vMap">
   <h1 class="ttl"><small>理科・生物・ヒトのからだ</small>🫀 呼吸・血液の循環</h1>
@@ -239,7 +239,7 @@ window.HUB = (function () {
 <script>
 /* ===== 理科・ヒトのからだ「呼吸・血液の循環」の問題 =====
    教材：理科 第6回「ヒトと動物の呼吸・循環」
-   {fig:図, hl:光らせるラベル, q:問題, a:答え, w:[誤答], y:💡説明}
+   {fig:図, hl:光らせるラベル, q:問題, a:答え, w:[誤答], y:💡説明, pair:セットで出す問題の印}
    {tf:1, q:問題（正しいものを◯つ）, o:[[文, 1=正しい/0=誤り]...], y:説明} */
 window.QUESTS = [
  { n: 1, t: "心臓のつくり", d: "心臓の4つの部屋と、つながる血管を図で覚えよう", qs: [
@@ -275,13 +275,15 @@ window.QUESTS = [
   { q: "吸う息とはく息で、割合が変わらない気体は？", a: "ちっ素", w: ["酸素", "二酸化炭素", "水蒸気"], y: "ちっ素はどちらも78.1％。からだでは使われない。" }
  ]},
  { n: 3, t: "血液の循環", d: "体循環と肺循環、血管と血液の成分", qs: [
-  { fig: "circ", q: "酸素をいちばん多くふくむ血液が流れる血管は、図のどれ？", a: "イ", w: ["ア", "ウ", "エ"], y: "肺で酸素をとり入れたばかりの血液が流れる肺静脈（イ）。" },
-  { fig: "circ", q: "二酸化炭素をいちばん多くふくむ血液が流れる動脈は、図のどれ？", a: "ア", w: ["イ", "ウ", "キ"], y: "全身から集めた二酸化炭素を肺へ運ぶ肺動脈（ア）。" },
+  { fig: "circ", pair: "o2", q: "酸素がいちばん多い血液が流れる血管は、図のどれ？", a: "イ", w: ["ア", "ウ", "エ"], y: "肺で酸素を受け取ったばかりの血液が流れる肺静脈（イ）。「静脈」という名前なのに、流れているのは動脈血！ 酸素がいちばん少ない血管＝肺動脈とセットで覚えよう。" },
+  { fig: "circ", pair: "o2", q: "酸素がいちばん少ない（二酸化炭素がいちばん多い）血液が流れる血管は、図のどれ？", a: "ア", w: ["イ", "ウ", "エ"], y: "全身の細胞に酸素を届けて二酸化炭素を受け取った静脈血は、大静脈→右心房→右心室ともどり、肺動脈（ア）で肺へ送られる。肺動脈は、これから酸素を受け取る直前の血管。「動脈」という名前なのに、流れているのは静脈血！" },
   { fig: "circ", q: "食後、養分をいちばん多くふくむ血液が流れる血管は、図のどれ？", a: "オ", w: ["カ", "ウ", "ク"], y: "小腸で吸収した養分を肝臓へ運ぶ門脈（オ）。" },
   { fig: "circ", q: "二酸化炭素以外の不要物がいちばん少ない血液が流れる血管は、図のどれ？", a: "ク", w: ["キ", "オ", "エ"], y: "腎臓で不要物がこしとられたあとの血液が流れる腎静脈（ク）。" },
   { fig: "circ", hl: "オ", q: "図の（オ）の、小腸から肝臓へ養分を運ぶ血管を何という？", a: "門脈", w: ["肝静脈", "腎動脈", "大静脈"], y: "門脈は「肝門脈」ともいう。食後は門脈に、空腹時は肝静脈に多くの養分がふくまれる。" },
   { fig: "circ", hl: "カ", q: "図の（カ）の、いつもほぼ一定の養分をふくむ血液が流れる血管を何という？", a: "肝静脈", w: ["門脈", "大動脈", "肺静脈"], y: "肝臓が糖をグリコーゲンとしてたくわえたり、また糖にもどしたりするので、肝静脈の養分はほぼ一定。" },
   { fig: "circ", hl: "キ", q: "図の（キ）と（ク）では、不要物が多いのはどっち？", a: "キ（腎動脈）", w: ["ク（腎静脈）"], y: "腎臓に入る腎動脈では不要物が多く、出ていく腎静脈ではこしとられて少ない。" },
+  { pair: "o2txt", q: "酸素がいちばん多い血液が流れる血管は？", a: "肺静脈", w: ["肺動脈", "大動脈", "大静脈"], y: "肺で酸素を受け取ったばかりの血液が流れる。名前は静脈でも、流れているのは動脈血。" },
+  { pair: "o2txt", q: "酸素がいちばん少ない（二酸化炭素がいちばん多い）血液が流れる血管は？", a: "肺動脈", w: ["肺静脈", "大動脈", "大静脈"], y: "全身から大静脈→右心房→右心室ともどった静脈血を、肺へ送る直前の血管。名前は動脈でも、流れているのは静脈血。" },
   { q: "肺で気体の交換をする循環を何という？", a: "肺循環", w: ["体循環"], y: "肺循環：右心室→肺動脈→肺→肺静脈→左心房。" },
   { q: "「左心室→大動脈→全身→大静脈→右心房」の流れを何という？", a: "体循環", w: ["肺循環"], y: "体循環は、全身に養分と酸素を運び、不要物と二酸化炭素を集める。" },
   { q: "心臓から送り出される血液が流れる血管を何という？", a: "動脈", w: ["静脈", "毛細血管", "リンパ管"], y: "動脈はかべが厚く、よくのび縮みする。" },
@@ -545,9 +547,28 @@ window.FIG = (function () {
     /* まとめ：計算など自分の問題から2問＋ほかの単元から8問 */
     return shuffle(shuffle(Q.qs).slice(0, 2).concat(shuffle(all.slice(Q.qs.length)).slice(0, PICK - 2)));
   }
+  /* pair が同じ問題はセットで出す（酸素がいちばん多い血管＝肺静脈／少ない血管＝肺動脈。2026-12-14 木野さんの指定） */
+  function pairUp(sel, all) {
+    sel = sel.slice();
+    sel.forEach(function (q) {
+      if (!q.pair) return;
+      all.forEach(function (x) {
+        if (x === q || x.pair !== q.pair || sel.indexOf(x) >= 0) return;
+        for (var i = sel.length - 1; i >= 0; i--) if (!sel[i].pair) { sel[i] = x; return; }
+      });
+    });
+    /* となりどうしに並べる */
+    var out = [], used = [];
+    sel.forEach(function (q) {
+      if (used.indexOf(q) >= 0) return;
+      out.push(q); used.push(q);
+      if (q.pair) sel.forEach(function (x) { if (x !== q && x.pair === q.pair && used.indexOf(x) < 0) { out.push(x); used.push(x); } });
+    });
+    return out;
+  }
   function start(n, k) {
     var Q = QUESTS.filter(function (x) { return x.n === n; })[0]; if (!Q) return;
-    RUN = { Q: Q, k: k, qs: poolOf(Q, k).map(function (q) { return { d: q, miss: false }; }), i: 0, ok: 0 };
+    RUN = { Q: Q, k: k, qs: pairUp(poolOf(Q, k), poolAll(Q)).map(function (q) { return { d: q, miss: false }; }), i: 0, ok: 0 };
     window.__RUN = RUN;
     show("vPlay"); drawQ();
   }

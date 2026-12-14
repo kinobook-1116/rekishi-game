@@ -40,9 +40,28 @@
     /* まとめ：計算など自分の問題から2問＋ほかの単元から8問 */
     return shuffle(shuffle(Q.qs).slice(0, 2).concat(shuffle(all.slice(Q.qs.length)).slice(0, PICK - 2)));
   }
+  /* pair が同じ問題はセットで出す（酸素がいちばん多い血管＝肺静脈／少ない血管＝肺動脈。2026-12-14 木野さんの指定） */
+  function pairUp(sel, all) {
+    sel = sel.slice();
+    sel.forEach(function (q) {
+      if (!q.pair) return;
+      all.forEach(function (x) {
+        if (x === q || x.pair !== q.pair || sel.indexOf(x) >= 0) return;
+        for (var i = sel.length - 1; i >= 0; i--) if (!sel[i].pair) { sel[i] = x; return; }
+      });
+    });
+    /* となりどうしに並べる */
+    var out = [], used = [];
+    sel.forEach(function (q) {
+      if (used.indexOf(q) >= 0) return;
+      out.push(q); used.push(q);
+      if (q.pair) sel.forEach(function (x) { if (x !== q && x.pair === q.pair && used.indexOf(x) < 0) { out.push(x); used.push(x); } });
+    });
+    return out;
+  }
   function start(n, k) {
     var Q = QUESTS.filter(function (x) { return x.n === n; })[0]; if (!Q) return;
-    RUN = { Q: Q, k: k, qs: poolOf(Q, k).map(function (q) { return { d: q, miss: false }; }), i: 0, ok: 0 };
+    RUN = { Q: Q, k: k, qs: pairUp(poolOf(Q, k), poolAll(Q)).map(function (q) { return { d: q, miss: false }; }), i: 0, ok: 0 };
     window.__RUN = RUN;
     show("vPlay"); drawQ();
   }
