@@ -14,12 +14,16 @@
   function show(v) { ["vMap", "vPlay", "vResult"].forEach(function (id) { $(id).hidden = id !== v; }); window.scrollTo(0, 0); }
 
   /* ---------- 一覧（鍵なし。どの単元もランダム10問。2026-12-13 木野さんの指定） ---------- */
+  /* 稼げる問題の目印（hubkit.js）：きょう1回目で正解するとコインがもらえる問題の数 */
+  function earnB(N) {
+    try { var u = HUBKIT.rikaUnits(GID, QUESTS).filter(function (x) { return x.n === N; })[0]; return u ? HUBKIT.earnBadge(u.keys) : ""; } catch (e) { return ""; }
+  }
   function drawMap() {
     var s = load();
     $("quests").innerHTML = QUESTS.map(function (Q) {
       var N = Q.n, n = Math.min(PICK, poolAll(Q).length), done = s.cleared.indexOf(N) >= 0;
       var best = s.best[N] != null ? '<span class="best">さいこう ' + s.best[N] + '／' + n + '</span>' : "";
-      return '<li class="quest open' + (done ? " done" : "") + '"><div class="qn">' + N + '</div><div class="qb"><b>' + esc(Q.t) + '</b><p>' + esc(Q.d) + '（' + n + '問）</p>' + (done ? '<span class="badge">🏅 全問正解したことがある</span>' : "") + best + '</div>' +
+      return '<li class="quest open' + (done ? " done" : "") + '"><div class="qn">' + N + '</div><div class="qb"><b>' + esc(Q.t) + '</b><p>' + esc(Q.d) + '（' + n + '問）</p>' + (done ? '<span class="badge">🏅 全問正解したことがある</span>' : "") + best + (earnB(N) ? '<div class="earnb">' + earnB(N) + '</div>' : "") + '</div>' +
         '<button type="button" class="go" data-q="' + N + '">挑戦する</button></li>';
     }).join("");
     show("vMap");

@@ -133,8 +133,8 @@ window.HUBKIT = (function () {
       if (c === '"' || c === "'" || c === "`") { p++; while (p < code.length && code[p] !== c) { if (code[p] === "\\") p++; p++; } continue; }
       if (c === "/" && code[p + 1] === "/") { while (p < code.length && code[p] !== "\n") p++; continue; }
       if (c === "/" && code[p + 1] === "*") { p = code.indexOf("*/", p + 2) + 1; continue; }
-      if (c === "{") d++;
-      if (c === "}") { d--; if (d === 0) return code.slice(k, p + 1); }
+      if (c === "{" || c === "[") d++;
+      if (c === "}" || c === "]") { d--; if (d === 0) return code.slice(k, p + 1); }
     }
     return "";
   }
@@ -175,6 +175,73 @@ window.HUBKIT = (function () {
         var ks = stageKeys(A.game, st);
         el.innerHTML = el.hasAttribute("data-only") ? (earnCount(ks).n ? earnBadge(ks) : "") : earnBadge(ks);
       });
+    });
+  }
+  /* ---------- 理科・国語のページ（const APP がないページ）の問題の key ----------
+     理科（rika-src/common/game.js）：sec は単元名、q は問題文。まとめの単元はそれより前の単元の問題もまぜる
+     品詞（hinshi-src/game.js）：探せ・当てろ・仲間外れ（sec は「名詞・探せ」など）と、品詞分類表の道（段階ごと） */
+  function rikaUnits(gid, QS) {
+    var K = function (sec, q) { return [gid, hstrip(sec), hstrip(q), ""].join("|"); };
+    return (QS || []).map(function (Q) {
+      var all = Q.qs.slice();
+      if (Q.mix) QS.forEach(function (x) { if (x.n < Q.n && !x.mix) x.qs.forEach(function (q) { if (!q.tf) all.push(q); }); });
+      return { n: Q.n, keys: all.map(function (q) { return [K(Q.t, q.q)]; }) };
+    });
+  }
+  var H_ORDER = ["名詞", "動詞", "形容詞", "形容動詞", "副詞", "連体詞", "接続詞", "感動詞", "助詞", "助動詞"];
+  var H_NEAR = { "名詞": ["副詞", "形容動詞", "動詞", "連体詞"], "動詞": ["名詞", "形容詞", "助動詞", "連体詞"], "形容詞": ["形容動詞", "助動詞", "連体詞", "動詞"], "形容動詞": ["形容詞", "名詞", "連体詞", "副詞"], "副詞": ["連体詞", "形容詞", "形容動詞", "接続詞"], "連体詞": ["形容詞", "副詞", "動詞", "名詞"], "接続詞": ["副詞", "助詞", "感動詞", "名詞"], "感動詞": ["副詞", "接続詞", "名詞", "助詞"], "助動詞": ["助詞", "形容詞", "動詞", "形容動詞"], "助詞": ["助動詞", "接続詞", "名詞", "副詞"] };
+  var H_ROUTE = { "動詞": ["自立語", "活用がある", "y"], "形容詞": ["自立語", "活用がある", "y"], "形容動詞": ["自立語", "活用がある", "y"], "名詞": ["自立語", "活用がない", 1], "副詞": ["自立語", "活用がない", 3], "連体詞": ["自立語", "活用がない", 3], "接続詞": ["自立語", "活用がない", 2], "感動詞": ["自立語", "活用がない", 2], "助動詞": ["付属語"], "助詞": ["付属語"] };
+  function hinshiSteps(h) {
+    var r = H_ROUTE[h], out = ["自立語か付属語か", "活用があるか"];
+    if (r[0] === "自立語") {
+      if (r[2] === "y") out.push("言い切りの形");
+      else { out.push("主語になれるか"); if (r[2] >= 2) out.push("文の中での役目"); if (r[2] >= 3) out.push("何を修飾するか"); }
+    }
+    out.push("何詞か"); return out;
+  }
+  function hinshiUnits(WORDS, DRILL) {
+    var G = "hinshi-quest", K = function (sec, q, step) { return [G, hstrip(sec), hstrip(q), step || ""].join("|"); };
+    var plainS = function (x) { return String(x).replace(/\{(.+?)\}/g, "［$1］"); };
+    var tp = function (t) { return t.map(function (x) { return x[0]; }).join(""); };
+    var sotoQ = function (it) { return it.ask + "：" + it.ss.map(plainS).join("／"); };
+    var out = {}, corpus = (DRILL && DRILL.corpus) || [];
+    H_ORDER.forEach(function (h) {
+      out[h + "|sagase"] = corpus.filter(function (t) { return t.some(function (x) { return x[1] === h; }); }).map(function (t) { return [K(h + "・探せ", tp(t) + "（" + h + "を探す）")]; });
+      var at = ((DRILL.ate || {})[h] || []).map(function (it) { return [K(h + "・当てろ", it.ask + "：" + plainS(it.s))]; });
+      corpus.forEach(function (t) { t.forEach(function (x, i) {
+        if (x[1] === h || (H_NEAR[h] || []).indexOf(x[1]) >= 0) at.push([K(h + "・当てろ", "何詞：" + t.map(function (y, j) { return j === i ? "［" + y[0] + "］" : y[0]; }).join(""))]);
+      }); });
+      out[h + "|ateru"] = at;
+      out[h + "|soto"] = ((DRILL.soto || {})[h] || []).map(function (it) { return [K(h + "・仲間外れ", sotoQ(it))]; });
+    });
+    out["全部|soto"] = []; H_ORDER.forEach(function (h) { ((DRILL.soto || {})[h] || []).forEach(function (it) { out["全部|soto"].push([K("総まとめ・仲間外れ", sotoQ(it))]); }); });
+    out.road = []; Object.keys(WORDS || {}).forEach(function (h) { if (!H_ROUTE[h]) return; WORDS[h].forEach(function (w) {
+      var q = w[1] + "（" + String(w[0]).replace(/[{}]/g, "") + "）";
+      out.road.push(hinshiSteps(h).map(function (st) { return K("品詞分類表の道", q, st); }));
+    }); });
+    return out;
+  }
+  /* ページの window.名前= の値を読む（ホームから理科・国語のページの問題を数えるため） */
+  var pages = {};
+  function loadVars(file, names) {
+    if (!pages[file]) pages[file] = fetch(file, { cache: "no-cache" }).then(function (r) { return r.text(); }).catch(function () { return ""; });
+    return pages[file].then(function (txt) {
+      var o = {};
+      names.forEach(function (n) {
+        var m = new RegExp("window\\." + n + "\\s*=\\s*").exec(txt); if (!m) return;
+        try { o[n] = (new Function("return (" + cutObj(txt, m.index + m[0].length) + ")"))(); } catch (e) { }
+      });
+      return o;
+    });
+  }
+  /* 理科・国語のページ全体で、きょうまだもらえる問題の数（Promise） */
+  function pageEarn(file) {
+    if (!player() || !window.ITEMS || !ITEMS.earn) return Promise.resolve(0);
+    return loadVars(file, ["UNIT", "QUESTS", "WORDS", "DRILL"]).then(function (o) {
+      var lists = [];
+      if (o.DRILL) { var u = hinshiUnits(o.WORDS, o.DRILL); Object.keys(u).forEach(function (k) { lists = lists.concat(u[k]); }); }
+      else if (o.QUESTS && o.UNIT) rikaUnits(o.UNIT.id, o.QUESTS).forEach(function (x) { lists = lists.concat(x.keys); });
+      return earnCount(lists).n;
     });
   }
   /* ステージの組 [[ファイル, ステージ名], …] のうち、きょうまだコインがもらえる問題の数（Promise） */
@@ -495,7 +562,7 @@ window.HUBKIT = (function () {
     t.parentNode.replaceChild(frag, t);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadFuri); else setTimeout(loadFuri, 0);
-  return { qrate: qrate, qstat: qstat, earnCount: earnCount, earnBadge: earnBadge, stageKeys: stageKeys, fillEarn: fillEarn, earnFor: earnFor, onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key, barActive: barActive };
+  return { qrate: qrate, qstat: qstat, earnCount: earnCount, earnBadge: earnBadge, stageKeys: stageKeys, fillEarn: fillEarn, earnFor: earnFor, rikaUnits: rikaUnits, hinshiUnits: hinshiUnits, pageEarn: pageEarn, addCss: addCss, onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key, barActive: barActive };
 })();
 
 /* 地図でさがせ：1問ごとに出す●をえらぶ（2026-12-07 木野さんの指摘から）

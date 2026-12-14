@@ -108,3 +108,4 @@ button{font:inherit;cursor:pointer}
 .lw small{font-size:10.5px;color:var(--sub);font-weight:700}
 .lw.hit{background:#ffe08a}
 .miss .naze,.miss span{display:block;font-size:14px;color:var(--sub)}
+i.coin{font-style:normal;margin-left:2px}

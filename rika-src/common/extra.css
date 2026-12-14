@@ -24,3 +24,5 @@
 .pk label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:15px;line-height:1.5}
 .pk input{margin-top:4px;width:18px;height:18px;flex:none}
 .pick .go:disabled{opacity:.45;box-shadow:none}
+.earnb{margin-top:6px}
+i.coin{font-style:normal;margin-left:2px}

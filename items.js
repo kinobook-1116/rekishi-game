@@ -30,7 +30,7 @@ window.ITEMS = (function () {
     if (ADM() && DATA) DATA.eras.forEach(function (e) { s.shop[e] = 1; });
     return s;
   }
-  function save(s) { try { localStorage.setItem(key(), JSON.stringify(s)); } catch (e) { } try { if (statEl) statEl.querySelector(".c b").textContent = s.coins; } catch (e) { } }
+  function save(s) { earnCtx = null; try { localStorage.setItem(key(), JSON.stringify(s)); } catch (e) { } try { if (statEl) statEl.querySelector(".c b").textContent = s.coins; } catch (e) { } }
   function byId(id) { for (var i = 0; i < DATA.cards.length; i++) if (DATA.cards[i].id === id) return DATA.cards[i]; return null; }
   function rar(c) { return DATA.rarities[String(c.rarity)]; }
   function stars(c) { return c.rarity === 5 ? "✦ シークレット ✦" : new Array(c.rarity + 1).join("★"); }
@@ -705,14 +705,19 @@ window.ITEMS = (function () {
        "used"   … きょうの1回目でまちがえた（その日は使い切り）
        "page"   … このページでもう答えた（ページの中の2回目からは、コインは出ない）
        ""       … あそぶ人が決まっていない */
-  var pageSeen = {};
+  var pageSeen = {}, earnCtx = null;
   function earn(k) {
     if (!player()) return "";
     if (ADM()) return "coin";
     if (pageSeen[k]) return "page";
-    var s = load(), d = today();
+    /* 一度にたくさん数えるとき（ホーム・品詞）のために、記録の読みこみは同じ流れの中で1回だけにする */
+    if (!earnCtx) {
+      var rvAll = {}; try { rvAll = JSON.parse(localStorage.getItem("hub-review:" + player()) || "{}") || {}; } catch (x) { }
+      earnCtx = { s: load(), rv: rvAll }; setTimeout(function () { earnCtx = null; }, 0);
+    }
+    var s = earnCtx.s, d = today();
     if (s.day && s.day.date === d && s.day.keys && s.day.keys[k]) return s.day.keys[k] === "x" ? "used" : "done";
-    var rv = null; try { rv = (JSON.parse(localStorage.getItem("hub-review:" + player()) || "{}") || {})[k]; } catch (x) { }
+    var rv = earnCtx.rv[k];
     var old = (s.miss && s.miss[k] && s.miss[k] < dayStart()) || (rv && rv.lastFirst === "×" && (rv.at || 0) < dayStart());
     return old && !(s.recall && s.recall[k]) ? "recall" : "coin";
   }

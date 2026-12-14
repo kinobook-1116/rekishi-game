@@ -168,21 +168,26 @@
   function pick(a, n) { return shuffle(a).slice(0, n); }
   function nOf(h, m) { return m === "soto" ? (h === "全部" ? 10 : Math.min(MODES.soto.n, (DRILL.soto[h] || []).length)) : MODES[m].n; }
 
+  /* 稼げる問題の目印（hubkit.js）：きょう1回目で正解するとコインがもらえる問題が残っていたら🪙 */
+  var EU = null;
+  function coinOf(k) {
+    try { if (!EU) EU = HUBKIT.hinshiUnits(WORDS, DRILL); return EU[k] && HUBKIT.earnCount(EU[k]).n ? ' <i class="coin">🪙</i>' : ""; } catch (e) { return ""; }
+  }
   function drawMap() {
     var b = dload().best, rd = load().best[1];
     $("hlist").innerHTML = ORDER.map(function (h, i) {
       var btns = Object.keys(MODES).map(function (m) {
         var M = MODES[m], k = h + "|" + m, N = nOf(h, m), sc = b[k] != null ? '<small>' + b[k] + '／' + N + '</small>' : '<small>まだ</small>';
-        return '<button type="button" class="md' + (m === "soto" ? " soto" : "") + (b[k] === N ? " full" : "") + '" data-h="' + h + '" data-m="' + m + '">' + M.i + ' ' + M.t + sc + '</button>';
+        return '<button type="button" class="md' + (m === "soto" ? " soto" : "") + (b[k] === N ? " full" : "") + '" data-h="' + h + '" data-m="' + m + '">' + M.i + ' ' + M.t + coinOf(k) + sc + '</button>';
       }).join("");
       return '<li class="hcard"><div class="hn">' + (i + 1) + '</div><div class="hb"><b>' + ICON[h] + ' ' + h + '</b><p>' + esc(SUB[h]) + '</p><div class="mds">' + btns + '</div></div></li>';
     }).join("");
     var ab = b["全部|soto"];
     $("extra").innerHTML =
       '<div class="xcard soto"><div class="hb"><b>🧩 仲間外れ 総まとめ</b><p>10品詞ぜんぶから、仲間外れ問題をまぜて10問。テスト前の仕上げに。</p>' +
-      '<div class="mds"><button type="button" class="md soto' + (ab === 10 ? " full" : "") + '" data-h="全部" data-m="soto">🧩 挑戦する<small>' + (ab != null ? ab + "／10" : "まだ") + '</small></button></div></div></div>' +
+      '<div class="mds"><button type="button" class="md soto' + (ab === 10 ? " full" : "") + '" data-h="全部" data-m="soto">🧩 挑戦する' + coinOf("全部|soto") + '<small>' + (ab != null ? ab + "／10" : "まだ") + '</small></button></div></div></div>' +
       '<div class="xcard"><div class="hb"><b>🧭 品詞分類表の道（分類問題）</b><p>単語を「自立語？付属語？」「活用は？」と分類表のとおりに分けて、何詞かを当てる10問。</p>' +
-      '<div class="mds"><button type="button" class="md" id="goRoad">🧭 挑戦する<small>' + (rd != null ? "さいこう " + rd + "／10" : "まだ") + '</small></button></div></div></div>';
+      '<div class="mds"><button type="button" class="md" id="goRoad">🧭 挑戦する' + coinOf("road") + '<small>' + (rd != null ? "さいこう " + rd + "／10" : "まだ") + '</small></button></div></div></div>';
     $("goRoad").onclick = function () { start(1); };
     show("vMap");
   }
