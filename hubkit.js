@@ -123,6 +123,58 @@ window.HUBKIT = (function () {
     });
     return { n: n, recall: rc, all: all, on: !!(player() && window.ITEMS && ITEMS.earn) };
   }
+  /* ホームのステージカードにも目印を出す（2026-12-14 木野さん）。
+     ゲームのHTMLを読んで、記録係の GAME と const APP を取り出し、ステージの問題の key を作る（drills/template.html の stageKeys と同じ形） */
+  var apps = {};
+  function cutObj(code, k) {
+    var d = 0;
+    for (var p = k; p < code.length; p++) {
+      var c = code[p];
+      if (c === '"' || c === "'" || c === "`") { p++; while (p < code.length && code[p] !== c) { if (code[p] === "\\") p++; p++; } continue; }
+      if (c === "/" && code[p + 1] === "/") { while (p < code.length && code[p] !== "\n") p++; continue; }
+      if (c === "/" && code[p + 1] === "*") { p = code.indexOf("*/", p + 2) + 1; continue; }
+      if (c === "{") d++;
+      if (c === "}") { d--; if (d === 0) return code.slice(k, p + 1); }
+    }
+    return "";
+  }
+  function loadApp(file) {
+    if (!apps[file]) apps[file] = fetch(file, { cache: "no-cache" }).then(function (r) { return r.text(); }).then(function (txt) {
+      var gm = /var GAME = "([^"]+)"/.exec(txt), i = txt.indexOf("const APP");
+      if (!gm || i < 0) return null;
+      var A = (new Function("return (" + cutObj(txt, txt.indexOf("{", i)) + ")"))();
+      return { game: gm[1], stages: A.stages || [] };
+    }).catch(function () { return null; });
+    return apps[file];
+  }
+  function stageKeys(game, st) {
+    var K = function (q, step) { return [game, hstrip(st.name), hstrip(q), step || ""].join("|"); };
+    var ask = st.ask || "";
+    if (st.type === "sort") return st.items.map(function (it) { return [K((st.ask || "どのグループ？") + "：" + (it[0] || it[4]))]; });
+    if (st.type === "match") return st.pairs.map(function (it) { return [K(it[0])]; });
+    if (st.type === "order") return st.items.map(function (x, i) { return [K((st.ask || "古い順") + "：" + (i + 1) + "番目")]; });
+    if (st.type === "map") return st.qs.map(function (q) { return [K(q.q)]; });
+    if (st.type === "pick") return st.qs.map(function (q) {
+      var t = q.q || ask, dup = st.qs.filter(function (x) { return (x.q || ask) === t; }).length > 1;
+      return [K(t + (dup ? "（" + q.opts.join("／") + "）" : "") + (q.img ? "［画像：" + q.img + "］" : ""))];
+    });
+    if (st.type === "flow") return st.qs.map(function (q) { return q.items.map(function (x, n) { return K("流れ「" + q.items.join("→") + "」の" + (n + 1) + "番目"); }); });
+    if (st.type === "type") return st.qs.map(function (q) { return [K((q.cloze || q.q || st.q || ask) + (q.hints && q.hints[0] ? "（ヒント1：" + q.hints[0] + "）" : ""), "記述")]; });
+    if (st.type === "tf") return st.qs.map(function (q) { return [K(q.q + "（" + q.opts.slice().sort().join("／").slice(0, 160) + "）")]; });
+    return [];
+  }
+  /* root の中の [data-earn="ファイル|ステージ名"] に目印を入れる */
+  function fillEarn(root) {
+    if (!player() || !window.ITEMS || !ITEMS.earn) return;
+    (root || document).querySelectorAll("[data-earn]").forEach(function (el) {
+      var v = el.getAttribute("data-earn"), i = v.indexOf("|"), file = v.slice(0, i), name = v.slice(i + 1);
+      loadApp(file).then(function (A) {
+        if (!A) return;
+        var st = A.stages.filter(function (x) { return x.name === name; })[0];
+        if (st) el.innerHTML = earnBadge(stageKeys(A.game, st));
+      });
+    });
+  }
   function earnBadge(keysList, long) {
     var c = earnCount(keysList); if (!c.on || !c.all) return "";
     addCss();
@@ -427,7 +479,7 @@ window.HUBKIT = (function () {
     t.parentNode.replaceChild(frag, t);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadFuri); else setTimeout(loadFuri, 0);
-  return { qrate: qrate, qstat: qstat, earnCount: earnCount, earnBadge: earnBadge, onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key, barActive: barActive };
+  return { qrate: qrate, qstat: qstat, earnCount: earnCount, earnBadge: earnBadge, stageKeys: stageKeys, fillEarn: fillEarn, onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key, barActive: barActive };
 })();
 
 /* 地図でさがせ：1問ごとに出す●をえらぶ（2026-12-07 木野さんの指摘から）
