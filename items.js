@@ -29,7 +29,7 @@ window.ITEMS = (function () {
     if (DATA && DATA.eraMerge) for (var k in s.shop) if (DATA.eraMerge[k]) { s.shop[DATA.eraMerge[k]] = 1; delete s.shop[k]; }
     return s;
   }
-  function save(s) { try { localStorage.setItem(key(), JSON.stringify(s)); } catch (e) { } }
+  function save(s) { try { localStorage.setItem(key(), JSON.stringify(s)); } catch (e) { } try { if (statEl) statEl.querySelector(".c b").textContent = s.coins; } catch (e) { } }
   function byId(id) { for (var i = 0; i < DATA.cards.length; i++) if (DATA.cards[i].id === id) return DATA.cards[i]; return null; }
   function rar(c) { return DATA.rarities[String(c.rarity)]; }
   function stars(c) { return c.rarity === 5 ? "✦ シークレット ✦" : new Array(c.rarity + 1).join("★"); }
@@ -250,6 +250,15 @@ window.ITEMS = (function () {
     ".it-try{margin:22px 0 0;padding:12px 14px;border:2px dashed #d8452f;border-radius:16px}" +
     ".it-try b{color:#d8452f}" +
     ".it-nudge{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:9550;background:#1d3557;color:#fff;font:800 17px/1.5 'Zen Maru Gothic',sans-serif;padding:12px 22px;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.25);text-align:center;max-width:92vw;pointer-events:none}" +
+    ".hk-bar.it-stbar{flex-wrap:wrap;padding-top:0}" +
+    ".it-stat{flex:0 0 100%;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px;padding:3px 8px 2px;margin-bottom:2px;border-bottom:1px dashed #e6d9bf;font:800 13px/1.2 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;color:#6b4c00}" +
+    ".hk-bar .it-stat .c{flex:0 0 auto;max-width:none;flex-direction:row;align-items:center;gap:4px;background:#fff6d8;border:2px solid #e9c95c;border-radius:99px;padding:2px 10px;font:900 14px/1.2 'Zen Maru Gothic',sans-serif;color:#6b4c00;cursor:pointer}.it-stat .c b{font-size:16px}.it-stat .c small{font-size:11px}" +
+    ".it-stat .t{display:flex;align-items:center;gap:5px;white-space:nowrap}.it-stat .t:empty{display:none}" +
+    ".it-stat.kz .t,.it-stat.bs .t{background:#fff6d8;border:2px solid #e9c95c;border-radius:99px;padding:1px 10px 1px 3px}.it-stat.bs .t{padding-left:10px}" +
+    ".it-stat .t img{height:26px;width:auto;border-radius:4px}.it-stat .t b{color:#c0392b;font-size:15px}.it-stat .t i{font-style:normal;font-weight:900;font-variant-numeric:tabular-nums;color:#c0392b}" +
+    ".it-stat .t em{font-style:normal}@media (max-width:359px){.it-stat{padding:3px 4px 2px}.hk-bar .it-stat .c small,.it-stat .t em{display:none}}" +
+    "body.hk-has-bar.it-stat-on{padding-bottom:118px}body.it-stat-on .bd-float{bottom:112px}body.it-stat-on .it-nudge{bottom:120px}" +
+    "@media (prefers-color-scheme:dark){.it-stat{border-color:#2f425a}}" +
     ".it-kozuchi:after{content:'';display:block;clear:both}.it-kozuchi img.kz{float:left;width:110px;margin:0 14px 6px 0;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:zoom-in}" +
     ".it-kozuchi.off>*:not(img.kz){filter:grayscale(1);opacity:.6}.it-kozuchi.off img.kz{filter:grayscale(1);opacity:.6}" +
     ".it-kzcard{position:fixed;right:10px;top:52px;z-index:9500;width:104px;background:#fff6d8;border:2px solid #e9c95c;border-radius:12px;padding:5px;box-shadow:0 4px 14px rgba(0,0,0,.22);text-align:center;pointer-events:none;font:800 13px/1.35 'Zen Maru Gothic',sans-serif;color:#6b4c00}" +
@@ -560,26 +569,67 @@ window.ITEMS = (function () {
       boostBadge(); refresh();
     };
   }
-  var badgeEl = null, badgeT = null;
-  function boostBadge() {
-    if (badgeT || !document.body) return;
+  /* 下のメニューの上に「いまのコイン」と、ボーナス・小槌ののこり時間を出す帯（2026-12-14 木野さん：
+     小槌が問題文にかぶっていた。コインの枚数はいつでも見えるように）。下のメニューと同じ固定の場所なので問題にはかぶらない。
+     下のメニューがないページ（ためしページなど）だけ、前と同じ右上の表示 */
+  var badgeEl = null, badgeT = null, statEl = null;
+  function statMount() {
+    if (statEl && document.body.contains(statEl)) return statEl;
+    var bar = document.querySelector(".hk-bar");
+    if (!bar || opts.preview || !player()) return null;
     addCss();
+    statEl = document.createElement("div"); statEl.className = "it-stat"; statEl.setAttribute("role", "status");
+    statEl.innerHTML = '<button type="button" class="c" aria-label="アイテム（骨董屋）を開く">🪙 <b></b><small>コイン</small></button><span class="t"></span>';
+    statEl.querySelector(".c").onclick = function () {
+      if (/(^|\/)(index\.html)?$/.test(location.pathname)) location.hash = "item"; else location.href = BASE + "index.html#item";
+    };
+    bar.insertBefore(statEl, bar.firstChild);
+    bar.classList.add("it-stbar"); document.body.classList.add("it-stat-on");
+    return statEl;
+  }
+  function statCoins() {
+    var el = statMount(); if (!el) return;
+    el.querySelector(".c b").textContent = load().coins;
+  }
+  function boostBadge() {
+    if (!document.body) return;
+    addCss(); statCoins();
+    if (badgeT) return;
     function tick() {
-      var kl = kozuchiLeft(), left = kl || boostLeft();
-      if (!left || opts.preview || !player()) { clearInterval(badgeT); badgeT = null; if (badgeEl) { badgeEl.remove(); badgeEl = null; } return; }
+      var kl = kozuchiLeft(), left = kl || boostLeft(), st = statMount();
+      if (!left || opts.preview || !player()) {
+        clearInterval(badgeT); badgeT = null;
+        if (badgeEl) { badgeEl.remove(); badgeEl = null; }
+        if (st) { st.querySelector(".t").innerHTML = ""; st.classList.remove("kz", "bs"); }
+        return;
+      }
+      if (st) {
+        if (badgeEl) { badgeEl.remove(); badgeEl = null; }
+        var t = st.querySelector(".t"), mode = kl ? "kz" : "bs";
+        if (!st.classList.contains(mode)) {
+          st.classList.remove("kz", "bs"); st.classList.add(mode);
+          t.innerHTML = kl ? '<img src="' + KOZUCHI_IMG + '" alt="打ち出の小槌"><span><em>小槌 コイン</em><b>2倍</b> あと <i></i></span>' : '<span>🪙<b></b>タイム あと <i></i></span>';
+        }
+        if (!kl) t.querySelector("b").textContent = (isMorning() ? "4" : "2") + "倍";
+        t.querySelector("i").textContent = mmss(left);
+        return;
+      }
       var cls = kl ? "it-kzcard" : "it-boost";
       if (badgeEl && badgeEl.className !== cls) { badgeEl.remove(); badgeEl = null; }
       if (!badgeEl) {
         badgeEl = document.createElement("div"); badgeEl.className = cls; badgeEl.setAttribute("role", "status");
-        /* 小槌の効果中は、画面の右上に小槌のカードと、のこり時間（2026-12-12 木野さん） */
         if (kl) badgeEl.innerHTML = '<img src="' + KOZUCHI_IMG + '" alt="打ち出の小槌"><span></span>';
         document.body.appendChild(badgeEl);
       }
       if (kl) badgeEl.querySelector("span").innerHTML = "コイン<b>2倍</b><br>あと <b>" + mmss(left) + "</b>";
       else badgeEl.innerHTML = "🪙 <b>" + (isMorning() ? "4" : "2") + "倍</b>タイム あと" + mmss(left);
     }
-    tick(); if (badgeEl) badgeT = setInterval(tick, 1000);
+    tick(); if (kozuchiLeft() || boostLeft()) badgeT = setInterval(tick, 1000);
   }
+  /* ページを開いたとき・ほかのタブでコインが変わったときにも帯をかきなおす（下のメニューは hubkit.js が DOMContentLoaded で作る） */
+  function statInit() { setTimeout(boostBadge, 0); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", statInit); else statInit();
+  window.addEventListener("storage", function (e) { if (e.key === key()) statCoins(); });
   function dayStart() { var d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
   /* 集中ボーナス（2026-12-10 木野さん）：答えと答えの間が90秒以内のまま15分続いたら 🪙+50。続ければ15分ごとに何回でも。
      ほかのタブで動画を見はじめるなどして90秒あくと、そこから数えなおし。ページをまたいでも続く（localStorage の s.focus {start, last}） */
