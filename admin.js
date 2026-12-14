@@ -80,7 +80,7 @@ window.ADMIN = (function () {
     ".adm-pad .x{margin-top:12px;background:none;border:0;color:#6f6151;font-weight:700;text-decoration:underline}" +
     ".adm-pad.shake{animation:admShake .4s}" +
     "@keyframes admShake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}" +
-    ".adm-lp{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}";
+    ".adm-lp,.adm-lp *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:inherit}";
   function addCss() {
     if (document.getElementById("adm-css")) return;
     var s = document.createElement("style"); s.id = "adm-css"; s.textContent = css; (document.head || document.documentElement).appendChild(s);
@@ -170,7 +170,8 @@ window.ADMIN = (function () {
   /* 長押し（スマホ・パソコン共通）かダブルクリックで pad() を開く（指を動かしたり、早くはなしたら長押しはやめる） */
   function bindLongPress(el, ms) {
     if (!el) return;
-    addCss(); el.classList.add("adm-lp");
+    /* 隠し入口なので、見た目・カーソル・選択のしかたは見出しのほかの字と同じにする（選べなくするのは見出しぜんぶ） */
+    addCss(); (el.closest("h1,h2,header") || el).classList.add("adm-lp");
     ms = ms || 1200;
     var t = null, sx = 0, sy = 0;
     function stop() { if (t) { clearTimeout(t); t = null; } }
