@@ -109,19 +109,20 @@ window.HUBKIT = (function () {
     recall: ["on rc", "🪙✨ 思い出せたら おまけつき"],
     done: ["off", "✔ きょうの コインはもらったよ（れんしゅう）"],
     used: ["off", "✔ きょうは おしまい（れんしゅう）"],
+    review: ["off rv", "🔁 まちがえた問題：コインは「復習」でもらえるよ"],
     page: ["off", "🔁 れんしゅう（コインはなし）"]
   };
   function earnOf(k) { try { return window.ITEMS && ITEMS.earn ? ITEMS.earn(k) : ""; } catch (e) { return ""; } }
   function coinTag(k) { var e = EARN[earnOf(k)]; return e ? '<span class="hk-earn ' + e[0] + '">' + e[1] + '</span>' : ""; }
   /* ステージやリストの横に出す小さい目印。keysList は問題ごとの key の配列の配列（1問が段階に分かれるときのため） */
   function earnCount(keysList) {
-    var n = 0, rc = 0, all = 0;
+    var n = 0, rc = 0, rv = 0, all = 0;
     (keysList || []).forEach(function (ks) {
       all++;
       var e = ""; try { e = window.ITEMS && ITEMS.earnAny ? ITEMS.earnAny(ks) : ""; } catch (x) { }
-      if (e === "coin" || e === "recall") n++; if (e === "recall") rc++;
+      if (e === "coin" || e === "recall") n++; if (e === "recall") rc++; if (e === "review") rv++;
     });
-    return { n: n, recall: rc, all: all, on: !!(player() && window.ITEMS && ITEMS.earn) };
+    return { n: n, recall: rc, rv: rv, all: all, on: !!(player() && window.ITEMS && ITEMS.earn) };
   }
   /* ホームのステージカードにも目印を出す（2026-12-14 木野さん）。
      ゲームのHTMLを読んで、記録係の GAME と const APP を取り出し、ステージの問題の key を作る（drills/template.html の stageKeys と同じ形） */
@@ -261,6 +262,7 @@ window.HUBKIT = (function () {
   function earnBadge(keysList, long) {
     var c = earnCount(keysList); if (!c.on || !c.all) return "";
     addCss();
+    if (!c.n && c.rv) return '<span class="hk-earn rv sm">🔁 まちがえた問題は 復習でコイン</span>';
     if (!c.n) return '<span class="hk-earn off sm">' + (long ? "✔ きょうはコインなし（れんしゅう）" : "✔ きょうは おしまい") + '</span>';
     return '<span class="hk-earn on sm">🪙 あと ' + c.n + (c.n === c.all ? "" : "/" + c.all) + '問' + (c.recall ? " ✨" + c.recall : "") + '</span>';
   }
@@ -278,6 +280,7 @@ window.HUBKIT = (function () {
     }
     x.at = Date.now();
     o[k] = x; saveRev(o);
+    setTimeout(revCoin, 50);
     var tm = termOf(r);
     if (tm) {
       recent = recent.filter(function (a) { return a.w !== tm.w; });
@@ -345,12 +348,12 @@ window.HUBKIT = (function () {
   }
 
   /* ---------- 📖 ボタンと辞書パネル ---------- */
-  var css = ".hk-qline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px}.hk-qline .hk-qrate{margin:0}.hk-earn{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:800;border:1.5px solid}.hk-earn.on{background:#fff6d6;color:#6b4e00;border-color:#e2bf55}.hk-earn.rc{background:#fff0c2;border-color:#d9a521}.hk-earn.off{background:#f1efeb;color:#8a8175;border-color:#dcd6cc;font-weight:700}.hk-earn.sm{font-size:12px;padding:1px 8px;white-space:nowrap}.hk-qrate{display:inline-block;margin:6px 0 2px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#fdecea;color:#a23b2a;border:1.5px solid #f0b8ad}.hk-qrate b{font-size:15px;margin:0 2px}.hk-qrate span{font-weight:600;font-size:12px;opacity:.85}.hk-qrate.mini{margin:0 0 0 4px;padding:0 6px;font-size:11px;vertical-align:middle;white-space:nowrap}.hk-qrate.mid{background:#fff4dc;color:#8a5a00;border-color:#efd28f}.hk-qrate.hi{background:#e6f4ea;color:#2d6a3e;border-color:#aed8b9}" +
+  var css = ".hk-qline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px}.hk-qline .hk-qrate{margin:0}.hk-earn{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:800;border:1.5px solid}.hk-earn.on{background:#fff6d6;color:#6b4e00;border-color:#e2bf55}.hk-earn.rc{background:#fff0c2;border-color:#d9a521}.hk-earn.rv{background:#eef3fa;color:#35557f;border-color:#b9cbe3}.hk-earn.off{background:#f1efeb;color:#8a8175;border-color:#dcd6cc;font-weight:700}.hk-earn.sm{font-size:12px;padding:1px 8px;white-space:nowrap}.hk-qrate{display:inline-block;margin:6px 0 2px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#fdecea;color:#a23b2a;border:1.5px solid #f0b8ad}.hk-qrate b{font-size:15px;margin:0 2px}.hk-qrate span{font-weight:600;font-size:12px;opacity:.85}.hk-qrate.mini{margin:0 0 0 4px;padding:0 6px;font-size:11px;vertical-align:middle;white-space:nowrap}.hk-qrate.mid{background:#fff4dc;color:#8a5a00;border-color:#efd28f}.hk-qrate.hi{background:#e6f4ea;color:#2d6a3e;border-color:#aed8b9}" +
     "rt{font-size:.5em;font-weight:700;color:#7a6a55}ruby{ruby-position:over}.hk-bar{position:fixed;left:0;right:0;bottom:0;z-index:9100;display:flex;justify-content:space-around;background:#fffdf7;border-top:2px solid #e6d9bf;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.08)}" +
     ".hk-bar button{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;border-radius:12px;padding:4px 2px;font:800 12px/1.2 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;color:#6f6151;cursor:pointer}" +
     ".hk-bar button .i{position:relative;font-size:24px;line-height:28px;height:28px;display:block}" +
     ".hk-bar button .i.pet img{height:30px;width:auto;margin-top:-2px}" +
-    ".hk-bar button .i b{position:absolute;right:-12px;top:-4px;min-width:18px;height:18px;border-radius:9px;background:#d9a521;color:#2a2118;font:900 11px/18px sans-serif;padding:0 4px}" +
+    ".hk-bar button .i .hk-rc{position:absolute;right:-14px;top:-6px;font-style:normal;font-size:15px}.hk-bar button .i b{position:absolute;right:-12px;top:-4px;min-width:18px;height:18px;border-radius:9px;background:#d9a521;color:#2a2118;font:900 11px/18px sans-serif;padding:0 4px}" +
     ".hk-bar button{white-space:nowrap;min-width:0}.hk-bar .sm{font-size:10px;letter-spacing:-.03em}" +
     ".hk-bar button.on{color:#1d3557;background:#e8eef5}" +
     "body.hk-has-bar{padding-bottom:84px}" +
@@ -381,6 +384,21 @@ window.HUBKIT = (function () {
     "@media (prefers-color-scheme:dark){.hk-bar{background:#1d2c3e;border-color:#2f425a}.hk-bar button{color:#b9ad9a}.hk-bar button.on{color:#9fc3ea;background:#14202e}.hk-pan{background:#1d2c3e;color:#f3ead9}.hk-it{background:#14202e;border-color:#2f425a}.hk-it .n{color:#d8ccb8}.hk-tabs button{background:#14202e;border-color:#2f425a}.hk-tabs button.on{background:#1d2c3e;color:#9fc3ea}.hk-body{border-color:#2f425a}.hk-body input{background:#14202e;color:#f3ead9;border-color:#2f425a}}";
   function addCss() { if (document.getElementById("hk-css")) return; var s = document.createElement("style"); s.id = "hk-css"; s.textContent = css; document.head.appendChild(s); }
   var bar, bmBtn;
+  /* 復習ボタンの🪙：復習で解けばきょうコインがもらえる問題があるとき（2026-12-14 木野さん：まちがえた問題は復習で稼ぐ） */
+  function revCount() {
+    if (!player() || !window.ITEMS || !ITEMS.earn) return 0;
+    var L = lists(), seen = {}, n = 0;
+    L.wrong.concat(L.hard).forEach(function (x) {
+      if (x.rest || seen[x.key]) return; seen[x.key] = 1;
+      var e = ITEMS.earn(x.key, "復習"); if (e === "coin" || e === "recall") n++;
+    });
+    return n;
+  }
+  function revCoin() {
+    if (!bar) return; var el = bar.querySelector(".hk-rc"); if (!el) return;
+    var n = 0; try { n = revCount(); } catch (e) { }
+    el.hidden = !n; el.title = n ? "復習で、きょうコインがもらえる問題 " + n + "問" : "";
+  }
   function badge() { if (!bmBtn) return; var n = loadBm().length, b = bmBtn.querySelector("b"); if (b) b.textContent = n ? n : ""; b && (b.style.display = n ? "" : "none"); }
   function petIcon() {
     try {
@@ -406,7 +424,7 @@ window.HUBKIT = (function () {
     bar.className = "hk-bar"; bar.setAttribute("aria-label", "寺子屋クエストのメニュー");
     bar.innerHTML =
       '<button type="button" data-k="home"><span class="i">🏠</span>ホーム</button>' +
-      '<button type="button" data-k="review"><span class="i">🔁</span>復習</button>' +
+      '<button type="button" data-k="review"><span class="i">🔁<i class="hk-rc" hidden>🪙</i></span>復習</button>' +
       '<button type="button" data-k="bm"><span class="i">📖<b></b></span>ことば</button>' +
       '<button type="button" data-k="buddy"><span class="i pet">' + petIcon() + '</span>相棒</button>' +
       '<button type="button" data-k="item"><span class="i">🎴</span>アイテム</button>';
@@ -420,7 +438,7 @@ window.HUBKIT = (function () {
     document.body.appendChild(bar);
     document.body.classList.add("hk-has-bar");
     bmBtn = bar.querySelector('[data-k="bm"]');
-    badge();
+    badge(); revCoin();
     if (/sougou\.html/.test(location.pathname) && /mode=review/.test(location.search)) barActive("review");
     else if (IS_HUB) barActive((location.hash || "#home").slice(1));
   }
@@ -562,7 +580,7 @@ window.HUBKIT = (function () {
     t.parentNode.replaceChild(frag, t);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadFuri); else setTimeout(loadFuri, 0);
-  return { qrate: qrate, qstat: qstat, earnCount: earnCount, earnBadge: earnBadge, stageKeys: stageKeys, fillEarn: fillEarn, earnFor: earnFor, rikaUnits: rikaUnits, hinshiUnits: hinshiUnits, pageEarn: pageEarn, addCss: addCss, onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key, barActive: barActive };
+  return { qrate: qrate, qstat: qstat, earnCount: earnCount, earnBadge: earnBadge, stageKeys: stageKeys, fillEarn: fillEarn, earnFor: earnFor, rikaUnits: rikaUnits, hinshiUnits: hinshiUnits, pageEarn: pageEarn, addCss: addCss, revCount: revCount, onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key, barActive: barActive };
 })();
 
 /* 地図でさがせ：1問ごとに出す●をえらぶ（2026-12-07 木野さんの指摘から）

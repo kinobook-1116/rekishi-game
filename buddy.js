@@ -178,7 +178,14 @@ window.BUDDY = (function () {
   /* ---------- 答えを受け取る（HUB.log から呼ばれる） ---------- */
   var pairBuf = [];
   function hstrip(t) { var d = document.createElement("div"); d.innerHTML = String(t == null ? "" : t); return (d.textContent || "").replace(/\s+/g, " ").trim().slice(0, 400); }
+  /* 経験値もコインと同じきまり（items.js の rule）：まちがえた問題はふつうではもらえず、復習でもらえる */
+  function rule(keys, k, r, ok) {
+    if (window.ITEMS && ITEMS.rule) return ITEMS.rule(keys, k, r.mode === "復習", !!r._pw, ok);
+    if (keys[k] && !ADM()) return false; keys[k] = ok ? 1 : "x"; return ok;
+  }
   function onAnswer(r) {
+    /* 答える前に「まちがえた問題」だったかを控えておく（このあと HUBKIT が復習の記録を書きかえるので） */
+    try { if (r && r.ev === "回答" && r._pw === undefined && window.ITEMS && ITEMS.wasWrong) r._pw = ITEMS.wasWrong([r.game, r.sec, r.q, r.step || ""].join("|")); } catch (e) {}
     try { if (window.ITEMS) ITEMS.onAnswer(r); } catch (e) {}
     try { if (window.HUBKIT) HUBKIT.onAnswer(r); } catch (e) {}
     /* ペア合わせの正解は、組が完答になるまでためておく（ごほうびは pairDone で） */
@@ -192,14 +199,13 @@ window.BUDDY = (function () {
     var qk = [r.game, r.sec, r.q, r.step].join("|");
     if (r.ok === "×") {
       /* その日の1回目でまちがえたら、その日の経験値は使い切り（コインと同じ。2026-12-14 木野さん） */
-      if (r.tryNo === 1 && !ADM()) { var d0 = today(); if (!s.day || s.day.date !== d0) s.day = { date: d0, keys: {} }; if (!s.day.keys[qk]) { s.day.keys[qk] = "x"; save(s); } }
+      if (r.tryNo === 1 && !ADM()) { var d0 = today(); if (!s.day || s.day.date !== d0) s.day = { date: d0, keys: {} }; rule(s.day.keys, qk, r, false); save(s); }
       react("bd-sad"); return;
     }
     if (r.tryNo !== 1 && !ADM()) { react("bd-joy", null, "とれた！"); return; }
     var d = today();
     if (!s.day || s.day.date !== d) s.day = { date: d, keys: {} };
-    if (s.day.keys[qk] && !ADM()) { react("bd-joy"); save(s); return; }
-    s.day.keys[qk] = 1;
+    if (!rule(s.day.keys, qk, r, true)) { react("bd-joy"); save(s); return; }
     var before = plv(p); p.xp += 1; var after = plv(p);
     if (after > before) s.evo = { a: s.cur, lv: after, name: p.name || aname(s.cur) };
     save(s);
@@ -217,7 +223,7 @@ window.BUDDY = (function () {
     var d = today();
     if (!s.day || s.day.date !== d) s.day = { date: d, keys: {} };
     var add = 0;
-    rows.forEach(function (r) { var qk = [r.game, r.sec, r.q, r.step].join("|"); if (!s.day.keys[qk] || ADM()) { s.day.keys[qk] = 1; add++; } });
+    rows.forEach(function (r) { var qk = [r.game, r.sec, r.q, r.step].join("|"); if (rule(s.day.keys, qk, r, true)) add++; });
     if (!add) { save(s); react("bd-joy"); return; }
     var before = plv(p); p.xp += add; var after = plv(p);
     if (after > before) s.evo = { a: s.cur, lv: after, name: p.name || aname(s.cur) };

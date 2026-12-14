@@ -706,7 +706,31 @@ window.ITEMS = (function () {
        "page"   … このページでもう答えた（ページの中の2回目からは、コインは出ない）
        ""       … あそぶ人が決まっていない */
   var pageSeen = {}, earnCtx = null;
-  function earn(k) {
+  /* 2026-12-14 木野さん：まちがえた問題（復習の「まちがえた問題」にある問題）は、ふつうのステージではコインなし。復習から解けばもらえる。
+     ふつう：その日の1回目だけ。1回目でまちがえたら、その日は使い切り。まちがえた問題に正解しても0枚（その日はもう出ない）
+     復習　：1問につき1日1回。その日ふつうでまちがえた問題でも、復習ならもらえる（ふつうでもうもらった問題は出ない）
+     day.keys[k] … ふつうの記録（1=もらった "x"=使い切り）、day.keys["rv|"+k] … 復習の記録 */
+  var REVIEW_PAGE = /sougou\.html/.test(location.pathname) && /mode=review/.test(location.search);
+  function rule(keys, k, review, prevWrong, ok) {
+    var rk = "rv|" + k;
+    if (ADM()) return ok;
+    if (review) {
+      if (keys[k] === 1 || keys[rk]) return false;
+      keys[rk] = ok ? 1 : "x"; return ok;
+    }
+    if (keys[k]) return false;
+    if (prevWrong) { keys[k] = "x"; return false; }
+    keys[k] = ok ? 1 : "x"; return ok;
+  }
+  /* 復習（sougou.html）で出せる問題か。出せない問題（理科・品詞・物語のゲーム・地図・ならべかえ・画像の問題）は、
+     まちがえていても、ふつうのほうでコインがもらえる（もらえる場所がなくなるから） */
+  var RV_GAMES = /^(drill-[a-z0-9]+|kamakura-bunka|muromachi-shiwake|azuchi|edo-roju|edo-shonin|edo-bunka|roju-junban|kurofune)$/;
+  function reviewable(k) {
+    var p = String(k).split("|");
+    return RV_GAMES.test(p[0]) && p[1] !== "地図でさがせ！" && !/：\d+番目$/.test(p[2] || "") && (p[2] || "").indexOf("［画像：") < 0;
+  }
+  function wasWrong(k) { if (!reviewable(k)) return false; try { var x = (JSON.parse(localStorage.getItem("hub-review:" + player()) || "{}") || {})[k]; return !!(x && x.lastFirst === "×"); } catch (e) { return false; } }
+  function earn(k, mode) {
     if (!player()) return "";
     if (ADM()) return "coin";
     if (pageSeen[k]) return "page";
@@ -715,16 +739,21 @@ window.ITEMS = (function () {
       var rvAll = {}; try { rvAll = JSON.parse(localStorage.getItem("hub-review:" + player()) || "{}") || {}; } catch (x) { }
       earnCtx = { s: load(), rv: rvAll }; setTimeout(function () { earnCtx = null; }, 0);
     }
-    var s = earnCtx.s, d = today();
-    if (s.day && s.day.date === d && s.day.keys && s.day.keys[k]) return s.day.keys[k] === "x" ? "used" : "done";
-    var rv = earnCtx.rv[k];
-    var old = (s.miss && s.miss[k] && s.miss[k] < dayStart()) || (rv && rv.lastFirst === "×" && (rv.at || 0) < dayStart());
-    return old && !(s.recall && s.recall[k]) ? "recall" : "coin";
+    var s = earnCtx.s, d = today(), keys = (s.day && s.day.date === d && s.day.keys) || {};
+    var rv = earnCtx.rv[k], wrong = !!(rv && rv.lastFirst === "×") && reviewable(k);
+    if (mode === "復習" || (mode === undefined && REVIEW_PAGE)) {
+      if (keys[k] === 1) return "done";
+      if (keys["rv|" + k]) return keys["rv|" + k] === "x" ? "used" : "done";
+      var old = (s.miss && s.miss[k] && s.miss[k] < dayStart()) || (rv && rv.lastFirst === "×" && (rv.at || 0) < dayStart());
+      return old && !(s.recall && s.recall[k]) ? "recall" : "coin";
+    }
+    if (keys[k]) return keys[k] === "x" ? "used" : "done";
+    return wrong ? "review" : "coin";
   }
   /* かたまり（1問が段階に分かれる問題）は、どれか1つでも「もらえる」ならもらえる */
-  function earnAny(keys) {
-    var R = { "": 0, page: 1, used: 2, done: 2, coin: 3, recall: 4 }, best = "";
-    (keys || []).forEach(function (k) { var e = earn(k); if (R[e] > R[best]) best = e; });
+  function earnAny(keys, mode) {
+    var R = { "": 0, page: 1, review: 2, used: 2, done: 2, coin: 3, recall: 4 }, best = "";
+    (keys || []).forEach(function (k) { var e = earn(k, mode); if (R[e] > R[best]) best = e; });
     return best;
   }
   function onAnswer(r, quiet) {
@@ -734,25 +763,29 @@ window.ITEMS = (function () {
     var s = load(), d = today(), now = Date.now();
     var k = [r.game, r.sec, r.q, r.step || ""].join("|");
     s.miss = s.miss || {}; s.recall = s.recall || {};
-    /* 1回目でまちがえた問題をおぼえておく（思い出せたボーナス用） */
-    /* その日の1回目でまちがえたら、その日のコインは使い切り（ページを開き直しても復活しない。2026-12-14 木野さん） */
+    var review = r.mode === "復習", prevWrong = r._pw !== undefined ? r._pw : wasWrong(k);
+    if (!s.day || s.day.date !== d) s.day = { date: d, keys: {} };
+    /* 1回目でまちがえた問題をおぼえておく（思い出せたボーナス用）。その日の分は使い切り（rule） */
     if (r.ok === "×") {
       if (!s.recall[k]) s.miss[k] = s.miss[k] || now;
-      if (!ADM()) { if (!s.day || s.day.date !== d) s.day = { date: d, keys: {} }; if (!s.day.keys[k]) s.day.keys[k] = "x"; }
+      rule(s.day.keys, k, review, prevWrong, false);
       save(s); return;
     }
     if (r.ok !== "○") return;
     /* ペア合わせは完答のときだけ（組が終わったら buddy.js の pairDone → pairSet でまとめてわたす） */
     if (r.kind === "ペア" && !r.setDone) return;
-    if (!s.day || s.day.date !== d) s.day = { date: d, keys: {} };
     /* 正誤問題（説明文を読んでえらぶ）はコイン2倍 */
     var mul = r.kind === "正誤" ? 2 : 1;
     var got = 0, msg = "";
-    if (!s.day.keys[k] || ADM()) { s.day.keys[k] = 1; got += COIN * mul; }
-    /* 思い出せたボーナス：きのうより前にまちがえた問題を1回目で正解。1問につき1回だけ（わざとまちがえても得をしないように） */
-    var rv = null; try { rv = (JSON.parse(localStorage.getItem("hub-review:" + player()) || "{}") || {})[k]; } catch (x) { }
-    var old = (s.miss[k] && s.miss[k] < dayStart()) || (rv && rv.lastFirst === "×" && (rv.at || 0) < dayStart());
-    if (old && !s.recall[k]) { s.recall[k] = 1; got += RECALL * mul; msg = " 思い出せた！"; }
+    if (rule(s.day.keys, k, review, prevWrong, true)) {
+      got += COIN * mul;
+      /* 思い出せたボーナス：きのうより前にまちがえた問題を（復習で）1回目で正解。1問につき1回だけ */
+      var rv = null; try { rv = (JSON.parse(localStorage.getItem("hub-review:" + player()) || "{}") || {})[k]; } catch (x) { }
+      var old = (s.miss[k] && s.miss[k] < dayStart()) || (prevWrong && rv && (rv.at || 0) < dayStart());
+      if (old && !s.recall[k]) { s.recall[k] = 1; got += RECALL * mul; msg = " 思い出せた！"; }
+    } else if (prevWrong && !review && !ADM()) {
+      toast("🔁 まちがえたことのある問題は、復習で解くとコインがもらえるよ", 2400);
+    }
     delete s.miss[k];
     if (!got) { save(s); return; }
     /* はじめの15分で2倍、朝のボーナスタイムでさらに2倍（重なれば4倍） */
@@ -927,5 +960,5 @@ window.ITEMS = (function () {
   });
 
   return { mount: mount, refresh: refresh, addCoins: addCoins, pairSet: pairSet, grant: grant, unlockEra: unlockEra, drawBox: drawBox,
-    state: load, ready: loadData, onAnswer: onAnswer, earn: earn, earnAny: earnAny, onClear: onClear, bonus: bonus, buyBox: buyBox };
+    state: load, ready: loadData, onAnswer: onAnswer, earn: earn, earnAny: earnAny, rule: rule, wasWrong: wasWrong, onClear: onClear, bonus: bonus, buyBox: buyBox };
 })();
