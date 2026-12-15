@@ -1,5 +1,5 @@
 # 理科の問題ページを作る：python3 rika-src/build.py hito（または shokubutsu）。引数なしは全部
-# 単元ごとのフォルダに unit.json（id・out・title・sub・icon）、data.js（問題）、figs.js（図）。共通のしくみは common/
+# 単元ごとのフォルダに unit.json（id・out・title・sub・icon、head＝足すscriptタグ）、data.js（問題）、figs.js（図）。共通のしくみは common/
 import re,datetime,os,json,sys
 R=os.path.dirname(os.path.abspath(__file__)); H=os.path.join(R,'..')
 def rd(*p):return open(os.path.join(R,*p),encoding='utf8').read()
@@ -27,10 +27,10 @@ def build(u):
 <style>
 {css}</style>
 </head>
-<body>{back}{rec}
+<body>{back}{rec}{U.get('head','')}
 {body}
 <script>
-window.UNIT={json.dumps(U,ensure_ascii=False)};
+window.UNIT={json.dumps({k:v for k,v in U.items() if k!='head'},ensure_ascii=False)};
 {rd(u,'data.js')}
 {rd(u,'figs.js')}
 </script>

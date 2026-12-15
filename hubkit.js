@@ -186,7 +186,7 @@ window.HUBKIT = (function () {
     return (QS || []).map(function (Q) {
       var all = Q.qs.slice();
       if (Q.mix) QS.forEach(function (x) { if (x.n < Q.n && !x.mix) x.qs.forEach(function (q) { if (!q.tf) all.push(q); }); });
-      return { n: Q.n, keys: all.map(function (q) { return [K(Q.t, q.q)]; }) };
+      return { n: Q.n, keys: all.map(function (q) { return [K(Q.t, q.k || q.q)]; }) };
     });
   }
   var H_ORDER = ["名詞", "動詞", "形容詞", "形容動詞", "副詞", "連体詞", "接続詞", "感動詞", "助詞", "助動詞"];

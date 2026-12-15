@@ -214,7 +214,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612140645"></script><script src="hubkit.js?v=202612140645"></script><script src="items.js?v=202612140645"></script>
+</script><script src="buddy.js?v=202612150656"></script><script src="hubkit.js?v=202612150656"></script><script src="items.js?v=202612150656"></script>
 <div id="app">
  <section id="vMap">
   <h1 class="ttl"><small>理科・生物・植物</small>🌱 植物の増え方と分類</h1>
@@ -562,6 +562,7 @@ window.FIG = (function () {
 <script>
 /* ===== 理科の問題ページ（共通）：window.UNIT と window.QUESTS（各単元の data.js）で動く =====
    鍵なし。どの単元からでも、ランダム10問で解ける（2026-12-13 木野さんの依頼）
+   q.k があれば記録（HUB.log の q）は k を使う（同じ文の地図問題を区別する。社会・地理）
    記録：localStorage <UNIT.id>:プレイヤー名 {cleared:[全問正解した単元], best:{単元:最高正解数}} */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -635,7 +636,7 @@ window.FIG = (function () {
   function QR(sec, q) { try { return window.HUBKIT && HUBKIT.qrate ? HUBKIT.qrate({ game: GID, sec: sec, q: q }) : ""; } catch (x) { return ""; } }
   function drawQ() {
     var it = RUN.qs[RUN.i], q = it.d;
-    $("qQr").innerHTML = QR(RUN.Q.t, q.q);
+    $("qQr").innerHTML = QR(RUN.Q.t, q.k || q.q);
     $("qNo").textContent = RUN.Q.t + "　" + (RUN.i + 1) + " ／ " + RUN.qs.length + " 問め";
     $("qBar").style.width = (RUN.i / RUN.qs.length * 100) + "%";
     var f = $("qFig");
@@ -693,7 +694,7 @@ window.FIG = (function () {
   function finish(it, ok, ans, correct, kind) {
     var q = it.d; it.done = true;
     if (!ok) it.miss = true; else RUN.ok++;
-    try { HUB.log({ sec: RUN.Q.t, q: q.q, ans: ans, ok: ok, correct: correct, kind: kind }); } catch (x) {}
+    try { HUB.log({ sec: RUN.Q.t, q: q.k || q.q, ans: ans, ok: ok, correct: correct, kind: kind }); } catch (x) {}
     var fb = ok ? "⭕ せいかい！" : "❌ 正しくは「" + esc(q.tf ? correct : q.a) + "」";
     if (q.y) fb += '<div class="naze"><span class="nz">💡 ' + (ok ? "ポイント" : "なぜ？") + '</span>' + esc(q.y) + '</div>';
     $("qFb").innerHTML = fb; $("qFb").className = "fb " + (ok ? "ok" : "ng"); $("qFb").hidden = false;

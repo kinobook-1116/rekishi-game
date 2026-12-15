@@ -275,15 +275,18 @@ function coinMarks(){
  const show=(sel,n)=>document.querySelectorAll(sel).forEach(el=>{el.hidden=!n;});
  ALLERAS.forEach(e=>HUBKIT.earnFor(stagePairs([e.id],"")).then(n=>show(`[data-ce="${e.id}"]`,n)));
  if(SEL.eras.length) catList().forEach(c=>{ if(c.id==="sim"||c.id==="sougou") return; HUBKIT.earnFor(stagePairs(SEL.eras,c.id)).then(n=>show(`[data-cc="${c.id}"]`,n)); });
- HUBKIT.earnFor(stagePairs(ALLERAS.map(e=>e.id),"")).then(n=>show('[data-cs="shakai"],[data-cu="rekishi"]',n));
- /* 国語・理科：ページの問題を読んで数える */
- if(!HUBKIT.pageEarn) return; try{HUBKIT.addCss();}catch(x){}
- const PE={hinshi:["kokugo","hinshi.html"],shokubutsu:["rika","rika-shokubutsu.html"],hito:["rika","rika-hito.html"]};
+ const hp=HUBKIT.earnFor(stagePairs(ALLERAS.map(e=>e.id),"")).then(n=>{show('[data-cu="rekishi"]',n); return ["shakai",n];});
+ /* 国語・理科・社会の地理：ページの問題を読んで数える（社会の🪙は歴史と地理を合わせる） */
+ if(!HUBKIT.pageEarn){ hp.then(r=>show('[data-cs="shakai"]',r[1])); return; } try{HUBKIT.addCss();}catch(x){}
+ const PE={hinshi:["kokugo","hinshi.html"],shokubutsu:["rika","rika-shokubutsu.html"],hito:["rika","rika-hito.html"],chiri:["shakai","chiri.html"],chihou:["shakai","chihou.html"]};
+ const CU={chihou:"chiri"}; /* 地方のすがたの🪙は「地理」の札に合わせる */
  Promise.all(Object.keys(PE).map(u=>HUBKIT.pageEarn(PE[u][1]).then(n=>{
-  show(`[data-cu="${u}"]`,n);
   document.querySelectorAll(`[data-pe="${PE[u][1]}"]`).forEach(el=>{el.innerHTML=n?`<span class="hk-earn on sm">🪙 あと ${n}問</span>`:"";});
-  return [PE[u][0],n];
- }))).then(r=>["kokugo","rika"].forEach(sj=>show(`[data-cs="${sj}"]`,r.some(x=>x[0]===sj&&x[1]))));
+  return [PE[u][0],n,CU[u]||u];
+ })).concat([hp])).then(r=>{
+  const cu={}; r.forEach(x=>{ if(x[2]) cu[x[2]]=(cu[x[2]]||0)+x[1]; }); Object.keys(cu).forEach(u=>show(`[data-cu="${u}"]`,cu[u]));
+  ["kokugo","rika","shakai"].forEach(sj=>show(`[data-cs="${sj}"]`,r.some(x=>x[0]===sj&&x[1])));
+ });
 }
 function showView(){
  let v=(location.hash||"#home").slice(1);
@@ -299,7 +302,7 @@ draw();
    データ（問題・教材）がない単元は押せない（グレーアウト） */
 const SUBJ=[
  {id:"kokugo",name:"国語",icon:"📖",groups:[{name:"知識",units:[{id:"hinshi",name:"品詞",on:1}]}]},
- {id:"shakai",name:"社会",icon:"🌏",groups:[{name:"",units:[{name:"地理"},{id:"rekishi",name:"歴史",on:1},{name:"公民"}]}]},
+ {id:"shakai",name:"社会",icon:"🌏",groups:[{name:"",units:[{id:"chiri",name:"地理",on:1},{id:"rekishi",name:"歴史",on:1},{name:"公民"}]}]},
  {id:"rika",name:"理科",icon:"🔬",groups:[
   {name:"物理",units:[{name:"運動と力"},{name:"電気"},{name:"光と音"}]},
   {name:"化学",units:[{name:"熱と燃焼"},{name:"気体と水溶液"}]},
@@ -323,6 +326,7 @@ function drawSubj(){
  if(cur==="hinshi") po.innerHTML=hinshiCards();
  else if(cur==="hito") po.innerHTML=hitoCards();
  else if(cur==="shokubutsu") po.innerHTML=shokubutsuCards();
+ else if(cur==="chiri") po.innerHTML=chiriCards();
  else if(!cur) po.innerHTML='<p class="hint0">この教科は、いま問題をじゅんびしているところだよ。</p>';
  else po.innerHTML="";
  try{localStorage.setItem("hub-subj",JSON.stringify(SS))}catch(e){}
@@ -351,6 +355,20 @@ function shokubutsuCards(){
   <p>花のつくり・受粉と果実・虫媒花と風媒花・なかま分け・マツ・森林の移り変わり・光周性を、図・4択・正誤問題で。好きな単元から解けるよ。</p>
   <div class="bar"><i style="width:${pct}%"></i></div><p class="stg">全問正解した単元 ${cl}／${n}</p>
   <span class="go">問題へ ▶</span><span class="earn" data-pe="rika-shokubutsu.html"></span></a></div></section>`;
+}
+/* 社会・地理（2026-12-15）：基本編の単元（chiri.html）と、発展編の地方ごと（chihou.html）。どちらも単元をえらんでランダム10問 */
+function chiriCards(){
+ let who="",c1=0,c2=0; try{who=localStorage.getItem("hub-player")||""; c1=(JSON.parse(localStorage.getItem("chiri:"+who)||"{}").cleared||[]).length; c2=(JSON.parse(localStorage.getItem("chihou:"+who)||"{}").cleared||[]).length;}catch(e){}
+ const card=(f,h3,p,cl,n)=>`<a class="card big qcard" href="${f}.html" data-f="${f}">
+  <div class="tags"><span class="tag">ドリル</span><span class="tag">社会・地理</span>${played[f]?'<span class="tag done">あそんだ</span>':'<span class="tag new">NEW</span>'}</div>
+  <h3>${h3}</h3><p>${p}</p>
+  <div class="bar"><i style="width:${Math.round(Math.min(cl,n)/n*100)}%"></i></div><p class="stg">全問正解した単元 ${cl}／${n}</p>
+  <span class="go">問題へ ▶</span><span class="earn" data-pe="${f}.html"></span></a>`;
+ return `<h2 class="sh">🗾 日本の地理 <small>好きな単元をえらんで解こう</small></h2>
+ <section class="era" style="--c:#2a6f97"><div class="grid" style="border-left:0;margin-left:0;padding-left:0">
+ ${card("chiri","日本の地理（単元ごと）","山地と川・気候・都道府県・人口・農業・漁業・森林・エネルギー・工業・公害・貿易・交通・地形図、そして「なぜ？」を、地図・4択・正誤問題で。",c1,26)}
+ ${card("chihou","地方のすがた（地方ごと）","九州から北海道まで、地方ごとに「自然と農業」「都市と工業」。白地図の場所と、そこが何で有名かを覚えよう。",c2,14)}
+ </div></section>`;
 }
 function hitoCards(){
  let who="",cl=0; try{who=localStorage.getItem("hub-player")||""; cl=(JSON.parse(localStorage.getItem("rika-hito:"+who)||"{}").cleared||[]).length;}catch(e){}
