@@ -327,7 +327,7 @@ function drawSubj(){
  else if(cur==="hito") po.innerHTML=hitoCards();
  else if(cur==="shokubutsu") po.innerHTML=shokubutsuCards();
  else if(cur==="chiri") po.innerHTML=chiriCards();
- else if(cur==="rekishi") po.innerHTML=matomeCards();
+ else if(cur==="rekishi") po.innerHTML=""; /* 日本の歴史 まとめは公開前の見直しのため一旦かくす（2026-12-18）。もどすときは matomeCards() に */
  else if(!cur) po.innerHTML='<p class="hint0">この教科は、いま問題をじゅんびしているところだよ。</p>';
  else po.innerHTML="";
  try{localStorage.setItem("hub-subj",JSON.stringify(SS))}catch(e){}
