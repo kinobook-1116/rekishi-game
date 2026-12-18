@@ -25,5 +25,7 @@ for i in ids:
     d=open(os.path.join(here,i+'.js'),encoding='utf-8').read()
     m=re.search(r'title:"([^"]+)",\s*sub:"([^"]+)"',d)
     title=m.group(1)+' ～'+m.group(2)+'～'
-    out=tpl.replace('__TITLE__',title).replace('__ID__',i).replace('__DATA__',SC+d)
+    mp=os.path.join(root,'simmaps',i+'.js')
+    mv=__import__('hashlib').md5(open(mp,'rb').read()).hexdigest()[:8] if os.path.exists(mp) else '0'
+    out=tpl.replace('__MAPV__',mv).replace('__TITLE__',title).replace('__ID__',i).replace('__DATA__',SC+d)
     open(os.path.join(root,i+'.html'),'w',encoding='utf-8').write(out); print('built',i+'.html')

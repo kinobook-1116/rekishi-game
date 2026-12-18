@@ -8,10 +8,11 @@ import mkmap
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # 地図の名前と●の地点は、sims/*.js の cmap / wmap（{b:"sim_…",p:{"地名":[経度,緯度],…}}）から読む
 import glob,re
-SPEC={}
+SPEC={}; USE={}
 for f in sorted(glob.glob(os.path.join(root,"sims","*.js"))):
+    sid=os.path.basename(f)[:-3]; USE[sid]=[]
     for m in re.finditer(r'map:\{b:"(sim_[a-z0-9_]+)",p:(\{[^}]*\})\}',open(f,encoding="utf-8").read()):
-        SPEC[m.group(1)]=list(json.loads(m.group(2)).values())
+        SPEC[m.group(1)]=list(json.loads(m.group(2)).values()); USE[sid].append(m.group(1))
 W=900
 out={}
 for k,pts in SPEC.items():
@@ -27,5 +28,10 @@ for k,pts in SPEC.items():
     m["bb"]=bb; del m["title"]
     out[k]=m
     print(k,bb,m["h"],len(m["svg"])//1024,"KB")
-open(os.path.join(root,'simmaps.js'),'w',encoding='utf-8').write('/* tools/mksimmap.py が書く。地図：地球地図日本（国土地理院）の都道府県境データと、Natural Earth の陸地・湖のデータをもとに作成 */\nwindow.SIMMAPS='+json.dumps(out,ensure_ascii=False)+';\n')
-print("simmaps.js",os.path.getsize(os.path.join(root,'simmaps.js'))//1024,"KB")
+HEAD='/* tools/mksimmap.py が書く。地図：地球地図日本（国土地理院）の都道府県境データと、Natural Earth の陸地・湖のデータをもとに作成 */\n'
+# ゲーム館：シミュごとに使う地図だけ（simmaps/<id>.js）。販売版の sim.html 用に simmaps.js（天下統一の相談役の分）も書く
+os.makedirs(os.path.join(root,'simmaps'),exist_ok=True)
+for sid,names in USE.items():
+    open(os.path.join(root,'simmaps',sid+'.js'),'w',encoding='utf-8').write(HEAD+'window.SIMMAPS='+json.dumps({k:out[k] for k in names},ensure_ascii=False)+';\n')
+open(os.path.join(root,'simmaps.js'),'w',encoding='utf-8').write(HEAD+'window.SIMMAPS='+json.dumps({k:out[k] for k in USE.get('sim-tenka',[])},ensure_ascii=False)+';\n')
+print("simmaps.js",os.path.getsize(os.path.join(root,'simmaps.js'))//1024,"KB","/ simmaps/",len(USE))
