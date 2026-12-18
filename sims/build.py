@@ -7,6 +7,9 @@ SC='''function SC(o){
   const wy=o.w.map(a=>a.length===1?{t:a[0],ok:true}:{t:a[0],back:a[1],note:a[2]});
   const s={year:o.y,text:o.t,q:o.q||"どう助言する？",choices:ch,why:{q:o.wq,choices:wy},exp:o.e,key:o.k};
   if(o.who) s.who={face:o.who[0],name:o.who[1]};
+  if(o.h) s.hint1=o.h;
+  if(o.wh) s.hint2=o.wh;
+  if(o.g) s.words=o.g;
   return s;
 }
 '''
