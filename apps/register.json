@@ -1,0 +1,10 @@
+[
+ {"id":"genshi-kuni","era":"genshi","at":"2026-12-19","t":"ムラからクニへ！原始・古墳","d":"縄文？弥生？の仕分けから、中国の歴史書・ヤマト政権まで。",
+  "cats":["keizai","keizai","chimei","gaikou","gaikou","sougou","sougou","sougou","sougou","sougou"]},
+ {"id":"asuka-kuni","era":"asuka","at":"2026-12-19","t":"天皇中心の国づくり！飛鳥時代","d":"太子？中大兄？天武・持統？の仕分けから、白村江・壬申の乱まで。",
+  "cats":["seiji","bunka","seiji","sougou","sougou","sougou","sougou","seiji","sougou"]},
+ {"id":"nara-miyako","era":"nara","at":"2026-12-19","t":"あおによし平城京！奈良時代","d":"租・調・庸・雑徭、土地のきまり、聖武天皇と天平文化。",
+  "cats":["keizai","keizai","seiji","bunka","bunka","sougou","sougou","sougou","sougou","sougou"]},
+ {"id":"heian-emaki","era":"heian","at":"2026-12-19","t":"貴族から武士へ！平安絵巻","d":"摂関政治？院政？平氏？の仕分けから、武士のおこり・国風文化まで。",
+  "cats":["seiji","seiji","sougou","sougou","sougou","bunka","bunka","bunka","sougou","sougou","sougou"]}
+]
