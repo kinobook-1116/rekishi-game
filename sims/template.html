@@ -427,7 +427,7 @@ function reveal(idx){
   const ch = s.choices[idx];
   state.tried1.push(idx);
   const end = String(ch.end||"").split("｜");
-  const head = ch.end ? `<div class="head">💀 バッドエンド「${end[0]}」</div><div>${end[1]||""}</div>` : `<div class="head">💥 失敗！歴史はそうは進まなかった…</div>`;
+  const head = ch.end ? `<div class="head">💥 失敗！「${end[0]}」</div><div>${end[1]||""}</div>` : `<div class="head">💥 失敗！歴史はそうは進まなかった…</div>`;
   showRes(`<div class="result bad">${head}</div>
       <button class="btn main" onclick="rewind()">⏪ 時をまきもどして、こたえなおす</button>`);
 }
