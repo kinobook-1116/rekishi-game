@@ -206,8 +206,8 @@ function SC(o){
   if(o.wn&&s.why) s.why.n=o.wn;
   if(o.cq) s.cq=true;
   if(o.cn) s.n1=o.cn;
-  if(o.ci) s.in1={ans:o.ci,kana:o.ck||[]};
-  if(o.wi&&s.why) s.why.input={ans:o.wi,kana:o.wk||[]};
+  if(o.ci) s.in1={ans:o.ci,kana:o.ck||[],part:o.cp||{}};
+  if(o.wi&&s.why) s.why.input={ans:o.wi,kana:o.wk||[],part:o.wp||{}};
   if(o.cmap) s.map1=o.cmap;
   if(o.wmap&&s.why) s.why.map=o.wmap;
   return s;
@@ -512,13 +512,21 @@ function tally(ok, step, wrong, note){
 function norm(t){
   return (t||"").normalize("NFKC").replace(/[\s　「」『』()（）・、。,.!！?？]/g,"").replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60)).replace(/[龍澤邊邉齋鷗濱廣澁德髙﨑廐廏]/g,c=>"竜沢辺辺斎鴎浜広渋徳高崎厩厩"["龍澤邊邉齋鷗濱廣澁德髙﨑廐廏".indexOf(c)]).replace(/尊皇/g,"尊王").replace(/らいちょう/g,"らいてう").replace(/雷鳥/g,"らいてう").replace(/(\p{sc=Han})[がゖけ](?=\p{sc=Han})/gu,"$1が");
 }
+/* 答えの一部だけ（土器→縄文土器など）は不正解にせず、もう一度書かせる（2026-12-18 木野さん） */
+function partMsg(inp,v,nv){
+  const pt=inp.part||{}; for(const k in pt){ if(norm(k)===nv) return pt[k]; }
+  if(nv.length<2) return "";
+  const {s}=cur(); if((stepList(s,state.step)||[]).some(x=>norm(x.t)===nv)) return "";  /* 選択肢にある別の言葉（円墳など）はまちがい */
+  const hit=inp.ans.concat(inp.kana).some(a=>{const na=norm(a); return na!==nv && na.includes(nv);});
+  return hit?`🤏 おしい！「${v}」だけだと少し足りないよ。もうひと言たして書いてみよう`:"";
+}
 function submitInput(){
   if(state.answered) return;
   const el = document.getElementById("ansIn"); if(!el) return;
   const v = el.value; const nv = norm(v);
   if(!nv){ document.getElementById("hint").innerHTML='<div class="hintbox">答えを入力してね</div>'; return; }
   const {s} = cur(); const step=state.step; const inp = stepInput(s, step);
-  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(step), step:step===1?"判断":"理由", ans:v, ok:inp.ans.some(a=>norm(a)===nv), correct:inp.ans[0], kind:"記述", mode:state.review?"復習":"本番", note:[(!inp.ans.some(a=>norm(a)===nv)&&inp.kana.some(k=>norm(k)===nv))?"読みは合っている（漢字で書けず）":"", hintNote(step)].filter(Boolean).join("・")});
+  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(step), step:step===1?"判断":"理由", ans:v, ok:inp.ans.some(a=>norm(a)===nv), correct:inp.ans[0], kind:"記述", mode:state.review?"復習":"本番", note:[(!inp.ans.some(a=>norm(a)===nv)&&inp.kana.some(k=>norm(k)===nv))?"読みは合っている（漢字で書けず）":"", (!inp.ans.some(a=>norm(a)===nv)&&partMsg(inp,v,nv))?"おしい（答えの一部だけ）":"", hintNote(step)].filter(Boolean).join("・")});
   if(inp.ans.some(a=>norm(a)===nv)){
     state.answered=true; el.disabled=true;
     tally(true, step, v);
@@ -533,6 +541,8 @@ function submitInput(){
     document.getElementById("hint").innerHTML='<div class="hintbox">👀 読みはOK！こんどは<b>漢字</b>で書いてみよう</div>';
     return;
   }
+  const pm=partMsg(inp,v,nv);
+  if(pm){ document.getElementById("hint").innerHTML='<div class="hintbox">'+pm+'</div>'; el.select(); return; }
   wrongInput(v);
 }
 function giveUp(){ if(state.answered) return; const {c,s}=cur(); HUB.log({sec:c.no+" "+c.title, q:SCQ(state.step), step:state.step===1?"判断":"理由", ans:"（わからない）", ok:false, correct:(stepInput(s,state.step)||{ans:[""]}).ans[0], kind:"記述", mode:state.review?"復習":"本番", note:hintNote(state.step)}); wrongInput(""); }
