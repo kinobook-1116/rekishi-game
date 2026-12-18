@@ -1,10 +1,178 @@
 [
- {"id":"genshi-kuni","era":"genshi","at":"2026-12-19","t":"ムラからクニへ！原始・古墳","d":"縄文？弥生？の仕分けから、中国の歴史書・ヤマト政権まで。",
-  "cats":["keizai","keizai","chimei","gaikou","gaikou","sougou","sougou","sougou","sougou","sougou"]},
- {"id":"asuka-kuni","era":"asuka","at":"2026-12-19","t":"天皇中心の国づくり！飛鳥時代","d":"太子？中大兄？天武・持統？の仕分けから、白村江・壬申の乱まで。",
-  "cats":["seiji","bunka","seiji","sougou","sougou","sougou","sougou","seiji","sougou"]},
- {"id":"nara-miyako","era":"nara","at":"2026-12-19","t":"あおによし平城京！奈良時代","d":"租・調・庸・雑徭、土地のきまり、聖武天皇と天平文化。",
-  "cats":["keizai","keizai","seiji","bunka","bunka","sougou","sougou","sougou","sougou","sougou"]},
- {"id":"heian-emaki","era":"heian","at":"2026-12-19","t":"貴族から武士へ！平安絵巻","d":"摂関政治？院政？平氏？の仕分けから、武士のおこり・国風文化まで。",
-  "cats":["seiji","seiji","sougou","sougou","sougou","bunka","bunka","bunka","sougou","sougou","sougou"]}
+ {
+  "id": "genshi-kuni",
+  "era": "genshi",
+  "at": "2026-12-19",
+  "t": "ムラからクニへ！原始・古墳",
+  "d": "縄文？弥生？の仕分けから、中国の歴史書・ヤマト政権まで。",
+  "cats": [
+   "keizai",
+   "keizai",
+   "chimei",
+   "gaikou",
+   "gaikou",
+   "sougou",
+   "sougou",
+   "sougou",
+   "sougou",
+   "sougou"
+  ]
+ },
+ {
+  "id": "asuka-kuni",
+  "era": "asuka",
+  "at": "2026-12-19",
+  "t": "天皇中心の国づくり！飛鳥時代",
+  "d": "太子？中大兄？天武・持統？の仕分けから、白村江・壬申の乱まで。",
+  "cats": [
+   "seiji",
+   "bunka",
+   "seiji",
+   "sougou",
+   "sougou",
+   "sougou",
+   "sougou",
+   "seiji",
+   "sougou"
+  ]
+ },
+ {
+  "id": "nara-miyako",
+  "era": "nara",
+  "at": "2026-12-19",
+  "t": "あおによし平城京！奈良時代",
+  "d": "租・調・庸・雑徭、土地のきまり、聖武天皇と天平文化。",
+  "cats": [
+   "keizai",
+   "keizai",
+   "seiji",
+   "bunka",
+   "bunka",
+   "sougou",
+   "sougou",
+   "sougou",
+   "sougou",
+   "sougou"
+  ]
+ },
+ {
+  "id": "heian-emaki",
+  "era": "heian",
+  "at": "2026-12-19",
+  "t": "貴族から武士へ！平安絵巻",
+  "d": "摂関政治？院政？平氏？の仕分けから、武士のおこり・国風文化まで。",
+  "cats": [
+   "seiji",
+   "seiji",
+   "sougou",
+   "sougou",
+   "sougou",
+   "bunka",
+   "bunka",
+   "bunka",
+   "sougou",
+   "sougou",
+   "sougou"
+  ]
+ },
+ {
+  "id": "kamakura-bushi",
+  "era": "kamakura",
+  "at": "2026-12-19",
+  "t": "いざ鎌倉！武士の世のはじまり",
+  "d": "頼朝？義時？泰時？時宗？の仕分けから、御恩と奉公・元寇まで。",
+  "cats": [
+   "seiji",
+   "seiji",
+   "seiji",
+   "gaikou",
+   "sougou",
+   "sougou",
+   "sougou",
+   "keizai",
+   "sougou",
+   "sougou",
+   "sougou"
+  ]
+ },
+ {
+  "id": "meiji-kindai",
+  "era": "meiji",
+  "at": "2026-12-19",
+  "t": "文明開化と近代国家！明治時代",
+  "d": "三大改革・憲法と議会・日清？日露？・条約改正をまとめて。",
+  "cats": [
+   "seiji",
+   "seiji",
+   "seiji",
+   "seiji",
+   "gaikou",
+   "gaikou",
+   "bunka",
+   "sougou",
+   "sougou",
+   "sougou",
+   "sougou",
+   "sougou"
+  ]
+ },
+ {
+  "id": "taisho-demo",
+  "era": "taisho",
+  "at": "2026-12-19",
+  "t": "大戦景気と大正デモクラシー",
+  "d": "大戦の前？中？あと？の仕分けから、普通選挙法・社会運動まで。",
+  "cats": [
+   "sougou",
+   "gaikou",
+   "seiji",
+   "seiji",
+   "keizai",
+   "sougou",
+   "sougou",
+   "sougou",
+   "sougou",
+   "sougou",
+   "sougou"
+  ]
+ },
+ {
+  "id": "showa1-sensou",
+  "era": "showa1",
+  "at": "2026-12-19",
+  "t": "不景気から戦争へ 昭和（戦前・戦中）",
+  "d": "満州事変？日中戦争？太平洋戦争？の仕分けから、1945年の順番まで。",
+  "cats": [
+   "gaikou",
+   "seiji",
+   "sougou",
+   "sougou",
+   "keizai",
+   "sougou",
+   "sougou",
+   "sougou",
+   "sougou",
+   "sougou",
+   "sougou"
+  ]
+ },
+ {
+  "id": "showa2-sengo",
+  "era": "showa2",
+  "at": "2026-12-19",
+  "t": "焼け跡から高度成長へ 戦後の日本",
+  "d": "民主化の仕分け・2つの憲法・首相と条約・国交の回復。",
+  "cats": [
+   "seiji",
+   "seiji",
+   "gaikou",
+   "gaikou",
+   "sougou",
+   "sougou",
+   "sougou",
+   "sougou",
+   "sougou",
+   "sougou"
+  ]
+ }
 ]
