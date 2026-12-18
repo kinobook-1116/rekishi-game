@@ -425,8 +425,9 @@ function reveal(idx){
   const {s} = cur();
   const ch = s.choices[idx];
   state.tried1.push(idx);
-  showRes(`<div class="result bad"><div class="head">💥 失敗！歴史はそうは進まなかった…</div>
-      <div class="small">※さっきの話は『もしも』の世界。本当の歴史ではないよ。</div></div>
+  const end = String(ch.end||"").split("｜");
+  const head = ch.end ? `<div class="head">💀 バッドエンド「${end[0]}」</div><div>${end[1]||""}</div>` : `<div class="head">💥 失敗！歴史はそうは進まなかった…</div>`;
+  showRes(`<div class="result bad">${head}</div>
       <button class="btn main" onclick="rewind()">⏪ 時をまきもどして、こたえなおす</button>`);
 }
 function toWhy(){ state.step=2; state.answered=false; render(); }
