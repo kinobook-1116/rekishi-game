@@ -10,6 +10,7 @@
    - cloud.js のすぐあとに読む（localStorage の書きかえを cloud.js より外側で見るため） */
 window.ADMIN = (function () {
   var NAME = "管理人", FLAG = "hub-admin";
+  var BASE = (document.currentScript && document.currentScript.src || "").replace(/admin\.js.*$/, "");
   var SALT = "terakoya-admin-v1", ITER = 200000;
   var HASH = "6108d885dd0aea007d49fd5a1c9e0a788f8ba152d39a348f6adc42a240988a03";
   var LS = null; try { LS = window.localStorage; } catch (e) { }
@@ -182,6 +183,199 @@ window.ADMIN = (function () {
     /* パソコンではダブルクリックでも開く（2026-12-14 木野さん） */
     el.addEventListener("dblclick", function (e) { e.preventDefault(); stop(); pad(); });
   }
+
+
+  /* ---------- 管理人の問題めくり（2026-12-18 木野さん） ----------
+     ・正解したあとも、ほかの選択肢をおすと「その答えだったら何と言われるか」が見られる（記録・点数には入らない）
+     ・下のメニューの上に「◀ 前の問題／次の問題 ▶」。答えなくても行き来できる
+     対象：ドリル型（drills/template.html とその仲間：APP・S・drawPick…）とシミュ・相談役型（sims/template.html：CHAPTERS・state・scene…）
+     どちらもページの関数を外から包むだけ。ほかのつくりのページでは何もしない */
+  function has(n) { try { return typeof window[n] === "function"; } catch (e) { return false; } }
+  function G(n) { try { return (0, eval)(n); } catch (e) { return undefined; } }
+  function engine() {
+    if (G("typeof APP") === "object" && has("play") && has("drawPick")) return "drill";
+    if (G("typeof CHAPTERS") === "object" && has("scene") && has("pick")) return "sim";
+    return "";
+  }
+  function wrap(n, after) {
+    var f = window[n]; if (typeof f !== "function" || f.__adm) return;
+    var w = function () { var r = f.apply(this, arguments); try { after.apply(this, arguments); } catch (e) { } return r; };
+    w.__adm = 1; window[n] = w;
+  }
+  var css2 =
+    ".adm-peek{margin:10px 0;padding:10px 12px;border-radius:12px;border:2px dashed #8b1e1e;background:#fff5f3;font-size:14.5px;line-height:1.6}" +
+    ".adm-peek .h{font-weight:900;color:#8b1e1e;margin-bottom:2px}.adm-peek .later{margin-top:6px;font-size:13.5px;opacity:.9}" +
+    ".adm-peekable{cursor:pointer!important;opacity:1!important}.adm-peekable.adm-peeked{outline:3px solid #8b1e1e;outline-offset:2px}" +
+    ".adm-nav{flex:0 0 100%;display:flex;gap:8px;padding:4px 6px 2px;margin-bottom:2px;border-bottom:1px dashed #e6d9bf}" +
+    ".adm-nav button{flex:1;font:900 13.5px/1.2 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;color:#fff;background:#8b1e1e;border:0;border-radius:99px;padding:8px 6px;cursor:pointer}" +
+    ".adm-nav span{align-self:center;font:800 12px/1.2 sans-serif;color:#8b1e1e;white-space:nowrap}" +
+    "body.adm-nav-on.hk-has-bar{padding-bottom:124px}body.adm-nav-on.hk-has-bar.it-stat-on{padding-bottom:158px}" +
+    "body.adm-nav-on .bd-float{bottom:150px}";
+  function addCss2() {
+    if (document.getElementById("adm-css2")) return;
+    var s = document.createElement("style"); s.id = "adm-css2"; s.textContent = css2; document.head.appendChild(s);
+  }
+  /* 答えずみの画面で、ほかの選択肢をおせるようにする。fb(idx) がその選択肢のときの返事（html） */
+  function peekable(sel, attr, fb, before) {
+    addCss2();
+    var bs = [].slice.call(document.querySelectorAll(sel));
+    if (!bs.length || bs.some(function (b) { return !b.disabled; })) return;
+    bs.forEach(function (b) {
+      if (b.classList.contains("ok")) return;
+      var idx = attr(b); if (idx == null) return;
+      b.disabled = false; b.classList.add("adm-peekable"); b.removeAttribute("onclick");
+      b.onclick = function (e) {
+        e.preventDefault(); e.stopPropagation();
+        bs.forEach(function (x) { x.classList.remove("adm-peeked"); }); b.classList.add("adm-peeked");
+        var box = document.getElementById("admPeek");
+        if (!box) { box = document.createElement("div"); box.id = "admPeek"; box.className = "adm-peek"; var t = document.getElementById(before); if (t) t.parentNode.insertBefore(box, t); else b.parentNode.appendChild(box); }
+        box.innerHTML = '<div class="h">🔑 「' + label(b).slice(0, 60) + '」をえらんでいたら…</div>' + (fb(idx, label(b)) || "（この答えの説明はありません）");
+      };
+    });
+  }
+  /* ボタンの文字（ふりがな・ア イ ウの印をのぞく） */
+  function label(b) {
+    var c = b.cloneNode(true);
+    [].slice.call(c.querySelectorAll("rt,rp,.mk,.small")).forEach(function (x) { x.remove(); });
+    return (c.textContent || "").replace(/\s+/g, " ").trim();
+  }
+  /* ドリルの選択肢は用語なので、辞書（glossary.js）の説明を出す。管理人のときだけ読みこむ */
+  var GL = null;
+  function loadGloss() {
+    if (window.GLOSSARY || document.getElementById("adm-gl")) return;
+    var sc = document.createElement("script"); sc.id = "adm-gl";
+    sc.src = BASE + "glossary.js";
+    document.head.appendChild(sc);
+  }
+  function gloss(t) {
+    var L = window.GLOSSARY; if (!L || !t) return "";
+    if (!GL) { GL = {}; L.forEach(function (x) { var w = String(x.w || ""); GL[w] = GL[w] || x; var b = w.replace(/（[^）]*）$/, ""); GL[b] = GL[b] || x; }); }
+    var k = String(t).replace(/\s+/g, ""), x = GL[k] || GL[k.replace(/（[^）]*）$/, "")];
+    return x ? '<div>📖 <b>' + x.w + '</b>（' + (x.r || "") + '）：' + x.d + '</div>' : "";
+  }
+  function navBar(prev, next, where) {
+    addCss2();
+    var el = document.getElementById("admNav");
+    if (!el) {
+      el = document.createElement("div"); el.id = "admNav"; el.className = "adm-nav";
+      el.innerHTML = '<button type="button" data-d="-1">◀ 前の問題</button><span></span><button type="button" data-d="1">次の問題 ▶</button>';
+      el.onclick = function (e) { var b = e.target.closest("button"); if (!b) return; if (b.dataset.d === "1") next(); else prev(); setTimeout(upd, 50); };
+    }
+    function upd() { try { el.querySelector("span").textContent = where() || ""; } catch (e) { } }
+    function place() {
+      var bar = document.querySelector(".hk-bar");
+      if (bar) { if (el.parentNode !== bar) { bar.insertBefore(el, bar.firstChild); bar.classList.add("it-stbar"); document.body.classList.add("adm-nav-on"); } }
+      else if (!el.parentNode) { var a = document.getElementById("adm-bar"); if (a) a.appendChild(el); }
+    }
+    place(); upd();
+    /* 下のメニューはあとから作られることがあるので、しばらく見はる */
+    var n = 0, t = setInterval(function () { place(); upd(); if (++n > 20) clearInterval(t); }, 500);
+    return upd;
+  }
+
+  function drillAddon() {
+    var MULTI = { pick: 1, type: 1, tf: 1, flow: 1, map: 1 };
+    var DRAW = { pick: "drawPick", type: "drawType", tf: "drawTf", flow: "drawFlow", map: "drawMap", sort: "drawSort" };
+    function stages() { return G("APP").stages; }
+    function S() { return G("S"); }
+    function cnt(st) { return MULTI[st.type] ? st.qs.length : st.type === "sort" ? st.items.length : 1; }
+    function idxOf(st, s) { return st.type === "sort" ? s.sk : MULTI[st.type] ? s.qk : 0; }
+    function go(si, k) {
+      var A = stages(); if (si < 0 || si >= A.length) return;
+      var s = S();
+      if (!s) { window.startRun([si]); s = S(); }
+      if (!Array.isArray(s.plan)) s.plan = [];
+      if (s.plan.indexOf(si) < 0) s.plan.push(si);
+      s.pi = s.plan.indexOf(si); s.si = si;
+      var st = A[si];
+      s.count = cnt(st); s.done = 0; s.stStart = s.score; s.stTotal = s.total;
+      window.play();
+      if (k === "last") k = cnt(st) - 1;
+      if (k > 0) { if (st.type === "sort") s.sk = k; else s.qk = k; var f = window[DRAW[st.type]]; if (f) f(st); }
+      try { window.header(); } catch (e) { }
+      try { window.scrollTo(0, 0); } catch (e) { }
+    }
+    function cur() { var s = S(); if (!s) return null; var st = stages()[s.si]; return { s: s, st: st, k: idxOf(st, s) || 0 }; }
+    function inQ() { return !!document.querySelector("#app .opt,#app .mdot,#app .mc,#app #ansIn,#app .bin,#app .card .q"); }
+    function next() {
+      var c = cur(); if (!c) return go(0, 0);
+      /* ステージのはじめの画面なら、その1問目。ステージ結果の画面なら、次のステージへ */
+      if (!inQ()) return document.querySelector('#app [onclick="play()"]') ? go(c.s.si, 0) : go(c.s.si + 1, 0);
+      if (c.k < cnt(c.st) - 1) return go(c.s.si, c.k + 1);
+      go(c.s.si + 1, 0);
+    }
+    function prev() {
+      var c = cur(); if (!c) return go(0, 0);
+      if (c.k > 0) return go(c.s.si, c.k - 1);
+      if (c.s.si > 0) go(c.s.si - 1, "last");
+    }
+    function where() { var c = cur(); if (!c) return ""; return "ステージ" + (c.s.si + 1) + "・" + (c.k + 1) + "/" + cnt(c.st); }
+    navBar(prev, next, where);
+    loadGloss();
+    /* 4択：正解したら（答えが決まったら）ほかの選択肢の「ちがうよ」の説明を見られる */
+    wrap("pPick", function () {
+      var c = cur(); if (!c) return; var q = c.st.qs[c.s.qs[c.s.qk]];
+      peekable("#app .opt", function (b) { var m = /^p(\d+)$/.exec(b.id || ""); return m ? +m[1] : null; },
+        function (i, t) { return (q.why && q.why[i] ? '<div>❌ ' + q.why[i] + '</div>' : "") + (gloss(t) || (q.why && q.why[i] ? "" : "❌ ちがうよ（この言葉の説明は辞書にありません）")); }, "fb");
+    });
+    /* 書く問題の「4択で再挑戦」も同じ */
+    wrap("tPick", function () {
+      peekable("#app .opt", function (b) { var m = /^t(\d+)$/.exec(b.id || ""); return m ? +m[1] : null; },
+        function (i, t) { return gloss(t) || "❌ ちがうよ（この言葉の説明は辞書にありません）"; }, "fb");
+    });
+  }
+
+  function simAddon() {
+    function st() { return G("state"); }
+    function chs() { return G("CHAPTERS"); }
+    function start(ci) { var s0 = st(); if (!s0 || s0.ci == null || !s0.plan) window.startGame(chs().map(function (c, i) { return i; })); var s = st(); s.plan = chs().map(function (c, i) { return i; }); s.review = false; s.ci = ci; s.pi = ci; }
+    function go(ci, si, step) {
+      var C = chs(); if (ci < 0 || ci >= C.length) return;
+      start(ci); var s = st(); s.si = Math.max(0, Math.min(si === "last" ? C[ci].scenes.length - 1 : si, C[ci].scenes.length - 1)); s.chapStart = s.score;
+      window.scene();
+      if (step === 2 && C[ci].scenes[s.si].why) window.toWhy();
+    }
+    function cur() { var s = st(); if (!s || s.ci == null || !chs()[s.ci]) return null; if (s.review) { var r = G("retryList")[G("ri")]; return { ci: r.ci, si: r.si, step: s.step || 1, s: s }; } return { ci: s.ci, si: s.si, step: s.step || 1, s: s, inScene: s.mode === "scene" }; }
+    function next() {
+      var c = cur(), C = chs(); if (!c) return go(0, 0, 1);
+      if (!c.inScene) return go(c.ci, c.si, 1);
+      var sc = C[c.ci].scenes[c.si];
+      if (c.step === 1 && sc.why) return go(c.ci, c.si, 2);
+      if (c.si < C[c.ci].scenes.length - 1) return go(c.ci, c.si + 1, 1);
+      go(c.ci + 1, 0, 1);
+    }
+    function prev() {
+      var c = cur(), C = chs(); if (!c) return go(0, 0, 1);
+      if (c.inScene && c.step === 2) return go(c.ci, c.si, 1);
+      if (c.si > 0) { var p = C[c.ci].scenes[c.si - 1]; return go(c.ci, c.si - 1, p.why ? 2 : 1); }
+      if (c.ci > 0) { var pc = C[c.ci - 1].scenes, l = pc[pc.length - 1]; go(c.ci - 1, "last", l.why ? 2 : 1); }
+    }
+    function where() { var c = cur(); if (!c) return ""; var C = chs(); return (C[c.ci].no || "") + " 場面" + (c.si + 1) + "/" + C[c.ci].scenes.length + (C[c.ci].scenes[c.si].why ? (c.step === 2 ? "・理由" : "・判断") : ""); }
+    navBar(prev, next, where);
+    function fb(i) {
+      var s = st(), sc = window.cur().s, list = window.stepList(sc, s.step || 1), ch = list[i]; if (!ch) return "";
+      var h = "";
+      if (ch.then) {
+        var end = String(ch.end || "").split("｜");
+        h += '<div>📜 あなたのこたえが採用された… ' + ch.then + '</div><div style="margin-top:6px"><b>💥 失敗！' + (ch.end ? "「" + end[0] + "」" : "") + '</b> ' + (end[1] || "") + '</div>';
+      } else if (ch.back) h += '<div>🤔 ' + ch.back + '</div>';
+      if (ch.later) h += '<div class="later">📜 のちの話：' + ch.later + '</div>';
+      return h;
+    }
+    function after() {
+      var s = st(); if (!s || !s.answered) return;
+      if (!document.querySelector("#app .choice.ok")) return;
+      peekable("#app .choice", function (b) { return b.dataset.idx != null ? +b.dataset.idx : null; }, fb, "res");
+    }
+    ["pick", "pickWhy", "submitSel"].forEach(function (n) { wrap(n, after); });
+  }
+
+  function addon() {
+    if (!on) return;
+    var e = engine();
+    if (e === "drill") drillAddon(); else if (e === "sim") simAddon();
+  }
+  if (on) { if (document.readyState === "complete") setTimeout(addon, 0); else window.addEventListener("load", addon); }
 
   return { on: on, name: NAME, pad: pad, bindLongPress: bindLongPress, exit: exit };
 })();
