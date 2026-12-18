@@ -303,7 +303,7 @@ for eid,ename,esub in ERAS:
     if os.path.exists(xp):
         X=json.load(open(xp,encoding='utf-8'))
         for X1 in (X if isinstance(X,list) else [X]):
-            stages.append({"type":"tf","name":X1['name'],"intro":X1['intro'],"qs":X1['qs']})
+            stages.append(dict({"type":"tf","name":X1['name'],"intro":X1['intro'],"qs":X1['qs']},**({"relay":True} if X1.get('relay') else {})))
             cats.append([X1['name'],X1['cat']])
     if not stages: continue
     title=f"{ename} 分野別ドリル"
