@@ -1,7 +1,7 @@
 """sims/*.js から作った sim-*.html を index.html の DATA（era sim）に登録する"""
 import json,os,re,glob
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-P={"sim-asuka":("古墳・飛鳥",600),"sim-nara":("奈良",720),"sim-heian":("平安",790),"sim-genpei":("平安末〜鎌倉",1160),"sim-mongol":("鎌倉",1270),"sim-nanboku":("南北朝〜室町",1333),
+P={"sim-genshi":("原始・古墳",100),"sim-asuka":("古墳・飛鳥",600),"sim-nara":("奈良",720),"sim-heian":("平安",790),"sim-genpei":("平安末〜鎌倉",1160),"sim-mongol":("鎌倉",1270),"sim-nanboku":("南北朝〜室町",1333),
  "sim-tenka":("安土・桃山",1560),"sim-sakoku":("江戸初め",1604),"sim-yoshimune":("江戸（享保）",1716),"sim-tanuma":("江戸（田沼〜寛政）",1772),"sim-ogosho":("江戸（化政〜天保）",1793),
  "sim-gaikou":("幕末",1853),"sim-ito":("明治",1868),"sim-nisshin":("明治",1894),"sim-taisen":("大正",1914),"sim-shakai":("大正",1918),"sim-war2":("昭和（戦前・戦中）",1929),"sim-sengo":("昭和（戦後）",1945)}
 h=open(os.path.join(root,'index.html'),encoding='utf-8').read()

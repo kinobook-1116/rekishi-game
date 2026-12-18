@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script src="cloud.js?v=202612181431"></script><script src="admin.js?v=202612181436"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原始・古墳の相談役 ～旧石器時代からヤマト政権へ～</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf5e9; --paper:#fffdf7; --ink:#2b2622; --sub:#6d6259;
+  --red:#c8463a; --red-l:#fbe4df; --green:#2f8f5b; --green-l:#e1f3e8;
+  --gold:#e3a72f; --navy:#2d4a7a; --line:#e6dccb;
+  --c1:#d9822b; --c2:#3f8f8a; --c3:#5b6fb5; --c4:#3a7ca5; --c5:#7b8a35; --c6:#a0623a; --c7:#8a6d2f; --c8:#c2577a; --c9:#7a4fa3;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"M PLUS 1p",sans-serif; color:var(--ink); background:var(--bg);
+  background-image:radial-gradient(circle at 10% 10%, #fff3d6 0, transparent 40%),radial-gradient(circle at 90% 80%, #fde8dc 0, transparent 45%);
+  min-height:100vh; line-height:1.7; font-size:17px;
+}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;min-height:36px}
+.pill{background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;white-space:nowrap}
+.stars{color:var(--gold)}
+.progress{height:10px;background:#efe5d3;border-radius:99px;overflow:hidden;margin-bottom:16px}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--gold),var(--red));width:0;transition:width .4s}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:0 6px 0 #eadfcb;animation:pop .35s ease}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;font-weight:800}
+h2{font-size:24px;margin:4px 0 8px;font-weight:800}
+h3{font-size:19px;margin:18px 0 8px;font-weight:800}
+.center{text-align:center}
+.big-emoji{font-size:64px;line-height:1.1}
+.lead{color:var(--sub);font-weight:500}
+.btn{display:block;width:100%;border:none;border-radius:16px;padding:15px 18px;font-family:inherit;font-size:18px;font-weight:800;cursor:pointer;margin-top:16px;transition:transform .1s, filter .1s}
+.btn:active{transform:scale(.98)}
+.btn.main{background:var(--red);color:#fff;box-shadow:0 5px 0 #943127}
+.btn.sub{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 #eadfcb}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:16px 0 4px}
+.flow span{background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px 10px;font-weight:700;font-size:14px}
+.flow b{color:var(--red);font-size:18px}
+.chap-band{border-radius:16px;color:#fff;padding:16px 18px;margin:-4px -2px 16px}
+.chap-band .no{font-weight:800;opacity:.9;font-size:15px}
+.chap-band .ttl{font-weight:800;font-size:26px;line-height:1.3}
+.chap-band .yr{font-weight:700;opacity:.95}
+.who{display:flex;align-items:center;gap:12px;margin:12px 0}
+.who .face{font-size:44px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid var(--line);border-radius:50%;flex-shrink:0}
+.who .name{font-weight:800}
+.who .role{font-size:14px;color:var(--sub)}
+.bubble{position:relative;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0 6px;font-weight:500}
+.bubble:before{content:"";position:absolute;top:-10px;left:26px;border:10px solid transparent;border-bottom-color:var(--line);border-top:0}
+.bubble:after{content:"";position:absolute;top:-7px;left:28px;border:8px solid transparent;border-bottom-color:#fff;border-top:0}
+.year{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:1px 10px;font-weight:700;font-size:14px}
+.q{font-weight:800;font-size:19px;margin:16px 0 6px;padding-left:12px;border-left:6px solid var(--red)}
+.choice{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #eadfcb;transition:transform .1s}
+.choice:hover{border-color:#d8c7a8}
+.choice:active{transform:translateY(2px);box-shadow:0 2px 0 #eadfcb}
+.choice .mk{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800}
+.choice.ok{background:var(--green-l);border-color:var(--green)}
+.choice.ok .mk{background:var(--green);color:#fff}
+.choice.ng{background:var(--red-l);border-color:var(--red)}
+.choice.ng .mk{background:var(--red);color:#fff}
+.choice[disabled]{cursor:default}
+.choice.tried{background:#eeeae3;color:#9a9087;border-style:dashed;box-shadow:none;text-decoration:line-through}
+.choice.tried .mk{background:#c9c0b4;color:#fff}
+.choice.tried .small{text-decoration:none;display:block}
+.choice.picked{background:#fff6dc;border-color:var(--gold)}
+.choice.picked .mk{background:var(--gold);color:#fff}
+.adopted{margin-top:14px;background:var(--green-l);border:2px solid var(--green);border-radius:12px;padding:8px 12px;font-weight:700}
+.bubble.why{border-color:var(--navy)}
+.ifbox{margin-top:16px;border-radius:16px;padding:14px 16px;background:#fffbea;border:2px dashed var(--gold);font-weight:500;animation:pop .3s ease}
+.ifbox .head{font-weight:800;font-size:19px;margin-bottom:6px}
+.rewind{background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;margin-bottom:12px;animation:pop .4s ease}
+.result{margin-top:16px;border-radius:16px;padding:14px 16px;animation:pop .3s ease}
+.result.good{background:var(--green-l);border:2px solid var(--green)}
+.result.bad{background:var(--red-l);border:2px solid var(--red)}
+.result .head{font-weight:800;font-size:20px;margin-bottom:4px}
+.result .note{font-weight:500;margin:2px 0 8px;color:#5a3a33}
+.exp{background:#fff;border-radius:12px;padding:10px 12px;font-weight:500}
+.key{display:inline-block;margin-top:8px;background:var(--gold);color:#3b2a05;border-radius:8px;padding:2px 10px;font-weight:800;font-size:15px}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.kw span{background:#fff;border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:700;font-size:15px}
+.scorebig{font-size:52px;font-weight:800;color:var(--red);line-height:1.2}
+.rank{display:inline-block;background:var(--navy);color:#fff;padding:6px 18px;border-radius:999px;font-weight:800;font-size:20px;margin-top:6px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{border:2px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+th{background:#f6ecda;font-weight:800}
+.miss{background:#fff;border:2px solid var(--line);border-left:6px solid var(--red);border-radius:12px;padding:10px 12px;margin-top:10px}
+.miss .ans{font-weight:800;color:var(--green)}
+.miss .t{font-size:14px;color:var(--sub);font-weight:700}
+.kyoka{background:#fff;border:2px dashed var(--c3);border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:700}
+.chap-list{display:grid;gap:8px;margin-top:14px}
+.chap-list div{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700}
+.chap-btn{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #eadfcb;text-align:left}
+.chap-btn:active{transform:translateY(2px)}
+.inbox{margin-top:12px}
+.inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink)}
+.inbox input:focus{outline:none;border-color:var(--red)}
+.hintbox{margin-top:10px;background:#fff6dc;border:2px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:700}
+.mapbox{margin:10px 0;border:3px solid var(--line);border-radius:14px;overflow:hidden;background:#cfe6f2}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox .sea{fill:#cfe6f2}.mapbox .land path{fill:#f6efdf;stroke:#b9ad95;stroke-width:1.2}.mapbox .lake{fill:#cfe6f2;stroke:#9cc3d8;stroke-width:1.2}.mapbox .pf path,.mapbox path.pf{fill:#f6efdf;stroke:#b9ad95;stroke-width:1.2}
+.mdot{cursor:pointer}.mdot .hit{fill:transparent}.mdot .dot{fill:#e3a72f;stroke:#fff;stroke-width:5}
+.mdot:hover .dot{fill:#c98a14}.mlab{font:800 26px "M PLUS 1p",sans-serif;fill:#2b2622;paint-order:stroke;stroke:#fff;stroke-width:7;display:none;pointer-events:none}
+.mdot.ok .dot{fill:#2f8f5b}.mdot.ng .dot{fill:#c8463a}.mdot.ng{cursor:default}.mdot.ok .mlab,.mdot.ng .mlab{display:block}.mdot.ok .mlab{fill:#2f8f5b}.mdot.ng .mlab{fill:#c8463a}
+.hintbtn{display:inline-block;margin:6px 0 2px;background:#fff;border:2px solid var(--gold);color:#7a5a12;border-radius:999px;padding:5px 14px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.hintopen{margin:8px 0 4px;background:#fff9e6;border:2px solid var(--gold);border-radius:14px;padding:10px 14px;font-weight:500;animation:pop .3s ease}
+.hintopen .hh{font-weight:800;color:#7a5a12}
+.hintopen dl{margin:8px 0 0;font-size:15px}
+.hintopen dt{font-weight:800;display:inline}
+.hintopen dd{display:inline;margin:0}
+.hintopen dd:after{content:"";display:block;margin-bottom:4px}
+.later{margin-top:8px;font-size:15px;font-weight:500;background:#fff;border-radius:10px;padding:6px 10px}
+.tag{display:inline-block;font-size:13px;background:var(--navy);color:#fff;border-radius:999px;padding:1px 8px;vertical-align:middle;margin-left:4px}
+.chap-list i{font-style:normal;width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.small{font-size:14px;color:var(--sub)}
+@media (max-width:480px){h1{font-size:25px}.chap-band .ttl{font-size:22px}body{font-size:16px}}
+</style>
+</head>
+<body><a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none;letter-spacing:.02em">← 寺子屋クエストにもどる</a><script>/* ===== 歴史ゲーム館：記録係（Apps Script版） ===== */
+window.HUB = (function () {
+  var GAME = "sim-genshi", TITLE = "原始・古墳の相談役 ～旧石器時代からヤマト政権へ～";
+  var sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  var seq = 0, tries = {}, queue = [], timer = null, sending = false;
+  function ls(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
+  }
+  var player = ls("hub-player") || "（未設定）";
+  function strip(s) {
+    if (s === undefined || s === null) return "";
+    var d = document.createElement("div"); d.innerHTML = String(s);
+    return (d.textContent || "").replace(/\s+/g, " ").trim().slice(0, 400);
+  }
+  function pending() { try { return JSON.parse(ls("hub-pending") || "[]") || []; } catch (e) { return []; } }
+  function savePending(list) { ls("hub-pending", JSON.stringify(list.slice(-500))); }
+  var EXEC = "https://script.google.com/macros/s/AKfycbyks_E5wRd5zxkS967ygYV9CU4fRIAf-Byg20015pfdCqbZtVbaC4eMUg7vy1ENN0HW/exec";
+  function send() {
+    timer = null;
+    if (sending) { timer = setTimeout(send, 1500); return; }
+    var batch = pending().slice(0, 80);
+    if (!batch.length) return;
+    if (!window.fetch) return;
+    sending = true;
+    fetch(EXEC, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ rows: batch }) })
+      .then(function () {
+        var ids = {}; batch.forEach(function (r) { ids[r.id] = 1; });
+        var rest = pending().filter(function (r) { return !ids[r.id]; });
+        savePending(rest); sending = false;
+        if (rest.length) timer = setTimeout(send, 500);
+      })
+      .catch(function () { sending = false; });
+  }
+  function push(row) {
+    var list = pending(); list.push(row); savePending(list);
+    if (!timer) timer = setTimeout(send, 1200);
+  }
+  function base(ev) {
+    seq++;
+    return { id: sid + "-" + seq, ts: new Date().toISOString(), sid: sid, player: player, game: GAME, title: TITLE, ev: ev };
+  }
+  function log(o) {
+    o = o || {};
+    var key = strip(o.sec) + "|" + strip(o.q) + "|" + (o.step || "");
+    tries[key] = (tries[key] || 0) + 1;
+    var r = base("回答");
+    r.sec = strip(o.sec); r.q = strip(o.q); r.step = o.step || "";
+    r.tryNo = tries[key]; r.ans = strip(o.ans);
+    r.ok = o.ok === true ? "○" : o.ok === false ? "×" : "";
+    r.correct = strip(o.correct); r.kind = o.kind || ""; r.note = strip(o.note);
+    r.mode = o.mode || "";
+    push(r);
+    try { if (window.BUDDY) BUDDY.onAnswer(r); } catch (e) {}
+  }
+  function mark(ev, o) {
+    o = o || {};
+    var r = base(ev);
+    r.sec = strip(o.sec); r.q = strip(o.q); r.ans = strip(o.ans); r.note = strip(o.note);
+    push(r);
+  }
+  window.addEventListener("pagehide", send);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") send(); });
+  setTimeout(function () { mark("開始"); send(); }, 300);
+  return { log: log, mark: mark, flush: send };
+})();
+</script><script src="buddy.js?v=202612181431"></script><script src="hubkit.js?v=202612181431"></script><script src="items.js?v=202612181431"></script><script src="cats.js?v=202612181431"></script><script src="maps.js?v=202612181431"></script><script src="simmaps/sim-genshi.js?v=e2bd5f5e"></script>
+<div class="wrap">
+  <div class="top" id="top"></div>
+  <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
+  <div id="app"></div>
+</div>
+
+<script>
+function SC(o){
+  const ch=o.c.map(a=>a.length===1?{t:a[0],ok:true}:(o.cq?{t:a[0],back:a[1],note:a[2],later:a[3]}:{t:a[0],then:a[1],note:a[2],end:a[3]}));
+  const wy=(o.w||[]).map(a=>a.length===1?{t:a[0],ok:true}:{t:a[0],back:a[1],note:a[2],later:a[3]});
+  const s={year:o.y,text:o.t,q:o.q||"どう助言する？",choices:ch,why:o.w?{q:o.wq,choices:wy}:null,exp:o.e,key:o.k};
+  if(o.who) s.who={face:o.who[0],name:o.who[1]};
+  if(o.h) s.hint1=o.h;
+  if(o.wh) s.hint2=o.wh;
+  if(o.g) s.words=o.g;
+  if(o.wn&&s.why) s.why.n=o.wn;
+  if(o.cq) s.cq=true;
+  if(o.cn) s.n1=o.cn;
+  if(o.ci) s.in1={ans:o.ci,kana:o.ck||[]};
+  if(o.wi&&s.why) s.why.input={ans:o.wi,kana:o.wk||[]};
+  if(o.cmap) s.map1=o.cmap;
+  if(o.wmap&&s.why) s.why.map=o.wmap;
+  return s;
+}
+const META={title:"原始・古墳の相談役",sub:"旧石器時代からヤマト政権へ",icon:"🦣",
+ lead:"あなたは時をかける『相談役』。<br>大型動物を追う旧石器時代の人々から、縄文・弥生のむら、そして古墳をつくる大王まで、人々のくらしを助けよう。<br><span style=\"font-size:.9em\">こまったら <b>💡ヒント</b> で、むずかしい言葉の意味も見られるよ。</span>",
+ flow:["打製石器","大型動物","縄文土器","竪穴住居","貝塚・土偶","米づくり","環濠集落","金印","卑弥呼","古墳","氏と姓","仏教伝来"],
+ ranks:[["👑","大王の名相談役"],["🎖️","豪族の長級"],["📜","むらの長"],["🌱","相談役見習い"]]};
+function SUMMARY(){return `<div class="card" style="margin-top:18px"><h2>📋 時代ごとのくらしをくらべよう</h2><div style="overflow-x:auto"><table>
+<tr><th></th><th style="min-width:90px">道具</th><th style="min-width:90px">食べ物</th><th style="min-width:90px">住まい</th><th style="min-width:90px">遺跡</th></tr>
+<tr><td><b>旧石器</b></td><td>打製石器</td><td>大型動物（ナウマンゾウなど）</td><td>移動して洞穴・小屋</td><td>岩宿遺跡（群馬県）</td></tr>
+<tr><td><b>縄文</b></td><td>磨製石器・縄文土器・弓矢・骨角器</td><td>木の実・シカ・イノシシ・魚や貝</td><td>竪穴住居で定住</td><td>三内丸山遺跡（青森県）・大森貝塚（東京都）</td></tr>
+<tr><td><b>弥生</b></td><td>弥生土器・石包丁・青銅器・鉄器</td><td>米</td><td>竪穴住居・高床倉庫</td><td>吉野ヶ里遺跡（佐賀県）・登呂遺跡（静岡県）</td></tr>
+<tr><td><b>古墳</b></td><td>須恵器・鉄の武器</td><td>米</td><td>豪族はやかた</td><td>大仙古墳（大阪府）・稲荷山古墳（埼玉県）・江田船山古墳（熊本県）</td></tr>
+</table></div></div>
+<div class="card" style="margin-top:18px"><h2>🧭 時代の流れ</h2><p style="font-weight:700;line-height:2">氷河時代、大陸と陸続き・打製石器で大型動物をとる（旧石器）<br>→ 約1万年前、暖かくなり海面が上がって島国に → 土器で煮る・竪穴住居で定住・弓矢・貝塚・土偶（縄文）<br>→ 米づくりが伝わる → 貧富の差・身分の差 → むらどうしの戦い・環濠集落 → 奴国王が金印（57年）→ 卑弥呼が魏へ使い（239年）（弥生）<br>→ ヤマト政権・大王・前方後円墳 → 渡来人 → 氏姓制度 → 百済から仏教伝来（538年）（古墳）</p></div>`;}
+/* 書き方のきまりは sim-tenka.js の先頭を見る（まちがえた直後に正解を書かない・失敗！・のちの話・ヒント） */
+const CHAPTERS=[
+ {no:"第1章",title:"大型動物を追う人々",years:"約1万年より前",color:"var(--c1)",
+  leader:{face:"🦣",name:"旧石器時代のむれの長",role:"けものを追って移動する"},
+  intro:"いまよりずっと寒い氷河時代。人々は小さなむれで、大きなけものを追ってくらしていた。道具は、石だけ…。",
+  keywords:["氷河時代・大陸と陸続き","打製石器","ナウマンゾウ・オオツノジカ","岩宿遺跡（群馬県）","移動するくらし"],
+  scenes:[
+   SC({y:"約3万年前",t:"わしらは、石を打ちかいて、するどい刃をつけた道具を使っておる。これでけものの皮をはいだり、やりの先にしたりするのじゃ。",q:"この石器を何という？",cq:true,ci:["打製石器"],ck:["だせいせっき"],
+    c:[["打製石器"],
+       ["磨製石器","長「石を『みがいて』つくる道具は、もっと先の時代の話じゃ。わしらは、石を『打ちかいて』つくっておる」","磨製石器は縄文時代から広まった。"],
+       ["青銅器","長「青銅？ 聞いたことがない。わしらの道具は、石だけじゃ」","青銅器は弥生時代に大陸から伝わった。"],
+       ["鉄器","長「鉄？ 聞いたことがない。わしらの道具は、石だけじゃ」","鉄器も弥生時代に大陸から伝わった。"]],
+    h:"石を『打（う）』ってつくる石器じゃ。",
+    wq:"長「わしらの道具は、ずっとのちに、ある若者が関東の赤土の中から見つけることになる。この遺跡はどこじゃ？ 地図の●からえらぼう」",
+    wmap:{b:"sim_g_iwajuku",p:{"岩宿":[139.29,36.42],"三内丸山":[140.70,40.81],"吉野ヶ里":[130.39,33.33],"登呂":[138.41,34.96]}},
+    w:[["岩宿"],
+       ["三内丸山","長「そこは、ずっと北の地じゃ。のちに縄文時代の大きなむらのあとが見つかる所よ」","三内丸山遺跡は青森県にある縄文時代の遺跡。"],
+       ["吉野ヶ里","長「そこは九州じゃ。のちに弥生時代の大きなむらのあとが見つかる所よ」","吉野ヶ里遺跡は佐賀県にある弥生時代の遺跡。"],
+       ["登呂","長「そこは海に近い所じゃ。のちに弥生時代の田んぼのあとが見つかる所よ」","登呂遺跡は静岡県にある弥生時代の遺跡。"]],
+    wh:"関東地方の北、今の群馬県じゃ。",
+    g:[["遺跡","昔の人がくらしたあとや、使った物が残っている所。"]],
+    e:"旧石器時代の人々は、石を打ちかいてつくった打製石器を使っていた。1946年、相沢忠洋が群馬県の岩宿で、関東ローム層（赤土）の中から打製石器を発見し、日本にも旧石器時代があったことがわかった（岩宿遺跡）。",k:"打製石器・岩宿遺跡"}),
+   SC({y:"約2万年前",t:"腹がへった。今日は何をねらって、狩りに出ようか？",
+    c:[["ナウマンゾウやオオツノジカなど大きなけものを、みんなで追いこむ"],
+       ["すばしこいウサギや小鳥を、ひとりずつねらう","打製石器のやりをかまえて、ウサギを追いかけた。…が、すばやくて、まったく当たらない！","打製石器のやりでは、すばしこい小動物をしとめるのはむずかしかった。","からっぽの腹｜一日じゅう走り回っても、獲物は1ぴきもとれなかった。むれの者たちは、腹をすかせてたおれこんだ…。"],
+       ["田に水を引いて、米を育てる","長「米？ 田？ 何のことじゃ？」…まだ、米の作り方を知る者はだれもいない。","米づくりが伝わるのは、ずっとのちの弥生時代。","まぼろしの田｜米の育て方がわからないまま、時間だけがすぎ、食べ物はつきてしまった。"]],
+    h:"わしらのやりは、動きのおそい大きなけものなら、みんなでかこめば、しとめられる。",
+    wq:"長「ところで、こんな大きなけものが、なぜ日本列島にいるのじゃろう？」",
+    w:[["寒くて海面が低く、日本列島が大陸と陸続きだったから"],
+       ["大きなけものは、海を泳いでわたってきたから","長「ゾウが海を何百キロも泳いだと？ そうではない。いまは寒くて、海が…」","氷河時代は海面が低かった。"],
+       ["人が、船に乗せて大陸から運んできたから","長「そんな大きな船は、だれも持っておらん。いまは寒くて、海が…」","氷河時代は海面が低かった。"]],
+    wh:"いまは寒い氷河時代。海の水の多くが氷になって、海面が下がっておる…。",
+    g:[["ナウマンゾウ","氷河時代に日本にいた、大きなゾウ。長野県の野尻湖などで化石が見つかっている。"],["氷河時代","地球が今よりずっと寒く、氷河が広がっていた時代。"]],
+    e:"氷河時代は海面が低く、日本列島は大陸と陸続きだった。ナウマンゾウやオオツノジカなどの大型動物が大陸からわたってきて、人々もそれを追って移り住んだ。人々は打製石器をつけたやりで、大型動物をみんなでしとめた。",k:"大型動物と陸続きの日本列島"}),
+   SC({y:"約2万年前",t:"このあたりの大きなけものは、とりつくしてしまったようじゃ。さて、これからどこに住もうか？",
+    c:[["けものを追って移動し、洞穴や、木と皮でつくった簡単な小屋でくらす"],
+       ["ここに大きな家を建てて、ずっと住み続ける","むれは、この地に住みつくことにした。だが、まわりのけものはもういない…。","旧石器時代の人々は、獲物を追って移動しながらくらした。","飢えるむれ｜何日待っても、獲物はあらわれない。たくわえる食べ物もなく、むれは飢えに苦しんだ…。"],
+       ["床を高くした倉をつくり、食べ物をたくわえる","倉をつくってはみたが…たくわえるほどの食べ物がない！","食べ物をたくわえる高床倉庫は、米づくりが始まる弥生時代のもの。","からっぽの倉｜倉はからっぽのまま。そのあいだに、けものたちは遠くへ行ってしまった。"]],
+    h:"わしらの食べ物は、けものの肉。けものがいなくなったら…？",
+    g:[["洞穴","がけや山にあいた、大きな穴。"]],
+    e:"旧石器時代の人々は、食べ物となる動物を追って移動しながらくらし、洞穴や簡単な小屋（テント）を住まいにしていた。一か所に住み続ける（定住する）のは、食べ物が豊かになる縄文時代から。",k:"移動するくらし"})
+  ]},
+ {no:"第2章",title:"縄文のむら",years:"約1万年前〜",color:"var(--c4)",
+  leader:{face:"🏺",name:"縄文のむらの長",role:"森と海のめぐみでくらす"},
+  intro:"約1万年前、地球はしだいに暖かくなった。氷がとけて海面が上がり、森や海のようすもすっかり変わっていく…。",
+  keywords:["海面上昇・島国に","木の実（ドングリ・クリ）","縄文土器","竪穴住居・定住","骨角器・貝塚","弓矢","土偶","三内丸山遺跡（青森県）"],
+  scenes:[
+   SC({y:"約1万年前",t:"地球が暖かくなり、氷がとけて、海面がどんどん上がってきた。",q:"日本列島は、どうなった？",cq:true,
+    c:[["大陸から切りはなされ、今のような島国になった"],
+       ["大陸と、もっと広くつながった","長「海面が上がったのじゃぞ。陸と陸のあいだの低い所は、どうなる？」","海面が上がると、低い土地は海になる。"],
+       ["ほとんど海にしずみ、小さな島がいくつか残った","長「そこまで海は上がっておらん。山も平野も、ちゃんと残っておる。ただ、大陸との間の低い所が…」","日本列島そのものは残った。"]],
+    h:"大陸と日本列島をつないでいたのは、海面が低いときに出ていた、低い陸地じゃ。",
+    wq:"長「暖かくなって、森のようすも変わった。どうなったと思う？」",
+    w:[["ドングリやクリなど、木の実のなる森が広がった"],
+       ["木がかれて、草原ばかりになった","長「暖かくなったのじゃぞ。木はよく育つ。とくに、秋に実をつける木が…」","暖かくなり、落葉広葉樹の森が広がった。"],
+       ["一年じゅう雪におおわれた","長「それは寒い氷河時代の話じゃ。いまは暖かいのじゃぞ」","氷河時代が終わり、暖かくなった。"]],
+    wh:"秋になると、森の地面に、たくさん実が落ちておる。",
+    g:[["海面","海の水面の高さ。"],["大陸","ユーラシア大陸。中国や朝鮮半島がある。"]],
+    e:"約1万年前に氷河時代が終わって暖かくなると、海面が上がり、日本列島は大陸から切りはなされて今のような島国になった。ドングリ・クリなど木の実のなる森が広がり、食べ物が豊かになった。この時代を縄文時代という。",k:"海面上昇と島国の日本列島"}),
+   SC({y:"縄文時代",t:"ドングリがたくさんとれた！ …でも、かじってみると、しぶくて苦い（アクが強い）なあ。どうやって食べよう？",
+    c:[["水にさらしたり、煮たりして、アクをぬく"],
+       ["がまんして、そのまま生でたくさん食べる","むりやり食べたら…苦くて、おなかをこわしてしまった！","ドングリはアクをぬかないと食べにくい。","腹いたのむら｜むらじゅうの人がおなかをこわし、せっかくの木の実を、だれも食べられなくなってしまった…。"],
+       ["苦い木の実は、食べずにすてる","せっかくの木の実をすててしまった。冬が来ると、食べ物が足りない…。","木の実は大切な食べ物だった。","冬のひもじさ｜秋にすてた木の実を思い出しながら、むらの人々はひもじい冬をすごした。"]],
+    h:"火と水を使えば、苦みがぬけて、やわらかくなるかも…。",
+    wq:"長「煮るには、水を入れて火にかけられる器がいる。粘土をこねて焼き、表面に縄を転がした模様をつけた器をつくろう。これを何とよぶ？」",
+    wi:["縄文土器"],
+    wk:["じょうもんどき"],
+    w:[["縄文土器"],
+       ["弥生土器","長「弥生？ 聞いたことのない名じゃ。縄の模様がついておる器じゃぞ」","弥生土器は、のちの弥生時代のうすくてかたい土器。"],
+       ["埴輪","長「埴輪？ 聞いたことがない。煮たきに使う器じゃぞ」","埴輪は古墳時代に、古墳に並べた焼き物。"],
+       ["須恵器","長「須恵器？ 聞いたことがない。わしらが粘土で手づくりした、縄の模様の器じゃ」","須恵器は古墳時代に渡来人が伝えた、ろくろでつくるかたい土器。"]],
+    wh:"縄の模様の土器…。この土器の名が、この時代の名前にもなっておる。",
+    g:[["アク","植物にふくまれる、しぶみや苦み。"]],
+    e:"縄文時代の人々は、土器で木の実を煮たり、水にさらしたりしてアクをぬいて食べた。表面に縄を転がした模様のある、厚手で黒っぽい土器を縄文土器という。土器で煮たきができるようになり、食べられる物がふえた。",k:"縄文土器"}),
+   SC({y:"縄文時代",t:"木の実や魚がたくさんとれるので、けものを追って移動しなくても、一か所に住み続けられるようになった（定住）。",q:"どんな住まいをつくろう？",cq:true,
+    c:[["地面を丸く掘りさげて柱を立て、草や木で屋根をかけた住まい"],
+       ["床を高くして、ねずみや湿気をふせぐ倉のような建物","長「それは、ずっとのちに米をたくわえるためにつくる倉のようじゃな。わしらが家族でくらす住まいは、地面を…」","高床倉庫は弥生時代、米をたくわえるためにつくられた。"],
+       ["上から見ると鍵穴の形をした、大きな土の山","長「それは、ずっとのちの、力のある豪族の墓じゃろう。わしらが家族でくらす住まいじゃぞ」","前方後円墳は古墳時代の豪族の墓。"],
+       ["山の洞穴","長「洞穴は、けものを追って移動していたころの住まいじゃ。むらに住みつくなら、自分たちで家を建てよう」","洞穴は旧石器時代の住まい。"]],
+    h:"地面を少し掘ると、夏はすずしく、冬はあたたかいそうじゃ。",
+    wq:"長「この住まいを何とよぶ？」",
+    wi:["竪穴住居","たて穴住居"],
+    wk:["たてあなじゅうきょ"],
+    w:[["竪穴住居"],
+       ["高床倉庫","長「それは、のちに米をたくわえる倉の名じゃ。わしらの住まいの名を言うてくれ」","高床倉庫は弥生時代。"],
+       ["寝殿造","長「寝殿造？ 聞いたことのない名じゃ。地面を掘った住まいの名じゃぞ」","寝殿造は平安時代の貴族のやしき。"],
+       ["書院造","長「書院造？ 聞いたことのない名じゃ。地面を掘った住まいの名じゃぞ」","書院造は室町時代の、たたみ・ふすまのある建物。"]],
+    wh:"地面に『たて』に掘った『穴』の住まいじゃ。",
+    g:[["定住","一か所に住みつくこと。"]],
+    e:"食べ物が豊かになった縄文時代の人々は、地面を掘りさげて柱を立て、屋根をかけた竪穴住居をつくり、むらをつくって定住するようになった。青森県の三内丸山遺跡では、大きなむらのあとが見つかっている。",k:"竪穴住居と定住"}),
+   SC({y:"縄文時代",t:"海面が上がって、入り江がたくさんできた。魚や貝がよくとれるぞ！ 魚をつるための釣り針をつくりたい。",q:"釣り針は、何でつくろう？",cq:true,
+    c:[["動物の骨や角"],
+       ["鉄","長「鉄？ 聞いたことがない。わしらのまわりにあるもので、じょうぶで、けずれるものは…」","鉄が伝わるのは弥生時代。"],
+       ["青銅","長「青銅？ 聞いたことがない。わしらのまわりにあるもので、じょうぶで、けずれるものは…」","青銅が伝わるのは弥生時代。"],
+       ["粘土","長「粘土の釣り針では、すぐに折れてしまうぞ。もっとかたくて、けずれるものは…」","土器は粘土からつくったが、釣り針には向かない。"]],
+    h:"狩りでとったシカの、食べたあとに残るものは…？",
+    wq:"長「食べた貝のからや魚の骨をすてた場所が、のちの世まで残る。これを何とよぶ？」",
+    wi:["貝塚"],
+    wk:["かいづか"],
+    w:[["貝塚"],
+       ["古墳","長「古墳？ 聞いたことがない。わしらが貝がらをすてた所の名じゃ」","古墳は古墳時代の豪族の墓。"],
+       ["環濠","長「環濠？ 聞いたことがない。わしらが貝がらをすてた所の名じゃ」","環濠は、弥生時代にむらのまわりに掘った堀。"],
+       ["棚田","長「棚田？ 聞いたことがない。わしらが貝がらをすてた所の名じゃ」","棚田は山の斜面に階段のようにつくった田。"]],
+    wh:"貝がらが、塚（小さな山）のようにつもっておる…。",
+    g:[["入り江","海が陸に入りこんだところ。"],["骨角器","動物の骨や角でつくった道具。釣り針・もりなど。"]],
+    e:"海面が上がって入り江がふえると、漁がさかんになり、動物の骨や角でつくった骨角器の釣り針やもりが使われた。人々が食べた貝のからなどをすてた所を貝塚という。1877年、アメリカ人のモースが東京都の大森貝塚を発見した。貝塚から、当時の人々の食べ物やくらしがわかる。",k:"骨角器・貝塚"}),
+   SC({y:"縄文時代",t:"大きなけものは、とりつくされて、ほろびてしまった…。これからは、シカやイノシシのような、すばしこい中小の動物をねらわなければならない。",q:"どんな道具があるとよい？",cq:true,ci:["弓矢","弓と矢"],ck:["ゆみや"],
+    c:[["弓矢"],
+       ["打製石器のやり","長「そのやりでは、走ってにげるシカには追いつけん。遠くからでもとどく道具がほしい」","大型動物にはやりが使われた。"],
+       ["石包丁","長「石包丁？ 聞いたことのない道具じゃ。遠くのけものをしとめる道具じゃぞ」","石包丁は弥生時代に、稲の穂をかりとった道具。"],
+       ["鉄砲","長「鉄砲？ 聞いたことがない。遠くのけものをしとめる道具じゃぞ」","鉄砲は1543年に伝わった。"]],
+    h:"はなれた所から、すばやく飛ばせる道具がよいのう。",
+    g:[["中小の動物","大きくない動物。シカ・イノシシ・ウサギなど。"]],
+    e:"暖かくなって大型動物がほろびると、人々はすばしこいシカやイノシシなどの中小の動物を、弓矢を使ってとるようになった。矢の先には、石でつくった矢じり（石鏃）がつけられた。",k:"弓矢"}),
+   SC({y:"縄文時代",t:"むらの人が病気になりませんように。森や海のめぐみが、たくさんありますように…。土で、女性の形をした人形をつくって祈ろう。",q:"この土の人形を何という？",cq:true,ci:["土偶"],ck:["どぐう"],
+    c:[["土偶"],
+       ["埴輪","長「埴輪？ 聞いたことのない名じゃ。わしらが祈りのためにつくる、土の人形の名じゃぞ」","埴輪は古墳時代に、古墳のまわりや上に並べた焼き物。"],
+       ["銅鐸","長「銅鐸？ 聞いたことがない。わしらがつくるのは、土の人形じゃ」","銅鐸は弥生時代の、つりがね形の青銅器。"],
+       ["仏像","長「仏像？ 聞いたことがない。わしらがつくるのは、土の人形じゃ」","仏像は古墳時代の終わりに仏教とともに伝わった。"]],
+    h:"『土』でつくった『人の形（偶）』じゃ。",
+    wq:"長「わしらのむらのように、大きなむらのあとが、のちに青森で見つかる。この遺跡はどこじゃ？ 地図の●からえらぼう」",
+    wmap:{b:"sim_g_sannai",p:{"三内丸山":[140.70,40.81],"岩宿":[139.29,36.42],"吉野ヶ里":[130.39,33.33],"登呂":[138.41,34.96]}},
+    w:[["三内丸山"],
+       ["岩宿","長「そこは関東じゃ。もっと北の地じゃぞ」","岩宿遺跡は群馬県の旧石器時代の遺跡。"],
+       ["吉野ヶ里","長「そこは九州じゃ。もっと北の地じゃぞ」","吉野ヶ里遺跡は佐賀県の弥生時代の遺跡。"],
+       ["登呂","長「そこは東海じゃ。もっと北の地じゃぞ」","登呂遺跡は静岡県の弥生時代の遺跡。"]],
+    wh:"本州の北のはし、陸奥湾に近い所じゃ。",
+    g:[["祈る","神や自然の力にお願いすること。"]],
+    e:"縄文時代の人々は、自然のめぐみや家族の安全を願って、女性をかたどった土偶をつくった。青森県の三内丸山遺跡は、約5500年前から1500年ほど続いた大きなむらのあとで、大きな建物の柱のあとや、クリの林を育てていたあとが見つかっている。",k:"土偶・三内丸山遺跡"})
+  ]},
+ {no:"第3章",title:"米づくりとクニ",years:"紀元前4世紀ごろ〜3世紀",color:"var(--c3)",
+  leader:{face:"🌾",name:"弥生のむらの長",role:"米づくりでむらをまとめる"},
+  intro:"大陸から、田に水を引いて稲を育てる米づくりが伝わった。食べ物をたくわえられるようになると、むらのようすが大きく変わっていく…。",
+  keywords:["米づくり（稲作）","石包丁・高床倉庫","弥生土器・青銅器・鉄器","貧富の差・身分の差","むらどうしの戦い・環濠集落","吉野ヶ里遺跡（佐賀県）","奴国王の金印（57年）","卑弥呼・邪馬台国（3世紀）"],
+  scenes:[
+   SC({y:"紀元前4世紀ごろ",t:"大陸から、米づくりが伝わってきた！ 実った稲の穂を、ひとつずつかりとろう。石をみがいて、穴を2つあけ、ひもを通して手にかけて使う道具がよいらしい。",q:"この道具を何という？",cq:true,ci:["石包丁"],ck:["いしぼうちょう"],
+    c:[["石包丁"],
+       ["千歯こき","長「千歯こき？ 聞いたことがない。穂を一つずつかりとる、石の道具じゃぞ」","千歯こきは江戸時代の脱穀の道具。"],
+       ["備中ぐわ","長「備中ぐわ？ 聞いたことがない。穂をかりとる、石の道具じゃぞ」","備中ぐわは江戸時代に深く耕すために使われた。"],
+       ["打製石器のやり","長「やりで稲はかれんぞ！ 穂をかりとる、石の道具じゃ」","打製石器のやりは旧石器時代の狩りの道具。"]],
+    h:"『石』でできた『包丁』のような道具じゃ。",
+    wq:"長「かりとった米を、ねずみや湿気から守ってたくわえたい。床を高くし、柱に『ねずみ返し』をつけた倉を建てよう。これを何とよぶ？」",
+    wi:["高床倉庫","高床式倉庫"],
+    wk:["たかゆかそうこ","たかゆかしきそうこ"],
+    w:[["高床倉庫"],
+       ["竪穴住居","長「竪穴住居は、地面を掘ってつくる、わしらの住まいじゃ。米をしまう倉の名じゃぞ」","竪穴住居は縄文時代から続く住まい。"],
+       ["正倉院","長「正倉院？ 聞いたことのない名じゃ。米をしまう倉の名じゃぞ」","正倉院は奈良時代の東大寺の倉。"],
+       ["蔵屋敷","長「蔵屋敷？ 聞いたことのない名じゃ。米をしまう倉の名じゃぞ」","蔵屋敷は江戸時代に大名が大阪などに置いた倉と屋敷。"]],
+    wh:"『床』が『高』い『倉庫』じゃ。",
+    g:[["稲作","稲を育てて米をつくること。"],["湿気","空気中の水分。米がくさったり、かびたりする原因になる。"]],
+    e:"紀元前4世紀ごろ、大陸から九州北部に米づくり（稲作）が伝わり、東日本へ広がった。稲の穂は石包丁でかりとり、米は高床倉庫にたくわえた。米づくりとともに、うすくてかたい弥生土器も使われた。この時代を弥生時代という。静岡県の登呂遺跡では、水田のあとが見つかっている。",k:"石包丁・高床倉庫"}),
+   SC({y:"弥生時代",t:"米はたくわえておける。だが、米がたくさんとれて、たくわえを多く持つ家と、そうでない家が出てきた…。",q:"むらは、この先どうなっていく？",cq:true,
+    c:[["貧富の差が生まれ、むらを指導する者が力を強めて、身分の差ができていく"],
+       ["みんなが同じだけ持つので、差はなくなっていく","長「たくわえられる米の量が、家によってちがうのじゃぞ。差は…」","米をたくわえられるようになって、貧富の差が生まれた。"],
+       ["米をたくわえるのをやめ、また木の実だけを食べる","長「せっかく米づくりを始めたのに、やめるはずがなかろう」","米づくりは広がっていった。"]],
+    h:"米を多く持つ者は、それを使って人を集め、指図できるようになる…。",
+    wq:"長「大陸からは、金属の道具も伝わった。銅鐸や銅剣・銅鏡など、おもに祭りに使われた金属器を何という？」",
+    wi:["青銅器"],
+    wk:["せいどうき"],
+    w:[["青銅器"],
+       ["鉄器","長「鉄器は、農具や武器など、じょうぶさが必要な道具に使われたのじゃ。祭りの道具の金属は…」","鉄器は農具・工具・武器として使われた。"],
+       ["土器","長「土器は粘土を焼いたものじゃ。金属の道具の名を言うてくれ」","弥生土器はうすくてかたい土器。"],
+       ["石器","長「石器は石の道具じゃ。金属の道具の名を言うてくれ」","石包丁などの石器も使われ続けた。"]],
+    wh:"銅に、すずをまぜた金属じゃ。さびると青っぽくなる。",
+    g:[["貧富の差","お金や物を多く持つ人と、少ない人の差。"],["身分","社会の中での上下の位置づけ。"],["銅鐸","つりがねのような形の青銅器。豊作を祈る祭りに使われたと考えられている。"]],
+    e:"米づくりが広まると、米をたくわえられる量によって貧富の差が生まれ、むらを指導する者が力を強めて身分の差ができていった。大陸からは青銅器と鉄器も伝わり、銅鐸・銅剣・銅鏡などの青銅器はおもに祭りの道具に、鉄器は農具や武器に使われた。",k:"貧富の差・身分の差・青銅器"}),
+   SC({y:"弥生時代",t:"たいへんじゃ！ 田に引く水や、よい土地、たくわえた米をめぐって、となりのむらがせめてきた！ むらとむらの戦いが始まったのじゃ。",q:"むらを守るために、どうする？",
+    c:[["むらのまわりに深い堀と柵をめぐらせ、見張りのやぐらを建てる"],
+       ["むらの門を開けはなし、だれでも入れるようにする","門を開けておいたら…夜のうちに敵がせめこみ、倉の米をうばわれてしまった！","弥生時代のむらは、まわりを堀や柵で守った。","うばわれた米｜たくわえた米をすべてうばわれ、むらの人々は冬をこす食べ物を失った…。"],
+       ["戦わず、米をすべて相手にさし出す","米をさし出したが、相手はまたすぐにやってきて、もっとよこせと言う…。","弥生時代のむらは、守りを固めて戦った。","したがうむら｜むらは相手の言いなりになり、米づくりをしても、自分たちのものにはならなくなった。"]],
+    h:"敵がかんたんに入ってこられないように、むらのまわりを…。",
+    wq:"長「このように、まわりを堀でかこんだむらを何とよぶ？」",
+    wi:["環濠集落","環壕集落"],
+    wk:["かんごうしゅうらく"],
+    w:[["環濠集落"],
+       ["城下町","長「城下町？ 聞いたことのない言葉じゃ。堀でかこんだ、わしらのむらの名じゃぞ」","城下町は戦国〜江戸時代に城のまわりにできた町。"],
+       ["門前町","長「門前町？ 聞いたことのない言葉じゃ。堀でかこんだ、わしらのむらの名じゃぞ」","門前町は寺社の門前にできた町。"],
+       ["貝塚","長「貝塚は、貝がらをすてた所じゃ。堀でかこんだ、むらの名じゃぞ」","貝塚は縄文時代のごみすて場。"]],
+    wh:"『環（わ）』のようにぐるりと『濠（ほり）』をめぐらせた『集落（むら）』じゃ。",
+    g:[["やぐら","遠くを見張るための、高い建物。"],["柵","木や竹を立て並べた囲い。"]],
+    e:"米づくりが広まると、水や土地、たくわえた米をめぐってむらとむらの戦いが始まった。むらのまわりに堀や柵をめぐらせ、物見やぐらを建てて守りを固めた。このようなむらを環濠集落という。戦いに勝ったむらは、まわりのむらを従えて、小さなクニになっていった。",k:"戦いの始まり・環濠集落"}),
+   SC({y:"弥生時代",t:"わしらのような、堀にかこまれた大きなむらのあとが、のちに九州で見つかる。日本最大級の環濠集落の遺跡じゃ。",q:"この吉野ヶ里遺跡は、どこじゃ？ 地図の●からえらぼう",cq:true,
+    c:[["吉野ヶ里"],
+       ["登呂","長「そこは静岡じゃ。水田のあとが見つかる弥生時代の遺跡じゃが、九州ではないぞ」","登呂遺跡は静岡県の弥生時代の遺跡。","1943年、工場をつくる工事中に発見された。"],
+       ["三内丸山","長「そこは青森じゃ。縄文時代の大きなむらのあとじゃな」","三内丸山遺跡は青森県の縄文時代の遺跡。"],
+       ["岩宿","長「そこは群馬じゃ。旧石器時代の石器が見つかる所じゃな」","岩宿遺跡は群馬県の旧石器時代の遺跡。"]],
+    cmap:{b:"sim_g_yoshinogari",p:{"吉野ヶ里":[130.39,33.33],"登呂":[138.41,34.96],"三内丸山":[140.70,40.81],"岩宿":[139.29,36.42]}},
+    h:"九州の北部、今の佐賀県じゃ。大陸に近い所から、米づくりが広まったのじゃ。",
+    g:[["遺跡","昔の人がくらしたあとや、使った物が残っている所。"]],
+    e:"佐賀県の吉野ヶ里遺跡は、二重の堀に囲まれた弥生時代の大規模な環濠集落のあとで、物見やぐらや高床倉庫のあとのほか、首のない人骨や矢じりのささった人骨も見つかり、戦いがあったことがわかる。",k:"吉野ヶ里遺跡"}),
+   SC({y:"57年",who:["👑","奴国の王"],t:"わしは九州北部の奴国の王。海をこえて、中国の漢（後漢）の皇帝に使いを送ったぞ。",q:"なぜ、わざわざ漢の皇帝に使いを送ったのじゃと思う？",cq:true,
+    c:[["皇帝に王と認めてもらい、まわりのクニより優位に立つため"],
+       ["漢の国をせめとるため","王「わしのクニの兵で、大国の漢をせめとれるはずがなかろう」","奴国は小さなクニだった。"],
+       ["米のつくり方を習うため","王「米づくりなら、もうさかんにしておる。わしがほしいのは、ほかのクニに負けぬ『お墨つき』じゃ」","米づくりはすでに伝わっていた。"]],
+    h:"大国の皇帝に認められた王なら、まわりのクニも一目おくじゃろう…。",
+    wq:"王「皇帝からさずかった金印は、ずっとのちの江戸時代に、ある島で見つかることになる。どこじゃ？ 地図の●からえらぼう」",
+    wmap:{b:"sim_g_kinin",p:{"志賀島":[130.30,33.67],"対馬":[129.30,34.40],"壱岐":[129.70,33.80],"種子島":[130.98,30.60]}},
+    w:[["志賀島"],
+       ["対馬","王「対馬は、朝鮮半島に近い大きな島じゃ。金印が見つかるのは、わしのクニの近く、博多湾の島じゃ」","対馬は九州と朝鮮半島の間の島。"],
+       ["壱岐","王「壱岐は、玄界灘にうかぶ島じゃ。金印が見つかるのは、もっとわしのクニの近く、博多湾の島じゃ」","壱岐も九州と朝鮮半島の間の島。"],
+       ["種子島","王「種子島は、九州のずっと南じゃ。わしのクニは九州の北じゃぞ」","種子島には、1543年にポルトガル人が鉄砲を伝える。"]],
+    wh:"今の福岡市、博多湾の入り口にある小さな島じゃ。",
+    g:[["漢","中国の国。日本に使いが来たころは後漢とよばれる。"],["金印","金でつくったはんこ。"]],
+    e:"57年、奴国の王が後漢に使いを送り、皇帝から金印をさずかったことが、中国の歴史書（『後漢書』東夷伝）に書かれている。江戸時代に福岡県の志賀島で、『漢委奴国王』ときざまれた金印が見つかった。中国の皇帝に認められることで、ほかのクニより優位に立とうとしたと考えられている。",k:"奴国王の金印（57年）"}),
+   SC({y:"3世紀",who:["🌙","卑弥呼"],t:"わたしは、30ほどのクニをまとめている女王。まじない（占い）の力で、人々を治めています。",q:"わたしの治める国の名は？",cq:true,ci:["邪馬台国"],ck:["やまたいこく"],
+    c:[["邪馬台国"],
+       ["奴国","卑弥呼「奴国は、200年ほど前に金印をもらったクニですね。わたしは、30ほどのクニをまとめた国の女王ですよ」","奴国は57年に後漢に使いを送った。"],
+       ["百済","卑弥呼「百済は、朝鮮半島の国ですね。わたしの国は倭（日本）にありますよ」","百済は朝鮮半島の南西部の国。"],
+       ["大和朝廷","卑弥呼「それは、のちに近畿の豪族たちがつくる政権の名ではないかしら」","ヤマト政権（大和朝廷）は3世紀後半から。"]],
+    h:"中国の歴史書には『やまたい』と書かれていますよ。",
+    wq:"卑弥呼「239年、わたしは中国のある国に使いを送り、『親魏倭王』の称号と、たくさんの銅鏡をさずかりました。その国は？」",
+    wi:["魏"],
+    wk:["ぎ"],
+    w:[["魏"],
+       ["漢","卑弥呼「漢は、もうほろびました。いまの中国は、三つの国に分かれているのですよ」","後漢は220年にほろび、魏・呉・蜀の三国時代になった。"],
+       ["隋","卑弥呼「隋？ 聞いたことのない国です。わたしがさずかった称号の中に、国の名が入っていますよ」","隋は589年に中国を統一し、聖徳太子が遣隋使を送った。"],
+       ["唐","卑弥呼「唐？ 聞いたことのない国です。わたしがさずかった称号の中に、国の名が入っていますよ」","唐は618年に建国した。"]],
+    wh:"さずかった称号『親○倭王』の、○に入る国じゃ。",
+    g:[["まじない","神や霊の力を借りて、物事を占ったり願ったりすること。"],["称号","身分や地位をあらわす呼び名。"]],
+    e:"中国の歴史書『魏志』倭人伝によると、3世紀の倭（日本）では、邪馬台国の女王卑弥呼が、まじないによって30ほどのクニを従えていた。卑弥呼は239年に魏に使いを送り、『親魏倭王』の称号と金印、銅鏡100枚などをさずかった。邪馬台国の場所は、九州説と近畿説がある。",k:"卑弥呼と邪馬台国"})
+  ]},
+ {no:"第4章",title:"古墳と大王",years:"3世紀後半〜6世紀",color:"var(--c6)",
+  leader:{face:"👑",name:"ヤマト政権の大王",role:"豪族をまとめる"},
+  intro:"3世紀後半、近畿地方の豪族たちがまとまり、強い力をもつ政権ができた。その王たちは、巨大な墓をつくって力を示していく…。",
+  keywords:["ヤマト政権（大和朝廷）・大王","前方後円墳・埴輪","大仙古墳（大阪府）","稲荷山古墳（埼玉県）・江田船山古墳（熊本県）・ワカタケル大王","渡来人・須恵器・漢字","氏姓制度","仏教の伝来（538年・百済から）"],
+  scenes:[
+   SC({y:"3世紀後半",t:"近畿地方の豪族たちがまとまって、ヤマト政権（大和朝廷）ができた。わしはそのかしらじゃ。",q:"このころ、わしは何とよばれていた？",cq:true,ci:["大王"],ck:["おおきみ","だいおう"],
+    c:[["大王"],
+       ["天皇","大王「その呼び名は、もっとのち、7世紀ごろから使われるようになるのじゃ。いまのわしの呼び名は…」","『天皇』という呼び名は7世紀ごろから。"],
+       ["将軍","大王「将軍は、ずっとのちに武士のかしらがよばれる名じゃろう」","征夷大将軍は平安時代から。"],
+       ["関白","大王「関白は、ずっとのちに天皇をたすける役職じゃ」","関白は平安時代に藤原氏がついた。"]],
+    h:"『大きな王』と書いて、『おおきみ』と読む。",
+    wq:"大王「わしの力を示すため、大きな墓をつくろう。上から見ると、四角と円を組み合わせた鍵穴の形をした墓じゃ。この形の古墳を何という？」",
+    wi:["前方後円墳"],
+    wk:["ぜんぽうこうえんふん"],
+    w:[["前方後円墳"],
+       ["円墳","大王「円墳は、丸いだけの古墳じゃ。四角と円を組み合わせた形の名じゃぞ」","円墳は円形の古墳で、数が最も多い。"],
+       ["方墳","大王「方墳は、四角いだけの古墳じゃ。四角と円を組み合わせた形の名じゃぞ」","方墳は四角形の古墳。"],
+       ["竪穴住居","大王「それは、むらの人々の住まいじゃ。わしの墓の形の名じゃぞ」","竪穴住居は縄文時代からの住まい。"]],
+    wh:"前が『方（四角）』、後ろが『円』の古墳じゃ。",
+    g:[["豪族","土地や人々を支配する、地方の有力な一族。"],["古墳","土を高くもり上げてつくった、王や豪族の墓。"]],
+    e:"3世紀後半、近畿地方の豪族たちがまとまってヤマト政権（大和朝廷）ができ、そのかしらは大王とよばれた。王や豪族は、土をもり上げた大きな墓（古墳）をつくって力を示した。鍵穴の形をした前方後円墳は、ヤマト政権の力が広がった地域に多くつくられた。",k:"大王・前方後円墳"}),
+   SC({y:"5世紀",t:"わしの墓を、どこよりも大きくつくらせた。長さは500メートル近くもある、日本最大の古墳じゃ。",q:"この大仙古墳（仁徳天皇陵）は、どこじゃ？ 地図の●からえらぼう",cq:true,
+    c:[["大仙古墳"],
+       ["稲荷山古墳","大王「そこは関東の古墳じゃな。わしの墓は、ヤマト政権の中心に近い、海に面した平野にある」","稲荷山古墳は埼玉県にある前方後円墳。","1978年、この古墳から出た鉄剣から、ワカタケル大王の名を記した文字が見つかる。"],
+       ["江田船山古墳","大王「そこは九州の古墳じゃな。わしの墓は、ヤマト政権の中心に近い、海に面した平野にある」","江田船山古墳は熊本県にある前方後円墳。","この古墳から出た鉄刀にも、ワカタケル大王の名がきざまれていた。"],
+       ["三内丸山","大王「そこは東北の、縄文時代のむらのあとじゃ。わしの墓は近畿にある」","三内丸山遺跡は青森県の縄文時代の大きなむらのあと。"]],
+    cmap:{b:"sim_g_daisen",p:{"大仙古墳":[135.49,34.56],"稲荷山古墳":[139.48,36.13],"江田船山古墳":[130.63,32.94],"三内丸山":[140.70,40.81]}},
+    h:"今の大阪府堺市。のちに港町として栄える町じゃ。",
+    wq:"大王「古墳のまわりや上には、人や家・馬などの形をした焼き物を並べさせた。これを何とよぶ？」",
+    wi:["埴輪"],
+    wk:["はにわ"],
+    w:[["埴輪"],
+       ["土偶","大王「土偶は、ずっと昔の縄文の人々が、祈りのためにつくった土の人形じゃ。古墳に並べる焼き物の名じゃぞ」","土偶は縄文時代。"],
+       ["銅鐸","大王「銅鐸は、弥生の祭りに使われた青銅器じゃ。古墳に並べる焼き物の名じゃぞ」","銅鐸は弥生時代。"],
+       ["須恵器","大王「須恵器は、渡来人が伝えた、かたい器じゃ。古墳に並べる、人や馬の形の焼き物の名じゃぞ」","須恵器は古墳時代の土器。"]],
+    wh:"『埴（はに）』という赤土でつくった『輪』のような焼き物…。",
+    g:[["陵","天皇や皇后の墓。"]],
+    e:"大阪府堺市の大仙古墳（仁徳天皇陵）は、全長約486mの日本最大の前方後円墳で、世界遺産（百舌鳥・古市古墳群）にもなっている。古墳のまわりや上には、円筒形や人・家・馬などの形をした埴輪が並べられた。",k:"大仙古墳・埴輪"}),
+   SC({y:"5世紀後半",t:"埼玉県の稲荷山古墳から出た鉄剣と、熊本県の江田船山古墳から出た鉄刀に、同じ大王の名がきざまれていた。",q:"この大王の名は？",cq:true,ci:["ワカタケル大王","ワカタケル"],ck:["わかたけるだいおう","わかたける"],
+    c:[["ワカタケル大王"],
+       ["卑弥呼","大王「卑弥呼は、200年ほど前の邪馬台国の女王じゃ。鉄剣にきざまれたのは、ヤマト政権の大王の名じゃぞ」","卑弥呼は3世紀。"],
+       ["聖徳太子","大王「聖徳太子？ 聞いたことのない名じゃ」","聖徳太子は6世紀の終わりから推古天皇の摂政になる。"],
+       ["中大兄皇子","大王「中大兄皇子？ 聞いたことのない名じゃ」","中大兄皇子は645年に大化の改新を始める。"]],
+    h:"カタカナで書くと6文字の名じゃ。のちに雄略天皇とよばれる。",
+    wq:"大王「関東と九州から、同じ大王の名が見つかった。このことから何がわかる？」",
+    w:[["ヤマト政権の力が、関東から九州までおよんでいた"],
+       ["関東と九州に、別々の大王がいた","大王「同じ名がきざまれておるのじゃぞ。別々の大王ではない」","同じワカタケル大王の名だった。"],
+       ["鉄剣は、外国から運ばれてきた","大王「外国の名ではなく、わしの名がきざまれておるのじゃ」","大王の名がきざまれていた。"]],
+    wh:"遠くはなれた二つの土地の豪族が、同じ大王に仕えていた…。",
+    g:[["鉄剣","鉄でつくった、両側に刃のある剣。"]],
+    e:"埼玉県の稲荷山古墳の鉄剣と熊本県の江田船山古墳の鉄刀には、『ワカタケル大王』（のちの雄略天皇とされる）の名がきざまれていた。このことから、5世紀後半には、ヤマト政権の力が関東地方から九州地方までおよんでいたことがわかる。",k:"ワカタケル大王の鉄剣・鉄刀"}),
+   SC({y:"5〜6世紀",t:"朝鮮半島や中国から、海をわたって日本に移り住む人々が多くなった。進んだ技術や学問を伝えてくれるので、大王は大切にあつかっておる。",q:"この人々を何という？",cq:true,ci:["渡来人"],ck:["とらいじん"],
+    c:[["渡来人"],
+       ["遣唐使","大王「遣唐使？ 聞いたことがない言葉じゃ。海をわたって日本に『来た』人々のことじゃぞ」","遣唐使は飛鳥〜平安時代に日本から唐へ送った使い。"],
+       ["南蛮人","大王「南蛮人？ 聞いたことがない言葉じゃ。朝鮮半島などからわたって来た人々のことじゃぞ」","南蛮人は戦国時代に来たポルトガル人・スペイン人。"],
+       ["防人","大王「防人？ 聞いたことがない言葉じゃ。朝鮮半島などからわたって来た人々のことじゃぞ」","防人は飛鳥・奈良時代に九州の守りについた兵士。"]],
+    h:"海を『渡』って『来』た『人』じゃ。",
+    wq:"大王「この人々が伝えたものは何じゃ？ 3つえらぼう」",
+    wn:3,
+    w:[["漢字や儒教"],["かたい土器（須恵器）をつくる技術"],["機織りや土木の技術"],
+       ["鉄砲","大王「鉄砲？ 聞いたことがない。それは、ずっとのちにヨーロッパの人が伝えるものではないか」","鉄砲は1543年にポルトガル人が伝えた。"],
+       ["縄文土器","大王「縄文土器は、ずっと昔からこの地でつくられてきたものじゃ」","縄文土器は縄文時代。"],
+       ["キリスト教","大王「キリスト教？ 聞いたことがない。それは、ずっとのちにザビエルが伝えるものではないか」","キリスト教は1549年に伝わった。"]],
+    wh:"文字、焼き物、布づくりや土木…。",
+    g:[["儒教","中国の孔子の教え。親や目上の人を大切にすることなどを説く。"],["機織り","糸から布を織ること。"]],
+    e:"5〜6世紀には、朝鮮半島や中国から多くの渡来人が移り住み、漢字や儒教、かたい土器（須恵器）をつくる技術、機織り・土木・金属加工などの技術を伝えた。渡来人はヤマト政権で記録や外交などの仕事にも活やくした。",k:"渡来人"}),
+   SC({y:"6世紀",t:"豪族たちを、血のつながった一族ごとの集団にまとめ、それぞれに政治の仕事を分けてまかせよう。",q:"豪族の、この一族の集団を何という？",cq:true,ci:["氏"],ck:["うじ"],
+    c:[["氏"],
+       ["姓","大王「姓は、わしが一族にあたえる、家柄や仕事をあらわす称号のことじゃ。一族の集団そのものの名は…」","姓（かばね）は臣・連など。"],
+       ["藩","大王「藩？ 聞いたことがない。豪族の一族の集団の名じゃぞ」","藩は江戸時代の大名の領地としくみ。"],
+       ["座","大王「座？ 聞いたことがない。豪族の一族の集団の名じゃぞ」","座は室町時代の商人や職人の同業者組合。"]],
+    h:"蘇我○、物部○、大伴○…。漢字1字じゃ。",
+    wq:"大王「そして、氏には家柄や仕事に応じて『臣（おみ）』『連（むらじ）』などの称号をあたえる。この称号を何とよぶ？」",
+    wi:["姓"],
+    wk:["かばね"],
+    w:[["姓"],
+       ["冠位","大王「冠位は、ずっとのちに冠の色で役人の地位を分けるしくみじゃ。家柄にあたえる称号の名じゃぞ」","冠位十二階は603年、聖徳太子が定めた。"],
+       ["名字","大王「名字？ 聞いたことがない言葉じゃ。わしがあたえる称号の名じゃぞ」","名字は、のちに武士などが名のるようになった家の名。"],
+       ["大名","大王「大名？ 聞いたことがない言葉じゃ。わしがあたえる称号の名じゃぞ」","大名は室町〜江戸時代の、広い領地をもつ武士。"]],
+    wh:"『かばね』と読む、漢字1字の称号じゃ。",
+    g:[["称号","身分や地位をあらわす呼び名。"]],
+    e:"ヤマト政権は、豪族を血のつながりをもとにした氏という集団に組織し、それぞれに政治の仕事を分担させた。大王は氏に、家柄や仕事に応じて臣・連などの姓（かばね）をあたえた。このしくみを氏姓制度という。蘇我氏（臣）や物部氏・大伴氏（連）などが有力だった。",k:"氏姓制度"}),
+   SC({y:"538年",t:"朝鮮半島のある国から、大王に、金銅の仏像やお経がおくられてきた。",q:"仏教は、どこの国から伝わった？",cq:true,ci:["百済"],ck:["くだら","ひゃくさい"],
+    c:[["百済"],
+       ["新羅","大王「新羅は、朝鮮半島の東の国で、百済とは争っておる。仏像をおくってきたのは、わしらと仲のよい、半島の西の国じゃ」","新羅は朝鮮半島の南東部の国。のちに唐と結んで百済をほろぼす。"],
+       ["高句麗","大王「高句麗は、朝鮮半島の北の国じゃ。仏像をおくってきたのは、わしらと仲のよい、半島の南西の国じゃ」","高句麗は朝鮮半島北部の国。"],
+       ["隋","大王「隋？ 聞いたことのない国じゃ。朝鮮半島の国じゃぞ」","隋は589年に中国を統一した。"]],
+    h:"朝鮮半島の南西部にあり、ヤマト政権と仲がよかった国じゃ。",
+    wq:"大王「仏教を受け入れるかどうかで、豪族が対立しておる。受け入れに賛成しておるのは、どの氏じゃ？」",
+    w:[["蘇我氏"],
+       ["物部氏","大王「物部氏は、昔からの神々を大切にして、仏教に反対しておる」","物部氏は仏教に反対し、蘇我氏と争った。","587年、物部守屋は蘇我馬子にほろぼされる。"],
+       ["大伴氏","大王「大伴氏は、このころには力がおとろえておる。仏教をおし進めているのは、渡来人と結びついた氏じゃ」","大伴氏は軍事を担当した豪族。"]],
+    wh:"渡来人と結びつき、のちに聖徳太子とともに政治を行う氏じゃ。",
+    g:[["お経","仏の教えを書いたもの。"]],
+    e:"6世紀中ごろ（538年、552年とする説もある）、百済の王から仏像や経典がおくられ、仏教が伝わった（仏教の伝来）。仏教の受け入れをめぐって、賛成する蘇我氏と反対する物部氏が争い、587年に蘇我馬子が物部守屋をほろぼした。こののち、蘇我氏と聖徳太子による飛鳥時代の政治が始まる。",k:"仏教の伝来"})
+  ]}
+];
+
+const RANKS = META.ranks.map((n,i)=>({min:[95,80,60,0][i],name:n[1],face:n[0],msg:["ほぼ完ぺき！この時代はもう得意分野と言っていいね。","かなりの実力！まちがえたところだけ復習すれば完成だ。","いい調子。まぎらわしいところをもう一度チェックしよう。","ここから伸びる！下の復習リストとまとめを見て、もう一回挑戦しよう。"][i]}));
+
+const app = document.getElementById("app");
+const topEl = document.getElementById("top");
+const pbar = document.getElementById("pbar");
+const pfill = document.getElementById("pfill");
+const TOTAL = CHAPTERS.reduce((a,c)=>a+c.scenes.length,0);
+/* 問いの数：2段目（why）のない場面は1問 */
+function NQ(s){ return s.why?2:1; }
+function chapQ(c){ return c.scenes.reduce((a,s)=>a+NQ(s),0); }
+function RQ(){ return retryList.reduce((a,r)=>a+NQ(CHAPTERS[r.ci].scenes[r.si]),0); }
+const MARKS = ["ア","イ","ウ","エ","オ","カ"];
+let state;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toTop(){window.scrollTo({top:0,behavior:"smooth"});}
+
+function renderTop(){
+  if(state.review){topEl.innerHTML=`<span class="pill">🔁 復習モード</span><span class="pill">${ri+1} / ${retryList.length}</span>`;pbar.style.display="block";pfill.style.width=(ri/retryList.length*100)+"%";return;}
+  if(state.mode==="title"){topEl.innerHTML="";pbar.style.display="none";return;}
+  const c = CHAPTERS[state.ci];
+  const label = state.mode==="final" ? "結果発表" : c.no+"　"+c.title;
+  topEl.innerHTML = `<span class="pill" style="border-color:${c?c.color:'var(--line)'}">${label}</span>`;
+  pbar.style.display="block";
+  const planned = state.plan.reduce((a,i)=>a+chapQ(CHAPTERS[i]),0);
+  pfill.style.width = (state.total/planned*100)+"%";
+}
+
+function titleScreen(){
+  state = {mode:"title", review:false, tried:[]};
+  renderTop();
+  app.innerHTML = `
+  <div class="card center">
+    <div class="big-emoji">${META.icon}</div>
+    <h1>${META.title}<br><span style="font-size:.7em">～${META.sub}～</span></h1>
+    <p class="lead">${META.lead}<br><b>史実どおり</b>の助言ができるかな？</p>
+    <div class="flow">${META.flow.map(f=>`<span>${f}</span>`).join("<b>▶</b>")}</div>
+    <button class="btn main" onclick="startGame(CHAPTERS.map((c,i)=>i))">最初から通しでプレイ（全${TOTAL}場面）</button>
+    <h3 style="text-align:left">📚 章をえらんでプレイ</h3>
+    <div class="chap-list">
+      ${CHAPTERS.map((c,i)=>`<button class="chap-btn" onclick="startGame([${i}])"><i style="background:${c.color}"></i><span>${c.no}　${c.title}</span><span class="small" style="margin-left:auto">${c.scenes.length}場面 ▶</span></button>`).join("")}
+    </div>
+    <p class="small" style="margin-top:14px">✍️マークの問題は、自分で答えを<b>打ちこむ</b>よ（ひらがなだと「漢字で書いてみよう」と教えてくれる）。まちがえたら4択で再チャレンジ。選ぶ問題でまちがえると…しばらく『もしもの歴史』が進んでから失敗！時をまきもどしてこたえなおそう。正答率に数えるのは、1回目で当てたときだけ。</p>
+  </div>`;
+}
+
+function startGame(plan){
+  state = {mode:"chap", review:false, tried:[], plan, pi:0, ci:plan[0], si:0, score:0, total:0, missed:[], answered:false, chapScore:{}};
+  chapterIntro();
+}
+
+function chapterIntro(){
+  state.mode="chap"; state.si=0; state.chapStart=state.score;
+  const c = CHAPTERS[state.ci];
+  renderTop();
+  app.innerHTML = `
+  <div class="card">
+    <div class="chap-band" style="background:${c.color}">
+      <div class="no">${c.no}</div>
+      <div class="ttl">${c.title}</div>
+      <div class="yr">${c.years}</div>
+    </div>
+    <div class="who"><div class="face">${c.leader.face}</div><div><div class="name">${c.leader.name}</div><div class="role">${c.leader.role}</div></div></div>
+    <p style="font-weight:500">${c.intro}</p>
+    <button class="btn main" onclick="scene()">はじめる（${c.scenes.length}場面）</button>
+  </div>`;
+  toTop();
+}
+
+
+
+function cur(){
+  if(state.review){const r=retryList[ri];return {c:CHAPTERS[r.ci], s:CHAPTERS[r.ci].scenes[r.si], ci:r.ci, si:r.si};}
+  return {c:CHAPTERS[state.ci], s:CHAPTERS[state.ci].scenes[state.si], ci:state.ci, si:state.si};
+}
+function whoOf(c,s){ return s.who || {face:c.leader.face, name:c.leader.name}; }
+/* 何個えらぶか・地図でえらぶか（SC の cn / wn、cmap / wmap） */
+function selN(s, step){ return step===1 ? (s.n1||1) : (s.why&&s.why.n||1); }
+function stepMap(s, step){ return step===1 ? s.map1 : (s.why&&s.why.map); }
+const MAPBB={jp:[128.0,30.6,146.2,45.7],ok:[126.8,25.8,146.8,45.8],kanto_pf:[138.2,34.55,141.0,37.25],kinki_pf:[134.0,33.4,137.0,35.85]};
+function mapBase(b){ return (window.SIMMAPS||{})[b] || (window.MAPS||{})[b]; }
+function mapXY(b,lon,lat){ const bb=(mapBase(b)&&mapBase(b).bb)||MAPBB[b], W=900, sx=W/(bb[2]-bb[0]), sy=sx/Math.cos((bb[1]+bb[3])/2*Math.PI/180); return [(lon-bb[0])*sx,(bb[3]-lat)*sy]; }
+function mapHTML(list, mp, tried, handler){
+  const B=mapBase(mp.b); if(!B) return "";
+  const dots=list.map((x,i)=>{ const p=mp.p[x.t]; if(!p) return ""; const [X,Y]=mapXY(mp.b,p[0],p[1]); const t=tried.includes(i);
+    return `<g class="mdot${t?" ng":""}" data-idx="${i}" onclick="${handler}(${i})"><circle cx="${X}" cy="${Y}" r="36" class="hit"/><circle cx="${X}" cy="${Y}" r="16" class="dot"/><text class="mlab" x="${X+(X>620?-24:24)}" y="${Y+9}" text-anchor="${X>620?"end":"start"}">${x.t}</text></g>`; }).join("");
+  return `<div class="mapbox"><svg viewBox="0 0 ${B.w} ${B.h}" xmlns="http://www.w3.org/2000/svg">${B.svg}${dots}</svg></div><div class="small" style="text-align:center">●をタップしてこたえよう</div>`;
+}
+function stepList(s, step){ return step===1 ? s.choices : s.why.choices; }
+function stepInput(s, step){ return step===1 ? s.in1 : s.why.input; }
+function SCQ(step){ const x=cur(); const s=x.s; const t=String(s.text||"").replace(/<[^>]+>/g,"").replace(/\s+/g," "); return "[場面"+(x.si+1)+"] "+(s.year||"")+"「"+t.slice(0,45)+(t.length>45?"…":"")+"」"+(step===1?s.q:s.why.q); }
+function stripName(q){ return q.replace(/^[^「]*「([\s\S]*)」$/,"$1"); }
+
+function choicesHTML(list, order, tried, handler){
+  return order.map((idx,k)=>{const t=tried.includes(idx);
+    return `<button class="choice${t?" tried":""}" data-idx="${idx}" ${t?"disabled":""} onclick="${handler}(${idx})"><span class="mk">${t?"✕":MARKS[k]}</span><span>${list[idx].t}${t?'<span class="small">（失敗した答え）</span>':""}</span></button>`}).join("");
+}
+function inputHTML(){
+  return `<div class="inbox">
+    <input id="ansIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここに答えを入力" onkeydown="if(event.key==='Enter'&&!event.isComposing){submitInput()}">
+    <button class="btn main" style="margin-top:10px" onclick="submitInput()">こたえる ✍️</button>
+    <button class="btn sub" style="margin-top:8px;font-size:15px;padding:10px" onclick="giveUp()">わからない…（選択肢を見る）</button>
+    <div id="hint"></div>
+  </div>`;
+}
+
+function sceneHTML(){
+  const {c,s} = cur();
+  const w = whoOf(c,s);
+  const sub = state.review ? `${c.no} ${c.title}` : `場面 ${state.si+1} / ${c.scenes.length}`;
+  const step = state.step;
+  const tried = step===1 ? state.tried1 : state.tried2;
+  const list = stepList(s, step), order = step===1 ? state.order1 : state.order2;
+  const useInput = stepInput(s, step) && !state.fb[step];
+  const rewound = tried.length ? `<div class="rewind">⏪ 時をまきもどした！ もう一度、こたえなおそう</div>` : "";
+  const fbNote = state.fb[step] && !tried.length ? `<div class="rewind" style="background:var(--gold);color:#3b2a05">🔁 選択肢から再チャレンジ！</div>` : "";
+  const mp = stepMap(s, step);
+  const body = useInput ? inputHTML() : (mp ? mapHTML(list, mp, tried, step===1?"pick":"pickWhy") : `<div>${choicesHTML(list, order, tried, step===1?"pick":"pickWhy")}</div>`);
+  let top;
+  if(step===1){
+    top = `<div class="q">${s.q}${selN(s,1)>1&&!useInput?` <span class="tag">${selN(s,1)}つえらぶ</span>`:""}${useInput?' <span class="tag">✍️ 書いてこたえる</span>':''}</div>`;
+  }else{
+    const okc = s.choices.find(x=>x.ok);
+    top = `<div class="adopted">${s.cq?`✅ 正解は「${okc.t}」！`:`✅ あなたのこたえ「${okc.t}」が採用された！`}</div>
+      <div class="who" style="margin-top:12px"><div class="face">${w.face}</div><div class="name">${w.name}</div></div>
+      <div class="bubble why">${stripName(s.why.q)}</div>
+      <div class="q">${useInput?'書いてこたえよう <span class="tag">✍️</span>':(selN(s,2)>1?`<b>${selN(s,2)}つ</b>えらんで、こたえよう`:(stepMap(s,2)?'地図でこたえよう':'こたえて、説明しよう'))}</div>`;
+  }
+  return `
+  <div class="card">
+    ${rewound}${fbNote}
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="year">${s.year}</span><span class="small">${sub}</span></div>
+    <div class="who"><div class="face">${w.face}</div><div class="name">${w.name}</div></div>
+    <div class="bubble">${s.text}</div>
+    ${top}${(state.qr&&state.qr[step])||""}
+    <div id="hintArea">${hintHTML(step)}</div>
+    ${body}
+    <div id="res"></div>
+  </div>`;
+}
+
+/* ヒント：場面の h（1段目）・wh（2段目）と、ことばの意味 g（その段の画面に出ている言葉だけ） */
+function plain(x){ return String(x||"").replace(/<[^>]+>/g,""); }
+function hintData(step){
+  const {s} = cur();
+  const h = step===1 ? s.hint1 : s.hint2;
+  const showC = !(stepInput(s,step)&&!state.fb[step]) && !stepMap(s,step);
+  const vis = step===1 ? plain(s.text)+plain(s.q)+(showC?s.choices.map(x=>x.t).join(""):"") : plain(s.why.q)+(showC?s.why.choices.map(x=>x.t).join(""):"");
+  const words = (s.words||[]).filter(w=>vis.indexOf(w[0])>=0);
+  return (h||words.length) ? {h, words} : null;
+}
+function hintHTML(step){
+  const d = hintData(step); if(!d) return "";
+  if(!state.hint[step]) return `<button class="hintbtn" onclick="openHint(${step})">💡 ヒント・ことばの意味</button>`;
+  return `<div class="hintopen">${d.h?`<div class="hh">💡 ${d.h}</div>`:""}${d.words.length?`<dl>${d.words.map(w=>`<dt>📖 ${w[0]}：</dt><dd>${w[1]}</dd>`).join("")}</dl>`:""}</div>`;
+}
+function openHint(step){ state.hint[step]=true; const el=document.getElementById("hintArea"); if(el) el.innerHTML=hintHTML(step); }
+function hintNote(step){ return state.hint&&state.hint[step] ? "ヒントを見た" : ""; }
+function render(){ app.innerHTML = sceneHTML(); renderTop(); toTop(); }
+
+function scene(){
+  state.mode="scene"; state.answered=false; state.step=1; state.tried1=[]; state.tried2=[];
+  state.fb={1:false,2:false}; state.tallied={1:false,2:false}; state.hint={1:false,2:false};
+  const {s,c} = cur();
+  /* 一度でもまちがえた問題に、その問題の正答率を出す（hubkit.js）。HUB.log と同じ sec・q・step */
+  state.qr={1:"",2:""};
+  try{ if(window.HUBKIT&&HUBKIT.qrate) state.qr={1:HUBKIT.qrate({sec:c.no+" "+c.title,q:SCQ(1),step:"判断"}),2:s.why?HUBKIT.qrate({sec:c.no+" "+c.title,q:SCQ(2),step:"理由"}):""}; }catch(e){}
+  state.order1 = shuffle(s.choices.map((x,i)=>i));
+  state.order2 = s.why ? shuffle(s.why.choices.map((x,i)=>i)) : [];
+  render();
+}
+function rewind(){ state.answered=false; render(); }
+
+function showRes(html){
+  const r = document.getElementById("res");
+  r.innerHTML = html;
+  setTimeout(()=>r.scrollIntoView({behavior:"smooth",block:"start"}),80);
+}
+function lockChoices(idx, cls){
+  document.querySelectorAll(".choice").forEach(b=>{ b.disabled=true; if(+b.dataset.idx===idx) b.classList.add(cls); });
+  document.querySelectorAll(".mdot").forEach(b=>{ if(+b.dataset.idx===idx) b.classList.add(cls==="ok"?"ok":"ng"); });
+}
+function tally(ok, step, wrong, note){
+  if(state.tallied[step]) return;
+  state.tallied[step]=true;
+  const {ci,si} = cur();
+  if(state.review){ if(ok) rScore++; return; }
+  state.total++;
+  if(ok) state.score++;
+  else state.missed.push({ci, si, step, wrong, note:note||""});
+}
+
+/* 書いてこたえる */
+function norm(t){
+  return (t||"").normalize("NFKC").replace(/[\s　「」『』()（）・、。,.!！?？]/g,"").replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60)).replace(/[龍澤邊邉齋鷗濱廣澁德髙﨑廐廏]/g,c=>"竜沢辺辺斎鴎浜広渋徳高崎厩厩"["龍澤邊邉齋鷗濱廣澁德髙﨑廐廏".indexOf(c)]).replace(/尊皇/g,"尊王").replace(/らいちょう/g,"らいてう").replace(/雷鳥/g,"らいてう").replace(/(\p{sc=Han})[がゖけ](?=\p{sc=Han})/gu,"$1が");
+}
+function submitInput(){
+  if(state.answered) return;
+  const el = document.getElementById("ansIn"); if(!el) return;
+  const v = el.value; const nv = norm(v);
+  if(!nv){ document.getElementById("hint").innerHTML='<div class="hintbox">答えを入力してね</div>'; return; }
+  const {s} = cur(); const step=state.step; const inp = stepInput(s, step);
+  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(step), step:step===1?"判断":"理由", ans:v, ok:inp.ans.some(a=>norm(a)===nv), correct:inp.ans[0], kind:"記述", mode:state.review?"復習":"本番", note:[(!inp.ans.some(a=>norm(a)===nv)&&inp.kana.some(k=>norm(k)===nv))?"読みは合っている（漢字で書けず）":"", hintNote(step)].filter(Boolean).join("・")});
+  if(inp.ans.some(a=>norm(a)===nv)){
+    state.answered=true; el.disabled=true;
+    tally(true, step, v);
+    if(step===1){
+      showRes(`<div class="result good"><div class="head">⭐ 正解！「${inp.ans[0]}」</div><div>…でも、まだ終わりじゃない。つぎの質問が来るぞ！</div></div>
+        <button class="btn main" onclick="toWhy()">つぎへ ▶</button>`);
+    } else finishScene(true, `⭐ 正解！「${inp.ans[0]}」`);
+    renderTop();
+    return;
+  }
+  if(inp.kana.some(k=>norm(k)===nv)){
+    document.getElementById("hint").innerHTML='<div class="hintbox">👀 読みはOK！こんどは<b>漢字</b>で書いてみよう</div>';
+    return;
+  }
+  wrongInput(v);
+}
+function giveUp(){ if(state.answered) return; const {c,s}=cur(); HUB.log({sec:c.no+" "+c.title, q:SCQ(state.step), step:state.step===1?"判断":"理由", ans:"（わからない）", ok:false, correct:(stepInput(s,state.step)||{ans:[""]}).ans[0], kind:"記述", mode:state.review?"復習":"本番", note:hintNote(state.step)}); wrongInput(""); }
+function wrongInput(v){
+  state.answered=true;
+  const {s}=cur(); const step=state.step;
+  tally(false, step, v?v:"（わからない）", "");
+  state.fb[step]=true;
+  renderTop();
+  if(!v){ state.answered=false; render(); return; }  /* わからない：すぐ選択肢を出す（2026-12-18 木野さん） */
+  showRes(`<div class="result bad"><div class="head">${v?`💦 「${v}」はちがうみたい…`:"🤔 だいじょうぶ、ここから思い出そう"}</div><div>選択肢から選んで、再チャレンジ！</div></div>
+    <button class="btn main" onclick="rewind()">🔁 選択肢から再チャレンジ</button>`);
+}
+
+/* 1段目：選ぶ */
+function pick(idx){
+  if(state.answered) return;
+  if(selN(cur().s,1)>1) return toggleSel(idx);
+  state.answered=true;
+  const {s} = cur();
+  const ch = s.choices[idx];
+  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(1), step:"判断", ans:ch.t, ok:!!ch.ok, correct:(s.choices.find(x=>x.ok)||{}).t, kind:"選択", mode:state.review?"復習":"本番", note:hintNote(1)});
+  const first = !state.tallied[1];
+  tally(!!ch.ok, 1, ch.t, ch.note);
+  if(ch.ok){
+    lockChoices(idx,"ok");
+    const head = first ? (s.cq?"⭐ 正解！":"⭐ 名助言！") : "✅ こんどは正解！<span class='small'>（正答率に数えるのは1回目で当てたときだけ）</span>";
+    if(!s.why){ renderTop(); finishScene(first, first ? (s.cq?"⭐ 正解！":"⭐ 名助言！") : "✅ こんどは正解！"); return; }
+    showRes(`<div class="result good"><div class="head">${head}</div><div>…でも、まだ終わりじゃない。つぎの質問が来るぞ！</div></div>
+      <button class="btn main" onclick="toWhy()">つぎへ ▶</button>`);
+    renderTop();
+  }else if(ch.back){
+    /* 1段目が知識の問題（SC の cq）のときは、2段目と同じく手がかりで返す */
+    lockChoices(idx,"ng"); state.tried1.push(idx); renderTop();
+    showRes(`<div class="result bad"><div class="head">🤔 ${ch.back}</div>${ch.later?`<div class="later">📜 のちの話：${ch.later}</div>`:""}</div>
+      <button class="btn main" onclick="rewind()">⏪ こたえなおす</button>`);
+  }else{
+    lockChoices(idx,"picked");
+    renderTop();
+    showRes(`<div class="ifbox"><div class="head">📜 あなたのこたえが採用された…</div><div>${ch.then}</div></div>
+      <button class="btn main" onclick="reveal(${idx})">それで…どうなった？ ▶</button>`);
+  }
+}
+function reveal(idx){
+  const {s} = cur();
+  const ch = s.choices[idx];
+  state.tried1.push(idx);
+  const end = String(ch.end||"").split("｜");
+  const head = ch.end ? `<div class="head">💥 失敗！「${end[0]}」</div><div>${end[1]||""}</div>` : `<div class="head">💥 失敗！歴史はそうは進まなかった…</div>`;
+  showRes(`<div class="result bad">${head}</div>
+      <button class="btn main" onclick="rewind()">⏪ 時をまきもどして、こたえなおす</button>`);
+}
+function toWhy(){ state.step=2; state.answered=false; state.sel=[]; render(); }
+function rewind2(){ state.sel=[]; rewind(); }
+
+/* いくつかえらぶ問題（SC の cn・wn） */
+function toggleSel(idx){
+  const n=selN(cur().s,state.step); state.sel=state.sel||[];
+  const k=state.sel.indexOf(idx);
+  if(k>=0) state.sel.splice(k,1); else { if(state.sel.length>=n) return; state.sel.push(idx); }
+  document.querySelectorAll(".choice").forEach(b=>b.classList.toggle("picked", state.sel.includes(+b.dataset.idx)));
+  const r=document.getElementById("res");
+  r.innerHTML = state.sel.length===n ? `<button class="btn main" onclick="submitSel()">この${n}つでこたえる ▶</button>` : `<div class="small" style="margin-top:10px">あと${n-state.sel.length}つえらんでね</div>`;
+}
+function submitSel(){
+  if(state.answered) return;
+  const {s} = cur(); const step=state.step; const n=selN(s,step); const sel=(state.sel||[]).slice();
+  if(sel.length!==n) return;
+  state.answered=true;
+  const list=stepList(s,step); const wrong=sel.filter(i=>!list[i].ok);
+  const ok=!wrong.length;
+  const ans=sel.map(i=>list[i].t).join("・"), correct=list.filter(x=>x.ok).map(x=>x.t).join("・");
+  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(step), step:step===1?"判断":"理由", ans:ans, ok:ok, correct:correct, kind:"選択（"+n+"つ）", mode:state.review?"復習":"本番", note:hintNote(step)});
+  const first = !state.tallied[step];
+  tally(ok, step, ans, wrong.map(i=>list[i].note).filter(Boolean).join(" "));
+  renderTop();
+  document.querySelectorAll(".choice").forEach(b=>{ b.disabled=true; const i=+b.dataset.idx; if(sel.includes(i)){ b.classList.remove("picked"); b.classList.add(list[i].ok?(ok?"ok":"picked"):"ng"); } });
+  if(ok){
+    if(step===1 && s.why){ showRes(`<div class="result good"><div class="head">${first?"⭐ 正解！":"✅ こんどは正解！"}</div><div>…でも、まだ終わりじゃない。つぎの質問が来るぞ！</div></div><button class="btn main" onclick="toWhy()">つぎへ ▶</button>`); return; }
+    finishScene(first, first ? "⭐ 見事！" : "✅ こんどは正解！"); return;
+  }
+  wrong.forEach(i=>(step===1?state.tried1:state.tried2).push(i));
+  const right=n-wrong.length;
+  showRes(`<div class="result bad">${wrong.map(i=>{const ch=list[i];return `<div class="head">🤔 「${ch.t}」…${ch.back||ch.then||""}</div>${ch.later?`<div class="later">📜 のちの話：${ch.later}</div>`:""}`}).join("")}
+    ${right?`<div style="margin-top:8px;font-weight:700">えらんだうち、${right}つは合っているぞ。</div>`:""}</div>
+    <button class="btn main" onclick="rewind2()">⏪ こたえなおす</button>`);
+}
+
+/* 2段目 */
+function pickWhy(idx){
+  if(state.answered) return;
+  if(selN(cur().s,2)>1) return toggleSel(idx);
+  state.answered=true;
+  const {s} = cur();
+  const ch = s.why.choices[idx];
+  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(2), step:"理由", ans:ch.t, ok:!!ch.ok, correct:(s.why.choices.find(x=>x.ok)||{}).t, kind:"選択", mode:state.review?"復習":"本番", note:hintNote(2)});
+  const first = !state.tallied[2];
+  tally(!!ch.ok, 2, ch.t, ch.note);
+  renderTop();
+  if(ch.ok){
+    lockChoices(idx,"ok");
+    finishScene(first, first ? "⭐ 見事！" : "✅ こんどは納得してもらえた！");
+  }else{
+    lockChoices(idx,"ng");
+    state.tried2.push(idx);
+    showRes(`<div class="result bad"><div class="head">🤔 ${ch.back}</div>${ch.later?`<div class="later">📜 のちの話：${ch.later}</div>`:""}</div>
+      <button class="btn main" onclick="rewind()">⏪ こたえなおす</button>`);
+  }
+}
+function finishScene(first, head){
+  const {c,s} = cur();
+  const isLast = state.review ? ri===retryList.length-1 : state.si===c.scenes.length-1;
+  const next = state.review ? (isLast?"retryEnd()":"ri++;scene()") : (isLast?"chapterEnd()":"nextScene()");
+  const label = state.review ? (isLast?"復習の結果へ":"次へ ▶") : (isLast?"この章のまとめへ":"次の場面へ ▶");
+  showRes(`<div class="result good"><div class="head">${head}</div><div class="exp">${s.exp}</div><span class="key">🔑 ${s.key}</span></div>
+    <button class="btn main" onclick="${next}">${label}</button>`);
+}
+
+function nextScene(){ state.si++; scene(); }
+
+function chapterEnd(){
+  state.mode="chapEnd";
+  const c = CHAPTERS[state.ci];
+  const got = state.score - state.chapStart;
+  HUB.mark("章クリア",{sec:c.no+" "+c.title, note:"1回目で正解 "+got});
+  state.chapScore[state.ci] = got;
+  renderTop();
+  const hasNext = state.pi < state.plan.length-1;
+  const nextIdx = state.ci+1;
+  app.innerHTML = `
+  <div class="card">
+    <div class="chap-band" style="background:${c.color}">
+      <div class="no">${c.no} クリア！</div>
+      <div class="ttl">${c.title}</div>
+    </div>
+    <div class="center"><div class="small" style="font-weight:800">この章の正答率</div><div style="font-size:30px;font-weight:900">${Math.round(got/chapQ(c)*100)}%</div><div class="small">1回目で正解 ${got} / ${chapQ(c)}問</div></div>
+    <h3>🔑 この章のキーワード</h3>
+    <div class="kw">${c.keywords.map(k=>`<span>${k}</span>`).join("")}</div>
+    ${hasNext
+      ? `<button class="btn main" onclick="nextChapter()">次の時代へ ▶</button><button class="btn sub" onclick="finalScreen()">ここまでの結果を見る</button>`
+      : `<button class="btn main" onclick="finalScreen()">結果を見る 🏆</button>
+         ${state.plan.length===1 && nextIdx<CHAPTERS.length ? `<button class="btn sub" onclick="startGame([${nextIdx}])">続けて${CHAPTERS[nextIdx].no}「${CHAPTERS[nextIdx].title}」へ ▶</button>`:""}`}
+  </div>`;
+  toTop();
+}
+
+function nextChapter(){ state.pi++; state.ci = state.plan[state.pi]; chapterIntro(); }
+
+function summaryTable(){ return typeof SUMMARY==="function"?SUMMARY():""; }
+
+function finalScreen(){
+  state.mode="final";
+  renderTop();
+  const pct = state.total ? Math.round(state.score/state.total*100) : 0;
+  const r = RANKS.find(x=>pct>=x.min);
+  const played = Object.keys(state.chapScore).map(Number);
+  app.innerHTML = `
+  <div class="card center">
+    <div class="big-emoji">${r.face}</div>
+    <div class="small" style="font-weight:700">あなたの相談役ランク</div>
+    <div class="rank">${r.name}</div>
+    <div class="scorebig">${state.score}<span style="font-size:24px"> / ${state.total}</span></div>
+    <p style="font-weight:700">${r.msg}</p>
+    <div class="chap-list" style="text-align:left">
+      ${played.map(i=>{const c=CHAPTERS[i];const g=state.chapScore[i];return `<div><i style="background:${c.color}"></i>${c.title}<span style="margin-left:auto;font-weight:800">${Math.round(g/chapQ(c)*100)}%</span></div>`}).join("")}
+    </div>
+  </div>
+  ${state.missed.length?`
+  <div class="card" style="margin-top:18px">
+    <h2>🔁 復習リスト（${state.missed.length}問）</h2>
+    ${state.missed.map(m=>{const c=CHAPTERS[m.ci], s=c.scenes[m.si]; const list = m.step===1?s.choices:s.why.choices; const ok=list.find(x=>x.ok); const q = m.step===1 ? s.text.replace(/<br>/g," ")+"<br>→ "+s.q : s.why.q;
+      return `<div class="miss"><div class="t">${c.no} ${c.title}・${s.year}・${m.step===1?"助言":"なぜ？"}</div><div style="font-weight:700">${q}</div><div class="small">あなたの答え：${m.wrong}</div><div class="ans">正解：${ok.t}</div>${m.note?`<div class="small" style="color:#5a3a33">${m.note}</div>`:""}</div>`}).join("")}
+  </div>`:`<div class="card center" style="margin-top:18px"><h2>🎉 パーフェクト！</h2><p>選択肢の順番は毎回変わるので、もう一度やっても力だめしになるよ。</p></div>`}
+  ${summaryTable()}
+  ${state.missed.length?`<button class="btn main" onclick="retryMissed()">まちがえた場面だけ挑戦する</button>`:""}
+  <button class="btn ${state.missed.length?"sub":"main"}" onclick="titleScreen()">タイトルにもどる</button>`;
+  toTop();
+}
+
+/* まちがえた場面だけ再挑戦 */
+let retryList = [], ri = 0, rScore = 0;
+function retryMissed(){
+  retryList = []; state.missed.forEach(m=>{ if(!retryList.some(r=>r.ci===m.ci&&r.si===m.si)) retryList.push({ci:m.ci, si:m.si}); });
+  ri = 0; rScore = 0; state.review = true;
+  scene();
+}
+function retryEnd(){
+  topEl.innerHTML = `<span class="pill">🔁 復習モード</span>`; pfill.style.width="100%";
+  app.innerHTML = `
+  <div class="card center">
+    <div class="big-emoji">${rScore===RQ()?"🎉":"💪"}</div>
+    <h2>復習 1回目で正解 ${rScore} / ${RQ()}問</h2>
+    <p style="font-weight:700">${rScore===RQ()?"苦手を全部つぶせた！":"あと少し。もう一度チャレンジしてみよう。"}</p>
+    <button class="btn main" onclick="titleScreen()">タイトルにもどる</button>
+  </div>`;
+}
+
+titleScreen();
+if(window.CATS) CATS.auto(CHAPTERS.map(c=>c.title), startGame);
+</script>
+</body>
+</html>
