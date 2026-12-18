@@ -210,7 +210,8 @@ window.ADMIN = (function () {
     ".adm-nav button{flex:1;font:900 13.5px/1.2 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;color:#fff;background:#8b1e1e;border:0;border-radius:99px;padding:8px 6px;cursor:pointer}" +
     ".adm-nav span{align-self:center;font:800 12px/1.2 sans-serif;color:#8b1e1e;white-space:nowrap}" +
     "body.adm-nav-on.hk-has-bar{padding-bottom:124px}body.adm-nav-on.hk-has-bar.it-stat-on{padding-bottom:158px}" +
-    "body.adm-nav-on .bd-float{bottom:150px}";
+    "body.adm-nav-on .bd-float{bottom:150px}" +
+    ".mdot.adm-peeked .dot,.pf.adm-peeked{fill:#8b1e1e!important}.mdot.adm-peeked .mlab,.mlab.adm-show{display:block!important;fill:#8b1e1e!important}";
   function addCss2() {
     if (document.getElementById("adm-css2")) return;
     var s = document.createElement("style"); s.id = "adm-css2"; s.textContent = css2; document.head.appendChild(s);
@@ -227,11 +228,23 @@ window.ADMIN = (function () {
       b.onclick = function (e) {
         e.preventDefault(); e.stopPropagation();
         bs.forEach(function (x) { x.classList.remove("adm-peeked"); }); b.classList.add("adm-peeked");
-        var box = document.getElementById("admPeek");
-        if (!box) { box = document.createElement("div"); box.id = "admPeek"; box.className = "adm-peek"; var t = document.getElementById(before); if (t) t.parentNode.insertBefore(box, t); else b.parentNode.appendChild(box); }
-        box.innerHTML = '<div class="h">🔑 「' + label(b).slice(0, 60) + '」をえらんでいたら…</div>' + (fb(idx, label(b)) || "（この答えの説明はありません）");
+        showPeek(label(b), fb(idx, label(b)), before);
       };
     });
+  }
+  /* 「◯◯をえらんでいたら…」の箱を before の前に出す */
+  function showPeek(name, html, before) {
+    addCss2();
+    var box = document.getElementById("admPeek");
+    if (!box) { box = document.createElement("div"); box.id = "admPeek"; box.className = "adm-peek"; var t = document.getElementById(before); if (t) t.parentNode.insertBefore(box, t); else document.getElementById("app").appendChild(box); }
+    box.innerHTML = '<div class="h">🔑 「' + String(name).slice(0, 60) + '」をえらんでいたら…</div>' + (html || "（この答えの説明はありません）");
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  /* 前に割りこむ包み（pre が true を返したら、もとの関数は呼ばない） */
+  function wrapPre(n, pre) {
+    var f = window[n]; if (typeof f !== "function" || f.__admPre) return;
+    var w = function () { try { if (pre.apply(this, arguments)) return; } catch (e) { } return f.apply(this, arguments); };
+    w.__admPre = 1; w.__adm = f.__adm; window[n] = w;
   }
   /* ボタンの文字（ふりがな・ア イ ウの印をのぞく） */
   function label(b) {
@@ -318,6 +331,24 @@ window.ADMIN = (function () {
       peekable("#app .opt", function (b) { var m = /^p(\d+)$/.exec(b.id || ""); return m ? +m[1] : null; },
         function (i, t) { return (q.why && q.why[i] ? '<div>❌ ' + q.why[i] + '</div>' : "") + (gloss(t) || (q.why && q.why[i] ? "" : "❌ ちがうよ（この言葉の説明は辞書にありません）")); }, "fb");
     });
+    /* 地図：正解したあとに、ほかの●（都道府県）をおすと、その場所の名前と説明 */
+    function mapPeek(g, name) {
+      [].slice.call(document.querySelectorAll("#app .adm-peeked")).forEach(function (x) { x.classList.remove("adm-peeked"); });
+      if (g) g.classList.add("adm-peeked");
+      showPeek(name, gloss(name) || "📍 そこは「" + name + "」", "fb");
+    }
+    wrapPre("mTap", function (id) {
+      var s = S(); if (!s || !s.mdone) return false;
+      var st = stages()[s.si], q = st.qs[s.mq[s.qk]], M = G("MAPS")[q.v]; if (q.ans.indexOf(id) >= 0) return true;
+      addCss2(); var l = document.getElementById("ml_" + id); if (l) l.classList.add("show", "adm-show");
+      mapPeek(document.getElementById("md_" + id), M.pts[id][2]); return true;
+    });
+    wrapPre("pTap", function (ev) {
+      var s = S(); if (!s || !s.mdone) return false;
+      var p = ev.target.closest && ev.target.closest(".pf"); if (!p) return true;
+      var st = stages()[s.si], q = st.qs[s.mq[s.qk]]; if (p.dataset.n === q.pref) return true;
+      mapPeek(p, p.dataset.n); return true;
+    });
     /* 書く問題の「4択で再挑戦」も同じ */
     wrap("tPick", function () {
       peekable("#app .opt", function (b) { var m = /^t(\d+)$/.exec(b.id || ""); return m ? +m[1] : null; },
@@ -368,6 +399,19 @@ window.ADMIN = (function () {
       peekable("#app .choice", function (b) { return b.dataset.idx != null ? +b.dataset.idx : null; }, fb, "res");
     }
     ["pick", "pickWhy", "submitSel"].forEach(function (n) { wrap(n, after); });
+    /* 地図の●でえらぶ問題：正解のあと、ほかの●をおすと説明（もとの pick は答えずみなので何もしない） */
+    ["pick", "pickWhy"].forEach(function (n) {
+      wrapPre(n, function (idx) {
+        var s = st(); if (!s || !s.answered) return false;
+        var g = document.querySelector('#app .mdot[data-idx="' + idx + '"]');
+        if (!g || !document.querySelector("#app .mdot.ok") || g.classList.contains("ok")) return false;
+        addCss2();
+        [].slice.call(document.querySelectorAll("#app .mdot.adm-peeked")).forEach(function (x) { x.classList.remove("adm-peeked"); });
+        g.classList.add("adm-peeked");
+        var list = window.stepList(window.cur().s, s.step || 1);
+        showPeek((list[idx] || {}).t || "", fb(idx), "res"); return true;
+      });
+    });
   }
 
   function addon() {
