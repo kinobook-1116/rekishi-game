@@ -402,7 +402,6 @@ function reveal(idx){
   const ch = s.choices[idx];
   state.tried1.push(idx);
   showRes(`<div class="result bad"><div class="head">💥 失敗！歴史はそうは進まなかった…</div>
-      ${ch.note?`<div class="note">${ch.note}</div>`:""}
       <div class="small">※さっきの話は『もしも』の世界。本当の歴史ではないよ。</div></div>
       <button class="btn main" onclick="rewind()">⏪ 時をまきもどして、こたえなおす</button>`);
 }
@@ -423,8 +422,7 @@ function pickWhy(idx){
   }else{
     lockChoices(idx,"ng");
     state.tried2.push(idx);
-    showRes(`<div class="result bad"><div class="head">🤔 ${ch.back}</div>
-      ${ch.note?`<div class="note">${ch.note}</div>`:""}</div>
+    showRes(`<div class="result bad"><div class="head">🤔 ${ch.back}</div></div>
       <button class="btn main" onclick="rewind()">⏪ こたえなおす</button>`);
   }
 }

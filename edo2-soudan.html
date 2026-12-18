@@ -213,7 +213,7 @@ const CHAPTERS = [
      },
      {
       "t": "公家向けのみやびな品をそろえる",
-      "then": "みやびな扇やお香を山ほど仕入れて、いざ開店！…ところが店の前を通るのは、大名行列と武士ばかり。公家は一人も来ない…。",
+      "then": "みやびな扇やお香を山ほど仕入れて、いざ開店！…ところが店の前を通る人は、みやびな品には目もくれない。公家は一人も来ない…。",
       "note": "天皇や公家がいるのは京都。京都は『天子さまのおひざもと』だよ。"
      },
      {
@@ -368,7 +368,7 @@ const CHAPTERS = [
      },
      {
       "t": "札差にたのんで、米にかえてもらう",
-      "then": "札差に行くと…『うちは旗本や御家人の米を売りさばく店や。両替はよそへ行っとくれ』…。",
+      "then": "札差に行くと…『うちは旗本や御家人の米を売りさばく店や。そういうことはやってまへん』…。",
       "note": "札差は、江戸で米の売りさばきをまかされた商人。"
      },
      {
@@ -765,12 +765,12 @@ const CHAPTERS = [
      },
      {
       "t": "蔵元",
-      "then": "蔵元にたのむと…『うちは大阪で米を売りさばく店や。手紙は飛脚にたのみなはれ』…。",
+      "then": "蔵元にたのむと…『うちは大阪で米を売りさばく店や。手紙はあつかってまへん』…。",
       "note": "蔵元は大阪で米を売りさばいた商人。"
      },
      {
       "t": "問屋",
-      "then": "問屋にたのむと…『うちは品物を仕入れて売る店や。手紙は飛脚にたのみなはれ』…。",
+      "then": "問屋にたのむと…『うちは品物を仕入れて売る店や。手紙はあつかってまへん』…。",
       "note": "手紙を運んだのは飛脚。"
      }
     ],
@@ -857,7 +857,7 @@ const CHAPTERS = [
      },
      {
       "t": "菱垣廻船",
-      "then": "菱垣廻船にのせた！…ところが、ほかの荷物もいっしょに積むので出航がおそい。あとから出た樽廻船に追いぬかれてしまった…。",
+      "then": "菱垣廻船にのせた！…ところが、ほかの荷物もいっしょに積むので出航がおそい。お酒が江戸に着くころには、すっかり日がたってしまった…。",
       "note": "酒を運んだのは、船足の速い樽廻船。"
      },
      {
@@ -1508,7 +1508,7 @@ const CHAPTERS = [
      },
      {
       "t": "11代家斉のころ、江戸で栄えた化政文化",
-      "then": "客に『これが化政文化です』と案内すると…『家斉公？今の将軍は綱吉公ですよ？』と首をかしげられた…。",
+      "then": "客に『これが化政文化です』と案内すると…『家斉公？今の将軍は家斉公ではありませんよ？』と首をかしげられた…。",
       "note": "化政文化は100年以上あと、江戸中心の文化。"
      },
      {
@@ -2945,7 +2945,7 @@ const CHAPTERS = [
       },
       {
        "t": "寛政正学",
-       "back": "定信「正学は朱子学のことじゃ。禁じたのは『異学』じゃろう？」",
+       "back": "定信「正学は朱子学のことじゃ。朱子学は守らせるほうで、禁じてはおらんぞ」",
        "note": "朱子学以外＝異学を禁じたので寛政異学の禁。"
       },
       {
@@ -3115,7 +3115,7 @@ const CHAPTERS = [
      },
      {
       "t": "上方",
-      "then": "京都に大きな店を出した！…まずまず売れるけれど、流行の新しい読み物や浮世絵は、みんな江戸から届く…。",
+      "then": "京都に大きな店を出した！…まずまず売れるけれど、流行の新しい読み物や浮世絵は、上方ではなかなか手に入らない…。",
       "note": "上方中心なのは元禄文化。"
      },
      {
@@ -3727,12 +3727,12 @@ const CHAPTERS = [
       },
       {
        "t": "オランダから来た、オランダ人の船長",
-       "back": "新之助「オランダ人？ドイツ人だと聞きましたが…」",
+       "back": "新之助「うーん、聞いた話とはちがうような…。船長ではなかったはずです」",
        "note": "シーボルトはドイツ人。"
       },
       {
        "t": "ロシアから来た、ロシアの使節の一人",
-       "back": "新之助「ロシア？オランダ商館の先生ですよね？」",
+       "back": "新之助「ロシア？ロシアの使節ではなかったはずですが…」",
        "note": "シーボルトはオランダ商館の医師のドイツ人。"
       }
      ]
@@ -3958,7 +3958,7 @@ const CHAPTERS = [
       },
       {
        "t": "島原・天草の百姓で、キリシタン",
-       "back": "忠邦「島原？反乱が起きたのは大阪じゃぞ」",
+       "back": "忠邦「島原？それは200年も前の一揆じゃ」",
        "note": "大塩平八郎は大阪町奉行所の元与力（幕府の元役人）。"
       },
       {
@@ -4483,7 +4483,7 @@ function pick(idx){
   if(ch.ok){
     lockChoices(idx,"ok");
     const head = first ? "⭐ 名助言！" : "✅ こんどは正解！<span class='small'>（正答率に数えるのは1回目で当てたときだけ）</span>";
-    showRes(`<div class="result good"><div class="head">${head}</div><div>…でも、まだ終わりじゃない。つぎの質問が来るぞ！</div></div>
+    showRes(`<div class="result good"><div class="head">${head}</div><div>…でも、まだ終わりじゃない。つぎの質問が来るぞ！</div>${triedNotes(1)}</div>
       <button class="btn main" onclick="toWhy()">つぎへ ▶</button>`);
     renderTop();
   }else{
@@ -4498,7 +4498,6 @@ function reveal(idx){
   const ch = s.choices[idx];
   state.tried1.push(idx);
   showRes(`<div class="result bad"><div class="head">💥 失敗！歴史はそうは進まなかった…</div>
-      ${ch.note?`<div class="note">${ch.note}</div>`:""}
       <div class="small">※さっきの話は『もしも』の世界。本当の歴史ではないよ。</div></div>
       <button class="btn main" onclick="rewind()">⏪ 時をまきもどして、こたえなおす</button>`);
 }
@@ -4519,17 +4518,22 @@ function pickWhy(idx){
   }else{
     lockChoices(idx,"ng");
     state.tried2.push(idx);
-    showRes(`<div class="result bad"><div class="head">🤔 ${ch.back}</div>
-      ${ch.note?`<div class="note">${ch.note}</div>`:""}</div>
+    showRes(`<div class="result bad"><div class="head">🤔 ${ch.back}</div></div>
       <button class="btn main" onclick="rewind()">⏪ こたえなおす</button>`);
   }
+}
+/* まちがえた答えのわけ（答えがわかる前に見せると正解がばれるので、正解したあとに出す） */
+function triedNotes(step){
+  const {s}=cur(); const list=step===1?s.choices:s.why.choices; const t=(step===1?state.tried1:state.tried2)||[];
+  const ns=t.map(i=>list[i]).filter(x=>x&&x.note).map(x=>`<li><b>${x.t}</b>…${x.note}</li>`);
+  return ns.length?`<div class="note" style="margin-top:8px">💡 さっきの答えがちがったわけ<ul style="margin:4px 0 0;padding-left:20px">${ns.join("")}</ul></div>`:"";
 }
 function finishScene(first, head){
   const {c,s} = cur();
   const isLast = state.review ? ri===retryList.length-1 : state.si===c.scenes.length-1;
   const next = state.review ? (isLast?"retryEnd()":"ri++;scene()") : (isLast?"chapterEnd()":"nextScene()");
   const label = state.review ? (isLast?"復習の結果へ":"次へ ▶") : (isLast?"この章のまとめへ":"次の場面へ ▶");
-  showRes(`<div class="result good"><div class="head">${head}</div><div class="exp">${s.exp}</div><span class="key">🔑 ${s.key}</span></div>
+  showRes(`<div class="result good"><div class="head">${head}</div>${triedNotes(2)}<div class="exp">${s.exp}</div><span class="key">🔑 ${s.key}</span></div>
     <button class="btn main" onclick="${next}">${label}</button>`);
 }
 
