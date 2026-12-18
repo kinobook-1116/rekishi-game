@@ -11,8 +11,10 @@ for f in sorted(glob.glob(os.path.join(root,'sims','sim-*.js'))):
     sid=os.path.basename(f)[:-3]
     if not os.path.exists(os.path.join(root,sid+'.html')): continue
     s=open(f,encoding='utf-8').read()
-    m=re.search(r'title:"([^"]+)",\s*sub:"([^"]+)"',s); lead=re.search(r'lead:"([^"]+)"',s).group(1)
+    m=re.search(r'title:"([^"]+)",\s*sub:"([^"]+)"',s); lead=re.sub(r'<span[\s\S]*$','',re.search(r'lead:"((?:[^"\\]|\\.)*)"',s).group(1))
     g={"id":sid,"era":"sim","engine":"soudan","file":sid+".html","t":m.group(1)+" ～"+m.group(2)+"～","d":re.sub(r'<br>','',lead).replace('あなたは時をかける『相談役』。',''),"k":"物語","at":"2026-12-06","p":P.get(sid,("",0))[0],"o":P.get(sid,("",0))[1]}
+    old_at={x['id']:x.get('at') for x in d['games']}.get(sid)
+    g['at']=old_at or __import__('datetime').date.today().isoformat()
     d['games']=[x for x in d['games'] if x['id']!=sid]+[g]
 h=h[:i+11]+json.dumps(d,ensure_ascii=False)+h[j:]
 open(os.path.join(root,'index.html'),'w',encoding='utf-8').write(h); print('registered')
