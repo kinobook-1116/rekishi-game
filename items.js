@@ -583,7 +583,7 @@ window.ITEMS = (function () {
     if (!bar || opts.preview || !player()) return null;
     addCss();
     statEl = document.createElement("div"); statEl.className = "it-stat"; statEl.setAttribute("role", "status");
-    statEl.innerHTML = '<button type="button" class="c" aria-label="アイテム（骨董屋）を開く">🪙 <b></b><small>コイン</small></button><span class="t"></span>';
+    statEl.innerHTML = '<button type="button" class="c" aria-label="お宝カード（骨董屋）を開く">🪙 <b></b><small>コイン</small></button><span class="t"></span>';
     statEl.querySelector(".c").onclick = function () {
       if (/(^|\/)(index\.html)?$/.test(location.pathname)) location.hash = "item"; else location.href = BASE + "index.html#item";
     };
