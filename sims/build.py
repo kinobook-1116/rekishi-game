@@ -12,6 +12,11 @@ SC='''function SC(o){
   if(o.g) s.words=o.g;
   if(o.wn&&s.why) s.why.n=o.wn;
   if(o.cq) s.cq=true;
+  if(o.cn) s.n1=o.cn;
+  if(o.ci) s.in1={ans:o.ci,kana:o.ck||[]};
+  if(o.wi&&s.why) s.why.input={ans:o.wi,kana:o.wk||[]};
+  if(o.cmap) s.map1=o.cmap;
+  if(o.wmap&&s.why) s.why.map=o.wmap;
   return s;
 }
 '''
