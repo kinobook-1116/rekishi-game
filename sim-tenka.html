@@ -191,13 +191,13 @@ window.HUB = (function () {
 <script>
 function SC(o){
   const ch=o.c.map(a=>a.length===1?{t:a[0],ok:true}:(o.cq?{t:a[0],back:a[1],note:a[2],later:a[3]}:{t:a[0],then:a[1],note:a[2],end:a[3]}));
-  const wy=o.w.map(a=>a.length===1?{t:a[0],ok:true}:{t:a[0],back:a[1],note:a[2],later:a[3]});
-  const s={year:o.y,text:o.t,q:o.q||"どう助言する？",choices:ch,why:{q:o.wq,choices:wy},exp:o.e,key:o.k};
+  const wy=(o.w||[]).map(a=>a.length===1?{t:a[0],ok:true}:{t:a[0],back:a[1],note:a[2],later:a[3]});
+  const s={year:o.y,text:o.t,q:o.q||"どう助言する？",choices:ch,why:o.w?{q:o.wq,choices:wy}:null,exp:o.e,key:o.k};
   if(o.who) s.who={face:o.who[0],name:o.who[1]};
   if(o.h) s.hint1=o.h;
   if(o.wh) s.hint2=o.wh;
   if(o.g) s.words=o.g;
-  if(o.wn) s.why.n=o.wn;
+  if(o.wn&&s.why) s.why.n=o.wn;
   if(o.cq) s.cq=true;
   return s;
 }
@@ -348,18 +348,13 @@ const CHAPTERS=[
     wh:"南蛮船は、鉄砲の火薬や中国の生糸をはこんでくる。そのもうけは大きいのう。",
     g:[["キリシタン","キリスト教の信者。"],["宣教師","宗教を広めるために外国から来た人。"],["布教","宗教を人々に広めること。"],["追放","その土地から追い出すこと。"],["南蛮人","ポルトガル人やスペイン人のこと。"],["生糸","かいこのまゆからとった糸。絹織物の原料。"]],
     e:"1587年、秀吉は宣教師を国外に追放し、キリスト教の布教を禁止した。しかし南蛮貿易は続けたので、禁止の効果はあまりなかった。",k:"キリスト教の禁止（1587年）"}),
-   SC({y:"1590年",t:"西日本の大名は、ほぼ従えた。だが関東の北条氏だけは、わしに従おうとせぬ。どうする？",
-    c:[["全国の大名に命じて大軍を集め、北条氏の城を囲む"],
-       ["北条氏に関東をまかせ、そのままにしておく","北条氏は関東で力をたくわえた。東北の大名たちも北条になびき、天下はふたたび東と西に分かれてしまった…。","史実の秀吉は北条氏をそのままにしなかった。","東西に分かれた日本｜関東の北条と、西の豊臣。日本は東と西に分かれたまま、戦いがいつまでも続いた。"],
-       ["自分の家来だけで、こっそりせめる","秀吉の家来だけでせめたが、北条氏の城は守りがかたく、なかなか落ちない。そのあいだに、ほかの大名たちがまた勝手に動き出した…。","史実の秀吉は、全国の大名を動かした。","小田原、落ちず｜城は落ちず、秀吉は兵を引きあげた。『秀吉、北条に敗れる』のうわさが広まり、大名たちはつぎつぎにそむいていった。"]],
-    h:"わしは関白・太政大臣になった。朝廷の名のもとに、全国の大名に命令できる立場じゃ。",
-    wq:"秀吉「北条氏の城はどこじゃ？ どこへ出陣しようか？」",
-    w:[["小田原"],
+   SC({y:"1590年",t:"西日本の大名は、ほぼ従えた。だが関東の北条氏だけは、わしに従おうとせぬ。全国の大名に命じて、大軍で北条氏の城を囲むぞ！",q:"北条氏の本拠地の城はどこじゃ？ どこへ出陣しようか？",cq:true,
+    c:[["小田原"],
        ["安土","秀吉「近江国（今の滋賀県）の安土じゃと？ そこは信長さまの城のあったところ。北条氏は関東におるのじゃぞ！？」","安土は信長が城を築いた場所（滋賀県）。"],
        ["鎌倉","秀吉「相模国の鎌倉か？ 源頼朝公が幕府を開いた古い武家の都じゃな。だが北条氏の本拠地は、そこから西の、箱根の山のふもとじゃ」","鎌倉は、鎌倉幕府のあった地。北条氏（後北条氏）は鎌倉の執権の北条氏とは別の家。"],
        ["江戸","秀吉「武蔵国の江戸か？ たしかに関東じゃが、いまはまだ小さな城下じゃ。北条氏の本拠地は、箱根の山のふもとと聞くぞ！？」","江戸は、このあと徳川家康の本拠地になった。","1590年、北条氏がほろんだあと、徳川家康が関東に移されて江戸城に入る。1603年、ここに江戸幕府を開く。"]],
-    wh:"北条氏の本拠地の城は、相模国（今の神奈川県）の、箱根の山のふもとにあるそうな。",
-    g:[["北条氏","関東を支配していた戦国大名。鎌倉時代の執権の北条氏とは別の家。"],["関白","天皇をたすけて政治を行う、朝廷の最高の役職の一つ。"],["太政大臣","朝廷の最高の役職。"]],
+    h:"北条氏の本拠地の城は、相模国（今の神奈川県）の、箱根の山のふもとにあるそうな。",
+    g:[["北条氏","関東を支配していた戦国大名。鎌倉時代の執権の北条氏とは別の家。"],["本拠地","活動の中心となる大事な場所。"]],
     e:"1590年、秀吉は関東の北条氏の小田原城（神奈川県）をせめ落とし、全国統一をなしとげた。こののち、明を征服しようとして2度朝鮮に大軍を送ったが（朝鮮侵略）、1598年に病死した。",k:"全国統一（1590年）"}),
    SC({y:"1591年",t:"天下は統一した。わしは、海の向こうの大国まで従えたいと考えておる。大軍を送るには、まず何をしようか？",
     c:[["大陸への通り道にあたる朝鮮に、『道案内をせよ』と命じる"],
@@ -468,6 +463,10 @@ const topEl = document.getElementById("top");
 const pbar = document.getElementById("pbar");
 const pfill = document.getElementById("pfill");
 const TOTAL = CHAPTERS.reduce((a,c)=>a+c.scenes.length,0);
+/* 問いの数：2段目（why）のない場面は1問 */
+function NQ(s){ return s.why?2:1; }
+function chapQ(c){ return c.scenes.reduce((a,s)=>a+NQ(s),0); }
+function RQ(){ return retryList.reduce((a,r)=>a+NQ(CHAPTERS[r.ci].scenes[r.si]),0); }
 const MARKS = ["ア","イ","ウ","エ","オ","カ"];
 let state;
 
@@ -481,7 +480,7 @@ function renderTop(){
   const label = state.mode==="final" ? "結果発表" : c.no+"　"+c.title;
   topEl.innerHTML = `<span class="pill" style="border-color:${c?c.color:'var(--line)'}">${label}</span>`;
   pbar.style.display="block";
-  const planned = state.plan.reduce((a,i)=>a+CHAPTERS[i].scenes.length*2,0);
+  const planned = state.plan.reduce((a,i)=>a+chapQ(CHAPTERS[i]),0);
   pfill.style.width = (state.total/planned*100)+"%";
 }
 
@@ -609,9 +608,9 @@ function scene(){
   const {s,c} = cur();
   /* 一度でもまちがえた問題に、その問題の正答率を出す（hubkit.js）。HUB.log と同じ sec・q・step */
   state.qr={1:"",2:""};
-  try{ if(window.HUBKIT&&HUBKIT.qrate) state.qr={1:HUBKIT.qrate({sec:c.no+" "+c.title,q:SCQ(1),step:"判断"}),2:HUBKIT.qrate({sec:c.no+" "+c.title,q:SCQ(2),step:"理由"})}; }catch(e){}
+  try{ if(window.HUBKIT&&HUBKIT.qrate) state.qr={1:HUBKIT.qrate({sec:c.no+" "+c.title,q:SCQ(1),step:"判断"}),2:s.why?HUBKIT.qrate({sec:c.no+" "+c.title,q:SCQ(2),step:"理由"}):""}; }catch(e){}
   state.order1 = shuffle(s.choices.map((x,i)=>i));
-  state.order2 = shuffle(s.why.choices.map((x,i)=>i));
+  state.order2 = s.why ? shuffle(s.why.choices.map((x,i)=>i)) : [];
   render();
 }
 function rewind(){ state.answered=false; render(); }
@@ -683,6 +682,7 @@ function pick(idx){
   if(ch.ok){
     lockChoices(idx,"ok");
     const head = first ? (s.cq?"⭐ 正解！":"⭐ 名助言！") : "✅ こんどは正解！<span class='small'>（正答率に数えるのは1回目で当てたときだけ）</span>";
+    if(!s.why){ renderTop(); finishScene(first, first ? (s.cq?"⭐ 正解！":"⭐ 名助言！") : "✅ こんどは正解！"); return; }
     showRes(`<div class="result good"><div class="head">${head}</div><div>…でも、まだ終わりじゃない。つぎの質問が来るぞ！</div></div>
       <button class="btn main" onclick="toWhy()">つぎへ ▶</button>`);
     renderTop();
@@ -787,7 +787,7 @@ function chapterEnd(){
       <div class="no">${c.no} クリア！</div>
       <div class="ttl">${c.title}</div>
     </div>
-    <div class="center"><div class="small" style="font-weight:800">この章の正答率</div><div style="font-size:30px;font-weight:900">${Math.round(got/(c.scenes.length*2)*100)}%</div><div class="small">1回目で正解 ${got} / ${c.scenes.length*2}問</div></div>
+    <div class="center"><div class="small" style="font-weight:800">この章の正答率</div><div style="font-size:30px;font-weight:900">${Math.round(got/chapQ(c)*100)}%</div><div class="small">1回目で正解 ${got} / ${chapQ(c)}問</div></div>
     <h3>🔑 この章のキーワード</h3>
     <div class="kw">${c.keywords.map(k=>`<span>${k}</span>`).join("")}</div>
     ${hasNext
@@ -816,7 +816,7 @@ function finalScreen(){
     <div class="scorebig">${state.score}<span style="font-size:24px"> / ${state.total}</span></div>
     <p style="font-weight:700">${r.msg}</p>
     <div class="chap-list" style="text-align:left">
-      ${played.map(i=>{const c=CHAPTERS[i];const g=state.chapScore[i];return `<div><i style="background:${c.color}"></i>${c.title}<span style="margin-left:auto;font-weight:800">${Math.round(g/(c.scenes.length*2)*100)}%</span></div>`}).join("")}
+      ${played.map(i=>{const c=CHAPTERS[i];const g=state.chapScore[i];return `<div><i style="background:${c.color}"></i>${c.title}<span style="margin-left:auto;font-weight:800">${Math.round(g/chapQ(c)*100)}%</span></div>`}).join("")}
     </div>
   </div>
   ${state.missed.length?`
@@ -842,9 +842,9 @@ function retryEnd(){
   topEl.innerHTML = `<span class="pill">🔁 復習モード</span>`; pfill.style.width="100%";
   app.innerHTML = `
   <div class="card center">
-    <div class="big-emoji">${rScore===retryList.length*2?"🎉":"💪"}</div>
-    <h2>復習 1回目で正解 ${rScore} / ${retryList.length*2}問</h2>
-    <p style="font-weight:700">${rScore===retryList.length*2?"苦手を全部つぶせた！":"あと少し。もう一度チャレンジしてみよう。"}</p>
+    <div class="big-emoji">${rScore===RQ()?"🎉":"💪"}</div>
+    <h2>復習 1回目で正解 ${rScore} / ${RQ()}問</h2>
+    <p style="font-weight:700">${rScore===RQ()?"苦手を全部つぶせた！":"あと少し。もう一度チャレンジしてみよう。"}</p>
     <button class="btn main" onclick="titleScreen()">タイトルにもどる</button>
   </div>`;
 }

@@ -4,13 +4,13 @@ here=os.path.dirname(os.path.abspath(__file__)); root=os.path.dirname(here)
 tpl=open(os.path.join(here,'template.html'),encoding='utf-8').read()
 SC='''function SC(o){
   const ch=o.c.map(a=>a.length===1?{t:a[0],ok:true}:(o.cq?{t:a[0],back:a[1],note:a[2],later:a[3]}:{t:a[0],then:a[1],note:a[2],end:a[3]}));
-  const wy=o.w.map(a=>a.length===1?{t:a[0],ok:true}:{t:a[0],back:a[1],note:a[2],later:a[3]});
-  const s={year:o.y,text:o.t,q:o.q||"どう助言する？",choices:ch,why:{q:o.wq,choices:wy},exp:o.e,key:o.k};
+  const wy=(o.w||[]).map(a=>a.length===1?{t:a[0],ok:true}:{t:a[0],back:a[1],note:a[2],later:a[3]});
+  const s={year:o.y,text:o.t,q:o.q||"どう助言する？",choices:ch,why:o.w?{q:o.wq,choices:wy}:null,exp:o.e,key:o.k};
   if(o.who) s.who={face:o.who[0],name:o.who[1]};
   if(o.h) s.hint1=o.h;
   if(o.wh) s.hint2=o.wh;
   if(o.g) s.words=o.g;
-  if(o.wn) s.why.n=o.wn;
+  if(o.wn&&s.why) s.why.n=o.wn;
   if(o.cq) s.cq=true;
   return s;
 }
