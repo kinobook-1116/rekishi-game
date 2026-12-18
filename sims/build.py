@@ -10,6 +10,7 @@ SC='''function SC(o){
   if(o.h) s.hint1=o.h;
   if(o.wh) s.hint2=o.wh;
   if(o.g) s.words=o.g;
+  if(o.wn) s.why.n=o.wn;
   return s;
 }
 '''
