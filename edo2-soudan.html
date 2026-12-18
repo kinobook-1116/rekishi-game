@@ -101,6 +101,14 @@ th{background:#f6ecda;font-weight:800}
 .inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink)}
 .inbox input:focus{outline:none;border-color:var(--red)}
 .hintbox{margin-top:10px;background:#fff6dc;border:2px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:700}
+.hintbtn{display:inline-block;margin:6px 0 2px;background:#fff;border:2px solid var(--gold);color:#7a5a12;border-radius:999px;padding:5px 14px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.hintopen{margin:8px 0 4px;background:#fff9e6;border:2px solid var(--gold);border-radius:14px;padding:10px 14px;font-weight:500;animation:pop .3s ease}
+.hintopen .hh{font-weight:800;color:#7a5a12}
+.hintopen dl{margin:8px 0 0;font-size:15px}
+.hintopen dt{font-weight:800;display:inline}
+.hintopen dd{display:inline;margin:0}
+.hintopen dd:after{content:"";display:block;margin-bottom:4px}
+.later{margin-top:8px;font-size:15px;font-weight:500;background:#fff;border-radius:10px;padding:6px 10px}
 .tag{display:inline-block;font-size:13px;background:var(--navy);color:#fff;border-radius:999px;padding:1px 8px;vertical-align:middle;margin-left:4px}
 .chap-list i{font-style:normal;width:12px;height:12px;border-radius:50%;flex-shrink:0}
 .small{font-size:14px;color:var(--sub)}
@@ -4396,16 +4404,33 @@ function sceneHTML(){
     <div class="who"><div class="face">${w.face}</div><div class="name">${w.name}</div></div>
     <div class="bubble">${s.text}</div>
     ${top}${(state.qr&&state.qr[step])||""}
+    <div id="hintArea">${hintHTML(step)}</div>
     ${body}
     <div id="res"></div>
   </div>`;
 }
 
+/* ヒント：場面の hint1・hint2 と、ことばの意味 words（その段の画面に出ている言葉だけ） */
+function plain(x){ return String(x||"").replace(/<[^>]+>/g,""); }
+function hintData(step){
+  const {s} = cur();
+  const h = step===1 ? s.hint1 : s.hint2;
+  const vis = step===1 ? plain(s.text)+plain(s.q)+s.choices.map(x=>x.t).join("") : plain(s.why.q)+s.why.choices.map(x=>x.t).join("");
+  const words = (s.words||[]).filter(w=>vis.indexOf(w[0])>=0);
+  return (h||words.length) ? {h, words} : null;
+}
+function hintHTML(step){
+  const d = hintData(step); if(!d) return "";
+  if(!state.hint[step]) return `<button class="hintbtn" onclick="openHint(${step})">💡 ヒント・ことばの意味</button>`;
+  return `<div class="hintopen">${d.h?`<div class="hh">💡 ${d.h}</div>`:""}${d.words.length?`<dl>${d.words.map(w=>`<dt>📖 ${w[0]}：</dt><dd>${w[1]}</dd>`).join("")}</dl>`:""}</div>`;
+}
+function openHint(step){ state.hint[step]=true; const el=document.getElementById("hintArea"); if(el) el.innerHTML=hintHTML(step); }
+function hintNote(step){ return state.hint&&state.hint[step] ? "ヒントを見た" : ""; }
 function render(){ app.innerHTML = sceneHTML(); renderTop(); toTop(); }
 
 function scene(){
   state.mode="scene"; state.answered=false; state.step=1; state.tried1=[]; state.tried2=[];
-  state.fb={1:false,2:false}; state.tallied={1:false,2:false};
+  state.fb={1:false,2:false}; state.tallied={1:false,2:false}; state.hint={1:false,2:false};
   const {s,c} = cur();
   /* 一度でもまちがえた問題に、その問題の正答率を出す（hubkit.js）。HUB.log と同じ sec・q・step */
   state.qr={1:"",2:""};
@@ -4477,7 +4502,7 @@ function pick(idx){
   if(state.answered) return; state.answered=true;
   const {s} = cur();
   const ch = s.choices[idx];
-  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(1), step:"判断", ans:ch.t, ok:!!ch.ok, correct:(s.choices.find(x=>x.ok)||{}).t, kind:"選択", mode:state.review?"復習":"本番"});
+  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(1), step:"判断", ans:ch.t, ok:!!ch.ok, correct:(s.choices.find(x=>x.ok)||{}).t, kind:"選択", mode:state.review?"復習":"本番", note:hintNote(state.step)});
   const first = !state.tallied[1];
   tally(!!ch.ok, 1, ch.t, ch.note);
   if(ch.ok){
@@ -4497,8 +4522,9 @@ function reveal(idx){
   const {s} = cur();
   const ch = s.choices[idx];
   state.tried1.push(idx);
-  showRes(`<div class="result bad"><div class="head">💥 失敗！歴史はそうは進まなかった…</div>
-      <div class="small">※さっきの話は『もしも』の世界。本当の歴史ではないよ。</div></div>
+  const end = String(ch.end||"").split("｜");
+  const head = ch.end ? `<div class="head">💀 バッドエンド「${end[0]}」</div><div>${end[1]||""}</div>` : `<div class="head">💥 失敗！歴史はそうは進まなかった…</div>`;
+  showRes(`<div class="result bad">${head}</div>
       <button class="btn main" onclick="rewind()">⏪ 時をまきもどして、こたえなおす</button>`);
 }
 function toWhy(){ state.step=2; state.answered=false; render(); }
@@ -4508,7 +4534,7 @@ function pickWhy(idx){
   if(state.answered) return; state.answered=true;
   const {s} = cur();
   const ch = s.why.choices[idx];
-  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(2), step:"理由", ans:ch.t, ok:!!ch.ok, correct:(s.why.choices.find(x=>x.ok)||{}).t, kind:"選択", mode:state.review?"復習":"本番"});
+  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(2), step:"理由", ans:ch.t, ok:!!ch.ok, correct:(s.why.choices.find(x=>x.ok)||{}).t, kind:"選択", mode:state.review?"復習":"本番", note:hintNote(state.step)});
   const first = !state.tallied[2];
   tally(!!ch.ok, 2, ch.t, ch.note);
   renderTop();
@@ -4518,7 +4544,7 @@ function pickWhy(idx){
   }else{
     lockChoices(idx,"ng");
     state.tried2.push(idx);
-    showRes(`<div class="result bad"><div class="head">🤔 ${ch.back}</div></div>
+    showRes(`<div class="result bad"><div class="head">🤔 ${ch.back}</div>${ch.later?`<div class="later">📜 のちの話：${ch.later}</div>`:""}</div>
       <button class="btn main" onclick="rewind()">⏪ こたえなおす</button>`);
   }
 }
