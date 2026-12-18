@@ -190,7 +190,7 @@ window.HUB = (function () {
 
 <script>
 function SC(o){
-  const ch=o.c.map(a=>a.length===1?{t:a[0],ok:true}:{t:a[0],then:a[1],note:a[2],end:a[3]});
+  const ch=o.c.map(a=>a.length===1?{t:a[0],ok:true}:(o.cq?{t:a[0],back:a[1],note:a[2],later:a[3]}:{t:a[0],then:a[1],note:a[2],end:a[3]}));
   const wy=o.w.map(a=>a.length===1?{t:a[0],ok:true}:{t:a[0],back:a[1],note:a[2],later:a[3]});
   const s={year:o.y,text:o.t,q:o.q||"どう助言する？",choices:ch,why:{q:o.wq,choices:wy},exp:o.e,key:o.k};
   if(o.who) s.who={face:o.who[0],name:o.who[1]};
@@ -198,6 +198,7 @@ function SC(o){
   if(o.wh) s.hint2=o.wh;
   if(o.g) s.words=o.g;
   if(o.wn) s.why.n=o.wn;
+  if(o.cq) s.cq=true;
   return s;
 }
 const META={title:"天下統一の相談役",sub:"織田信長から徳川家康へ",icon:"🏯",
@@ -296,12 +297,13 @@ const CHAPTERS=[
   intro:"信長の死を知った秀吉は、すぐに動き出す。身分の低い武士の子が、天下人へ。",
   keywords:["山崎の戦い（1582年）","大阪城","関白・太政大臣","太閤検地","キリスト教の禁止（1587年）","刀狩（1588年）","全国統一（1590年）","朝鮮侵略"],
   scenes:[
-   SC({y:"1582年",t:"信長さまが京都の本能寺でたおされた！ 家臣のうらぎりじゃ。わしはいま中国地方（今の岡山県）で毛利氏と戦っておる。どうする？",
-    c:[["すぐに京都へ引き返して、信長さまのかたきを討つ"],
-       ["うらぎった者の家来になる","秀吉はうらぎった者に従った。信長さまをたおした者が天下をにぎり、秀吉はその家来の一人として生きることに…。","秀吉は、主君をたおした者には従わなかった。","うらぎり者の天下｜信長をたおした者が天下をとった。秀吉は一家来のまま。『天下人・豊臣秀吉』の名は、だれも知らない。"],
-       ["何もせずに様子を見る","秀吉が様子を見ているあいだに、ほかの家臣たちがうらぎり者を討った。手がらは別の者のものとなり、秀吉の出番はなくなった…。","秀吉は、だまって見てはいなかった。","出おくれた秀吉｜かたきを討った別の家臣が、信長のあとをついだ。秀吉は出おくれ、天下人への道はとざされた。"]],
-    h:"主君のかたきを討った者こそ、信長さまのあとをつぐのにふさわしい、とだれもが思うはずじゃ。",
-    wq:"秀吉「それにしても、信長さまをうらぎったのは、だれじゃ？」",
+   SC({y:"1582年",t:"1582年6月、信長さまが討たれたとの知らせが入った！",q:"信長さまはどこにいた？",cq:true,
+    c:[["本能寺"],
+       ["安土城","秀吉「安土城は信長さまの本拠地じゃ。だが、そのとき信長さまは、わしを助けに中国地方へ向かうとちゅうで、京都に泊まっておられたのじゃ」","安土城は信長の本拠地（滋賀県）。","本能寺の変のあと、安土城の天守は焼けてしまう。"],
+       ["大阪城","秀吉「大阪城？ そんな城は、まだどこにもないぞ。信長さまは、京都に泊まっておられたのじゃ」","大阪城は、まだなかった。","1583年、秀吉が石山本願寺のあと地に大阪城をきずきはじめる。"],
+       ["延暦寺","秀吉「延暦寺は、信長さまが焼き打ちにした比叡山の寺じゃ。そんなところに泊まられるはずがなかろう。信長さまは、京都の町なかの寺におられたのじゃ」","延暦寺は1571年、信長に焼き打ちされた。"]],
+    h:"信長さまは、中国地方で毛利氏と戦うわしを助けるため、京都に泊まっておられた。",
+    wq:"秀吉「信長さまを討ったのは、家臣のうらぎりじゃという。うらぎったのは、だれじゃ？」",
     w:[["明智光秀"],
        ["徳川家康","秀吉「家康どのは、信長さまと同盟を結んだ大名じゃ。そのときは堺を見物していて、命からがら三河へ逃げ帰ったと聞くぞ」","家康は信長の同盟相手。本能寺の変のときは堺にいた。","1600年、家康は関ヶ原の戦いに勝ち、1603年に江戸幕府を開く。"],
        ["今川義元","秀吉「義元は、桶狭間の戦いで信長さまに討たれて、もうこの世におらんぞ」","今川義元は1560年、桶狭間の戦いでたおれた。"],
@@ -565,7 +567,7 @@ function sceneHTML(){
     top = `<div class="q">${s.q}${useInput?' <span class="tag">✍️ 書いてこたえる</span>':''}</div>`;
   }else{
     const okc = s.choices.find(x=>x.ok);
-    top = `<div class="adopted">✅ あなたのこたえ「${okc.t}」が採用された！</div>
+    top = `<div class="adopted">${s.cq?`✅ 正解は「${okc.t}」！`:`✅ あなたのこたえ「${okc.t}」が採用された！`}</div>
       <div class="who" style="margin-top:12px"><div class="face">${w.face}</div><div class="name">${w.name}</div></div>
       <div class="bubble why">${stripName(s.why.q)}</div>
       <div class="q">${useInput?'書いてこたえよう <span class="tag">✍️</span>':(s.why.n>1?`<b>${s.why.n}つ</b>えらんで、こたえよう`:'こたえて、説明しよう')}</div>`;
@@ -680,10 +682,15 @@ function pick(idx){
   tally(!!ch.ok, 1, ch.t, ch.note);
   if(ch.ok){
     lockChoices(idx,"ok");
-    const head = first ? "⭐ 名助言！" : "✅ こんどは正解！<span class='small'>（正答率に数えるのは1回目で当てたときだけ）</span>";
+    const head = first ? (s.cq?"⭐ 正解！":"⭐ 名助言！") : "✅ こんどは正解！<span class='small'>（正答率に数えるのは1回目で当てたときだけ）</span>";
     showRes(`<div class="result good"><div class="head">${head}</div><div>…でも、まだ終わりじゃない。つぎの質問が来るぞ！</div></div>
       <button class="btn main" onclick="toWhy()">つぎへ ▶</button>`);
     renderTop();
+  }else if(ch.back){
+    /* 1段目が知識の問題（SC の cq）のときは、2段目と同じく手がかりで返す */
+    lockChoices(idx,"ng"); state.tried1.push(idx); renderTop();
+    showRes(`<div class="result bad"><div class="head">🤔 ${ch.back}</div>${ch.later?`<div class="later">📜 のちの話：${ch.later}</div>`:""}</div>
+      <button class="btn main" onclick="rewind()">⏪ こたえなおす</button>`);
   }else{
     lockChoices(idx,"picked");
     renderTop();
