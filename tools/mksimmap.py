@@ -1,4 +1,4 @@
-"""相談役シミュの地図問題用の地図 → simmaps.js（window.SIMMAPS）
+"""相談役シミュの地図問題用の地図（sims/*.js の sim_… の地図をぜんぶ作る） → simmaps.js（window.SIMMAPS）
    問題ごとに、●の中心が地図の中心にくるように範囲を決める（2026-12-18 木野さん）。
    ●の位置（経度・緯度）は sims/<id>.js の cmap / wmap に書き、ここには地図の名前と地点だけ書く。
    地図データは tools/mkmap.py と同じ（GEO=/path/to/geo python3 tools/mksimmap.py）"""
@@ -6,16 +6,12 @@ import json,math,os,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import mkmap
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# 地図の名前: ●の地点（経度,緯度）。範囲は●のまわりに自動で決める
-SPEC={
- "sim_okehazama":[(136.98,35.06),(138.19,36.61),(130.95,33.96)],
- "sim_nagashino":[(137.56,34.92),(136.47,35.36),(135.10,34.64)],
- "sim_azuchi":[(136.14,35.16),(136.76,35.42),(135.52,34.69),(136.91,35.18)],
- "sim_osakajo":[(135.52,34.69),(136.14,35.16),(139.77,35.69)],
- "sim_hojo":[(139.15,35.25),(139.55,35.32),(139.77,35.69),(138.94,34.68)],
- "sim_sekigahara":[(136.47,35.36),(135.50,34.69),(138.38,34.98),(139.77,35.69)],
- "sim_edo":[(139.77,35.69),(135.76,35.01),(138.38,34.98)],
-}
+# 地図の名前と●の地点は、sims/*.js の cmap / wmap（{b:"sim_…",p:{"地名":[経度,緯度],…}}）から読む
+import glob,re
+SPEC={}
+for f in sorted(glob.glob(os.path.join(root,"sims","*.js"))):
+    for m in re.finditer(r'map:\{b:"(sim_[a-z0-9_]+)",p:(\{[^}]*\})\}',open(f,encoding="utf-8").read()):
+        SPEC[m.group(1)]=list(json.loads(m.group(2)).values())
 W=900
 out={}
 for k,pts in SPEC.items():
