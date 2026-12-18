@@ -324,6 +324,13 @@ window.ADMIN = (function () {
     }
     function where() { var c = cur(); if (!c) return ""; return "ステージ" + (c.s.si + 1) + "・" + (c.k + 1) + "/" + cnt(c.st); }
     navBar(prev, next, where);
+    drillPeek();
+  }
+  /* 正解のあと、ほかの選択肢の説明を見られる（管理人だけでなく、あそぶ人みんな。2026-12-18 木野さん） */
+  function drillPeek() {
+    function stages() { return G("APP").stages; }
+    function S() { return G("S"); }
+    function cur() { var s = S(); if (!s) return null; var st = stages()[s.si]; return { s: s, st: st }; }
     loadGloss();
     /* 4択：正解したら（答えが決まったら）ほかの選択肢の「ちがうよ」の説明を見られる */
     wrap("pPick", function () {
@@ -419,7 +426,9 @@ window.ADMIN = (function () {
     var e = engine();
     if (e === "drill") drillAddon(); else if (e === "sim") simAddon();
   }
-  if (on) { if (document.readyState === "complete") setTimeout(addon, 0); else window.addEventListener("load", addon); }
+  function playerAddon() { if (engine() === "drill") drillPeek(); }
+  var boot = on ? addon : playerAddon;
+  if (document.readyState === "complete") setTimeout(boot, 0); else window.addEventListener("load", boot);
 
   return { on: on, name: NAME, pad: pad, bindLongPress: bindLongPress, exit: exit };
 })();

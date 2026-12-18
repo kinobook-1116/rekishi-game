@@ -119,6 +119,7 @@ th{background:#f6ecda;font-weight:800}
 .chap-list i{font-style:normal;width:12px;height:12px;border-radius:50%;flex-shrink:0}
 .small{font-size:14px;color:var(--sub)}
 @media (max-width:480px){h1{font-size:25px}.chap-band .ttl{font-size:22px}body{font-size:16px}}
+.peek{margin-top:12px;background:#fff;border:2px dashed var(--line);border-radius:14px;padding:8px 12px}.peek>summary{font-weight:800;cursor:pointer;padding:4px 0}.peek .pk{margin-top:8px;border:2px solid var(--line);border-radius:12px;background:#fffdf7}.peek .pk>summary{font-weight:700;cursor:pointer;padding:8px 10px}.peek .pk>div{padding:0 12px 10px;font-weight:500}.peek .pkh{margin-top:10px;font-weight:800;font-size:14px;color:#7a6a55}
 </style>
 </head>
 <body><a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none;letter-spacing:.02em">← 寺子屋クエストにもどる</a><script>/* ===== 歴史ゲーム館：記録係（Apps Script版） ===== */
@@ -679,12 +680,27 @@ function pickWhy(idx){
       <button class="btn main" onclick="rewind()">⏪ こたえなおす</button>`);
   }
 }
+/* 正解のあと、ほかの答えをえらんでいたら出た説明をタップで見られる（2026-12-18 木野さん） */
+function peekOne(ch){
+  let h="";
+  if(ch.then){ const end=String(ch.end||"").split("｜"); h+=`<div>📜 採用されていたら… ${ch.then}</div><div style="margin-top:6px"><b>💥 失敗！${ch.end?"「"+end[0]+"」":""}</b> ${end[1]||""}</div>`; }
+  else if(ch.back) h+=`<div>🤔 ${ch.back}</div>`;
+  if(ch.later) h+=`<div class="later">📜 のちの話：${ch.later}</div>`;
+  if(ch.note) h+=`<div class="small" style="margin-top:6px">📝 ${ch.note}</div>`;
+  return h;
+}
+function peekHTML(){
+  const {s}=cur(); const parts=[[s.choices,s.q]]; if(s.why) parts.push([s.why.choices,s.why.q]);
+  const blocks=parts.map(([list,q])=>[list.filter(x=>!x.ok&&peekOne(x)),q]).filter(([l])=>l.length);
+  if(!blocks.length) return "";
+  return `<details class="peek"><summary>🔎 ほかの答えをえらんでいたら？（タップで説明）</summary>${blocks.map(([l,q])=>(blocks.length>1?`<div class="pkh">${plain(stripName(q||""))}</div>`:"")+l.map(x=>`<details class="pk"><summary>「${x.t}」</summary><div>${peekOne(x)}</div></details>`).join("")).join("")}</details>`;
+}
 function finishScene(first, head){
   const {c,s} = cur();
   const isLast = state.review ? ri===retryList.length-1 : state.si===c.scenes.length-1;
   const next = state.review ? (isLast?"retryEnd()":"ri++;scene()") : (isLast?"chapterEnd()":"nextScene()");
   const label = state.review ? (isLast?"復習の結果へ":"次へ ▶") : (isLast?"この章のまとめへ":"次の場面へ ▶");
-  showRes(`<div class="result good"><div class="head">${head}</div><div class="exp">${s.exp}</div><span class="key">🔑 ${s.key}</span></div>
+  showRes(`<div class="result good"><div class="head">${head}</div><div class="exp">${s.exp}</div><span class="key">🔑 ${s.key}</span></div>${peekHTML()}
     <button class="btn main" onclick="${next}">${label}</button>`);
 }
 
