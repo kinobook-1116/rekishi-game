@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script src="cloud.js?v=202612140645"></script><script src="admin.js?v=202612140645"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>戦後の相談役 ～占領から沖縄返還まで～</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf5e9; --paper:#fffdf7; --ink:#2b2622; --sub:#6d6259;
+  --red:#c8463a; --red-l:#fbe4df; --green:#2f8f5b; --green-l:#e1f3e8;
+  --gold:#e3a72f; --navy:#2d4a7a; --line:#e6dccb;
+  --c1:#d9822b; --c2:#3f8f8a; --c3:#5b6fb5; --c4:#3a7ca5; --c5:#7b8a35; --c6:#a0623a; --c7:#8a6d2f; --c8:#c2577a; --c9:#7a4fa3;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"M PLUS 1p",sans-serif; color:var(--ink); background:var(--bg);
+  background-image:radial-gradient(circle at 10% 10%, #fff3d6 0, transparent 40%),radial-gradient(circle at 90% 80%, #fde8dc 0, transparent 45%);
+  min-height:100vh; line-height:1.7; font-size:17px;
+}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;min-height:36px}
+.pill{background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;white-space:nowrap}
+.stars{color:var(--gold)}
+.progress{height:10px;background:#efe5d3;border-radius:99px;overflow:hidden;margin-bottom:16px}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--gold),var(--red));width:0;transition:width .4s}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:0 6px 0 #eadfcb;animation:pop .35s ease}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;font-weight:800}
+h2{font-size:24px;margin:4px 0 8px;font-weight:800}
+h3{font-size:19px;margin:18px 0 8px;font-weight:800}
+.center{text-align:center}
+.big-emoji{font-size:64px;line-height:1.1}
+.lead{color:var(--sub);font-weight:500}
+.btn{display:block;width:100%;border:none;border-radius:16px;padding:15px 18px;font-family:inherit;font-size:18px;font-weight:800;cursor:pointer;margin-top:16px;transition:transform .1s, filter .1s}
+.btn:active{transform:scale(.98)}
+.btn.main{background:var(--red);color:#fff;box-shadow:0 5px 0 #943127}
+.btn.sub{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 #eadfcb}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:16px 0 4px}
+.flow span{background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px 10px;font-weight:700;font-size:14px}
+.flow b{color:var(--red);font-size:18px}
+.chap-band{border-radius:16px;color:#fff;padding:16px 18px;margin:-4px -2px 16px}
+.chap-band .no{font-weight:800;opacity:.9;font-size:15px}
+.chap-band .ttl{font-weight:800;font-size:26px;line-height:1.3}
+.chap-band .yr{font-weight:700;opacity:.95}
+.who{display:flex;align-items:center;gap:12px;margin:12px 0}
+.who .face{font-size:44px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid var(--line);border-radius:50%;flex-shrink:0}
+.who .name{font-weight:800}
+.who .role{font-size:14px;color:var(--sub)}
+.bubble{position:relative;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0 6px;font-weight:500}
+.bubble:before{content:"";position:absolute;top:-10px;left:26px;border:10px solid transparent;border-bottom-color:var(--line);border-top:0}
+.bubble:after{content:"";position:absolute;top:-7px;left:28px;border:8px solid transparent;border-bottom-color:#fff;border-top:0}
+.year{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:1px 10px;font-weight:700;font-size:14px}
+.q{font-weight:800;font-size:19px;margin:16px 0 6px;padding-left:12px;border-left:6px solid var(--red)}
+.choice{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #eadfcb;transition:transform .1s}
+.choice:hover{border-color:#d8c7a8}
+.choice:active{transform:translateY(2px);box-shadow:0 2px 0 #eadfcb}
+.choice .mk{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800}
+.choice.ok{background:var(--green-l);border-color:var(--green)}
+.choice.ok .mk{background:var(--green);color:#fff}
+.choice.ng{background:var(--red-l);border-color:var(--red)}
+.choice.ng .mk{background:var(--red);color:#fff}
+.choice[disabled]{cursor:default}
+.choice.tried{background:#eeeae3;color:#9a9087;border-style:dashed;box-shadow:none;text-decoration:line-through}
+.choice.tried .mk{background:#c9c0b4;color:#fff}
+.choice.tried .small{text-decoration:none;display:block}
+.choice.picked{background:#fff6dc;border-color:var(--gold)}
+.choice.picked .mk{background:var(--gold);color:#fff}
+.adopted{margin-top:14px;background:var(--green-l);border:2px solid var(--green);border-radius:12px;padding:8px 12px;font-weight:700}
+.bubble.why{border-color:var(--navy)}
+.ifbox{margin-top:16px;border-radius:16px;padding:14px 16px;background:#fffbea;border:2px dashed var(--gold);font-weight:500;animation:pop .3s ease}
+.ifbox .head{font-weight:800;font-size:19px;margin-bottom:6px}
+.rewind{background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;margin-bottom:12px;animation:pop .4s ease}
+.result{margin-top:16px;border-radius:16px;padding:14px 16px;animation:pop .3s ease}
+.result.good{background:var(--green-l);border:2px solid var(--green)}
+.result.bad{background:var(--red-l);border:2px solid var(--red)}
+.result .head{font-weight:800;font-size:20px;margin-bottom:4px}
+.result .note{font-weight:500;margin:2px 0 8px;color:#5a3a33}
+.exp{background:#fff;border-radius:12px;padding:10px 12px;font-weight:500}
+.key{display:inline-block;margin-top:8px;background:var(--gold);color:#3b2a05;border-radius:8px;padding:2px 10px;font-weight:800;font-size:15px}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.kw span{background:#fff;border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:700;font-size:15px}
+.scorebig{font-size:52px;font-weight:800;color:var(--red);line-height:1.2}
+.rank{display:inline-block;background:var(--navy);color:#fff;padding:6px 18px;border-radius:999px;font-weight:800;font-size:20px;margin-top:6px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{border:2px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+th{background:#f6ecda;font-weight:800}
+.miss{background:#fff;border:2px solid var(--line);border-left:6px solid var(--red);border-radius:12px;padding:10px 12px;margin-top:10px}
+.miss .ans{font-weight:800;color:var(--green)}
+.miss .t{font-size:14px;color:var(--sub);font-weight:700}
+.kyoka{background:#fff;border:2px dashed var(--c3);border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:700}
+.chap-list{display:grid;gap:8px;margin-top:14px}
+.chap-list div{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700}
+.chap-btn{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #eadfcb;text-align:left}
+.chap-btn:active{transform:translateY(2px)}
+.inbox{margin-top:12px}
+.inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink)}
+.inbox input:focus{outline:none;border-color:var(--red)}
+.hintbox{margin-top:10px;background:#fff6dc;border:2px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:700}
+.hintbtn{display:inline-block;margin:6px 0 2px;background:#fff;border:2px solid var(--gold);color:#7a5a12;border-radius:999px;padding:5px 14px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.hintopen{margin:8px 0 4px;background:#fff9e6;border:2px solid var(--gold);border-radius:14px;padding:10px 14px;font-weight:500;animation:pop .3s ease}
+.hintopen .hh{font-weight:800;color:#7a5a12}
+.hintopen dl{margin:8px 0 0;font-size:15px}
+.hintopen dt{font-weight:800;display:inline}
+.hintopen dd{display:inline;margin:0}
+.hintopen dd:after{content:"";display:block;margin-bottom:4px}
+.later{margin-top:8px;font-size:15px;font-weight:500;background:#fff;border-radius:10px;padding:6px 10px}
+.tag{display:inline-block;font-size:13px;background:var(--navy);color:#fff;border-radius:999px;padding:1px 8px;vertical-align:middle;margin-left:4px}
+.chap-list i{font-style:normal;width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.small{font-size:14px;color:var(--sub)}
+@media (max-width:480px){h1{font-size:25px}.chap-band .ttl{font-size:22px}body{font-size:16px}}
+</style>
+</head>
+<body><a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none;letter-spacing:.02em">← 寺子屋クエストにもどる</a><script>/* ===== 歴史ゲーム館：記録係（Apps Script版） ===== */
+window.HUB = (function () {
+  var GAME = "sim-sengo", TITLE = "戦後の相談役 ～占領から沖縄返還まで～";
+  var sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  var seq = 0, tries = {}, queue = [], timer = null, sending = false;
+  function ls(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
+  }
+  var player = ls("hub-player") || "（未設定）";
+  function strip(s) {
+    if (s === undefined || s === null) return "";
+    var d = document.createElement("div"); d.innerHTML = String(s);
+    return (d.textContent || "").replace(/\s+/g, " ").trim().slice(0, 400);
+  }
+  function pending() { try { return JSON.parse(ls("hub-pending") || "[]") || []; } catch (e) { return []; } }
+  function savePending(list) { ls("hub-pending", JSON.stringify(list.slice(-500))); }
+  var EXEC = "https://script.google.com/macros/s/AKfycbyks_E5wRd5zxkS967ygYV9CU4fRIAf-Byg20015pfdCqbZtVbaC4eMUg7vy1ENN0HW/exec";
+  function send() {
+    timer = null;
+    if (sending) { timer = setTimeout(send, 1500); return; }
+    var batch = pending().slice(0, 80);
+    if (!batch.length) return;
+    if (!window.fetch) return;
+    sending = true;
+    fetch(EXEC, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ rows: batch }) })
+      .then(function () {
+        var ids = {}; batch.forEach(function (r) { ids[r.id] = 1; });
+        var rest = pending().filter(function (r) { return !ids[r.id]; });
+        savePending(rest); sending = false;
+        if (rest.length) timer = setTimeout(send, 500);
+      })
+      .catch(function () { sending = false; });
+  }
+  function push(row) {
+    var list = pending(); list.push(row); savePending(list);
+    if (!timer) timer = setTimeout(send, 1200);
+  }
+  function base(ev) {
+    seq++;
+    return { id: sid + "-" + seq, ts: new Date().toISOString(), sid: sid, player: player, game: GAME, title: TITLE, ev: ev };
+  }
+  function log(o) {
+    o = o || {};
+    var key = strip(o.sec) + "|" + strip(o.q) + "|" + (o.step || "");
+    tries[key] = (tries[key] || 0) + 1;
+    var r = base("回答");
+    r.sec = strip(o.sec); r.q = strip(o.q); r.step = o.step || "";
+    r.tryNo = tries[key]; r.ans = strip(o.ans);
+    r.ok = o.ok === true ? "○" : o.ok === false ? "×" : "";
+    r.correct = strip(o.correct); r.kind = o.kind || ""; r.note = strip(o.note);
+    r.mode = o.mode || "";
+    push(r);
+    try { if (window.BUDDY) BUDDY.onAnswer(r); } catch (e) {}
+  }
+  function mark(ev, o) {
+    o = o || {};
+    var r = base(ev);
+    r.sec = strip(o.sec); r.q = strip(o.q); r.ans = strip(o.ans); r.note = strip(o.note);
+    push(r);
+  }
+  window.addEventListener("pagehide", send);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") send(); });
+  setTimeout(function () { mark("開始"); send(); }, 300);
+  return { log: log, mark: mark, flush: send };
+})();
+</script><script src="buddy.js?v=202612140645"></script><script src="hubkit.js?v=202612140645"></script><script src="items.js?v=202612140645"></script><script src="cats.js?v=202612140645"></script>
+<div class="wrap">
+  <div class="top" id="top"></div>
+  <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
+  <div id="app"></div>
+</div>
+
+<script>
+function SC(o){
+  const ch=o.c.map(a=>a.length===1?{t:a[0],ok:true}:{t:a[0],then:a[1],note:a[2],end:a[3]});
+  const wy=o.w.map(a=>a.length===1?{t:a[0],ok:true}:{t:a[0],back:a[1],note:a[2],later:a[3]});
+  const s={year:o.y,text:o.t,q:o.q||"どう助言する？",choices:ch,why:{q:o.wq,choices:wy},exp:o.e,key:o.k};
+  if(o.who) s.who={face:o.who[0],name:o.who[1]};
+  if(o.h) s.hint1=o.h;
+  if(o.wh) s.hint2=o.wh;
+  if(o.g) s.words=o.g;
+  return s;
+}
+const META={title:"戦後の相談役",sub:"占領から沖縄返還まで",icon:"🕊️",
+ lead:"あなたは時をかける『相談役』。<br>戦争が終わり、日本は焼け野原から新しい国づくりを始める。民主化、独立、高度経済成長、そして沖縄の返還まで、戦後の日本を助けよう。<br><span style=\"font-size:.9em\">こまったら <b>💡ヒント</b> で、むずかしい言葉の意味も見られるよ。</span>",
+ flow:["女性参政権","農地改革","日本国憲法","特需景気","サンフランシスコ平和条約","国際連合加盟","東京オリンピック","公害","沖縄返還"],
+ ranks:[["🕊️","戦後の名相談役"],["🎖️","大臣級"],["📜","代議士"],["🌱","相談役見習い"]]};
+function SUMMARY(){return `<div class="card" style="margin-top:18px"><h2>🧭 時代の流れ</h2><p style="font-weight:700;line-height:2">GHQの占領・女性参政権（1945年）→ 農地改革・財閥解体 → 日本国憲法の公布（1946年）・施行（1947年）<br>→ 朝鮮戦争・特需景気（1950年）→ サンフランシスコ平和条約・日米安全保障条約（1951年）→ 独立の回復（1952年）<br>→ 日ソ共同宣言・国際連合加盟（1956年）→ 高度経済成長 → 東京オリンピック・東海道新幹線（1964年）<br>→ 公害対策基本法（1967年）→ 沖縄返還・日中共同声明（1972年）</p></div>`;}
+/* 書き方のきまりは sim-tenka.js の先頭を見る（まちがえた直後に正解を書かない・バッドエンド・のちの話・ヒント） */
+const CHAPTERS=[
+ {no:"第1章",title:"占領と民主化",years:"1945〜1947年",color:"var(--c3)",
+  leader:{face:"🎩",name:"吉田茂",role:"外務大臣、のちに首相"},
+  intro:"戦争が終わり、日本は連合国軍に占領された。焼け野原から、民主的な国への作り直しが始まる…。",
+  keywords:["GHQ・マッカーサー","女性参政権（1945年）","農地改革・自作農","財閥解体","日本国憲法（1946年公布・1947年施行）","国民主権・基本的人権の尊重・平和主義"],
+  scenes:[
+   SC({y:"1945年",t:"戦争が終わり、日本は連合国軍に占領された。GHQ（連合国軍総司令部）は、日本を民主的な国にするよう求めておる。選挙のきまりは、どう変える？",
+    c:[["20歳以上のすべての男女に、選挙権をあたえる"],
+       ["これまでどおり、25歳以上の男子だけにする","これまでどおりのきまりを出した。GHQは『国民の半分の声は、どこへ行った？』と首をふり…","選挙権は、満20歳以上のすべての男女にあたえられた。","みとめられぬ改革｜民主化が進まないとされ、占領は長引いた。"],
+       ["選挙をやめ、GHQに議員を選んでもらう","GHQに議員を選んでもらうことにした。国民は『自分たちの代表を、なぜ外国が選ぶのか』と怒り…","議員は国民が選挙で選んだ。","国民のいない国会｜議会はだれからも信用されず、民主化はかけ声だけになった。"]],
+    h:"国民の半分は女性じゃ。その声を政治に…。それに、年齢も…。",
+    wq:"吉田「GHQの最高司令官は、だれじゃ？」",
+    w:[["マッカーサー"],
+       ["ペリー","吉田「ペリーは、100年近く前に黒船で来たアメリカの提督じゃ」","GHQの最高司令官はマッカーサー。","1853年、ペリーは浦賀に来航し、開国を求めた。"],
+       ["ハリス","吉田「ハリスは、幕末に修好通商条約を結んだアメリカの総領事じゃ」","GHQの最高司令官はマッカーサー。","1858年、日米修好通商条約が結ばれた。"]],
+    wh:"パイプをくわえて厚木の飛行場に降り立った、アメリカの元帥じゃ。",
+    g:[["GHQ","連合国軍総司令部。日本の占領政策を進めた。"],["占領","よその国の軍隊が、その国を支配すること。"],["民主的","国民の意見で政治を進めるようす。"]],
+    e:"1945年、日本は連合国軍に占領され、マッカーサーを最高司令官とするGHQ（連合国軍総司令部）の指令のもとで民主化が進められた。選挙法が改正されて満20歳以上のすべての男女に選挙権があたえられ、1946年の総選挙では39人の女性議員が誕生した。",k:"女性参政権（1945年）"}),
+   SC({y:"1946年",who:["👨‍💼","農林省の役人"],t:"農村では、土地を持たない小作人が、地主に高い小作料をはらって苦しんでおる。どうすればよいでしょう？",
+    c:[["政府が地主の土地を買い上げ、小作人に安く売りわたす"],
+       ["小作料を、もっと高くする","小作料を上げた。小作人のくらしは、さらに苦しく…","政府は地主の土地を買い上げ、小作人に安く売った（農地改革）。","荒れる農村｜小作人は村をはなれ、田畑は荒れはてた。"],
+       ["地主の土地は、そのままにしておく","何も変えなかった。地主と小作人の関係は、戦争の前と同じまま…","政府は地主の土地を買い上げ、小作人に安く売った（農地改革）。","変わらぬ村｜農村の民主化は進まず、GHQからきびしく改革を求められた。"]],
+    h:"小作人が自分の土地をもてば、はりきって働けるはず…。",
+    wq:"役人「この改革で、農村はどう変わった？」",
+    w:[["自分の土地を自分で耕す農家（自作農）が大はばにふえた"],
+       ["地主が、さらに土地をふやした","役人「逆だよ。地主の土地は、政府が買い上げたんだ」","自作農が大はばにふえた。",""],
+       ["農民が、みな都会へ移った","役人「土地を手に入れた農民は、村に残って田畑を耕したんだよ」","自作農が大はばにふえた。","1950年代からの高度経済成長のころ、多くの若者が農村から都会へ出ていく。"]],
+    wh:"自分の土地を、自分で耕す農家を何というかな？",
+    g:[["小作人","地主から土地を借りて耕す農民。"],["小作料","土地を借りるためにはらう米やお金。"],["地主","土地を持ち、人に貸している人。"]],
+    e:"1946年から、政府は地主の土地を買い上げて小作人に安く売りわたす農地改革を行い、自作農が大はばにふえた。経済の民主化として、財閥解体や労働組合の結成の奨励も進められた。",k:"農地改革（1946年〜）"}),
+   SC({y:"1946年",t:"新しい憲法をつくることになった。国の主権は、だれにあるとする？",
+    c:[["国民に主権がある"],
+       ["これまでどおり、天皇に主権がある","これまでどおりの案を出した。GHQは『これでは民主化にならない』と案をつき返し…","新しい憲法では、主権は国民にあるとされた。","みとめられぬ憲法｜民主化が進まないとされ、占領はいつまでも終わらなかった。"],
+       ["GHQに主権がある","GHQに主権をあずける案を出した。国民は『日本の憲法なのに？』とあきれ…","新しい憲法では、主権は国民にあるとされた。","だれの国か｜国民は自分の国の憲法だと思えず、だれも守ろうとしなかった。"]],
+    h:"民主的な国にするなら、国のことを最終的に決めるのは…。",
+    wq:"吉田「この憲法の三つの基本原則は、国民主権・基本的人権の尊重と、あと一つは？」",
+    w:[["平和主義"],
+       ["富国強兵","吉田「それは明治の国づくりのかけ声じゃ」","三つ目は平和主義。","明治政府は富国強兵をかかげ、地租改正・徴兵令などを進めた。"],
+       ["民本主義","吉田「それは大正時代に、吉野作造が説いた考えじゃな」","三つ目は平和主義。",""]],
+    wh:"第9条で、戦争を放棄し、戦力をもたないと定めた。",
+    g:[["主権","国のことを最終的に決める力。"],["基本原則","いちばんもとになる、大切な考え。"]],
+    e:"日本国憲法は1946年11月3日に公布、1947年5月3日に施行された。国民主権・基本的人権の尊重・平和主義を三つの基本原則とし、天皇は日本国と日本国民統合の象徴となった。",k:"日本国憲法（1946年公布）"})
+  ]},
+ {no:"第2章",title:"独立と国際社会への復帰",years:"1950〜1956年",color:"var(--c1)",
+  leader:{face:"🎩",name:"吉田茂",role:"首相。日本の独立をめざす"},
+  intro:"世界はアメリカ中心の国々と、ソ連中心の国々に分かれて対立していた（冷戦）。その中で、日本は独立を取りもどせるか…。",
+  keywords:["朝鮮戦争（1950年）・特需景気","警察予備隊","サンフランシスコ平和条約（1951年）","日米安全保障条約","日ソ共同宣言（1956年）","国際連合加盟（1956年）"],
+  scenes:[
+   SC({y:"1950年",who:["🏭","大阪の工場の社長"],t:"となりの朝鮮半島で戦争が始まった。アメリカ軍から、トラックや毛布の注文が山ほど来ておる！ どうする？",
+    c:[["注文を受けて、生産をふやす"],
+       ["注文をことわり、工場を閉める","注文をことわった。ライバルの工場は、機械をふやして大いそがし…","日本の工場は注文を受け、生産をのばした。","とりのこされた工場｜ライバルの工場は大きくなり、うちの工場はつぶれた。"],
+       ["品物の値段を10倍にして売りつける","値段を10倍にした。アメリカ軍は『ほかの工場から買う』と…","日本の工場は注文を受け、生産をのばした。","注文ゼロ｜注文はすべてほかの工場にうつり、工場は大損。"]],
+    h:"アメリカ軍は、戦場に近い日本で物資をそろえたい…。",
+    wq:"社長「この好景気を、何とよんだ？」",
+    w:[["特需景気"],
+       ["大戦景気","社長「それは第一次世界大戦のときの好景気じゃな。こんどは、アメリカ軍からの『特別な注文』で…」","特需景気とよばれた。","大戦景気は、第一次世界大戦中（1915〜18年ごろ）の好景気。"],
+       ["バブル景気","社長「それは、ずっとあとの1980年代後半の好景気じゃ」","特需景気とよばれた。","1980年代後半、土地や株の値段が異常に上がるバブル景気がおこる。"]],
+    wh:"特別な需要（注文）…。",
+    g:[["需要","品物を買いたいという求め。"],["物資","くらしや戦争に必要な品物。"]],
+    e:"1950年、朝鮮戦争が始まると、アメリカ軍が日本から大量の物資を買いつけ、日本の経済は特需景気で立ち直るきっかけをつかんだ。同じ年、GHQの指令で警察予備隊（のちの自衛隊）がつくられた。",k:"朝鮮戦争と特需景気（1950年）"}),
+   SC({y:"1951年",t:"いよいよ連合国と平和条約を結び、日本が独立を取りもどすときじゃ。だが、ソ連などは反対しておる。どうする？",
+    c:[["アメリカなど賛成する48か国と、条約を結ぶ"],
+       ["すべての国が賛成するまで、条約を待つ","すべての国がそろうのを待った。ソ連は反対し続け、話はまとまらない…","吉田は、賛成する48か国と条約を結んだ。","終わらぬ占領｜独立は何年ものびて、日本は占領されたままになった。"],
+       ["条約は結ばず、占領されたままでいる","条約を結ばなかった。日本のことを決めるのは、いつまでもGHQ…","吉田は条約を結び、独立を取りもどした。","独立なき国｜日本は自分のことを自分で決められないままになった。"]],
+    h:"冷戦のさなか、すべての国がそろうのを待っていては…。",
+    wq:"吉田「この講和会議は、アメリカのどの都市で開かれた？」",
+    w:[["サンフランシスコ"],
+       ["ポーツマス","吉田「ポーツマスは、日露戦争の講和会議が開かれた町じゃ。こんどは、アメリカの西海岸の大きな港町…」","会議はサンフランシスコで開かれた。","1905年、ポーツマス条約で日露戦争が終わった。"],
+       ["ワシントン","吉田「首都ではない。太平洋に面した、西海岸の港町じゃ」","会議はサンフランシスコで開かれた。",""],
+       ["ニューヨーク","吉田「ニューヨークは東海岸じゃ。会議は、太平洋に面した西海岸の…」","会議はサンフランシスコで開かれた。","ニューヨークには、国際連合の本部がおかれている。"]],
+    wh:"金門橋（ゴールデンゲートブリッジ）で知られる、西海岸の港町じゃ。",
+    g:[["平和条約","戦争を正式に終わらせる条約。"],["独立","ほかの国に従わず、自分の国のことを自分で決めること。"],["冷戦","アメリカ中心の国々とソ連中心の国々の、直接は戦わない対立。"]],
+    e:"1951年、吉田茂内閣はサンフランシスコで48か国と平和条約を結び、翌1952年に日本は独立を回復した。同時に日米安全保障条約を結び、アメリカ軍が日本にとどまることになった。ソ連などとは条約を結ばなかった。",k:"サンフランシスコ平和条約（1951年）"}),
+   SC({y:"1956年",who:["🎩","首相・鳩山一郎"],t:"独立はしたが、日本はまだ国際連合に入れておらん。安全保障理事会で、ソ連が反対しておるからじゃ。どうする？",
+    c:[["ソ連と、国交を回復する宣言を結ぶ"],
+       ["ソ連とは話をせず、加盟をあきらめる","加盟をあきらめた。世界の話し合いの席に、日本の席はない…","鳩山は、ソ連との国交を回復した。","とりのこされた日本｜日本は国際社会に入れず、世界の話し合いに加われなかった。"],
+       ["アメリカにたのんで、ソ連をおさえてもらう","アメリカにたのんだ。ソ連は『アメリカの言いなりか』と、ますます反対…","鳩山は、ソ連と直接話し合った。","閉ざされた扉｜ソ連の反対は続き、国際連合への加盟はかなわなかった。"]],
+    h:"国際連合に入るには、安全保障理事会の常任理事国が反対しないことが必要じゃ。",
+    wq:"鳩山「宣言を結んでも、解決しなかった問題がある。何じゃ？」",
+    w:[["北方領土（歯舞群島・色丹島・国後島・択捉島）の問題"],
+       ["小笠原諸島の返還","鳩山「小笠原は、アメリカが治めておる島々じゃ。ソ連との問題は、北海道の北東の島々…」","北方領土の問題が残った。","小笠原諸島は1968年に日本に返還される。"],
+       ["沖縄の返還","鳩山「沖縄はアメリカが治めておる。ソ連との問題ではないぞ」","北方領土の問題が残った。","沖縄は1972年、佐藤栄作内閣のときに日本に返還される。"]],
+    wh:"北海道の根室の沖に見える島々のことじゃ。",
+    g:[["国交","国と国とのつきあい。"],["常任理事国","安全保障理事会で、いつもメンバーとして大事なことを決める国。"]],
+    e:"1956年、鳩山一郎内閣は日ソ共同宣言でソ連との国交を回復し、ソ連の支持を得て、同じ年に国際連合への加盟を実現した。北方領土の問題は解決しなかった。",k:"日ソ共同宣言・国際連合加盟（1956年）"})
+  ]},
+ {no:"第3章",title:"高度経済成長",years:"1964〜1972年",color:"var(--c2)",
+  leader:{face:"🎩",name:"佐藤栄作",role:"首相。沖縄の返還をめざす"},
+  intro:"日本の経済は、世界がおどろくほどの速さで成長する。だがそのかげで、公害などの問題も…。",
+  keywords:["高度経済成長","東京オリンピック・東海道新幹線（1964年）","四大公害病・公害対策基本法（1967年）","非核三原則","沖縄返還（1972年）","日中共同声明（1972年）"],
+  scenes:[
+   SC({y:"1964年",who:["👷","国鉄の技師"],t:"オリンピックまでに、東海道ぞいの大都市を結ぶ、新しい速い鉄道をつくりたい。どうすればよいでしょう？",
+    c:[["専用の線路をしき、高速で走る新幹線をつくる"],
+       ["今の線路に、列車をたくさんふやす","列車をふやした。線路はぎゅうぎゅうづめで、かえって遅れが…","専用の線路をしいた新幹線がつくられた。","まにあわぬ鉄道｜オリンピックに来た人々は、満員の列車にうんざり。"],
+       ["鉄道はやめて、道路だけつくる","鉄道をやめて道路だけにした。開会式の日、道は車でぎっしり…","専用の線路をしいた新幹線がつくられた。","大渋滞の大会｜選手も観客も会場にたどりつけず、大会は大混乱。"]],
+    h:"ふつうの列車と同じ線路では、スピードを上げられない…。",
+    wq:"技師「1964年に開業した東海道新幹線は、東京とどこを結んだ？」",
+    w:[["新大阪"],
+       ["博多","技師「博多までのびるのは、もっとあとだよ。最初は東京から、東海道ぞいに関西の大都市まで…」","東京〜新大阪間で開業した。","1975年、山陽新幹線が博多まで開業する。"],
+       ["青森","技師「北へ向かうのは東北新幹線。最初の新幹線は、東海道ぞいに西へ…」","東京〜新大阪間で開業した。","東北新幹線が新青森まで開業するのは2010年。"],
+       ["名古屋","技師「名古屋は通るけれど、終点はもっと先、関西の大都市だよ」","東京〜新大阪間で開業した。",""]],
+    wh:"東海道ぞい、関西のいちばん大きな都市じゃ。",
+    g:[["高度経済成長","1950年代半ばから約20年続いた、経済のとても大きな成長。"],["開業","商売や鉄道などを始めること。"]],
+    e:"1964年、アジアで初めてのオリンピックが東京で開かれ、その直前に東京〜新大阪間に東海道新幹線が開業した。日本は1950年代半ばから高度経済成長が続き、1968年には国民総生産（GNP）が資本主義国でアメリカについで第2位になった。",k:"東京オリンピック・東海道新幹線（1964年）"}),
+   SC({y:"1950年代〜",who:["🩺","海ぞいの町の医師"],t:"手足がしびれ、うまく歩けなくなる人がふえておる。ネコもおかしな動きをして死んでいく…。どうすればよいか？",
+    c:[["工場の排水が原因ではないかと、原因を調べる"],
+       ["町の人の体質のせいだと考える","原因を調べずにいると、患者はふえるいっぽう…","原因を調べることが大切だった。","広がる被害｜原因がわからないまま、多くの人が苦しんだ。"],
+       ["うわさが広がらないよう、だまっている","だまっていた。知らされないまま、海の魚を食べる人はふえていく…","被害を明らかにすることが大切だった。","かくされた病｜被害は広がり、多くの人が長く苦しむことになった。"]],
+    h:"病気が出ているのは、海ぞいで、魚をよく食べる人たち。海に流れこんでいるものは…？",
+    wq:"医師「この病気が最初に見つかった所は？」",
+    w:[["熊本県の水俣"],
+       ["新潟県の阿賀野川流域","医師「阿賀野川ぞいでも同じ病気が出たが、それはあとのこと。最初は九州の、八代海に面した町じゃ」","最初に見つかったのは熊本県の水俣。","1965年、新潟県で第二水俣病（新潟水俣病）が確認される。"],
+       ["富山県の神通川流域","医師「神通川ぞいの病気は、カドミウムが原因で、骨がもろくなる病気じゃ」","最初に見つかったのは熊本県の水俣。","富山県のイタイイタイ病は、鉱山から流れ出たカドミウムが原因。"],
+       ["三重県の四日市","医師「四日市は、工場のけむりでぜんそくになる病気じゃ。こちらは、海の魚を食べた人の病気…」","最初に見つかったのは熊本県の水俣。","四日市ぜんそくは、石油化学コンビナートのけむりが原因。"]],
+    wh:"九州の熊本県、八代海（不知火海）に面した町じゃ。",
+    g:[["排水","使ったあとに流す水。"],["公害","工場などが原因で、人の健康やくらしに害が出ること。"]],
+    e:"高度経済成長のかげで公害が深刻になった。熊本県水俣市では、工場の排水にふくまれた有機水銀が魚や貝を通して人の体に入り、水俣病がおこった。新潟水俣病・イタイイタイ病・四日市ぜんそくとあわせて四大公害病とよばれる。1967年に公害対策基本法、1971年に環境庁がつくられた。",k:"水俣病・四大公害病"}),
+   SC({y:"1972年",t:"沖縄は戦後ずっとアメリカに治められておる。日本に返してもらう交渉で、核兵器について、どんな方針を示そうか？",
+    c:[["核兵器を『もたず、つくらず、もちこませず』と示す"],
+       ["日本も核兵器をもつと示す","核兵器をもつと発表した。アメリカも世界の国々も、日本を警戒しはじめ…","佐藤は、核兵器をもたない方針を示した。","遠のく返還｜交渉は止まり、沖縄はアメリカに治められたままになった。"],
+       ["何も方針を示さない","方針を示さずにいると、国民から『沖縄に核兵器が置かれたままでは？』と不安の声が…","佐藤は、はっきりと方針を示した。","不安の交渉｜国民の不安はふくらみ、交渉はまとまらなかった。"]],
+    h:"日本は、原子爆弾の被害を受けた、ただ一つの国じゃ。",
+    wq:"佐藤「この方針を、何とよぶ？」",
+    w:[["非核三原則"],
+       ["三国同盟","佐藤「それは戦争中に、日本・ドイツ・イタリアが結んだ同盟じゃ」","核兵器についての方針は非核三原則。","1940年、日独伊三国同盟が結ばれた。"],
+       ["五か条の御誓文","佐藤「それは明治のはじめの、新しい政府の方針じゃ」","核兵器についての方針は非核三原則。",""]],
+    wh:"三つの約束からなる原則じゃ。",
+    g:[["核兵器","原子爆弾など、核の力を使った兵器。"],["返還","返すこと。"]],
+    e:"1972年、佐藤栄作内閣のとき沖縄が日本に返還された。佐藤は核兵器を『もたず、つくらず、もちこませず』という非核三原則を示し、のちにノーベル平和賞を受けた。同じ1972年、田中角栄内閣は日中共同声明で中国との国交を正常化した。沖縄には、いまも多くのアメリカ軍基地が残っている。",k:"沖縄返還（1972年）"})
+  ]}
+];
+
+const RANKS = META.ranks.map((n,i)=>({min:[95,80,60,0][i],name:n[1],face:n[0],msg:["ほぼ完ぺき！この時代はもう得意分野と言っていいね。","かなりの実力！まちがえたところだけ復習すれば完成だ。","いい調子。まぎらわしいところをもう一度チェックしよう。","ここから伸びる！下の復習リストとまとめを見て、もう一回挑戦しよう。"][i]}));
+
+const app = document.getElementById("app");
+const topEl = document.getElementById("top");
+const pbar = document.getElementById("pbar");
+const pfill = document.getElementById("pfill");
+const TOTAL = CHAPTERS.reduce((a,c)=>a+c.scenes.length,0);
+const MARKS = ["ア","イ","ウ","エ"];
+let state;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toTop(){window.scrollTo({top:0,behavior:"smooth"});}
+
+function renderTop(){
+  if(state.review){topEl.innerHTML=`<span class="pill">🔁 復習モード</span><span class="pill">${ri+1} / ${retryList.length}</span>`;pbar.style.display="block";pfill.style.width=(ri/retryList.length*100)+"%";return;}
+  if(state.mode==="title"){topEl.innerHTML="";pbar.style.display="none";return;}
+  const c = CHAPTERS[state.ci];
+  const label = state.mode==="final" ? "結果発表" : c.no+"　"+c.title;
+  topEl.innerHTML = `<span class="pill" style="border-color:${c?c.color:'var(--line)'}">${label}</span>`;
+  pbar.style.display="block";
+  const planned = state.plan.reduce((a,i)=>a+CHAPTERS[i].scenes.length*2,0);
+  pfill.style.width = (state.total/planned*100)+"%";
+}
+
+function titleScreen(){
+  state = {mode:"title", review:false, tried:[]};
+  renderTop();
+  app.innerHTML = `
+  <div class="card center">
+    <div class="big-emoji">${META.icon}</div>
+    <h1>${META.title}<br><span style="font-size:.7em">～${META.sub}～</span></h1>
+    <p class="lead">${META.lead}<br><b>史実どおり</b>の助言ができるかな？</p>
+    <div class="flow">${META.flow.map(f=>`<span>${f}</span>`).join("<b>▶</b>")}</div>
+    <button class="btn main" onclick="startGame(CHAPTERS.map((c,i)=>i))">最初から通しでプレイ（全${TOTAL}場面）</button>
+    <h3 style="text-align:left">📚 章をえらんでプレイ</h3>
+    <div class="chap-list">
+      ${CHAPTERS.map((c,i)=>`<button class="chap-btn" onclick="startGame([${i}])"><i style="background:${c.color}"></i><span>${c.no}　${c.title}</span><span class="small" style="margin-left:auto">${c.scenes.length}場面 ▶</span></button>`).join("")}
+    </div>
+    <p class="small" style="margin-top:14px">✍️マークの問題は、自分で答えを<b>打ちこむ</b>よ（ひらがなだと「漢字で書いてみよう」と教えてくれる）。まちがえたら4択で再チャレンジ。選ぶ問題でまちがえると…しばらく『もしもの歴史』が進んでから失敗！時をまきもどしてこたえなおそう。正答率に数えるのは、1回目で当てたときだけ。</p>
+  </div>`;
+}
+
+function startGame(plan){
+  state = {mode:"chap", review:false, tried:[], plan, pi:0, ci:plan[0], si:0, score:0, total:0, missed:[], answered:false, chapScore:{}};
+  chapterIntro();
+}
+
+function chapterIntro(){
+  state.mode="chap"; state.si=0; state.chapStart=state.score;
+  const c = CHAPTERS[state.ci];
+  renderTop();
+  app.innerHTML = `
+  <div class="card">
+    <div class="chap-band" style="background:${c.color}">
+      <div class="no">${c.no}</div>
+      <div class="ttl">${c.title}</div>
+      <div class="yr">${c.years}</div>
+    </div>
+    <div class="who"><div class="face">${c.leader.face}</div><div><div class="name">${c.leader.name}</div><div class="role">${c.leader.role}</div></div></div>
+    <p style="font-weight:500">${c.intro}</p>
+    <button class="btn main" onclick="scene()">はじめる（${c.scenes.length}場面）</button>
+  </div>`;
+  toTop();
+}
+
+
+
+function cur(){
+  if(state.review){const r=retryList[ri];return {c:CHAPTERS[r.ci], s:CHAPTERS[r.ci].scenes[r.si], ci:r.ci, si:r.si};}
+  return {c:CHAPTERS[state.ci], s:CHAPTERS[state.ci].scenes[state.si], ci:state.ci, si:state.si};
+}
+function whoOf(c,s){ return s.who || {face:c.leader.face, name:c.leader.name}; }
+function stepList(s, step){ return step===1 ? s.choices : s.why.choices; }
+function stepInput(s, step){ return step===1 ? s.in1 : s.why.input; }
+function SCQ(step){ const x=cur(); const s=x.s; const t=String(s.text||"").replace(/<[^>]+>/g,"").replace(/\s+/g," "); return "[場面"+(x.si+1)+"] "+(s.year||"")+"「"+t.slice(0,45)+(t.length>45?"…":"")+"」"+(step===1?s.q:s.why.q); }
+function stripName(q){ return q.replace(/^[^「]*「([\s\S]*)」$/,"$1"); }
+
+function choicesHTML(list, order, tried, handler){
+  return order.map((idx,k)=>{const t=tried.includes(idx);
+    return `<button class="choice${t?" tried":""}" data-idx="${idx}" ${t?"disabled":""} onclick="${handler}(${idx})"><span class="mk">${t?"✕":MARKS[k]}</span><span>${list[idx].t}${t?'<span class="small">（失敗した答え）</span>':""}</span></button>`}).join("");
+}
+function inputHTML(){
+  return `<div class="inbox">
+    <input id="ansIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここに答えを入力" onkeydown="if(event.key==='Enter'&&!event.isComposing){submitInput()}">
+    <button class="btn main" style="margin-top:10px" onclick="submitInput()">こたえる ✍️</button>
+    <button class="btn sub" style="margin-top:8px;font-size:15px;padding:10px" onclick="giveUp()">わからない…（4択にする）</button>
+    <div id="hint"></div>
+  </div>`;
+}
+
+function sceneHTML(){
+  const {c,s} = cur();
+  const w = whoOf(c,s);
+  const sub = state.review ? `${c.no} ${c.title}` : `場面 ${state.si+1} / ${c.scenes.length}`;
+  const step = state.step;
+  const tried = step===1 ? state.tried1 : state.tried2;
+  const list = stepList(s, step), order = step===1 ? state.order1 : state.order2;
+  const useInput = stepInput(s, step) && !state.fb[step];
+  const rewound = tried.length ? `<div class="rewind">⏪ 時をまきもどした！ もう一度、こたえなおそう</div>` : "";
+  const fbNote = state.fb[step] && !tried.length ? `<div class="rewind" style="background:var(--gold);color:#3b2a05">🔁 4択で再チャレンジ！</div>` : "";
+  const body = useInput ? inputHTML() : `<div>${choicesHTML(list, order, tried, step===1?"pick":"pickWhy")}</div>`;
+  let top;
+  if(step===1){
+    top = `<div class="q">${s.q}${useInput?' <span class="tag">✍️ 書いてこたえる</span>':''}</div>`;
+  }else{
+    const okc = s.choices.find(x=>x.ok);
+    top = `<div class="adopted">✅ あなたのこたえ「${okc.t}」が採用された！</div>
+      <div class="who" style="margin-top:12px"><div class="face">${w.face}</div><div class="name">${w.name}</div></div>
+      <div class="bubble why">${stripName(s.why.q)}</div>
+      <div class="q">${useInput?'書いてこたえよう <span class="tag">✍️</span>':'こたえて、説明しよう'}</div>`;
+  }
+  return `
+  <div class="card">
+    ${rewound}${fbNote}
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="year">${s.year}</span><span class="small">${sub}</span></div>
+    <div class="who"><div class="face">${w.face}</div><div class="name">${w.name}</div></div>
+    <div class="bubble">${s.text}</div>
+    ${top}${(state.qr&&state.qr[step])||""}
+    <div id="hintArea">${hintHTML(step)}</div>
+    ${body}
+    <div id="res"></div>
+  </div>`;
+}
+
+/* ヒント：場面の h（1段目）・wh（2段目）と、ことばの意味 g（その段の画面に出ている言葉だけ） */
+function plain(x){ return String(x||"").replace(/<[^>]+>/g,""); }
+function hintData(step){
+  const {s} = cur();
+  const h = step===1 ? s.hint1 : s.hint2;
+  const vis = step===1 ? plain(s.text)+plain(s.q)+s.choices.map(x=>x.t).join("") : plain(s.why.q)+s.why.choices.map(x=>x.t).join("");
+  const words = (s.words||[]).filter(w=>vis.indexOf(w[0])>=0);
+  return (h||words.length) ? {h, words} : null;
+}
+function hintHTML(step){
+  const d = hintData(step); if(!d) return "";
+  if(!state.hint[step]) return `<button class="hintbtn" onclick="openHint(${step})">💡 ヒント・ことばの意味</button>`;
+  return `<div class="hintopen">${d.h?`<div class="hh">💡 ${d.h}</div>`:""}${d.words.length?`<dl>${d.words.map(w=>`<dt>📖 ${w[0]}：</dt><dd>${w[1]}</dd>`).join("")}</dl>`:""}</div>`;
+}
+function openHint(step){ state.hint[step]=true; const el=document.getElementById("hintArea"); if(el) el.innerHTML=hintHTML(step); }
+function hintNote(step){ return state.hint&&state.hint[step] ? "ヒントを見た" : ""; }
+function render(){ app.innerHTML = sceneHTML(); renderTop(); toTop(); }
+
+function scene(){
+  state.mode="scene"; state.answered=false; state.step=1; state.tried1=[]; state.tried2=[];
+  state.fb={1:false,2:false}; state.tallied={1:false,2:false}; state.hint={1:false,2:false};
+  const {s,c} = cur();
+  /* 一度でもまちがえた問題に、その問題の正答率を出す（hubkit.js）。HUB.log と同じ sec・q・step */
+  state.qr={1:"",2:""};
+  try{ if(window.HUBKIT&&HUBKIT.qrate) state.qr={1:HUBKIT.qrate({sec:c.no+" "+c.title,q:SCQ(1),step:"判断"}),2:HUBKIT.qrate({sec:c.no+" "+c.title,q:SCQ(2),step:"理由"})}; }catch(e){}
+  state.order1 = shuffle(s.choices.map((x,i)=>i));
+  state.order2 = shuffle(s.why.choices.map((x,i)=>i));
+  render();
+}
+function rewind(){ state.answered=false; render(); }
+
+function showRes(html){
+  const r = document.getElementById("res");
+  r.innerHTML = html;
+  setTimeout(()=>r.scrollIntoView({behavior:"smooth",block:"start"}),80);
+}
+function lockChoices(idx, cls){
+  document.querySelectorAll(".choice").forEach(b=>{ b.disabled=true; if(+b.dataset.idx===idx) b.classList.add(cls); });
+}
+function tally(ok, step, wrong, note){
+  if(state.tallied[step]) return;
+  state.tallied[step]=true;
+  const {ci,si} = cur();
+  if(state.review){ if(ok) rScore++; return; }
+  state.total++;
+  if(ok) state.score++;
+  else state.missed.push({ci, si, step, wrong, note:note||""});
+}
+
+/* 書いてこたえる */
+function norm(t){
+  return (t||"").normalize("NFKC").replace(/[\s　「」『』()（）・、。,.!！?？]/g,"").replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60)).replace(/[龍澤邊邉齋鷗濱廣澁德髙﨑廐廏]/g,c=>"竜沢辺辺斎鴎浜広渋徳高崎厩厩"["龍澤邊邉齋鷗濱廣澁德髙﨑廐廏".indexOf(c)]).replace(/尊皇/g,"尊王").replace(/らいちょう/g,"らいてう").replace(/雷鳥/g,"らいてう").replace(/(\p{sc=Han})[がゖけ](?=\p{sc=Han})/gu,"$1が");
+}
+function submitInput(){
+  if(state.answered) return;
+  const el = document.getElementById("ansIn"); if(!el) return;
+  const v = el.value; const nv = norm(v);
+  if(!nv){ document.getElementById("hint").innerHTML='<div class="hintbox">答えを入力してね</div>'; return; }
+  const {s} = cur(); const step=state.step; const inp = stepInput(s, step);
+  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(step), step:step===1?"判断":"理由", ans:v, ok:inp.ans.some(a=>norm(a)===nv), correct:inp.ans[0], kind:"記述", mode:state.review?"復習":"本番", note:[(!inp.ans.some(a=>norm(a)===nv)&&inp.kana.some(k=>norm(k)===nv))?"読みは合っている（漢字で書けず）":"", hintNote(step)].filter(Boolean).join("・")});
+  if(inp.ans.some(a=>norm(a)===nv)){
+    state.answered=true; el.disabled=true;
+    tally(true, step, v);
+    if(step===1){
+      showRes(`<div class="result good"><div class="head">⭐ 正解！「${inp.ans[0]}」</div><div>…でも、まだ終わりじゃない。つぎの質問が来るぞ！</div></div>
+        <button class="btn main" onclick="toWhy()">つぎへ ▶</button>`);
+    } else finishScene(true, `⭐ 正解！「${inp.ans[0]}」`);
+    renderTop();
+    return;
+  }
+  if(inp.kana.some(k=>norm(k)===nv)){
+    document.getElementById("hint").innerHTML='<div class="hintbox">👀 読みはOK！こんどは<b>漢字</b>で書いてみよう</div>';
+    return;
+  }
+  wrongInput(v);
+}
+function giveUp(){ if(state.answered) return; const {c,s}=cur(); HUB.log({sec:c.no+" "+c.title, q:SCQ(state.step), step:state.step===1?"判断":"理由", ans:"（わからない）", ok:false, correct:(stepInput(s,state.step)||{ans:[""]}).ans[0], kind:"記述", mode:state.review?"復習":"本番", note:hintNote(state.step)}); wrongInput(""); }
+function wrongInput(v){
+  state.answered=true;
+  const {s}=cur(); const step=state.step;
+  tally(false, step, v?v:"（わからない）", "");
+  state.fb[step]=true;
+  renderTop();
+  showRes(`<div class="result bad"><div class="head">${v?`💦 「${v}」はちがうみたい…`:"🤔 だいじょうぶ、ここから思い出そう"}</div><div>4つの中から選んで、再チャレンジ！</div></div>
+    <button class="btn main" onclick="rewind()">🔁 4択で再チャレンジ</button>`);
+}
+
+/* 1段目：選ぶ */
+function pick(idx){
+  if(state.answered) return; state.answered=true;
+  const {s} = cur();
+  const ch = s.choices[idx];
+  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(1), step:"判断", ans:ch.t, ok:!!ch.ok, correct:(s.choices.find(x=>x.ok)||{}).t, kind:"選択", mode:state.review?"復習":"本番", note:hintNote(1)});
+  const first = !state.tallied[1];
+  tally(!!ch.ok, 1, ch.t, ch.note);
+  if(ch.ok){
+    lockChoices(idx,"ok");
+    const head = first ? "⭐ 名助言！" : "✅ こんどは正解！<span class='small'>（正答率に数えるのは1回目で当てたときだけ）</span>";
+    showRes(`<div class="result good"><div class="head">${head}</div><div>…でも、まだ終わりじゃない。つぎの質問が来るぞ！</div></div>
+      <button class="btn main" onclick="toWhy()">つぎへ ▶</button>`);
+    renderTop();
+  }else{
+    lockChoices(idx,"picked");
+    renderTop();
+    showRes(`<div class="ifbox"><div class="head">📜 あなたのこたえが採用された…</div><div>${ch.then}</div></div>
+      <button class="btn main" onclick="reveal(${idx})">それで…どうなった？ ▶</button>`);
+  }
+}
+function reveal(idx){
+  const {s} = cur();
+  const ch = s.choices[idx];
+  state.tried1.push(idx);
+  const end = String(ch.end||"").split("｜");
+  const head = ch.end ? `<div class="head">💀 バッドエンド「${end[0]}」</div><div>${end[1]||""}</div>` : `<div class="head">💥 失敗！歴史はそうは進まなかった…</div>`;
+  showRes(`<div class="result bad">${head}</div>
+      <button class="btn main" onclick="rewind()">⏪ 時をまきもどして、こたえなおす</button>`);
+}
+function toWhy(){ state.step=2; state.answered=false; render(); }
+
+/* 2段目 */
+function pickWhy(idx){
+  if(state.answered) return; state.answered=true;
+  const {s} = cur();
+  const ch = s.why.choices[idx];
+  HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(2), step:"理由", ans:ch.t, ok:!!ch.ok, correct:(s.why.choices.find(x=>x.ok)||{}).t, kind:"選択", mode:state.review?"復習":"本番", note:hintNote(2)});
+  const first = !state.tallied[2];
+  tally(!!ch.ok, 2, ch.t, ch.note);
+  renderTop();
+  if(ch.ok){
+    lockChoices(idx,"ok");
+    finishScene(first, first ? "⭐ 見事！" : "✅ こんどは納得してもらえた！");
+  }else{
+    lockChoices(idx,"ng");
+    state.tried2.push(idx);
+    showRes(`<div class="result bad"><div class="head">🤔 ${ch.back}</div>${ch.later?`<div class="later">📜 のちの話：${ch.later}</div>`:""}</div>
+      <button class="btn main" onclick="rewind()">⏪ こたえなおす</button>`);
+  }
+}
+function finishScene(first, head){
+  const {c,s} = cur();
+  const isLast = state.review ? ri===retryList.length-1 : state.si===c.scenes.length-1;
+  const next = state.review ? (isLast?"retryEnd()":"ri++;scene()") : (isLast?"chapterEnd()":"nextScene()");
+  const label = state.review ? (isLast?"復習の結果へ":"次へ ▶") : (isLast?"この章のまとめへ":"次の場面へ ▶");
+  showRes(`<div class="result good"><div class="head">${head}</div><div class="exp">${s.exp}</div><span class="key">🔑 ${s.key}</span></div>
+    <button class="btn main" onclick="${next}">${label}</button>`);
+}
+
+function nextScene(){ state.si++; scene(); }
+
+function chapterEnd(){
+  state.mode="chapEnd";
+  const c = CHAPTERS[state.ci];
+  const got = state.score - state.chapStart;
+  HUB.mark("章クリア",{sec:c.no+" "+c.title, note:"1回目で正解 "+got});
+  state.chapScore[state.ci] = got;
+  renderTop();
+  const hasNext = state.pi < state.plan.length-1;
+  const nextIdx = state.ci+1;
+  app.innerHTML = `
+  <div class="card">
+    <div class="chap-band" style="background:${c.color}">
+      <div class="no">${c.no} クリア！</div>
+      <div class="ttl">${c.title}</div>
+    </div>
+    <div class="center"><div class="small" style="font-weight:800">この章の正答率</div><div style="font-size:30px;font-weight:900">${Math.round(got/(c.scenes.length*2)*100)}%</div><div class="small">1回目で正解 ${got} / ${c.scenes.length*2}問</div></div>
+    <h3>🔑 この章のキーワード</h3>
+    <div class="kw">${c.keywords.map(k=>`<span>${k}</span>`).join("")}</div>
+    ${hasNext
+      ? `<button class="btn main" onclick="nextChapter()">次の時代へ ▶</button><button class="btn sub" onclick="finalScreen()">ここまでの結果を見る</button>`
+      : `<button class="btn main" onclick="finalScreen()">結果を見る 🏆</button>
+         ${state.plan.length===1 && nextIdx<CHAPTERS.length ? `<button class="btn sub" onclick="startGame([${nextIdx}])">続けて${CHAPTERS[nextIdx].no}「${CHAPTERS[nextIdx].title}」へ ▶</button>`:""}`}
+  </div>`;
+  toTop();
+}
+
+function nextChapter(){ state.pi++; state.ci = state.plan[state.pi]; chapterIntro(); }
+
+function summaryTable(){ return typeof SUMMARY==="function"?SUMMARY():""; }
+
+function finalScreen(){
+  state.mode="final";
+  renderTop();
+  const pct = state.total ? Math.round(state.score/state.total*100) : 0;
+  const r = RANKS.find(x=>pct>=x.min);
+  const played = Object.keys(state.chapScore).map(Number);
+  app.innerHTML = `
+  <div class="card center">
+    <div class="big-emoji">${r.face}</div>
+    <div class="small" style="font-weight:700">あなたの相談役ランク</div>
+    <div class="rank">${r.name}</div>
+    <div class="scorebig">${state.score}<span style="font-size:24px"> / ${state.total}</span></div>
+    <p style="font-weight:700">${r.msg}</p>
+    <div class="chap-list" style="text-align:left">
+      ${played.map(i=>{const c=CHAPTERS[i];const g=state.chapScore[i];return `<div><i style="background:${c.color}"></i>${c.title}<span style="margin-left:auto;font-weight:800">${Math.round(g/(c.scenes.length*2)*100)}%</span></div>`}).join("")}
+    </div>
+  </div>
+  ${state.missed.length?`
+  <div class="card" style="margin-top:18px">
+    <h2>🔁 復習リスト（${state.missed.length}問）</h2>
+    ${state.missed.map(m=>{const c=CHAPTERS[m.ci], s=c.scenes[m.si]; const list = m.step===1?s.choices:s.why.choices; const ok=list.find(x=>x.ok); const q = m.step===1 ? s.text.replace(/<br>/g," ")+"<br>→ "+s.q : s.why.q;
+      return `<div class="miss"><div class="t">${c.no} ${c.title}・${s.year}・${m.step===1?"助言":"なぜ？"}</div><div style="font-weight:700">${q}</div><div class="small">あなたの答え：${m.wrong}</div><div class="ans">正解：${ok.t}</div>${m.note?`<div class="small" style="color:#5a3a33">${m.note}</div>`:""}</div>`}).join("")}
+  </div>`:`<div class="card center" style="margin-top:18px"><h2>🎉 パーフェクト！</h2><p>選択肢の順番は毎回変わるので、もう一度やっても力だめしになるよ。</p></div>`}
+  ${summaryTable()}
+  ${state.missed.length?`<button class="btn main" onclick="retryMissed()">まちがえた場面だけ挑戦する</button>`:""}
+  <button class="btn ${state.missed.length?"sub":"main"}" onclick="titleScreen()">タイトルにもどる</button>`;
+  toTop();
+}
+
+/* まちがえた場面だけ再挑戦 */
+let retryList = [], ri = 0, rScore = 0;
+function retryMissed(){
+  retryList = []; state.missed.forEach(m=>{ if(!retryList.some(r=>r.ci===m.ci&&r.si===m.si)) retryList.push({ci:m.ci, si:m.si}); });
+  ri = 0; rScore = 0; state.review = true;
+  scene();
+}
+function retryEnd(){
+  topEl.innerHTML = `<span class="pill">🔁 復習モード</span>`; pfill.style.width="100%";
+  app.innerHTML = `
+  <div class="card center">
+    <div class="big-emoji">${rScore===retryList.length*2?"🎉":"💪"}</div>
+    <h2>復習 1回目で正解 ${rScore} / ${retryList.length*2}問</h2>
+    <p style="font-weight:700">${rScore===retryList.length*2?"苦手を全部つぶせた！":"あと少し。もう一度チャレンジしてみよう。"}</p>
+    <button class="btn main" onclick="titleScreen()">タイトルにもどる</button>
+  </div>`;
+}
+
+titleScreen();
+if(window.CATS) CATS.auto(CHAPTERS.map(c=>c.title), startGame);
+</script>
+</body>
+</html>
