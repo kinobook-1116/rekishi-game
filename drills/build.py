@@ -65,12 +65,15 @@ def hits(g,t):
             if re.search(('(?<!'+KATA+')' if re.match(KATA,p) else '')+re.escape(p)+('(?!'+KATA+')' if re.search(KATA+'$',p) else ''),t): return True
         else: return True
     return False
-YEAR=re.compile(r'（\d{3,4}(〜\d{3,4})?年[^）]*）|(?<![約万\d〜])(\d{3,4}(〜\d{3,4})?年)(?![間前代あ以])(\d{1,2}月)?(\d{1,2}日)?(ごろ|ころ)?(に|、|の|から|まで)?')
+YEAR=re.compile(r'（\d{3,4}(〜\d{3,4})?年[^）]*）|(?<![約万\d〜])(\d{3,4}(〜\d{3,4})?年)(と\d{3,4}年)?(?![間前代あ以])(\d{1,2}月)?(\d{1,2}日)?(ごろ|ころ)?(の(終わり|はじめ|初め|半ば|末)(ごろ)?)?(からは|には|にも|は|に|、|の|から|まで)?')
 def noyear(t):
     """西暦年を消す（年代で答えが決まる問題にしない）"""
-    t=YEAR.sub('',t)
+    t=YEAR.sub('§',t)
+    # 「723年に出された、…」の年を消したときの切れはし（「出された、」）も消す
+    t=re.sub(r'(^|。)§[^、。§が]{1,7}?(た|れた)、',r'\1',t)
+    t=t.replace('§','')
     t=re.sub(r'^(定めた|結んだ|出した|始まった|起きた)、','',t)   # 「1947年に定めた、…」の年を消したときの切れはし
-    t=re.sub(r'^[、・ ]+','',t); t=re.sub(r'（ *）','',t); t=re.sub(r'、、','、',t)
+    t=re.sub(r'^[、・ ]+','',t); t=re.sub(r'（ *）','',t); t=re.sub(r'、、','、',t); t=re.sub(r'(^|。)、',r'\1',t)
     return t
 def clue(g):
     if base(g['w']) in QTEXT: return ('desc',QTEXT[base(g['w'])])
@@ -123,6 +126,7 @@ def leaks(text,ans,others):
 COUNTRY={'米':['アメリカ','米'],'ソ':['ソ連','ソビエト'],'中':['中国','中華','北京'],'韓':['韓国','韓'],'朝':['朝鮮'],'清':['清'],'英':['イギリス','英'],'露':['ロシア','露'],'独':['ドイツ'],'伊':['イタリア'],'宋':['宋'],'明':['明'],'隋':['隋'],'唐':['唐']}
 LEAKS=[]
 def okc(x,pick=()):
+    if base(x['w']) in NOTERM: return False   # 用語でない言葉の説明は、ほかの言葉につけかえない
     c=clue(x)
     if not (c and c[0]=='desc'): return False
     t=first(c[1])
@@ -130,7 +134,10 @@ def okc(x,pick=()):
 def first(d):
     d=noyear(d)
     m=re.match(r'(.+?。)',d); t=m.group(1) if m else d
-    return t if len(t)>=12 else d
+    if len(t)>=12: return t
+    # 1文目が短い（「米づくり。」など）ときは2文目まで（説明ぜんぶにすると、正しい文だけ長くなって答えがわかる）
+    m=re.match(r'(.+?。.+?。)',d)
+    return m.group(1) if m else d
 def hide(g,d):
     for p in sorted(set(parts(g['w'])),key=len,reverse=True): d=d.replace(p,'これ')
     return d
@@ -154,7 +161,7 @@ def tfq(ws,rnd,cname):
               if not any(related(a['w'],b['w']) or any(p in first(b['d']) for p in parts(a['w'])) for a in pick for b in pick if a is not b): break
           opts=[]; ans=[]; notes=[]; used=set()
           for i,g in enumerate(pick):
-              true_=i<nt
+              true_=i<nt or base(g['w']) in NOTERM
               if true_:
                   opts.append("「"+base(g['w'])+"」は、"+first(g['d']))
               else:
@@ -179,6 +186,7 @@ HIER={"大名":"親藩 譜代大名 外様大名 戦国大名 守護大名 キ�
  "仏教":"天台宗 真言宗 禅宗 浄土教 鎌倉仏教","士族の反乱":"西南戦争","不平等条約":"日米修好通商条約","尊王攘夷運動":"","土一揆":"正長の土一揆"}
 # 説明がほとんど同じで、入れかえても「まちがい」と言い切れない組（正誤問題・説明→言葉の選択肢に同時に出さない）
 NOTSWAP=[("西郷隆盛","大久保利通"),("西郷隆盛","木戸孝允"),("大久保利通","木戸孝允"),("中大兄皇子","天智天皇"),("中臣鎌足","天智天皇"),
+ ("護憲運動","大正デモクラシー"),("労働運動","大正デモクラシー"),("労働運動","社会運動"),("社会運動","大正デモクラシー"),("キリシタン大名","戦国大名"),("有田焼","特産物"),("南蛮貿易","中継貿易"),("遣隋使","遣唐使"),("田沼意次","松平定信"),("田沼意次","水野忠邦"),("松平定信","水野忠邦"),("不平等条約","日朝修好条規"),
  ("足利尊氏","楠木正成"),("楠木正成","新田義貞"),("足利尊氏","新田義貞"),("封建制度","御恩と奉公"),("兵農分離","士農工商"),("兵農分離","刀狩")]
 NS={frozenset(x) for x in NOTSWAP}
 def related(a,b):
@@ -194,7 +202,7 @@ def ok_distr(g,x):
     return True
 EORD=[e[0] for e in ERAS]
 for g in G: g['k']=kind(g)
-EXTRA={"都":["難波宮","大津宮","長岡京","恭仁京"],"一族":["物部氏","大伴氏","平氏","北条氏"],
+EXTRA={"近代の実業家":["岩崎弥太郎","五代友厚","豊田佐吉"],"軍人":["乃木希典","大山巌","山本五十六"],"近代の画家":["横山大観","岡倉天心","高村光雲"],"近代の文学者":["森鴎外","正岡子規","石川啄木"],"近代の医学者":["高峰譲吉","鈴木梅太郎"],"楽器":["琵琶","尺八","琴"],"仏像":["釈迦三尊像","阿弥陀如来像","金剛力士像","興福寺の阿修羅像"],"詩歌":["俳句","和歌","連歌"],"古墳の形":["円墳","方墳","前方後方墳"],"古墳":["稲荷山古墳","江田船山古墳","高松塚古墳"],"土器・焼き物":["土師器"],"都":["難波宮","大津宮","長岡京","恭仁京"],"一族":["物部氏","大伴氏","平氏","北条氏"],
  "宗派":["浄土宗","浄土真宗","時宗","日蓮宗","臨済宗","曹洞宗"],"仏教の系統":["密教","法華信仰"],"儒学の学派":["陽明学","古学","古文辞学"],"学問":["洋学","心学","漢学"],"時代の仏教":["奈良仏教","平安仏教","国家仏教"],"宗教":["神道","道教"],"遺跡の種類":["円墳","方墳","高地性集落"],"町の種類":["寺内町","門前町","港町"],"周辺の国":["朝鮮","シャム（タイ）","ルソン（フィリピン）"],"中国の王朝":["隋","漢","秦","魏"],"朝鮮半島の国":["新羅","高句麗"],"古代日本の小国":["伊都国","狗奴国"],"世界のできごと":["フランス革命","アメリカ独立戦争","辛亥革命","名誉革命"],"改革":["正徳の治","寛政の改革","天保の改革"],"条約の内容":["最恵国待遇"],
  # 人物（@のあとは、使ってよい時代）
  "将軍":["徳川秀忠@edo1","徳川家斉@edo2,bakumatsu","徳川家茂@bakumatsu","足利義昭@muromachi,azuchi"],
@@ -204,7 +212,7 @@ EXTRA={"都":["難波宮","大津宮","長岡京","恭仁京"],"一族":["物部
  "開国前後に来た欧米人":["レザノフ@edo2,bakumatsu"],"日本と関わった欧米人":["ガスパル=ヴィレラ@kamakura,azuchi","イグナティウス=ロヨラ@kamakura,azuchi","ルイス=フロイス@kamakura,azuchi"],"アジアの人物":["チンギス=ハン","李成桂","尚巴志"],
  "世界の指導者":["ルーズベルト@showa1,showa2","毛沢東@showa1,showa2"]}
 from kind import NEAR
-PREFER={"台場":["五稜郭","出島","居留地"]}
+PREFER={"台場":["五稜郭","出島","居留地"],"市川房枝":["与謝野晶子","津田梅子","吉野作造"],"平塚らいてう":["与謝野晶子","津田梅子","吉野作造"],"津田梅子":["樋口一葉","与謝野晶子","新渡戸稲造"],"ラジオ放送":["郵便制度","電信","テレビ放送"],"戦国大名":["守護大名","国人","地頭"],"キリシタン大名":["守護大名","宣教師","南蛮人"],"貧窮問答歌":["防人の歌","古今和歌集","風土記"],"太政官":["大宰府","神祇官","国府"],"間宮林蔵":["伊能忠敬","杉田玄白","本居宣長"],"ポーツマス条約":["下関条約","日米修好通商条約","日英同盟"],"貴族院":["衆議院","参議院","枢密院"],"植民地":["租借地","居留地","開港地"],"立憲改進党":["自由党","立憲政友会","憲政会"],"太平洋戦争":["日中戦争","日露戦争","第一次世界大戦"],"解体新書":["蘭学事始","古事記伝","大日本沿海輿地全図"],"藩校":["寺子屋","昌平坂学問所","鳴滝塾"],"冷たい戦争":["朝鮮戦争","ベトナム戦争","第二次世界大戦"],"朝鮮戦争":["ベトナム戦争","日中戦争","太平洋戦争"],"摂政":["関白","太政大臣","征夷大将軍"],"法隆寺":["四天王寺","飛鳥寺","東大寺"]}
 # 外国人は数が少ないので、同じグループならどの時代からでも借りる
 FOREIGN={"開国前後に来た欧米人","日本と関わった欧米人","アジアの人物","世界の指導者"}
 def same_kind(g,ws,words,rnd,n):
@@ -212,7 +220,7 @@ def same_kind(g,ws,words,rnd,n):
     out=[]
     # 種類の自動判定ではそろわない言葉は、まちがえやすい言葉をここで決める
     if base(g['w']) in PREFER:
-        out=[x for w in PREFER[base(g['w'])] for x in G if base(x['w'])==w][:n]
+        out=[([x for x in G if base(x['w'])==w] or [{'w':w,'d':'','k':g['k'],'e':g['e']}])[0] for w in PREFER[base(g['w'])]][:n]
     def add(c):
         c=[x for x in c if base(x['w']) not in NOTERM and x['k']==g['k'] and ok_distr(g,x) and x not in out and base(x['w'])!=base(g['w'])]
         rnd.shuffle(c)
@@ -275,8 +283,10 @@ for eid,ename,esub in ERAS:
                     tail=sx; ans=[w0,w0[:-len(sx)]]; kn=[r0,r0[:-len(sk)]]; break
             for a0,(a1,k1) in ALT.items():
                 if w0==a0: ans=ans+[a1]; kn=kn+[k1]
-            if cl[0]=='desc': cz=cl[1]+"<br>👉 答え：＿＿"+tail
-            else: cz=cl[1].replace('（　　　）','＿＿'+tail)
+            if tail and not all(o.endswith(tail) for o in opts): tail_show=''   # 「＿＿条約」の形で正解がわかるときは、後ろの部分を出さない
+            else: tail_show=tail
+            if cl[0]=='desc': cz=cl[1]+"<br>👉 答え：＿＿"+tail_show
+            else: cz=cl[1].replace('（　　　）','＿＿'+tail_show)
             ts.append({"cloze":cz,"ans":ans,"kana":kn,"choices":opts,"exp":w0+"（"+g['r']+"）"+("<br>💡"+g['x'] if g.get('x') else "")})
         rnd.shuffle(qs); rnd.shuffle(ts)
         n1=f"{cname}のことば①（説明→言葉）"; n2=f"{cname}のことば②（書いてみよう）"
@@ -286,10 +296,10 @@ for eid,ename,esub in ERAS:
             cats+= [[n1,cid],[n2,cid]]
         # 言葉が少ない分野は、同じ時代のほかの分野の言葉もまぜて正誤問題をつくる（分野がすこし重なってもよい）
         tws=ws if len(ws)>=5 else ws+[x for x in words if x not in ws]
-        tq=tfq(tws,rnd,ERA_LABEL.get(eid,ename+"時代")+"の"+CTOPIC.get(cid,cname))
+        tq=tfq(tws,rnd,ERA_LABEL.get(eid,ename+"時代")+("の"+CTOPIC.get(cid,cname) if len(ws)>=5 else ""))
         if len(tq)>=2:
             n3=f"{cname}のことば③（正誤問題）"
-            stages.append({"type":"tf","name":n3,"intro":f"{ename}の{cname}の言葉と説明の組み合わせ。正しい？まちがい？「1つ」「2つ」「すべて」「誤っているもの」をよく読もう。","qs":tq})
+            stages.append({"type":"tf","name":n3,"intro":f"{ename}{'の'+cname if len(ws)>=5 else ''}の言葉と説明の組み合わせ。正しい？まちがい？「1つ」「2つ」「すべて」「誤っているもの」をよく読もう。","qs":tq})
             cats.append([n3,cid])
     # 地名・地図（drills/maps.json → tools/mkmap.py が maps.js を書く）
     MJ=json.load(open(os.path.join(root,'drills','maps.json'),encoding='utf-8'))
