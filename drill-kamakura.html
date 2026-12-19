@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612190926"></script><script src="admin.js?v=202612190926"></script>
+<head><script src="cloud.js?v=202612190930"></script><script src="admin.js?v=202612190930"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>鎌倉 分野別ドリル</title>
@@ -177,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612190926"></script><script src="hubkit.js?v=202612190926"></script><script src="items.js?v=202612190926"></script><script src="maps.js?v=202612190926"></script><script src="cats.js?v=202612190926"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612190930"></script><script src="hubkit.js?v=202612190930"></script><script src="items.js?v=202612190930"></script><script src="maps.js?v=202612190930"></script><script src="cats.js?v=202612190930"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -382,7 +382,7 @@ const APP = {
 "exp": "侍所（さむらいどころ）：鎌倉幕府で、御家人をまとめ、軍事や警察を受けもった役所。"
 },
 {
-"q": "この説明にあてはまる言葉は？　鎌倉幕府の3代執権。有力な御家人の話し合いを重んじ、御成敗式目を定めた。",
+"q": "この説明にあてはまる言葉は？　鎌倉幕府の3代執権。頼朝以来の先例や武士の慣習をもとに、武家のための最初の法律を定めた。",
 "opts": [
 "北条泰時",
 "北条政子",
@@ -390,7 +390,7 @@ const APP = {
 "北条時宗"
 ],
 "ans": 0,
-"exp": "北条泰時（ほうじょうやすとき）：鎌倉幕府の3代執権。有力な御家人の話し合いを重んじ、1232年に御成敗式目を定めた。"
+"exp": "北条泰時（ほうじょうやすとき）：鎌倉幕府の3代執権。頼朝以来の先例や武士の慣習をもとに、武家のための最初の法律を定めた（1232年）。"
 }
 ]
 },
@@ -483,7 +483,7 @@ const APP = {
 "exp": "後鳥羽上皇（ごとばじょうこう）"
 },
 {
-"cloze": "鎌倉幕府の3代執権。有力な御家人の話し合いを重んじ、御成敗式目を定めた。<br>👉 答え：＿＿",
+"cloze": "鎌倉幕府の3代執権。頼朝以来の先例や武士の慣習をもとに、武家のための最初の法律を定めた。<br>👉 答え：＿＿",
 "ans": [
 "北条泰時"
 ],
@@ -1596,7 +1596,7 @@ const APP = {
 {
 "q": "鎌倉時代の外交について、正しいものを2つえらぼう",
 "opts": [
-"「北条時宗」は、鎌倉幕府の3代執権。有力な御家人の話し合いを重んじ、御成敗式目を定めた。",
+"「北条時宗」は、鎌倉幕府の3代執権。頼朝以来の先例や武士の慣習をもとに、武家のための最初の法律を定めた。",
 "「石塁」は、文永の役のあと、元がふたたびせめてくるのにそなえて、博多湾の海岸に築いた石の防壁（元寇防塁）。",
 "「マルコ=ポーロ」は、元の皇帝フビライに仕えたイタリアの商人。",
 "「弘安の役」は、元が高麗の兵をあわせた約3万の軍で博多湾岸にせめてきた戦い。"
@@ -2378,6 +2378,6 @@ function tDone(st,q,head){
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 (function(){ let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 </script>
-<script src="tf.js?v=202612190926"></script>
+<script src="tf.js?v=202612190930"></script>
 </body>
 </html>
