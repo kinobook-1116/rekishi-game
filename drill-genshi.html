@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612190959"></script><script src="admin.js?v=202612190959"></script>
+<head><script src="cloud.js?v=202612191005"></script><script src="admin.js?v=202612191005"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>原始・古墳 分野別ドリル</title>
@@ -177,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612190959"></script><script src="hubkit.js?v=202612190959"></script><script src="items.js?v=202612190959"></script><script src="maps.js?v=202612190959"></script><script src="cats.js?v=202612190959"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612191005"></script><script src="hubkit.js?v=202612191005"></script><script src="items.js?v=202612191005"></script><script src="maps.js?v=202612191005"></script><script src="cats.js?v=202612191005"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -233,7 +233,7 @@ const APP = {
 "古墳",
 "環濠集落",
 "貝塚",
-"高地性集落"
+"方墳"
 ],
 "ans": 0,
 "exp": "古墳（こふん）：土を高くもり上げてつくった、王や豪族の墓。3世紀後半から近畿地方を中心につくられはじめ、ヤマト政権の力が広がるとともに各地にあらわれた。表面に石をしきつめ、埴輪をならべたものも多い。"
@@ -242,34 +242,12 @@ const APP = {
 "q": "この説明にあてはまる言葉は？　王や豪族の大きな墓が各地でさかんにつくられた、3世紀後半から7世紀ごろまでの時代。",
 "opts": [
 "古墳時代",
-"弥生時代",
 "旧石器時代",
+"弥生時代",
 "縄文時代"
 ],
 "ans": 0,
 "exp": "古墳時代（こふんじだい）：各地で古墳がさかんにつくられた、3世紀後半から7世紀ごろまでの時代。"
-},
-{
-"q": "この説明にあてはまる言葉は？　ふだんくらす平地などで、まわりを深い堀でぐるりとかこんだ弥生時代のむら。弥生時代、米や土地をめぐる争いがふえたため、外からせめこまれないように守りをかためた。さくや物見やぐらをそなえたものもある。",
-"opts": [
-"環濠集落",
-"古墳",
-"貝塚",
-"高地性集落"
-],
-"ans": 0,
-"exp": "環濠集落（かんごうしゅうらく）：ふだんくらす平地などで、まわりを深い堀でぐるりとかこんだ弥生時代のむら。弥生時代、米や土地をめぐる争いがふえたため、外からせめこまれないように守りをかためた。さくや物見やぐらをそなえたものもある。"
-},
-{
-"q": "この説明にあてはまる言葉は？　大阪府堺市にある、日本で最大の前方後円墳。全長は約486mで、仁徳天皇の墓と伝えられ、まわりを三重の堀がかこむ。",
-"opts": [
-"大仙古墳",
-"稲荷山古墳",
-"江田船山古墳",
-"高松塚古墳"
-],
-"ans": 0,
-"exp": "大仙古墳（だいせんこふん）：大阪府堺市にある、日本で最大の前方後円墳（大山古墳とも書く）。全長は約486mで、5世紀につくられ、仁徳天皇の墓と伝えられている。まわりを三重の堀がかこむ。これほど大きな墓をつくれたことから、大王が多くの人々を動かす強い力をもっていたことがわかる。"
 },
 {
 "q": "この説明にあてはまる言葉は？　佐賀県にある、弥生時代を代表する集落の遺跡。二重の堀にかこまれた国内最大級の環濠集落で、物見やぐらのあとや、遺体をおさめた大きなかめ棺がたくさん見つかった。",
@@ -281,6 +259,17 @@ const APP = {
 ],
 "ans": 0,
 "exp": "吉野ヶ里遺跡（よしのがりいせき）：佐賀県にある、弥生時代を代表する集落の遺跡。二重の堀にかこまれた国内最大級の環濠集落で、物見やぐらのあとや、遺体をおさめた大きなかめ棺がたくさん見つかった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
+},
+{
+"q": "この説明にあてはまる言葉は？　大阪府堺市にある、日本で最大の前方後円墳。全長は約486mで、仁徳天皇の墓と伝えられ、まわりを三重の堀がかこむ。",
+"opts": [
+"大仙古墳",
+"江田船山古墳",
+"稲荷山古墳",
+"高松塚古墳"
+],
+"ans": 0,
+"exp": "大仙古墳（だいせんこふん）：大阪府堺市にある、日本で最大の前方後円墳（大山古墳とも書く）。全長は約486mで、5世紀につくられ、仁徳天皇の墓と伝えられている。まわりを三重の堀がかこむ。これほど大きな墓をつくれたことから、大王が多くの人々を動かす強い力をもっていたことがわかる。"
 }
 ]
 },
@@ -290,22 +279,6 @@ const APP = {
 "intro": "原始・古墳の政治の言葉を漢字で書けるかな？ひらがなで読みが合っていたら教えてくれるよ。",
 "q": "説明を読んで、＿＿に入る言葉を書こう",
 "qs": [
-{
-"cloze": "ふだんくらす平地などで、まわりを深い堀でぐるりとかこんだ弥生時代のむら。弥生時代、米や土地をめぐる争いがふえたため、外からせめこまれないように守りをかためた。さくや物見やぐらをそなえたものもある。<br>👉 答え：＿＿",
-"ans": [
-"環濠集落"
-],
-"kana": [
-"かんごうしゅうらく"
-],
-"choices": [
-"環濠集落",
-"古墳",
-"貝塚",
-"高地性集落"
-],
-"exp": "環濠集落（かんごうしゅうらく）"
-},
 {
 "cloze": "王や豪族の大きな墓が各地でさかんにつくられた、3世紀後半から7世紀ごろまでの時代。<br>👉 答え：＿＿時代",
 "ans": [
@@ -318,27 +291,11 @@ const APP = {
 ],
 "choices": [
 "古墳時代",
-"弥生時代",
 "旧石器時代",
+"弥生時代",
 "縄文時代"
 ],
 "exp": "古墳時代（こふんじだい）"
-},
-{
-"cloze": "土を高くもり上げてつくった、王や豪族の墓。3世紀後半から近畿地方を中心につくられはじめ、ヤマト政権の力が広がるとともに各地にあらわれた。表面に石をしきつめ、埴輪をならべたものも多い。<br>👉 答え：＿＿",
-"ans": [
-"古墳"
-],
-"kana": [
-"こふん"
-],
-"choices": [
-"古墳",
-"環濠集落",
-"貝塚",
-"高地性集落"
-],
-"exp": "古墳（こふん）"
 },
 {
 "cloze": "佐賀県にある、弥生時代を代表する集落の遺跡。二重の堀にかこまれた国内最大級の環濠集落で、物見やぐらのあとや、遺体をおさめた大きなかめ棺がたくさん見つかった。<br>👉 答え：＿＿",
@@ -370,11 +327,27 @@ const APP = {
 ],
 "choices": [
 "大仙古墳",
-"稲荷山古墳",
 "江田船山古墳",
+"稲荷山古墳",
 "高松塚古墳"
 ],
 "exp": "大仙古墳（だいせんこふん）"
+},
+{
+"cloze": "土を高くもり上げてつくった、王や豪族の墓。3世紀後半から近畿地方を中心につくられはじめ、ヤマト政権の力が広がるとともに各地にあらわれた。表面に石をしきつめ、埴輪をならべたものも多い。<br>👉 答え：＿＿",
+"ans": [
+"古墳"
+],
+"kana": [
+"こふん"
+],
+"choices": [
+"古墳",
+"環濠集落",
+"貝塚",
+"方墳"
+],
+"exp": "古墳（こふん）"
 }
 ]
 },
@@ -501,59 +474,15 @@ const APP = {
 "ask": "あてはまる言葉は？",
 "qs": [
 {
-"q": "この説明にあてはまる言葉は？　鉄でつくった道具。弥生時代に大陸から伝わり、木の農具をけずる工具や武器として使われた。はじめは手に入りにくく、石器と並んで使われた。",
+"q": "この説明にあてはまる言葉は？　静岡市にある弥生時代の集落の遺跡。戦後すぐに発掘され、竪穴住居や高床倉庫のあと、あぜで区切られた広い水田、田げたなどの木の道具が出土した。",
 "opts": [
-"鉄器",
-"打製石器",
-"骨角器",
-"磨製石器"
+"登呂遺跡",
+"三内丸山遺跡",
+"大森貝塚",
+"板付遺跡"
 ],
 "ans": 0,
-"exp": "鉄器（てっき）：鉄でつくった道具。弥生時代に大陸から伝わり、木の農具をけずる工具や武器として使われた。はじめは手に入りにくく、石器と並んで使われた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：青銅器と鉄器</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">青銅器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">鉄器</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">使いみち</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">おもに祭りの道具（銅鐸・銅剣・銅鏡）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">農具や武器など、実際の道具</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">やわらかく、光って見た目が美しい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かたくて丈夫。農業の力が上がり、争いにも使われた</td></tr></table></div></div>"
-},
-{
-"q": "この説明にあてはまる言葉は？　縄文時代の人々が食べた貝のからや、魚・けものの骨、こわれた土器などをすてた場所が、積み重なって残った遺跡。何を食べていたかや、当時の海岸がどこにあったかを知る手がかりになる。ていねいにほうむられた人や犬の骨が見つかることもある。",
-"opts": [
-"貝塚",
-"環濠集落",
-"古墳",
-"高地性集落"
-],
-"ans": 0,
-"exp": "貝塚（かいづか）：縄文時代の人々が食べた貝のからや、魚・けものの骨、こわれた土器などをすてた場所が、積み重なって残った遺跡。何を食べていたかや、当時の海岸がどこにあったかを知る手がかりになる。ていねいにほうむられた人や犬の骨が見つかることもある。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
-},
-{
-"q": "この説明にあてはまる言葉は？　水田の泥に足がうまらないよう、足の下につけた板。田植えなどの農作業に使われ、登呂遺跡などから見つかっている。",
-"opts": [
-"田げた",
-"石包丁",
-"黒曜石",
-"打製石器"
-],
-"ans": 0,
-"exp": "田げた（たげた）：水田の泥に足がうまらないよう、足の下につけた板。田植えなどの農作業に使われ、登呂遺跡などから見つかっている。"
-},
-{
-"q": "この説明にあてはまる言葉は？　青銅器と鉄器をまとめたよび名。弥生時代に、米づくりとほぼ同じころ大陸から伝わった。じょうぶな鉄器は農具づくりの工具や武器に、光りかがやく青銅器はおもに祭りに使われた。",
-"opts": [
-"金属器",
-"田げた",
-"骨角器",
-"黒曜石"
-],
-"ans": 0,
-"exp": "金属器（きんぞくき）：青銅器と鉄器をまとめたよび名。弥生時代に、米づくりとほぼ同じころ大陸から伝わった。じょうぶな鉄器は農具づくりの工具や武器に、光りかがやく青銅器はおもに祭りに使われた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：青銅器と鉄器</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">青銅器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">鉄器</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">使いみち</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">おもに祭りの道具（銅鐸・銅剣・銅鏡）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">農具や武器など、実際の道具</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">やわらかく、光って見た目が美しい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かたくて丈夫。農業の力が上がり、争いにも使われた</td></tr></table></div></div>"
-},
-{
-"q": "この説明にあてはまる言葉は？　稲作と金属器が広まった、紀元前4世紀ごろから紀元後3世紀ごろまでの時代。米をたくわえられるようになって貧富の差や身分の差が生まれ、土地や水をめぐるむらどうしの争いもおこった。",
-"opts": [
-"弥生時代",
-"旧石器時代",
-"縄文時代",
-"古墳時代"
-],
-"ans": 0,
-"exp": "弥生時代（やよいじだい）：稲作と金属器が広まった、紀元前4世紀ごろから紀元後3世紀ごろまでの時代。米をたくわえられるようになって貧富の差や身分の差が生まれ、土地や水をめぐるむらどうしの争いもおこった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
+"exp": "登呂遺跡（とろいせき）：静岡市にある弥生時代の集落の遺跡。戦後すぐに発掘され、竪穴住居や高床倉庫のあと、あぜで区切られた広い水田、田げたなどの木の道具が出土した。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
 },
 {
 "q": "この説明にあてはまる言葉は？　福岡市にある、弥生時代のはじめごろの集落の遺跡。日本でもっとも古い時期の水田のあとの一つで、水路やあぜも見つかった。",
@@ -567,6 +496,39 @@ const APP = {
 "exp": "板付遺跡（いたづけいせき）：福岡市にある、弥生時代のはじめごろの集落の遺跡。日本でもっとも古い時期の水田のあとの一つで、水路やあぜも見つかった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
 },
 {
+"q": "この説明にあてはまる言葉は？　シカの角やけものの骨をけずってつくった道具。縄文時代の人々は、これで魚をとるつりばりやもりをつくった。",
+"opts": [
+"骨角器",
+"磨製石器",
+"田げた",
+"石包丁"
+],
+"ans": 0,
+"exp": "骨角器（こっかくき）：シカの角やけものの骨をけずってつくった道具。縄文時代の人々は、これで魚をとるつりばりやもりをつくった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
+},
+{
+"q": "この説明にあてはまる言葉は？　稲作と金属器が広まった、紀元前4世紀ごろから紀元後3世紀ごろまでの時代。米をたくわえられるようになって貧富の差や身分の差が生まれ、土地や水をめぐるむらどうしの争いもおこった。",
+"opts": [
+"弥生時代",
+"旧石器時代",
+"縄文時代",
+"古墳時代"
+],
+"ans": 0,
+"exp": "弥生時代（やよいじだい）：稲作と金属器が広まった、紀元前4世紀ごろから紀元後3世紀ごろまでの時代。米をたくわえられるようになって貧富の差や身分の差が生まれ、土地や水をめぐるむらどうしの争いもおこった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
+},
+{
+"q": "この説明にあてはまる言葉は？　明治時代のはじめ、アメリカ人の動物学者モースが汽車の窓から見つけて発掘した、東京都にある縄文時代の遺跡。日本で初めての科学的な発掘とされる。",
+"opts": [
+"大森貝塚",
+"岩宿遺跡",
+"登呂遺跡",
+"板付遺跡"
+],
+"ans": 0,
+"exp": "大森貝塚（おおもりかいづか）：東京都の品川区と大田区のさかいにある縄文時代の貝塚。明治時代の1877年、来日したアメリカ人の動物学者モースが、横浜から東京へ向かう汽車の窓から見つけて発掘した。日本で初めての科学的な発掘とされる。"
+},
+{
 "q": "この説明にあてはまる言葉は？　石を打ちつけて割り、割れ口のするどさをそのまま刃として使った道具。土器が生まれる前の時代の主な道具だった。長野県の野尻湖では、ナウマン象の化石と同じ地層から見つかっている。",
 "opts": [
 "打製石器",
@@ -578,15 +540,15 @@ const APP = {
 "exp": "打製石器（だせいせっき）：石を打ちつけて割り、割れ口のするどさをそのまま刃として使った道具。土器が生まれる前の時代の主な道具だった。長野県の野尻湖では、ナウマン象の化石と同じ地層から見つかっている。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
 },
 {
-"q": "この説明にあてはまる言葉は？　シカの角やけものの骨をけずってつくった道具。縄文時代の人々は、これで魚をとるつりばりやもりをつくった。",
+"q": "この説明にあてはまる言葉は？　水田の泥に足がうまらないよう、足の下につけた板。田植えなどの農作業に使われ、登呂遺跡などから見つかっている。",
 "opts": [
-"骨角器",
-"磨製石器",
 "田げた",
-"石包丁"
+"石包丁",
+"黒曜石",
+"打製石器"
 ],
 "ans": 0,
-"exp": "骨角器（こっかくき）：シカの角やけものの骨をけずってつくった道具。縄文時代の人々は、これで魚をとるつりばりやもりをつくった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
+"exp": "田げた（たげた）：水田の泥に足がうまらないよう、足の下につけた板。田植えなどの農作業に使われ、登呂遺跡などから見つかっている。"
 },
 {
 "q": "この説明にあてはまる言葉は？　稲の穂先だけをつみとるための、手のひらほどの大きさの石器。2つの穴にひもを通して指をかけ、穂をはさむようにして切りとった。",
@@ -611,15 +573,15 @@ const APP = {
 "exp": "磨製石器（ませいせっき）：石を砂や砥石でみがいて形を整えた石器。縄文時代から使われ、木を切る石おのなどがある。稲かりに使った石包丁も、みがいてつくったものが多い。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
 },
 {
-"q": "この説明にあてはまる言葉は？　青森市にある、縄文時代では最大級の集落の遺跡。約1500年もの長い間人が住みつづけ、6本の太い柱をもつ大きな建物や、長さ30mをこえる大型の竪穴住居のあとがある。クリを育てていたことや、ひすい・黒曜石が遠くから運ばれていたこともわかった。",
+"q": "この説明にあてはまる言葉は？　青銅器と鉄器をまとめたよび名。弥生時代に、米づくりとほぼ同じころ大陸から伝わった。じょうぶな鉄器は農具づくりの工具や武器に、光りかがやく青銅器はおもに祭りに使われた。",
 "opts": [
-"三内丸山遺跡",
-"大森貝塚",
-"岩宿遺跡",
-"登呂遺跡"
+"金属器",
+"田げた",
+"骨角器",
+"黒曜石"
 ],
 "ans": 0,
-"exp": "三内丸山遺跡（さんないまるやまいせき）：青森市にある、縄文時代では最大級の集落の遺跡。約1500年もの長い間人が住みつづけ、6本の太い柱をもつ大きな建物や、長さ30mをこえる大型の竪穴住居のあとがある。クリを育てていたことや、ひすい・黒曜石が遠くから運ばれていたこともわかった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
+"exp": "金属器（きんぞくき）：青銅器と鉄器をまとめたよび名。弥生時代に、米づくりとほぼ同じころ大陸から伝わった。じょうぶな鉄器は農具づくりの工具や武器に、光りかがやく青銅器はおもに祭りに使われた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：青銅器と鉄器</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">青銅器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">鉄器</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">使いみち</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">おもに祭りの道具（銅鐸・銅剣・銅鏡）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">農具や武器など、実際の道具</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">やわらかく、光って見た目が美しい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かたくて丈夫。農業の力が上がり、争いにも使われた</td></tr></table></div></div>"
 },
 {
 "q": "この説明にあてはまる言葉は？　約1万数千年前から紀元前4世紀ごろまで、1万年以上も続いた時代。気候があたたかくなって今の日本列島ができ、人々は竪穴住居のむらに住みついて、狩り・漁・木の実の採集でくらした。身分や貧富の差は、ほとんどなかったと考えられている。",
@@ -644,15 +606,15 @@ const APP = {
 "exp": "岩宿遺跡（いわじゅくいせき）：群馬県にある旧石器時代の遺跡。戦後まもなく、行商をしながら考古学を学んでいた相沢忠洋が、赤土の地層（関東ローム層）の中から黒曜石の石器を見つけ、日本にも旧石器時代があったことが確かめられた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
 },
 {
-"q": "この説明にあてはまる言葉は？　静岡市にある弥生時代の集落の遺跡。戦後すぐに発掘され、竪穴住居や高床倉庫のあと、あぜで区切られた広い水田、田げたなどの木の道具が出土した。",
+"q": "この説明にあてはまる言葉は？　火山のはたらきでできる、黒くガラスのようなつやのある石。割るとかみそりのように鋭い刃になるので、矢じりややりの先に使われた。とれる場所がかぎられているため、産地から遠い遺跡で見つかると、交易があった証拠になる。",
 "opts": [
-"登呂遺跡",
-"三内丸山遺跡",
-"大森貝塚",
-"板付遺跡"
+"黒曜石",
+"磨製石器",
+"田げた",
+"金属器"
 ],
 "ans": 0,
-"exp": "登呂遺跡（とろいせき）：静岡市にある弥生時代の集落の遺跡。戦後すぐに発掘され、竪穴住居や高床倉庫のあと、あぜで区切られた広い水田、田げたなどの木の道具が出土した。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
+"exp": "黒曜石（こくようせき）：火山のはたらきでできる、黒くガラスのようなつやのある石。割るとかみそりのように鋭い刃になるので、矢じりややりの先に使われた。とれる場所がかぎられているため、産地から遠い遺跡で見つかると、交易があった証拠になる。"
 },
 {
 "q": "この説明にあてはまる言葉は？　4〜7世紀ごろ、朝鮮半島や中国から日本列島に移り住んだ人々。ため池や用水路をつくる土木技術、かたい土器（すえ器）の焼き方、鉄の加工、絹織物のつくり方のほか、漢字・儒教・仏教などを伝え、ヤマト政権の記録や外交の仕事にもたずさわった。",
@@ -664,6 +626,17 @@ const APP = {
 ],
 "ans": 0,
 "exp": "渡来人（とらいじん）：4〜7世紀ごろ、朝鮮半島や中国から日本列島に移り住んだ人々。ため池や用水路をつくる土木技術、かたい土器（すえ器）の焼き方、鉄の加工、絹織物のつくり方のほか、漢字・儒教・仏教などを伝え、ヤマト政権の記録や外交の仕事にもたずさわった。"
+},
+{
+"q": "この説明にあてはまる言葉は？　鉄でつくった道具。弥生時代に大陸から伝わり、木の農具をけずる工具や武器として使われた。はじめは手に入りにくく、石器と並んで使われた。",
+"opts": [
+"鉄器",
+"打製石器",
+"骨角器",
+"磨製石器"
+],
+"ans": 0,
+"exp": "鉄器（てっき）：鉄でつくった道具。弥生時代に大陸から伝わり、木の農具をけずる工具や武器として使われた。はじめは手に入りにくく、石器と並んで使われた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：青銅器と鉄器</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">青銅器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">鉄器</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">使いみち</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">おもに祭りの道具（銅鐸・銅剣・銅鏡）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">農具や武器など、実際の道具</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">やわらかく、光って見た目が美しい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かたくて丈夫。農業の力が上がり、争いにも使われた</td></tr></table></div></div>"
 }
 ]
 },
@@ -674,36 +647,22 @@ const APP = {
 "q": "説明を読んで、＿＿に入る言葉を書こう",
 "qs": [
 {
-"cloze": "火山のはたらきでできる、黒くガラスのようなつやのある石。割るとかみそりのように鋭い刃になるので、矢じりややりの先に使われた。とれる場所がかぎられているため、産地から遠い遺跡で見つかると、交易があった証拠になる。<br>👉 答え：＿＿",
+"cloze": "土器も農耕もまだなく、石を打ち割ってつくった道具を手に、大型の動物を追って移動しながらくらした時代。火は使っていた。日本列島は大陸とつながっていて、ナウマン象などがわたってきた。<br>👉 答え：＿＿時代",
 "ans": [
-"黒曜石"
+"旧石器時代",
+"旧石器"
 ],
 "kana": [
-"こくようせき"
+"きゅうせっきじだい",
+"きゅうせっき"
 ],
 "choices": [
-"黒曜石",
-"磨製石器",
-"田げた",
-"金属器"
+"旧石器時代",
+"弥生時代",
+"縄文時代",
+"古墳時代"
 ],
-"exp": "黒曜石（こくようせき）"
-},
-{
-"cloze": "鉄でつくった道具。弥生時代に大陸から伝わり、木の農具をけずる工具や武器として使われた。はじめは手に入りにくく、石器と並んで使われた。<br>👉 答え：＿＿",
-"ans": [
-"鉄器"
-],
-"kana": [
-"てっき"
-],
-"choices": [
-"鉄器",
-"打製石器",
-"骨角器",
-"磨製石器"
-],
-"exp": "鉄器（てっき）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：青銅器と鉄器</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">青銅器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">鉄器</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">使いみち</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">おもに祭りの道具（銅鐸・銅剣・銅鏡）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">農具や武器など、実際の道具</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">やわらかく、光って見た目が美しい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かたくて丈夫。農業の力が上がり、争いにも使われた</td></tr></table></div></div>"
+"exp": "旧石器時代（きゅうせっきじだい）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
 },
 {
 "cloze": "群馬県で見つかった、旧石器時代の人々の生活のあと。戦後まもなく、行商をしながら考古学を学んでいた相沢忠洋が、赤土の地層（関東ローム層）の中から黒曜石の石器を見つけ、日本にも旧石器時代があったことが確かめられた。<br>👉 答え：＿＿",
@@ -724,90 +683,20 @@ const APP = {
 "exp": "岩宿遺跡（いわじゅくいせき）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
 },
 {
-"cloze": "福岡市にある、弥生時代のはじめごろの集落の遺跡。日本でもっとも古い時期の水田のあとの一つで、水路やあぜも見つかった。<br>👉 答え：＿＿",
+"cloze": "火山のはたらきでできる、黒くガラスのようなつやのある石。割るとかみそりのように鋭い刃になるので、矢じりややりの先に使われた。とれる場所がかぎられているため、産地から遠い遺跡で見つかると、交易があった証拠になる。<br>👉 答え：＿＿",
 "ans": [
-"板付遺跡",
-"板付"
+"黒曜石"
 ],
 "kana": [
-"いたづけいせき",
-"いたづけ"
+"こくようせき"
 ],
 "choices": [
-"板付遺跡",
-"大森貝塚",
-"登呂遺跡",
-"三内丸山遺跡"
+"黒曜石",
+"磨製石器",
+"田げた",
+"金属器"
 ],
-"exp": "板付遺跡（いたづけいせき）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
-},
-{
-"cloze": "静岡市にある弥生時代の集落の遺跡。戦後すぐに発掘され、竪穴住居や高床倉庫のあと、あぜで区切られた広い水田、田げたなどの木の道具が出土した。<br>👉 答え：＿＿",
-"ans": [
-"登呂遺跡",
-"登呂"
-],
-"kana": [
-"とろいせき",
-"とろ"
-],
-"choices": [
-"登呂遺跡",
-"三内丸山遺跡",
-"大森貝塚",
-"板付遺跡"
-],
-"exp": "登呂遺跡（とろいせき）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
-},
-{
-"cloze": "縄文時代の人々が食べた貝のからや、魚・けものの骨、こわれた土器などをすてた場所が、積み重なって残った遺跡。何を食べていたかや、当時の海岸がどこにあったかを知る手がかりになる。ていねいにほうむられた人や犬の骨が見つかることもある。<br>👉 答え：＿＿",
-"ans": [
-"貝塚"
-],
-"kana": [
-"かいづか"
-],
-"choices": [
-"貝塚",
-"環濠集落",
-"古墳",
-"高地性集落"
-],
-"exp": "貝塚（かいづか）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
-},
-{
-"cloze": "青森市にある、縄文時代では最大級の集落の遺跡。約1500年もの長い間人が住みつづけ、6本の太い柱をもつ大きな建物や、長さ30mをこえる大型の竪穴住居のあとがある。クリを育てていたことや、ひすい・黒曜石が遠くから運ばれていたこともわかった。<br>👉 答え：＿＿",
-"ans": [
-"三内丸山遺跡",
-"三内丸山"
-],
-"kana": [
-"さんないまるやまいせき",
-"さんないまるやま"
-],
-"choices": [
-"三内丸山遺跡",
-"大森貝塚",
-"岩宿遺跡",
-"登呂遺跡"
-],
-"exp": "三内丸山遺跡（さんないまるやまいせき）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
-},
-{
-"cloze": "4〜7世紀ごろ、朝鮮半島や中国から日本列島に移り住んだ人々。ため池や用水路をつくる土木技術、かたい土器（すえ器）の焼き方、鉄の加工、絹織物のつくり方のほか、漢字・儒教・仏教などを伝え、ヤマト政権の記録や外交の仕事にもたずさわった。<br>👉 答え：＿＿",
-"ans": [
-"渡来人"
-],
-"kana": [
-"とらいじん"
-],
-"choices": [
-"渡来人",
-"豪族",
-"大王",
-"防人"
-],
-"exp": "渡来人（とらいじん）"
+"exp": "黒曜石（こくようせき）"
 },
 {
 "cloze": "明治時代のはじめ、アメリカ人の動物学者モースが汽車の窓から見つけて発掘した、東京都にある縄文時代の遺跡。日本で初めての科学的な発掘とされる。<br>👉 答え：＿＿",
@@ -828,20 +717,106 @@ const APP = {
 "exp": "大森貝塚（おおもりかいづか）"
 },
 {
-"cloze": "水田の泥に足がうまらないよう、足の下につけた板。田植えなどの農作業に使われ、登呂遺跡などから見つかっている。<br>👉 答え：＿＿",
+"cloze": "青銅器と鉄器をまとめたよび名。弥生時代に、米づくりとほぼ同じころ大陸から伝わった。じょうぶな鉄器は農具づくりの工具や武器に、光りかがやく青銅器はおもに祭りに使われた。<br>👉 答え：＿＿",
 "ans": [
-"田げた"
+"金属器"
 ],
 "kana": [
-"たげた"
+"きんぞくき"
 ],
 "choices": [
+"金属器",
 "田げた",
-"石包丁",
-"黒曜石",
-"打製石器"
+"骨角器",
+"黒曜石"
 ],
-"exp": "田げた（たげた）"
+"exp": "金属器（きんぞくき）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：青銅器と鉄器</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">青銅器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">鉄器</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">使いみち</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">おもに祭りの道具（銅鐸・銅剣・銅鏡）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">農具や武器など、実際の道具</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">やわらかく、光って見た目が美しい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かたくて丈夫。農業の力が上がり、争いにも使われた</td></tr></table></div></div>"
+},
+{
+"cloze": "青森市にある、縄文時代では最大級の集落の遺跡。約1500年もの長い間人が住みつづけ、6本の太い柱をもつ大きな建物や、長さ30mをこえる大型の竪穴住居のあとがある。クリを育てていたことや、ひすい・黒曜石が遠くから運ばれていたこともわかった。<br>👉 答え：＿＿",
+"ans": [
+"三内丸山遺跡",
+"三内丸山"
+],
+"kana": [
+"さんないまるやまいせき",
+"さんないまるやま"
+],
+"choices": [
+"三内丸山遺跡",
+"大森貝塚",
+"岩宿遺跡",
+"登呂遺跡"
+],
+"exp": "三内丸山遺跡（さんないまるやまいせき）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
+},
+{
+"cloze": "静岡市にある弥生時代の集落の遺跡。戦後すぐに発掘され、竪穴住居や高床倉庫のあと、あぜで区切られた広い水田、田げたなどの木の道具が出土した。<br>👉 答え：＿＿",
+"ans": [
+"登呂遺跡",
+"登呂"
+],
+"kana": [
+"とろいせき",
+"とろ"
+],
+"choices": [
+"登呂遺跡",
+"三内丸山遺跡",
+"大森貝塚",
+"板付遺跡"
+],
+"exp": "登呂遺跡（とろいせき）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
+},
+{
+"cloze": "4〜7世紀ごろ、朝鮮半島や中国から日本列島に移り住んだ人々。ため池や用水路をつくる土木技術、かたい土器（すえ器）の焼き方、鉄の加工、絹織物のつくり方のほか、漢字・儒教・仏教などを伝え、ヤマト政権の記録や外交の仕事にもたずさわった。<br>👉 答え：＿＿",
+"ans": [
+"渡来人"
+],
+"kana": [
+"とらいじん"
+],
+"choices": [
+"渡来人",
+"豪族",
+"大王",
+"防人"
+],
+"exp": "渡来人（とらいじん）"
+},
+{
+"cloze": "シカの角やけものの骨をけずってつくった道具。縄文時代の人々は、これで魚をとるつりばりやもりをつくった。<br>👉 答え：＿＿",
+"ans": [
+"骨角器"
+],
+"kana": [
+"こっかくき"
+],
+"choices": [
+"骨角器",
+"磨製石器",
+"田げた",
+"石包丁"
+],
+"exp": "骨角器（こっかくき）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
+},
+{
+"cloze": "福岡市にある、弥生時代のはじめごろの集落の遺跡。日本でもっとも古い時期の水田のあとの一つで、水路やあぜも見つかった。<br>👉 答え：＿＿",
+"ans": [
+"板付遺跡",
+"板付"
+],
+"kana": [
+"いたづけいせき",
+"いたづけ"
+],
+"choices": [
+"板付遺跡",
+"大森貝塚",
+"登呂遺跡",
+"三内丸山遺跡"
+],
+"exp": "板付遺跡（いたづけいせき）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
 }
 ]
 },
@@ -853,111 +828,109 @@ const APP = {
 {
 "q": "旧石器〜古墳時代の社会・経済について、正しいものを1つえらぼう",
 "opts": [
-"「打製石器」は、石を砂や砥石でみがいて形を整えた道具。",
-"「岩宿遺跡」は、明治時代のはじめ、アメリカ人の動物学者モースが汽車の窓から見つけて発掘した、東京都にある縄文時代の遺跡。",
-"「板付遺跡」は、静岡市にある弥生時代の集落の遺跡。",
-"「鉄器」は、鉄でつくった道具。弥生時代に大陸から伝わり、木の農具をけずる工具や武器として使われた。"
+"「板付遺跡」は、福岡市にある、弥生時代のはじめごろの集落の遺跡。",
+"「鉄器」は、水田の泥に足がうまらないよう、足の下につけた板。",
+"「縄文時代」は、稲作と金属器が広まった、紀元前4世紀ごろから紀元後3世紀ごろまでの時代。",
+"「定住」は、物と物を取りかえて、自分たちでは手に入らない品を得ること。"
 ],
 "ans": [
-3
+0
 ],
-"exp": "「打製石器」はまちがい。その説明は「磨製石器」のこと。<br>「岩宿遺跡」はまちがい。その説明は「大森貝塚」のこと。<br>「板付遺跡」はまちがい。その説明は「登呂遺跡」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
+"exp": "「定住」はまちがい。その説明は「交易」のこと。<br>「縄文時代」はまちがい。その説明は「弥生時代」のこと。<br>「鉄器」はまちがい。その説明は「田げた」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
 },
 {
 "q": "旧石器〜古墳時代の社会・経済について、誤っているものを1つえらぼう",
 "opts": [
-"「鉄器」は、鉄でつくった道具。弥生時代に大陸から伝わり、木の農具をけずる工具や武器として使われた。",
+"「岩宿遺跡」は、群馬県にある旧石器時代の遺跡。",
+"「板付遺跡」は、福岡市にある、弥生時代のはじめごろの集落の遺跡。",
+"「打製石器」は、石を打ちつけて割り、割れ口のするどさをそのまま刃として使った道具。",
+"「磨製石器」は、火山のはたらきでできる、黒くガラスのようなつやのある石。"
+],
+"ans": [
+3
+],
+"exp": "「磨製石器」はまちがい。その説明は「黒曜石」のこと。"
+},
+{
+"q": "旧石器〜古墳時代の社会・経済について、正しいものを2つえらぼう",
+"opts": [
+"「鉄器」は、稲の穂先だけをつみとるための、手のひらほどの大きさの石器。",
 "「大森貝塚」は、静岡市にある弥生時代の集落の遺跡。",
 "「渡来人」は、4〜7世紀ごろ、朝鮮半島や中国から日本列島に移り住んだ人々。",
 "「定住」は、同じ場所に住みつづけること。"
 ],
 "ans": [
-1
+2,
+3
 ],
-"exp": "「大森貝塚」はまちがい。その説明は「登呂遺跡」のこと。"
-},
-{
-"q": "旧石器〜古墳時代の社会・経済について、正しいものを2つえらぼう",
-"opts": [
-"「稲作」は、縄文時代の終わりごろ、中国や朝鮮半島から九州北部に伝わった米づくり。",
-"「竪穴住居」は、地面を数十センチほり下げて床にし、柱を立てて草や木の皮で屋根をふいた住まい。",
-"「大森貝塚」は、群馬県で見つかった、旧石器時代の人々の生活のあと。",
-"「石包丁」は、水田の泥に足がうまらないよう、足の下につけた板。"
-],
-"ans": [
-0,
-1
-],
-"exp": "「大森貝塚」はまちがい。その説明は「岩宿遺跡」のこと。<br>「石包丁」はまちがい。その説明は「田げた」のこと。"
+"exp": "「鉄器」はまちがい。その説明は「石包丁」のこと。<br>「大森貝塚」はまちがい。その説明は「登呂遺跡」のこと。"
 },
 {
 "q": "旧石器〜古墳時代の社会・経済について、正しいものをすべてえらぼう",
 "opts": [
-"「高床倉庫」は、床を地面から高くした、米をたくわえる建物。",
-"「交易」は、物と物を取りかえて、自分たちでは手に入らない品を得ること。",
-"「磨製石器」は、石を砂や砥石でみがいて形を整えた石器。",
-"「登呂遺跡」は、青森市にある、縄文時代では最大級の集落の遺跡。"
+"「稲作」は、縄文時代の終わりごろ、中国や朝鮮半島から九州北部に伝わった米づくり。",
+"「竪穴住居」は、床を地面から高くした、米をたくわえる建物。",
+"「大森貝塚」は、静岡市にある弥生時代の集落の遺跡。",
+"「石包丁」は、水田の泥に足がうまらないよう、足の下につけた板。"
 ],
 "ans": [
-0,
-1,
-2
+0
 ],
-"exp": "「登呂遺跡」はまちがい。その説明は「三内丸山遺跡」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
+"exp": "「竪穴住居」はまちがい。その説明は「高床倉庫」のこと。<br>「大森貝塚」はまちがい。その説明は「登呂遺跡」のこと。<br>「石包丁」はまちがい。その説明は「田げた」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
 },
 {
 "q": "旧石器〜古墳時代の社会・経済について、正しいものを1つえらぼう",
 "opts": [
-"「磨製石器」は、石を打ちつけて割り、割れ口のするどさをそのまま刃として使った道具。",
-"「田げた」は、稲の穂先だけをつみとるための、手のひらほどの大きさの石器。",
-"「登呂遺跡」は、静岡市にある弥生時代の集落の遺跡。",
-"「縄文時代」は、土器も農耕もまだなく、石を打ち割ってつくった道具を手に、大型の動物を追って移動しながらくらした時代。"
+"「交易」は、同じ場所に住みつづけること。",
+"「高床倉庫」は、床を地面から高くした、米をたくわえる建物。",
+"「磨製石器」は、青銅器と鉄器をまとめたよび名。",
+"「登呂遺跡」は、福岡市にある、弥生時代のはじめごろの集落の遺跡。"
 ],
 "ans": [
-2
+1
 ],
-"exp": "「磨製石器」はまちがい。その説明は「打製石器」のこと。<br>「縄文時代」はまちがい。その説明は「旧石器時代」のこと。<br>「田げた」はまちがい。その説明は「石包丁」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
+"exp": "「交易」はまちがい。その説明は「定住」のこと。<br>「磨製石器」はまちがい。その説明は「金属器」のこと。<br>「登呂遺跡」はまちがい。その説明は「板付遺跡」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
 },
 {
 "q": "旧石器〜古墳時代の社会・経済について、誤っているものを1つえらぼう",
 "opts": [
-"「板付遺跡」は、福岡市にある、弥生時代のはじめごろの集落の遺跡。",
-"「骨角器」は、シカの角やけものの骨をけずってつくった道具。",
-"「三内丸山遺跡」は、静岡市にある弥生時代の集落の遺跡。",
-"「渡来人」は、4〜7世紀ごろ、朝鮮半島や中国から日本列島に移り住んだ人々。"
+"「交易」は、同じ場所に住みつづけること。",
+"「縄文時代」は、約1万数千年前から紀元前4世紀ごろまで、1万年以上も続いた時代。",
+"「田げた」は、水田の泥に足がうまらないよう、足の下につけた板。",
+"「打製石器」は、石を打ちつけて割り、割れ口のするどさをそのまま刃として使った道具。"
 ],
 "ans": [
-2
+0
 ],
-"exp": "「三内丸山遺跡」はまちがい。その説明は「登呂遺跡」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
+"exp": "「交易」はまちがい。その説明は「定住」のこと。"
 },
 {
 "q": "旧石器〜古墳時代の社会・経済について、正しいものをすべてえらぼう",
 "opts": [
-"「鉄器」は、火山のはたらきでできる、黒くガラスのようなつやのある石。",
-"「縄文時代」は、稲作と金属器が広まった、紀元前4世紀ごろから紀元後3世紀ごろまでの時代。",
 "「交易」は、物と物を取りかえて、自分たちでは手に入らない品を得ること。",
-"「登呂遺跡」は、静岡市にある弥生時代の集落の遺跡。"
+"「鉄器」は、火山のはたらきでできる、黒くガラスのようなつやのある石。",
+"「縄文時代」は、約1万数千年前から紀元前4世紀ごろまで、1万年以上も続いた時代。",
+"「登呂遺跡」は、群馬県で見つかった、旧石器時代の人々の生活のあと。"
 ],
 "ans": [
-2,
-3
+0,
+2
 ],
-"exp": "「鉄器」はまちがい。その説明は「黒曜石」のこと。<br>「縄文時代」はまちがい。その説明は「弥生時代」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
+"exp": "「登呂遺跡」はまちがい。その説明は「岩宿遺跡」のこと。<br>「鉄器」はまちがい。その説明は「黒曜石」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
 },
 {
 "q": "旧石器〜古墳時代の社会・経済について、正しいものを2つえらぼう",
 "opts": [
-"「打製石器」は、石を打ちつけて割り、割れ口のするどさをそのまま刃として使った道具。",
-"「三内丸山遺跡」は、青森市にある、縄文時代では最大級の集落の遺跡。",
-"「岩宿遺跡」は、福岡市にある、弥生時代のはじめごろの集落の遺跡。",
-"「渡来人」は、ヤマト政権の中心となった、もっとも有力な豪族の長。"
+"「金属器」は、石を砂や砥石でみがいて形を整えた道具。",
+"「岩宿遺跡」は、群馬県にある旧石器時代の遺跡。",
+"「交易」は、同じ場所に住みつづけること。",
+"「渡来人」は、4〜7世紀ごろ、朝鮮半島や中国から日本列島に移り住んだ人々。"
 ],
 "ans": [
-0,
-1
+1,
+3
 ],
-"exp": "「渡来人」はまちがい。その説明は「大王」のこと。<br>「岩宿遺跡」はまちがい。その説明は「板付遺跡」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
+"exp": "「金属器」はまちがい。その説明は「磨製石器」のこと。<br>「交易」はまちがい。その説明は「定住」のこと。"
 }
 ]
 },
@@ -971,8 +944,8 @@ const APP = {
 "q": "この説明にあてはまる言葉は？　縄を転がしてつけた模様が特徴の焼き物。低い温度で焼いたので厚くてもろく、黒っぽい茶色をしている。木の実や貝などを煮るのに使われた。",
 "opts": [
 "縄文土器",
-"すえ器",
 "埴輪",
+"すえ器",
 "土師器"
 ],
 "ans": 0,
@@ -982,30 +955,41 @@ const APP = {
 "q": "この説明にあてはまる言葉は？　土でつくった縄文時代の人形。女性の姿をしたものが多く、子どもが無事に生まれることや、自然のめぐみ、病気やけががなおることなどをいのったと考えられている。",
 "opts": [
 "土偶",
+"青銅器",
 "副葬品",
-"銅鐸",
-"青銅器"
+"銅鐸"
 ],
 "ans": 0,
 "exp": "土偶（どぐう）：土でつくった縄文時代の人形。女性の姿をしたものが多く、子どもが無事に生まれることや、自然のめぐみ、病気やけががなおることなどをいのったと考えられている。"
 },
 {
-"q": "この説明にあてはまる言葉は？　中国の孔子が説いた教えで、親や目上の人を敬うことや、思いやり（仁）・礼儀を重んじる。5世紀ごろ朝鮮半島の百済から伝わり、のちには政治の考え方にも取り入れられた。",
+"q": "この説明にあてはまる言葉は？　古墳時代の中ごろに、渡来人によって伝えられた土器。ろくろで形をつくり、山の斜面につくったのぼりがまで高い温度で焼くので、灰色でかたい。",
 "opts": [
-"儒教",
-"仏教",
-"神道",
-"道教"
+"すえ器",
+"縄文土器",
+"弥生土器",
+"埴輪"
 ],
 "ans": 0,
-"exp": "儒教（じゅきょう）：中国の孔子が説いた教えで、親や目上の人を敬うことや、思いやり（仁）・礼儀を重んじる。5世紀ごろ朝鮮半島の百済から伝わり、のちには政治の考え方にも取り入れられた。"
+"exp": "すえ器（すえき）：古墳時代の中ごろに、渡来人によって伝えられた土器。ろくろで形をつくり、山の斜面につくったのぼりがまで高い温度で焼くので、灰色でかたい。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：土器・焼き物のちがい</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">すえ器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">埴輪</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">縄文</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳（5世紀ごろ〜）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">厚手で黒っぽい。縄目の文様が多い</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">うすくてかたい。赤みがかった色</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">渡来人が伝えた技術（ろくろ・のぼりがま）で焼いた、灰色のかたい土器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳の上やまわりにならべた素焼きの焼き物（人・馬・家など）</td></tr></table></div></div>"
+},
+{
+"q": "この説明にあてはまる言葉は？　古墳の上やまわりにならべられた、素焼きの焼き物。はじめは筒の形のものが多く、やがて人・馬・家・船などをかたどったものもつくられた。当時の服装や武具、くらしのようすがわかる。",
+"opts": [
+"埴輪",
+"弥生土器",
+"縄文土器",
+"すえ器"
+],
+"ans": 0,
+"exp": "埴輪（はにわ）：古墳の上やまわりにならべられた、素焼きの焼き物。はじめは筒の形のものが多く、やがて人・馬・家・船などをかたどったものもつくられた。当時の服装や武具、くらしのようすがわかる。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：土器・焼き物のちがい</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">すえ器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">埴輪</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">縄文</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳（5世紀ごろ〜）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">厚手で黒っぽい。縄目の文様が多い</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">うすくてかたい。赤みがかった色</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">渡来人が伝えた技術（ろくろ・のぼりがま）で焼いた、灰色のかたい土器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳の上やまわりにならべた素焼きの焼き物（人・馬・家など）</td></tr></table></div></div>"
 },
 {
 "q": "この説明にあてはまる言葉は？　縄文時代の焼き物にくらべて高い温度で焼かれ、うすくてかたく、赤みがかった色で模様の少ない焼き物。",
 "opts": [
 "弥生土器",
-"埴輪",
 "すえ器",
+"埴輪",
 "土師器"
 ],
 "ans": 0,
@@ -1023,26 +1007,26 @@ const APP = {
 "exp": "銅鐸（どうたく）：弥生時代の、かねのような形をした青銅器。近畿地方を中心に出土し、祭りで鳴らしたりかざったりしたと考えられる。表面に、狩りや脱穀などのようすが絵としてえがかれたものもある。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：青銅器と鉄器</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">青銅器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">鉄器</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">使いみち</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">おもに祭りの道具（銅鐸・銅剣・銅鏡）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">農具や武器など、実際の道具</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">やわらかく、光って見た目が美しい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かたくて丈夫。農業の力が上がり、争いにも使われた</td></tr></table></div></div>"
 },
 {
+"q": "この説明にあてはまる言葉は？　中国の孔子が説いた教えで、親や目上の人を敬うことや、思いやり（仁）・礼儀を重んじる。5世紀ごろ朝鮮半島の百済から伝わり、のちには政治の考え方にも取り入れられた。",
+"opts": [
+"儒教",
+"仏教",
+"神道",
+"道教"
+],
+"ans": 0,
+"exp": "儒教（じゅきょう）：中国の孔子が説いた教えで、親や目上の人を敬うことや、思いやり（仁）・礼儀を重んじる。5世紀ごろ朝鮮半島の百済から伝わり、のちには政治の考え方にも取り入れられた。"
+},
+{
 "q": "この説明にあてはまる言葉は？　死んだ人といっしょに墓におさめた品物。古墳の初めのころは鏡・玉・剣などまじないに使う品が多く、のちには武器や馬具などがふえた。",
 "opts": [
 "副葬品",
-"青銅器",
 "土偶",
-"銅鐸"
+"銅鐸",
+"青銅器"
 ],
 "ans": 0,
 "exp": "副葬品（ふくそうひん）：死んだ人といっしょに墓におさめた品物。古墳の初めのころは鏡・玉・剣などまじないに使う品が多く、のちには武器や馬具などがふえた。"
-},
-{
-"q": "この説明にあてはまる言葉は？　古墳時代の中ごろに、渡来人によって伝えられた土器。ろくろで形をつくり、山の斜面につくったのぼりがまで高い温度で焼くので、灰色でかたい。",
-"opts": [
-"すえ器",
-"縄文土器",
-"埴輪",
-"弥生土器"
-],
-"ans": 0,
-"exp": "すえ器（すえき）：古墳時代の中ごろに、渡来人によって伝えられた土器。ろくろで形をつくり、山の斜面につくったのぼりがまで高い温度で焼くので、灰色でかたい。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：土器・焼き物のちがい</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">すえ器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">埴輪</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">縄文</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳（5世紀ごろ〜）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">厚手で黒っぽい。縄目の文様が多い</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">うすくてかたい。赤みがかった色</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">渡来人が伝えた技術（ろくろ・のぼりがま）で焼いた、灰色のかたい土器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳の上やまわりにならべた素焼きの焼き物（人・馬・家など）</td></tr></table></div></div>"
 },
 {
 "q": "この説明にあてはまる言葉は？　銅にすずをまぜた金属でつくった道具。弥生時代に伝わり、銅鐸・銅剣・銅矛・銅鏡などがある。実用よりも、豊作をいのる祭りの道具（祭器）として使われることが多かった。",
@@ -1050,21 +1034,10 @@ const APP = {
 "青銅器",
 "土偶",
 "副葬品",
-"黒曜石"
+"磨製石器"
 ],
 "ans": 0,
 "exp": "青銅器（せいどうき）：銅にすずをまぜた金属でつくった道具。弥生時代に伝わり、銅鐸・銅剣・銅矛・銅鏡などがある。実用よりも、豊作をいのる祭りの道具（祭器）として使われることが多かった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：青銅器と鉄器</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">青銅器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">鉄器</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">使いみち</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">おもに祭りの道具（銅鐸・銅剣・銅鏡）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">農具や武器など、実際の道具</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">やわらかく、光って見た目が美しい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かたくて丈夫。農業の力が上がり、争いにも使われた</td></tr></table></div></div>"
-},
-{
-"q": "この説明にあてはまる言葉は？　古墳の上やまわりにならべられた、素焼きの焼き物。はじめは筒の形のものが多く、やがて人・馬・家・船などをかたどったものもつくられた。当時の服装や武具、くらしのようすがわかる。",
-"opts": [
-"埴輪",
-"縄文土器",
-"弥生土器",
-"すえ器"
-],
-"ans": 0,
-"exp": "埴輪（はにわ）：古墳の上やまわりにならべられた、素焼きの焼き物。はじめは筒の形のものが多く、やがて人・馬・家・船などをかたどったものもつくられた。当時の服装や武具、くらしのようすがわかる。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：土器・焼き物のちがい</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">すえ器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">埴輪</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">縄文</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳（5世紀ごろ〜）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">厚手で黒っぽい。縄目の文様が多い</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">うすくてかたい。赤みがかった色</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">渡来人が伝えた技術（ろくろ・のぼりがま）で焼いた、灰色のかたい土器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳の上やまわりにならべた素焼きの焼き物（人・馬・家など）</td></tr></table></div></div>"
 }
 ]
 },
@@ -1074,6 +1047,38 @@ const APP = {
 "intro": "原始・古墳の文化の言葉を漢字で書けるかな？ひらがなで読みが合っていたら教えてくれるよ。",
 "q": "説明を読んで、＿＿に入る言葉を書こう",
 "qs": [
+{
+"cloze": "古墳時代の中ごろに、渡来人によって伝えられた土器。ろくろで形をつくり、山の斜面につくったのぼりがまで高い温度で焼くので、灰色でかたい。<br>👉 答え：＿＿",
+"ans": [
+"すえ器"
+],
+"kana": [
+"すえき"
+],
+"choices": [
+"すえ器",
+"縄文土器",
+"弥生土器",
+"埴輪"
+],
+"exp": "すえ器（すえき）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：土器・焼き物のちがい</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">すえ器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">埴輪</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">縄文</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳（5世紀ごろ〜）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">厚手で黒っぽい。縄目の文様が多い</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">うすくてかたい。赤みがかった色</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">渡来人が伝えた技術（ろくろ・のぼりがま）で焼いた、灰色のかたい土器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳の上やまわりにならべた素焼きの焼き物（人・馬・家など）</td></tr></table></div></div>"
+},
+{
+"cloze": "古墳の上やまわりにならべられた、素焼きの焼き物。はじめは筒の形のものが多く、やがて人・馬・家・船などをかたどったものもつくられた。当時の服装や武具、くらしのようすがわかる。<br>👉 答え：＿＿",
+"ans": [
+"埴輪"
+],
+"kana": [
+"はにわ"
+],
+"choices": [
+"埴輪",
+"弥生土器",
+"縄文土器",
+"すえ器"
+],
+"exp": "埴輪（はにわ）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：土器・焼き物のちがい</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">すえ器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">埴輪</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">縄文</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳（5世紀ごろ〜）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">厚手で黒っぽい。縄目の文様が多い</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">うすくてかたい。赤みがかった色</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">渡来人が伝えた技術（ろくろ・のぼりがま）で焼いた、灰色のかたい土器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳の上やまわりにならべた素焼きの焼き物（人・馬・家など）</td></tr></table></div></div>"
+},
 {
 "cloze": "中国の孔子が説いた教えで、親や目上の人を敬うことや、思いやり（仁）・礼儀を重んじる。5世紀ごろ朝鮮半島の百済から伝わり、のちには政治の考え方にも取り入れられた。<br>👉 答え：＿＿",
 "ans": [
@@ -1089,6 +1094,70 @@ const APP = {
 "道教"
 ],
 "exp": "儒教（じゅきょう）"
+},
+{
+"cloze": "縄文時代の焼き物にくらべて高い温度で焼かれ、うすくてかたく、赤みがかった色で模様の少ない焼き物。<br>👉 答え：＿＿",
+"ans": [
+"弥生土器"
+],
+"kana": [
+"やよいどき"
+],
+"choices": [
+"弥生土器",
+"すえ器",
+"埴輪",
+"土師器"
+],
+"exp": "弥生土器（やよいどき）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：土器・焼き物のちがい</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">すえ器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">埴輪</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">縄文</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳（5世紀ごろ〜）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">厚手で黒っぽい。縄目の文様が多い</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">うすくてかたい。赤みがかった色</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">渡来人が伝えた技術（ろくろ・のぼりがま）で焼いた、灰色のかたい土器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳の上やまわりにならべた素焼きの焼き物（人・馬・家など）</td></tr></table></div></div>"
+},
+{
+"cloze": "土でつくった縄文時代の人形。女性の姿をしたものが多く、子どもが無事に生まれることや、自然のめぐみ、病気やけががなおることなどをいのったと考えられている。<br>👉 答え：＿＿",
+"ans": [
+"土偶"
+],
+"kana": [
+"どぐう"
+],
+"choices": [
+"土偶",
+"青銅器",
+"副葬品",
+"銅鐸"
+],
+"exp": "土偶（どぐう）"
+},
+{
+"cloze": "死んだ人といっしょに墓におさめた品物。古墳の初めのころは鏡・玉・剣などまじないに使う品が多く、のちには武器や馬具などがふえた。<br>👉 答え：＿＿",
+"ans": [
+"副葬品"
+],
+"kana": [
+"ふくそうひん"
+],
+"choices": [
+"副葬品",
+"土偶",
+"銅鐸",
+"青銅器"
+],
+"exp": "副葬品（ふくそうひん）"
+},
+{
+"cloze": "縄を転がしてつけた模様が特徴の焼き物。低い温度で焼いたので厚くてもろく、黒っぽい茶色をしている。木の実や貝などを煮るのに使われた。<br>👉 答え：＿＿",
+"ans": [
+"縄文土器"
+],
+"kana": [
+"じょうもんどき"
+],
+"choices": [
+"縄文土器",
+"埴輪",
+"すえ器",
+"土師器"
+],
+"exp": "縄文土器（じょうもんどき）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：土器・焼き物のちがい</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">すえ器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">埴輪</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">縄文</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳（5世紀ごろ〜）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">厚手で黒っぽい。縄目の文様が多い</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">うすくてかたい。赤みがかった色</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">渡来人が伝えた技術（ろくろ・のぼりがま）で焼いた、灰色のかたい土器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳の上やまわりにならべた素焼きの焼き物（人・馬・家など）</td></tr></table></div></div>"
 },
 {
 "cloze": "弥生時代の、かねのような形をした青銅器。近畿地方を中心に出土し、祭りで鳴らしたりかざったりしたと考えられる。表面に、狩りや脱穀などのようすが絵としてえがかれたものもある。<br>👉 答え：＿＿",
@@ -1107,86 +1176,6 @@ const APP = {
 "exp": "銅鐸（どうたく）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：青銅器と鉄器</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">青銅器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">鉄器</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">使いみち</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">おもに祭りの道具（銅鐸・銅剣・銅鏡）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">農具や武器など、実際の道具</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">やわらかく、光って見た目が美しい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かたくて丈夫。農業の力が上がり、争いにも使われた</td></tr></table></div></div>"
 },
 {
-"cloze": "古墳時代の中ごろに、渡来人によって伝えられた土器。ろくろで形をつくり、山の斜面につくったのぼりがまで高い温度で焼くので、灰色でかたい。<br>👉 答え：＿＿",
-"ans": [
-"すえ器"
-],
-"kana": [
-"すえき"
-],
-"choices": [
-"すえ器",
-"縄文土器",
-"埴輪",
-"弥生土器"
-],
-"exp": "すえ器（すえき）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：土器・焼き物のちがい</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">すえ器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">埴輪</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">縄文</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳（5世紀ごろ〜）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">厚手で黒っぽい。縄目の文様が多い</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">うすくてかたい。赤みがかった色</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">渡来人が伝えた技術（ろくろ・のぼりがま）で焼いた、灰色のかたい土器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳の上やまわりにならべた素焼きの焼き物（人・馬・家など）</td></tr></table></div></div>"
-},
-{
-"cloze": "土でつくった縄文時代の人形。女性の姿をしたものが多く、子どもが無事に生まれることや、自然のめぐみ、病気やけががなおることなどをいのったと考えられている。<br>👉 答え：＿＿",
-"ans": [
-"土偶"
-],
-"kana": [
-"どぐう"
-],
-"choices": [
-"土偶",
-"副葬品",
-"銅鐸",
-"青銅器"
-],
-"exp": "土偶（どぐう）"
-},
-{
-"cloze": "古墳の上やまわりにならべられた、素焼きの焼き物。はじめは筒の形のものが多く、やがて人・馬・家・船などをかたどったものもつくられた。当時の服装や武具、くらしのようすがわかる。<br>👉 答え：＿＿",
-"ans": [
-"埴輪"
-],
-"kana": [
-"はにわ"
-],
-"choices": [
-"埴輪",
-"縄文土器",
-"弥生土器",
-"すえ器"
-],
-"exp": "埴輪（はにわ）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：土器・焼き物のちがい</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">すえ器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">埴輪</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">縄文</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳（5世紀ごろ〜）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">厚手で黒っぽい。縄目の文様が多い</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">うすくてかたい。赤みがかった色</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">渡来人が伝えた技術（ろくろ・のぼりがま）で焼いた、灰色のかたい土器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳の上やまわりにならべた素焼きの焼き物（人・馬・家など）</td></tr></table></div></div>"
-},
-{
-"cloze": "縄を転がしてつけた模様が特徴の焼き物。低い温度で焼いたので厚くてもろく、黒っぽい茶色をしている。木の実や貝などを煮るのに使われた。<br>👉 答え：＿＿",
-"ans": [
-"縄文土器"
-],
-"kana": [
-"じょうもんどき"
-],
-"choices": [
-"縄文土器",
-"すえ器",
-"埴輪",
-"土師器"
-],
-"exp": "縄文土器（じょうもんどき）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：土器・焼き物のちがい</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">すえ器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">埴輪</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">縄文</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳（5世紀ごろ〜）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">厚手で黒っぽい。縄目の文様が多い</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">うすくてかたい。赤みがかった色</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">渡来人が伝えた技術（ろくろ・のぼりがま）で焼いた、灰色のかたい土器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳の上やまわりにならべた素焼きの焼き物（人・馬・家など）</td></tr></table></div></div>"
-},
-{
-"cloze": "縄文時代の焼き物にくらべて高い温度で焼かれ、うすくてかたく、赤みがかった色で模様の少ない焼き物。<br>👉 答え：＿＿",
-"ans": [
-"弥生土器"
-],
-"kana": [
-"やよいどき"
-],
-"choices": [
-"弥生土器",
-"埴輪",
-"すえ器",
-"土師器"
-],
-"exp": "弥生土器（やよいどき）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：土器・焼き物のちがい</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生土器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">すえ器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">埴輪</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">縄文</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳（5世紀ごろ〜）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">厚手で黒っぽい。縄目の文様が多い</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">うすくてかたい。赤みがかった色</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">渡来人が伝えた技術（ろくろ・のぼりがま）で焼いた、灰色のかたい土器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">古墳の上やまわりにならべた素焼きの焼き物（人・馬・家など）</td></tr></table></div></div>"
-},
-{
 "cloze": "銅にすずをまぜた金属でつくった道具。弥生時代に伝わり、銅鐸・銅剣・銅矛・銅鏡などがある。実用よりも、豊作をいのる祭りの道具（祭器）として使われることが多かった。<br>👉 答え：＿＿",
 "ans": [
 "青銅器"
@@ -1198,25 +1187,9 @@ const APP = {
 "青銅器",
 "土偶",
 "副葬品",
-"黒曜石"
+"磨製石器"
 ],
 "exp": "青銅器（せいどうき）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：青銅器と鉄器</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">青銅器</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">鉄器</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">使いみち</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">おもに祭りの道具（銅鐸・銅剣・銅鏡）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">農具や武器など、実際の道具</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">やわらかく、光って見た目が美しい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かたくて丈夫。農業の力が上がり、争いにも使われた</td></tr></table></div></div>"
-},
-{
-"cloze": "死んだ人といっしょに墓におさめた品物。古墳の初めのころは鏡・玉・剣などまじないに使う品が多く、のちには武器や馬具などがふえた。<br>👉 答え：＿＿",
-"ans": [
-"副葬品"
-],
-"kana": [
-"ふくそうひん"
-],
-"choices": [
-"副葬品",
-"青銅器",
-"土偶",
-"銅鐸"
-],
-"exp": "副葬品（ふくそうひん）"
 }
 ]
 },
@@ -2486,6 +2459,6 @@ function tDone(st,q,head){
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 (function(){ let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 </script>
-<script src="tf.js?v=202612190959"></script>
+<script src="tf.js?v=202612191005"></script>
 </body>
 </html>
