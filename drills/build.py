@@ -125,6 +125,29 @@ def leaks(text,ans,others):
     return res
 COUNTRY={'米':['アメリカ','米'],'ソ':['ソ連','ソビエト'],'中':['中国','中華','北京'],'韓':['韓国','韓'],'朝':['朝鮮'],'清':['清'],'英':['イギリス','英'],'露':['ロシア','露'],'独':['ドイツ'],'伊':['イタリア'],'宋':['宋'],'明':['明'],'隋':['隋'],'唐':['唐']}
 LEAKS=[]
+# まちがえやすい言葉の比較表（drills/hikaku.txt）。答えの言葉が「語」に入っている問題の解説の下に出す
+HK=[]
+def _hkload():
+    cur=None
+    for l in open(os.path.join(root,'drills','hikaku.txt'),encoding='utf-8'):
+        l=l.rstrip('\n')
+        if l.startswith('## '): cur={'t':l[3:].strip(),'w':set(),'rows':[]}; HK.append(cur)
+        elif cur and l.startswith('語:'): cur['w']=set(l[2:].split())
+        elif cur and l.startswith('|'): cur['rows'].append([c.strip() for c in l.strip('|').split('|')])
+_hkload()
+def hktable(h):
+    td='border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left'
+    rs=[]
+    for i,r in enumerate(h['rows']):
+        cells=''.join((f'<th style="{td};background:#f3ead8">{c}</th>' if (i==0 or j==0) else f'<td style="{td}">{c}</td>') for j,c in enumerate(r))
+        rs.append('<tr>'+cells+'</tr>')
+    return ('<div style="margin-top:8px"><b>📋 くらべてみよう：'+h['t']+'</b><div style="overflow-x:auto">'
+            '<table style="border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%">'+''.join(rs)+'</table></div></div>')
+def hk(*ws):
+    ws=[base(w) for w in ws]
+    for h in HK:
+        if all(w in h['w'] for w in ws): return hktable(h)
+    return ''
 def okc(x,pick=()):
     if base(x['w']) in NOTERM: return False   # 用語でない言葉の説明は、ほかの言葉につけかえない
     c=clue(x)
@@ -159,7 +182,7 @@ def tfq(ws,rnd,cname):
           for _ in range(40):
               pick=rnd.sample(ws,4)
               if not any(related(a['w'],b['w']) or any(p in first(b['d']) for p in parts(a['w'])) for a in pick for b in pick if a is not b): break
-          opts=[]; ans=[]; notes=[]; used=set()
+          opts=[]; ans=[]; notes=[]; used=set(); tabs=[]
           for i,g in enumerate(pick):
               true_=i<nt or base(g['w']) in NOTERM
               if true_:
@@ -172,12 +195,14 @@ def tfq(ws,rnd,cname):
                       cx=clue(x)
                       opts.append("「"+base(g['w'])+"」は、"+first(cx[1]))
                       notes.append("「"+base(g['w'])+"」はまちがい。その説明は「"+base(x['w'])+"」のこと。")
+                      hx=hk(g['w'],x['w'])
+                      if hx and hx not in tabs: tabs.append(hx)
               if (p!="ng" and true_) or (p=="ng" and not true_): ans.append(i)
           need={"one":1,"ng":1,"two":2}.get(p)
           if not ans or (need and len(ans)!=need): continue   # 「1つ」「2つ」の数と正解の数がちがう問題は作らない
           order=list(range(4)); rnd.shuffle(order)
           o2=[opts[i] for i in order]; a2=sorted(order.index(i) for i in ans)
-          out.append({"q":qt.format(c=cname),"opts":o2,"ans":a2,"exp":"<br>".join(notes) or "4つとも正しい組み合わせ。"})
+          out.append({"q":qt.format(c=cname),"opts":o2,"ans":a2,"exp":("<br>".join(notes) or "4つとも正しい組み合わせ。")+"".join(tabs[:1])})
           break
     return out
 # 上位と下位の言葉（「大名」と「外様大名」など）は、同じ問題の選択肢にしない
@@ -274,7 +299,7 @@ for eid,ename,esub in ERAS:
             lk=leaks(cl[1],base(g['w']),opts[1:])
             if lk: LEAKS.append(f"{eid} {cname} {base(g['w'])} {lk} 説明：{cl[1][:40]}")
             qtxt=("この説明にあてはまる言葉は？　"+cl[1]) if cl[0]=='desc' else ("（　　　）にあてはまる言葉は？　"+cl[1])
-            qs.append({"q":qtxt,"opts":opts,"ans":0,"exp":base(g['w'])+"（"+g['r']+"）："+g['d']+("<br>💡"+g['x'] if g.get('x') else "")})
+            qs.append({"q":qtxt,"opts":opts,"ans":0,"exp":base(g['w'])+"（"+g['r']+"）："+g['d']+("<br>💡"+g['x'] if g.get('x') else "")+hk(g['w'])})
             kana=[g['r'].replace('・','')]
             w0=base(g['w']); ans=[w0]; kn=list(kana); tail=""
             for sx,sk in SUFX_KANA:
@@ -287,7 +312,7 @@ for eid,ename,esub in ERAS:
             else: tail_show=tail
             if cl[0]=='desc': cz=cl[1]+"<br>👉 答え：＿＿"+tail_show
             else: cz=cl[1].replace('（　　　）','＿＿'+tail_show)
-            ts.append({"cloze":cz,"ans":ans,"kana":kn,"choices":opts,"exp":w0+"（"+g['r']+"）"+("<br>💡"+g['x'] if g.get('x') else "")})
+            ts.append({"cloze":cz,"ans":ans,"kana":kn,"choices":opts,"exp":w0+"（"+g['r']+"）"+("<br>💡"+g['x'] if g.get('x') else "")+hk(g['w'])})
         rnd.shuffle(qs); rnd.shuffle(ts)
         n1=f"{cname}のことば①（説明→言葉）"; n2=f"{cname}のことば②（書いてみよう）"
         if qs:
