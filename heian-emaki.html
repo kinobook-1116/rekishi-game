@@ -286,12 +286,12 @@ const APP = {
 
     {type:"match", name:"作品・建物とつくった人", intro:"国風文化と浄土教の作品・建物と、それをつくった人をつなごう。", ask:"作品と人物をつなごう",
      pairs:[
-      ["古今和歌集","紀貫之","醍醐天皇の命令でえらんだ最初の歌集"],
-      ["往生要集","源信","極楽に生まれるための念仏の教え"],
-      ["平等院鳳凰堂","藤原頼通","京都府宇治市。10円硬貨のもよう"],
-      ["中尊寺金色堂","奥州藤原氏","岩手県平泉。内も外も金ぱく"],
-      ["厳島神社の社殿","平清盛","広島県の宮島。海の上に建つような社殿"],
-      ["胆沢城","坂上田村麻呂","東北地方を治める拠点"]
+      ["古今和歌集","紀貫之","醍醐天皇の命令で紀貫之らがえらんだ、最初の勅撰和歌集（天皇の命令でつくる歌集）。かな文字が広まり、日本人の気持ちを日本の言葉でよむ和歌がさかんになった国風文化の代表。貫之はかなで『土佐日記』も書いた"],
+      ["往生要集","源信","地獄のおそろしさと極楽のすばらしさを書き、念仏をとなえれば極楽に生まれ変われると説いた本。争いや災害が続き、世の中への不安が広がっていたので、浄土教が貴族に広まるきっかけになった"],
+      ["平等院鳳凰堂","藤原頼通","道長の子で摂関政治の全盛期の頼通が、京都府宇治の別荘を寺にして建てた阿弥陀堂。浄土教を信じ、極楽浄土をこの世にあらわそうとした。10円硬貨のもよう"],
+      ["中尊寺金色堂","奥州藤原氏","岩手県平泉で栄えた奥州藤原氏（藤原清衡）が建てた阿弥陀堂で、内も外も金ぱく。東北でとれる金で栄えたこと、浄土教が地方にまで広まったことがわかる"],
+      ["厳島神社の社殿","平清盛","広島県の宮島にある、海の上に建つような社殿。平清盛が一族で深く信仰し、社殿を整えた。日宋貿易の船が通る瀬戸内海の航海の安全をいのった"],
+      ["胆沢城","坂上田村麻呂","征夷大将軍の坂上田村麻呂が、蝦夷の指導者アテルイを降伏させたあと、今の岩手県につくった城。桓武天皇が東北地方を朝廷の支配に入れるための拠点"]
      ]},
 
     {type:"pick", name:"まちがいさがし・なかまはずれ", intro:"4つのうち1つだけ、まちがいやなかまはずれがまじっておる。見つけ出せ！", ask:"",
@@ -572,7 +572,7 @@ function mR(j){
     if(!S.mmiss[i]) mark(true);
     S.mdone.push(i); S.sel=null; stepDone();
     const fb=`<div class="fb good">⭕ ${st.pairs[i][0]} ＝ ${st.pairs[i][1]}${st.pairs[i][2]?`<div class="n">${st.pairs[i][2]}</div>`:""}</div>`;
-    if(S.mdone.length===st.pairs.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.pairs.map(p=>p[0]),!Object.keys(S.mmiss).length); }catch(e){} app.innerHTML=`<div class="card">${fb}<div class="exp">${st.pairs.map(p=>`・${p[0]} ＝ ${p[1]}`).join("<br>")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
+    if(S.mdone.length===st.pairs.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.pairs.map(p=>p[0]),!Object.keys(S.mmiss).length); }catch(e){} app.innerHTML=`<div class="card">${fb}<div class="exp">${st.pairs.map(p=>`<div style="margin-bottom:8px">・<b>${p[0]} ＝ ${p[1]}</b>${p[2]?`<div style="font-size:14px;margin:2px 0 0 1em">${p[2]}</div>`:""}</div>`).join("")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
     drawMatch(st,fb);
   }else{
     if(!S.mmiss[i]){ S.mmiss[i]=1; mark(false,{si:S.si,q:st.pairs[i][0],a:st.pairs[i][1]}); }

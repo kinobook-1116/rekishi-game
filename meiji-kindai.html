@@ -269,13 +269,13 @@ const APP = {
 
     {type:"match", name:"明治の文化と科学", intro:"明治には、世界にほこる医学者や、新しい文学・美術が生まれた。人物と業績をつなごう。", ask:"人物と業績をつなごう",
      pairs:[
-      ["北里柴三郎","破傷風の血清療法・ペスト菌の発見","医学者"],
-      ["志賀潔","赤痢菌の発見","医学者"],
-      ["野口英世","黄熱病の研究","アフリカで研究中に亡くなった"],
-      ["夏目漱石","『坊っちゃん』『吾輩は猫である』","小説家"],
-      ["樋口一葉","『たけくらべ』『にごりえ』","女性の小説家"],
-      ["黒田清輝","西洋画『湖畔』","フランスで絵を学んだ"],
-      ["津田梅子","女子の教育","岩倉使節団とともにアメリカへ留学した"]
+      ["北里柴三郎","破傷風の血清療法・ペスト菌の発見","ドイツでコッホに学び、破傷風の血清療法を発見。帰国後に伝染病研究所をつくり、ペスト菌も発見した。志賀潔や野口英世はこの研究所で学んだ。今の千円札の人"],
+      ["志賀潔","赤痢菌の発見","北里柴三郎の伝染病研究所で学び、おなかの病気をおこす赤痢菌を発見した。赤痢菌の学名（シゲラ）に名前が残っている"],
+      ["野口英世","黄熱病の研究","北里の研究所で学んだのちアメリカにわたり、黄熱病などの研究をした。アフリカで黄熱病を研究中に、自分も感染して亡くなった。2024年までの千円札の人"],
+      ["夏目漱石","『坊っちゃん』『吾輩は猫である』","イギリス留学ののち小説家になった。『吾輩は猫である』は先生の家のねこの目から人間をおもしろくえがいた話。『坊っちゃん』は、正直でまっすぐな若い先生が四国・松山の中学校で大あばれする話"],
+      ["樋口一葉","『たけくらべ』『にごりえ』","東京の下町で貧しいくらしをしながら小説を書いた女性。『たけくらべ』は、下町でくらす子どもたちの、大人になる前のあわい恋の話。24才の若さで亡くなった。2024年までの五千円札の人"],
+      ["黒田清輝","西洋画『湖畔』","フランスで西洋の油絵を学び、明るい光の画風を日本に広めた。『湖畔』は、箱根の芦ノ湖のほとりで、うちわを持ってすずむ女性をえがいた"],
+      ["津田梅子","女子の教育","6才で岩倉使節団といっしょにアメリカへ留学。帰国後、女子英学塾（今の津田塾大学）をつくり、女子の教育につくした。今の五千円札の人"]
      ]},
 
     {type:"pick", name:"どっちが先？", intro:"何がきっかけで何がおきたかを考えて、どっちが先か答えよう。", ask:"どっちが先？",
@@ -584,7 +584,7 @@ function mR(j){
     if(!S.mmiss[i]) mark(true);
     S.mdone.push(i); S.sel=null; stepDone();
     const fb=`<div class="fb good">⭕ ${st.pairs[i][0]} ＝ ${st.pairs[i][1]}${st.pairs[i][2]?`<div class="n">${st.pairs[i][2]}</div>`:""}</div>`;
-    if(S.mdone.length===st.pairs.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.pairs.map(p=>p[0]),!Object.keys(S.mmiss).length); }catch(e){} app.innerHTML=`<div class="card">${fb}<div class="exp">${st.pairs.map(p=>`・${p[0]} ＝ ${p[1]}`).join("<br>")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
+    if(S.mdone.length===st.pairs.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.pairs.map(p=>p[0]),!Object.keys(S.mmiss).length); }catch(e){} app.innerHTML=`<div class="card">${fb}<div class="exp">${st.pairs.map(p=>`<div style="margin-bottom:8px">・<b>${p[0]} ＝ ${p[1]}</b>${p[2]?`<div style="font-size:14px;margin:2px 0 0 1em">${p[2]}</div>`:""}</div>`).join("")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
     drawMatch(st,fb);
   }else{
     if(!S.mmiss[i]){ S.mmiss[i]=1; mark(false,{si:S.si,q:st.pairs[i][0],a:st.pairs[i][1]}); }
