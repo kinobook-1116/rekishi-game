@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612190337"></script><script src="admin.js?v=202612190337"></script>
+<head><script src="cloud.js?v=202612190338"></script><script src="admin.js?v=202612190338"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>貴族から武士へ！平安絵巻</title>
@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612190337"></script><script src="hubkit.js?v=202612190337"></script><script src="items.js?v=202612190337"></script><script src="cats.js?v=202612190337"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612190338"></script><script src="hubkit.js?v=202612190338"></script><script src="items.js?v=202612190338"></script><script src="cats.js?v=202612190338"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -185,8 +185,8 @@ const APP = {
     {min:0,name:"都の見物人",face:"🌱",msg:"ここから！まずは「だれの政治？」から固めよう。"}
   ],
   stages:[
-    {type:"sort", name:"だれの政治？", intro:"まずはここから！平安時代の政治の主役は、藤原氏→上皇→平氏と移り変わる。どの政治のことかを仕分けよう。", ask:"どの政治のこと？",
-     bins:["摂関政治（藤原氏）","院政（上皇）","平氏の政治（平清盛）"],
+    {type:"sort", name:"だれの政治？", intro:"まずはここから！平安時代の政治の主役は、藤原氏→上皇→平氏と移り変わる。どの政治のことかを仕分けよう。摂関政治と平氏の政治の両方に当てはまるものもあるよ。", ask:"どの政治のこと？",
+     bins:["摂関政治（藤原氏）","院政（上皇）","平氏の政治（平清盛）","摂関政治と平氏のどっちも"],
      items:[
       ["何代にもわたり娘を天皇のきさきにし、摂政・関白の地位を独占する",0,"天皇の祖父として力をふるった"],
       ["天皇がおさないときは摂政、大人になると関白になる",0,"この2つの地位を独占した"],
@@ -198,10 +198,11 @@ const APP = {
       ["藤原氏との血のつながりがうすい天皇が即位し、藤原氏の力がおとろえる",1,"それで上皇が実権をにぎれた"],
       ["御所を守る北面の武士を置き、僧兵に備える",1,"白河上皇が置いた。武士が都で力をつけるきっかけに"],
       ["武士として初めて太政大臣になる",2,"1167年"],
-      ["武士の一族が朝廷の高い位を独占し、500か所あまりの荘園を持つ",2,"「平氏にあらずんば人にあらず」といわれるほどの勢いだった"],
+      ["武士の一族が、500か所あまりの荘園と全国の半分ほどの国を支配する",2,"「平氏にあらずんば人にあらず」といわれるほどの勢いだった"],
       ["大輪田泊を整え、宋との貿易に力を入れる",2,"今の神戸港の一部"],
       ["厳島神社を一族の守り神としてうやまう",2,"広島県の宮島"],
-      ["武士として初めて太政大臣になり、娘を天皇のきさきにする",2,"藤原氏と同じやり方で力をのばした"]
+      ["娘を天皇のきさきにし、生まれた子を天皇にして、天皇の祖父として力をふるう",3,"藤原道長も平清盛も同じやり方。清盛の娘の子が安徳天皇。平氏は武士なのに、藤原氏と同じ貴族のやり方で力をのばしたので、ほかの武士の反感も買った"],
+      ["一族で朝廷の高い位を独占する",3,"藤原氏は摂政・関白、平氏は太政大臣をはじめとする高い位を一族でしめた"]
      ]},
 
     {type:"match", name:"できごとと人物", intro:"平安時代には、地方でも都でも争いがおこり、そのたびに武士が力をのばした。できごとと人物をつなごう。", ask:"できごとと人物をつなごう",
