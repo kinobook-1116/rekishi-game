@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612192248"></script><script src="admin.js?v=202612192248"></script>
+<head><script src="cloud.js?v=202612192307"></script><script src="admin.js?v=202612192307"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸前期 分野別ドリル</title>
@@ -177,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612192248"></script><script src="hubkit.js?v=202612192248"></script><script src="items.js?v=202612192248"></script><script src="maps.js?v=202612192248"></script><script src="cats.js?v=202612192248"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612192307"></script><script src="hubkit.js?v=202612192307"></script><script src="items.js?v=202612192307"></script><script src="maps.js?v=202612192307"></script><script src="cats.js?v=202612192307"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1150,10 +1150,54 @@ const APP = {
 "儒学",
 "蘭学",
 "国学",
-"心学"
+"朱子学"
 ],
 "ans": 0,
 "exp": "儒学（じゅがく）：中国の孔子の教えを学ぶ学問。親や主君を敬い、上下の秩序を重んじる考え方が身分制度に合っていたため、江戸幕府に重んじられた。"
+},
+{
+"q": "この説明にあてはまる言葉は？　江戸の町のくらしや人物をえがき、浮世絵を始めた絵師。『見返り美人図』で知られる。",
+"opts": [
+"菱川師宣",
+"葛飾北斎",
+"喜多川歌麿",
+"歌川広重"
+],
+"ans": 0,
+"exp": "菱川師宣（ひしかわもろのぶ）：江戸の町のくらしや人物をえがき、浮世絵を始めた絵師。『見返り美人図』で知られる。"
+},
+{
+"q": "この説明にあてはまる言葉は？　大阪の町人で、お金や恋に生きる町人のすがたを生き生きとえがいた小説（浮世草子）を書いた人物。代表作は『世間胸算用』。",
+"opts": [
+"井原西鶴",
+"近松門左衛門",
+"松尾芭蕉",
+"小林一茶"
+],
+"ans": 0,
+"exp": "井原西鶴（いはらさいかく）：大阪の町人で、お金や恋に生きる町人のすがたを生き生きとえがいた小説（浮世草子）を書いた人物。代表作は『世間胸算用』。"
+},
+{
+"q": "この説明にあてはまる言葉は？　儒学の一派で、身分の上下や礼儀を重んじた。江戸幕府が正式な学問として保護した。",
+"opts": [
+"朱子学",
+"蘭学",
+"仏教",
+"国学"
+],
+"ans": 0,
+"exp": "朱子学（しゅしがく）：儒学の一派で、身分の上下や礼儀を重んじた。江戸幕府が正式な学問として保護した。"
+},
+{
+"q": "この説明にあてはまる言葉は？　俳諧を芸術の域にまで高めた人物。各地を旅して自然や人生をよみ、東北・北陸への旅をまとめた紀行文『おくのほそ道』を残した。",
+"opts": [
+"松尾芭蕉",
+"井原西鶴",
+"近松門左衛門",
+"十返舎一九"
+],
+"ans": 0,
+"exp": "松尾芭蕉（まつおばしょう）：俳諧を芸術の域にまで高めた人物。各地を旅して自然や人生をよみ、東北・北陸への旅をまとめた紀行文『おくのほそ道』を残した。"
 },
 {
 "q": "この説明にあてはまる言葉は？　人形浄瑠璃や歌舞伎の脚本を書いた作家。義理と人情のあいだで苦しむ町人のすがたをえがき、『曽根崎心中』などが評判になった。",
@@ -1165,17 +1209,6 @@ const APP = {
 ],
 "ans": 0,
 "exp": "近松門左衛門（ちかまつもんざえもん）：人形浄瑠璃や歌舞伎の脚本を書いた作家。義理と人情のあいだで苦しむ町人のすがたをえがき、『曽根崎心中』などが評判になった。"
-},
-{
-"q": "この説明にあてはまる言葉は？　儒学の一派で、身分の上下や礼儀を重んじた。江戸幕府が正式な学問として保護した。",
-"opts": [
-"朱子学",
-"古学",
-"古文辞学",
-"陽明学"
-],
-"ans": 0,
-"exp": "朱子学（しゅしがく）：儒学の一派で、身分の上下や礼儀を重んじた。江戸幕府が正式な学問として保護した。"
 },
 {
 "q": "この説明にあてはまる言葉は？　出雲の阿国のおどりをもとに発展した演劇。江戸時代に男性の役者だけで演じる形になり、町人の大きな楽しみになった。",
@@ -1192,23 +1225,12 @@ const APP = {
 "q": "この説明にあてはまる言葉は？　町人の風俗や役者・美人・風景をえがいた絵。版画にして大量に刷ったので安く買え、多色刷りの錦絵も生まれた。のちにヨーロッパの画家たちにも影響をあたえた。",
 "opts": [
 "浮世絵",
-"人形浄瑠璃",
 "歌舞伎",
+"人形浄瑠璃",
 "オランダ風説書"
 ],
 "ans": 0,
 "exp": "浮世絵（うきよえ）：町人の風俗や役者・美人・風景をえがいた絵。版画にして大量に刷ったので安く買え、多色刷りの錦絵も生まれた。のちにヨーロッパの画家たちにも影響をあたえた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：化政文化のころの浮世絵師</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">絵師</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">えがいたもの</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表作・手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">鈴木春信</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">多色刷りの錦絵を始めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">化政より少し前の、田沼のころ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">喜多川歌麿</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">美人画（美しい女性）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『ポッピンを吹く女』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">東洲斎写楽</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">役者絵（人気の歌舞伎役者）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10か月ほどで姿を消した、なぞの絵師</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">葛飾北斎</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富士山の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『富嶽三十六景』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">歌川広重</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東海道の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『東海道五十三次』</td></tr></table></div></div>"
-},
-{
-"q": "この説明にあてはまる言葉は？　大阪の町人で、お金や恋に生きる町人のすがたを生き生きとえがいた小説（浮世草子）を書いた人物。『日本永代蔵』『世間胸算用』などがある。",
-"opts": [
-"井原西鶴",
-"近松門左衛門",
-"松尾芭蕉",
-"十返舎一九"
-],
-"ans": 0,
-"exp": "井原西鶴（いはらさいかく）：大阪の町人で、お金や恋に生きる町人のすがたを生き生きとえがいた小説（浮世草子）を書いた人物。『日本永代蔵』『世間胸算用』などがある。"
 },
 {
 "q": "この説明にあてはまる言葉は？　三味線の音楽と語りに合わせて、人の形をした作り物を動かして演じる芝居。近松門左衛門の脚本で人気を集めた。",
@@ -1220,28 +1242,6 @@ const APP = {
 ],
 "ans": 0,
 "exp": "人形浄瑠璃（にんぎょうじょうるり）：三味線の音楽と語りに合わせて、人形を動かして演じる芝居。近松門左衛門の脚本で人気を集めた。今の文楽。"
-},
-{
-"q": "この説明にあてはまる言葉は？　俳諧を芸術の域にまで高めた人物。各地を旅して自然や人生をよみ、東北・北陸への旅をまとめた紀行文『おくのほそ道』を残した。",
-"opts": [
-"松尾芭蕉",
-"井原西鶴",
-"近松門左衛門",
-"小林一茶"
-],
-"ans": 0,
-"exp": "松尾芭蕉（まつおばしょう）：俳諧を芸術の域にまで高めた人物。各地を旅して自然や人生をよみ、東北・北陸への旅をまとめた紀行文『おくのほそ道』を残した。"
-},
-{
-"q": "この説明にあてはまる言葉は？　江戸の町のくらしや人物をえがき、浮世絵を始めた絵師。『見返り美人図』で知られる。",
-"opts": [
-"菱川師宣",
-"狩野永徳",
-"葛飾北斎",
-"歌川広重"
-],
-"ans": 0,
-"exp": "菱川師宣（ひしかわもろのぶ）：江戸の町のくらしや人物をえがき、浮世絵を始めた絵師。『見返り美人図』で知られる。"
 }
 ]
 },
@@ -1252,36 +1252,20 @@ const APP = {
 "q": "説明を読んで、＿＿に入る言葉を書こう",
 "qs": [
 {
-"cloze": "中国の孔子の教えを学ぶ学問。親や主君を敬い、上下の秩序を重んじる考え方が身分制度に合っていたため、江戸幕府に重んじられた。<br>👉 答え：＿＿",
+"cloze": "儒学の一派で、身分の上下や礼儀を重んじた。江戸幕府が正式な学問として保護した。<br>👉 答え：＿＿",
 "ans": [
-"儒学"
+"朱子学"
 ],
 "kana": [
-"じゅがく"
+"しゅしがく"
 ],
 "choices": [
-"儒学",
+"朱子学",
 "蘭学",
-"国学",
-"心学"
+"仏教",
+"国学"
 ],
-"exp": "儒学（じゅがく）"
-},
-{
-"cloze": "大阪の町人で、お金や恋に生きる町人のすがたを生き生きとえがいた小説（浮世草子）を書いた人物。『日本永代蔵』『世間胸算用』などがある。<br>👉 答え：＿＿",
-"ans": [
-"井原西鶴"
-],
-"kana": [
-"いはらさいかく"
-],
-"choices": [
-"井原西鶴",
-"近松門左衛門",
-"松尾芭蕉",
-"十返舎一九"
-],
-"exp": "井原西鶴（いはらさいかく）"
+"exp": "朱子学（しゅしがく）"
 },
 {
 "cloze": "三味線の音楽と語りに合わせて、人の形をした作り物を動かして演じる芝居。近松門左衛門の脚本で人気を集めた。<br>👉 答え：＿＿",
@@ -1300,6 +1284,38 @@ const APP = {
 "exp": "人形浄瑠璃（にんぎょうじょうるり）"
 },
 {
+"cloze": "中国の孔子の教えを学ぶ学問。親や主君を敬い、上下の秩序を重んじる考え方が身分制度に合っていたため、江戸幕府に重んじられた。<br>👉 答え：＿＿",
+"ans": [
+"儒学"
+],
+"kana": [
+"じゅがく"
+],
+"choices": [
+"儒学",
+"蘭学",
+"国学",
+"朱子学"
+],
+"exp": "儒学（じゅがく）"
+},
+{
+"cloze": "町人の風俗や役者・美人・風景をえがいた絵。版画にして大量に刷ったので安く買え、多色刷りの錦絵も生まれた。のちにヨーロッパの画家たちにも影響をあたえた。<br>👉 答え：＿＿",
+"ans": [
+"浮世絵"
+],
+"kana": [
+"うきよえ"
+],
+"choices": [
+"浮世絵",
+"歌舞伎",
+"人形浄瑠璃",
+"オランダ風説書"
+],
+"exp": "浮世絵（うきよえ）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：化政文化のころの浮世絵師</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">絵師</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">えがいたもの</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表作・手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">鈴木春信</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">多色刷りの錦絵を始めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">化政より少し前の、田沼のころ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">喜多川歌麿</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">美人画（美しい女性）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『ポッピンを吹く女』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">東洲斎写楽</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">役者絵（人気の歌舞伎役者）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10か月ほどで姿を消した、なぞの絵師</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">葛飾北斎</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富士山の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『富嶽三十六景』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">歌川広重</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東海道の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『東海道五十三次』</td></tr></table></div></div>"
+},
+{
 "cloze": "俳諧を芸術の域にまで高めた人物。各地を旅して自然や人生をよみ、東北・北陸への旅をまとめた紀行文『おくのほそ道』を残した。<br>👉 答え：＿＿",
 "ans": [
 "松尾芭蕉"
@@ -1311,25 +1327,41 @@ const APP = {
 "松尾芭蕉",
 "井原西鶴",
 "近松門左衛門",
-"小林一茶"
+"十返舎一九"
 ],
 "exp": "松尾芭蕉（まつおばしょう）"
 },
 {
-"cloze": "江戸の町のくらしや人物をえがき、浮世絵を始めた絵師。『見返り美人図』で知られる。<br>👉 答え：＿＿",
+"cloze": "出雲の阿国のおどりをもとに発展した演劇。江戸時代に男性の役者だけで演じる形になり、町人の大きな楽しみになった。<br>👉 答え：＿＿",
 "ans": [
-"菱川師宣"
+"歌舞伎"
 ],
 "kana": [
-"ひしかわもろのぶ"
+"かぶき"
 ],
 "choices": [
-"菱川師宣",
-"狩野永徳",
-"葛飾北斎",
-"歌川広重"
+"歌舞伎",
+"浮世絵",
+"人形浄瑠璃",
+"オランダ風説書"
 ],
-"exp": "菱川師宣（ひしかわもろのぶ）"
+"exp": "歌舞伎（かぶき）"
+},
+{
+"cloze": "大阪の町人で、お金や恋に生きる町人のすがたを生き生きとえがいた小説（浮世草子）を書いた人物。代表作は『世間胸算用』。<br>👉 答え：＿＿",
+"ans": [
+"井原西鶴"
+],
+"kana": [
+"いはらさいかく"
+],
+"choices": [
+"井原西鶴",
+"近松門左衛門",
+"松尾芭蕉",
+"小林一茶"
+],
+"exp": "井原西鶴（いはらさいかく）"
 },
 {
 "cloze": "人形浄瑠璃や歌舞伎の脚本を書いた作家。義理と人情のあいだで苦しむ町人のすがたをえがき、『曽根崎心中』などが評判になった。<br>👉 答え：＿＿",
@@ -1348,52 +1380,20 @@ const APP = {
 "exp": "近松門左衛門（ちかまつもんざえもん）"
 },
 {
-"cloze": "儒学の一派で、身分の上下や礼儀を重んじた。江戸幕府が正式な学問として保護した。<br>👉 答え：＿＿",
+"cloze": "江戸の町のくらしや人物をえがき、浮世絵を始めた絵師。『見返り美人図』で知られる。<br>👉 答え：＿＿",
 "ans": [
-"朱子学"
+"菱川師宣"
 ],
 "kana": [
-"しゅしがく"
+"ひしかわもろのぶ"
 ],
 "choices": [
-"朱子学",
-"古学",
-"古文辞学",
-"陽明学"
+"菱川師宣",
+"葛飾北斎",
+"喜多川歌麿",
+"歌川広重"
 ],
-"exp": "朱子学（しゅしがく）"
-},
-{
-"cloze": "町人の風俗や役者・美人・風景をえがいた絵。版画にして大量に刷ったので安く買え、多色刷りの錦絵も生まれた。のちにヨーロッパの画家たちにも影響をあたえた。<br>👉 答え：＿＿",
-"ans": [
-"浮世絵"
-],
-"kana": [
-"うきよえ"
-],
-"choices": [
-"浮世絵",
-"人形浄瑠璃",
-"歌舞伎",
-"オランダ風説書"
-],
-"exp": "浮世絵（うきよえ）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：化政文化のころの浮世絵師</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">絵師</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">えがいたもの</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表作・手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">鈴木春信</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">多色刷りの錦絵を始めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">化政より少し前の、田沼のころ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">喜多川歌麿</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">美人画（美しい女性）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『ポッピンを吹く女』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">東洲斎写楽</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">役者絵（人気の歌舞伎役者）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10か月ほどで姿を消した、なぞの絵師</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">葛飾北斎</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富士山の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『富嶽三十六景』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">歌川広重</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東海道の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『東海道五十三次』</td></tr></table></div></div>"
-},
-{
-"cloze": "出雲の阿国のおどりをもとに発展した演劇。江戸時代に男性の役者だけで演じる形になり、町人の大きな楽しみになった。<br>👉 答え：＿＿",
-"ans": [
-"歌舞伎"
-],
-"kana": [
-"かぶき"
-],
-"choices": [
-"歌舞伎",
-"浮世絵",
-"人形浄瑠璃",
-"オランダ風説書"
-],
-"exp": "歌舞伎（かぶき）"
+"exp": "菱川師宣（ひしかわもろのぶ）"
 }
 ]
 },
@@ -1405,15 +1405,15 @@ const APP = {
 {
 "q": "江戸時代前期の文化について、正しいものを1つえらぼう",
 "opts": [
-"「菱川師宣」は、江戸の町のくらしや人物をえがき、浮世絵を始めた絵師。",
-"「井原西鶴」は、俳諧を芸術の域にまで高めた人物。",
-"「人形浄瑠璃」は、出雲の阿国のおどりをもとに発展した演劇。",
-"「儒学」は、オランダ語の書物を通じて、西洋の医学や天文学などを学んだ学問。"
+"「人形浄瑠璃」は、三味線の音楽と語りに合わせて、人形を動かして演じる芝居。",
+"「菱川師宣」は、女性の顔や上半身を大きくえがいた美人画で人気を集めた浮世絵師。",
+"「歌舞伎」は、町人の風俗や役者・美人・風景をえがいた絵。",
+"「儒学」は、『古事記』や『万葉集』などの古い書物を研究して、仏教や儒教が伝わる前の日本人の心を知ろうとした学問。"
 ],
 "ans": [
 0
 ],
-"exp": "「儒学」はまちがい。その説明は「蘭学」のこと。<br>「人形浄瑠璃」はまちがい。その説明は「歌舞伎」のこと。<br>「井原西鶴」はまちがい。その説明は「松尾芭蕉」のこと。"
+"exp": "「歌舞伎」はまちがい。その説明は「浮世絵」のこと。<br>「菱川師宣」はまちがい。その説明は「喜多川歌麿」のこと。<br>「儒学」はまちがい。その説明は「国学」のこと。"
 },
 {
 "q": "江戸時代前期の文化について、誤っているものを1つえらぼう",
@@ -2792,6 +2792,6 @@ function tDone(st,q,head){
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 (function(){ let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 </script>
-<script src="tf.js?v=202612192248"></script>
+<script src="tf.js?v=202612192307"></script>
 </body>
 </html>
