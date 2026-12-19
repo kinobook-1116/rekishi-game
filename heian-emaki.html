@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612190825"></script><script src="admin.js?v=202612190825"></script>
+<head><script src="cloud.js?v=202612190826"></script><script src="admin.js?v=202612190826"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>貴族から武士へ！平安絵巻</title>
@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612190825"></script><script src="hubkit.js?v=202612190825"></script><script src="items.js?v=202612190825"></script><script src="cats.js?v=202612190825"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612190826"></script><script src="hubkit.js?v=202612190826"></script><script src="items.js?v=202612190826"></script><script src="cats.js?v=202612190826"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -269,13 +269,15 @@ const APP = {
       ["帰国後、朝廷から京都の東寺をまかされ、密教のいのりで国を守ろうとした",1,"真言宗は密教の教えが中心。山中での修行やいのりを重んじた"]
      ]},
 
-    {type:"sort", name:"紫式部？清少納言？", intro:"国風文化の2大女性作家。作品とその中身をセットで覚えよう。両方に当てはまるものは「どっちも」へ。", ask:"どっちのこと？",
+    {type:"sort", name:"紫式部？清少納言？", intro:"国風文化の2大女性作家。仕えたきさきと作品をセットで覚えよう。両方に当てはまるものは「どっちも」へ。", ask:"どっちのこと？",
      bins:["紫式部", "清少納言", "どっちも"],
      items:[
-      ["天皇のきさきに仕えた女性", 2, "紫式部は藤原道長の娘・彰子に仕えた"],
+      ["一条天皇のきさきに仕えた", 2, "紫式部は彰子、清少納言は定子"],
       ["かな文字で作品を書いた", 2, "かな文字は宮廷の女性に好まれた"],
       ["源氏物語",0,"光り輝くような皇子を主人公にした長い物語"],
       ["枕草子",1,"随筆"],
+      ["藤原道長の娘・彰子に仕えた",0,"一条天皇のきさき"],
+      ["藤原道隆の娘・定子に仕えた",1,"一条天皇のきさき"],
       ["「春はあけぼの」で始まる",1,"四季の自然への感じ方をつづった"],
       ["宮廷の貴族たちの恋や悩みをこまやかにえがいた",0,"11世紀のはじめに書かれた"],
       ["するどい観察とさえた言葉でつづった随筆",1,"宮廷での出来事"],
