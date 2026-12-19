@@ -1,4 +1,4 @@
-<!doctype html><html><head><script src="cloud.js?v=202612190326"></script><script src="admin.js?v=202612190326"></script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none;letter-spacing:.02em">← 寺子屋クエストにもどる</a><script>/* ===== 歴史ゲーム館：記録係（Apps Script版） ===== */
+<!doctype html><html><head><script src="cloud.js?v=202612190333"></script><script src="admin.js?v=202612190333"></script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none;letter-spacing:.02em">← 寺子屋クエストにもどる</a><script>/* ===== 歴史ゲーム館：記録係（Apps Script版） ===== */
 window.HUB = (function () {
   var GAME = "kamakura-yontaku", TITLE = (function(){var r=(location.search.match(/[?&]r=(\w+)/)||[])[1];return (r==="kamakura"?"鎌倉":r==="muromachi"?"室町":"鎌倉〜室町")+" 四択クイズ"})();
   var sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -64,7 +64,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612190326"></script><script src="hubkit.js?v=202612190326"></script><script src="items.js?v=202612190326"></script>
+</script><script src="buddy.js?v=202612190333"></script><script src="hubkit.js?v=202612190333"></script><script src="items.js?v=202612190333"></script>
 <title>鎌倉〜室町 四択クイズ</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -128,8 +128,8 @@ const Q=[
  [4,"1232年","武士として最初の成文法は？","御成敗式目（貞永式目）",["武家諸法度","建武式目","大宝律令"]],
  [5,"1232年","将軍を補佐する鎌倉幕府の役職は？","執権",["管領","大老","関白"]],
  [6,"1232年","御成敗式目を制定した鎌倉幕府3代執権は？","北条泰時",["北条時政","北条義時","北条時宗"]],
- [7,"13世紀","13世紀初めにモンゴル帝国を建国したのは？","チンギス=ハン",["フビライ=ハン","オゴタイ=ハン","洪武帝"]],
- [8,"13世紀","チンギス=ハンの孫で、元を建国したのは？","フビライ=ハン",["チンギス=ハン","永楽帝","洪武帝"]],
+ [7,"13世紀","13世紀初めにモンゴル帝国を建国したのは？","チンギス=ハン",["フビライ=ハン","マルコ=ポーロ","李舜臣"]],
+ [8,"13世紀","チンギス=ハンの孫で、元を建国したのは？","フビライ=ハン",["チンギス=ハン","マルコ=ポーロ","李舜臣"]],
  [9,"1274年","元軍が日本に攻めてきた1度目の戦いは？","文永の役",["弘安の役","応永の外寇","承久の乱"]],
  [10,"1274年","元寇のとき御家人を率いて戦った8代執権は？","北条時宗",["北条泰時","北条時頼","北条貞時"]],
  [11,"1281年","2度目の元寇で、元軍が上陸できないまま引きあげた理由は？","石塁と幕府軍の抵抗、そして暴風雨",["高麗が元を裏切ったから","日本が元に降伏したから","宋が元の背後を攻めたから"]],
