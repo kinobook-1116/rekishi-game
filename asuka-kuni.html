@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612190342"></script><script src="admin.js?v=202612190342"></script>
+<head><script src="cloud.js?v=202612190343"></script><script src="admin.js?v=202612190343"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>天皇中心の国づくり！飛鳥時代</title>
@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612190342"></script><script src="hubkit.js?v=202612190342"></script><script src="items.js?v=202612190342"></script><script src="cats.js?v=202612190342"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612190343"></script><script src="hubkit.js?v=202612190343"></script><script src="items.js?v=202612190343"></script><script src="cats.js?v=202612190343"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -206,9 +206,11 @@ const APP = {
       ["夫のあとをついで即位した女性の天皇",2,"持統天皇は天武天皇のきさき"]
      ]},
 
-    {type:"sort", name:"飛鳥文化？白鳳文化？", intro:"飛鳥時代の文化は2つ。7世紀前半の聖徳太子のころが飛鳥文化、7世紀後半の天武・持統天皇のころが白鳳文化じゃ。", ask:"どっちの文化？",
-     bins:["飛鳥文化","白鳳文化"],
+    {type:"sort", name:"飛鳥文化？白鳳文化？", intro:"飛鳥時代の文化は2つ。7世紀前半の聖徳太子のころが飛鳥文化、7世紀後半の天武・持統天皇のころが白鳳文化じゃ。両方に当てはまるものは「どっちも」へ。", ask:"どっちの文化？",
+     bins:["飛鳥文化", "白鳳文化", "どっちも"],
      items:[
+      ["仏教を中心とした文化", 2, "どちらも寺や仏像が文化の中心"],
+      ["中国や朝鮮半島の文化の影響を受けた", 2, "飛鳥文化は朝鮮半島や南北朝の中国、白鳳文化は唐の初めごろの影響"],
       ["法隆寺",0,"聖徳太子が建てた"],
       ["法隆寺の釈迦三尊像",0,"飛鳥文化を代表する仏像"],
       ["日本で最初の仏教文化",0,"朝鮮半島や中国を通じて、インド・西アジア・ギリシャの影響も伝わった"],

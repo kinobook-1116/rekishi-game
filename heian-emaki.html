@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612190342"></script><script src="admin.js?v=202612190342"></script>
+<head><script src="cloud.js?v=202612190343"></script><script src="admin.js?v=202612190343"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>貴族から武士へ！平安絵巻</title>
@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612190342"></script><script src="hubkit.js?v=202612190342"></script><script src="items.js?v=202612190342"></script><script src="cats.js?v=202612190342"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612190343"></script><script src="hubkit.js?v=202612190343"></script><script src="items.js?v=202612190343"></script><script src="cats.js?v=202612190343"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -254,9 +254,11 @@ const APP = {
       {items:["平清盛が武士として初めて太政大臣になる","一族で高い位を独占する","平氏に対する貴族や武士の反感が高まる"],exp:"このあと源氏が兵をあげる（鎌倉時代へ）。"}
      ]},
 
-    {type:"sort", name:"天台宗？真言宗？", intro:"平安時代のはじめ、唐で学んだ2人の僧が新しい仏教を開いた。最澄と空海を区別しよう。", ask:"どっちのこと？",
-     bins:["天台宗（最澄）","真言宗（空海）"],
+    {type:"sort", name:"天台宗？真言宗？", intro:"平安時代のはじめ、唐で学んだ2人の僧が新しい仏教を開いた。最澄と空海を区別しよう。両方に当てはまるものは「どっちも」へ。", ask:"どっちのこと？",
+     bins:["天台宗（最澄）", "真言宗（空海）", "どっちも"],
      items:[
+      ["9世紀のはじめに唐にわたって学んだ僧が開いた", 2, "最澄と空海は同じ遣唐使の船団で唐にわたった"],
+      ["都をはなれた山の中に寺を建て、修行を重んじた", 2, "比叡山と高野山"],
       ["比叡山延暦寺",0,"滋賀県と京都府のさかいの山"],
       ["高野山金剛峯寺",1,"和歌山県"],
       ["京都の東寺",1,"天皇からあたえられた寺"],
@@ -267,9 +269,11 @@ const APP = {
       ["のちに多くの僧兵をかかえ、織田信長に焼き討ちされた",0,"延暦寺"]
      ]},
 
-    {type:"sort", name:"紫式部？清少納言？", intro:"国風文化の2大女性作家。仕えたきさきと作品をセットで覚えよう。", ask:"どっちのこと？",
-     bins:["紫式部","清少納言"],
+    {type:"sort", name:"紫式部？清少納言？", intro:"国風文化の2大女性作家。仕えたきさきと作品をセットで覚えよう。両方に当てはまるものは「どっちも」へ。", ask:"どっちのこと？",
+     bins:["紫式部", "清少納言", "どっちも"],
      items:[
+      ["一条天皇のきさきに仕えた", 2, "紫式部は彰子、清少納言は定子"],
+      ["かな文字で作品を書いた", 2, "かな文字は宮廷の女性に好まれた"],
       ["源氏物語",0,"光り輝くような皇子を主人公にした長い物語"],
       ["枕草子",1,"随筆"],
       ["藤原道長の娘・彰子に仕えた",0,"一条天皇のきさき"],

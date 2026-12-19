@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612190342"></script><script src="admin.js?v=202612190342"></script>
+<head><script src="cloud.js?v=202612190343"></script><script src="admin.js?v=202612190343"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>文明開化と近代国家！明治時代</title>
@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612190342"></script><script src="hubkit.js?v=202612190342"></script><script src="items.js?v=202612190342"></script><script src="cats.js?v=202612190342"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612190343"></script><script src="hubkit.js?v=202612190343"></script><script src="items.js?v=202612190343"></script><script src="cats.js?v=202612190343"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -185,9 +185,10 @@ const APP = {
     {min:0,name:"文明開化の見物人",face:"🌱",msg:"ここから！まずは「三大改革」から固めよう。"}
   ],
   stages:[
-    {type:"sort", name:"版籍奉還？廃藩置県？", intro:"まずはここから！どちらも大名の力をなくす改革じゃが、何がちがうかを区別しよう。", ask:"どっちのこと？",
-     bins:["版籍奉還（1869年）","廃藩置県（1871年）"],
+    {type:"sort", name:"版籍奉還？廃藩置県？", intro:"まずはここから！どちらも大名の力をなくす改革じゃが、何がちがうかを区別しよう。両方に当てはまるものは「どっちも」へ。", ask:"どっちのこと？",
+     bins:["版籍奉還（1869年）", "廃藩置県（1871年）", "どっちも"],
      items:[
+      ["天皇中心の中央集権の国をめざした改革", 2, "2段階で大名の力をなくしていった"],
       ["大名に、土地と人々を天皇に返させる",0,"版＝土地、籍＝人々"],
       ["元の大名がそのまま知藩事として藩を治める",0,"だから中身はあまり変わらなかった"],
       ["藩をなくして、全国に府と県をおく",1,"はじめ3府302県"],
@@ -234,9 +235,12 @@ const APP = {
       ["渋沢栄一","日本で最初の銀行","たくさんの会社の設立にかかわった"]
      ]},
 
-    {type:"sort", name:"日清戦争？日露戦争？", intro:"明治の2つの戦争は入試の超定番。相手・原因・条約・その後を仕分けよう。", ask:"どっちの戦争のこと？",
-     bins:["日清戦争（1894年）","日露戦争（1904年）"],
+    {type:"sort", name:"日清戦争？日露戦争？", intro:"明治の2つの戦争は入試の超定番。相手・原因・条約・その後を仕分けよう。両方に当てはまるものは「どっちも」へ。", ask:"どっちの戦争のこと？",
+     bins:["日清戦争（1894年）", "日露戦争（1904年）", "どっちも"],
      items:[
+      ["朝鮮をめぐる対立が原因の一つ", 2, "日清は清と、日露はロシアと朝鮮をめぐって争った"],
+      ["日本が勝って講和条約を結んだ", 2, "下関条約とポーツマス条約"],
+      ["戦争のあと、日本の工業がさらに発展した", 2, "日清のあと軽工業、日露のあと重工業"],
       ["朝鮮でおこった甲午農民戦争に、両国が兵を出したことから始まる",0,"東学党の乱ともいう"],
       ["満州と朝鮮をめぐって争う",1,"ロシアが満州に軍隊をおいた"],
       ["戦争の前に、イギリスと同盟を結ぶ",1,"日英同盟（1902年）"],
@@ -253,9 +257,10 @@ const APP = {
       ["このころ重工業が発達する",1,"鉄鋼や機械"]
      ]},
 
-    {type:"sort", name:"陸奥宗光？小村寿太郎？", intro:"不平等条約の改正は2段階。だれが何をなくしたかをセットで覚えよう。", ask:"どっちのこと？",
-     bins:["陸奥宗光","小村寿太郎"],
+    {type:"sort", name:"陸奥宗光？小村寿太郎？", intro:"不平等条約の改正は2段階。だれが何をなくしたかをセットで覚えよう。両方に当てはまるものは「どっちも」へ。", ask:"どっちのこと？",
+     bins:["陸奥宗光", "小村寿太郎", "どっちも"],
      items:[
+      ["外務大臣として不平等条約の改正に取り組んだ", 2, "2人で2段階の改正をなしとげた"],
       ["領事裁判権（治外法権）をなくす",0,"1894年"],
       ["関税自主権を完全に回復する",1,"1911年"],
       ["日清戦争が始まる直前に、イギリスと話し合う",0,"日英通商航海条約"],

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612190342"></script><script src="admin.js?v=202612190342"></script>
+<head><script src="cloud.js?v=202612190343"></script><script src="admin.js?v=202612190343"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ムラからクニへ！原始・古墳</title>
@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612190342"></script><script src="hubkit.js?v=202612190342"></script><script src="items.js?v=202612190342"></script><script src="cats.js?v=202612190342"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612190343"></script><script src="hubkit.js?v=202612190343"></script><script src="items.js?v=202612190343"></script><script src="cats.js?v=202612190343"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -185,9 +185,12 @@ const APP = {
     {min:0,name:"貝塚の見物人",face:"🐚",msg:"ここから！まずは「縄文？弥生？」から固めよう。"}
   ],
   stages:[
-    {type:"sort", name:"縄文？弥生？", intro:"まずはここから！縄文時代と弥生時代のちがいは入試の大定番。米づくりが始まったかどうかが分かれ目じゃ。", ask:"どっちの時代のこと？",
-     bins:["縄文時代","弥生時代"],
+    {type:"sort", name:"縄文？弥生？", intro:"まずはここから！縄文時代と弥生時代のちがいは入試の大定番。米づくりが始まったかどうかが分かれ目じゃ。両方に当てはまるものは「どっちも」へ。", ask:"どっちの時代のこと？",
+     bins:["縄文時代", "弥生時代", "縄文と弥生のどっちも"],
      items:[
+      ["地面をほり下げた竪穴住居に住む", 2, "縄文時代に広まり、弥生時代もふつうの家は竪穴住居だった"],
+      ["土器で食べ物を煮たり、たくわえたりする", 2, "縄文土器と弥生土器。形や焼き方はちがうが、どちらも土器を使った"],
+      ["石をみがいた磨製石器を使う", 2, "縄文の石おの、弥生の石包丁も、みがいてつくったものが多い"],
       ["縄目の模様がついた、厚くて黒っぽい土器",0,"縄文土器。低い温度で焼いたのでもろい"],
       ["うすくてかたい、赤みがかった土器",1,"弥生土器。高い温度で焼いた。東京の弥生町で見つかったのが名前の由来"],
       ["大森貝塚など、人々が食べた貝のからをすてた貝塚が多く残る",0,"大森貝塚はモースが発見した"],

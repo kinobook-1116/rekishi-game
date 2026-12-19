@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612190342"></script><script src="admin.js?v=202612190342"></script>
+<head><script src="cloud.js?v=202612190343"></script><script src="admin.js?v=202612190343"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>焼け跡から高度成長へ 戦後の日本</title>
@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612190342"></script><script src="hubkit.js?v=202612190342"></script><script src="items.js?v=202612190342"></script><script src="cats.js?v=202612190342"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612190343"></script><script src="hubkit.js?v=202612190343"></script><script src="items.js?v=202612190343"></script><script src="cats.js?v=202612190343"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -202,9 +202,11 @@ const APP = {
       ["大きな会社が市場をひとりじめすることを禁じる",1,"独占禁止法（1947年）"]
      ]},
 
-    {type:"sort", name:"大日本帝国憲法？日本国憲法？", intro:"2つの憲法のちがいは入試の大定番。どっちの憲法のことかを仕分けよう。", ask:"どっちの憲法？",
-     bins:["大日本帝国憲法","日本国憲法"],
+    {type:"sort", name:"大日本帝国憲法？日本国憲法？", intro:"2つの憲法のちがいは入試の大定番。どっちの憲法のことかを仕分けよう。両方に当てはまるものは「どっちも」へ。", ask:"どっちの憲法？",
+     bins:["大日本帝国憲法", "日本国憲法", "どっちも"],
      items:[
+      ["議会に衆議院がある", 2, "帝国議会は衆議院と貴族院、国会は衆議院と参議院"],
+      ["天皇の地位が定められている", 2, "帝国憲法では元首、日本国憲法では象徴"],
       ["主権は天皇にある",0,"天皇が国の元首"],
       ["主権は国民にある",1,"国民主権"],
       ["天皇は日本国と日本国民統合の象徴",1,"政治の権限はもたない"],

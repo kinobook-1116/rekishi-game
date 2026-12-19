@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612190342"></script><script src="admin.js?v=202612190342"></script>
+<head><script src="cloud.js?v=202612190343"></script><script src="admin.js?v=202612190343"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>不景気から戦争へ 昭和（戦前・戦中）</title>
@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612190342"></script><script src="hubkit.js?v=202612190342"></script><script src="items.js?v=202612190342"></script><script src="cats.js?v=202612190342"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612190343"></script><script src="hubkit.js?v=202612190343"></script><script src="items.js?v=202612190343"></script><script src="cats.js?v=202612190343"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -202,9 +202,11 @@ const APP = {
       ["中国の東北部を中国から切りはなす",0,"石炭や鉄鉱石などの資源にめぐまれた地域"]
      ]},
 
-    {type:"sort", name:"五・一五事件？二・二六事件？", intro:"軍人が政治家をおそった2つの事件。年・軍・結果を区別しよう。", ask:"どっちの事件？",
-     bins:["五・一五事件（1932年）","二・二六事件（1936年）"],
+    {type:"sort", name:"五・一五事件？二・二六事件？", intro:"軍人が政治家をおそった2つの事件。年・軍・結果を区別しよう。両方に当てはまるものは「どっちも」へ。", ask:"どっちの事件？",
+     bins:["五・一五事件（1932年）", "二・二六事件（1936年）", "どっちも"],
      items:[
+      ["青年将校がおこした", 2, "五・一五は海軍、二・二六は陸軍"],
+      ["事件のあと、軍部の政治への発言力が強まった", 2, "政党の力がおとろえていった"],
       ["海軍の青年将校が首相官邸をおそう",0,"5月15日"],
       ["満州国を認めることに反対していた犬養毅首相が殺される",0,"「話せばわかる」の言葉が伝わる"],
       ["政党内閣が終わる",0,"このあと軍人などが首相になる内閣が続いた"],
