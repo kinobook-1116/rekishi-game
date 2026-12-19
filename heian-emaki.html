@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612190355"></script><script src="admin.js?v=202612190355"></script>
+<head><script src="cloud.js?v=202612190407"></script><script src="admin.js?v=202612190407"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>貴族から武士へ！平安絵巻</title>
@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612190355"></script><script src="hubkit.js?v=202612190355"></script><script src="items.js?v=202612190355"></script><script src="cats.js?v=202612190355"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612190407"></script><script src="hubkit.js?v=202612190407"></script><script src="items.js?v=202612190407"></script><script src="cats.js?v=202612190407"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -340,6 +340,7 @@ const APP = {
       {cloze:"漢字をもとに日本でつくられた、音をあらわす字＝＿＿",ans:["かな文字","仮名文字","かな","仮名"],kana:["かなもじ","かな"],choices:["かな文字","万葉がな","漢字","ローマ字"],exp:"かな文字。ひらがなとカタカナ。"},
       {cloze:"平安時代の貴族の屋敷のつくり＝＿＿造",ans:["寝殿"],kana:["しんでん"],choices:["寝殿","書院","校倉","寄木"],exp:"寝殿造。南に池のある庭。"},
       {cloze:"日本の風景やくらしをえがいた日本風の絵＝＿＿絵",ans:["大和"],kana:["やまと"],choices:["大和","唐","水墨","浮世"],exp:"大和絵。物語を絵にした絵巻物も生まれた。"},
+      {img:"genji2000.jpg",cap:"2000円札のうら（木野さん撮影）",cloze:"2000円札のうらにえがかれている、この絵巻物の物語＝『＿＿』",ans:["源氏物語"],kana:["げんじものがたり"],choices:["源氏物語","枕草子","竹取物語","古今和歌集"],exp:"『源氏物語』。紫式部が書いた長い物語を、のちに絵にした『源氏物語絵巻』の一場面。絵のあいだのかな文字は、物語の文章。大和絵でえがかれた、国風文化を代表する作品で、2000円札のうらの右下には紫式部もえがかれている。"},
       {cloze:"念仏をとなえて極楽に生まれかわることを願う教え＝＿＿教",ans:["浄土"],kana:["じょうど"],choices:["浄土","密","儒","仏"],exp:"浄土教。"}
      ]}
   ]
