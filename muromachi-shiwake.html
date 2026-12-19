@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612190305"></script><script src="admin.js?v=202612190305"></script>
+<head><script src="cloud.js?v=202612190308"></script><script src="admin.js?v=202612190308"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>室町の仕分け道場</title>
@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612190305"></script><script src="hubkit.js?v=202612190305"></script><script src="items.js?v=202612190305"></script><script src="cats.js?v=202612190305"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612190308"></script><script src="hubkit.js?v=202612190308"></script><script src="items.js?v=202612190308"></script><script src="cats.js?v=202612190308"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -219,7 +219,7 @@ const APP = {
     {type:"pick", name:"なかまはずれ・まちがいさがし", intro:"4つのうち1つだけ、なかまはずれやまちがいがまじっておる。見つけ出せ！", ask:"",
      qs:[
       {q:"建武の新政について、<b>まちがっている</b>文は？",opts:["後醍醐天皇が年号を建武と改めた","倒幕の恩賞が武士中心だったので、公家が不満をもった","約2年でくずれた","二条河原落書で世の中の混乱が風刺された"],ans:1,exp:"恩賞は公家中心。不満をもったのは武士のほう。",why:{0:"これは正しいよ。1334年、年号を建武に改めた。",2:"これは正しいよ。尊氏が兵をあげて約2年でくずれた。",3:"これは正しいよ。『このごろ都ではやるもの…』で始まる落書。"}},
-      {q:"南朝について、<b>正しい</b>ものは？",opts:["後醍醐天皇が吉野（奈良県）でたてた朝廷","足利尊氏が京都にたてた朝廷","1392年に北朝をほろぼした","3代将軍義満が味方した朝廷"],ans:0,exp:"南朝＝吉野（後醍醐天皇）、北朝＝京都（尊氏が立てた天皇）。1392年、義満が1つにまとめた。",why:{1:"尊氏が京都に立てたのは北朝。",2:"ほろぼしたのではなく、義満が南朝と北朝を1つに統一した。",3:"幕府（義満）は北朝の側。"}},
+      {q:"南朝について、<b>正しい</b>ものは？",opts:["後醍醐天皇が吉野（奈良県）でたてた朝廷","足利尊氏が京都にたてた朝廷","北朝をほろぼして全国を統一した","3代将軍義満が味方した朝廷"],ans:0,exp:"南朝＝吉野（後醍醐天皇）、北朝＝京都（尊氏が立てた天皇）。1392年、義満が1つにまとめた。",why:{1:"尊氏が京都に立てたのは北朝。",2:"ほろぼしたのではなく、義満が南朝と北朝を1つに統一した。",3:"幕府（義満）は北朝の側。"}},
       {q:"なかまはずれはどれ？（室町幕府の役職・役所）",opts:["管領","侍所","政所","執権"],ans:3,exp:"執権は鎌倉幕府の役職。室町幕府では執権のかわりに管領をおいた。"},
       {q:"日明貿易について、<b>まちがっている</b>文は？",opts:["足利義満が始めた","勘合という合い札で倭寇と区別した","利益は幕府の財源になった","日本は生糸を輸出し、銅銭を輸入した"],ans:3,exp:"生糸は輸入品。日本からの輸出品は銅・刀・いおう。",why:{0:"これは正しいよ。1404年に第1回の船が送られた。",1:"これは正しいよ。",2:"これは正しいよ。"}},
       {q:"なかまはずれはどれ？（港町）",opts:["堺","博多","長野","兵庫"],ans:2,exp:"長野は善光寺の門前町。「一生に一度は善光寺参り」といわれ、参詣者でにぎわった。ほかは港町：堺（大阪府）と博多（福岡県）は日明貿易で栄え、大商人たちが自分たちで町を運営した。兵庫（今の神戸）は瀬戸内海の港で、日明貿易の船も出入りした。"},
