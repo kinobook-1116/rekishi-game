@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612190753"></script><script src="admin.js?v=202612190753"></script>
+<head><script src="cloud.js?v=202612190808"></script><script src="admin.js?v=202612190808"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸の老中への道（政治史）</title>
@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612190753"></script><script src="hubkit.js?v=202612190753"></script><script src="items.js?v=202612190753"></script><script src="cats.js?v=202612190753"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612190808"></script><script src="hubkit.js?v=202612190808"></script><script src="items.js?v=202612190808"></script><script src="cats.js?v=202612190808"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -209,6 +209,13 @@ const APP = {
       {q:"どっちが先？",opts:["目安箱が置かれる","寛政異学の禁"],ans:0,exp:"目安箱は吉宗のころ、寛政異学の禁は定信のころ。"},
       {q:"どっちが先？",opts:["田沼意次が失脚する","林子平が罰せられる"],ans:0,exp:"田沼の失脚後に老中となった定信が、林子平を罰した。"},
       {q:"どっちが先？",opts:["『白河の清きに…』の狂歌がはやる","上知令が出される"],ans:0,exp:"狂歌は定信のころ、上知令は忠邦のころ。"}
+     ]},
+
+    {type:"flow", name:"流れをつなげ", intro:"できごとには原因と結果がある。起きた順（原因→結果）につなげよう。ききん→人々の苦しみ→政治の動き、の流れをつかむのじゃ！",
+     qs:[
+      {items:["冷害に浅間山の大噴火が重なり、天明の大ききんがおこる","わいろ政治への不満がいっそう高まる","田沼意次が老中をやめさせられる"],exp:"天明の大ききん（1780年代）。田沼の失脚は1786年。このあと松平定信が老中になり、寛政の改革でききんに備えて村に米をたくわえさせた。"},
+      {items:["天保の大ききんで米の値段が上がり、多くの人が飢えに苦しむ","大阪の役人や大商人は、苦しむ人々を救おうとしない","元役人の大塩平八郎が「救民」をかかげて大阪で反乱をおこす"],exp:"大塩平八郎の乱（1837年）。大塩は大阪町奉行所の元役人で、人々を救わない役人や大商人をこらしめ、幕府の政治の誤りをただそうとした。乱は半日でしずめられたが、幕府の元役人が、幕府が直接おさめる大阪で反乱をおこしたことに、幕府や大名は大きな衝撃を受けた。"},
+      {items:["大塩平八郎の乱で、幕府の力のおとろえが明らかになる","老中の水野忠邦が天保の改革を始める","株仲間を解散させ、江戸に出ていた百姓を村に帰らせる"],exp:"天保の改革（1841〜1843年）。物価を下げ、農村を立て直そうとしたが、経済が混乱し、2年あまりで終わった。"}
      ]},
 
     {type:"sort", name:"政策はだれのもの？①", intro:"政策が4人のだれのものか、仕分けるのじゃ。", ask:"この政策を行ったのは？",
