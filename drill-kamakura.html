@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612190313"></script><script src="admin.js?v=202612190313"></script>
+<head><script src="cloud.js?v=202612190321"></script><script src="admin.js?v=202612190321"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>鎌倉 分野別ドリル</title>
@@ -177,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612190313"></script><script src="hubkit.js?v=202612190313"></script><script src="items.js?v=202612190313"></script><script src="maps.js?v=202612190313"></script><script src="cats.js?v=202612190313"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612190321"></script><script src="hubkit.js?v=202612190321"></script><script src="items.js?v=202612190321"></script><script src="maps.js?v=202612190321"></script><script src="cats.js?v=202612190321"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1786,85 +1786,46 @@ const APP = {
 {
 "type": "tf",
 "name": "年とできごと",
-"intro": "鎌倉時代の大事なできごとが、何年のことか覚えよう。",
+"intro": "時代の節目になったできごとが、だいたいいつごろか。選択肢は時代のちがう年なので、時代の流れで考えよう。",
 "qs": [
 {
 "q": "壇ノ浦で平氏がほろび、源頼朝が守護・地頭をおいたのは何年？1つえらぼう",
 "opts": [
+"894年",
 "1185年",
-"1167年",
-"1192年",
-"1221年"
+"1333年",
+"1467年"
 ],
 "ans": [
-0
+1
 ],
-"exp": "1185年。1167年は平清盛が太政大臣になった年。"
+"exp": "1185年。ほかは、894年＝遣唐使の停止／1333年＝鎌倉幕府がほろびる／1467年＝応仁の乱。"
 },
 {
 "q": "源頼朝が征夷大将軍になったのは何年？1つえらぼう",
 "opts": [
+"794年",
+"894年",
 "1192年",
-"1185年",
-"1221年",
-"1232年"
+"1333年"
 ],
 "ans": [
-0
+2
 ],
-"exp": "1192年。"
-},
-{
-"q": "承久の乱がおこったのは何年？1つえらぼう",
-"opts": [
-"1221年",
-"1192年",
-"1232年",
-"1274年"
-],
-"ans": [
-0
-],
-"exp": "1221年。"
-},
-{
-"q": "御成敗式目が定められたのは何年？1つえらぼう",
-"opts": [
-"1232年",
-"1221年",
-"1274年",
-"1297年"
-],
-"ans": [
-0
-],
-"exp": "1232年。"
-},
-{
-"q": "元軍が初めてせめてきた文永の役は何年？1つえらぼう",
-"opts": [
-"1274年",
-"1232年",
-"1281年",
-"1297年"
-],
-"ans": [
-0
-],
-"exp": "1274年。2度目の弘安の役は1281年。"
+"exp": "1192年。ほかは、794年＝平安京に都を移す／894年＝遣唐使の停止／1333年＝鎌倉幕府がほろびる。"
 },
 {
 "q": "鎌倉幕府がほろびたのは何年？1つえらぼう",
 "opts": [
+"1192年",
 "1333年",
-"1281年",
-"1338年",
-"1392年"
+"1467年",
+"1543年"
 ],
 "ans": [
-0
+1
 ],
-"exp": "1333年。1338年は足利尊氏が征夷大将軍になった年。"
+"exp": "1333年。ほかは、1192年＝源頼朝が征夷大将軍に／1467年＝応仁の乱／1543年＝鉄砲が伝わる。"
 }
 ]
 }
@@ -2417,6 +2378,6 @@ function tDone(st,q,head){
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 (function(){ let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 </script>
-<script src="tf.js?v=202612190313"></script>
+<script src="tf.js?v=202612190321"></script>
 </body>
 </html>

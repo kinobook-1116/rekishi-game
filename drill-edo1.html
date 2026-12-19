@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612190313"></script><script src="admin.js?v=202612190313"></script>
+<head><script src="cloud.js?v=202612190321"></script><script src="admin.js?v=202612190321"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸前期 分野別ドリル</title>
@@ -177,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612190313"></script><script src="hubkit.js?v=202612190313"></script><script src="items.js?v=202612190313"></script><script src="maps.js?v=202612190313"></script><script src="cats.js?v=202612190313"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612190321"></script><script src="hubkit.js?v=202612190321"></script><script src="items.js?v=202612190321"></script><script src="maps.js?v=202612190321"></script><script src="cats.js?v=202612190321"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -2051,98 +2051,46 @@ const APP = {
 {
 "type": "tf",
 "name": "年とできごと",
-"intro": "大事なできごとの年を、前後のできごととくらべながら覚えよう。",
+"intro": "時代の節目になったできごとが、だいたいいつごろか。選択肢は時代のちがう年なので、時代の流れで考えよう。",
 "qs": [
 {
 "q": "関ヶ原の戦いがおこったのは何年？1つえらぼう",
 "opts": [
+"1549年",
 "1600年",
-"1590年",
-"1603年",
-"1615年"
+"1641年",
+"1825年"
 ],
 "ans": [
-0
+1
 ],
-"exp": "1600年。1603年に徳川家康が征夷大将軍になり、江戸幕府を開いた。"
+"exp": "1600年。ほかは、1549年＝キリスト教が伝わる／1641年＝鎖国の体制ができる（出島）／1825年＝異国船打払令。"
 },
 {
 "q": "徳川家康が征夷大将軍になり、江戸幕府を開いたのは何年？1つえらぼう",
 "opts": [
+"1549年",
 "1603年",
-"1600年",
-"1615年",
-"1635年"
+"1641年",
+"1825年"
 ],
 "ans": [
-0
+1
 ],
-"exp": "1603年。"
-},
-{
-"q": "大阪の陣で豊臣氏がほろび、武家諸法度が初めて出されたのは何年？1つえらぼう",
-"opts": [
-"1615年",
-"1603年",
-"1635年",
-"1600年"
-],
-"ans": [
-0
-],
-"exp": "1615年。"
-},
-{
-"q": "参勤交代が制度になり、日本人が海外へ行くことも帰ってくることも禁じられたのは何年？1つえらぼう",
-"opts": [
-"1635年",
-"1615年",
-"1637年",
-"1641年"
-],
-"ans": [
-0
-],
-"exp": "1635年。3代将軍家光のとき。"
-},
-{
-"q": "島原・天草一揆がおこったのは何年？1つえらぼう",
-"opts": [
-"1637年",
-"1635年",
-"1639年",
-"1615年"
-],
-"ans": [
-0
-],
-"exp": "1637年。"
-},
-{
-"q": "ポルトガル船の来航が禁止されたのは何年？1つえらぼう",
-"opts": [
-"1639年",
-"1624年",
-"1637年",
-"1641年"
-],
-"ans": [
-0
-],
-"exp": "1639年。1624年にはスペイン船の来航が禁止されていた。"
+"exp": "1603年。ほかは、1549年＝キリスト教が伝わる／1641年＝鎖国の体制ができる（出島）／1825年＝異国船打払令。"
 },
 {
 "q": "オランダの商館が平戸から長崎の出島へ移され、鎖国の体制ができあがったのは何年？1つえらぼう",
 "opts": [
+"1549年",
+"1603年",
 "1641年",
-"1639年",
-"1635年",
-"1624年"
+"1825年"
 ],
 "ans": [
-0
+2
 ],
-"exp": "1641年。"
+"exp": "1641年。ほかは、1549年＝キリスト教が伝わる／1603年＝江戸幕府が開かれる／1825年＝異国船打払令。"
 }
 ]
 },
@@ -2844,6 +2792,6 @@ function tDone(st,q,head){
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 (function(){ let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 </script>
-<script src="tf.js?v=202612190313"></script>
+<script src="tf.js?v=202612190321"></script>
 </body>
 </html>

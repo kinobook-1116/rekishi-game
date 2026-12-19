@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612190313"></script><script src="admin.js?v=202612190313"></script>
+<head><script src="cloud.js?v=202612190321"></script><script src="admin.js?v=202612190321"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>大正 分野別ドリル</title>
@@ -177,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612190313"></script><script src="hubkit.js?v=202612190313"></script><script src="items.js?v=202612190313"></script><script src="maps.js?v=202612190313"></script><script src="cats.js?v=202612190313"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612190321"></script><script src="hubkit.js?v=202612190321"></script><script src="items.js?v=202612190321"></script><script src="maps.js?v=202612190321"></script><script src="cats.js?v=202612190321"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1649,98 +1649,59 @@ const APP = {
 {
 "type": "tf",
 "name": "年とできごと",
-"intro": "大事なできごとの年を、前後のできごととくらべながら覚えよう。",
+"intro": "時代の節目になったできごとが、だいたいいつごろか。選択肢は時代のちがう年なので、時代の流れで考えよう。",
 "qs": [
 {
 "q": "第一次世界大戦が始まったのは何年？1つえらぼう",
 "opts": [
+"1825年",
+"1877年",
 "1914年",
-"1915年",
-"1918年",
-"1919年"
+"1945年"
 ],
 "ans": [
-0
+2
 ],
-"exp": "1914年。"
-},
-{
-"q": "日本が中華民国に二十一か条の要求を出したのは何年？1つえらぼう",
-"opts": [
-"1915年",
-"1914年",
-"1918年",
-"1919年"
-],
-"ans": [
-0
-],
-"exp": "1915年。"
-},
-{
-"q": "米騒動がおこり、原敬の政党内閣ができたのは何年？1つえらぼう",
-"opts": [
-"1918年",
-"1917年",
-"1919年",
-"1923年"
-],
-"ans": [
-0
-],
-"exp": "1918年。"
+"exp": "1914年。ほかは、1825年＝異国船打払令／1877年＝西南戦争／1945年＝終戦。"
 },
 {
 "q": "ベルサイユ条約が結ばれ、朝鮮で三・一独立運動、中国で五・四運動がおこったのは何年？1つえらぼう",
 "opts": [
+"1858年",
+"1889年",
 "1919年",
-"1918年",
-"1920年",
-"1922年"
+"1950年"
 ],
 "ans": [
-0
+2
 ],
-"exp": "1919年。翌年の1920年に国際連盟ができた。"
-},
-{
-"q": "全国水平社がつくられたのは何年？1つえらぼう",
-"opts": [
-"1922年",
-"1919年",
-"1923年",
-"1925年"
-],
-"ans": [
-0
-],
-"exp": "1922年。"
+"exp": "1919年。ほかは、1858年＝日米修好通商条約／1889年＝大日本帝国憲法の発布／1950年＝朝鮮戦争。"
 },
 {
 "q": "関東大震災がおこったのは何年？1つえらぼう",
 "opts": [
+"1858年",
+"1890年",
 "1923年",
-"1922年",
-"1925年",
-"1918年"
+"1956年"
 ],
 "ans": [
-0
+2
 ],
-"exp": "1923年。"
+"exp": "1923年。ほかは、1858年＝日米修好通商条約／1890年＝第1回帝国議会／1956年＝国際連合に加盟。"
 },
 {
 "q": "普通選挙法と治安維持法が定められ、ラジオ放送が始まったのは何年？1つえらぼう",
 "opts": [
+"1858年",
+"1894年",
 "1925年",
-"1923年",
-"1922年",
-"1929年"
+"1956年"
 ],
 "ans": [
-0
+2
 ],
-"exp": "1925年。"
+"exp": "1925年。ほかは、1858年＝日米修好通商条約／1894年＝日清戦争／1956年＝国際連合に加盟。"
 }
 ]
 }
@@ -2293,6 +2254,6 @@ function tDone(st,q,head){
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 (function(){ let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 </script>
-<script src="tf.js?v=202612190313"></script>
+<script src="tf.js?v=202612190321"></script>
 </body>
 </html>

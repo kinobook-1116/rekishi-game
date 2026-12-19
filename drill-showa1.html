@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612190313"></script><script src="admin.js?v=202612190313"></script>
+<head><script src="cloud.js?v=202612190321"></script><script src="admin.js?v=202612190321"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>昭和（戦前・戦中） 分野別ドリル</title>
@@ -177,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612190313"></script><script src="hubkit.js?v=202612190313"></script><script src="items.js?v=202612190313"></script><script src="maps.js?v=202612190313"></script><script src="cats.js?v=202612190313"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612190321"></script><script src="hubkit.js?v=202612190321"></script><script src="items.js?v=202612190321"></script><script src="maps.js?v=202612190321"></script><script src="cats.js?v=202612190321"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1506,124 +1506,85 @@ const APP = {
 {
 "type": "tf",
 "name": "年とできごと",
-"intro": "大事なできごとの年を、前後のできごととくらべながら覚えよう。",
+"intro": "時代の節目になったできごとが、だいたいいつごろか。選択肢は時代のちがう年なので、時代の流れで考えよう。",
 "qs": [
 {
 "q": "アメリカから世界恐慌が始まったのは何年？1つえらぼう",
 "opts": [
+"1858年",
+"1894年",
 "1929年",
-"1925年",
-"1931年",
-"1933年"
+"1964年"
 ],
 "ans": [
-0
+2
 ],
-"exp": "1929年。"
+"exp": "1929年。ほかは、1858年＝日米修好通商条約／1894年＝日清戦争／1964年＝東京オリンピック。"
 },
 {
 "q": "満州事変がおこったのは何年？1つえらぼう",
 "opts": [
+"1858年",
+"1894年",
 "1931年",
-"1929年",
-"1932年",
-"1937年"
+"1964年"
 ],
 "ans": [
-0
+2
 ],
-"exp": "1931年。"
-},
-{
-"q": "五・一五事件がおこり、政党内閣の時代が終わったのは何年？1つえらぼう",
-"opts": [
-"1932年",
-"1931年",
-"1933年",
-"1936年"
-],
-"ans": [
-0
-],
-"exp": "1932年。"
-},
-{
-"q": "日本が国際連盟をぬけることを決めたのは何年？1つえらぼう",
-"opts": [
-"1933年",
-"1932年",
-"1936年",
-"1937年"
-],
-"ans": [
-0
-],
-"exp": "1933年。"
-},
-{
-"q": "二・二六事件がおこったのは何年？1つえらぼう",
-"opts": [
-"1936年",
-"1932年",
-"1937年",
-"1940年"
-],
-"ans": [
-0
-],
-"exp": "1936年。"
+"exp": "1931年。ほかは、1858年＝日米修好通商条約／1894年＝日清戦争／1964年＝東京オリンピック。"
 },
 {
 "q": "日中戦争が始まったのは何年？1つえらぼう",
 "opts": [
+"1871年",
+"1904年",
 "1937年",
-"1936年",
-"1939年",
-"1941年"
+"1972年"
 ],
 "ans": [
-0
+2
 ],
-"exp": "1937年。"
+"exp": "1937年。ほかは、1871年＝廃藩置県／1904年＝日露戦争／1972年＝沖縄が日本にもどる。"
 },
 {
 "q": "ドイツがポーランドにせめこみ、第二次世界大戦が始まったのは何年？1つえらぼう",
 "opts": [
+"1871年",
+"1904年",
 "1939年",
-"1937年",
-"1940年",
-"1941年"
+"1972年"
 ],
 "ans": [
-0
+2
 ],
-"exp": "1939年。"
+"exp": "1939年。ほかは、1871年＝廃藩置県／1904年＝日露戦争／1972年＝沖縄が日本にもどる。"
 },
 {
-"q": "太平洋戦争が始まったのはいつ？1つえらぼう",
+"q": "太平洋戦争が始まったのは何年？1つえらぼう",
 "opts": [
-"1941年12月8日",
-"1939年9月1日",
-"1945年8月15日",
-"1937年7月7日"
+"1877年",
+"1911年",
+"1941年",
+"1972年"
 ],
 "ans": [
-0
+2
 ],
-"exp": "1941年12月8日。1937年7月7日は盧溝橋事件、1939年9月1日はドイツのポーランド侵攻。"
+"exp": "1941年。太平洋戦争は12月8日、ハワイの真珠湾攻撃などで始まった。ほかは、1877年＝西南戦争／1911年＝関税自主権の回復／1972年＝沖縄が日本にもどる。"
 },
 {
 "q": "昭和天皇がラジオで国民に降伏を伝えたのは、1945年の何月何日？1つえらぼう",
 "opts": [
 "8月15日",
-"8月6日",
-"8月9日",
-"9月2日"
+"5月3日",
+"11月3日",
+"12月8日"
 ],
 "ans": [
 0
 ],
-"exp": "8月15日。8月6日は広島、9日は長崎に原子爆弾が落とされた日、9月2日は降伏文書に署名した日。"
+"exp": "8月15日。11月3日は日本国憲法の公布（今の文化の日）／5月3日は日本国憲法の施行（今の憲法記念日）／12月8日は太平洋戦争の始まり（真珠湾攻撃）。"
 }
 ]
 }
@@ -2176,6 +2137,6 @@ function tDone(st,q,head){
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 (function(){ let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 </script>
-<script src="tf.js?v=202612190313"></script>
+<script src="tf.js?v=202612190321"></script>
 </body>
 </html>

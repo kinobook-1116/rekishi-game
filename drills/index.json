@@ -129,7 +129,7 @@
     "sougou"
    ]
   ],
-  "n": 91
+  "n": 86
  },
  "drill-nara.html": {
   "era": "nara",
@@ -197,7 +197,7 @@
     "sougou"
    ]
   ],
-  "n": 111
+  "n": 110
  },
  "drill-heian.html": {
   "era": "heian",
@@ -277,7 +277,7 @@
     "sougou"
    ]
   ],
-  "n": 111
+  "n": 110
  },
  "drill-kamakura.html": {
   "era": "kamakura",
@@ -345,7 +345,7 @@
     "sougou"
    ]
   ],
-  "n": 114
+  "n": 111
  },
  "drill-muromachi.html": {
   "era": "muromachi",
@@ -413,7 +413,7 @@
     "sougou"
    ]
   ],
-  "n": 114
+  "n": 110
  },
  "drill-azuchi.html": {
   "era": "azuchi",
@@ -485,7 +485,7 @@
     "sougou"
    ]
   ],
-  "n": 108
+  "n": 107
  },
  "drill-edo1.html": {
   "era": "edo1",
@@ -557,7 +557,7 @@
     "sougou"
    ]
   ],
-  "n": 146
+  "n": 142
  },
  "drill-edo2.html": {
   "era": "edo2",
@@ -625,7 +625,7 @@
     "sougou"
    ]
   ],
-  "n": 103
+  "n": 98
  },
  "drill-bakumatsu.html": {
   "era": "bakumatsu",
@@ -685,7 +685,7 @@
     "sougou"
    ]
   ],
-  "n": 99
+  "n": 98
  },
  "drill-meiji.html": {
   "era": "meiji",
@@ -753,7 +753,7 @@
     "sougou"
    ]
   ],
-  "n": 151
+  "n": 147
  },
  "drill-taisho.html": {
   "era": "taisho",
@@ -825,7 +825,7 @@
     "sougou"
    ]
   ],
-  "n": 103
+  "n": 100
  },
  "drill-showa1.html": {
   "era": "showa1",
@@ -885,7 +885,7 @@
     "sougou"
    ]
   ],
-  "n": 97
+  "n": 94
  },
  "drill-showa2.html": {
   "era": "showa2",
@@ -953,6 +953,6 @@
     "sougou"
    ]
   ],
-  "n": 98
+  "n": 94
  }
 }

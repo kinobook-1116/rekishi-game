@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612190313"></script><script src="admin.js?v=202612190313"></script>
+<head><script src="cloud.js?v=202612190321"></script><script src="admin.js?v=202612190321"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸中期 分野別ドリル</title>
@@ -177,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612190313"></script><script src="hubkit.js?v=202612190313"></script><script src="items.js?v=202612190313"></script><script src="maps.js?v=202612190313"></script><script src="cats.js?v=202612190313"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612190321"></script><script src="hubkit.js?v=202612190321"></script><script src="items.js?v=202612190321"></script><script src="maps.js?v=202612190321"></script><script src="cats.js?v=202612190321"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1637,85 +1637,20 @@ const APP = {
 {
 "type": "tf",
 "name": "年とできごと",
-"intro": "大事なできごとの年を、前後のできごととくらべながら覚えよう。",
+"intro": "時代の節目になったできごとが、だいたいいつごろか。選択肢は時代のちがう年なので、時代の流れで考えよう。",
 "qs": [
-{
-"q": "8代将軍徳川吉宗が享保の改革を始めたのは何年？1つえらぼう",
-"opts": [
-"1716年",
-"1787年",
-"1841年",
-"1603年"
-],
-"ans": [
-0
-],
-"exp": "1716年。"
-},
-{
-"q": "松平定信が寛政の改革を始めたのは何年？1つえらぼう",
-"opts": [
-"1787年",
-"1716年",
-"1841年",
-"1792年"
-],
-"ans": [
-0
-],
-"exp": "1787年。"
-},
-{
-"q": "ロシアのラクスマンが根室に来たのは何年？1つえらぼう",
-"opts": [
-"1792年",
-"1787年",
-"1825年",
-"1853年"
-],
-"ans": [
-0
-],
-"exp": "1792年。"
-},
 {
 "q": "幕府が異国船打払令を出したのは何年？1つえらぼう",
 "opts": [
+"1603年",
+"1641年",
 "1825年",
-"1792年",
-"1837年",
-"1841年"
+"1858年"
 ],
 "ans": [
-0
+2
 ],
-"exp": "1825年。"
-},
-{
-"q": "大塩平八郎の乱がおこったのは何年？1つえらぼう",
-"opts": [
-"1837年",
-"1825年",
-"1841年",
-"1853年"
-],
-"ans": [
-0
-],
-"exp": "1837年。同じ年にモリソン号事件もおきた。"
-},
-{
-"q": "水野忠邦が天保の改革を始めたのは何年？1つえらぼう",
-"opts": [
-"1841年",
-"1837年",
-"1787年",
-"1853年"
-],
-"ans": [
-0
-],
-"exp": "1841年。"
+"exp": "1825年。ほかは、1603年＝江戸幕府が開かれる／1641年＝鎖国の体制ができる（出島）／1858年＝日米修好通商条約。"
 }
 ]
 }
@@ -2268,6 +2203,6 @@ function tDone(st,q,head){
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 (function(){ let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 </script>
-<script src="tf.js?v=202612190313"></script>
+<script src="tf.js?v=202612190321"></script>
 </body>
 </html>
