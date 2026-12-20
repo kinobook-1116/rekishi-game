@@ -14,6 +14,8 @@ NOTERM=set("""室町幕府の滅亡 キリスト教の禁止 下関砲台の占�
 # 解説：問題文が辞書の説明そのままのときは、くり返さずに「くわしい解説」だけ出す（2026-12-20 木野さん採用：Museの指摘「解説が問題文と同じ」）
 # 説明を読めば答えがわかってしまうので、選択肢の問題にはしない（「書いてみよう」にだけ出す。2026-12-20 木野さん「もはや選択肢なくていい」）
 NOPICK={"目安箱"}
+# 意味が広く、説明から1つに決まらない（ゆらぐ）言葉は、4択・記述の答えにしない（2026-12-20 木野さん「条約改正って言葉はゆらぐ」）。辞書と正誤問題には残す
+NOANS={"条約改正","定住","交易","金属器","くに（国）","中央集権国家","士族の反乱","植民地","社会運動","労働運動","市民生活の変化","軍国主義","全国統一","キリスト教の禁止","キリスト教の禁止（江戸）","朝鮮侵略","日本の参戦","国際連盟からの脱退","ソ連の参戦","鎌倉文化","武家と公家","特産物","国会開設の約束","鉄道の開通","室町幕府の滅亡","終戦","連合国軍の占領","資本主義"}
 # 問題用の説明（drills/qtext.txt）：辞書の説明に答えの一部・略称が入っているものを書きかえる
 QTEXT={}
 for _l in open(os.path.join(root,'drills','qtext.txt'),encoding='utf-8'):
@@ -329,7 +331,7 @@ for eid,ename,esub in ERAS:
             lk=leaks(cl[1],base(g['w']),opts[1:])
             if lk: LEAKS.append(f"{eid} {cname} {base(g['w'])} {lk} 説明：{cl[1][:40]}")
             qtxt=("この説明にあてはまる言葉は？　"+cl[1]) if cl[0]=='desc' else ("（　　　）にあてはまる言葉は？　"+cl[1])
-            if base(g['w']) not in NOPICK: qs.append({"q":qtxt,"opts":opts,"ans":0,"exp":base(g['w'])+"（"+g['r']+"）"+("" if (cl[0]=='desc' and cl[1]==g['d'] and g.get('x')) else "："+g['d'])+("<br>💡"+xs(g['x']) if g.get('x') else "")+hk(g['w'])})
+            if base(g['w']) not in NOPICK and g['w'] not in NOANS and base(g['w']) not in NOANS: qs.append({"q":qtxt,"opts":opts,"ans":0,"exp":base(g['w'])+"（"+g['r']+"）"+("" if (cl[0]=='desc' and cl[1]==g['d'] and g.get('x')) else "："+g['d'])+("<br>💡"+xs(g['x']) if g.get('x') else "")+hk(g['w'])})
             kana=[g['r'].replace('・','')]
             # 空欄は言葉全体（「＿＿」）、正解も言葉全体。前は「＿＿事件」と出して「足尾鉱毒事件／足尾鉱毒」の両方を正解にしていたが、空欄と正解がずれるのでやめた（2026-12-20 木野さん）
             w0=base(g['w']); ans=[w0]; kn=list(kana)
@@ -337,7 +339,7 @@ for eid,ename,esub in ERAS:
                 ans=ans+[a1]; kn=kn+[k1]
             if cl[0]=='desc': cz=cl[1]+"<br>👉 答え：＿＿"
             else: cz=cl[1].replace('（　　　）','＿＿')
-            ts.append({"cloze":cz,"ans":ans,"kana":kn,"choices":opts,"exp":w0+"（"+g['r']+"）"+("<br>💡"+xs(g['x']) if g.get('x') else "")+hk(g['w'])})
+            if g['w'] not in NOANS and base(g['w']) not in NOANS: ts.append({"cloze":cz,"ans":ans,"kana":kn,"choices":opts,"exp":w0+"（"+g['r']+"）"+("<br>💡"+xs(g['x']) if g.get('x') else "")+hk(g['w'])})
         rnd.shuffle(qs); rnd.shuffle(ts)
         n1=f"{cname}のことば①（説明→言葉）"; n2=f"{cname}のことば②（書いてみよう）"
         if qs:
