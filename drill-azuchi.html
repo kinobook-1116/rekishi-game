@@ -2141,11 +2141,11 @@ function MIMG(p,h){ return p&&p[3]?`<img src="${IMG(p[3])}" alt="" style="displa
 function drawMatch(st,fb){
   app.innerHTML=`<div class="card">
     <div class="small">${st.ask||"ペアになるものをつなごう"}（${S.mdone.length} / ${st.pairs.length}）</div>
-    <div id="fb">${fb||""}</div>
     <div class="mcols" style="margin-top:8px">
       <div>${S.L.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""} ${S.sel===i?"sel":""}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mL(${i})">${st.pairs[i][4]==="L"?MIMG(st.pairs[i]):""}${st.pairs[i][0]}${S.mdone.includes(i)?"":S.mqrs[i]}</button>`).join("")}</div>
       <div>${S.R.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""}" id="mr${i}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mR(${i})">${st.pairs[i][4]==="L"?"":MIMG(st.pairs[i])}${st.pairs[i][1]}</button>`).join("")}</div>
     </div>
+    <div id="fb">${fb||""}</div>
   </div>`;
 }
 const PC=["#dff1e6","#e3ecfa","#fbecd2","#f5e1ee","#e8e4f7","#e0f3f2","#f9e3de"];
@@ -2158,7 +2158,7 @@ function mR(j){
   if(i===j){
     if(!S.mmiss[i]) mark(true);
     S.mdone.push(i); S.sel=null; stepDone();
-    const fb=`<div class="fb good">${MIMG(st.pairs[i],140)}⭕ ${st.pairs[i][0]} ＝ ${st.pairs[i][1]}${st.pairs[i][2]?`<details class="n"><summary style="cursor:pointer;color:#1d6fa5;font-size:14px;font-weight:700">詳しく</summary>${st.pairs[i][2]}</details>`:""}</div>`;
+    const fb=`<div class="fb good">${MIMG(st.pairs[i],140)}⭕ ${st.pairs[i][0]} ＝ ${st.pairs[i][1]}${st.pairs[i][2]?`<div class="n">${st.pairs[i][2]}</div>`:""}</div>`;
     if(S.mdone.length===st.pairs.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.pairs.map(p=>p[0]),!Object.keys(S.mmiss).length); }catch(e){} app.innerHTML=`<div class="card"><div class="fb good">⭕ ぜんぶつなげた！ 答え合わせ</div><div class="exp">${st.pairs.map(p=>`<div style="margin-bottom:8px;overflow:hidden">${p[3]?`<img src="${IMG(p[3])}" alt="" style="height:56px;float:right;margin:0 0 4px 8px;border-radius:4px">`:""}・<b>${p[0]} ＝ ${p[1]}</b>${p[2]?`<details style="margin:2px 0 0 1em"><summary style="cursor:pointer;color:#1d6fa5;font-size:14px;font-weight:700">詳しく</summary><div style="font-size:14px;margin-top:2px">${p[2]}</div></details>`:""}</div>`).join("")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
     drawMatch(st,fb);
   }else{
