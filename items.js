@@ -720,7 +720,7 @@ window.ITEMS = (function () {
      ふつう：その日の1回目だけ。1回目でまちがえたら、その日は使い切り。まちがえた問題に正解しても0枚（その日はもう出ない）
      復習　：1問につき1日1回。その日ふつうでまちがえた問題でも、復習ならもらえる（ふつうでもうもらった問題は出ない）
      day.keys[k] … ふつうの記録（1=もらった "x"=使い切り）、day.keys["rv|"+k] … 復習の記録 */
-  var REVIEW_PAGE = /sougou\.html/.test(location.pathname) && /mode=review/.test(location.search);
+  var REVIEW_PAGE = /sougou\.html/.test(location.pathname) && /mode=(review|nigate)/.test(location.search);
   function rule(keys, k, review, prevWrong, ok) {
     var rk = "rv|" + k;
     if (ADM()) return ok;
@@ -751,7 +751,7 @@ window.ITEMS = (function () {
     }
     var s = earnCtx.s, d = today(), keys = (s.day && s.day.date === d && s.day.keys) || {};
     var rv = earnCtx.rv[k], wrong = !!(rv && rv.lastFirst === "×") && reviewable(k);
-    if (mode === "復習" || (mode === undefined && REVIEW_PAGE)) {
+    if (mode === "復習" || mode === "苦手10問" || (mode === undefined && REVIEW_PAGE)) {
       if (keys[k] === 1) return "done";
       if (keys["rv|" + k]) return keys["rv|" + k] === "x" ? "used" : "done";
       var old = (s.miss && s.miss[k] && s.miss[k] < dayStart()) || (rv && rv.lastFirst === "×" && (rv.at || 0) < dayStart());
@@ -773,7 +773,7 @@ window.ITEMS = (function () {
     var s = load(), d = today(), now = Date.now();
     var k = [r.game, r.sec, r.q, r.step || ""].join("|");
     s.miss = s.miss || {}; s.recall = s.recall || {};
-    var review = r.mode === "復習", prevWrong = r._pw !== undefined ? r._pw : wasWrong(k);
+    var review = r.mode === "復習" || r.mode === "苦手10問", prevWrong = r._pw !== undefined ? r._pw : wasWrong(k);
     if (!s.day || s.day.date !== d) s.day = { date: d, keys: {} };
     /* 1回目でまちがえた問題をおぼえておく（思い出せたボーナス用）。その日の分は使い切り（rule） */
     if (r.ok === "×") {

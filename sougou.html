@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612200221"></script><script src="admin.js?v=202612200221"></script>
+<head><script src="cloud.js?v=202612200232"></script><script src="admin.js?v=202612200232"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>総合テスト</title>
@@ -183,7 +183,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612200221"></script><script src="hubkit.js?v=202612200221"></script><script src="imgsrc.js?v=202612200221"></script><script src="items.js?v=202612200221"></script><script src="cats.js?v=202612200221"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612200232"></script><script src="hubkit.js?v=202612200232"></script><script src="imgsrc.js?v=202612200232"></script><script src="items.js?v=202612200232"></script><script src="cats.js?v=202612200232"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -208,7 +208,7 @@ const SRC=[["kamakura-bunka.html", "kamakura"], ["muromachi-shiwake.html", "muro
 const ERAS=[["genshi", "原始・古墳"], ["asuka", "飛鳥"], ["nara", "奈良"], ["heian", "平安"], ["kamakura", "鎌倉"], ["muromachi", "室町"], ["azuchi", "安土・桃山"], ["edo1", "江戸前期"], ["edo2", "江戸中期"], ["bakumatsu", "江戸後期（幕末）"], ["meiji", "明治"], ["taisho", "大正"], ["showa1", "昭和（戦前・戦中）"], ["showa2", "昭和（戦後）"]];
 const eraName=id=>(ERAS.find(e=>e[0]===id)||[,""])[1];
 const PRM=new URLSearchParams(location.search);
-const MODE=PRM.get("mode")==="review"?"review":PRM.get("mode")==="word"?"word":"test";
+const MODE=PRM.get("mode")==="review"?"review":PRM.get("mode")==="word"?"word":PRM.get("mode")==="nigate"?"nigate":"test";
 const WORD=(PRM.get("w")||"").replace(/（[^）]*）$/,"").trim();
 let POOL=null;
 
@@ -378,6 +378,48 @@ function buildReview(which){
   return {stages:out,found,cov,total:list.length};
 }
 
+/* ---------- 苦手10問（2026-12-20 木野さん） ----------
+   えらんだ時代の、どのゲーム・ドリルの問題からでも、1回目の正答率が低い問題だけをランダムに10問出す。
+   「正答率が低い」＝ 問題の上に出る 📊正答率 が80%未満（赤・黄の札）。ペア合わせは組で1問（復習と同じ）。
+   コインと経験値は復習と同じきまり（items.js・buddy.js が mode「苦手10問」を復習と同じにあつかう） */
+const NIGATE_N=10, NIGATE_LINE=0.8;
+function unitRate(u,all){ let r=null; u.keys.forEach(k=>{ const x=all[k]; if(x&&x.fn){ const v=Math.max(0,x.fn-(x.fmiss||0))/x.fn; if(r===null||v<r) r=v; } }); return r; }
+function nigateCands(eras){
+  const all=HUBKIT.lists().all, out=[];
+  POOL.forEach(P=>{
+    if(!eras.includes(P.era)) return;
+    const us=unitsOf(P);
+    if(P.st.type==="match"){ const rs=us.map(u=>unitRate(u,all)).filter(r=>r!==null); if(rs.length&&Math.min(...rs)<NIGATE_LINE) out.push({P,items:us.map(u=>u.it)}); return; }
+    us.forEach(u=>{ const r=unitRate(u,all); if(r!==null&&r<NIGATE_LINE) out.push({P,items:[u.it]}); });
+  });
+  return out;
+}
+function buildNigate(eras){
+  const by=new Map();
+  shuffle(nigateCands(eras)).slice(0,NIGATE_N).forEach(c=>{ if(!by.has(c.P)) by.set(c.P,[]); by.get(c.P).push(...c.items); });
+  return shuffle([...by.entries()].map(([P,items])=>miniStage(P,shuffle(items))));
+}
+function nigateTitle(){
+  const names=PICK.eras.length===ERAS.length?"全部の時代":PICK.eras.map(eraName).join("・");
+  APP.title=names+"の苦手10問"; APP.icon="💪";
+  const n=nigateCands(PICK.eras).length;
+  app.innerHTML=`<div class="card center">
+    <div class="big">💪</div>
+    <h1>${names}の苦手10問</h1>
+    <p class="lead">${names}のゲーム・ドリルの問題から、正答率（1回目で正解した割合）が80%に届いていない問題だけを、毎回ランダムに${NIGATE_N}問出すよ。</p>
+    ${n?`<p style="font-weight:800">いま苦手な問題：${n}問</p><button class="btn main" onclick="startNigate()">${Math.min(n,NIGATE_N)}問にちょうせん！</button>${n<NIGATE_N?`<p class="small" style="margin-top:6px">${NIGATE_N}問に足りないので、全部出すよ。</p>`:""}`
+      :`<p style="margin-top:16px">まだ苦手な問題はないよ。この時代のゲームやドリルで遊んで、まちがえた問題がここに集まるよ。</p>`}
+    <p class="small" style="margin-top:12px">正解して正答率が80%以上になった問題は、ここから外れるよ。<br>コインは「復習」と同じきまり（まちがえたことのある問題も、ここで1回目に正解するともらえる。1問1日1回）。<br>ペア合わせは組をまるごと出すよ（1組で1問）。地図・ならべかえ・写真の問題と物語のゲームは出ないよ。</p>
+  </div>`;
+}
+function startNigate(){
+  APP.stages=buildNigate(PICK.eras);
+  if(!APP.stages.length) return;
+  startRun(APP.stages.map((s,i)=>i));
+}
+/* 苦手10問は小さいステージを続けて1つのステージのように出すので、とちゅうのボタンは「次へ」にする */
+if(MODE==="nigate") new MutationObserver(()=>{ if(!S||S.pi>=S.plan.length-1) return; document.querySelectorAll("#app .btn.main").forEach(b=>{ if(b.textContent==="ステージ結果へ ▶") b.textContent="次へ ▶"; }); }).observe(document.getElementById("app"),{childList:true,subtree:true});
+
 /* ---------- タイトル（範囲をえらぶ） ---------- */
 let PICK={eras:ERAS.map(e=>e[0]),cat:PRM.get("cat")||"",n:8};
 if(PRM.get("era")&&PRM.get("era")!=="all"){ const es=PRM.get("era").split(",").filter(x=>ERAS.some(e=>e[0]===x)); if(es.length) PICK.eras=es; }
@@ -386,6 +428,7 @@ async function goTitle(){
   if(!POOL){ app.innerHTML=`<div class="card center"><div class="big">⏳</div><p>問題を集めています…</p></div>`; await loadPool(); }
   if(MODE==="review") return reviewTitle();
   if(MODE==="word") return wordTitle();
+  if(MODE==="nigate") return nigateTitle();
   const cats=window.CATS?CATS.list.filter(c=>c.id!=="sougou"):[];
   const cnt=POOL.filter(P=>PICK.eras.includes(P.era)&&(!PICK.cat||P.cat===PICK.cat)).length;
   app.innerHTML=`<div class="card center">
@@ -620,6 +663,8 @@ function stageEnd(){
   HUB.mark("ステージクリア",{sec:st.name, note:"1回目で正解 "+got+"/"+tot});
   if(G.best[S.si]==null||pct>G.best[S.si]){G.best[S.si]=pct;saveBest();}
   const last=S.pi===S.plan.length-1;
+  /* 苦手10問：とちゅうの結果は出さずに次の問題へ、さいごに10問まとめて結果発表 */
+  if(MODE==="nigate"){ if(last) finalScreen(); else { S.pi++; S.si=S.plan[S.pi]; stageIntro(); } return; }
   app.innerHTML=`<div class="card center">
     <div class="band" style="text-align:left"><div class="k">ステージクリア！</div><div class="t">${PICMAIN(st)?"🖼 ":""}${st.name}</div></div>
     <div class="small" style="font-weight:800">正答率</div><div class="score">${pct}<span style="font-size:22px">%</span></div><div class="small">1回目で正解 ${got} / ${tot}問</div>
@@ -912,8 +957,8 @@ function tDone(st,q,head){
 }
 
 goTitle();
-(function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":"総合テスト"}); return L(o); }; })();
+(function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":MODE==="nigate"?"苦手10問":"総合テスト"}); return L(o); }; })();
 </script>
-<script src="glossary.js?v=202612200221"></script><script src="kinds.js?v=202612200221"></script><script src="tf.js?v=202612200221"></script>
+<script src="glossary.js?v=202612200232"></script><script src="kinds.js?v=202612200232"></script><script src="tf.js?v=202612200232"></script>
 </body>
 </html>
