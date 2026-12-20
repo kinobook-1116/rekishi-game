@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612202255"></script><script src="admin.js?v=202612202255"></script>
+<head><script src="cloud.js?v=202612202259"></script><script src="admin.js?v=202612202259"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸の老中への道（政治史）</title>
@@ -169,7 +169,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612202255"></script><script src="hubkit.js?v=202612202255"></script><script src="imgsrc.js?v=202612202255"></script><script src="items.js?v=202612202255"></script><script src="cats.js?v=202612202255"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612202259"></script><script src="hubkit.js?v=202612202259"></script><script src="imgsrc.js?v=202612202259"></script><script src="items.js?v=202612202259"></script><script src="cats.js?v=202612202259"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -187,7 +187,10 @@ const APP = {
   ],
   stages:[
     {type:"order", name:"改革の順番", intro:"まずは4つの政治を、古い順にならべてみよ。",
-     items:[["享保の改革（徳川吉宗）","1716〜"],["田沼意次の政治","18世紀後半"],["寛政の改革（松平定信）","1787〜"],["天保の改革（水野忠邦）","1841〜"]]},
+     qs:[
+      {items:[["享保の改革（徳川吉宗）", "1716〜"], ["田沼意次の政治", "18世紀後半"], ["寛政の改革（松平定信）", "1787〜"]],exp:"🧭 江戸中期の軸：吉宗（享保の改革）→ 田沼意次 → 松平定信（寛政の改革）→ 水野忠邦（天保の改革）。4人のだれのころかで順番が決まる。<br>吉宗の改革で幕府の財政が立ち直る→田沼は商業の力でさらに収入をふやそうとするが、わいろが広まり、天明の大ききんで失脚→その反省から、定信は吉宗のやり方にもどす（寛政の改革）。定信は吉宗の孫で、吉宗を手本にした。"},
+      {items:[["田沼意次の政治", "18世紀後半"], ["寛政の改革（松平定信）", "1787〜"], ["天保の改革（水野忠邦）", "1841〜"]],exp:"🧭 江戸中期の軸：吉宗（享保の改革）→ 田沼意次 → 松平定信（寛政の改革）→ 水野忠邦（天保の改革）。4人のだれのころかで順番が決まる。<br>田沼の政治（商業重視）→定信の寛政の改革（田沼の政治を引きしめる）→忠邦の天保の改革（大塩の乱のあと）。田沼がすすめた株仲間を、忠邦が解散させた。正反対の政策なので、田沼が先。"}
+     ]},
 
     {type:"sort", name:"だれの時代のできごと？", intro:"このできごと、だれが政治をしていたころのことじゃ？", ask:"だれの時代のできごと？",
      bins:["徳川吉宗のころ","田沼意次のころ","松平定信のころ","水野忠邦のころ"],
@@ -195,19 +198,19 @@ const APP = {
 
     {type:"pick", name:"どっちが先？", intro:"2つのできごと、先に起きたのはどっちじゃ？年号は覚えなくてよい。だれの時代かを思い出せば、答えは見えてくるぞ。", ask:"どっちが先？",
      qs:[
-      {q:"どっちが先？",opts:["田沼意次が老中になる","天明の大ききんがおこる"],ans:0,exp:"田沼が老中になったあと、その政治の時代に天明の大ききんがおきた。"},
-      {q:"どっちが先？",opts:["天明の大ききんがおこる","松平定信が寛政の改革を始める"],ans:0,exp:"天明の大ききんのなかで田沼が失脚し、そのあと定信が老中になって改革を始めた。"},
-      {q:"どっちが先？",opts:["浅間山の大噴火","田沼意次が失脚する"],ans:0,exp:"浅間山の噴火（1783年）でききんが深まり、1786年に田沼は失脚した。"},
-      {q:"どっちが先？",opts:["天保の大ききんがおこる","大塩平八郎の乱"],ans:0,exp:"ききんで苦しむ人々を救おうと、大塩が反乱をおこした。"},
-      {q:"どっちが先？",opts:["大塩平八郎の乱","水野忠邦が天保の改革を始める"],ans:0,exp:"大塩の乱が幕府に危機感を与え、そのあと天保の改革が始まった。"},
-      {q:"どっちが先？",opts:["享保の大ききん","天明の大ききん"],ans:0,exp:"享保（吉宗のころ）→ 天明（田沼のころ）→ 天保（忠邦のころ）の順。"},
-      {q:"どっちが先？",opts:["天明の大ききん","天保の大ききん"],ans:0,exp:"享保 → 天明 → 天保の順。"},
-      {q:"どっちが先？",opts:["吉宗がキリスト教以外の洋書の輸入を許す","杉田玄白らが『解体新書』を出版する"],ans:0,exp:"吉宗が漢訳洋書（中国語に訳された西洋の本）の輸入を許し、青木昆陽らにオランダ語を学ばせた。こうして西洋の学問を学ぶ下地ができ、田沼のころ、昆陽にオランダ語を学んだ前野良沢と杉田玄白らが『解体新書』を出した（1774年）。"},
-      {q:"どっちが先？",opts:["田沼が株仲間の結成をすすめる","忠邦が株仲間を解散させる"],ans:0,exp:"田沼のころ → 忠邦のころ。正反対の政策なので順番もセットで覚えよう。"},
-      {q:"どっちが先？",opts:["大名に米を出させる（上げ米の制）","ききんに備えて村に米をたくわえさせる"],ans:0,exp:"上げ米は吉宗のころ（享保の改革）、村での米のたくわえは天明の大ききんの反省から定信が行った（寛政の改革）。補足：大名にたくわえさせた米を『囲米』ということもある。"},
-      {q:"どっちが先？",opts:["目安箱が置かれる","幕府の学校で朱子学以外の講義を禁止"],ans:0,exp:"目安箱は吉宗のころ（享保の改革）、朱子学以外の講義の禁止（寛政異学の禁）は定信のころ（寛政の改革）。"},
-      {q:"どっちが先？",opts:["田沼意次が失脚する","『白河の清きに…』の狂歌がはやる"],ans:0,exp:"田沼の失脚後に老中となった定信の改革がきびしすぎて、『白河の清きに魚のすみかねて もとの濁りの田沼恋しき』と皮肉られた。"},
-      {q:"どっちが先？",opts:["『白河の清きに…』の狂歌がはやる","株仲間が解散させられる"],ans:0,exp:"狂歌は定信のころ（寛政の改革）、株仲間の解散は忠邦のころ（天保の改革）。"}
+      {q:"どっちが先？",opts:["田沼意次が老中になる","天明の大ききんがおこる"],ans:0,exp:"🧭 江戸中期の軸：吉宗（享保の改革）→ 田沼意次 → 松平定信（寛政の改革）→ 水野忠邦（天保の改革）。4人のだれのころかで順番が決まる。<br>田沼が老中になり、その政治の時代に天明の大ききんがおきた。ききんへの不満が田沼を失脚させる。"},
+      {q:"どっちが先？",opts:["天明の大ききんがおこる","松平定信が寛政の改革を始める"],ans:0,exp:"🧭 江戸中期の軸：吉宗（享保の改革）→ 田沼意次 → 松平定信（寛政の改革）→ 水野忠邦（天保の改革）。4人のだれのころかで順番が決まる。<br>ききんのなかで田沼が失脚し、そのあと定信が老中になって改革を始めた。ききん（原因）→改革（結果）。"},
+      {q:"どっちが先？",opts:["浅間山の大噴火","田沼意次が失脚する"],ans:0,exp:"🧭 江戸中期の軸：吉宗（享保の改革）→ 田沼意次 → 松平定信（寛政の改革）→ 水野忠邦（天保の改革）。4人のだれのころかで順番が決まる。<br>噴火でききんが深まり、不満が高まって田沼は失脚した。噴火（原因）→失脚（結果）。"},
+      {q:"どっちが先？",opts:["天保の大ききんがおこる","大塩平八郎の乱"],ans:0,exp:"🧭 江戸中期の軸：吉宗（享保の改革）→ 田沼意次 → 松平定信（寛政の改革）→ 水野忠邦（天保の改革）。4人のだれのころかで順番が決まる。<br>ききんで苦しむ人々を救おうと、大塩が反乱をおこした。ききん（原因）→乱（結果）。"},
+      {q:"どっちが先？",opts:["大塩平八郎の乱","水野忠邦が天保の改革を始める"],ans:0,exp:"🧭 江戸中期の軸：吉宗（享保の改革）→ 田沼意次 → 松平定信（寛政の改革）→ 水野忠邦（天保の改革）。4人のだれのころかで順番が決まる。<br>大塩の乱で幕府の力のおとろえが明らかになり、危機感をもった忠邦が改革を始めた。乱（原因）→改革（結果）。"},
+      {q:"どっちが先？",opts:["享保の大ききん","天明の大ききん"],ans:0,exp:"🧭 江戸中期の軸：吉宗（享保の改革）→ 田沼意次 → 松平定信（寛政の改革）→ 水野忠邦（天保の改革）。4人のだれのころかで順番が決まる。<br>3つの大ききんは、改革や政治家の名前とセット。享保（吉宗）→天明（田沼）→天保（忠邦）。人物の順番がわかれば、ききんの順番もわかる。"},
+      {q:"どっちが先？",opts:["天明の大ききん","天保の大ききん"],ans:0,exp:"🧭 江戸中期の軸：吉宗（享保の改革）→ 田沼意次 → 松平定信（寛政の改革）→ 水野忠邦（天保の改革）。4人のだれのころかで順番が決まる。<br>天明は田沼のころ、天保は忠邦のころ。人物の順番で決まる。"},
+      {q:"どっちが先？",opts:["吉宗がキリスト教以外の洋書の輸入を許す","杉田玄白らが『解体新書』を出版する"],ans:0,exp:"🧭 江戸中期の軸：吉宗（享保の改革）→ 田沼意次 → 松平定信（寛政の改革）→ 水野忠邦（天保の改革）。4人のだれのころかで順番が決まる。<br>吉宗が洋書の輸入をゆるめ、オランダ語を学ばせたから、西洋の学問を学ぶ下地ができた。その下地の上に、田沼のころ『解体新書』が出た。下地（原因）→成果（結果）。"},
+      {q:"どっちが先？",opts:["田沼が株仲間の結成をすすめる","忠邦が株仲間を解散させる"],ans:0,exp:"🧭 江戸中期の軸：吉宗（享保の改革）→ 田沼意次 → 松平定信（寛政の改革）→ 水野忠邦（天保の改革）。4人のだれのころかで順番が決まる。<br>田沼がすすめた株仲間を、忠邦が「物価を上げる原因」として解散させた。すすめる→解散、は逆の政策だから、すすめた方が先。"},
+      {q:"どっちが先？",opts:["大名に米を出させる（上げ米の制）","ききんに備えて村に米をたくわえさせる"],ans:0,exp:"🧭 江戸中期の軸：吉宗（享保の改革）→ 田沼意次 → 松平定信（寛政の改革）→ 水野忠邦（天保の改革）。4人のだれのころかで順番が決まる。<br>上げ米は吉宗。村に米をたくわえさせたのは、天明の大ききんの反省から定信が行った。ききんを経験してから備える、の順。"},
+      {q:"どっちが先？",opts:["目安箱が置かれる","幕府の学校で朱子学以外の講義を禁止"],ans:0,exp:"🧭 江戸中期の軸：吉宗（享保の改革）→ 田沼意次 → 松平定信（寛政の改革）→ 水野忠邦（天保の改革）。4人のだれのころかで順番が決まる。<br>目安箱は吉宗、朱子学以外の講義の禁止（寛政異学の禁）は定信。人物の順番で決まる。"},
+      {q:"どっちが先？",opts:["田沼意次が失脚する","『白河の清きに…』の狂歌がはやる"],ans:0,exp:"🧭 江戸中期の軸：吉宗（享保の改革）→ 田沼意次 → 松平定信（寛政の改革）→ 水野忠邦（天保の改革）。4人のだれのころかで順番が決まる。<br>田沼が失脚したあと、定信のきびしい改革が始まり、それを皮肉る狂歌がはやった。「もとの濁りの田沼恋しき」は、田沼の時代がもう終わっているから言える言葉。"},
+      {q:"どっちが先？",opts:["『白河の清きに…』の狂歌がはやる","株仲間が解散させられる"],ans:0,exp:"🧭 江戸中期の軸：吉宗（享保の改革）→ 田沼意次 → 松平定信（寛政の改革）→ 水野忠邦（天保の改革）。4人のだれのころかで順番が決まる。<br>狂歌は定信のころ、株仲間の解散は忠邦のころ。人物の順番で決まる。"}
      ]},
 
     {type:"flow", name:"流れをつなげ", intro:"できごとには原因と結果がある。起きた順（原因→結果）につなげよう。ききん→人々の苦しみ→政治の動き、政治→学問や文化、の流れをつかむのじゃ！",
@@ -403,7 +406,7 @@ function goTitle(){
 function countOf(st){
   if(st.type==="sort") return st.items.length;
   if(st.type==="match") return st.pairs.length;
-  if(st.type==="order") return st.items.length;
+  if(st.type==="order") return st.qs?st.qs.reduce((a,q)=>a+q.items.length,0):st.items.length;
   return st.qs.length;
 }
 function startRun(plan){
@@ -579,28 +582,35 @@ function mR(j){
 }
 
 /* ---------- ならべかえ ---------- */
-function playOrder(st){ S.os=shuffle(st.items.map((x,i)=>i)); S.on=0; S.omiss={}; S.oqr=st.items.map((x,i)=>QR(st,(st.ask||"古い順")+"："+(i+1)+"番目")); drawOrder(st); }
+function OI(st){ return st.qs ? st.qs[S.ok].items : st.items; }
+function OQ(st,i){ const it=OI(st); return (st.ask||"古い順")+(st.qs?"「"+it.map(x=>x[0]).join("／")+"」":"")+"："+(i+1)+"番目"; }
+function playOrder(st){ S.ok=0; oSet(st); }
+function oSet(st){ const it=OI(st); S.os=shuffle(it.map((x,i)=>i)); S.on=0; S.omiss={}; S.oqr=it.map((x,i)=>QR(st,OQ(st,i))); drawOrder(st); }
 function drawOrder(st,fb){
+  const it=OI(st);
   app.innerHTML=`<div class="card">
-    <div class="small">${st.ask||"古い順にタップしよう"}</div>
-    <ol class="ordlist">${st.items.map((it,i)=>i<S.on?`<li><span class="y">${it[1]}</span>${it[0]}</li>`:(i===S.on?`<li class="empty">${i+1}番目は…？ ${S.oqr[i]}</li>`:"")).join("")}</ol>
-    ${S.os.filter(i=>i>=S.on).map(i=>`<button class="opt" id="o${i}" onclick="oPick(${i})"><span>${st.items[i][0]}</span></button>`).join("")}
+    <div class="small">${st.qs?`${S.ok+1} / ${st.qs.length}　`:""}${st.ask||"古い順にタップしよう"}</div>
+    <ol class="ordlist">${it.map((x,i)=>i<S.on?`<li><span class="y">${x[1]}</span>${x[0]}</li>`:(i===S.on?`<li class="empty">${i+1}番目は…？ ${S.oqr[i]}</li>`:"")).join("")}</ol>
+    ${S.os.filter(i=>i>=S.on).map(i=>`<button class="opt" id="o${i}" onclick="oPick(${i})"><span>${it[i][0]}</span></button>`).join("")}
     <div id="fb">${fb||""}</div>
   </div>`;
 }
 function oPick(i){
-  const st=APP.stages[S.si];
-  HUB.log({sec:st.name, q:(st.ask||"古い順")+"："+(S.on+1)+"番目", ans:st.items[i][0], ok:i===S.on, correct:st.items[S.on][0], kind:"ならべかえ"});
+  const st=APP.stages[S.si], it=OI(st);
+  HUB.log({sec:st.name, q:OQ(st,S.on), ans:it[i][0], ok:i===S.on, correct:it[S.on][0], kind:"ならべかえ"});
   if(i===S.on){
     if(!S.omiss[i]) mark(true);
     S.on++; stepDone();
-    if(S.on>=st.items.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.items.map((x,i)=>(st.ask||"古い順")+"："+(i+1)+"番目"),!Object.keys(S.omiss).length,"ならべかえ"); }catch(e){} app.innerHTML=`<div class="card"><div class="fb good">⭕ ならべかえ完成！</div><ol class="ordlist">${st.items.map(it=>`<li><span class="y">${it[1]}</span>${it[0]}</li>`).join("")}</ol><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
+    if(S.on>=it.length){
+      try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(it.map((x,i)=>OQ(st,i)),!Object.keys(S.omiss).length,"ならべかえ"); }catch(e){}
+      const last=!st.qs||S.ok>=st.qs.length-1, ex=st.qs&&st.qs[S.ok].exp;
+      app.innerHTML=`<div class="card">${st.qs?`<div class="small">${S.ok+1} / ${st.qs.length}</div>`:""}<div class="fb good">⭕ ならべかえ完成！${ex?`<div class="n">${ex}</div>`:""}</div><ol class="ordlist">${it.map(x=>`<li><span class="y">${x[1]}</span>${x[0]}</li>`).join("")}</ol>${last?`<button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button>`:`<button class="btn main" onclick="S.ok++;oSet(APP.stages[S.si])">次へ ▶</button>`}</div>`; return; }
     drawOrder(st,"");
   }else{
     const want=S.on;
-    if(!S.omiss[want]){ S.omiss[want]=1; mark(false,{si:S.si,q:`${want+1}番目`,a:`${st.items[want][1]} ${st.items[want][0]}`}); }
+    if(!S.omiss[want]){ S.omiss[want]=1; mark(false,{si:S.si,q:`${st.qs?"「"+it.map(x=>x[0]).join("／")+"」の":""}${want+1}番目`,a:`${it[want][1]} ${it[want][0]}`}); }
     const el=document.getElementById("o"+i); el.classList.add("ng","shake");
-    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 「${st.items[i][0]}」はもっとあと！</div>`;
+    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 「${it[i][0]}」はもっとあと！</div>`;
   }
 }
 

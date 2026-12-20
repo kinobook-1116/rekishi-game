@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612202255"></script><script src="admin.js?v=202612202255"></script>
+<head><script src="cloud.js?v=202612202259"></script><script src="admin.js?v=202612202259"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>室町の仕分け道場</title>
@@ -169,7 +169,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612202255"></script><script src="hubkit.js?v=202612202255"></script><script src="imgsrc.js?v=202612202255"></script><script src="items.js?v=202612202255"></script><script src="cats.js?v=202612202255"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612202259"></script><script src="hubkit.js?v=202612202259"></script><script src="imgsrc.js?v=202612202259"></script><script src="items.js?v=202612202259"></script><script src="cats.js?v=202612202259"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -187,16 +187,21 @@ const APP = {
   ],
   stages:[
     {type:"order", name:"年代ならべ（1334〜1488年）", intro:"まずは室町時代の骨組みじゃ。古い順にならべてみよ。年号のゴロも思い出すとよいぞ。", ask:"古い順にタップしよう",
-     items:[["建武の新政（後醍醐天皇）","1334年"],["南北朝の対立が始まる","1336年"],["足利尊氏が征夷大将軍になる","1338年"],["足利義満が南北朝を統一","1392年"],["日明（勘合）貿易が始まる","1404年"],["正長の土一揆","1428年"],["応仁の乱が始まる","1467年"],["山城の国一揆","1485年"],["加賀の一向一揆","1488年"]]},
+     qs:[
+      {items:[["建武の新政（後醍醐天皇）", "1334年"], ["南北朝の対立が始まる", "1336年"], ["足利尊氏が征夷大将軍になる", "1338年"]],exp:"🧭 室町の軸：後醍醐天皇（建武の新政）→ 足利尊氏（幕府を開く）→ 足利義満（全盛・統一・明との貿易）→ 足利義政（応仁の乱）→ 下剋上（一揆・戦国）。<br>新政に不満な武士をひきいた尊氏が、京都で別の天皇を立てる→後醍醐天皇は吉野へ移り、朝廷が2つに（南北朝）→尊氏は自分が立てた天皇から征夷大将軍に任じられた。天皇を立てないと将軍に任じてもらえないので、南北朝の対立が先。"},
+      {items:[["足利尊氏が征夷大将軍になる", "1338年"], ["足利義満が南北朝を統一", "1392年"], ["日明（勘合）貿易が始まる", "1404年"]],exp:"🧭 室町の軸：後醍醐天皇（建武の新政）→ 足利尊氏（幕府を開く）→ 足利義満（全盛・統一・明との貿易）→ 足利義政（応仁の乱）→ 下剋上（一揆・戦国）。<br>尊氏が幕府を開く→孫の義満が南北朝を一つにまとめる→国内を固めた義満が、明から「日本国王」と認められて貿易を始める。国内をまとめてから外国へ。"},
+      {items:[["足利義満が南北朝を統一", "1392年"], ["応仁の乱が始まる", "1467年"], ["山城の国一揆", "1485年"]],exp:"🧭 室町の軸：後醍醐天皇（建武の新政）→ 足利尊氏（幕府を開く）→ 足利義満（全盛・統一・明との貿易）→ 足利義政（応仁の乱）→ 下剋上（一揆・戦国）。<br>義満のころが幕府の全盛。義政のあとつぎ争いから応仁の乱がおき、幕府の力がおとろえた。乱のあとも守護大名が争いつづけた山城で、国人と農民が守護大名を追い出した（国一揆）。全盛→おとろえ→下剋上。"},
+      {items:[["正長の土一揆", "1428年"], ["応仁の乱が始まる", "1467年"], ["加賀の一向一揆", "1488年"]],exp:"🧭 室町の軸：後醍醐天皇（建武の新政）→ 足利尊氏（幕府を開く）→ 足利義満（全盛・統一・明との貿易）→ 足利義政（応仁の乱）→ 下剋上（一揆・戦国）。<br>正長の土一揆は「借金を帳消しにして」と要求する一揆。応仁の乱で守護大名の力が落ちると、加賀では一向宗の信者が守護をたおして国を治めるまでになった。要求する→国を治める、と農民の力が大きくなる順。"}
+     ]},
 
     {type:"flow", name:"流れをつなげ（原因→結果）", intro:"できごとには、かならず『なぜ』がある。原因から結果へ、起きた順につなげよう。まん中の『原因』をとばさないように気をつけるのじゃ！",
      qs:[
-      {items:["倒幕のほうび（恩賞）が公家中心になる","武士の不満が高まる","足利尊氏が兵をあげ、建武の新政がくずれる"],exp:"新政は約2年でくずれた。原因は『恩賞が公家中心』→『武士の不満』。"},
-      {items:["足利尊氏が京都をおさえ、別の天皇を立てる","後醍醐天皇が京都をぬけ出し、吉野に移る","南朝と北朝が対立する（南北朝時代）"],exp:"尊氏が京都で新しい天皇（北朝）を立てたあと、後醍醐天皇が吉野に移って朝廷を開いた（南朝）。吉野＝南朝、京都＝北朝。1392年に義満が統一するまで約60年続いた。"},
-      {items:["守護が荘園をうばい、地頭や武士を家来にする","国を自分の領地のように支配する","守護大名とよばれるようになる"],exp:"守護→守護大名→（下剋上で）戦国大名、と変わっていく。"},
-      {items:["倭寇が中国や朝鮮の沿岸を荒らす","明が日本に倭寇の取りしまりを求める","義満が倭寇を禁じ、勘合貿易を始める"],exp:"勘合（合い札）で、正式な貿易船と倭寇を区別した。"},
-      {items:["義政のあとつぎ争いと、細川氏・山名氏の対立が結びつく","応仁の乱（1467年〜11年間）がおこる","将軍の力がおとろえ、下剋上の戦国時代へ"],exp:"東軍＝細川氏、西軍＝山名氏。戦乱は京都から全国へ広がった。"},
-      {items:["農民が寄合を開き、村掟を決めて団結する","自治的な村（惣）ができる","団結した農民が一揆をおこす"],exp:"団結したからこそ、領主に年貢をへらすよう要求できた。"}
+      {items:["倒幕のほうび（恩賞）が公家中心になる","武士の不満が高まる","足利尊氏が兵をあげ、建武の新政がくずれる"],exp:"🧭 室町の軸：後醍醐天皇（建武の新政）→ 足利尊氏（幕府を開く）→ 足利義満（全盛・統一・明との貿易）→ 足利義政（応仁の乱）→ 下剋上（一揆・戦国）。<br>恩賞が公家中心→武士が不満→尊氏が兵をあげる。武士の不満を集めて幕府をたおした後醍醐天皇が、武士の不満でたおれた。"},
+      {items:["足利尊氏が京都をおさえ、別の天皇を立てる","後醍醐天皇が京都をぬけ出し、吉野に移る","南朝と北朝が対立する（南北朝時代）"],exp:"🧭 室町の軸：後醍醐天皇（建武の新政）→ 足利尊氏（幕府を開く）→ 足利義満（全盛・統一・明との貿易）→ 足利義政（応仁の乱）→ 下剋上（一揆・戦国）。<br>尊氏が別の天皇を立てる→後醍醐天皇が吉野へ→2つの朝廷が対立。京都をおさえられたから吉野へ移った。吉野＝南朝、京都＝北朝。義満が統一するまで約60年続いた。"},
+      {items:["守護が荘園をうばい、地頭や武士を家来にする","国を自分の領地のように支配する","守護大名とよばれるようになる"],exp:"荘園をうばい家来をふやす→国を支配→守護大名。南北朝の争いの中で守護が力をのばした。このあと下剋上で戦国大名へと変わっていく。"},
+      {items:["倭寇が中国や朝鮮の沿岸を荒らす","明が日本に倭寇の取りしまりを求める","義満が倭寇を禁じ、勘合貿易を始める"],exp:"🧭 室町の軸：後醍醐天皇（建武の新政）→ 足利尊氏（幕府を開く）→ 足利義満（全盛・統一・明との貿易）→ 足利義政（応仁の乱）→ 下剋上（一揆・戦国）。<br>倭寇があばれる→明が取りしまりを求める→義満がこたえて貿易を始める。倭寇がいなければ、勘合（合い札）で区別する必要もなかった。"},
+      {items:["義政のあとつぎ争いと、細川氏・山名氏の対立が結びつく","応仁の乱（1467年〜11年間）がおこる","将軍の力がおとろえ、下剋上の戦国時代へ"],exp:"🧭 室町の軸：後醍醐天皇（建武の新政）→ 足利尊氏（幕府を開く）→ 足利義満（全盛・統一・明との貿易）→ 足利義政（応仁の乱）→ 下剋上（一揆・戦国）。<br>あとつぎ争い＋守護大名の対立→応仁の乱→将軍の力がおとろえる。東軍＝細川氏、西軍＝山名氏。戦乱は京都から全国へ広がった。"},
+      {items:["農民が寄合を開き、村掟を決めて団結する","自治的な村（惣）ができる","団結した農民が一揆をおこす"],exp:"寄合で団結→惣ができる→一揆。団結したからこそ、領主に年貢をへらすよう要求できた。"}
      ]},
 
     {type:"sort", name:"北山文化？東山文化？", intro:"室町の文化は2つ。3代義満のころが北山文化、8代義政のころが東山文化じゃ。金閣は北山、銀閣は東山、と覚えるとよいぞ。", ask:"どっちの文化？",
@@ -357,7 +362,7 @@ function goTitle(){
 function countOf(st){
   if(st.type==="sort") return st.items.length;
   if(st.type==="match") return st.pairs.length;
-  if(st.type==="order") return st.items.length;
+  if(st.type==="order") return st.qs?st.qs.reduce((a,q)=>a+q.items.length,0):st.items.length;
   return st.qs.length;
 }
 function startRun(plan){
@@ -546,28 +551,35 @@ function mR(j){
 }
 
 /* ---------- ならべかえ ---------- */
-function playOrder(st){ S.os=shuffle(st.items.map((x,i)=>i)); S.on=0; S.omiss={}; S.oqr=st.items.map((x,i)=>QR(st,(st.ask||"古い順")+"："+(i+1)+"番目")); drawOrder(st); }
+function OI(st){ return st.qs ? st.qs[S.ok].items : st.items; }
+function OQ(st,i){ const it=OI(st); return (st.ask||"古い順")+(st.qs?"「"+it.map(x=>x[0]).join("／")+"」":"")+"："+(i+1)+"番目"; }
+function playOrder(st){ S.ok=0; oSet(st); }
+function oSet(st){ const it=OI(st); S.os=shuffle(it.map((x,i)=>i)); S.on=0; S.omiss={}; S.oqr=it.map((x,i)=>QR(st,OQ(st,i))); drawOrder(st); }
 function drawOrder(st,fb){
+  const it=OI(st);
   app.innerHTML=`<div class="card">
-    <div class="small">${st.ask||"古い順にタップしよう"}</div>
-    <ol class="ordlist">${st.items.map((it,i)=>i<S.on?`<li><span class="y">${it[1]}</span>${it[0]}</li>`:(i===S.on?`<li class="empty">${i+1}番目は…？ ${S.oqr[i]}</li>`:"")).join("")}</ol>
-    ${S.os.filter(i=>i>=S.on).map(i=>`<button class="opt" id="o${i}" onclick="oPick(${i})"><span>${st.items[i][0]}</span></button>`).join("")}
+    <div class="small">${st.qs?`${S.ok+1} / ${st.qs.length}　`:""}${st.ask||"古い順にタップしよう"}</div>
+    <ol class="ordlist">${it.map((x,i)=>i<S.on?`<li><span class="y">${x[1]}</span>${x[0]}</li>`:(i===S.on?`<li class="empty">${i+1}番目は…？ ${S.oqr[i]}</li>`:"")).join("")}</ol>
+    ${S.os.filter(i=>i>=S.on).map(i=>`<button class="opt" id="o${i}" onclick="oPick(${i})"><span>${it[i][0]}</span></button>`).join("")}
     <div id="fb">${fb||""}</div>
   </div>`;
 }
 function oPick(i){
-  const st=APP.stages[S.si];
-  HUB.log({sec:st.name, q:(st.ask||"古い順")+"："+(S.on+1)+"番目", ans:st.items[i][0], ok:i===S.on, correct:st.items[S.on][0], kind:"ならべかえ"});
+  const st=APP.stages[S.si], it=OI(st);
+  HUB.log({sec:st.name, q:OQ(st,S.on), ans:it[i][0], ok:i===S.on, correct:it[S.on][0], kind:"ならべかえ"});
   if(i===S.on){
     if(!S.omiss[i]) mark(true);
     S.on++; stepDone();
-    if(S.on>=st.items.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.items.map((x,i)=>(st.ask||"古い順")+"："+(i+1)+"番目"),!Object.keys(S.omiss).length,"ならべかえ"); }catch(e){} app.innerHTML=`<div class="card"><div class="fb good">⭕ ならべかえ完成！</div><ol class="ordlist">${st.items.map(it=>`<li><span class="y">${it[1]}</span>${it[0]}</li>`).join("")}</ol><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
+    if(S.on>=it.length){
+      try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(it.map((x,i)=>OQ(st,i)),!Object.keys(S.omiss).length,"ならべかえ"); }catch(e){}
+      const last=!st.qs||S.ok>=st.qs.length-1, ex=st.qs&&st.qs[S.ok].exp;
+      app.innerHTML=`<div class="card">${st.qs?`<div class="small">${S.ok+1} / ${st.qs.length}</div>`:""}<div class="fb good">⭕ ならべかえ完成！${ex?`<div class="n">${ex}</div>`:""}</div><ol class="ordlist">${it.map(x=>`<li><span class="y">${x[1]}</span>${x[0]}</li>`).join("")}</ol>${last?`<button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button>`:`<button class="btn main" onclick="S.ok++;oSet(APP.stages[S.si])">次へ ▶</button>`}</div>`; return; }
     drawOrder(st,"");
   }else{
     const want=S.on;
-    if(!S.omiss[want]){ S.omiss[want]=1; mark(false,{si:S.si,q:`${want+1}番目`,a:`${st.items[want][1]} ${st.items[want][0]}`}); }
+    if(!S.omiss[want]){ S.omiss[want]=1; mark(false,{si:S.si,q:`${st.qs?"「"+it.map(x=>x[0]).join("／")+"」の":""}${want+1}番目`,a:`${it[want][1]} ${it[want][0]}`}); }
     const el=document.getElementById("o"+i); el.classList.add("ng","shake");
-    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 「${st.items[i][0]}」はもっとあと！</div>`; cool();
+    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 「${it[i][0]}」はもっとあと！</div>`; cool();
   }
 }
 

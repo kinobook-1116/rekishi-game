@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612202255"></script><script src="admin.js?v=202612202255"></script>
+<head><script src="cloud.js?v=202612202259"></script><script src="admin.js?v=202612202259"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>天下統一への道！安土・桃山時代</title>
@@ -177,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612202255"></script><script src="hubkit.js?v=202612202255"></script><script src="imgsrc.js?v=202612202255"></script><script src="items.js?v=202612202255"></script><script src="cats.js?v=202612202255"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612202259"></script><script src="hubkit.js?v=202612202259"></script><script src="imgsrc.js?v=202612202259"></script><script src="items.js?v=202612202259"></script><script src="cats.js?v=202612202259"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -254,25 +254,25 @@ const APP = {
 
     {type:"pick", name:"どっちが先？ 信長・秀吉・家康", intro:"信長・秀吉・家康のしたことがまざっているよ。だれの時代のことか、何がきっかけかを考えて、どっちが先か答えよう。", ask:"どっちが先？",
      qs:[
-      {opts:["桶狭間の戦い","室町幕府がほろびる"],ans:0,exp:"桶狭間（1560年）で今川義元を破って名を上げ、そのあと京都に入った信長が、1573年に将軍の義昭を追放した。"},
-      {opts:["長篠の戦い","山崎の戦い"],ans:0,exp:"長篠（1575年）は信長が鉄砲隊で武田氏を破った戦い。山崎（1582年）は本能寺の変のあと、秀吉が明智光秀を破った戦い。"},
-      {opts:["信長が石山本願寺を屈服させる","秀吉が大阪城を築く"],ans:0,exp:"信長が本願寺を明けわたさせたあと、その跡に秀吉が大阪城を築いた。"},
-      {opts:["安土城を築く","大阪城を築く"],ans:0,exp:"安土城は信長（1576年）、大阪城は信長の死後に秀吉（1583年）が築いた。"},
-      {opts:["安土の城下で楽市・楽座を行う","太閤検地を始める"],ans:0,exp:"楽市・楽座は信長。太閤検地は、信長の死後に天下を受けついだ秀吉が始めた。"},
-      {opts:["本能寺の変","太閤検地を始める"],ans:0,exp:"本能寺の変（1582年）のあと、秀吉は領地を広げながら、各地の田畑を調べさせた。"},
-      {opts:["比叡山延暦寺の焼き打ち","刀狩"],ans:0,exp:"焼き打ちは信長が仏教の勢力とたたかったとき（1571年）。刀狩は秀吉が一揆を防ぐために行った（1588年）。"},
-      {opts:["九州のキリシタン大名が少年使節を送る","秀吉が宣教師を追放する"],ans:0,exp:"使節が出発したのは信長がキリスト教を保護していたころ（1582年）。帰国した1590年には、秀吉が宣教師を追放していた。"},
-      {opts:["朝鮮に出兵する","関ヶ原の戦い"],ans:0,exp:"秀吉の朝鮮出兵は、秀吉の病死で終わった。そのあと、家康が関ヶ原の戦い（1600年）で石田三成らを破った。"}
+      {opts:["桶狭間の戦い","室町幕府がほろびる"],ans:0,exp:"🧭 安土桃山の軸：信長（統一を始める）→ 本能寺の変 → 秀吉（統一を完成）→ 秀吉の死 → 家康（関ヶ原）。本能寺の変より前か後かで、ほとんどの順番が決まる。<br>桶狭間で今川義元を破って名を上げたから、信長は京都に入れた。京都で将軍を立て、のちにその将軍を追放した。名を上げる→京都へ→幕府をほろぼす。"},
+      {opts:["長篠の戦い","山崎の戦い"],ans:0,exp:"🧭 安土桃山の軸：信長（統一を始める）→ 本能寺の変 → 秀吉（統一を完成）→ 秀吉の死 → 家康（関ヶ原）。本能寺の変より前か後かで、ほとんどの順番が決まる。<br>長篠は信長が生きているときの戦い。山崎は信長が本能寺でたおれたあと、秀吉が仇を討った戦い。本能寺の変の前か後か。"},
+      {opts:["信長が石山本願寺を屈服させる","秀吉が大阪城を築く"],ans:0,exp:"🧭 安土桃山の軸：信長（統一を始める）→ 本能寺の変 → 秀吉（統一を完成）→ 秀吉の死 → 家康（関ヶ原）。本能寺の変より前か後かで、ほとんどの順番が決まる。<br>信長が本願寺を明けわたさせたから、その跡地が空いた。秀吉はそこに大阪城を築いた。空いた（原因）→築く（結果）。"},
+      {opts:["安土城を築く","大阪城を築く"],ans:0,exp:"🧭 安土桃山の軸：信長（統一を始める）→ 本能寺の変 → 秀吉（統一を完成）→ 秀吉の死 → 家康（関ヶ原）。本能寺の変より前か後かで、ほとんどの順番が決まる。<br>安土城は信長、大阪城は秀吉。信長→秀吉の順。"},
+      {opts:["安土の城下で楽市・楽座を行う","太閤検地を始める"],ans:0,exp:"🧭 安土桃山の軸：信長（統一を始める）→ 本能寺の変 → 秀吉（統一を完成）→ 秀吉の死 → 家康（関ヶ原）。本能寺の変より前か後かで、ほとんどの順番が決まる。<br>楽市・楽座は信長、太閤検地は秀吉。「太閤」は秀吉のよび名なので、名前だけで秀吉だとわかる。"},
+      {opts:["本能寺の変","太閤検地を始める"],ans:0,exp:"🧭 安土桃山の軸：信長（統一を始める）→ 本能寺の変 → 秀吉（統一を完成）→ 秀吉の死 → 家康（関ヶ原）。本能寺の変より前か後かで、ほとんどの順番が決まる。<br>本能寺の変で信長がたおれ、秀吉が天下を受けついでから検地を始めた。変の前か後か。"},
+      {opts:["比叡山延暦寺の焼き打ち","刀狩"],ans:0,exp:"🧭 安土桃山の軸：信長（統一を始める）→ 本能寺の変 → 秀吉（統一を完成）→ 秀吉の死 → 家康（関ヶ原）。本能寺の変より前か後かで、ほとんどの順番が決まる。<br>焼き打ちは信長（仏教の勢力とたたかった）。刀狩は秀吉（一揆を防ぐ）。信長→秀吉。"},
+      {opts:["九州のキリシタン大名が少年使節を送る","秀吉が宣教師を追放する"],ans:0,exp:"🧭 安土桃山の軸：信長（統一を始める）→ 本能寺の変 → 秀吉（統一を完成）→ 秀吉の死 → 家康（関ヶ原）。本能寺の変より前か後かで、ほとんどの順番が決まる。<br>使節が出発したのは、信長がキリスト教を保護していたころ。帰国したときには、秀吉が宣教師を追放していた。保護（信長）→追放（秀吉）。"},
+      {opts:["朝鮮に出兵する","関ヶ原の戦い"],ans:0,exp:"🧭 安土桃山の軸：信長（統一を始める）→ 本能寺の変 → 秀吉（統一を完成）→ 秀吉の死 → 家康（関ヶ原）。本能寺の変より前か後かで、ほとんどの順番が決まる。<br>朝鮮出兵は秀吉。秀吉の病死で終わり、そのあと家康が天下を争って関ヶ原で勝った。秀吉の死が、家康の時代へのきっかけ。"}
      ]},
 
     {type:"flow", name:"流れをつなげ", intro:"できごとには原因と結果がある。起きた順につなげよう。", qs:[
-      {items:["ポルトガル人が種子島に鉄砲を伝える","鉄砲がたちまち各地に広まる","足軽の鉄砲隊が活躍する集団戦に変わる"],exp:"一騎打ちから集団戦へ。城のつくり方も変わった。"},
-      {items:["ザビエルがキリスト教を伝える","キリスト教の信者になる大名が出てくる","九州のキリシタン大名が少年使節をローマへ送る"],exp:"1549年→→1582年。少年たちはローマ教皇に会い、1590年に帰国した。"},
-      {items:["信長が仏教の勢力と対立する","仏教に対抗するため、キリスト教を保護する","宣教師が南蛮寺やセミナリオをつくる"],exp:"延暦寺の焼き打ちや一向一揆との戦いも、仏教勢力をおさえるため。"},
-      {items:["本能寺の変で信長がたおれる","秀吉が山崎の戦いで明智光秀を破る","秀吉が信長のあとをつぐ"],exp:"どれも1582年のできごと。"},
-      {items:["一揆を防ぎたい","刀狩で農民の武器を取り上げる","武士と農民の身分がはっきり分かれる（兵農分離）"],exp:"太閤検地とあわせて、農民は土地にしばりつけられた。"},
-      {items:["秀吉が宣教師を国外に追放する","でもポルトガルなどとの南蛮貿易はつづける","貿易船とともに宣教師も来て、禁止は徹底しなかった"],exp:"宣教師は追放したが、貿易はやめなかったので、キリスト教の禁止は不徹底に終わった。"},
-      {items:["秀吉が明を征服しようとする","朝鮮に2度大軍を送る","秀吉が病死し、兵を引きあげる"],exp:"文禄の役（1592年）・慶長の役（1597年）。"}
+      {items:["ポルトガル人が種子島に鉄砲を伝える","鉄砲がたちまち各地に広まる","足軽の鉄砲隊が活躍する集団戦に変わる"],exp:"伝わる→広まる→戦い方が変わる。一騎打ちから集団戦へ。城のつくり方も変わった。"},
+      {items:["ザビエルがキリスト教を伝える","キリスト教の信者になる大名が出てくる","九州のキリシタン大名が少年使節をローマへ送る"],exp:"伝わる→信者の大名が出る→使節を送る。信者がいなければ使節もない。少年たちはローマ教皇に会い、1590年に帰国した。"},
+      {items:["信長が仏教の勢力と対立する","仏教に対抗するため、キリスト教を保護する","宣教師が南蛮寺やセミナリオをつくる"],exp:"🧭 安土桃山の軸：信長（統一を始める）→ 本能寺の変 → 秀吉（統一を完成）→ 秀吉の死 → 家康（関ヶ原）。本能寺の変より前か後かで、ほとんどの順番が決まる。<br>仏教勢力と対立→対抗のためキリスト教を保護→南蛮寺やセミナリオ。延暦寺の焼き打ちや一向一揆との戦いも、仏教勢力をおさえるため。"},
+      {items:["本能寺の変で信長がたおれる","秀吉が山崎の戦いで明智光秀を破る","秀吉が信長のあとをつぐ"],exp:"🧭 安土桃山の軸：信長（統一を始める）→ 本能寺の変 → 秀吉（統一を完成）→ 秀吉の死 → 家康（関ヶ原）。本能寺の変より前か後かで、ほとんどの順番が決まる。<br>信長がたおれる→秀吉が仇を討つ→あとをつぐ。仇を討ったからこそ、信長の家来の中で一番の発言力をもった。"},
+      {items:["一揆を防ぎたい","刀狩で農民の武器を取り上げる","武士と農民の身分がはっきり分かれる（兵農分離）"],exp:"🧭 安土桃山の軸：信長（統一を始める）→ 本能寺の変 → 秀吉（統一を完成）→ 秀吉の死 → 家康（関ヶ原）。本能寺の変より前か後かで、ほとんどの順番が決まる。<br>一揆を防ぎたい→武器を取り上げる→兵農分離。太閤検地とあわせて、農民は土地にしばりつけられた。"},
+      {items:["秀吉が宣教師を国外に追放する","でもポルトガルなどとの南蛮貿易はつづける","貿易船とともに宣教師も来て、禁止は徹底しなかった"],exp:"🧭 安土桃山の軸：信長（統一を始める）→ 本能寺の変 → 秀吉（統一を完成）→ 秀吉の死 → 家康（関ヶ原）。本能寺の変より前か後かで、ほとんどの順番が決まる。<br>宣教師を追放→でも貿易はつづける→禁止は不徹底。貿易の利益がほしかったので、宣教師を完全には防げなかった。"},
+      {items:["秀吉が明を征服しようとする","朝鮮に2度大軍を送る","秀吉が病死し、兵を引きあげる"],exp:"🧭 安土桃山の軸：信長（統一を始める）→ 本能寺の変 → 秀吉（統一を完成）→ 秀吉の死 → 家康（関ヶ原）。本能寺の変より前か後かで、ほとんどの順番が決まる。<br>明を征服したい→通り道の朝鮮に出兵→秀吉の死で引きあげ。秀吉の死から、家康の時代が始まる。"}
      ]},
 
     {type:"pick", name:"安土・桃山 なるほどクイズ", intro:"ここからは、しくみや理由を考えるクイズ。", ask:"",
@@ -481,7 +481,7 @@ function mTap(id){
 function countOf(st){
   if(st.type==="sort") return st.items.length;
   if(st.type==="match") return st.pairs.length;
-  if(st.type==="order") return st.items.length;
+  if(st.type==="order") return st.qs?st.qs.reduce((a,q)=>a+q.items.length,0):st.items.length;
   return st.qs.length;
 }
 function startRun(plan){
@@ -657,28 +657,35 @@ function mR(j){
 }
 
 /* ---------- ならべかえ ---------- */
-function playOrder(st){ S.os=shuffle(st.items.map((x,i)=>i)); S.on=0; S.omiss={}; S.oqr=st.items.map((x,i)=>QR(st,(st.ask||"古い順")+"："+(i+1)+"番目")); drawOrder(st); }
+function OI(st){ return st.qs ? st.qs[S.ok].items : st.items; }
+function OQ(st,i){ const it=OI(st); return (st.ask||"古い順")+(st.qs?"「"+it.map(x=>x[0]).join("／")+"」":"")+"："+(i+1)+"番目"; }
+function playOrder(st){ S.ok=0; oSet(st); }
+function oSet(st){ const it=OI(st); S.os=shuffle(it.map((x,i)=>i)); S.on=0; S.omiss={}; S.oqr=it.map((x,i)=>QR(st,OQ(st,i))); drawOrder(st); }
 function drawOrder(st,fb){
+  const it=OI(st);
   app.innerHTML=`<div class="card">
-    <div class="small">${st.ask||"古い順にタップしよう"}</div>
-    <ol class="ordlist">${st.items.map((it,i)=>i<S.on?`<li><span class="y">${it[1]}</span>${it[0]}</li>`:(i===S.on?`<li class="empty">${i+1}番目は…？ ${S.oqr[i]}</li>`:"")).join("")}</ol>
-    ${S.os.filter(i=>i>=S.on).map(i=>`<button class="opt" id="o${i}" onclick="oPick(${i})"><span>${st.items[i][0]}</span></button>`).join("")}
+    <div class="small">${st.qs?`${S.ok+1} / ${st.qs.length}　`:""}${st.ask||"古い順にタップしよう"}</div>
+    <ol class="ordlist">${it.map((x,i)=>i<S.on?`<li><span class="y">${x[1]}</span>${x[0]}</li>`:(i===S.on?`<li class="empty">${i+1}番目は…？ ${S.oqr[i]}</li>`:"")).join("")}</ol>
+    ${S.os.filter(i=>i>=S.on).map(i=>`<button class="opt" id="o${i}" onclick="oPick(${i})"><span>${it[i][0]}</span></button>`).join("")}
     <div id="fb">${fb||""}</div>
   </div>`;
 }
 function oPick(i){
-  const st=APP.stages[S.si];
-  HUB.log({sec:st.name, q:(st.ask||"古い順")+"："+(S.on+1)+"番目", ans:st.items[i][0], ok:i===S.on, correct:st.items[S.on][0], kind:"ならべかえ"});
+  const st=APP.stages[S.si], it=OI(st);
+  HUB.log({sec:st.name, q:OQ(st,S.on), ans:it[i][0], ok:i===S.on, correct:it[S.on][0], kind:"ならべかえ"});
   if(i===S.on){
     if(!S.omiss[i]) mark(true);
     S.on++; stepDone();
-    if(S.on>=st.items.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.items.map((x,i)=>(st.ask||"古い順")+"："+(i+1)+"番目"),!Object.keys(S.omiss).length,"ならべかえ"); }catch(e){} app.innerHTML=`<div class="card"><div class="fb good">⭕ ならべかえ完成！</div><ol class="ordlist">${st.items.map(it=>`<li><span class="y">${it[1]}</span>${it[0]}</li>`).join("")}</ol><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
+    if(S.on>=it.length){
+      try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(it.map((x,i)=>OQ(st,i)),!Object.keys(S.omiss).length,"ならべかえ"); }catch(e){}
+      const last=!st.qs||S.ok>=st.qs.length-1, ex=st.qs&&st.qs[S.ok].exp;
+      app.innerHTML=`<div class="card">${st.qs?`<div class="small">${S.ok+1} / ${st.qs.length}</div>`:""}<div class="fb good">⭕ ならべかえ完成！${ex?`<div class="n">${ex}</div>`:""}</div><ol class="ordlist">${it.map(x=>`<li><span class="y">${x[1]}</span>${x[0]}</li>`).join("")}</ol>${last?`<button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button>`:`<button class="btn main" onclick="S.ok++;oSet(APP.stages[S.si])">次へ ▶</button>`}</div>`; return; }
     drawOrder(st,"");
   }else{
     const want=S.on;
-    if(!S.omiss[want]){ S.omiss[want]=1; mark(false,{si:S.si,q:`${want+1}番目`,a:`${st.items[want][1]} ${st.items[want][0]}`}); }
+    if(!S.omiss[want]){ S.omiss[want]=1; mark(false,{si:S.si,q:`${st.qs?"「"+it.map(x=>x[0]).join("／")+"」の":""}${want+1}番目`,a:`${it[want][1]} ${it[want][0]}`}); }
     const el=document.getElementById("o"+i); el.classList.add("ng","shake");
-    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 「${st.items[i][0]}」はもっとあと！</div>`;
+    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 「${it[i][0]}」はもっとあと！</div>`;
   }
 }
 

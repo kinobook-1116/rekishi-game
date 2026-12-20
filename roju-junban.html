@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612202255"></script><script src="admin.js?v=202612202255"></script>
+<head><script src="cloud.js?v=202612202259"></script><script src="admin.js?v=202612202259"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸の政治 人物ならべ</title>
@@ -169,7 +169,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612202255"></script><script src="hubkit.js?v=202612202255"></script><script src="imgsrc.js?v=202612202255"></script><script src="items.js?v=202612202255"></script><script src="cats.js?v=202612202255"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612202259"></script><script src="hubkit.js?v=202612202259"></script><script src="imgsrc.js?v=202612202259"></script><script src="items.js?v=202612202259"></script><script src="cats.js?v=202612202259"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -187,10 +187,17 @@ const APP = {
   ],
   stages:[
     {type:"order", name:"順番ならべ①（前半）", intro:"まずは前半じゃ。古い順にならべてみよ。『文化・文政時代』は人ではなく時代の名前じゃが、ちゃんと順番の中に入るぞ。", ask:"古い順にタップしよう",
-     items:[["新井白石","6代家宣・7代家継のころ（1710年ごろ）"],["徳川吉宗","8代将軍（享保の改革・1716〜）"],["田沼意次","10代家治のころ（1770年代）"],["松平定信","11代家斉のはじめ（寛政の改革・1787〜）"],["文化・文政時代","11代家斉が自分で政治（1804〜30年ごろ）"],["水野忠邦","12代家慶のころ（天保の改革・1841〜）"]]},
+     qs:[
+      {items:[["新井白石", "6代家宣・7代家継のころ（1710年ごろ）"], ["徳川吉宗", "8代将軍（享保の改革・1716〜）"], ["田沼意次", "10代家治のころ（1770年代）"]],exp:"🧭 江戸中期の軸：引きしめとゆるみがくり返す。白石（綱吉の後始末）→ 吉宗（引きしめ）→ 田沼（ゆるみ・商業）→ 定信（引きしめ）→ 家斉の文化・文政（ゆるみ）→ 忠邦（引きしめ）。<br>白石は、綱吉のころに質を落とした小判を元にもどすなど、前の政治の後始末をした。吉宗は年貢をふやす・新田開発で財政を立て直す（米が中心）。田沼はさらに商業の力で収入をふやそうとした。米→商業へ、という変化で順番がわかる。"},
+      {items:[["田沼意次", "10代家治のころ（1770年代）"], ["松平定信", "11代家斉のはじめ（寛政の改革・1787〜）"], ["文化・文政時代", "11代家斉が自分で政治（1804〜30年ごろ）"]],exp:"🧭 江戸中期の軸：引きしめとゆるみがくり返す。白石（綱吉の後始末）→ 吉宗（引きしめ）→ 田沼（ゆるみ・商業）→ 定信（引きしめ）→ 家斉の文化・文政（ゆるみ）→ 忠邦（引きしめ）。<br>田沼のゆるみ（わいろ）→それを引きしめた定信→定信がやめたあと、将軍家斉が自分で政治をしてゆるみ、町人の文化が江戸で花開いた（化政文化）。ゆるみ→引きしめ→ゆるみ。"},
+      {items:[["松平定信", "11代家斉のはじめ（寛政の改革・1787〜）"], ["文化・文政時代", "11代家斉が自分で政治（1804〜30年ごろ）"], ["水野忠邦", "12代家慶のころ（天保の改革・1841〜）"]],exp:"🧭 江戸中期の軸：引きしめとゆるみがくり返す。白石（綱吉の後始末）→ 吉宗（引きしめ）→ 田沼（ゆるみ・商業）→ 定信（引きしめ）→ 家斉の文化・文政（ゆるみ）→ 忠邦（引きしめ）。<br>定信の引きしめ→家斉のゆるみ（文化・文政時代）→大塩の乱のあと、忠邦がもう一度引きしめた（天保の改革）。忠邦の改革は「定信の改革をもう一度」という性格だった。"}
+     ]},
 
     {type:"order", name:"順番ならべ②（幕末）", intro:"つぎは幕末じゃ。水野忠邦のあと、黒船が来てからの流れをならべよ。", ask:"古い順にタップしよう",
-     items:[["水野忠邦","天保の改革（1841〜43年）"],["ペリー来航・日米和親条約","1853〜54年。井伊直弼が大老になる前"],["井伊直弼","日米修好通商条約・安政の大獄（1858〜60年）"],["桜田門外の変","1860年。井伊直弼が暗殺される"]]},
+     qs:[
+      {items:[["水野忠邦", "天保の改革（1841〜43年）"], ["ペリー来航・日米和親条約", "1853〜54年。井伊直弼が大老になる前"], ["井伊直弼", "日米修好通商条約・安政の大獄（1858〜60年）"]],exp:"🧭 幕末の軸：忠邦の改革 → ペリー来航（開国）→ 井伊直弼（通商条約・反対派を処罰）→ 井伊が暗殺される。<br>天保の改革は外国船が日本に近づくなかで行われた。そのあとペリーが来航して開国する。井伊直弼は、開国のあと、通商条約を結ぶかどうかでもめたときに大老になった。開国→貿易を始める、の順。"},
+      {items:[["ペリー来航・日米和親条約", "1853〜54年。井伊直弼が大老になる前"], ["井伊直弼", "日米修好通商条約・安政の大獄（1858〜60年）"], ["桜田門外の変", "1860年。井伊直弼が暗殺される"]],exp:"🧭 幕末の軸：忠邦の改革 → ペリー来航（開国）→ 井伊直弼（通商条約・反対派を処罰）→ 井伊が暗殺される。<br>ペリー来航で開国→井伊が反対をおしきって通商条約を結び、反対した人々を処罰（安政の大獄）→そのうらみで井伊が暗殺された（桜田門外の変）。処罰（原因）→暗殺（結果）。"}
+     ]},
 
     {type:"sort", name:"役職はなに？", intro:"老中は幕府の政治をまとめるふだんの最高職、大老はとくに必要なときだけ置かれる、老中より上の役職じゃ。どちらでもない人もまじっておるぞ。", ask:"この人の役職は？",
      bins:["老中","大老","どちらでもない"],
@@ -215,14 +222,14 @@ const APP = {
 
     {type:"pick", name:"どっちが先？", intro:"2つのできごと、先に起きたのはどっちじゃ？だれのときかを思い出せば、答えは見えてくるぞ。", ask:"どっちが先？",
      qs:[
-      {q:"どっちが先？",opts:["新井白石が長崎貿易を制限する","徳川吉宗が目安箱を置く"],ans:0,exp:"白石（6・7代将軍のころ）→ 吉宗（8代将軍・享保の改革）。"},
-      {q:"どっちが先？",opts:["徳川吉宗が目安箱を置く","田沼意次が株仲間をすすめる"],ans:0,exp:"吉宗（享保の改革）→ 田沼（家治のころ）。"},
-      {q:"どっちが先？",opts:["田沼意次が失脚する","松平定信が寛政の改革を始める"],ans:0,exp:"田沼が失脚したあと、定信が老中になった。"},
-      {q:"どっちが先？",opts:["松平定信が老中をやめる","化政文化が栄える"],ans:0,exp:"定信がやめたあと、家斉の文化・文政時代に化政文化が栄えた。"},
-      {q:"どっちが先？",opts:["異国船打払令が出される","水野忠邦が天保の改革を始める"],ans:0,exp:"打払令は1825年（文政）、天保の改革は1841年から。"},
-      {q:"どっちが先？",opts:["水野忠邦が株仲間を解散させる","ペリーが浦賀に来航する"],ans:0,exp:"天保の改革（1840年代はじめ）→ ペリー来航（1853年）。"},
-      {q:"どっちが先？",opts:["日米和親条約を結ぶ","日米修好通商条約を結ぶ（井伊直弼）"],ans:0,exp:"和親条約（1854年）→ 修好通商条約（1858年）。"},
-      {q:"どっちが先？",opts:["井伊直弼が安政の大獄で反対派を処罰する","桜田門外の変で井伊直弼が暗殺される"],ans:0,exp:"安政の大獄（1858〜59年）で吉田松陰らを処罰したことへのうらみから、水戸藩の浪人らが桜田門外の変（1860年）をおこした。"}
+      {q:"どっちが先？",opts:["新井白石が長崎貿易を制限する","徳川吉宗が目安箱を置く"],ans:0,exp:"🧭 江戸中期の軸：引きしめとゆるみがくり返す。白石（綱吉の後始末）→ 吉宗（引きしめ）→ 田沼（ゆるみ・商業）→ 定信（引きしめ）→ 家斉の文化・文政（ゆるみ）→ 忠邦（引きしめ）。<br>白石は、綱吉の政治の後始末（貨幣を元にもどす・長崎貿易の制限）をした人。その次の8代将軍が吉宗。将軍の代で順番が決まる。"},
+      {q:"どっちが先？",opts:["徳川吉宗が目安箱を置く","田沼意次が株仲間をすすめる"],ans:0,exp:"🧭 江戸中期の軸：引きしめとゆるみがくり返す。白石（綱吉の後始末）→ 吉宗（引きしめ）→ 田沼（ゆるみ・商業）→ 定信（引きしめ）→ 家斉の文化・文政（ゆるみ）→ 忠邦（引きしめ）。<br>吉宗の引きしめのあとが田沼のゆるみ。吉宗が立て直した財政を、田沼は商業の力でさらにふやそうとした。"},
+      {q:"どっちが先？",opts:["田沼意次が失脚する","松平定信が寛政の改革を始める"],ans:0,exp:"🧭 江戸中期の軸：引きしめとゆるみがくり返す。白石（綱吉の後始末）→ 吉宗（引きしめ）→ 田沼（ゆるみ・商業）→ 定信（引きしめ）→ 家斉の文化・文政（ゆるみ）→ 忠邦（引きしめ）。<br>田沼が失脚したから、定信が老中になれた。失脚（原因）→交代（結果）。"},
+      {q:"どっちが先？",opts:["松平定信が老中をやめる","化政文化が栄える"],ans:0,exp:"🧭 江戸中期の軸：引きしめとゆるみがくり返す。白石（綱吉の後始末）→ 吉宗（引きしめ）→ 田沼（ゆるみ・商業）→ 定信（引きしめ）→ 家斉の文化・文政（ゆるみ）→ 忠邦（引きしめ）。<br>定信のきびしい取りしまりで町人の文化は冷えこんだ。定信がやめてゆるむと、町人の文化が再び花開いた（化政文化）。引きしめがなくなった（原因）→文化が栄える（結果）。"},
+      {q:"どっちが先？",opts:["異国船打払令が出される","水野忠邦が天保の改革を始める"],ans:0,exp:"🧭 江戸中期の軸：引きしめとゆるみがくり返す。白石（綱吉の後始末）→ 吉宗（引きしめ）→ 田沼（ゆるみ・商業）→ 定信（引きしめ）→ 家斉の文化・文政（ゆるみ）→ 忠邦（引きしめ）。<br>打払令は家斉のころ（文化・文政）。忠邦はそのあとの人物。人物の順番で決まる。外国船を追いはらう→アヘン戦争で清が負けたのを知り、忠邦は打払令をゆるめた、という流れもある。"},
+      {q:"どっちが先？",opts:["水野忠邦が株仲間を解散させる","ペリーが浦賀に来航する"],ans:0,exp:"🧭 幕末の軸：忠邦の改革 → ペリー来航（開国）→ 井伊直弼（通商条約・反対派を処罰）→ 井伊が暗殺される。<br>忠邦の改革は「外国がせまる前に国内を立て直す」もの。ペリーが来て開国したのはそのあと。忠邦→ペリー。"},
+      {q:"どっちが先？",opts:["日米和親条約を結ぶ","日米修好通商条約を結ぶ（井伊直弼）"],ans:0,exp:"🧭 幕末の軸：忠邦の改革 → ペリー来航（開国）→ 井伊直弼（通商条約・反対派を処罰）→ 井伊が暗殺される。<br>和親条約は「港を開いて水や食料をあたえる」約束。通商条約は「貿易を始める」約束。まず港を開いて、それから貿易。開国→貿易の順は、言葉の意味からもわかる。"},
+      {q:"どっちが先？",opts:["井伊直弼が安政の大獄で反対派を処罰する","桜田門外の変で井伊直弼が暗殺される"],ans:0,exp:"🧭 幕末の軸：忠邦の改革 → ペリー来航（開国）→ 井伊直弼（通商条約・反対派を処罰）→ 井伊が暗殺される。<br>処罰されたことへのうらみから、井伊は暗殺された。処罰（原因）→暗殺（結果）。"}
      ]},
 
     {type:"type", name:"わたしはだれ？", intro:"ヒントを読んで、人物の名前を漢字で打ちこむのじゃ。ヒントが少ないうちに当てたら一人前！", q:"わたしはだれ？",
@@ -326,7 +333,7 @@ function goTitle(){
 function countOf(st){
   if(st.type==="sort") return st.items.length;
   if(st.type==="match") return st.pairs.length;
-  if(st.type==="order") return st.items.length;
+  if(st.type==="order") return st.qs?st.qs.reduce((a,q)=>a+q.items.length,0):st.items.length;
   return st.qs.length;
 }
 function startRun(plan){
@@ -502,28 +509,35 @@ function mR(j){
 }
 
 /* ---------- ならべかえ ---------- */
-function playOrder(st){ S.os=shuffle(st.items.map((x,i)=>i)); S.on=0; S.omiss={}; S.oqr=st.items.map((x,i)=>QR(st,(st.ask||"古い順")+"："+(i+1)+"番目")); drawOrder(st); }
+function OI(st){ return st.qs ? st.qs[S.ok].items : st.items; }
+function OQ(st,i){ const it=OI(st); return (st.ask||"古い順")+(st.qs?"「"+it.map(x=>x[0]).join("／")+"」":"")+"："+(i+1)+"番目"; }
+function playOrder(st){ S.ok=0; oSet(st); }
+function oSet(st){ const it=OI(st); S.os=shuffle(it.map((x,i)=>i)); S.on=0; S.omiss={}; S.oqr=it.map((x,i)=>QR(st,OQ(st,i))); drawOrder(st); }
 function drawOrder(st,fb){
+  const it=OI(st);
   app.innerHTML=`<div class="card">
-    <div class="small">${st.ask||"古い順にタップしよう"}</div>
-    <ol class="ordlist">${st.items.map((it,i)=>i<S.on?`<li><span class="y">${it[1]}</span>${it[0]}</li>`:(i===S.on?`<li class="empty">${i+1}番目は…？ ${S.oqr[i]}</li>`:"")).join("")}</ol>
-    ${S.os.filter(i=>i>=S.on).map(i=>`<button class="opt" id="o${i}" onclick="oPick(${i})"><span>${st.items[i][0]}</span></button>`).join("")}
+    <div class="small">${st.qs?`${S.ok+1} / ${st.qs.length}　`:""}${st.ask||"古い順にタップしよう"}</div>
+    <ol class="ordlist">${it.map((x,i)=>i<S.on?`<li><span class="y">${x[1]}</span>${x[0]}</li>`:(i===S.on?`<li class="empty">${i+1}番目は…？ ${S.oqr[i]}</li>`:"")).join("")}</ol>
+    ${S.os.filter(i=>i>=S.on).map(i=>`<button class="opt" id="o${i}" onclick="oPick(${i})"><span>${it[i][0]}</span></button>`).join("")}
     <div id="fb">${fb||""}</div>
   </div>`;
 }
 function oPick(i){
-  const st=APP.stages[S.si];
-  HUB.log({sec:st.name, q:(st.ask||"古い順")+"："+(S.on+1)+"番目", ans:st.items[i][0], ok:i===S.on, correct:st.items[S.on][0], kind:"ならべかえ"});
+  const st=APP.stages[S.si], it=OI(st);
+  HUB.log({sec:st.name, q:OQ(st,S.on), ans:it[i][0], ok:i===S.on, correct:it[S.on][0], kind:"ならべかえ"});
   if(i===S.on){
     if(!S.omiss[i]) mark(true);
     S.on++; stepDone();
-    if(S.on>=st.items.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.items.map((x,i)=>(st.ask||"古い順")+"："+(i+1)+"番目"),!Object.keys(S.omiss).length,"ならべかえ"); }catch(e){} app.innerHTML=`<div class="card"><div class="fb good">⭕ ならべかえ完成！</div><ol class="ordlist">${st.items.map(it=>`<li><span class="y">${it[1]}</span>${it[0]}</li>`).join("")}</ol><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
+    if(S.on>=it.length){
+      try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(it.map((x,i)=>OQ(st,i)),!Object.keys(S.omiss).length,"ならべかえ"); }catch(e){}
+      const last=!st.qs||S.ok>=st.qs.length-1, ex=st.qs&&st.qs[S.ok].exp;
+      app.innerHTML=`<div class="card">${st.qs?`<div class="small">${S.ok+1} / ${st.qs.length}</div>`:""}<div class="fb good">⭕ ならべかえ完成！${ex?`<div class="n">${ex}</div>`:""}</div><ol class="ordlist">${it.map(x=>`<li><span class="y">${x[1]}</span>${x[0]}</li>`).join("")}</ol>${last?`<button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button>`:`<button class="btn main" onclick="S.ok++;oSet(APP.stages[S.si])">次へ ▶</button>`}</div>`; return; }
     drawOrder(st,"");
   }else{
     const want=S.on;
-    if(!S.omiss[want]){ S.omiss[want]=1; mark(false,{si:S.si,q:`${want+1}番目`,a:`${st.items[want][1]} ${st.items[want][0]}`}); }
+    if(!S.omiss[want]){ S.omiss[want]=1; mark(false,{si:S.si,q:`${st.qs?"「"+it.map(x=>x[0]).join("／")+"」の":""}${want+1}番目`,a:`${it[want][1]} ${it[want][0]}`}); }
     const el=document.getElementById("o"+i); el.classList.add("ng","shake");
-    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 「${st.items[i][0]}」はもっとあと！</div>`;
+    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 「${it[i][0]}」はもっとあと！</div>`;
   }
 }
 
