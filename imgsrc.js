@@ -13,7 +13,7 @@ window.IMGSRC = {
   "art_nagashino.jpg": "Wikimedia Commons（パブリックドメイン）",
   "art_nanban.jpg": "Wikimedia Commons（パブリックドメイン）",
   "art_okuni.jpg": "Wikimedia Commons（パブリックドメイン）",
-  "art_arita.jpg": "メトロポリタン美術館（CC0）",
+  "art_arita2.jpg": "メトロポリタン美術館（CC0）",
   "art_fumie.jpg": "ColBase（東京国立博物館）CC BY 4.0",
   "art_tsushinshi.jpg": "PHGCOM／CC BY-SA 3.0／Wikimedia Commons",
   "art_senba.jpg": "katorisi／CC BY-SA 3.0／Wikimedia Commons",
