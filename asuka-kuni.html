@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612200132"></script><script src="admin.js?v=202612200132"></script>
+<head><script src="cloud.js?v=202612200211"></script><script src="admin.js?v=202612200211"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>天皇中心の国づくり！飛鳥時代</title>
@@ -54,6 +54,7 @@ h2{font-size:22px;margin:4px 0 8px;font-weight:800}
 .binlist div{background:#fff;border:2px dashed var(--line);border-radius:12px;padding:8px;font-size:13px}
 .binlist b{display:block;font-size:14px;margin-bottom:4px}
 .fb{margin-top:12px;border-radius:14px;padding:10px 12px;font-weight:700;animation:pop .25s}
+.prevfb{padding:10px 12px;margin-bottom:10px;opacity:.95}.prevfb .pl{font-size:12px;font-weight:700;color:var(--sub)}.prevfb .fb{margin-top:4px}
 .fb.good{background:var(--green-l);border:2px solid var(--green)}
 .fb.bad{background:var(--red-l);border:2px solid var(--red)}
 .fb .n{font-weight:500;font-size:15px;margin-top:2px}
@@ -168,7 +169,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612200132"></script><script src="hubkit.js?v=202612200132"></script><script src="imgsrc.js?v=202612200132"></script><script src="items.js?v=202612200132"></script><script src="cats.js?v=202612200132"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612200211"></script><script src="hubkit.js?v=202612200211"></script><script src="imgsrc.js?v=202612200211"></script><script src="items.js?v=202612200211"></script><script src="cats.js?v=202612200211"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -495,12 +496,12 @@ function playSort(st){
 function drawSort(st,fb){
   const it=st.items[S.sq[S.sk]];
   if(S.sqrK!==S.sk){ S.sqrK=S.sk; S.sqr=QR(st,(st.ask||"どのグループ？")+"："+(it[0]||it[4])); }
-  app.innerHTML=`<div class="card">
+  app.innerHTML=`${fb?`<div class="card prevfb"><div class="pl">▲ 前の問題の答え</div>${fb}</div>`:""}<div class="card">
     <div class="small">${S.sk+1} / ${st.items.length}　${st.ask||"どのグループ？"}</div>${S.sqr}
     ${it[4]?`<div class="itemcard withpic" id="ic">${window.PW?PW(it[4],`<img src="${IMG(it[4])}" alt="" onclick="zoom(this.src)">`):`<img src="${IMG(it[4])}" alt="" onclick="zoom(this.src)">`}<span class="small">🔍タップで拡大</span></div>`:`<div class="itemcard" id="ic">${it[0]}</div>`}
     ${it[3]&&it[3].length?`<div class="shint" id="sh">${sHintHTML(it)}</div>`:""}
     <div class="bins ${st.bins.length===3?"n3":""}">${(!st.shuffleBins?st.bins.map((b,i)=>i):(S.boK===S.sk&&S.bo?S.bo:(S.boK=S.sk,S.bo=shuffle(st.bins.map((b,i)=>i))))).map(i=>`<button class="bin" id="bin${i}" onclick="sortPick(${i})">${st.bins[i]}</button>`).join("")}</div>
-    <div id="fb">${fb||""}</div>
+    <div id="fb"></div>
     <div class="binlist">${st.bins.map((b,i)=>`<div><b>${b}</b>${S.placed[i].join("・")||"<span class='small'>（まだなし）</span>"}</div>`).join("")}</div>
   </div>`;
 }
@@ -585,7 +586,7 @@ function oPick(i){
     if(!S.omiss[i]) mark(true);
     S.on++; stepDone();
     if(S.on>=st.items.length){ app.innerHTML=`<div class="card"><div class="fb good">⭕ ならべかえ完成！</div><ol class="ordlist">${st.items.map(it=>`<li><span class="y">${it[1]}</span>${it[0]}</li>`).join("")}</ol><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
-    drawOrder(st,`<div class="fb good">⭕ ${st.items[i][1]}：${st.items[i][0]}</div>`);
+    drawOrder(st,"");
   }else{
     const want=S.on;
     if(!S.omiss[want]){ S.omiss[want]=1; mark(false,{si:S.si,q:`${want+1}番目`,a:`${st.items[want][1]} ${st.items[want][0]}`}); }
@@ -624,7 +625,7 @@ function fPick(i){
         <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawFlow(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button></div>`;
       return;
     }
-    drawFlow(st,`<div class="fb good">⭕ つながった！</div>`);
+    drawFlow(st,"");
   }else{
     if(!S.fmiss){ S.fmiss=true; S.miss.push({si:S.si,q:"流れ："+q.items.join(" → "),a:q.items.join(" → ")}); }
     const el=document.getElementById("f"+i); el.classList.add("ng","shake");
