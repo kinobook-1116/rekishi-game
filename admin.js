@@ -264,7 +264,7 @@ window.ADMIN = (function () {
     var L = window.GLOSSARY; if (!L || !t) return "";
     if (!GL) { GL = {}; L.forEach(function (x) { var w = String(x.w || ""); GL[w] = GL[w] || x; var b = w.replace(/（[^）]*）$/, ""); GL[b] = GL[b] || x; }); }
     var k = String(t).replace(/\s+/g, ""), x = GL[k] || GL[k.replace(/（[^）]*）$/, "")];
-    return x ? '<div>📖 <b>' + x.w + '</b>（' + (x.r || "") + '）：' + x.d + '</div>' : "";
+    return x ? '<div>📖 <b>' + x.w + '</b>（' + (x.r || "") + '）：' + x.d + (x.x ? '<br>💡' + x.x : "") + '</div>' : "";
   }
   function navBar(prev, next, where) {
     addCss2();

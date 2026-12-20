@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612200117"></script><script src="admin.js?v=202612200117"></script>
+<head><script src="cloud.js?v=202612200119"></script><script src="admin.js?v=202612200119"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>明治 分野別ドリル</title>
@@ -177,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612200117"></script><script src="hubkit.js?v=202612200117"></script><script src="imgsrc.js?v=202612200117"></script><script src="items.js?v=202612200117"></script><script src="maps.js?v=202612200117"></script><script src="cats.js?v=202612200117"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612200119"></script><script src="hubkit.js?v=202612200119"></script><script src="imgsrc.js?v=202612200119"></script><script src="items.js?v=202612200119"></script><script src="maps.js?v=202612200119"></script><script src="cats.js?v=202612200119"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -228,59 +228,147 @@ const APP = {
 "ask": "あてはまる言葉は？",
 "qs": [
 {
+"q": "この説明にあてはまる言葉は？　新政府が全国に立てた5枚の立て札による、民衆への命令。一揆やキリスト教を禁止するなど、中身は江戸幕府のころの考えとあまり変わらなかった。",
+"opts": [
+"五榜の掲示",
+"解放令",
+"大日本帝国憲法",
+"五か条の御誓文"
+],
+"ans": 0,
+"exp": "五榜の掲示（ごぼうのけいじ）：1868年、新政府が全国に立てた5枚の立て札による、民衆への命令。一揆やキリスト教を禁止するなど、中身は江戸幕府のころの考えとあまり変わらなかった。"
+},
+{
+"q": "この説明にあてはまる言葉は？　満20歳になった男子に、軍隊に入る義務を負わせたきまり。一家のあとつぎなどは免除されたため、兵の多くは農家の次男・三男だった。反対する一揆もおこった。",
+"opts": [
+"徴兵令",
+"解放令",
+"大日本帝国憲法",
+"五か条の御誓文"
+],
+"ans": 0,
+"exp": "徴兵令（ちょうへいれい）：満20歳になった男子に、軍隊に入る義務を負わせたきまり（1873年）。一家のあとつぎなどは免除されたため、兵の多くは農家の次男・三男だった。反対する一揆もおこった。"
+},
+{
+"q": "この説明にあてはまる言葉は？　江戸時代の身分のしくみをなくし、だれもが名字を名のり、仕事や住む所を自由に選べるようにしたこと。公家・大名は華族、武士は士族、百姓・町人は平民とよばれるようになった。",
+"opts": [
+"四民平等",
+"兵農分離",
+"冠位十二階",
+"氏姓制度"
+],
+"ans": 0,
+"exp": "四民平等（しみんびょうどう）：江戸時代の身分のしくみをなくし、だれもが名字を名のり、仕事や住む所を自由に選べるようにしたこと。公家・大名は華族、武士は士族、百姓・町人は平民とよばれるようになった。"
+},
+{
+"q": "この説明にあてはまる言葉は？　政府に力が集まり、その命令が国のすみずみまでいきわたる国のしくみ。廃藩置県によってその土台ができた。",
+"opts": [
+"中央集権国家",
+"制限選挙",
+"衆議院",
+"貴族院"
+],
+"ans": 0,
+"exp": "中央集権国家（ちゅうおうしゅうけんこっか）：地方ではなく中央の政府に権力が集まり、その命令が国のすみずみまでいきわたる国のしくみ。"
+},
+{
+"q": "この説明にあてはまる言葉は？　それまで百姓や町人よりも下に置かれ差別されてきた人々を、平民と同じとした政府の布告。けれども、その後も差別は根強く残った。",
+"opts": [
+"解放令",
+"五か条の御誓文",
+"大日本帝国憲法",
+"徴兵令"
+],
+"ans": 0,
+"exp": "解放令（かいほうれい）：1871年、それまで百姓や町人よりも下に置かれ差別されてきた人々を、平民と同じとした政府の布告。けれども、その後も差別は根強く残った。"
+},
+{
 "q": "この説明にあてはまる言葉は？　土佐藩の出身。民選議院設立建白書を出して自由民権運動を始め、自由党をつくった。",
 "opts": [
 "板垣退助",
+"伊藤博文",
 "大隈重信",
-"岩倉具視",
-"伊藤博文"
+"岩倉具視"
 ],
 "ans": 0,
 "exp": "板垣退助（いたがきたいすけ）：土佐藩の出身。1874年に民選議院設立建白書を出して自由民権運動を始め、1881年には自由党をつくった。"
 },
 {
-"q": "この説明にあてはまる言葉は？　立憲改進党の党首となった政治家。東京専門学校（のちの早稲田大学）を開いた。",
+"q": "この説明にあてはまる言葉は？　伊藤博文が初めての総理大臣となった、総理大臣と各大臣が政治をおこなうしくみ。大臣の多くは薩摩・長州の出身者だった。",
 "opts": [
-"大隈重信",
-"伊藤博文",
-"岩倉具視",
-"板垣退助"
+"内閣制度",
+"帝国議会",
+"衆議院",
+"貴族院"
 ],
 "ans": 0,
-"exp": "大隈重信（おおくましげのぶ）：立憲改進党の党首となった政治家。1882年に東京専門学校（のちの早稲田大学）を開いた。"
+"exp": "内閣制度（ないかくせいど）：内閣総理大臣と各大臣が政治をおこなうしくみ（1885年に始まった）。初代の総理大臣は伊藤博文で、大臣の多くは薩摩・長州の出身者だった。"
+},
+{
+"q": "この説明にあてはまる言葉は？　君主（天皇）がつくって国民にあたえるという形をとった、国の最高のきまり。明治時代に発布されたものがこれにあたる。",
+"opts": [
+"欽定憲法",
+"衆議院",
+"中央集権国家",
+"制限選挙"
+],
+"ans": 0,
+"exp": "欽定憲法（きんていけんぽう）：君主（天皇）がつくって国民にあたえるという形をとった憲法。大日本帝国憲法がこれにあたる。"
+},
+{
+"q": "この説明にあてはまる言葉は？　大隈重信を党首として、つくられた政党。",
+"opts": [
+"立憲改進党",
+"自由党",
+"立憲政友会",
+"労働組合"
+],
+"ans": 0,
+"exp": "立憲改進党（りっけんかいしんとう）：大隈重信を党首として、1882年につくられた政党。"
+},
+{
+"q": "この説明にあてはまる言葉は？　板垣退助らが政府に出した、国民がえらんだ議員による議会を早く開くよう求める意見書。自由民権運動の始まりとなった。",
+"opts": [
+"民選議院設立建白書",
+"五日市憲法",
+"学問のすゝめ",
+"教育勅語"
+],
+"ans": 0,
+"exp": "民選議院設立建白書（みんせんぎいんせつりつけんぱくしょ）：1874年、板垣退助らが政府に出した、国民がえらんだ議員による議会を早く開くよう求める意見書。自由民権運動の始まりとなった。"
+},
+{
+"q": "この説明にあてはまる言葉は？　長州藩の低い身分の武士の出身。松下村塾で学び、イギリスに留学した。ヨーロッパで憲法を研究し、44歳で最初の内閣総理大臣になった。大日本帝国憲法をつくる中心となった。",
+"opts": [
+"伊藤博文",
+"板垣退助",
+"岩倉具視",
+"大隈重信"
+],
+"ans": 0,
+"exp": "伊藤博文（いとうひろぶみ）：長州藩の低い身分の武士の出身。松下村塾で学び、イギリスに留学した。ヨーロッパで憲法を研究し、1885年、44歳で最初の内閣総理大臣になった。大日本帝国憲法をつくる中心となった。"
 },
 {
 "q": "この説明にあてはまる言葉は？　自由民権運動が広がったころ、東京の多摩地方の若者たちが話し合ってつくった、国のきまりの案。",
 "opts": [
 "五日市憲法",
 "民選議院設立建白書",
-"学問のすゝめ",
-"教育勅語"
+"教育勅語",
+"学問のすゝめ"
 ],
 "ans": 0,
 "exp": "五日市憲法（いつかいちけんぽう）：自由民権運動が広がったころ、東京の五日市（今のあきる野市）の若者たちが話し合ってつくった憲法の案。国民の権利を守ることを細かく定めている。"
 },
 {
-"q": "この説明にあてはまる言葉は？　板垣退助らがつくった政党。",
+"q": "この説明にあてはまる言葉は？　公家の出身で、明治政府を動かした中心人物の一人。欧米へ向かう使節団の代表をつとめた。",
 "opts": [
-"自由党",
-"立憲改進党",
-"労働組合",
-"国際連盟"
+"岩倉具視",
+"大隈重信",
+"板垣退助",
+"伊藤博文"
 ],
 "ans": 0,
-"exp": "自由党（じゆうとう）：1881年、板垣退助らがつくった政党。"
-},
-{
-"q": "この説明にあてはまる言葉は？　それまで百姓や町人よりも下に置かれ差別されてきた人々を、平民と同じとした政府の布告。けれども、その後も差別は根強く残った。",
-"opts": [
-"解放令",
-"徴兵令",
-"五榜の掲示",
-"五か条の御誓文"
-],
-"ans": 0,
-"exp": "解放令（かいほうれい）：1871年、それまで百姓や町人よりも下に置かれ差別されてきた人々を、平民と同じとした政府の布告。けれども、その後も差別は根強く残った。"
+"exp": "岩倉具視（いわくらともみ）：公家の出身で、明治政府を動かした中心人物の一人。1871年、欧米へ向かう使節団の代表をつとめた。"
 },
 {
 "q": "この説明にあてはまる言葉は？　大名たちに、治めていた土地（版）と人々（籍）を天皇に返させたこと。ただし元の大名がそのまま知藩事として治めたので、しくみはあまり変わらなかった。",
@@ -294,103 +382,15 @@ const APP = {
 "exp": "版籍奉還（はんせきほうかん）：1869年、大名たちに、治めていた土地（版）と人々（籍）を天皇に返させたこと。ただし元の大名がそのまま知藩事として治めたので、しくみはあまり変わらなかった。"
 },
 {
-"q": "この説明にあてはまる言葉は？　長州藩の低い身分の武士の出身。松下村塾で学び、イギリスに留学した。ヨーロッパで憲法を研究し、44歳で最初の内閣総理大臣になった。大日本帝国憲法をつくる中心となった。",
+"q": "この説明にあてはまる言葉は？　板垣退助らがつくった政党。",
 "opts": [
-"伊藤博文",
-"大隈重信",
-"岩倉具視",
-"板垣退助"
-],
-"ans": 0,
-"exp": "伊藤博文（いとうひろぶみ）：長州藩の低い身分の武士の出身。松下村塾で学び、イギリスに留学した。ヨーロッパで憲法を研究し、1885年、44歳で最初の内閣総理大臣になった。大日本帝国憲法をつくる中心となった。"
-},
-{
-"q": "この説明にあてはまる言葉は？　新政府が全国に立てた5枚の立て札による、民衆への命令。一揆やキリスト教を禁止するなど、中身は江戸幕府のころの考えとあまり変わらなかった。",
-"opts": [
-"五榜の掲示",
-"解放令",
-"大日本帝国憲法",
-"五か条の御誓文"
-],
-"ans": 0,
-"exp": "五榜の掲示（ごぼうのけいじ）：1868年、新政府が全国に立てた5枚の立て札による、民衆への命令。一揆やキリスト教を禁止するなど、中身は江戸幕府のころの考えとあまり変わらなかった。"
-},
-{
-"q": "この説明にあてはまる言葉は？　板垣退助らが政府に出した、国民がえらんだ議員による議会を早く開くよう求める意見書。自由民権運動の始まりとなった。",
-"opts": [
-"民選議院設立建白書",
-"五日市憲法",
-"教育勅語",
-"学問のすゝめ"
-],
-"ans": 0,
-"exp": "民選議院設立建白書（みんせんぎいんせつりつけんぱくしょ）：1874年、板垣退助らが政府に出した、国民がえらんだ議員による議会を早く開くよう求める意見書。自由民権運動の始まりとなった。"
-},
-{
-"q": "この説明にあてはまる言葉は？　藩をなくして全国に府と県をおき、中央から送った府知事・県令に治めさせたこと。これで政府の命令が全国にとどくようになった。",
-"opts": [
-"廃藩置県",
-"版籍奉還",
-"文明開化",
-"条約改正"
-],
-"ans": 0,
-"exp": "廃藩置県（はいはんちけん）：1871年、藩をなくして全国に府と県をおき、中央から送った府知事・県令に治めさせたこと。これで政府の命令が全国にとどくようになった。"
-},
-{
-"q": "この説明にあてはまる言葉は？　伊藤博文が初めての総理大臣となった、総理大臣と各大臣が政治をおこなうしくみ。大臣の多くは薩摩・長州の出身者だった。",
-"opts": [
-"内閣制度",
-"欽定憲法",
-"帝国議会",
-"貴族院"
-],
-"ans": 0,
-"exp": "内閣制度（ないかくせいど）：内閣総理大臣と各大臣が政治をおこなうしくみ（1885年に始まった）。初代の総理大臣は伊藤博文で、大臣の多くは薩摩・長州の出身者だった。"
-},
-{
-"q": "この説明にあてはまる言葉は？　君主（天皇）がつくって国民にあたえるという形をとった、国の最高のきまり。明治時代に発布されたものがこれにあたる。",
-"opts": [
-"欽定憲法",
-"内閣制度",
-"衆議院",
-"貴族院"
-],
-"ans": 0,
-"exp": "欽定憲法（きんていけんぽう）：君主（天皇）がつくって国民にあたえるという形をとった憲法。大日本帝国憲法がこれにあたる。"
-},
-{
-"q": "この説明にあてはまる言葉は？　大隈重信を党首として、つくられた政党。",
-"opts": [
-"立憲改進党",
 "自由党",
-"立憲政友会",
-"憲政会"
+"立憲改進党",
+"労働組合",
+"株仲間"
 ],
 "ans": 0,
-"exp": "立憲改進党（りっけんかいしんとう）：大隈重信を党首として、1882年につくられた政党。"
-},
-{
-"q": "この説明にあてはまる言葉は？　明治天皇が神々にちかうという形で示した、新しい政府の政治の方針。広く会議を開いて話し合いで物事を決めることや、知識を世界に求めることなどをうたった。",
-"opts": [
-"五か条の御誓文",
-"大日本帝国憲法",
-"解放令",
-"徴兵令"
-],
-"ans": 0,
-"exp": "五か条の御誓文（ごかじょうのごせいもん）：1868年、明治天皇が神々にちかうという形で示した、新しい政府の政治の方針。広く会議を開いて話し合いで物事を決めることや、知識を世界に求めることなどをうたった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：大政奉還・王政復古の大号令・五か条の御誓文</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">いつ</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">だれが・何を</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ねらい・その後</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">大政奉還</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1867年10月</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">徳川慶喜が政権を朝廷に返した</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">武力でたおされるのをさけ、新しい政治の中でも力を残すつもりだった（政権を返しても、徳川家は日本一の領地・経済力・軍事力をもつ大名のまま）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">王政復古の大号令</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1867年12月</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">倒幕派が、天皇中心の新政府をつくると宣言した</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">その徳川家の力をおさえるため、慶喜を新政府から外し、領地も返させようとした → 旧幕府側が反発し、戊辰戦争へ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">五か条の御誓文</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1868年3月</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">明治天皇が神々にちかう形で、新政府の方針を示した</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">会議を開いて話し合いで決めるなど、新しい政治の進め方を示した</td></tr></table></div></div>"
-},
-{
-"q": "この説明にあてはまる言葉は？　社会主義の立場から、日露戦争にはげしく反対した人物。",
-"opts": [
-"幸徳秋水",
-"内村鑑三",
-"津田梅子",
-"福沢諭吉"
-],
-"ans": 0,
-"exp": "幸徳秋水（こうとくしゅうすい）：社会主義の立場から、日露戦争にはげしく反対した人物。"
+"exp": "自由党（じゆうとう）：1881年、板垣退助らがつくった政党。"
 }
 ]
 },
@@ -401,20 +401,134 @@ const APP = {
 "q": "説明を読んで、＿＿に入る言葉を書こう",
 "qs": [
 {
-"cloze": "板垣退助らがつくった政党。<br>👉 答え：＿＿",
+"cloze": "大隈重信を党首として、つくられた政党。<br>👉 答え：＿＿",
 "ans": [
-"自由党"
+"立憲改進党"
 ],
 "kana": [
-"じゆうとう"
+"りっけんかいしんとう"
 ],
 "choices": [
-"自由党",
 "立憲改進党",
-"労働組合",
-"国際連盟"
+"自由党",
+"立憲政友会",
+"労働組合"
 ],
-"exp": "自由党（じゆうとう）"
+"exp": "立憲改進党（りっけんかいしんとう）"
+},
+{
+"cloze": "明治天皇が神々にちかうという形で示した、新しい政府の政治の方針。広く会議を開いて話し合いで物事を決めることや、知識を世界に求めることなどをうたった。<br>👉 答え：＿＿",
+"ans": [
+"五か条の御誓文"
+],
+"kana": [
+"ごかじょうのごせいもん"
+],
+"choices": [
+"五か条の御誓文",
+"大日本帝国憲法",
+"解放令",
+"徴兵令"
+],
+"exp": "五か条の御誓文（ごかじょうのごせいもん）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：大政奉還・王政復古の大号令・五か条の御誓文</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">いつ</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">だれが・何を</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ねらい・その後</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">大政奉還</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1867年10月</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">徳川慶喜が政権を朝廷に返した</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">武力でたおされるのをさけ、新しい政治の中でも力を残すつもりだった（政権を返しても、徳川家は日本一の領地・経済力・軍事力をもつ大名のまま）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">王政復古の大号令</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1867年12月</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">倒幕派が、天皇中心の新政府をつくると宣言した</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">その徳川家の力をおさえるため、慶喜を新政府から外し、領地も返させようとした → 旧幕府側が反発し、戊辰戦争へ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">五か条の御誓文</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1868年3月</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">明治天皇が神々にちかう形で、新政府の方針を示した</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">会議を開いて話し合いで決めるなど、新しい政治の進め方を示した</td></tr></table></div></div>"
+},
+{
+"cloze": "自由民権運動が広がったころ、東京の多摩地方の若者たちが話し合ってつくった、国のきまりの案。<br>👉 答え：＿＿",
+"ans": [
+"五日市憲法"
+],
+"kana": [
+"いつかいちけんぽう"
+],
+"choices": [
+"五日市憲法",
+"民選議院設立建白書",
+"教育勅語",
+"学問のすゝめ"
+],
+"exp": "五日市憲法（いつかいちけんぽう）"
+},
+{
+"cloze": "それまで百姓や町人よりも下に置かれ差別されてきた人々を、平民と同じとした政府の布告。けれども、その後も差別は根強く残った。<br>👉 答え：＿＿",
+"ans": [
+"解放令"
+],
+"kana": [
+"かいほうれい"
+],
+"choices": [
+"解放令",
+"五か条の御誓文",
+"大日本帝国憲法",
+"徴兵令"
+],
+"exp": "解放令（かいほうれい）"
+},
+{
+"cloze": "帝国議会を形づくる議院の一つで、皇族・華族から出た議員や、天皇が任命した議員が集まった。<br>👉 答え：＿＿",
+"ans": [
+"貴族院"
+],
+"kana": [
+"きぞくいん"
+],
+"choices": [
+"貴族院",
+"衆議院",
+"枢密院",
+"中央集権国家"
+],
+"exp": "貴族院（きぞくいん）"
+},
+{
+"cloze": "公家の出身で、明治政府を動かした中心人物の一人。欧米へ向かう使節団の代表をつとめた。<br>👉 答え：＿＿",
+"ans": [
+"岩倉具視"
+],
+"kana": [
+"いわくらともみ"
+],
+"choices": [
+"岩倉具視",
+"大隈重信",
+"板垣退助",
+"伊藤博文"
+],
+"exp": "岩倉具視（いわくらともみ）"
+},
+{
+"cloze": "社会主義の立場から、日露戦争にはげしく反対した人物。<br>👉 答え：＿＿",
+"ans": [
+"幸徳秋水"
+],
+"kana": [
+"こうとくしゅうすい"
+],
+"choices": [
+"幸徳秋水",
+"内村鑑三",
+"福沢諭吉",
+"津田梅子"
+],
+"exp": "幸徳秋水（こうとくしゅうすい）"
+},
+{
+"cloze": "征韓論に敗れて政府を去り鹿児島に帰っていた西郷隆盛が、不満をもつ士族にかつがれておこした、最も大きな士族の反乱。徴兵令でつくられた政府の軍隊がしずめ、これ以後、武力で政府に反抗する動きはなくなった。<br>👉 答え：＿＿戦争",
+"ans": [
+"西南戦争",
+"西南"
+],
+"kana": [
+"せいなんせんそう",
+"せいなん"
+],
+"choices": [
+"西南戦争",
+"日露戦争",
+"甲午農民戦争",
+"日清戦争"
+],
+"exp": "西南戦争（せいなんせんそう）"
 },
 {
 "cloze": "大名たちに、治めていた土地（版）と人々（籍）を天皇に返させたこと。ただし元の大名がそのまま知藩事として治めたので、しくみはあまり変わらなかった。<br>👉 答え：＿＿",
@@ -433,136 +547,20 @@ const APP = {
 "exp": "版籍奉還（はんせきほうかん）"
 },
 {
-"cloze": "社会主義の立場から、日露戦争にはげしく反対した人物。<br>👉 答え：＿＿",
+"cloze": "伊藤博文が初めての総理大臣となった、総理大臣と各大臣が政治をおこなうしくみ。大臣の多くは薩摩・長州の出身者だった。<br>👉 答え：＿＿",
 "ans": [
-"幸徳秋水"
+"内閣制度"
 ],
 "kana": [
-"こうとくしゅうすい"
+"ないかくせいど"
 ],
 "choices": [
-"幸徳秋水",
-"内村鑑三",
-"津田梅子",
-"福沢諭吉"
+"内閣制度",
+"帝国議会",
+"衆議院",
+"貴族院"
 ],
-"exp": "幸徳秋水（こうとくしゅうすい）"
-},
-{
-"cloze": "天皇が国民にあたえるという形で発布された、国の最高のきまり。君主の力が強いドイツ（プロイセン）のものをお手本にした。主権は天皇にあり、国民は「臣民」とされた。<br>👉 答え：＿＿",
-"ans": [
-"大日本帝国憲法"
-],
-"kana": [
-"だいにっぽんていこくけんぽう"
-],
-"choices": [
-"大日本帝国憲法",
-"五か条の御誓文",
-"解放令",
-"五榜の掲示"
-],
-"exp": "大日本帝国憲法（だいにっぽんていこくけんぽう）"
-},
-{
-"cloze": "長州藩の低い身分の武士の出身。松下村塾で学び、イギリスに留学した。ヨーロッパで憲法を研究し、44歳で最初の内閣総理大臣になった。大日本帝国憲法をつくる中心となった。<br>👉 答え：＿＿",
-"ans": [
-"伊藤博文"
-],
-"kana": [
-"いとうひろぶみ"
-],
-"choices": [
-"伊藤博文",
-"大隈重信",
-"岩倉具視",
-"板垣退助"
-],
-"exp": "伊藤博文（いとうひろぶみ）"
-},
-{
-"cloze": "国会を開くことや憲法をつくることなどを政府に求めた、国民の運動。これにおされて、政府は「国会を開く」と約束した。<br>👉 答え：＿＿",
-"ans": [
-"自由民権運動",
-"自由民権"
-],
-"kana": [
-"じゆうみんけんうんどう",
-"じゆうみんけん"
-],
-"choices": [
-"自由民権運動",
-"労働争議",
-"護憲運動",
-"五・四運動"
-],
-"exp": "自由民権運動（じゆうみんけんうんどう）"
-},
-{
-"cloze": "藩をなくして全国に府と県をおき、中央から送った府知事・県令に治めさせたこと。これで政府の命令が全国にとどくようになった。<br>👉 答え：＿＿",
-"ans": [
-"廃藩置県"
-],
-"kana": [
-"はいはんちけん"
-],
-"choices": [
-"廃藩置県",
-"版籍奉還",
-"文明開化",
-"条約改正"
-],
-"exp": "廃藩置県（はいはんちけん）"
-},
-{
-"cloze": "征韓論に敗れて政府を去り鹿児島に帰っていた西郷隆盛が、不満をもつ士族にかつがれておこした、最も大きな士族の反乱。徴兵令でつくられた政府の軍隊がしずめ、これ以後、武力で政府に反抗する動きはなくなった。<br>👉 答え：＿＿戦争",
-"ans": [
-"西南戦争",
-"西南"
-],
-"kana": [
-"せいなんせんそう",
-"せいなん"
-],
-"choices": [
-"西南戦争",
-"甲午農民戦争",
-"日清戦争",
-"日露戦争"
-],
-"exp": "西南戦争（せいなんせんそう）"
-},
-{
-"cloze": "新政府が全国に立てた5枚の立て札による、民衆への命令。一揆やキリスト教を禁止するなど、中身は江戸幕府のころの考えとあまり変わらなかった。<br>👉 答え：＿＿",
-"ans": [
-"五榜の掲示"
-],
-"kana": [
-"ごぼうのけいじ"
-],
-"choices": [
-"五榜の掲示",
-"解放令",
-"大日本帝国憲法",
-"五か条の御誓文"
-],
-"exp": "五榜の掲示（ごぼうのけいじ）"
-},
-{
-"cloze": "満20歳になった男子に、軍隊に入る義務を負わせたきまり。一家のあとつぎなどは免除されたため、兵の多くは農家の次男・三男だった。反対する一揆もおこった。<br>👉 答え：＿＿",
-"ans": [
-"徴兵令"
-],
-"kana": [
-"ちょうへいれい"
-],
-"choices": [
-"徴兵令",
-"五か条の御誓文",
-"大日本帝国憲法",
-"解放令"
-],
-"exp": "徴兵令（ちょうへいれい）"
+"exp": "内閣制度（ないかくせいど）"
 }
 ]
 },
@@ -574,112 +572,111 @@ const APP = {
 {
 "q": "明治時代の政治について、正しいものを1つえらぼう",
 "opts": [
-"「内閣制度」は、君主（天皇）がつくって国民にあたえるという形をとった、国の最高のきまり。",
-"「制限選挙」は、納める税の額や性別などで、選挙権をもてる人を限る選挙。",
-"「解放令」は、天皇が国民にあたえるという形で発布された、国の最高のきまり。",
-"「富国強兵」は、武力を使ってでも朝鮮に国を開かせようという考え。"
-],
-"ans": [
-1
-],
-"exp": "「富国強兵」はまちがい。その説明は「征韓論」のこと。<br>「内閣制度」はまちがい。その説明は「欽定憲法」のこと。<br>「解放令」はまちがい。その説明は「大日本帝国憲法」のこと。"
-},
-{
-"q": "明治時代の政治について、誤っているものを1つえらぼう",
-"opts": [
 "「西南戦争」は、征韓論に敗れて政府を去り鹿児島に帰っていた西郷隆盛が、不満をもつ士族にかつがれておこした、最も大きな士族の反乱。",
-"「自由民権運動」は、工場などで働く人々と経営者との間の争い。",
-"「五か条の御誓文」は、明治天皇が神々にちかうという形で示した、新しい政府の政治の方針。",
-"「富国強兵」は、国を豊かにし、軍隊を強くすること。"
-],
-"ans": [
-1
-],
-"exp": "「自由民権運動」はまちがい。その説明は「労働争議」のこと。"
-},
-{
-"q": "明治時代の政治について、正しいものを2つえらぼう",
-"opts": [
-"「五日市憲法」は、板垣退助らが政府に出した、国民がえらんだ議員による議会を早く開くよう求める意見書。",
-"「四民平等」は、江戸時代の身分のしくみをなくし、だれもが名字を名のり、仕事や住む所を自由に選べるようにしたこと。",
-"「内村鑑三」は、キリスト教の信仰の立場から、日露戦争にはげしく反対した人物。",
-"「解放令」は、満20歳になった男子に、軍隊に入る義務を負わせたきまり。"
-],
-"ans": [
-1,
-2
-],
-"exp": "「解放令」はまちがい。その説明は「徴兵令」のこと。<br>「五日市憲法」はまちがい。その説明は「民選議院設立建白書」のこと。"
-},
-{
-"q": "明治時代の政治について、正しいものをすべてえらぼう",
-"opts": [
-"「制限選挙」は、帝国議会を形づくる議院の一つで、皇族・華族から出た議員や、天皇が任命した議員が集まった。",
-"「自由党」は、大隈重信を党首として、つくられた政党。",
-"「内村鑑三」は、キリスト教の信仰の立場から、日露戦争にはげしく反対した人物。",
-"「四民平等」は、江戸時代の身分のしくみをなくし、だれもが名字を名のり、仕事や住む所を自由に選べるようにしたこと。"
-],
-"ans": [
-2,
-3
-],
-"exp": "「自由党」はまちがい。その説明は「立憲改進党」のこと。<br>「制限選挙」はまちがい。その説明は「貴族院」のこと。"
-},
-{
-"q": "明治時代の政治について、正しいものを1つえらぼう",
-"opts": [
-"「五日市憲法」は、板垣退助らが政府に出した、国民がえらんだ議員による議会を早く開くよう求める意見書。",
-"「五榜の掲示」は、満20歳になった男子に、軍隊に入る義務を負わせたきまり。",
-"「版籍奉還」は、大名たちに、治めていた土地（版）と人々（籍）を天皇に返させたこと。",
-"「中央集権国家」は、君主（天皇）がつくって国民にあたえるという形をとった、国の最高のきまり。"
-],
-"ans": [
-2
-],
-"exp": "「中央集権国家」はまちがい。その説明は「欽定憲法」のこと。<br>「五榜の掲示」はまちがい。その説明は「徴兵令」のこと。<br>「五日市憲法」はまちがい。その説明は「民選議院設立建白書」のこと。"
-},
-{
-"q": "明治時代の政治について、誤っているものを1つえらぼう",
-"opts": [
-"「解放令」は、満20歳になった男子に、軍隊に入る義務を負わせたきまり。",
-"「内村鑑三」は、キリスト教の信仰の立場から、日露戦争にはげしく反対した人物。",
-"「自由党」は、板垣退助らがつくった政党。",
-"「五か条の御誓文」は、明治天皇が神々にちかうという形で示した、新しい政府の政治の方針。"
+"「五か条の御誓文」は、それまで百姓や町人よりも下に置かれ差別されてきた人々を、平民と同じとした政府の布告。",
+"「富国強兵」は、武力を使ってでも朝鮮に国を開かせようという考え。",
+"「自由民権運動」は、工場などで働く人々と経営者との間の争い。"
 ],
 "ans": [
 0
 ],
-"exp": "「解放令」はまちがい。その説明は「徴兵令」のこと。"
+"exp": "「富国強兵」はまちがい。その説明は「征韓論」のこと。<br>「五か条の御誓文」はまちがい。その説明は「解放令」のこと。<br>「自由民権運動」はまちがい。その説明は「労働争議」のこと。"
 },
 {
-"q": "明治時代の政治について、正しいものをすべてえらぼう",
+"q": "明治時代の政治について、誤っているものを1つえらぼう",
 "opts": [
-"「大日本帝国憲法」は、天皇が国民にあたえるという形（欽定憲法）で発布された憲法。",
-"「明治維新」は、江戸幕府がたおれてから明治の初めにかけておこなわれた、政治・社会の大きな変革。",
-"「五榜の掲示」は、新政府が全国に立てた5枚の立て札による、民衆への命令。",
-"「秩父事件」は、埼玉県の秩父地方の農民たちが困民党をつくり、借金の返済をのばすことや税を軽くすることを求めて立ち上がったできごと。"
+"「解放令」は、それまで百姓や町人よりも下に置かれ差別されてきた人々を、平民と同じとした政府の布告。",
+"「内村鑑三」は、キリスト教の信仰の立場から、日露戦争にはげしく反対した人物。",
+"「四民平等」は、江戸時代の身分のしくみをなくし、だれもが名字を名のり、仕事や住む所を自由に選べるようにしたこと。",
+"「五日市憲法」は、板垣退助らが政府に出した、国民がえらんだ議員による議会を早く開くよう求める意見書。"
 ],
 "ans": [
-0,
-1,
-2,
 3
 ],
-"exp": "4つとも正しい組み合わせ。"
+"exp": "「五日市憲法」はまちがい。その説明は「民選議院設立建白書」のこと。"
 },
 {
 "q": "明治時代の政治について、正しいものを2つえらぼう",
 "opts": [
-"「五日市憲法」は、自由民権運動が広がったころ、東京の五日市（今のあきる野市）の若者たちが話し合ってつくった憲法の案。",
-"「貴族院」は、帝国議会を形づくる議院の一つで、皇族・華族から出た議員や、天皇が任命した議員が集まった。",
-"「西南戦争」は、満州と朝鮮をめぐって争った国との戦争。",
-"「大隈重信」は、公家の出身で、明治政府を動かした中心人物の一人。"
+"「版籍奉還」は、大名たちに、治めていた土地（版）と人々（籍）を天皇に返させたこと。",
+"「五榜の掲示」は、天皇が国民にあたえるという形で発布された、国の最高のきまり。",
+"「五日市憲法」は、板垣退助らが政府に出した、国民がえらんだ議員による議会を早く開くよう求める意見書。",
+"「中央集権国家」は、地方ではなく中央の政府に権力が集まり、その命令が国のすみずみまでいきわたる国のしくみ。"
 ],
 "ans": [
 0,
-1
+3
 ],
-"exp": "「大隈重信」はまちがい。その説明は「岩倉具視」のこと。<br>「西南戦争」はまちがい。その説明は「日露戦争」のこと。"
+"exp": "「五榜の掲示」はまちがい。その説明は「大日本帝国憲法」のこと。<br>「五日市憲法」はまちがい。その説明は「民選議院設立建白書」のこと。"
+},
+{
+"q": "明治時代の政治について、正しいものをすべてえらぼう",
+"opts": [
+"「内村鑑三」は、社会主義の立場から、日露戦争にはげしく反対した人物。",
+"「五か条の御誓文」は、新政府が全国に立てた5枚の立て札による、民衆への命令。",
+"「第一回衆議院議員総選挙」は、帝国議会の議員を初めてえらんだ選挙。",
+"「自由党」は、板垣退助らがつくった政党。"
+],
+"ans": [
+2,
+3
+],
+"exp": "「五か条の御誓文」はまちがい。その説明は「五榜の掲示」のこと。<br>「内村鑑三」はまちがい。その説明は「幸徳秋水」のこと。"
+},
+{
+"q": "明治時代の政治について、正しいものを1つえらぼう",
+"opts": [
+"「秩父事件」は、賠償金のないポーツマス条約に怒った東京の人々が、交番などに火をつけたできごと。",
+"「大日本帝国憲法」は、満20歳になった男子に、軍隊に入る義務を負わせたきまり。",
+"「明治維新」は、江戸幕府がたおれてから明治の初めにかけておこなわれた、政治・社会の大きな変革。",
+"「五榜の掲示」は、それまで百姓や町人よりも下に置かれ差別されてきた人々を、平民と同じとした政府の布告。"
+],
+"ans": [
+2
+],
+"exp": "「五榜の掲示」はまちがい。その説明は「解放令」のこと。<br>「大日本帝国憲法」はまちがい。その説明は「徴兵令」のこと。<br>「秩父事件」はまちがい。その説明は「日比谷焼き打ち事件」のこと。"
+},
+{
+"q": "明治時代の政治について、誤っているものを1つえらぼう",
+"opts": [
+"「大日本帝国憲法」は、天皇が国民にあたえるという形（欽定憲法）で発布された憲法。",
+"「解放令」は、それまで百姓や町人よりも下に置かれ差別されてきた人々を、平民と同じとした政府の布告。",
+"「制限選挙」は、君主（天皇）がつくって国民にあたえるという形をとった、国の最高のきまり。",
+"「幸徳秋水」は、社会主義の立場から、日露戦争にはげしく反対した人物。"
+],
+"ans": [
+2
+],
+"exp": "「制限選挙」はまちがい。その説明は「欽定憲法」のこと。"
+},
+{
+"q": "明治時代の政治について、正しいものをすべてえらぼう",
+"opts": [
+"「五か条の御誓文」は、明治天皇が神々にちかうという形で示した、新しい政府の政治の方針。",
+"「富国強兵」は、武力を使ってでも朝鮮に国を開かせようという考え。",
+"「自由党」は、板垣退助らがつくった政党。",
+"「内村鑑三」は、キリスト教の信仰の立場から、日露戦争にはげしく反対した人物。"
+],
+"ans": [
+0,
+2,
+3
+],
+"exp": "「富国強兵」はまちがい。その説明は「征韓論」のこと。"
+},
+{
+"q": "明治時代の政治について、正しいものを2つえらぼう",
+"opts": [
+"「板垣退助」は、長州藩の低い身分の武士の出身。",
+"「藩閥政治」は、薩摩・長州・土佐・肥前の出身者、なかでも薩摩と長州の出身者が、政府の大事な役職をほぼひとりじめしておこなった政治。",
+"「五日市憲法」は、福沢諭吉が書いた本。「天は人の上に人をつくらず…」の書き出しで知られる。",
+"「沖縄県」は、明治政府は琉球王国を琉球藩とし、軍隊や警察を送って藩をなくし、沖縄県をおいた。"
+],
+"ans": [
+1,
+3
+],
+"exp": "「五日市憲法」はまちがい。その説明は「学問のすゝめ」のこと。<br>「板垣退助」はまちがい。その説明は「伊藤博文」のこと。"
 }
 ]
 },
@@ -690,12 +687,122 @@ const APP = {
 "ask": "あてはまる言葉は？",
 "qs": [
 {
+"q": "この説明にあてはまる言葉は？　鉄鋼や機械など、重く大きなものをつくる工業。日露戦争のころに発達した。",
+"opts": [
+"重工業",
+"軽工業",
+"工場制手工業",
+"問屋制家内工業"
+],
+"ans": 0,
+"exp": "重工業（じゅうこうぎょう）：鉄鋼や機械など、重く大きなものをつくる工業。日露戦争のころに発達した。<br>💡のちの第一次世界大戦中の大戦景気で重化学工業が大きくのび、日本は工業国になった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：日本の工業の移り変わり</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">工業のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">明治のはじめ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">まだ農業が中心。政府が官営工場で手本を示す</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富岡製糸場（生糸）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日清戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・綿糸などの軽工業の割合が目立ってくる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紡績・製糸の工場がふえる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日露戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鉄鋼や機械などの重工業が芽生える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日清戦争の賠償金で八幡製鉄所（1901年）。日露戦争のあと、生糸の生産・輸出が世界一に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">第一次世界大戦のころ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">工業の生産額が農業をこえる。ただし中心はまだ軽工業</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大戦景気・成金</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">1930年代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍需で重化学工業がのび、工業の中心になっていく</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">満州事変のあと、戦争への準備が進む</td></tr></table></div></div>"
+},
+{
+"q": "この説明にあてはまる言葉は？　日本で最初の銀行をつくり、製紙・紡績・鉄道など、たくさんの会社の設立にかかわって、近代日本の経済の土台を築いた人物。",
+"opts": [
+"渋沢栄一",
+"岩崎弥太郎",
+"五代友厚",
+"豊田佐吉"
+],
+"ans": 0,
+"exp": "渋沢栄一（しぶさわえいいち）：日本で最初の銀行をつくり、製紙・紡績・鉄道など、たくさんの会社の設立にかかわって、近代日本の経済の土台を築いた人物。"
+},
+{
+"q": "この説明にあてはまる言葉は？　賃金や働く時間などの条件をよくしてくらしを守るために、工場などで働く人々が力を合わせてつくった団体。日清戦争のあとにつくられ始めた。",
+"opts": [
+"労働組合",
+"自由党",
+"立憲改進党",
+"株仲間"
+],
+"ans": 0,
+"exp": "労働組合（ろうどうくみあい）：働く人々が、賃金や働く時間などの条件をよくしてくらしを守るために、力を合わせてつくった団体。日清戦争のあとにつくられ始めた。"
+},
+{
+"q": "この説明にあてはまる言葉は？　土地の場所・広さ・持ち主・地価・地租の額などを書いて、土地の持ち主にわたした証明書。",
+"opts": [
+"地券",
+"からかさ連判状",
+"戸籍",
+"勘合"
+],
+"ans": 0,
+"exp": "地券（ちけん）：土地の場所・広さ・持ち主・地価・地租の額などを書いて、土地の持ち主にわたした証明書。"
+},
+{
+"q": "この説明にあてはまる言葉は？　新しい産業を育てて、生産をふやそうとした政策。政府は鉱山や造船所を引きつぎ、富岡製糸場などの官営工場をつくったほか、鉄道・郵便・電信も整えた。",
+"opts": [
+"殖産興業",
+"征韓論",
+"武家と公家",
+"一所懸命"
+],
+"ans": 0,
+"exp": "殖産興業（しょくさんこうぎょう）：新しい産業を育てて、生産をふやそうとした政策。政府は鉱山や造船所を引きつぎ、富岡製糸場などの官営工場をつくったほか、鉄道・郵便・電信も整えた。"
+},
+{
+"q": "この説明にあてはまる言葉は？　栃木県から出た衆議院議員。足尾銅山の鉱毒の問題で政府の責任を問いつづけ、議員をやめたあとも財産をすべて使って、そのたたかいに一生をささげた。",
+"opts": [
+"田中正造",
+"伊藤博文",
+"大隈重信",
+"陸奥宗光"
+],
+"ans": 0,
+"exp": "田中正造（たなかしょうぞう）：栃木県から出た衆議院議員。足尾銅山の鉱毒の問題で政府の責任を問いつづけ、議員をやめたあとも財産をすべて使って、そのたたかいに一生をささげた。"
+},
+{
+"q": "この説明にあてはまる言葉は？　栃木県の銅山から渡良瀬川に有害な物質が流れ出し、洪水のあと田畑や魚に大きな被害が広がったできごと（日本の公害の始まり）。衆議院議員の田中正造が国会でとりあげ、明治天皇に直訴しようとした。",
+"opts": [
+"足尾鉱毒事件",
+"日比谷焼き打ち事件",
+"秩父事件",
+"ノルマントン号事件"
+],
+"ans": 0,
+"exp": "足尾鉱毒事件（あしおこうどくじけん）：栃木県の足尾銅山から渡良瀬川に有害な物質が流れ出し、1890年の洪水のあと、田畑や魚に大きな被害が広がったできごと。日本の公害の始まりといわれる。衆議院議員の田中正造が国会でとりあげ、明治天皇に直訴しようとした。"
+},
+{
+"q": "この説明にあてはまる言葉は？　生糸・綿糸・綿織物など、くらしに使う軽いものをつくる工業。日清戦争のころに大きくのび、生糸の生産量と輸出量が世界一になった。",
+"opts": [
+"軽工業",
+"重工業",
+"工場制手工業",
+"問屋制家内工業"
+],
+"ans": 0,
+"exp": "軽工業（けいこうぎょう）：生糸・綿糸・綿織物など、くらしに使う軽いものをつくる工業。日清戦争のころに大きくのび、1909年には生糸の生産量と輸出量が世界一になった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：日本の工業の移り変わり</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">工業のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">明治のはじめ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">まだ農業が中心。政府が官営工場で手本を示す</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富岡製糸場（生糸）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日清戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・綿糸などの軽工業の割合が目立ってくる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紡績・製糸の工場がふえる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日露戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鉄鋼や機械などの重工業が芽生える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日清戦争の賠償金で八幡製鉄所（1901年）。日露戦争のあと、生糸の生産・輸出が世界一に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">第一次世界大戦のころ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">工業の生産額が農業をこえる。ただし中心はまだ軽工業</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大戦景気・成金</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">1930年代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍需で重化学工業がのび、工業の中心になっていく</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">満州事変のあと、戦争への準備が進む</td></tr></table></div></div>"
+},
+{
+"q": "この説明にあてはまる言葉は？　税のしくみの改革。地券を発行した。国の収入は安定したが、農民の負担は軽くならず、各地の反対一揆を受けて2.5%に下げた。",
+"opts": [
+"地租改正",
+"上米の制",
+"荘園",
+"不輸の権"
+],
+"ans": 0,
+"exp": "地租改正（ちそかいせい）：1873年に始まった、税のしくみの改革。土地の持ち主に、地価（土地の値段）の3%を地租として、お金で納めさせた。地券を発行した。国の収入は安定したが、農民の負担は軽くならず、各地の反対一揆を受けて1877年に2.5%に下げた。"
+},
+{
+"q": "この説明にあてはまる言葉は？　日清戦争で得た賠償金の一部を使って福岡県に建てられ、鉄をつくり始めた官営の製鉄所。中国から運んだ鉄鉱石と、近くの筑豊炭田の石炭を使った。",
+"opts": [
+"八幡製鉄所",
+"官営工場",
+"台場",
+"藩校"
+],
+"ans": 0,
+"exp": "八幡製鉄所（やはたせいてつじょ）：日清戦争で得た賠償金の一部を使って福岡県に建てられ、1901年に鉄をつくり始めた官営の製鉄所。中国から運んだ鉄鉱石と、近くの筑豊炭田の石炭を使った。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：日本の工業の移り変わり</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">工業のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">明治のはじめ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">まだ農業が中心。政府が官営工場で手本を示す</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富岡製糸場（生糸）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日清戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・綿糸などの軽工業の割合が目立ってくる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紡績・製糸の工場がふえる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日露戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鉄鋼や機械などの重工業が芽生える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日清戦争の賠償金で八幡製鉄所（1901年）。日露戦争のあと、生糸の生産・輸出が世界一に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">第一次世界大戦のころ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">工業の生産額が農業をこえる。ただし中心はまだ軽工業</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大戦景気・成金</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">1930年代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍需で重化学工業がのび、工業の中心になっていく</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">満州事変のあと、戦争への準備が進む</td></tr></table></div></div>"
+},
+{
 "q": "この説明にあてはまる言葉は？　地主から土地を借りて田畑を耕した農民。",
 "opts": [
 "小作人",
 "工女",
 "お雇い外国人",
-"成金"
+"問屋"
 ],
 "ans": 0,
 "exp": "小作人（こさくにん）：地主から土地を借りて田畑を耕した農民。地主に納める小作料は、とれた作物の半分ほどにもなった。"
@@ -705,22 +812,11 @@ const APP = {
 "opts": [
 "労働争議",
 "自由民権運動",
-"三・一独立運動",
+"尊王攘夷運動",
 "ええじゃないか"
 ],
 "ans": 0,
 "exp": "労働争議（ろうどうそうぎ）：働く人々と、やとう側（経営者）との間の争い。ストライキなどの方法で要求を通そうとした。"
-},
-{
-"q": "この説明にあてはまる言葉は？　日本で最初の銀行をつくり、製紙・紡績・鉄道など、たくさんの会社の設立にかかわって、近代日本の経済の土台を築いた人物。",
-"opts": [
-"渋沢栄一",
-"五代友厚",
-"豊田佐吉",
-"岩崎弥太郎"
-],
-"ans": 0,
-"exp": "渋沢栄一（しぶさわえいいち）：日本で最初の銀行をつくり、製紙・紡績・鉄道など、たくさんの会社の設立にかかわって、近代日本の経済の土台を築いた人物。"
 },
 {
 "q": "この説明にあてはまる言葉は？　製糸工場などで働いた女性の労働者。貧しい農家の娘が多く、低い賃金で1日15時間近くも働かされた。",
@@ -728,43 +824,31 @@ const APP = {
 "工女",
 "小作人",
 "お雇い外国人",
-"成金"
+"戦国大名"
 ],
 "ans": 0,
 "exp": "工女（こうじょ）：製糸工場などで働いた女性の労働者。貧しい農家の娘が多く、低い賃金で1日15時間近くも働かされた。"
 },
 {
-"q": "この説明にあてはまる言葉は？　賃金や働く時間などの条件をよくしてくらしを守るために、工場などで働く人々が力を合わせてつくった団体。日清戦争のあとにつくられ始めた。",
+"q": "この説明にあてはまる言葉は？　前島密の働きで始まった、手紙を全国どこへでも同じ料金で送れるしくみ。",
 "opts": [
-"労働組合",
-"自由党",
-"立憲改進党",
-"国際連盟"
+"郵便制度",
+"太陽暦",
+"学制"
 ],
 "ans": 0,
-"exp": "労働組合（ろうどうくみあい）：働く人々が、賃金や働く時間などの条件をよくしてくらしを守るために、力を合わせてつくった団体。日清戦争のあとにつくられ始めた。"
+"exp": "郵便制度（ゆうびんせいど）：前島密の働きで1871年に始まった、手紙を全国どこへでも同じ料金で送れるしくみ。"
 },
 {
-"q": "この説明にあてはまる言葉は？　栃木県の銅山から渡良瀬川に有害な物質が流れ出し、洪水のあと田畑や魚に大きな被害が広がったできごと（日本の公害の始まり）。衆議院議員の田中正造が国会でとりあげ、明治天皇に直訴しようとした。",
+"q": "この説明にあてはまる言葉は？　殖産興業をすすめるため、政府が自分で建てて動かした工場。生糸をつくる製糸、綿糸をつくる紡績などの工場があった。",
 "opts": [
-"足尾鉱毒事件",
-"ノルマントン号事件",
-"秩父事件",
-"日比谷焼き打ち事件"
+"官営工場",
+"八幡製鉄所",
+"台場",
+"藩校"
 ],
 "ans": 0,
-"exp": "足尾鉱毒事件（あしおこうどくじけん）：栃木県の足尾銅山から渡良瀬川に有害な物質が流れ出し、1890年の洪水のあと、田畑や魚に大きな被害が広がったできごと。日本の公害の始まりといわれる。衆議院議員の田中正造が国会でとりあげ、明治天皇に直訴しようとした。"
-},
-{
-"q": "この説明にあてはまる言葉は？　栃木県から出た衆議院議員。足尾銅山の鉱毒の問題で政府の責任を問いつづけ、議員をやめたあとも財産をすべて使って、そのたたかいに一生をささげた。",
-"opts": [
-"田中正造",
-"小村寿太郎",
-"大隈重信",
-"岩倉具視"
-],
-"ans": 0,
-"exp": "田中正造（たなかしょうぞう）：栃木県から出た衆議院議員。足尾銅山の鉱毒の問題で政府の責任を問いつづけ、議員をやめたあとも財産をすべて使って、そのたたかいに一生をささげた。"
+"exp": "官営工場（かんえいこうじょう）：殖産興業をすすめるため、政府が自分で建てて動かした工場。生糸をつくる製糸、綿糸をつくる紡績などの工場があった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：日本の工業の移り変わり</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">工業のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">明治のはじめ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">まだ農業が中心。政府が官営工場で手本を示す</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富岡製糸場（生糸）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日清戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・綿糸などの軽工業の割合が目立ってくる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紡績・製糸の工場がふえる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日露戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鉄鋼や機械などの重工業が芽生える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日清戦争の賠償金で八幡製鉄所（1901年）。日露戦争のあと、生糸の生産・輸出が世界一に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">第一次世界大戦のころ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">工業の生産額が農業をこえる。ただし中心はまだ軽工業</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大戦景気・成金</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">1930年代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍需で重化学工業がのび、工業の中心になっていく</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">満州事変のあと、戦争への準備が進む</td></tr></table></div></div>"
 }
 ]
 },
@@ -774,6 +858,85 @@ const APP = {
 "intro": "明治の社会・経済の言葉を漢字で書けるかな？ひらがなで読みが合っていたら教えてくれるよ。",
 "q": "説明を読んで、＿＿に入る言葉を書こう",
 "qs": [
+{
+"cloze": "鉄鋼や機械など、重く大きなものをつくる工業。日露戦争のころに発達した。<br>👉 答え：＿＿",
+"ans": [
+"重工業"
+],
+"kana": [
+"じゅうこうぎょう"
+],
+"choices": [
+"重工業",
+"軽工業",
+"工場制手工業",
+"問屋制家内工業"
+],
+"exp": "重工業（じゅうこうぎょう）<br>💡のちの第一次世界大戦中の大戦景気で重化学工業が大きくのび、日本は工業国になった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：日本の工業の移り変わり</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">工業のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">明治のはじめ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">まだ農業が中心。政府が官営工場で手本を示す</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富岡製糸場（生糸）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日清戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・綿糸などの軽工業の割合が目立ってくる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紡績・製糸の工場がふえる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日露戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鉄鋼や機械などの重工業が芽生える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日清戦争の賠償金で八幡製鉄所（1901年）。日露戦争のあと、生糸の生産・輸出が世界一に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">第一次世界大戦のころ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">工業の生産額が農業をこえる。ただし中心はまだ軽工業</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大戦景気・成金</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">1930年代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍需で重化学工業がのび、工業の中心になっていく</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">満州事変のあと、戦争への準備が進む</td></tr></table></div></div>"
+},
+{
+"cloze": "税のしくみの改革。地券を発行した。国の収入は安定したが、農民の負担は軽くならず、各地の反対一揆を受けて2.5%に下げた。<br>👉 答え：＿＿",
+"ans": [
+"地租改正"
+],
+"kana": [
+"ちそかいせい"
+],
+"choices": [
+"地租改正",
+"上米の制",
+"荘園",
+"不輸の権"
+],
+"exp": "地租改正（ちそかいせい）"
+},
+{
+"cloze": "前島密の働きで始まった、手紙を全国どこへでも同じ料金で送れるしくみ。<br>👉 答え：＿＿",
+"ans": [
+"郵便制度"
+],
+"kana": [
+"ゆうびんせいど"
+],
+"choices": [
+"郵便制度",
+"太陽暦",
+"学制"
+],
+"exp": "郵便制度（ゆうびんせいど）"
+},
+{
+"cloze": "土地の場所・広さ・持ち主・地価・地租の額などを書いて、土地の持ち主にわたした証明書。<br>👉 答え：＿＿",
+"ans": [
+"地券"
+],
+"kana": [
+"ちけん"
+],
+"choices": [
+"地券",
+"からかさ連判状",
+"戸籍",
+"勘合"
+],
+"exp": "地券（ちけん）"
+},
+{
+"cloze": "栃木県から出た衆議院議員。足尾銅山の鉱毒の問題で政府の責任を問いつづけ、議員をやめたあとも財産をすべて使って、そのたたかいに一生をささげた。<br>👉 答え：＿＿",
+"ans": [
+"田中正造"
+],
+"kana": [
+"たなかしょうぞう"
+],
+"choices": [
+"田中正造",
+"伊藤博文",
+"大隈重信",
+"陸奥宗光"
+],
+"exp": "田中正造（たなかしょうぞう）"
+},
 {
 "cloze": "工場などで働く人々と経営者との間の争い。ストライキなどの方法で要求を通そうとした。<br>👉 答え：＿＿",
 "ans": [
@@ -785,26 +948,42 @@ const APP = {
 "choices": [
 "労働争議",
 "自由民権運動",
-"三・一独立運動",
+"尊王攘夷運動",
 "ええじゃないか"
 ],
 "exp": "労働争議（ろうどうそうぎ）"
 },
 {
-"cloze": "製糸工場などで働いた女性の労働者。貧しい農家の娘が多く、低い賃金で1日15時間近くも働かされた。<br>👉 答え：＿＿",
+"cloze": "殖産興業をすすめるため、政府が自分で建てて動かした工場。生糸をつくる製糸、綿糸をつくる紡績などの工場があった。<br>👉 答え：＿＿",
 "ans": [
-"工女"
+"官営工場"
 ],
 "kana": [
-"こうじょ"
+"かんえいこうじょう"
 ],
 "choices": [
-"工女",
-"小作人",
-"お雇い外国人",
-"成金"
+"官営工場",
+"八幡製鉄所",
+"台場",
+"藩校"
 ],
-"exp": "工女（こうじょ）"
+"exp": "官営工場（かんえいこうじょう）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：日本の工業の移り変わり</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">工業のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">明治のはじめ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">まだ農業が中心。政府が官営工場で手本を示す</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富岡製糸場（生糸）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日清戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・綿糸などの軽工業の割合が目立ってくる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紡績・製糸の工場がふえる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日露戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鉄鋼や機械などの重工業が芽生える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日清戦争の賠償金で八幡製鉄所（1901年）。日露戦争のあと、生糸の生産・輸出が世界一に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">第一次世界大戦のころ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">工業の生産額が農業をこえる。ただし中心はまだ軽工業</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大戦景気・成金</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">1930年代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍需で重化学工業がのび、工業の中心になっていく</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">満州事変のあと、戦争への準備が進む</td></tr></table></div></div>"
+},
+{
+"cloze": "生糸・綿糸・綿織物など、くらしに使う軽いものをつくる工業。日清戦争のころに大きくのび、生糸の生産量と輸出量が世界一になった。<br>👉 答え：＿＿",
+"ans": [
+"軽工業"
+],
+"kana": [
+"けいこうぎょう"
+],
+"choices": [
+"軽工業",
+"重工業",
+"工場制手工業",
+"問屋制家内工業"
+],
+"exp": "軽工業（けいこうぎょう）<div style=\"margin-top:8px\"><b>📋 くらべてみよう：日本の工業の移り変わり</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">工業のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">明治のはじめ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">まだ農業が中心。政府が官営工場で手本を示す</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富岡製糸場（生糸）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日清戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・綿糸などの軽工業の割合が目立ってくる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紡績・製糸の工場がふえる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日露戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鉄鋼や機械などの重工業が芽生える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日清戦争の賠償金で八幡製鉄所（1901年）。日露戦争のあと、生糸の生産・輸出が世界一に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">第一次世界大戦のころ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">工業の生産額が農業をこえる。ただし中心はまだ軽工業</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大戦景気・成金</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">1930年代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍需で重化学工業がのび、工業の中心になっていく</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">満州事変のあと、戦争への準備が進む</td></tr></table></div></div>"
 },
 {
 "cloze": "地主から土地を借りて田畑を耕した農民。<br>👉 答え：＿＿",
@@ -818,75 +997,25 @@ const APP = {
 "小作人",
 "工女",
 "お雇い外国人",
-"成金"
+"問屋"
 ],
 "exp": "小作人（こさくにん）"
 },
 {
-"cloze": "栃木県の銅山から渡良瀬川に有害な物質が流れ出し、洪水のあと田畑や魚に大きな被害が広がったできごと（日本の公害の始まり）。衆議院議員の田中正造が国会でとりあげ、明治天皇に直訴しようとした。<br>👉 答え：＿＿事件",
+"cloze": "新しい産業を育てて、生産をふやそうとした政策。政府は鉱山や造船所を引きつぎ、富岡製糸場などの官営工場をつくったほか、鉄道・郵便・電信も整えた。<br>👉 答え：＿＿",
 "ans": [
-"足尾鉱毒事件",
-"足尾鉱毒"
+"殖産興業"
 ],
 "kana": [
-"あしおこうどくじけん",
-"あしおこうどく"
+"しょくさんこうぎょう"
 ],
 "choices": [
-"足尾鉱毒事件",
-"ノルマントン号事件",
-"秩父事件",
-"日比谷焼き打ち事件"
+"殖産興業",
+"征韓論",
+"武家と公家",
+"一所懸命"
 ],
-"exp": "足尾鉱毒事件（あしおこうどくじけん）"
-},
-{
-"cloze": "賃金や働く時間などの条件をよくしてくらしを守るために、工場などで働く人々が力を合わせてつくった団体。日清戦争のあとにつくられ始めた。<br>👉 答え：＿＿",
-"ans": [
-"労働組合"
-],
-"kana": [
-"ろうどうくみあい"
-],
-"choices": [
-"労働組合",
-"自由党",
-"立憲改進党",
-"国際連盟"
-],
-"exp": "労働組合（ろうどうくみあい）"
-},
-{
-"cloze": "栃木県から出た衆議院議員。足尾銅山の鉱毒の問題で政府の責任を問いつづけ、議員をやめたあとも財産をすべて使って、そのたたかいに一生をささげた。<br>👉 答え：＿＿",
-"ans": [
-"田中正造"
-],
-"kana": [
-"たなかしょうぞう"
-],
-"choices": [
-"田中正造",
-"小村寿太郎",
-"大隈重信",
-"岩倉具視"
-],
-"exp": "田中正造（たなかしょうぞう）"
-},
-{
-"cloze": "日本で最初の銀行をつくり、製紙・紡績・鉄道など、たくさんの会社の設立にかかわって、近代日本の経済の土台を築いた人物。<br>👉 答え：＿＿",
-"ans": [
-"渋沢栄一"
-],
-"kana": [
-"しぶさわえいいち"
-],
-"choices": [
-"渋沢栄一",
-"五代友厚",
-"豊田佐吉",
-"岩崎弥太郎"
-],
-"exp": "渋沢栄一（しぶさわえいいち）"
+"exp": "殖産興業（しょくさんこうぎょう）"
 }
 ]
 },
@@ -898,111 +1027,109 @@ const APP = {
 {
 "q": "明治時代の社会・経済について、正しいものを1つえらぼう",
 "opts": [
-"「足尾鉱毒事件」は、賠償金のないポーツマス条約に怒った東京の人々が、交番などに火をつけたできごと。",
-"「郵便制度」は、西洋と同じ暦で、取り入れられた。",
-"「渋沢栄一」は、日本で最初の銀行をつくり、製紙・紡績・鉄道など、たくさんの会社の設立にかかわって、近代日本の経済の土台を築いた人物。",
-"「八幡製鉄所」は、殖産興業をすすめるため、政府が自分で建てて動かした工場。"
+"「官営工場」は、殖産興業をすすめるため、政府が自分で建てて動かした工場。",
+"「小作人」は、製糸工場などで働いた女性の労働者。",
+"「軽工業」は、鉄鋼や機械など、重く大きなものをつくる工業。",
+"「労働争議」は、国会を開くことや憲法をつくることなどを政府に求めた、国民の運動。"
 ],
 "ans": [
-2
+0
 ],
-"exp": "「足尾鉱毒事件」はまちがい。その説明は「日比谷焼き打ち事件」のこと。<br>「郵便制度」はまちがい。その説明は「太陽暦」のこと。<br>「八幡製鉄所」はまちがい。その説明は「官営工場」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：日本の工業の移り変わり</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">工業のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">明治のはじめ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">まだ農業が中心。政府が官営工場で手本を示す</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富岡製糸場（生糸）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日清戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・綿糸などの軽工業の割合が目立ってくる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紡績・製糸の工場がふえる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日露戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鉄鋼や機械などの重工業が芽生える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日清戦争の賠償金で八幡製鉄所（1901年）。日露戦争のあと、生糸の生産・輸出が世界一に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">第一次世界大戦のころ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">工業の生産額が農業をこえる。ただし中心はまだ軽工業</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大戦景気・成金</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">1930年代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍需で重化学工業がのび、工業の中心になっていく</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">満州事変のあと、戦争への準備が進む</td></tr></table></div></div>"
+"exp": "「労働争議」はまちがい。その説明は「自由民権運動」のこと。<br>「軽工業」はまちがい。その説明は「重工業」のこと。<br>「小作人」はまちがい。その説明は「工女」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：日本の工業の移り変わり</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">工業のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">明治のはじめ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">まだ農業が中心。政府が官営工場で手本を示す</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富岡製糸場（生糸）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日清戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・綿糸などの軽工業の割合が目立ってくる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紡績・製糸の工場がふえる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日露戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鉄鋼や機械などの重工業が芽生える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日清戦争の賠償金で八幡製鉄所（1901年）。日露戦争のあと、生糸の生産・輸出が世界一に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">第一次世界大戦のころ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">工業の生産額が農業をこえる。ただし中心はまだ軽工業</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大戦景気・成金</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">1930年代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍需で重化学工業がのび、工業の中心になっていく</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">満州事変のあと、戦争への準備が進む</td></tr></table></div></div>"
 },
 {
 "q": "明治時代の社会・経済について、誤っているものを1つえらぼう",
 "opts": [
-"「官営工場」は、殖産興業をすすめるため、政府が自分で建てて動かした工場。",
-"「郵便制度」は、前島密の働きで始まった、手紙を全国どこへでも同じ料金で送れるしくみ。",
-"「重工業」は、鉄鋼や機械など、重く大きなものをつくる工業。",
-"「足尾鉱毒事件」は、賠償金のないポーツマス条約に怒った東京の人々が、交番などに火をつけたできごと。"
+"「渋沢栄一」は、日本で最初の銀行をつくり、製紙・紡績・鉄道など、たくさんの会社の設立にかかわって、近代日本の経済の土台を築いた人物。",
+"「殖産興業」は、新しい産業を育てて、生産をふやそうとした政策。",
+"「八幡製鉄所」は、ペリー来航のあと、江戸を守るため、幕府が品川沖に人工の島をつくって大砲を置いた砲台。",
+"「工女」は、製糸工場などで働いた女性の労働者。"
 ],
 "ans": [
-3
+2
 ],
-"exp": "「足尾鉱毒事件」はまちがい。その説明は「日比谷焼き打ち事件」のこと。"
+"exp": "「八幡製鉄所」はまちがい。その説明は「台場」のこと。"
 },
 {
 "q": "明治時代の社会・経済について、正しいものを2つえらぼう",
 "opts": [
-"「地租改正」は、税のしくみの改革。土地の持ち主に、地価（土地の値段）の3%を地租として、お金で納めさせた。",
-"「郵便制度」は、学校の制度を定めたきまり。",
-"「殖産興業」は、武力を使ってでも朝鮮に国を開かせようという考え。",
-"「八幡製鉄所」は、日清戦争で得た賠償金の一部を使って福岡県に建てられ、鉄をつくり始めた官営の製鉄所。"
-],
-"ans": [
-0,
-3
-],
-"exp": "「郵便制度」はまちがい。その説明は「学制」のこと。<br>「殖産興業」はまちがい。その説明は「征韓論」のこと。"
-},
-{
-"q": "明治時代の社会・経済について、正しいものをすべてえらぼう",
-"opts": [
-"「足尾鉱毒事件」は、賠償金のないポーツマス条約に怒った東京の人々が、交番などに火をつけたできごと。",
-"「渋沢栄一」は、日本で最初の銀行をつくり、製紙・紡績・鉄道など、たくさんの会社の設立にかかわって、近代日本の経済の土台を築いた人物。",
-"「殖産興業」は、新しい産業を育てて、生産をふやそうとした政策。",
-"「労働組合」は、大隈重信を党首として、つくられた政党。"
+"「軽工業」は、鉄鋼や機械など、重く大きなものをつくる工業。",
+"「官営工場」は、殖産興業をすすめるため、政府が自分で建てて動かした工場。",
+"「郵便制度」は、前島密の働きで始まった、手紙を全国どこへでも同じ料金で送れるしくみ。",
+"「労働争議」は、国会を開くことや憲法をつくることなどを政府に求めた、国民の運動。"
 ],
 "ans": [
 1,
 2
 ],
-"exp": "「労働組合」はまちがい。その説明は「立憲改進党」のこと。<br>「足尾鉱毒事件」はまちがい。その説明は「日比谷焼き打ち事件」のこと。"
+"exp": "「労働争議」はまちがい。その説明は「自由民権運動」のこと。<br>「軽工業」はまちがい。その説明は「重工業」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：日本の工業の移り変わり</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">工業のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">明治のはじめ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">まだ農業が中心。政府が官営工場で手本を示す</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富岡製糸場（生糸）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日清戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・綿糸などの軽工業の割合が目立ってくる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紡績・製糸の工場がふえる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日露戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鉄鋼や機械などの重工業が芽生える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日清戦争の賠償金で八幡製鉄所（1901年）。日露戦争のあと、生糸の生産・輸出が世界一に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">第一次世界大戦のころ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">工業の生産額が農業をこえる。ただし中心はまだ軽工業</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大戦景気・成金</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">1930年代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍需で重化学工業がのび、工業の中心になっていく</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">満州事変のあと、戦争への準備が進む</td></tr></table></div></div>"
+},
+{
+"q": "明治時代の社会・経済について、正しいものをすべてえらぼう",
+"opts": [
+"「官営工場」は、日清戦争で得た賠償金の一部を使って福岡県に建てられ、鉄をつくり始めた官営の製鉄所。",
+"「労働組合」は、働く人々が、賃金や働く時間などの条件をよくしてくらしを守るために、力を合わせてつくった団体。",
+"「小作人」は、地主から土地を借りて田畑を耕した農民。",
+"「労働争議」は、国会を開くことや憲法をつくることなどを政府に求めた、国民の運動。"
+],
+"ans": [
+1,
+2
+],
+"exp": "「官営工場」はまちがい。その説明は「八幡製鉄所」のこと。<br>「労働争議」はまちがい。その説明は「自由民権運動」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：日本の工業の移り変わり</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">工業のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">明治のはじめ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">まだ農業が中心。政府が官営工場で手本を示す</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富岡製糸場（生糸）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日清戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・綿糸などの軽工業の割合が目立ってくる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紡績・製糸の工場がふえる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日露戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鉄鋼や機械などの重工業が芽生える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日清戦争の賠償金で八幡製鉄所（1901年）。日露戦争のあと、生糸の生産・輸出が世界一に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">第一次世界大戦のころ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">工業の生産額が農業をこえる。ただし中心はまだ軽工業</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大戦景気・成金</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">1930年代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍需で重化学工業がのび、工業の中心になっていく</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">満州事変のあと、戦争への準備が進む</td></tr></table></div></div>"
 },
 {
 "q": "明治時代の社会・経済について、正しいものを1つえらぼう",
 "opts": [
-"「地券」は、土地の場所・広さ・持ち主・地価・地租の額などを書いて、土地の持ち主にわたした証明書。",
-"「工女」は、地主から土地を借りて田畑を耕した農民。",
-"「郵便制度」は、西洋と同じ暦で、取り入れられた。",
-"「官営工場」は、日清戦争で得た賠償金の一部を使って福岡県に建てられ、鉄をつくり始めた官営の製鉄所。"
+"「八幡製鉄所」は、日清戦争で得た賠償金の一部を使って福岡県に建てられ、鉄をつくり始めた官営の製鉄所。",
+"「田中正造」は、日清戦争が始まる直前に、外務大臣としてイギリスと話し合い、領事裁判権（治外法権）をなくすことに成功した人物。",
+"「小作人」は、製糸工場などで働いた女性の労働者。",
+"「足尾鉱毒事件」は、賠償金のないポーツマス条約に怒った東京の人々が、交番などに火をつけたできごと。"
 ],
 "ans": [
 0
 ],
-"exp": "「工女」はまちがい。その説明は「小作人」のこと。<br>「官営工場」はまちがい。その説明は「八幡製鉄所」のこと。<br>「郵便制度」はまちがい。その説明は「太陽暦」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：日本の工業の移り変わり</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">工業のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">明治のはじめ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">まだ農業が中心。政府が官営工場で手本を示す</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富岡製糸場（生糸）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日清戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・綿糸などの軽工業の割合が目立ってくる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紡績・製糸の工場がふえる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日露戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鉄鋼や機械などの重工業が芽生える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日清戦争の賠償金で八幡製鉄所（1901年）。日露戦争のあと、生糸の生産・輸出が世界一に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">第一次世界大戦のころ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">工業の生産額が農業をこえる。ただし中心はまだ軽工業</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大戦景気・成金</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">1930年代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍需で重化学工業がのび、工業の中心になっていく</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">満州事変のあと、戦争への準備が進む</td></tr></table></div></div>"
+"exp": "「足尾鉱毒事件」はまちがい。その説明は「日比谷焼き打ち事件」のこと。<br>「田中正造」はまちがい。その説明は「陸奥宗光」のこと。<br>「小作人」はまちがい。その説明は「工女」のこと。"
 },
 {
 "q": "明治時代の社会・経済について、誤っているものを1つえらぼう",
 "opts": [
-"「工女」は、地主から土地を借りて田畑を耕した農民。",
-"「地租改正」は、税のしくみの改革。土地の持ち主に、地価（土地の値段）の3%を地租として、お金で納めさせた。",
 "「田中正造」は、栃木県から出た衆議院議員。",
-"「労働組合」は、働く人々が、賃金や働く時間などの条件をよくしてくらしを守るために、力を合わせてつくった団体。"
+"「労働組合」は、板垣退助らがつくった政党。",
+"「労働争議」は、働く人々と、やとう側（経営者）との間の争い。",
+"「重工業」は、鉄鋼や機械など、重く大きなものをつくる工業。"
 ],
 "ans": [
-0
+1
 ],
-"exp": "「工女」はまちがい。その説明は「小作人」のこと。"
+"exp": "「労働組合」はまちがい。その説明は「自由党」のこと。"
 },
 {
 "q": "明治時代の社会・経済について、正しいものをすべてえらぼう",
 "opts": [
-"「殖産興業」は、新しい産業を育てて、生産をふやそうとした政策。",
-"「足尾鉱毒事件」は、栃木県の足尾銅山から渡良瀬川に有害な物質が流れ出し、洪水のあと、田畑や魚に大きな被害が広がったできごと。",
-"「労働組合」は、働く人々が、賃金や働く時間などの条件をよくしてくらしを守るために、力を合わせてつくった団体。",
-"「工女」は、地主から土地を借りて田畑を耕した農民。"
+"「足尾鉱毒事件」は、賠償金のないポーツマス条約に怒った東京の人々が、交番などに火をつけたできごと。",
+"「渋沢栄一」は、日本で最初の銀行をつくり、製紙・紡績・鉄道など、たくさんの会社の設立にかかわって、近代日本の経済の土台を築いた人物。",
+"「労働組合」は、大隈重信を党首として、つくられた政党。",
+"「官営工場」は、日清戦争で得た賠償金の一部を使って福岡県に建てられ、鉄をつくり始めた官営の製鉄所。"
 ],
 "ans": [
-0,
-1,
-2
+1
 ],
-"exp": "「工女」はまちがい。その説明は「小作人」のこと。"
+"exp": "「足尾鉱毒事件」はまちがい。その説明は「日比谷焼き打ち事件」のこと。<br>「労働組合」はまちがい。その説明は「立憲改進党」のこと。<br>「官営工場」はまちがい。その説明は「八幡製鉄所」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：日本の工業の移り変わり</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">工業のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">明治のはじめ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">まだ農業が中心。政府が官営工場で手本を示す</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富岡製糸場（生糸）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日清戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・綿糸などの軽工業の割合が目立ってくる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紡績・製糸の工場がふえる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日露戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鉄鋼や機械などの重工業が芽生える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日清戦争の賠償金で八幡製鉄所（1901年）。日露戦争のあと、生糸の生産・輸出が世界一に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">第一次世界大戦のころ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">工業の生産額が農業をこえる。ただし中心はまだ軽工業</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大戦景気・成金</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">1930年代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍需で重化学工業がのび、工業の中心になっていく</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">満州事変のあと、戦争への準備が進む</td></tr></table></div></div>"
 },
 {
 "q": "明治時代の社会・経済について、正しいものを2つえらぼう",
 "opts": [
-"「田中正造」は、栃木県から出た衆議院議員。",
-"「地租改正」は、税のしくみの改革。土地の持ち主に、地価（土地の値段）の3%を地租として、お金で納めさせた。",
-"「労働争議」は、国会を開くことや憲法をつくることなどを政府に求めた、国民の運動。",
-"「軽工業」は、鉄鋼や機械など、重く大きなものをつくる工業。"
+"「田中正造」は、公家の出身で、明治政府を動かした中心人物の一人。",
+"「軽工業」は、生糸・綿糸・綿織物など、くらしに使う軽いものをつくる工業。",
+"「八幡製鉄所」は、殖産興業をすすめるため、政府が自分で建てて動かした工場。",
+"「労働組合」は、働く人々が、賃金や働く時間などの条件をよくしてくらしを守るために、力を合わせてつくった団体。"
 ],
 "ans": [
-0,
-1
+1,
+3
 ],
-"exp": "「労働争議」はまちがい。その説明は「自由民権運動」のこと。<br>「軽工業」はまちがい。その説明は「重工業」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：日本の工業の移り変わり</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">工業のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">明治のはじめ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">まだ農業が中心。政府が官営工場で手本を示す</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富岡製糸場（生糸）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日清戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・綿糸などの軽工業の割合が目立ってくる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紡績・製糸の工場がふえる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日露戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鉄鋼や機械などの重工業が芽生える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日清戦争の賠償金で八幡製鉄所（1901年）。日露戦争のあと、生糸の生産・輸出が世界一に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">第一次世界大戦のころ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">工業の生産額が農業をこえる。ただし中心はまだ軽工業</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大戦景気・成金</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">1930年代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍需で重化学工業がのび、工業の中心になっていく</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">満州事変のあと、戦争への準備が進む</td></tr></table></div></div>"
+"exp": "「八幡製鉄所」はまちがい。その説明は「官営工場」のこと。<br>「田中正造」はまちがい。その説明は「岩倉具視」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：日本の工業の移り変わり</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">工業のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">明治のはじめ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">まだ農業が中心。政府が官営工場で手本を示す</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富岡製糸場（生糸）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日清戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・綿糸などの軽工業の割合が目立ってくる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紡績・製糸の工場がふえる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日露戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鉄鋼や機械などの重工業が芽生える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日清戦争の賠償金で八幡製鉄所（1901年）。日露戦争のあと、生糸の生産・輸出が世界一に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">第一次世界大戦のころ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">工業の生産額が農業をこえる。ただし中心はまだ軽工業</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大戦景気・成金</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">1930年代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍需で重化学工業がのび、工業の中心になっていく</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">満州事変のあと、戦争への準備が進む</td></tr></table></div></div>"
 }
 ]
 },
@@ -1012,6 +1139,60 @@ const APP = {
 "intro": "明治の文化の言葉。説明を読んで、あてはまる言葉をえらぼう。",
 "ask": "あてはまる言葉は？",
 "qs": [
+{
+"q": "この説明にあてはまる言葉は？　黄熱病の研究に取り組んだ医学者。",
+"opts": [
+"野口英世",
+"北里柴三郎",
+"志賀潔",
+"高峰譲吉"
+],
+"ans": 0,
+"exp": "野口英世（のぐちひでよ）：黄熱病の研究に取り組んだ医学者。"
+},
+{
+"q": "この説明にあてはまる言葉は？　西洋と同じ暦で、取り入れられた。1週間を7日とし、日曜日を休みとした。",
+"opts": [
+"太陽暦",
+"学制",
+"郵便制度"
+],
+"ans": 0,
+"exp": "太陽暦（たいようれき）：西洋と同じ暦で、1872年に取り入れられた。1週間を7日とし、日曜日を休みとした。"
+},
+{
+"q": "この説明にあてはまる言葉は？　蘭学や英学を学び、欧米を見てまわった思想家。『学問のすゝめ』で人はみな平等であり学ぶことが大切だと説き、慶應義塾をつくった。",
+"opts": [
+"福沢諭吉",
+"津田梅子",
+"幸徳秋水",
+"内村鑑三"
+],
+"ans": 0,
+"exp": "福沢諭吉（ふくざわゆきち）：蘭学や英学を学び、欧米を見てまわった思想家。『学問のすゝめ』で人はみな平等であり学ぶことが大切だと説き、慶應義塾をつくった。"
+},
+{
+"q": "この説明にあてはまる言葉は？　天皇のことばとして出された、学校で子どもたちに教える心がまえ。天皇に忠義をつくし国を愛すること（忠君愛国）を説いた。",
+"opts": [
+"教育勅語",
+"学問のすゝめ",
+"民選議院設立建白書",
+"五日市憲法"
+],
+"ans": 0,
+"exp": "教育勅語（きょういくちょくご）：教育のよりどころを示した天皇のことば（1890年）。天皇に忠義をつくし国を愛すること（忠君愛国）を説いた。"
+},
+{
+"q": "この説明にあてはまる言葉は？　『坊っちゃん』『吾輩は猫である』などの小説を書いた作家。",
+"opts": [
+"夏目漱石",
+"樋口一葉",
+"与謝野晶子",
+"石川啄木"
+],
+"ans": 0,
+"exp": "夏目漱石（なつめそうせき）：『坊っちゃん』『吾輩は猫である』などの小説を書いた作家。"
+},
 {
 "q": "この説明にあてはまる言葉は？　福沢諭吉が書いた本。「天は人の上に人をつくらず…」の書き出しで知られる。",
 "opts": [
@@ -1024,12 +1205,23 @@ const APP = {
 "exp": "学問のすゝめ（がくもんのすすめ）：福沢諭吉が書いた本。「天は人の上に人をつくらず…」の書き出しで知られる。"
 },
 {
+"q": "この説明にあてはまる言葉は？　赤痢をおこす菌を発見した医学者。",
+"opts": [
+"志賀潔",
+"北里柴三郎",
+"野口英世",
+"高峰譲吉"
+],
+"ans": 0,
+"exp": "志賀潔（しがきよし）：赤痢をおこす菌を発見した医学者。"
+},
+{
 "q": "この説明にあてはまる言葉は？　西洋の制度や考え方、技術を取り入れて、都会を中心に人々のくらしが大きく変わったこと。洋服を着たり、牛肉を食べたり、ちょんまげを切ったりすることがはやった。",
 "opts": [
 "文明開化",
+"版籍奉還",
 "条約改正",
-"廃藩置県",
-"版籍奉還"
+"廃藩置県"
 ],
 "ans": 0,
 "exp": "文明開化（ぶんめいかいか）：西洋の制度や考え方、技術を取り入れて、都会を中心に人々のくらしが大きく変わったこと。洋服を着たり、牛肉を食べたり、ちょんまげを切ったりすることがはやった。"
@@ -1046,26 +1238,25 @@ const APP = {
 "exp": "北里柴三郎（きたさとしばさぶろう）：破傷風の治療に血清を使う方法を見つけ、ペスト菌を発見した医学者。"
 },
 {
-"q": "この説明にあてはまる言葉は？　明治政府が高い給料で欧米からまねいた技術者や学者。大森貝塚を見つけたモース、札幌農学校のクラーク、ドイツの医者ベルツなどがいる。",
-"opts": [
-"お雇い外国人",
-"工女",
-"小作人",
-"成金"
-],
-"ans": 0,
-"exp": "お雇い外国人（おやといがいこくじん）：明治政府が高い給料で欧米からまねいた技術者や学者。大森貝塚を見つけたモース、札幌農学校のクラーク、ドイツの医者ベルツなどがいる。"
-},
-{
 "q": "この説明にあてはまる言葉は？　『たけくらべ』『にごりえ』などの小説を書いた女性の作家。",
 "opts": [
 "樋口一葉",
-"夏目漱石",
 "与謝野晶子",
+"夏目漱石",
 "森鴎外"
 ],
 "ans": 0,
 "exp": "樋口一葉（ひぐちいちよう）：『たけくらべ』『にごりえ』などの小説を書いた女性の作家。"
+},
+{
+"q": "この説明にあてはまる言葉は？　学校の制度を定めたきまり。6歳以上の子どもを男女とも学校に通わせることとし、全国に小学校をつくらせた。授業料や建設費の負担が重く、反対の一揆もおこった。",
+"opts": [
+"学制",
+"太陽暦",
+"郵便制度"
+],
+"ans": 0,
+"exp": "学制（がくせい）：学校の制度を定めたきまり（1872年）。6歳以上の子どもを男女とも学校に通わせることとし、全国に小学校をつくらせた。授業料や建設費の負担が重く、反対の一揆もおこった。"
 },
 {
 "q": "この説明にあてはまる言葉は？　岩倉使節団といっしょにアメリカへわたった、幼い女子留学生の一人。のちに女子の教育に力をつくした。",
@@ -1073,87 +1264,43 @@ const APP = {
 "津田梅子",
 "樋口一葉",
 "与謝野晶子",
-"新渡戸稲造"
+"福沢諭吉"
 ],
 "ans": 0,
 "exp": "津田梅子（つだうめこ）：岩倉使節団といっしょにアメリカへわたった、幼い女子留学生の一人。のちに女子の教育に力をつくした。"
 },
 {
-"q": "この説明にあてはまる言葉は？　天皇のことばとして出された、学校で子どもたちに教える心がまえ。天皇に忠義をつくし国を愛すること（忠君愛国）を説いた。",
-"opts": [
-"教育勅語",
-"学問のすゝめ",
-"五日市憲法",
-"民選議院設立建白書"
-],
-"ans": 0,
-"exp": "教育勅語（きょういくちょくご）：教育のよりどころを示した天皇のことば（1890年）。天皇に忠義をつくし国を愛すること（忠君愛国）を説いた。"
-},
-{
 "q": "この説明にあてはまる言葉は？　日露戦争に出ていった弟の身を案じて、「君死にたまふことなかれ」という詩を発表した歌人。",
 "opts": [
 "与謝野晶子",
-"樋口一葉",
 "夏目漱石",
+"樋口一葉",
 "森鴎外"
 ],
 "ans": 0,
 "exp": "与謝野晶子（よさのあきこ）：日露戦争に出ていった弟の身を案じて、「君死にたまふことなかれ」という詩を発表した歌人。"
 },
 {
-"q": "この説明にあてはまる言葉は？　『坊っちゃん』『吾輩は猫である』などの小説を書いた作家。",
-"opts": [
-"夏目漱石",
-"樋口一葉",
-"与謝野晶子",
-"森鴎外"
-],
-"ans": 0,
-"exp": "夏目漱石（なつめそうせき）：『坊っちゃん』『吾輩は猫である』などの小説を書いた作家。"
-},
-{
-"q": "この説明にあてはまる言葉は？　黄熱病の研究に取り組んだ医学者。",
-"opts": [
-"野口英世",
-"北里柴三郎",
-"志賀潔",
-"高峰譲吉"
-],
-"ans": 0,
-"exp": "野口英世（のぐちひでよ）：黄熱病の研究に取り組んだ医学者。"
-},
-{
-"q": "この説明にあてはまる言葉は？　蘭学や英学を学び、欧米を見てまわった思想家。『学問のすゝめ』で人はみな平等であり学ぶことが大切だと説き、慶應義塾をつくった。",
-"opts": [
-"福沢諭吉",
-"津田梅子",
-"幸徳秋水",
-"内村鑑三"
-],
-"ans": 0,
-"exp": "福沢諭吉（ふくざわゆきち）：蘭学や英学を学び、欧米を見てまわった思想家。『学問のすゝめ』で人はみな平等であり学ぶことが大切だと説き、慶應義塾をつくった。"
-},
-{
 "q": "この説明にあてはまる言葉は？　フランスで絵を学び、明るい色づかいの西洋画をえがいた画家。代表作に『湖畔』がある。",
 "opts": [
 "黒田清輝",
 "横山大観",
-"高村光雲",
-"岡倉天心"
+"岡倉天心",
+"高村光雲"
 ],
 "ans": 0,
 "exp": "黒田清輝（くろだせいき）：フランスで絵を学び、明るい色づかいの西洋画をえがいた画家。代表作に『湖畔』がある。"
 },
 {
-"q": "この説明にあてはまる言葉は？　赤痢をおこす菌を発見した医学者。",
+"q": "この説明にあてはまる言葉は？　明治政府が高い給料で欧米からまねいた技術者や学者。大森貝塚を見つけたモース、札幌農学校のクラーク、ドイツの医者ベルツなどがいる。",
 "opts": [
-"志賀潔",
-"野口英世",
-"北里柴三郎",
-"高峰譲吉"
+"お雇い外国人",
+"工女",
+"小作人",
+"地主"
 ],
 "ans": 0,
-"exp": "志賀潔（しがきよし）：赤痢をおこす菌を発見した医学者。"
+"exp": "お雇い外国人（おやといがいこくじん）：明治政府が高い給料で欧米からまねいた技術者や学者。大森貝塚を見つけたモース、札幌農学校のクラーク、ドイツの医者ベルツなどがいる。"
 }
 ]
 },
@@ -1164,84 +1311,19 @@ const APP = {
 "q": "説明を読んで、＿＿に入る言葉を書こう",
 "qs": [
 {
-"cloze": "西洋の制度や考え方、技術を取り入れて、都会を中心に人々のくらしが大きく変わったこと。洋服を着たり、牛肉を食べたり、ちょんまげを切ったりすることがはやった。<br>👉 答え：＿＿",
+"cloze": "西洋と同じ暦で、取り入れられた。1週間を7日とし、日曜日を休みとした。<br>👉 答え：＿＿",
 "ans": [
-"文明開化"
+"太陽暦"
 ],
 "kana": [
-"ぶんめいかいか"
+"たいようれき"
 ],
 "choices": [
-"文明開化",
-"条約改正",
-"廃藩置県",
-"版籍奉還"
+"太陽暦",
+"学制",
+"郵便制度"
 ],
-"exp": "文明開化（ぶんめいかいか）"
-},
-{
-"cloze": "『たけくらべ』『にごりえ』などの小説を書いた女性の作家。<br>👉 答え：＿＿",
-"ans": [
-"樋口一葉"
-],
-"kana": [
-"ひぐちいちよう"
-],
-"choices": [
-"樋口一葉",
-"夏目漱石",
-"与謝野晶子",
-"森鴎外"
-],
-"exp": "樋口一葉（ひぐちいちよう）"
-},
-{
-"cloze": "赤痢をおこす菌を発見した医学者。<br>👉 答え：＿＿",
-"ans": [
-"志賀潔"
-],
-"kana": [
-"しがきよし"
-],
-"choices": [
-"志賀潔",
-"野口英世",
-"北里柴三郎",
-"高峰譲吉"
-],
-"exp": "志賀潔（しがきよし）"
-},
-{
-"cloze": "福沢諭吉が書いた本。「天は人の上に人をつくらず…」の書き出しで知られる。<br>👉 答え：＿＿",
-"ans": [
-"学問のすゝめ"
-],
-"kana": [
-"がくもんのすすめ"
-],
-"choices": [
-"学問のすゝめ",
-"教育勅語",
-"民選議院設立建白書",
-"五日市憲法"
-],
-"exp": "学問のすゝめ（がくもんのすすめ）"
-},
-{
-"cloze": "岩倉使節団といっしょにアメリカへわたった、幼い女子留学生の一人。のちに女子の教育に力をつくした。<br>👉 答え：＿＿",
-"ans": [
-"津田梅子"
-],
-"kana": [
-"つだうめこ"
-],
-"choices": [
-"津田梅子",
-"樋口一葉",
-"与謝野晶子",
-"新渡戸稲造"
-],
-"exp": "津田梅子（つだうめこ）"
+"exp": "太陽暦（たいようれき）"
 },
 {
 "cloze": "破傷風の治療に血清を使う方法を見つけ、ペスト菌を発見した医学者。<br>👉 答え：＿＿",
@@ -1260,20 +1342,52 @@ const APP = {
 "exp": "北里柴三郎（きたさとしばさぶろう）"
 },
 {
-"cloze": "『坊っちゃん』『吾輩は猫である』などの小説を書いた作家。<br>👉 答え：＿＿",
+"cloze": "蘭学や英学を学び、欧米を見てまわった思想家。『学問のすゝめ』で人はみな平等であり学ぶことが大切だと説き、慶應義塾をつくった。<br>👉 答え：＿＿",
 "ans": [
-"夏目漱石"
+"福沢諭吉"
 ],
 "kana": [
-"なつめそうせき"
+"ふくざわゆきち"
 ],
 "choices": [
-"夏目漱石",
+"福沢諭吉",
+"津田梅子",
+"幸徳秋水",
+"内村鑑三"
+],
+"exp": "福沢諭吉（ふくざわゆきち）"
+},
+{
+"cloze": "赤痢をおこす菌を発見した医学者。<br>👉 答え：＿＿",
+"ans": [
+"志賀潔"
+],
+"kana": [
+"しがきよし"
+],
+"choices": [
+"志賀潔",
+"北里柴三郎",
+"野口英世",
+"高峰譲吉"
+],
+"exp": "志賀潔（しがきよし）"
+},
+{
+"cloze": "岩倉使節団といっしょにアメリカへわたった、幼い女子留学生の一人。のちに女子の教育に力をつくした。<br>👉 答え：＿＿",
+"ans": [
+"津田梅子"
+],
+"kana": [
+"つだうめこ"
+],
+"choices": [
+"津田梅子",
 "樋口一葉",
 "与謝野晶子",
-"森鴎外"
+"福沢諭吉"
 ],
-"exp": "夏目漱石（なつめそうせき）"
+"exp": "津田梅子（つだうめこ）"
 },
 {
 "cloze": "天皇のことばとして出された、学校で子どもたちに教える心がまえ。天皇に忠義をつくし国を愛すること（忠君愛国）を説いた。<br>👉 答え：＿＿",
@@ -1286,10 +1400,57 @@ const APP = {
 "choices": [
 "教育勅語",
 "学問のすゝめ",
-"五日市憲法",
-"民選議院設立建白書"
+"民選議院設立建白書",
+"五日市憲法"
 ],
 "exp": "教育勅語（きょういくちょくご）"
+},
+{
+"cloze": "『坊っちゃん』『吾輩は猫である』などの小説を書いた作家。<br>👉 答え：＿＿",
+"ans": [
+"夏目漱石"
+],
+"kana": [
+"なつめそうせき"
+],
+"choices": [
+"夏目漱石",
+"樋口一葉",
+"与謝野晶子",
+"石川啄木"
+],
+"exp": "夏目漱石（なつめそうせき）"
+},
+{
+"cloze": "『たけくらべ』『にごりえ』などの小説を書いた女性の作家。<br>👉 答え：＿＿",
+"ans": [
+"樋口一葉"
+],
+"kana": [
+"ひぐちいちよう"
+],
+"choices": [
+"樋口一葉",
+"与謝野晶子",
+"夏目漱石",
+"森鴎外"
+],
+"exp": "樋口一葉（ひぐちいちよう）"
+},
+{
+"cloze": "学校の制度を定めたきまり。6歳以上の子どもを男女とも学校に通わせることとし、全国に小学校をつくらせた。授業料や建設費の負担が重く、反対の一揆もおこった。<br>👉 答え：＿＿",
+"ans": [
+"学制"
+],
+"kana": [
+"がくせい"
+],
+"choices": [
+"学制",
+"太陽暦",
+"郵便制度"
+],
+"exp": "学制（がくせい）"
 },
 {
 "cloze": "フランスで絵を学び、明るい色づかいの西洋画をえがいた画家。代表作に『湖畔』がある。<br>👉 答え：＿＿",
@@ -1302,26 +1463,10 @@ const APP = {
 "choices": [
 "黒田清輝",
 "横山大観",
-"高村光雲",
-"岡倉天心"
+"岡倉天心",
+"高村光雲"
 ],
 "exp": "黒田清輝（くろだせいき）"
-},
-{
-"cloze": "黄熱病の研究に取り組んだ医学者。<br>👉 答え：＿＿",
-"ans": [
-"野口英世"
-],
-"kana": [
-"のぐちひでよ"
-],
-"choices": [
-"野口英世",
-"北里柴三郎",
-"志賀潔",
-"高峰譲吉"
-],
-"exp": "野口英世（のぐちひでよ）"
 }
 ]
 },
@@ -1333,89 +1478,50 @@ const APP = {
 {
 "q": "明治時代の文化について、正しいものを1つえらぼう",
 "opts": [
-"「夏目漱石」は、『たけくらべ』『にごりえ』などの小説を書いた女性の作家。",
-"「与謝野晶子」は、日露戦争に出ていった弟の身を案じて、「君死にたまふことなかれ」という詩を発表した歌人。",
-"「文明開化」は、大名たちに、治めていた土地（版）と人々（籍）を天皇に返させたこと。",
-"「野口英世」は、赤痢をおこす菌を発見した医学者。"
+"「文明開化」は、幕末に結んだ不平等な取り決めを改めること。",
+"「教育勅語」は、教育のよりどころを示した天皇のことば。",
+"「学問のすゝめ」は、板垣退助らが政府に出した、国民がえらんだ議員による議会を早く開くよう求める意見書。",
+"「太陽暦」は、学校の制度を定めたきまり。"
 ],
 "ans": [
 1
 ],
-"exp": "「夏目漱石」はまちがい。その説明は「樋口一葉」のこと。<br>「野口英世」はまちがい。その説明は「志賀潔」のこと。<br>「文明開化」はまちがい。その説明は「版籍奉還」のこと。"
+"exp": "「学問のすゝめ」はまちがい。その説明は「民選議院設立建白書」のこと。<br>「文明開化」はまちがい。その説明は「条約改正」のこと。<br>「太陽暦」はまちがい。その説明は「学制」のこと。"
 },
 {
 "q": "明治時代の文化について、誤っているものを1つえらぼう",
 "opts": [
-"「北里柴三郎」は、破傷風の治療に血清を使う方法を見つけ、ペスト菌を発見した医学者。",
-"「野口英世」は、黄熱病の研究に取り組んだ医学者。",
-"「与謝野晶子」は、日露戦争に出ていった弟の身を案じて、「君死にたまふことなかれ」という詩を発表した歌人。",
-"「福沢諭吉」は、岩倉使節団といっしょにアメリカへわたった、幼い女子留学生の一人。"
+"「樋口一葉」は、『たけくらべ』『にごりえ』などの小説を書いた女性の作家。",
+"「太陽暦」は、学校の制度を定めたきまり。",
+"「黒田清輝」は、フランスで絵を学び、明るい色づかいの西洋画をえがいた画家。",
+"「志賀潔」は、赤痢をおこす菌を発見した医学者。"
 ],
 "ans": [
-3
+1
 ],
-"exp": "「福沢諭吉」はまちがい。その説明は「津田梅子」のこと。"
+"exp": "「太陽暦」はまちがい。その説明は「学制」のこと。"
 },
 {
 "q": "明治時代の文化について、正しいものを2つえらぼう",
 "opts": [
-"「お雇い外国人」は、明治政府が高い給料で欧米からまねいた技術者や学者。",
-"「与謝野晶子」は、日露戦争に出ていった弟の身を案じて、「君死にたまふことなかれ」という詩を発表した歌人。",
-"「北里柴三郎」は、赤痢をおこす菌を発見した医学者。",
-"「太陽暦」は、学校の制度を定めたきまり。"
-],
-"ans": [
-0,
-1
-],
-"exp": "「北里柴三郎」はまちがい。その説明は「志賀潔」のこと。<br>「太陽暦」はまちがい。その説明は「学制」のこと。"
-},
-{
-"q": "明治時代の文化について、正しいものをすべてえらぼう",
-"opts": [
-"「学制」は、西洋と同じ暦で、取り入れられた。",
-"「黒田清輝」は、フランスで絵を学び、明るい色づかいの西洋画をえがいた画家。",
-"「野口英世」は、赤痢をおこす菌を発見した医学者。",
-"「お雇い外国人」は、地主から土地を借りて田畑を耕した農民。"
-],
-"ans": [
-1
-],
-"exp": "「お雇い外国人」はまちがい。その説明は「小作人」のこと。<br>「野口英世」はまちがい。その説明は「志賀潔」のこと。<br>「学制」はまちがい。その説明は「太陽暦」のこと。"
-},
-{
-"q": "明治時代の文化について、正しいものを1つえらぼう",
-"opts": [
-"「樋口一葉」は、『たけくらべ』『にごりえ』などの小説を書いた女性の作家。",
-"「教育勅語」は、福沢諭吉が書いた本。「天は人の上に人をつくらず…」の書き出しで知られる。",
-"「北里柴三郎」は、黄熱病の研究に取り組んだ医学者。",
-"「お雇い外国人」は、地主から土地を借りて田畑を耕した農民。"
-],
-"ans": [
-0
-],
-"exp": "「教育勅語」はまちがい。その説明は「学問のすゝめ」のこと。<br>「お雇い外国人」はまちがい。その説明は「小作人」のこと。<br>「北里柴三郎」はまちがい。その説明は「野口英世」のこと。"
-},
-{
-"q": "明治時代の文化について、誤っているものを1つえらぼう",
-"opts": [
-"「お雇い外国人」は、製糸工場などで働いた女性の労働者。",
-"「学制」は、学校の制度を定めたきまり。",
-"「与謝野晶子」は、日露戦争に出ていった弟の身を案じて、「君死にたまふことなかれ」という詩を発表した歌人。",
-"「学問のすゝめ」は、福沢諭吉が書いた本。「天は人の上に人をつくらず…」の書き出しで知られる。"
-],
-"ans": [
-0
-],
-"exp": "「お雇い外国人」はまちがい。その説明は「工女」のこと。"
-},
-{
-"q": "明治時代の文化について、正しいものをすべてえらぼう",
-"opts": [
-"「太陽暦」は、西洋と同じ暦で、取り入れられた。",
+"「太陽暦」は、学校の制度を定めたきまり。",
 "「教育勅語」は、教育のよりどころを示した天皇のことば。",
-"「野口英世」は、黄熱病の研究に取り組んだ医学者。",
-"「文明開化」は、西洋の制度や考え方、技術を取り入れて、都会を中心に人々のくらしが大きく変わったこと。"
+"「学問のすゝめ」は、福沢諭吉が書いた本。「天は人の上に人をつくらず…」の書き出しで知られる。",
+"「学制」は、西洋と同じ暦で、取り入れられた。"
+],
+"ans": [
+1,
+2
+],
+"exp": "「太陽暦」はまちがい。その説明は「学制」のこと。<br>「学制」はまちがい。その説明は「太陽暦」のこと。"
+},
+{
+"q": "明治時代の文化について、正しいものをすべてえらぼう",
+"opts": [
+"「夏目漱石」は、『坊っちゃん』『吾輩は猫である』などの小説を書いた作家。",
+"「黒田清輝」は、フランスで絵を学び、明るい色づかいの西洋画をえがいた画家。",
+"「お雇い外国人」は、明治政府が高い給料で欧米からまねいた技術者や学者。",
+"「北里柴三郎」は、破傷風の治療に血清を使う方法を見つけ、ペスト菌を発見した医学者。"
 ],
 "ans": [
 0,
@@ -1426,18 +1532,58 @@ const APP = {
 "exp": "4つとも正しい組み合わせ。"
 },
 {
+"q": "明治時代の文化について、正しいものを1つえらぼう",
+"opts": [
+"「お雇い外国人」は、明治政府が高い給料で欧米からまねいた技術者や学者。",
+"「福沢諭吉」は、岩倉使節団といっしょにアメリカへわたった、幼い女子留学生の一人。",
+"「教育勅語」は、自由民権運動が広がったころ、東京の多摩地方の若者たちが話し合ってつくった、国のきまりの案。",
+"「夏目漱石」は、『たけくらべ』『にごりえ』などの小説を書いた女性の作家。"
+],
+"ans": [
+0
+],
+"exp": "「夏目漱石」はまちがい。その説明は「樋口一葉」のこと。<br>「教育勅語」はまちがい。その説明は「五日市憲法」のこと。<br>「福沢諭吉」はまちがい。その説明は「津田梅子」のこと。"
+},
+{
+"q": "明治時代の文化について、誤っているものを1つえらぼう",
+"opts": [
+"「樋口一葉」は、『たけくらべ』『にごりえ』などの小説を書いた女性の作家。",
+"「学制」は、学校の制度を定めたきまり。",
+"「教育勅語」は、教育のよりどころを示した天皇のことば。",
+"「与謝野晶子」は、『坊っちゃん』『吾輩は猫である』などの小説を書いた作家。"
+],
+"ans": [
+3
+],
+"exp": "「与謝野晶子」はまちがい。その説明は「夏目漱石」のこと。"
+},
+{
+"q": "明治時代の文化について、正しいものをすべてえらぼう",
+"opts": [
+"「野口英世」は、黄熱病の研究に取り組んだ医学者。",
+"「北里柴三郎」は、赤痢をおこす菌を発見した医学者。",
+"「福沢諭吉」は、社会主義の立場から、日露戦争にはげしく反対した人物。",
+"「津田梅子」は、岩倉使節団といっしょにアメリカへわたった、幼い女子留学生の一人。"
+],
+"ans": [
+0,
+3
+],
+"exp": "「福沢諭吉」はまちがい。その説明は「幸徳秋水」のこと。<br>「北里柴三郎」はまちがい。その説明は「志賀潔」のこと。"
+},
+{
 "q": "明治時代の文化について、正しいものを2つえらぼう",
 "opts": [
-"「夏目漱石」は、日露戦争に出ていった弟の身を案じて、「君死にたまふことなかれ」という詩を発表した歌人。",
-"「学問のすゝめ」は、福沢諭吉が書いた本。「天は人の上に人をつくらず…」の書き出しで知られる。",
-"「文明開化」は、幕末に結んだ不平等な取り決めを改めること。",
-"「太陽暦」は、西洋と同じ暦で、取り入れられた。"
+"「志賀潔」は、黄熱病の研究に取り組んだ医学者。",
+"「与謝野晶子」は、日露戦争に出ていった弟の身を案じて、「君死にたまふことなかれ」という詩を発表した歌人。",
+"「黒田清輝」は、フランスで絵を学び、明るい色づかいの西洋画をえがいた画家。",
+"「文明開化」は、大名たちに、治めていた土地（版）と人々（籍）を天皇に返させたこと。"
 ],
 "ans": [
 1,
-3
+2
 ],
-"exp": "「文明開化」はまちがい。その説明は「条約改正」のこと。<br>「夏目漱石」はまちがい。その説明は「与謝野晶子」のこと。"
+"exp": "「文明開化」はまちがい。その説明は「版籍奉還」のこと。<br>「志賀潔」はまちがい。その説明は「野口英世」のこと。"
 }
 ]
 },
@@ -1448,114 +1594,102 @@ const APP = {
 "ask": "あてはまる言葉は？",
 "qs": [
 {
-"q": "この説明にあてはまる言葉は？　武力を使ってでも朝鮮に国を開かせようという考え。西郷隆盛らがとなえたが、欧米から帰った岩倉具視や大久保利通らがおさえ、西郷や板垣退助は政府を去った。",
+"q": "この説明にあてはまる言葉は？　幕末に欧米の国々と結んだ、領事裁判権を認め、関税自主権をもたない条約。これを改めることが明治政府の大きな目標になった。",
 "opts": [
-"征韓論",
-"殖産興業",
-"富国強兵",
-"民本主義"
+"不平等条約",
+"日英同盟",
+"樺太・千島交換条約",
+"ポーツマス条約"
 ],
 "ans": 0,
-"exp": "征韓論（せいかんろん）：武力を使ってでも朝鮮に国を開かせようという考え。西郷隆盛らがとなえたが、欧米から帰った岩倉具視や大久保利通らがおさえ、西郷や板垣退助は政府を去った。"
+"exp": "不平等条約（ふびょうどうじょうやく）：幕末に欧米の国々と結んだ、領事裁判権を認め、関税自主権をもたない条約。これを改めることが明治政府の大きな目標になった。"
 },
 {
 "q": "この説明にあてはまる言葉は？　日清戦争が始まる直前に、外務大臣としてイギリスと話し合い、領事裁判権（治外法権）をなくすことに成功した人物。下関条約のときの日本代表の一人でもある。",
 "opts": [
 "陸奥宗光",
 "小村寿太郎",
-"板垣退助",
-"岩倉具視"
+"岩倉具視",
+"伊藤博文"
 ],
 "ans": 0,
 "exp": "陸奥宗光（むつむねみつ）：1894年、日清戦争が始まる直前に、外務大臣としてイギリスと話し合い、領事裁判権（治外法権）をなくすことに成功した人物。下関条約のときの日本代表の一人でもある。"
 },
 {
-"q": "この説明にあてはまる言葉は？　日清戦争を終わらせるために結んだ取り決め。清は朝鮮の独立を認め、遼東半島・台湾・澎湖諸島を日本にゆずり、賠償金2億両をしはらった。日本の代表は伊藤博文と陸奥宗光。",
-"opts": [
-"下関条約",
-"ポーツマス条約",
-"不平等条約",
-"日清修好条規"
-],
-"ans": 0,
-"exp": "下関条約（しものせきじょうやく）：日清戦争を終わらせるために、1895年に結ばれた条約。清は朝鮮の独立を認め、遼東半島・台湾・澎湖諸島を日本にゆずり、賠償金2億両をしはらった。日本の代表は伊藤博文と陸奥宗光。"
-},
-{
-"q": "この説明にあてはまる言葉は？　満州と朝鮮をめぐって争った国との戦争。日本海海戦で東郷平八郎が相手の艦隊を破ったが、日本はお金も弾薬も使いはたし、増税に国民は苦しんだ。ポーツマス条約で終わった。",
-"opts": [
-"日露戦争",
-"甲午農民戦争",
-"日清戦争",
-"西南戦争"
-],
-"ans": 0,
-"exp": "日露戦争（にちろせんそう）：1904年、満州と朝鮮をめぐって争った日本とロシアの戦争。日本海海戦で東郷平八郎がロシアの艦隊を破ったが、日本はお金も弾薬も使いはたし、増税に国民は苦しんだ。"
-},
-{
-"q": "この説明にあてはまる言葉は？　幕末に結んだ不平等な取り決めを改めること。陸奥宗光が領事裁判権をなくし、小村寿太郎が関税自主権を取りもどした。",
-"opts": [
-"条約改正",
-"版籍奉還",
-"文明開化",
-"廃藩置県"
-],
-"ans": 0,
-"exp": "条約改正（じょうやくかいせい）：幕末に結んだ不平等な条約を改めること。1894年に陸奥宗光が領事裁判権をなくし、1911年に小村寿太郎が関税自主権を取りもどした。"
-},
-{
-"q": "この説明にあてはまる言葉は？　賠償金のないポーツマス条約に怒った東京の人々が、交番などに火をつけたできごと。",
-"opts": [
-"日比谷焼き打ち事件",
-"ノルマントン号事件",
-"秩父事件",
-"足尾鉱毒事件"
-],
-"ans": 0,
-"exp": "日比谷焼き打ち事件（ひびややきうちじけん）：1905年、賠償金のないポーツマス条約に怒った人々が、東京の日比谷で交番などに火をつけたできごと。"
-},
-{
-"q": "この説明にあてはまる言葉は？　初代の韓国統監をつとめた伊藤博文を、満州のハルビンで暗殺した韓国の青年。",
-"opts": [
-"安重根",
-"李成桂",
-"尚巴志",
-"チンギス=ハン"
-],
-"ans": 0,
-"exp": "安重根（あんじゅうこん）：1909年、初代の韓国統監をつとめた伊藤博文を、満州のハルビンで暗殺した韓国の青年。"
-},
-{
 "q": "この説明にあてはまる言葉は？　ロシアが勢力をのばしてくるのを警戒した日本と、ヨーロッパの大国が結んだ、おたがいに助け合う約束。日本はこれを理由に第一次世界大戦に加わった。",
 "opts": [
 "日英同盟",
-"不平等条約",
-"樺太・千島交換条約",
-"下関条約"
+"下関条約",
+"ポーツマス条約",
+"日朝修好条規"
 ],
 "ans": 0,
 "exp": "日英同盟（にちえいどうめい）：1902年、ロシアが勢力をのばしてくるのを警戒した日本とイギリスが結んだ同盟。"
 },
 {
-"q": "この説明にあてはまる言葉は？　明治政府が結んだ、日本として初めての対等な条約。おたがいに領事裁判権を認め合った。",
+"q": "この説明にあてはまる言葉は？　韓国併合のあと、日本が朝鮮を治めるためにおいた役所。軍隊や警察の力で支配し、学校では日本語や日本の歴史を教えさせた。",
 "opts": [
-"日清修好条規",
-"日英同盟",
-"不平等条約",
-"ポーツマス条約"
+"朝鮮総督府",
+"関白",
+"管領",
+"摂政"
 ],
 "ans": 0,
-"exp": "日清修好条規（にっしんしゅうこうじょうき）：1871年、清との間で結んだ、対等な立場の条約。これによって両国は正式に国交を開いた。"
+"exp": "朝鮮総督府（ちょうせんそうとくふ）：韓国併合のあと、日本が朝鮮を治めるためにおいた役所。軍隊や警察の力で支配し、学校では日本語や日本の歴史を教えさせた。"
 },
 {
-"q": "この説明にあてはまる言葉は？　幕末に欧米の国々と結んだ、領事裁判権を認め、関税自主権をもたない条約。これを改めることが明治政府の大きな目標になった。",
+"q": "この説明にあてはまる言葉は？　武力を使ってでも朝鮮に国を開かせようという考え。西郷隆盛らがとなえたが、欧米から帰った岩倉具視や大久保利通らがおさえ、西郷や板垣退助は政府を去った。",
 "opts": [
-"不平等条約",
-"樺太・千島交換条約",
-"日英同盟",
-"日清修好条規"
+"征韓論",
+"富国強兵",
+"殖産興業",
+"一所懸命"
 ],
 "ans": 0,
-"exp": "不平等条約（ふびょうどうじょうやく）：幕末に欧米の国々と結んだ、領事裁判権を認め、関税自主権をもたない条約。これを改めることが明治政府の大きな目標になった。"
+"exp": "征韓論（せいかんろん）：武力を使ってでも朝鮮に国を開かせようという考え。西郷隆盛らがとなえたが、欧米から帰った岩倉具視や大久保利通らがおさえ、西郷や板垣退助は政府を去った。"
+},
+{
+"q": "この説明にあてはまる言葉は？　日本が軍艦の力を背景に、となりの半島の国に結ばせた不平等な条約。",
+"opts": [
+"日朝修好条規",
+"下関条約",
+"日清修好条規",
+"樺太・千島交換条約"
+],
+"ans": 0,
+"exp": "日朝修好条規（にっちょうしゅうこうじょうき）：1876年、日本が軍艦の力を背景に朝鮮に結ばせた、朝鮮に不利な条約。"
+},
+{
+"q": "この説明にあてはまる言葉は？　日清戦争を終わらせるために結んだ取り決め。清は朝鮮の独立を認め、遼東半島・台湾・澎湖諸島を日本にゆずり、賠償金2億両をしはらった。日本の代表は伊藤博文と陸奥宗光。",
+"opts": [
+"下関条約",
+"日英同盟",
+"日清修好条規",
+"日朝修好条規"
+],
+"ans": 0,
+"exp": "下関条約（しものせきじょうやく）：日清戦争を終わらせるために、1895年に結ばれた条約。清は朝鮮の独立を認め、遼東半島・台湾・澎湖諸島を日本にゆずり、賠償金2億両をしはらった。日本の代表は伊藤博文と陸奥宗光。"
+},
+{
+"q": "この説明にあてはまる言葉は？　日露戦争の日本海海戦で日本の艦隊をひきい、強いといわれたロシアの艦隊を破った海軍の軍人。",
+"opts": [
+"東郷平八郎",
+"乃木希典",
+"大山巌"
+],
+"ans": 0,
+"exp": "東郷平八郎（とうごうへいはちろう）：日露戦争の日本海海戦で日本の艦隊をひきい、強いといわれたロシアの艦隊を破った海軍の軍人。"
+},
+{
+"q": "この説明にあてはまる言葉は？　初代の韓国統監をつとめた伊藤博文を、満州のハルビンで暗殺した韓国の青年。",
+"opts": [
+"安重根",
+"チンギス=ハン",
+"李成桂",
+"尚巴志"
+],
+"ans": 0,
+"exp": "安重根（あんじゅうこん）：1909年、初代の韓国統監をつとめた伊藤博文を、満州のハルビンで暗殺した韓国の青年。"
 },
 {
 "q": "この説明にあてはまる言葉は？　朝鮮の農民の反乱に両国が兵を出したことから始まった、朝鮮をめぐる戦争。日本が勝ち、下関条約を結んだ。",
@@ -1563,32 +1697,32 @@ const APP = {
 "日清戦争",
 "日露戦争",
 "西南戦争",
-"戊辰戦争"
+"桜田門外の変"
 ],
 "ans": 0,
 "exp": "日清戦争（にっしんせんそう）：1894年、朝鮮をめぐって争っていた日本と清との間でおこった戦争。朝鮮の農民の反乱に両国が兵を出したことから始まり、日本が勝った。"
 },
 {
-"q": "この説明にあてはまる言葉は？　ほかの国に支配され、政治を一方的に動かされている国や地域。",
+"q": "この説明にあてはまる言葉は？　外務大臣として、ポーツマス条約の日本代表をつとめた人物。アメリカと話し合い、関税自主権を取りもどした。",
 "opts": [
-"植民地",
-"租借地",
-"居留地",
-"開港地"
+"小村寿太郎",
+"陸奥宗光",
+"岩倉具視",
+"板垣退助"
 ],
 "ans": 0,
-"exp": "植民地（しょくみんち）：ほかの国に支配され、政治を一方的に動かされている国や地域。"
+"exp": "小村寿太郎（こむらじゅたろう）：外務大臣として、1905年にポーツマス条約の日本代表をつとめた人物。1911年にはアメリカと話し合い、関税自主権を取りもどした。"
 },
 {
-"q": "この説明にあてはまる言葉は？　日露戦争の日本海海戦で日本の艦隊をひきい、強いといわれたロシアの艦隊を破った海軍の軍人。",
+"q": "この説明にあてはまる言葉は？　満州と朝鮮をめぐって争った国との戦争。日本海海戦で東郷平八郎が相手の艦隊を破ったが、日本はお金も弾薬も使いはたし、増税に国民は苦しんだ。ポーツマス条約で終わった。",
 "opts": [
-"東郷平八郎",
-"大山巌",
-"乃木希典",
-"山本五十六"
+"日露戦争",
+"日清戦争",
+"甲午農民戦争",
+"西南戦争"
 ],
 "ans": 0,
-"exp": "東郷平八郎（とうごうへいはちろう）：日露戦争の日本海海戦で日本の艦隊をひきい、強いといわれたロシアの艦隊を破った海軍の軍人。"
+"exp": "日露戦争（にちろせんそう）：1904年、満州と朝鮮をめぐって争った日本とロシアの戦争。日本海海戦で東郷平八郎がロシアの艦隊を破ったが、日本はお金も弾薬も使いはたし、増税に国民は苦しんだ。"
 },
 {
 "q": "この説明にあてはまる言葉は？　アメリカのセオドア=ルーズベルト大統領のなかだちで結ばれた、日露戦争を終わらせる条約。日本は韓国を指導する権利、旅順・大連を借りる権利、南満州の鉄道、樺太の南半分を手に入れたが、賠償金はとれず、国民の不満が高まった（日比谷焼き打ち事件）。",
@@ -1602,15 +1736,26 @@ const APP = {
 "exp": "ポーツマス条約（ぽーつますじょうやく）：1905年、アメリカのセオドア=ルーズベルト大統領のなかだちで結ばれた、日露戦争を終わらせる条約。日本は韓国を指導する権利、旅順・大連を借りる権利、南満州の鉄道、樺太の南半分を手に入れたが、賠償金はとれず、国民の不満が高まった（日比谷焼き打ち事件）。"
 },
 {
-"q": "この説明にあてはまる言葉は？　朝鮮で、外国の勢力を追いはらい政治を改めることをめざしておこった反乱（東学党の乱）。日清戦争のきっかけになった。",
+"q": "この説明にあてはまる言葉は？　下関条約のあと、ロシアがフランスとドイツをさそって、日本に遼東半島を清へ返すようせまったこと。日本はこれを受け入れ、その後、軍備を大きくふやしていった。",
 "opts": [
-"甲午農民戦争",
-"日露戦争",
-"西南戦争",
-"シベリア出兵"
+"三国干渉",
+"韓国併合",
+"黒船来航",
+"鉄砲伝来"
 ],
 "ans": 0,
-"exp": "甲午農民戦争（こうごのうみんせんそう）：1894年、朝鮮で、外国の勢力を追いはらい政治を改めることをめざしておこった農民の反乱（東学党の乱）。これをしずめるために日本と清が兵を送り、日清戦争につながった。"
+"exp": "三国干渉（さんごくかんしょう）：下関条約のあと、ロシアがフランスとドイツをさそって、日本に遼東半島を清へ返すようせまったこと。日本はこれを受け入れ、その後、軍備を大きくふやしていった。"
+},
+{
+"q": "この説明にあてはまる言葉は？　明治政府が結んだ、日本として初めての対等な条約。おたがいに領事裁判権を認め合った。",
+"opts": [
+"日清修好条規",
+"ポーツマス条約",
+"日英同盟",
+"樺太・千島交換条約"
+],
+"ans": 0,
+"exp": "日清修好条規（にっしんしゅうこうじょうき）：1871年、清との間で結んだ、対等な立場の条約。これによって両国は正式に国交を開いた。"
 }
 ]
 },
@@ -1621,36 +1766,108 @@ const APP = {
 "q": "説明を読んで、＿＿に入る言葉を書こう",
 "qs": [
 {
-"cloze": "日清戦争が始まる直前に、外務大臣としてイギリスと話し合い、領事裁判権（治外法権）をなくすことに成功した人物。下関条約のときの日本代表の一人でもある。<br>👉 答え：＿＿",
+"cloze": "賠償金のないポーツマス条約に怒った東京の人々が、交番などに火をつけたできごと。<br>👉 答え：＿＿事件",
 "ans": [
-"陸奥宗光"
+"日比谷焼き打ち事件",
+"日比谷焼き打ち"
 ],
 "kana": [
-"むつむねみつ"
+"ひびややきうちじけん",
+"ひびややきうち"
 ],
 "choices": [
-"陸奥宗光",
-"小村寿太郎",
-"板垣退助",
-"岩倉具視"
+"日比谷焼き打ち事件",
+"ノルマントン号事件",
+"足尾鉱毒事件",
+"秩父事件"
 ],
-"exp": "陸奥宗光（むつむねみつ）"
+"exp": "日比谷焼き打ち事件（ひびややきうちじけん）"
 },
 {
-"cloze": "明治政府が結んだ、日本として初めての対等な条約。おたがいに領事裁判権を認め合った。<br>👉 答え：＿＿",
+"cloze": "日清戦争を終わらせるために結んだ取り決め。清は朝鮮の独立を認め、遼東半島・台湾・澎湖諸島を日本にゆずり、賠償金2億両をしはらった。日本の代表は伊藤博文と陸奥宗光。<br>👉 答え：＿＿",
 "ans": [
-"日清修好条規"
+"下関条約",
+"下関"
 ],
 "kana": [
-"にっしんしゅうこうじょうき"
+"しものせきじょうやく",
+"しものせき"
 ],
 "choices": [
-"日清修好条規",
+"下関条約",
 "日英同盟",
-"不平等条約",
-"ポーツマス条約"
+"日清修好条規",
+"日朝修好条規"
 ],
-"exp": "日清修好条規（にっしんしゅうこうじょうき）"
+"exp": "下関条約（しものせきじょうやく）"
+},
+{
+"cloze": "朝鮮の農民の反乱に両国が兵を出したことから始まった、朝鮮をめぐる戦争。日本が勝ち、下関条約を結んだ。<br>👉 答え：＿＿",
+"ans": [
+"日清戦争",
+"日清"
+],
+"kana": [
+"にっしんせんそう",
+"にっしん"
+],
+"choices": [
+"日清戦争",
+"日露戦争",
+"西南戦争",
+"桜田門外の変"
+],
+"exp": "日清戦争（にっしんせんそう）"
+},
+{
+"cloze": "武力を使ってでも朝鮮に国を開かせようという考え。西郷隆盛らがとなえたが、欧米から帰った岩倉具視や大久保利通らがおさえ、西郷や板垣退助は政府を去った。<br>👉 答え：＿＿",
+"ans": [
+"征韓論"
+],
+"kana": [
+"せいかんろん"
+],
+"choices": [
+"征韓論",
+"富国強兵",
+"殖産興業",
+"一所懸命"
+],
+"exp": "征韓論（せいかんろん）"
+},
+{
+"cloze": "木戸孝允・大久保利通・伊藤博文らが加わって欧米へ向かった一行。不平等条約を改めるのがねらいだったが果たせず、欧米の政治や産業を見学して、約2年後に帰国した。<br>👉 答え：＿＿",
+"ans": [
+"岩倉使節団"
+],
+"kana": [
+"いわくらしせつだん"
+],
+"choices": [
+"岩倉使節団",
+"天正遣欧使節",
+"遣唐使",
+"朝鮮通信使"
+],
+"exp": "岩倉使節団（いわくらしせつだん）"
+},
+{
+"cloze": "朝鮮で、外国の勢力を追いはらい政治を改めることをめざしておこった反乱（東学党の乱）。日清戦争のきっかけになった。<br>👉 答え：＿＿戦争",
+"ans": [
+"甲午農民戦争",
+"甲午農民"
+],
+"kana": [
+"こうごのうみんせんそう",
+"こうごのうみん"
+],
+"choices": [
+"甲午農民戦争",
+"日露戦争",
+"西南戦争",
+"薩英戦争"
+],
+"exp": "甲午農民戦争（こうごのうみんせんそう）"
 },
 {
 "cloze": "ほかの国に支配され、政治を一方的に動かされている国や地域。<br>👉 答え：＿＿",
@@ -1669,76 +1886,6 @@ const APP = {
 "exp": "植民地（しょくみんち）"
 },
 {
-"cloze": "朝鮮の農民の反乱に両国が兵を出したことから始まった、朝鮮をめぐる戦争。日本が勝ち、下関条約を結んだ。<br>👉 答え：＿＿戦争",
-"ans": [
-"日清戦争",
-"日清"
-],
-"kana": [
-"にっしんせんそう",
-"にっしん"
-],
-"choices": [
-"日清戦争",
-"日露戦争",
-"西南戦争",
-"戊辰戦争"
-],
-"exp": "日清戦争（にっしんせんそう）"
-},
-{
-"cloze": "初代の韓国統監をつとめた伊藤博文を、満州のハルビンで暗殺した韓国の青年。<br>👉 答え：＿＿",
-"ans": [
-"安重根"
-],
-"kana": [
-"あんじゅうこん"
-],
-"choices": [
-"安重根",
-"李成桂",
-"尚巴志",
-"チンギス=ハン"
-],
-"exp": "安重根（あんじゅうこん）"
-},
-{
-"cloze": "幕末に欧米の国々と結んだ、領事裁判権を認め、関税自主権をもたない条約。これを改めることが明治政府の大きな目標になった。<br>👉 答え：＿＿",
-"ans": [
-"不平等条約",
-"不平等"
-],
-"kana": [
-"ふびょうどうじょうやく",
-"ふびょうどう"
-],
-"choices": [
-"不平等条約",
-"樺太・千島交換条約",
-"日英同盟",
-"日清修好条規"
-],
-"exp": "不平等条約（ふびょうどうじょうやく）"
-},
-{
-"cloze": "朝鮮で、外国の勢力を追いはらい政治を改めることをめざしておこった反乱（東学党の乱）。日清戦争のきっかけになった。<br>👉 答え：＿＿",
-"ans": [
-"甲午農民戦争",
-"甲午農民"
-],
-"kana": [
-"こうごのうみんせんそう",
-"こうごのうみん"
-],
-"choices": [
-"甲午農民戦争",
-"日露戦争",
-"西南戦争",
-"シベリア出兵"
-],
-"exp": "甲午農民戦争（こうごのうみんせんそう）"
-},
-{
 "cloze": "幕末に結んだ不平等な取り決めを改めること。陸奥宗光が領事裁判権をなくし、小村寿太郎が関税自主権を取りもどした。<br>👉 答え：＿＿",
 "ans": [
 "条約改正"
@@ -1748,43 +1895,47 @@ const APP = {
 ],
 "choices": [
 "条約改正",
-"版籍奉還",
 "文明開化",
+"版籍奉還",
 "廃藩置県"
 ],
 "exp": "条約改正（じょうやくかいせい）"
 },
 {
-"cloze": "日露戦争の日本海海戦で日本の艦隊をひきい、強いといわれたロシアの艦隊を破った海軍の軍人。<br>👉 答え：＿＿",
+"cloze": "満州と朝鮮をめぐって争った国との戦争。日本海海戦で東郷平八郎が相手の艦隊を破ったが、日本はお金も弾薬も使いはたし、増税に国民は苦しんだ。ポーツマス条約で終わった。<br>👉 答え：＿＿戦争",
 "ans": [
-"東郷平八郎"
+"日露戦争",
+"日露"
 ],
 "kana": [
-"とうごうへいはちろう"
+"にちろせんそう",
+"にちろ"
 ],
 "choices": [
-"東郷平八郎",
-"大山巌",
-"乃木希典",
-"山本五十六"
+"日露戦争",
+"日清戦争",
+"甲午農民戦争",
+"西南戦争"
 ],
-"exp": "東郷平八郎（とうごうへいはちろう）"
+"exp": "日露戦争（にちろせんそう）"
 },
 {
-"cloze": "外務大臣として、ポーツマス条約の日本代表をつとめた人物。アメリカと話し合い、関税自主権を取りもどした。<br>👉 答え：＿＿",
+"cloze": "アメリカのセオドア=ルーズベルト大統領のなかだちで結ばれた、日露戦争を終わらせる条約。日本は韓国を指導する権利、旅順・大連を借りる権利、南満州の鉄道、樺太の南半分を手に入れたが、賠償金はとれず、国民の不満が高まった（日比谷焼き打ち事件）。<br>👉 答え：＿＿",
 "ans": [
-"小村寿太郎"
+"ポーツマス条約",
+"ポーツマス"
 ],
 "kana": [
-"こむらじゅたろう"
+"ぽーつますじょうやく",
+"ぽーつます"
 ],
 "choices": [
-"小村寿太郎",
-"陸奥宗光",
-"伊藤博文",
-"岩倉具視"
+"ポーツマス条約",
+"下関条約",
+"日米修好通商条約",
+"日英同盟"
 ],
-"exp": "小村寿太郎（こむらじゅたろう）"
+"exp": "ポーツマス条約（ぽーつますじょうやく）"
 }
 ]
 },
@@ -1796,91 +1947,91 @@ const APP = {
 {
 "q": "明治時代の外交について、正しいものを1つえらぼう",
 "opts": [
-"「植民地」は、ほかの国に支配され、政治を一方的に動かされている国や地域。",
-"「小村寿太郎」は、公家の出身で、明治政府を動かした中心人物の一人。",
-"「日清戦争」は、満州と朝鮮をめぐって争った国との戦争。",
-"「日比谷焼き打ち事件」は、栃木県の銅山から渡良瀬川に有害な物質が流れ出し、洪水のあと田畑や魚に大きな被害が広がったできごと（日本の公害の始まり）。"
+"「ポーツマス条約」は、幕末に欧米の国々と結んだ、領事裁判権を認め、関税自主権をもたない条約。",
+"「下関条約」は、日清戦争を終わらせるために、結ばれた条約。",
+"「植民地」は、君主（天皇）がつくって国民にあたえるという形をとった、国の最高のきまり。",
+"「日朝修好条規」は、ロシアが勢力をのばしてくるのを警戒した日本と、ヨーロッパの大国が結んだ、おたがいに助け合う約束。"
 ],
 "ans": [
-0
+1
 ],
-"exp": "「日比谷焼き打ち事件」はまちがい。その説明は「足尾鉱毒事件」のこと。<br>「小村寿太郎」はまちがい。その説明は「岩倉具視」のこと。<br>「日清戦争」はまちがい。その説明は「日露戦争」のこと。"
+"exp": "「ポーツマス条約」はまちがい。その説明は「不平等条約」のこと。<br>「日朝修好条規」はまちがい。その説明は「日英同盟」のこと。<br>「植民地」はまちがい。その説明は「欽定憲法」のこと。"
 },
 {
 "q": "明治時代の外交について、誤っているものを1つえらぼう",
 "opts": [
-"「日英同盟」は、ロシアが勢力をのばしてくるのを警戒した日本とイギリスが結んだ同盟。",
-"「東郷平八郎」は、日露戦争の日本海海戦で日本の艦隊をひきい、強いといわれたロシアの艦隊を破った海軍の軍人。",
-"「岩倉使節団」は、岩倉具視を全権大使とし、木戸孝允・大久保利通・伊藤博文らが加わって欧米へ向かった一行。",
-"「植民地」は、政府に力が集まり、その命令が国のすみずみまでいきわたる国のしくみ。"
+"「樺太・千島交換条約」は、ロシアと結んだ、樺太をロシアの領土とするかわりに千島列島を日本の領土とした条約。",
+"「甲午農民戦争」は、朝鮮で、外国の勢力を追いはらい政治を改めることをめざしておこった農民の反乱（東学党の乱）。",
+"「ノルマントン号事件」は、栃木県の銅山から渡良瀬川に有害な物質が流れ出し、洪水のあと田畑や魚に大きな被害が広がったできごと（日本の公害の始まり）。",
+"「ポーツマス条約」は、アメリカのセオドア=ルーズベルト大統領のなかだちで結ばれた、日露戦争を終わらせる条約。"
 ],
 "ans": [
-3
+2
 ],
-"exp": "「植民地」はまちがい。その説明は「中央集権国家」のこと。"
+"exp": "「ノルマントン号事件」はまちがい。その説明は「足尾鉱毒事件」のこと。"
 },
 {
 "q": "明治時代の外交について、正しいものを2つえらぼう",
 "opts": [
-"「日清修好条規」は、清との間で結んだ、対等な立場の条約。",
-"「日露戦争」は、朝鮮で、外国の勢力を追いはらい政治を改めることをめざしておこった反乱（東学党の乱）。",
-"「征韓論」は、武力を使ってでも朝鮮に国を開かせようという考え。",
-"「日清戦争」は、満州と朝鮮をめぐって争った国との戦争。"
+"「日英同盟」は、ロシアが勢力をのばしてくるのを警戒した日本とイギリスが結んだ同盟。",
+"「日清戦争」は、満州と朝鮮をめぐって争った国との戦争。",
+"「韓国併合」は、日本が韓国（大韓帝国）を日本の領土に組み入れ、植民地にしたこと。",
+"「小村寿太郎」は、栃木県から出た衆議院議員。"
 ],
 "ans": [
 0,
 2
 ],
-"exp": "「日露戦争」はまちがい。その説明は「甲午農民戦争」のこと。<br>「日清戦争」はまちがい。その説明は「日露戦争」のこと。"
-},
-{
-"q": "明治時代の外交について、正しいものをすべてえらぼう",
-"opts": [
-"「朝鮮総督府」は、韓国併合のあと、日本が朝鮮を治めるためにおいた役所。",
-"「日英同盟」は、ロシアが勢力をのばしてくるのを警戒した日本とイギリスが結んだ同盟。",
-"「安重根」は、初代の韓国統監をつとめた伊藤博文を、満州のハルビンで暗殺した韓国の青年。",
-"「下関条約」は、アメリカのセオドア=ルーズベルト大統領のなかだちで結ばれた、日露戦争を終わらせる条約。"
-],
-"ans": [
-0,
-1,
-2
-],
-"exp": "「下関条約」はまちがい。その説明は「ポーツマス条約」のこと。"
-},
-{
-"q": "明治時代の外交について、正しいものを1つえらぼう",
-"opts": [
-"「陸奥宗光」は、栃木県から出た衆議院議員。",
-"「条約改正」は、大名たちに、治めていた土地（版）と人々（籍）を天皇に返させたこと。",
-"「ポーツマス条約」は、ロシアが勢力をのばしてくるのを警戒した日本と、ヨーロッパの大国が結んだ、おたがいに助け合う約束。",
-"「東郷平八郎」は、日露戦争の日本海海戦で日本の艦隊をひきい、強いといわれたロシアの艦隊を破った海軍の軍人。"
-],
-"ans": [
-3
-],
-"exp": "「ポーツマス条約」はまちがい。その説明は「日英同盟」のこと。<br>「条約改正」はまちがい。その説明は「版籍奉還」のこと。<br>「陸奥宗光」はまちがい。その説明は「田中正造」のこと。"
-},
-{
-"q": "明治時代の外交について、誤っているものを1つえらぼう",
-"opts": [
-"「小村寿太郎」は、外務大臣として、ポーツマス条約の日本代表をつとめた人物。",
-"「日英同盟」は、ロシアが勢力をのばしてくるのを警戒した日本とイギリスが結んだ同盟。",
-"「征韓論」は、国を豊かにし、軍隊を強くすること。",
-"「樺太・千島交換条約」は、ロシアと結んだ、樺太をロシアの領土とするかわりに千島列島を日本の領土とした条約。"
-],
-"ans": [
-2
-],
-"exp": "「征韓論」はまちがい。その説明は「富国強兵」のこと。"
+"exp": "「小村寿太郎」はまちがい。その説明は「田中正造」のこと。<br>「日清戦争」はまちがい。その説明は「日露戦争」のこと。"
 },
 {
 "q": "明治時代の外交について、正しいものをすべてえらぼう",
 "opts": [
 "「植民地」は、ほかの国に支配され、政治を一方的に動かされている国や地域。",
-"「日英同盟」は、ロシアが勢力をのばしてくるのを警戒した日本とイギリスが結んだ同盟。",
-"「日比谷焼き打ち事件」は、賠償金のないポーツマス条約に怒った人々が、東京の日比谷で交番などに火をつけたできごと。",
-"「東郷平八郎」は、日露戦争の日本海海戦で日本の艦隊をひきい、強いといわれたロシアの艦隊を破った海軍の軍人。"
+"「条約改正」は、藩をなくして全国に府と県をおき、中央から送った府知事・県令に治めさせたこと。",
+"「日清戦争」は、朝鮮をめぐって争っていた日本と清との間でおこった戦争。",
+"「日比谷焼き打ち事件」は、賠償金のないポーツマス条約に怒った人々が、東京の日比谷で交番などに火をつけたできごと。"
+],
+"ans": [
+0,
+2,
+3
+],
+"exp": "「条約改正」はまちがい。その説明は「廃藩置県」のこと。"
+},
+{
+"q": "明治時代の外交について、正しいものを1つえらぼう",
+"opts": [
+"「ノルマントン号事件」は、イギリス船ノルマントン号が紀伊半島の沖でしずみ、日本人の乗客は全員なくなったのに、イギリス人の船長は領事裁判で軽いばつですまされたできごと。",
+"「韓国併合」は、下関条約のあと、ロシアがフランスとドイツをさそって、日本に遼東半島を清へ返すようせまったこと。",
+"「日英同盟」は、日本が軍艦の力を背景に、となりの半島の国に結ばせた不平等な条約。",
+"「樺太・千島交換条約」は、日清戦争を終わらせるために結んだ取り決め。"
+],
+"ans": [
+0
+],
+"exp": "「韓国併合」はまちがい。その説明は「三国干渉」のこと。<br>「日英同盟」はまちがい。その説明は「日朝修好条規」のこと。<br>「樺太・千島交換条約」はまちがい。その説明は「下関条約」のこと。"
+},
+{
+"q": "明治時代の外交について、誤っているものを1つえらぼう",
+"opts": [
+"「日比谷焼き打ち事件」は、栃木県の銅山から渡良瀬川に有害な物質が流れ出し、洪水のあと田畑や魚に大きな被害が広がったできごと（日本の公害の始まり）。",
+"「満州」は、中国の東北部の地域。石炭や鉄鉱石などの資源にめぐまれていた。",
+"「植民地」は、ほかの国に支配され、政治を一方的に動かされている国や地域。",
+"「樺太・千島交換条約」は、ロシアと結んだ、樺太をロシアの領土とするかわりに千島列島を日本の領土とした条約。"
+],
+"ans": [
+0
+],
+"exp": "「日比谷焼き打ち事件」はまちがい。その説明は「足尾鉱毒事件」のこと。"
+},
+{
+"q": "明治時代の外交について、正しいものをすべてえらぼう",
+"opts": [
+"「日清修好条規」は、清との間で結んだ、対等な立場の条約。",
+"「韓国併合」は、日本が韓国（大韓帝国）を日本の領土に組み入れ、植民地にしたこと。",
+"「不平等条約」は、幕末に欧米の国々と結んだ、領事裁判権を認め、関税自主権をもたない条約。",
+"「岩倉使節団」は、岩倉具視を全権大使とし、木戸孝允・大久保利通・伊藤博文らが加わって欧米へ向かった一行。"
 ],
 "ans": [
 0,
@@ -1893,16 +2044,16 @@ const APP = {
 {
 "q": "明治時代の外交について、正しいものを2つえらぼう",
 "opts": [
-"「ポーツマス条約」は、明治政府が結んだ、日本として初めての対等な条約。",
-"「征韓論」は、新しい産業を育てて、生産をふやそうとした政策。",
-"「樺太・千島交換条約」は、ロシアと結んだ、樺太をロシアの領土とするかわりに千島列島を日本の領土とした条約。",
-"「日英同盟」は、ロシアが勢力をのばしてくるのを警戒した日本とイギリスが結んだ同盟。"
+"「ポーツマス条約」は、アメリカのセオドア=ルーズベルト大統領のなかだちで結ばれた、日露戦争を終わらせる条約。",
+"「陸奥宗光」は、栃木県から出た衆議院議員。",
+"「不平等条約」は、明治政府が結んだ、日本として初めての対等な条約。",
+"「下関条約」は、日清戦争を終わらせるために、結ばれた条約。"
 ],
 "ans": [
-2,
+0,
 3
 ],
-"exp": "「征韓論」はまちがい。その説明は「殖産興業」のこと。<br>「ポーツマス条約」はまちがい。その説明は「日清修好条規」のこと。"
+"exp": "「陸奥宗光」はまちがい。その説明は「田中正造」のこと。<br>「不平等条約」はまちがい。その説明は「日清修好条規」のこと。"
 }
 ]
 },
@@ -2122,7 +2273,7 @@ const APP = {
 "韓国併合",
 "日朝修好条規",
 "日清戦争",
-"三・一独立運動"
+"日露戦争"
 ],
 "ans": [
 0
@@ -2135,7 +2286,7 @@ const APP = {
 "日清戦争",
 "日露戦争",
 "西南戦争",
-"第一次世界大戦"
+"戊辰戦争"
 ],
 "ans": [
 0
@@ -2859,6 +3010,6 @@ function tDone(st,q,head){
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 (function(){ let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 </script>
-<script src="tf.js?v=202612200117"></script>
+<script src="tf.js?v=202612200119"></script>
 </body>
 </html>

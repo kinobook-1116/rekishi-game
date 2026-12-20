@@ -469,10 +469,11 @@ window.HUBKIT = (function () {
     o.querySelector(".hk-tabs").onclick = function (e) { var b = e.target.closest("[data-t]"); if (b) { tab = b.dataset.t; body.innerHTML = ""; draw(); } };
     var body = o.querySelector(".hk-body");
     function item(e, on) {
-      var g = lookup(e.w); if (g) e = { w: e.w, n: g.d, t: e.t || "", sec: e.sec || "", q: e.q, r: g.r, en: g.en, s: g.s };
+      var g = lookup(e.w); if (g) e = { w: e.w, n: g.d, x: g.x, o: g.o, t: e.t || "", sec: e.sec || "", q: e.q, r: g.r, en: g.en, s: g.s };
       return '<div class="hk-it"><div class="w"><span>' + esc(e.w) + (e.r ? '<small style="font-weight:700;font-size:12px;color:#8a7c69;margin-left:6px">' + esc(e.r) + '</small>' : '') + '</span><button type="button" data-w="' + esc(e.w) + '" aria-label="' + (on ? "はずす" : "入れる") + '">' + (on ? "★" : "☆") + '</button></div>' +
         (e.n ? '<div class="n">' + esc(e.n) + '</div>' : "") +
-        (e.s === "kokugo" ? "" : '<a class="hk-go" href="sougou.html?mode=word&amp;w=' + encodeURIComponent(e.w) + '">▶ この言葉の問題をとく</a>') +
+        (e.x ? '<div class="n">💡' + esc(e.x) + '</div>' : "") +
+        (e.s === "kokugo" || e.o ? "" : '<a class="hk-go" href="sougou.html?mode=word&amp;w=' + encodeURIComponent(e.w) + '">▶ この言葉の問題をとく</a>') +
         '<div class="src">' + esc([e.en, e.t, e.sec].filter(Boolean).join("｜")) + (e.q && e.q !== e.w ? '<br>問題：' + esc(e.q) : "") + '</div></div>';
     }
     function draw() {

@@ -4,6 +4,10 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from kind import kind,parent
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 G=json.loads(open(os.path.join(root,'glossary.js'),encoding='utf-8').read().split('=',1)[1].rsplit(';',1)[0])
+GALL=G
+ERA_OF={}
+for _g in GALL: ERA_OF.setdefault(re.sub(r'（[^）]*）$','',_g['w']),_g['e'])
+G=[g for g in G if not g.get('o')]   # 辞書だけの言葉（glossary/90_jisho-dake.txt）は問題にしない
 # 正式な歴史用語でない言葉（説明の言い回し）は、言葉をえらぶ・書く問題の答えにも語句の選択肢にもしない。
 # 出来事の理解は必要なので、正誤問題（文の形）には使う。辞書にものこす
 NOTERM=set("""室町幕府の滅亡 キリスト教の禁止 下関砲台の占領 鉄道の開通 国会開設の約束 日本の参戦 市民生活の変化 国際連盟からの脱退 ソ連の参戦 連合国軍の占領 男女平等の普通選挙 ソ連の解体 士族の反乱 副葬品""".split())
@@ -237,17 +241,27 @@ EXTRA={"近代の実業家":["岩崎弥太郎","五代友厚","豊田佐吉"],"�
  "開国前後に来た欧米人":["レザノフ@edo2,bakumatsu"],"日本と関わった欧米人":["ガスパル=ヴィレラ@kamakura,azuchi","イグナティウス=ロヨラ@kamakura,azuchi","ルイス=フロイス@kamakura,azuchi"],"アジアの人物":["チンギス=ハン","李成桂","尚巴志"],
  "世界の指導者":["ルーズベルト@showa1,showa2","毛沢東@showa1,showa2"]}
 from kind import NEAR
-PREFER={"台場":["五稜郭","出島","居留地"],"市川房枝":["与謝野晶子","津田梅子","吉野作造"],"平塚らいてう":["与謝野晶子","津田梅子","吉野作造"],"津田梅子":["樋口一葉","与謝野晶子","新渡戸稲造"],"ラジオ放送":["郵便制度","電信","テレビ放送"],"戦国大名":["守護大名","国人","地頭"],"キリシタン大名":["守護大名","宣教師","南蛮人"],"貧窮問答歌":["防人の歌","古今和歌集","風土記"],"太政官":["大宰府","神祇官","国府"],"間宮林蔵":["伊能忠敬","杉田玄白","本居宣長"],"ポーツマス条約":["下関条約","日米修好通商条約","日英同盟"],"貴族院":["衆議院","参議院","枢密院"],"植民地":["租借地","居留地","開港地"],"立憲改進党":["自由党","立憲政友会","憲政会"],"太平洋戦争":["日中戦争","日露戦争","第一次世界大戦"],"解体新書":["蘭学事始","古事記伝","世間胸算用"],"藩校":["寺子屋","鳴滝塾","湯島聖堂"],"冷たい戦争":["朝鮮戦争","ベトナム戦争","第二次世界大戦"],"朝鮮戦争":["ベトナム戦争","日中戦争","太平洋戦争"],"摂政":["関白","太政大臣","征夷大将軍"],"法隆寺":["四天王寺","飛鳥寺","東大寺"]}
+PREFER={"台場":["五稜郭","出島","居留地"],"市川房枝":["与謝野晶子","津田梅子","吉野作造"],"平塚らいてう":["与謝野晶子","津田梅子","吉野作造"],"津田梅子":["樋口一葉","与謝野晶子","新渡戸稲造"],"ラジオ放送":["郵便制度","電信","テレビ放送"],"戦国大名":["守護大名","国人","地頭"],"キリシタン大名":["守護大名","宣教師","南蛮人"],"貧窮問答歌":["防人の歌","古今和歌集","風土記"],"太政官":["大宰府","神祇官","国府"],"間宮林蔵":["伊能忠敬","杉田玄白","本居宣長"],"ポーツマス条約":["下関条約","日米修好通商条約","日英同盟"],"貴族院":["衆議院","参議院","枢密院"],"植民地":["租借地","居留地","開港地"],"立憲改進党":["自由党","立憲政友会","憲政会"],"太平洋戦争":["日中戦争","日露戦争","第一次世界大戦"],"解体新書":["蘭学事始","古事記伝","世間胸算用"],"藩校":["寺子屋","鳴滝塾","湯島聖堂"],"冷たい戦争":["朝鮮戦争","ベトナム戦争","第二次世界大戦"],"朝鮮戦争":["ベトナム戦争","日中戦争","太平洋戦争"],"摂政":["関白","太政大臣","征夷大将軍"],"法隆寺":["四天王寺","飛鳥寺","東大寺"],
+ # あとの時代の言葉を外すと、ひっかけがそろわなくなる言葉（2026-12-20）：同じ時代か前の時代の言葉で
+ "卑弥呼":["倭の五王","ワカタケル大王","大王"],"倭の五王":["卑弥呼","豪族","渡来人"],"蘇我氏":["大伴氏","中臣氏"],
+ "摂政":["大王","遣隋使","防人"],"憲法十七条":["改新の詔","冠位十二階","氏姓制度"],"改新の詔":["憲法十七条","冠位十二階","氏姓制度"],
+ "大化の改新":["壬申の乱","白村江の戦い","冠位十二階"],"公地公民":["氏姓制度","冠位十二階","憲法十七条"],"山上憶良":["行基","鑑真","小野妹子"],
+ "フビライ=ハン":["チンギス=ハン","北条時宗","李舜臣"],"マルコ=ポーロ":["チンギス=ハン","北条時宗","道元"],
+ "三井高利":["山田長政","千利休","井原西鶴"],"山田長政":["三井高利","千利休","井原西鶴"],"儒学":["仏教","神道","道教"],"朱子学":["仏教","神道","道教"],"満州国":["中華民国","清","朝鮮"]}
 # 外国人は数が少ないので、同じグループならどの時代からでも借りる
 FOREIGN={"開国前後に来た欧米人","日本と関わった欧米人","アジアの人物","世界の指導者"}
 def same_kind(g,ws,words,rnd,n):
     """同じ種類の言葉から n 個：同じ時代・同じ分野 → 同じ時代 → となりの時代（±1）→ 時代に合う追加語。遠い時代からは借りない"""
     out=[]
     # 種類の自動判定ではそろわない言葉は、まちがえやすい言葉をここで決める
+    # あとの時代の言葉は、ひっかけの選択肢にも出さない（その時代を初めて学ぶ子は知らない。2026-12-19 木野さん）
+    def later(w):
+        e=ERA_OF.get(base(w))
+        return e in EORD and g['e'] in EORD and EORD.index(e)>EORD.index(g['e'])
     if base(g['w']) in PREFER:
-        out=[([x for x in G if base(x['w'])==w] or [{'w':w,'d':'','k':g['k'],'e':g['e']}])[0] for w in PREFER[base(g['w'])]][:n]
+        out=[([x for x in G if base(x['w'])==w] or [{'w':w,'d':'','k':g['k'],'e':g['e']}])[0] for w in PREFER[base(g['w'])] if not later(w)][:n]
     def add(c):
-        c=[x for x in c if base(x['w']) not in NOTERM and x['k']==g['k'] and ok_distr(g,x) and x not in out and base(x['w'])!=base(g['w'])]
+        c=[x for x in c if base(x['w']) not in NOTERM and x['k']==g['k'] and ok_distr(g,x) and x not in out and base(x['w'])!=base(g['w']) and not later(x['w'])]
         rnd.shuffle(c)
         for x in c:
             if len(out)>=n: break
@@ -257,12 +271,16 @@ def same_kind(g,ws,words,rnd,n):
     if len(out)<n:
         i=EORD.index(g['e']) if g['e'] in EORD else 0
         add([x for x in G if x['e']!=g['e'] and x['e'] in EORD and abs(EORD.index(x['e'])-i)==1])
+    # あとの時代から借りられなくなった分は、2つ前の時代まで（前の時代は習っているのでよい）
+    if len(out)<n:
+        i=EORD.index(g['e']) if g['e'] in EORD else 0
+        add([x for x in G if x['e'] in EORD and i-EORD.index(x['e'])==2])
     if len(out)<n and g['k'] in EXTRA:
         c=[]
         for x in EXTRA[g['k']]:
             x,_,es=x.partition('@')
             if es and g['e'] not in es.split(','): continue
-            if x not in g['d'] and x!=base(g['w']) and not any(base(y['w'])==x for y in out): c.append({'w':x,'d':'','k':g['k'],'e':g['e']})
+            if x not in g['d'] and x!=base(g['w']) and not later(x) and not any(base(y['w'])==x for y in out): c.append({'w':x,'d':'','k':g['k'],'e':g['e']})
         rnd.shuffle(c)
         for x in c:
             if len(out)<n and not any(related(x['w'],y['w']) for y in out): out.append(x)
@@ -273,10 +291,14 @@ def same_kind(g,ws,words,rnd,n):
     # それでも足りない人物は、近い立場（NEAR）の人物から、同じ時代・となりの時代だけ借りる（日本人と外国人はまぜない）
     if len(out)<n and g['k'] in NEAR:
         i=EORD.index(g['e']) if g['e'] in EORD else 0
-        near=[x for x in G if base(x['w']) not in NOTERM and x['k'] in NEAR[g['k']] and x['e'] in EORD and (abs(EORD.index(x['e'])-i)<=1 or g['k'] in FOREIGN) and ok_distr(g,x) and x not in out]
+        near=[x for x in G if base(x['w']) not in NOTERM and x['k'] in NEAR[g['k']] and x['e'] in EORD and (abs(EORD.index(x['e'])-i)<=1 or g['k'] in FOREIGN) and ok_distr(g,x) and x not in out and not later(x['w'])]
         near.sort(key=lambda x:(NEAR[g['k']].index(x['k']),abs(EORD.index(x['e'])-i),rnd.random()))
         for x in near:
             if len(out)<n and not any(related(x['w'],y['w']) for y in out): out.append(x)
+    # それでもそろわないときは、もっと前の時代の同じ種類から（前の時代は習っている）。それでも2つなら3択にする
+    if len(out)<n:
+        i=EORD.index(g['e']) if g['e'] in EORD else 0
+        add([x for x in G if x['e'] in EORD and i-EORD.index(x['e'])>2])
     return out[:n]
 out={}
 for eid,ename,esub in ERAS:
@@ -292,7 +314,7 @@ for eid,ename,esub in ERAS:
         for g in ws:
             if base(g['w']) in NOTERM: continue
             ds=same_kind(g,ws,words,rnd,3)
-            if len(ds)<3: continue
+            if len(ds)<2: continue   # 前の時代の言葉だけで3つそろわないときは3択
             opts=[base(g['w'])]+[base(x['w']) for x in ds]
             cl=clue(g)
             if not cl: continue

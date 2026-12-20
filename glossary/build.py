@@ -13,6 +13,7 @@ for f in sorted(glob.glob(os.path.join(here,'*.txt'))):
         if len(p) not in (4,5): print('skip',f,line[:30]); continue
         g={"w":p[0],"r":p[1],"c":p[2],"e":era,"en":ename,"d":p[3]}
         if len(p)==5 and p[4].strip(): g["x"]=p[4].strip()
+        if 'jisho-dake' in f: g["o"]=1   # 辞書だけ（問題にしない）
         out.append(g)
 js='/* ことばの辞書（glossary/*.txt から build.py で作る。教材の本文をもとに書いた説明） */\nwindow.GLOSSARY='+json.dumps(out,ensure_ascii=False,separators=(',',':'))+';\n'
 open(os.path.join(os.path.dirname(here),'glossary.js'),'w',encoding='utf-8').write(js)
