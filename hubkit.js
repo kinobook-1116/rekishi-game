@@ -641,7 +641,7 @@ window.mapEntries = function (q, M) {
     if (!ret) return;
     var norm = function (h) {
       try { var u = new URL(h, location.href); var p = new URLSearchParams(u.search), a = [];
-        p.forEach(function (v, k) { a.push(k + "=" + v); }); a.sort();
+        p.forEach(function (v, k) { if (k !== "v") a.push(k + "=" + v); }); a.sort();
         return decodeURIComponent(u.pathname.split("/").pop() || "") + "?" + a.join("&"); } catch (e) { return h; }
     };
     var want = norm(ret);
