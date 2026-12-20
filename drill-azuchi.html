@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612201756"></script><script src="admin.js?v=202612201756"></script>
+<head><script src="cloud.js?v=202612202016"></script><script src="admin.js?v=202612202016"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>安土・桃山 分野別ドリル</title>
@@ -102,7 +102,7 @@ h2{font-size:22px;margin:4px 0 8px;font-weight:800}
 .credits summary{cursor:pointer;font-weight:700}
 .credits li{margin:3px 0;word-break:break-all}
 .mapbox{margin:10px 0;border:3px solid var(--line);border-radius:14px;overflow:hidden;background:#cfe6f2}
-.mapbox svg{display:block;width:100%;height:auto}
+.mapbox svg{display:block;width:100%;height:auto;max-height:max(300px,calc(100vh - 260px));overflow:visible}
 .mapbox .sea{fill:#cfe6f2}.mapbox .land path{fill:#f6efdf;stroke:#b9ad95;stroke-width:1.2}.mapbox .lake{fill:#cfe6f2;stroke:#9cc3d8;stroke-width:1.2}
 .mapbox .ml{font:700 19px "M PLUS 1p",sans-serif;fill:#9a8c74;text-anchor:middle;pointer-events:none}.mapbox .ml.w{fill:#5b8fae}
 .mhint .mh{background:#fff8e1;border:1px solid #f0d58a;border-radius:10px;padding:8px 12px;margin:6px 0;font-weight:700}.mhbtn{margin:6px 0 8px}
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612201756"></script><script src="hubkit.js?v=202612201756"></script><script src="imgsrc.js?v=202612201756"></script><script src="items.js?v=202612201756"></script><script src="maps.js?v=202612201756"></script><script src="cats.js?v=202612201756"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612202016"></script><script src="hubkit.js?v=202612202016"></script><script src="imgsrc.js?v=202612202016"></script><script src="items.js?v=202612202016"></script><script src="maps.js?v=202612202016"></script><script src="cats.js?v=202612202016"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -2475,8 +2475,42 @@ function tDone(st,q,head){
 }
 
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
-(function(){ let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
+/* 再読み込みしても、とちゅうの問題からつづける（2026-12-20 Museの報告）。
+   問題を出すたびに S をこのタブの sessionStorage に入れ、ページを開き直したら同じ問題から。ステージ結果・一覧にもどると消す */
+const SNAPK="hub-snap:"+(location.pathname.split("/").pop()||"index.html")+location.search.replace(/[?&]v=[^&]*/,"");
+function snapSave(fn){ try{ if(S&&S.plan) sessionStorage.setItem(SNAPK, JSON.stringify({t:Date.now(),fn,S})); }catch(e){} }
+function snapClear(){ try{ sessionStorage.removeItem(SNAPK); }catch(e){} }
+function snapWrap(){
+  ["drawMap","drawSort","drawMatch","drawOrder","drawFlow","drawPick","drawType","drawTf"].forEach(n=>{
+    const f=window[n]; if(typeof f!=="function"||f.__snap) return;
+    const w=function(){ const r=f.apply(this,arguments); snapSave(n); return r; }; w.__snap=1; window[n]=w;
+  });
+  ["stageEnd","finalScreen","goTitle"].forEach(n=>{
+    const f=window[n]; if(typeof f!=="function"||f.__snap) return;
+    const w=function(){ snapClear(); return f.apply(this,arguments); }; w.__snap=1; window[n]=w;
+  });
+}
+snapWrap();
+function snapResume(d){
+  snapWrap();
+  const f=window[d.fn]; if(typeof f!=="function"||!APP.stages[d.S.si]) return false;
+  S=d.S; header(); f(APP.stages[S.si]);
+  const top=app.querySelector(".card");
+  if(top){ const n=document.createElement("div"); n.className="small"; n.style.cssText="margin:0 0 8px;padding:6px 10px;border-radius:10px;background:#fff3d6;font-weight:700";
+    n.innerHTML=`⏯ 前のつづきから再開したよ <button class="btn sub" style="display:inline-block;width:auto;margin:0 0 0 6px;padding:4px 10px;font-size:13px" onclick="snapClear();startRun([${S.si}])">最初からやり直す</button>`;
+    top.insertBefore(n,top.firstChild); }
+  toTop(); return true;
+}
+(function(){
+  let d=null; try{ d=JSON.parse(sessionStorage.getItem(SNAPK)||"null"); }catch(e){}
+  if(d&&d.S&&Date.now()-d.t<6*3600e3){
+    const go=()=>{ if(!snapResume(d)) snapClear(); };
+    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",go,{once:true}); else go();
+    return;
+  }
+  let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
+document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612201756"></script>
+<script src="tf.js?v=202612202016"></script>
 </body>
 </html>

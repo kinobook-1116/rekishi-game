@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612201756"></script><script src="admin.js?v=202612201756"></script>
+<head><script src="cloud.js?v=202612202016"></script><script src="admin.js?v=202612202016"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>室町の相談役 ～室町時代～</title>
@@ -102,7 +102,7 @@ th{background:#f6ecda;font-weight:800}
 .inbox input:focus{outline:none;border-color:var(--red)}
 .hintbox{margin-top:10px;background:#fff6dc;border:2px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:700}
 .mapbox{margin:10px 0;border:3px solid var(--line);border-radius:14px;overflow:hidden;background:#cfe6f2}
-.mapbox svg{display:block;width:100%;height:auto}
+.mapbox svg{display:block;width:100%;height:auto;max-height:max(300px,calc(100vh - 260px));overflow:visible}
 .mapbox .sea{fill:#cfe6f2}.mapbox .land path{fill:#f6efdf;stroke:#b9ad95;stroke-width:1.2}.mapbox .lake{fill:#cfe6f2;stroke:#9cc3d8;stroke-width:1.2}.mapbox .pf path,.mapbox path.pf{fill:#f6efdf;stroke:#b9ad95;stroke-width:1.2}
 .mdot{cursor:pointer}.mdot .hit{fill:transparent}.mdot .dot{fill:#e3a72f;stroke:#fff;stroke-width:5}
 .mdot:hover .dot{fill:#c98a14}.mlab{font:800 26px "M PLUS 1p",sans-serif;fill:#2b2622;paint-order:stroke;stroke:#fff;stroke-width:7;display:none;pointer-events:none}
@@ -188,7 +188,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612201756"></script><script src="hubkit.js?v=202612201756"></script><script src="items.js?v=202612201756"></script><script src="cats.js?v=202612201756"></script><script src="maps.js?v=202612201756"></script><script src="simmaps/muromachi-soudan.js?v=5ddf5c0c"></script>
+</script><script src="buddy.js?v=202612202016"></script><script src="hubkit.js?v=202612202016"></script><script src="items.js?v=202612202016"></script><script src="cats.js?v=202612202016"></script><script src="maps.js?v=202612202016"></script><script src="simmaps/muromachi-soudan.js?v=5ddf5c0c"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -961,13 +961,16 @@ function submitInput(){
   if(!nv){ document.getElementById("hint").innerHTML='<div class="hintbox">答えを入力してね</div>'; return; }
   const {s} = cur(); const step=state.step; const inp = stepInput(s, step);
   HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(step), step:step===1?"判断":"理由", ans:v, ok:inp.ans.some(a=>norm(a)===nv), correct:inp.ans[0], kind:"記述", mode:state.review?"復習":"本番", note:[(!inp.ans.some(a=>norm(a)===nv)&&(inp.kana.some(k=>norm(k)===nv)||mixOK(inp.ans,inp.kana,nv)))?"読みは合っている（漢字で書けず）":"", hintNote(step)].filter(Boolean).join("・")});
+  document.getElementById("hint").innerHTML=""; document.getElementById("res").innerHTML="";
   if(inp.ans.some(a=>norm(a)===nv)){
     state.answered=true; el.disabled=true;
+    const again = state.tallied[step];
     tally(true, step, v);
+    const head = again ? `✅ こんどは正解！「${inp.ans[0]}」<span class='small'>（正答率に数えるのは1回目で当てたときだけ）</span>` : `⭐ 正解！「${inp.ans[0]}」`;
     if(step===1){
-      showRes(`<div class="result good"><div class="head">⭐ 正解！「${inp.ans[0]}」</div><div>…でも、まだ終わりじゃない。つぎの質問が来るぞ！</div></div>
+      showRes(`<div class="result good"><div class="head">${head}</div><div>…でも、まだ終わりじゃない。つぎの質問が来るぞ！</div></div>
         <button class="btn main" onclick="toWhy()">つぎへ ▶</button>`);
-    } else finishScene(true, `⭐ 正解！「${inp.ans[0]}」`);
+    } else finishScene(!again, head);
     renderTop();
     return;
   }
@@ -979,15 +982,17 @@ function submitInput(){
 }
 function giveUp(){ if(state.answered) return; const {c,s}=cur(); HUB.log({sec:c.no+" "+c.title, q:SCQ(state.step), step:state.step===1?"判断":"理由", ans:"（わからない）", ok:false, correct:(stepInput(s,state.step)||{ans:[""]}).ans[0], kind:"記述", mode:state.review?"復習":"本番", note:hintNote(state.step)}); wrongInput(""); }
 function wrongInput(v){
-  state.answered=true;
   const {s}=cur(); const step=state.step;
   tally(false, step, v?v:"（わからない）", "");
   state.fb[step]=true;
   renderTop();
   if(!v){ state.answered=false; render(); return; }  /* わからない：すぐ選択肢を出す（2026-12-18 木野さん） */
-  showRes(`<div class="result bad"><div class="head">${v?`💦 「${v}」はちがうみたい…`:"🤔 だいじょうぶ、ここから思い出そう"}</div><div>選択肢から選んで、再チャレンジ！</div></div>
+  /* まちがえても、入力欄はそのまま使える（書き直して「こたえる」を押せば判定する。2026-12-20 Museの報告） */
+  const el=document.getElementById("ansIn"); if(el){ el.select(); }
+  showRes(`<div class="result bad"><div class="head">💦 「${esc(v)}」はちがうみたい…</div><div>上の欄に書き直してもう一度こたえるか、選択肢から選んで再チャレンジ！</div></div>
     <button class="btn main" onclick="rewind()">🔁 選択肢から再チャレンジ</button>`);
 }
+function esc(t){ return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 
 /* 1段目：選ぶ */
 function pick(idx){
@@ -1188,7 +1193,23 @@ function retryEnd(){
 }
 
 titleScreen();
-if(window.CATS) CATS.auto(CHAPTERS.map(c=>c.title), startGame);
+/* 再読み込みしても、とちゅうの場面からつづける（2026-12-20 Museの報告）。場面を出すたびにこのタブの sessionStorage へ。タイトル・章のまとめで消す */
+const SNAPK="hub-snap:"+(location.pathname.split("/").pop()||"")+location.search.replace(/[?&]v=[^&]*/,"");
+function snapClear(){ try{ sessionStorage.removeItem(SNAPK); }catch(e){} }
+(function(){
+  const f0=scene; scene=function(){ const r=f0.apply(this,arguments); try{ sessionStorage.setItem(SNAPK, JSON.stringify({t:Date.now(),state,rl:retryList,ri,rs:rScore})); }catch(e){} return r; };
+  ["titleScreen","chapterEnd","retryEnd"].forEach(n=>{ const f=window[n]; window[n]=function(){ snapClear(); return f.apply(this,arguments); }; });
+})();
+(function(){
+  let d=null; try{ d=JSON.parse(sessionStorage.getItem(SNAPK)||"null"); }catch(e){}
+  if(d&&d.state&&Date.now()-d.t<6*3600e3&&CHAPTERS[d.state.ci]){
+    state=d.state; retryList=d.rl||[]; ri=d.ri||0; rScore=d.rs||0;
+    try{ scene(); const top=app.querySelector(".card"); if(top){ const n=document.createElement("div"); n.className="small"; n.style.cssText="margin:0 0 8px;padding:6px 10px;border-radius:10px;background:#fff3d6;font-weight:700";
+      n.innerHTML='⏯ 前のつづきから再開したよ <button class="btn sub" style="display:inline-block;width:auto;margin:0 0 0 6px;padding:4px 10px;font-size:13px" onclick="titleScreen()">タイトルにもどる</button>'; top.insertBefore(n,top.firstChild); } return; }
+    catch(e){ snapClear(); titleScreen(); }
+  }
+  if(window.CATS) CATS.auto(CHAPTERS.map(c=>c.title), startGame);
+})();
 </script>
 </body>
 </html>

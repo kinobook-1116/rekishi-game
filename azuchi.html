@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612201756"></script><script src="admin.js?v=202612201756"></script>
+<head><script src="cloud.js?v=202612202016"></script><script src="admin.js?v=202612202016"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>天下統一への道！安土・桃山時代</title>
@@ -102,7 +102,7 @@ h2{font-size:22px;margin:4px 0 8px;font-weight:800}
 .credits summary{cursor:pointer;font-weight:700}
 .credits li{margin:3px 0;word-break:break-all}
 .mapbox{margin:10px 0;border:3px solid var(--line);border-radius:14px;overflow:hidden;background:#cfe6f2}
-.mapbox svg{display:block;width:100%;height:auto}
+.mapbox svg{display:block;width:100%;height:auto;max-height:max(300px,calc(100vh - 260px));overflow:visible}
 .mapbox .sea{fill:#cfe6f2}.mapbox .land path{fill:#f6efdf;stroke:#b9ad95;stroke-width:1.2}.mapbox .lake{fill:#cfe6f2;stroke:#9cc3d8;stroke-width:1.2}
 .mapbox .ml{font:700 19px "M PLUS 1p",sans-serif;fill:#9a8c74;text-anchor:middle;pointer-events:none}.mapbox .ml.w{fill:#5b8fae}
 .mdot{cursor:pointer}.mdot .hit{fill:transparent}.mdot .dot{fill:#e3a72f;stroke:#fff;stroke-width:5;transition:r .15s}
@@ -177,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612201756"></script><script src="hubkit.js?v=202612201756"></script><script src="imgsrc.js?v=202612201756"></script><script src="items.js?v=202612201756"></script><script src="cats.js?v=202612201756"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612202016"></script><script src="hubkit.js?v=202612202016"></script><script src="imgsrc.js?v=202612202016"></script><script src="items.js?v=202612202016"></script><script src="cats.js?v=202612202016"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
