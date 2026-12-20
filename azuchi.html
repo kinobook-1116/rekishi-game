@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612192324"></script><script src="admin.js?v=202612192324"></script>
+<head><script src="cloud.js?v=202612200015"></script><script src="admin.js?v=202612200015"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>天下統一への道！安土・桃山時代</title>
@@ -176,7 +176,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612192324"></script><script src="hubkit.js?v=202612192324"></script><script src="items.js?v=202612192324"></script><script src="cats.js?v=202612192324"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612200015"></script><script src="hubkit.js?v=202612200015"></script><script src="items.js?v=202612200015"></script><script src="cats.js?v=202612200015"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -292,6 +292,21 @@ const APP = {
       {q:"秀吉が全国の田畑の広さや土地のよしあしを調べ、収穫高を石高で表したのは？",opts:["太閤検地","刀狩","楽市・楽座","地租改正"],ans:0,exp:"太閤検地。田畑ごとに実際に耕す百姓を検地帳に登録して年貢を納めさせたので、荘園領主の権利は否定され、荘園制はなくなった。刀狩は百姓から武器を取りあげた政策で、検地とあわせて兵農分離が進んだ。楽市・楽座は信長、地租改正は明治政府。"}
      ]},
 
+    {type:"sort", name:"写真で仕分け　室町？安土桃山？", intro:"写真の建物や絵が、室町時代のものか安土桃山時代のものか仕分けよう。落ち着いた室町の文化と、豪華で力強い桃山文化をくらべるよ。", ask:"どっちの時代？",
+     bins:["室町時代","安土桃山時代"],
+     items:[
+      ["金閣",0,"足利義満が建てた（北山文化）",null,"art_kinkaku.jpg"],
+      ["銀閣",0,"足利義政が建てた（東山文化）",null,"art_ginkaku.jpg"],
+      ["雪舟の水墨画",0,"墨の濃い・うすいだけでえがいた（東山文化）",null,"art_sesshu.jpg"],
+      ["姫路城",1,"高くそびえる天守。天下人や大名の力を見せる城",null,"art_himeji.jpg"],
+      ["狩野永徳『唐獅子図屏風』",1,"金ぱくの地にあざやかな色でえがいた障壁画",null,"art_karajishi.jpg"]
+     ]},
+    {type:"pick", name:"写真で見よう　桃山文化", intro:"写真を見て答えよう。🔍タップで大きくなるよ。", ask:"",
+     qs:[
+      {img:"art_himeji.jpg",q:"「白鷺城」ともよばれる、写真の城は？",opts:["姫路城","大阪城","安土城","伏見城"],ans:0,exp:"<b>姫路城</b>（兵庫県）。白いかべが美しく、白鷺城ともよばれる。高い天守は、大名の力を見せつけるためのもの。1993年に法隆寺とともに日本で最初の世界遺産になった。"},
+      {img:"art_karajishi.jpg",q:"写真の『唐獅子図屏風』をえがいた画家は？",opts:["狩野永徳","雪舟","千利休","出雲の阿国"],ans:0,exp:"<b>狩野永徳</b>。信長や秀吉に仕え、城のふすまやびょうぶに、金ぱくの地にあざやかな色で力強い絵をえがいた（障壁画）。雪舟の水墨画（室町）とくらべると、桃山文化の豪華さがよくわかる。"},
+      {img:"art_karajishi.jpg",q:"写真のように、城や寺のふすま・びょうぶ・かべなどにえがかれた絵を何という？",opts:["障壁画","水墨画","大和絵","茶の湯"],ans:0,exp:"<b>障壁画</b>。広い城の部屋をかざり、天下人の力を見せた。狩野永徳の『唐獅子図屏風』が代表作。"}
+     ]},
     {type:"type", name:"書いて覚えよう", intro:"用語を漢字で書けるかチャレンジ！ひらがなで読みが合っていたら教えてくれるよ。", q:"＿＿に入る言葉は？",
      qs:[
       {cloze:"1543年、鉄砲が伝わった島＝＿＿",ans:["種子島"],kana:["たねがしま"],choices:["種子島","屋久島","対馬","平戸"],exp:"種子島（鹿児島県）。 【種子島】1543年に鉄砲が伝えられた島（鹿児島県）。伝わった鉄砲は種子島銃ともよばれた。"},
@@ -319,6 +334,7 @@ const APP = {
 
 </script>
 <script>
+APP.credits=(APP.credits||[]).concat(["写真・作品画像はWikimedia Commonsなどから、出典を書けば使ってよいものを縮小して使っています（CCはクリエイティブ・コモンズの略）。", "金閣：写真 Jaycangel（CC BY-SA 3.0）", "銀閣：写真 Moja（CC BY-SA 3.0）", "雪舟『秋冬山水図』冬景図：ColBase 国立博物館所蔵品統合検索システム（東京国立博物館所蔵、CC BY 4.0）", "姫路城：写真 Reggaeman／パブリックドメイン", "狩野永徳『唐獅子図屏風』：パブリックドメイン"]);
 const ICON={map:"🗾",sort:"🗂",match:"🔗",order:"⏳",pick:"🔍",type:"✍️",flow:"➡️"};
 const KIND={map:"地図でさがせ",sort:"仕分け",match:"ペア合わせ",order:"ならべかえ",pick:"さがせ！",type:"書いてこたえる",flow:"流れをつなげ"};
 const MK=["ア","イ","ウ","エ","オ"];
@@ -586,12 +602,13 @@ function playMatch(st){
   S.L=shuffle(st.pairs.map((p,i)=>i)); S.R=shuffle(st.pairs.map((p,i)=>i)); S.sel=null; S.mdone=[]; S.mmiss={}; S.mqrs=st.pairs.map(p=>QR(st,p[0],"",1));
   drawMatch(st);
 }
+function MIMG(p,h){ return p&&p[3]?`<img src="${IMG(p[3])}" alt="" style="display:block;max-width:100%;max-height:${h||96}px;margin:0 auto 4px;border-radius:6px">`:""; }
 function drawMatch(st,fb){
   app.innerHTML=`<div class="card">
     <div class="small">${st.ask||"ペアになるものをつなごう"}（${S.mdone.length} / ${st.pairs.length}）</div>
     <div class="mcols" style="margin-top:8px">
-      <div>${S.L.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""} ${S.sel===i?"sel":""}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mL(${i})">${st.pairs[i][0]}${S.mdone.includes(i)?"":S.mqrs[i]}</button>`).join("")}</div>
-      <div>${S.R.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""}" id="mr${i}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mR(${i})">${st.pairs[i][1]}</button>`).join("")}</div>
+      <div>${S.L.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""} ${S.sel===i?"sel":""}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mL(${i})">${st.pairs[i][4]==="L"?MIMG(st.pairs[i]):""}${st.pairs[i][0]}${S.mdone.includes(i)?"":S.mqrs[i]}</button>`).join("")}</div>
+      <div>${S.R.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""}" id="mr${i}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mR(${i})">${st.pairs[i][4]==="L"?"":MIMG(st.pairs[i])}${st.pairs[i][1]}</button>`).join("")}</div>
     </div>
     <div id="fb">${fb||""}</div>
   </div>`;
@@ -606,8 +623,8 @@ function mR(j){
   if(i===j){
     if(!S.mmiss[i]) mark(true);
     S.mdone.push(i); S.sel=null; stepDone();
-    const fb=`<div class="fb good">⭕ ${st.pairs[i][0]} ＝ ${st.pairs[i][1]}${st.pairs[i][2]?`<div class="n">${st.pairs[i][2]}</div>`:""}</div>`;
-    if(S.mdone.length===st.pairs.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.pairs.map(p=>p[0]),!Object.keys(S.mmiss).length); }catch(e){} app.innerHTML=`<div class="card">${fb}<div class="exp">${st.pairs.map(p=>`<div style="margin-bottom:8px">・<b>${p[0]} ＝ ${p[1]}</b>${p[2]?`<div style="font-size:14px;margin:2px 0 0 1em">${p[2]}</div>`:""}</div>`).join("")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
+    const fb=`<div class="fb good">${MIMG(st.pairs[i],140)}⭕ ${st.pairs[i][0]} ＝ ${st.pairs[i][1]}${st.pairs[i][2]?`<div class="n">${st.pairs[i][2]}</div>`:""}</div>`;
+    if(S.mdone.length===st.pairs.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.pairs.map(p=>p[0]),!Object.keys(S.mmiss).length); }catch(e){} app.innerHTML=`<div class="card">${fb}<div class="exp">${st.pairs.map(p=>`<div style="margin-bottom:8px;overflow:hidden">${p[3]?`<img src="${IMG(p[3])}" alt="" style="height:56px;float:right;margin:0 0 4px 8px;border-radius:4px">`:""}・<b>${p[0]} ＝ ${p[1]}</b>${p[2]?`<div style="font-size:14px;margin:2px 0 0 1em">${p[2]}</div>`:""}</div>`).join("")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
     drawMatch(st,fb);
   }else{
     if(!S.mmiss[i]){ S.mmiss[i]=1; mark(false,{si:S.si,q:st.pairs[i][0],a:st.pairs[i][1]}); }

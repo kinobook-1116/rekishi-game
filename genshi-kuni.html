@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612192324"></script><script src="admin.js?v=202612192324"></script>
+<head><script src="cloud.js?v=202612200015"></script><script src="admin.js?v=202612200015"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ムラからクニへ！原始・古墳</title>
@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612192324"></script><script src="hubkit.js?v=202612192324"></script><script src="items.js?v=202612192324"></script><script src="cats.js?v=202612192324"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612200015"></script><script src="hubkit.js?v=202612200015"></script><script src="items.js?v=202612200015"></script><script src="cats.js?v=202612200015"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -278,6 +278,22 @@ const APP = {
       {items:["大和の豪族が大王を中心にまとまる","ヤマト政権の力が各地に広がる","各地の豪族も前方後円墳をつくるようになる"],exp:"埼玉と熊本から「ワカタケル大王」の名の刀剣が出たことが、九州から関東まで従えた証拠。"}
      ]},
 
+    {type:"sort", name:"写真で仕分け　縄文？弥生？", intro:"本物の出土品の写真じゃ。写真をよく見て、縄文時代のものか弥生時代のものか仕分けよう。🔍タップで大きくなるぞ。", ask:"この出土品はどっちの時代？",
+     bins:["縄文時代","弥生時代"],
+     items:[
+      ["縄文土器（火焔型土器）",0,"厚手で黒っぽく、縄目や炎のようなかざりがある。新潟県で出土",null,"art_kaen.jpg"],
+      ["土偶",0,"人の形をした焼き物。めぐみや子どもが生まれることをいのったと考えられている。青森県で出土",null,"art_dogu.jpg"],
+      ["弥生土器",1,"うすくてかたく、赤っぽい。もようが少なく、すっきりした形",null,"art_yayoi.jpg"],
+      ["銅鐸",1,"大陸から伝わった青銅器。米づくりの祭りに使ったと考えられている",null,"art_dotaku.jpg"]
+     ]},
+    {type:"pick", name:"写真で見よう　原始・古墳", intro:"写真を見て、名前や時代を答えよう。見た目の特ちょうをつかめば、テストの資料問題もこわくないぞ。", ask:"",
+     qs:[
+      {img:"art_kaen.jpg",q:"写真の土器は、何時代のもの？",opts:["縄文時代","弥生時代","古墳時代","旧石器時代"],ans:0,exp:"<b>縄文土器</b>。表面の縄目のもようや、炎のように盛り上がったかざりが特ちょう。厚手で黒っぽい色をしている（写真は新潟県で出土した火焔型土器）。旧石器時代にはまだ土器がなかった。"},
+      {img:"art_yayoi.jpg",q:"写真の土器は、何時代のもの？",opts:["弥生時代","縄文時代","古墳時代","旧石器時代"],ans:0,exp:"<b>弥生土器</b>。高い温度で焼けるようになり、うすくてかたく、赤っぽい色になった。もようが少なく、すっきりした形。<br><b>くらべよう</b>：縄文土器は厚くて黒っぽく、縄目やかざりが多い。弥生土器はうすくてかたく、赤っぽくて、すっきりした形。"},
+      {img:"art_dogu.jpg",q:"写真のような、人の形をした焼き物を何という？",opts:["土偶","埴輪","銅鐸","弥生土器"],ans:0,exp:"<b>土偶</b>（縄文時代）。えものや木の実のめぐみ、子どもが生まれることなどをいのってつくったと考えられている。写真は青森県で出土した、目がゴーグルのように見える土偶。<b>土偶＝縄文、埴輪＝古墳</b>。時代をまちがえないように。"},
+      {img:"art_dotaku.jpg",q:"写真の青銅器を何という？",opts:["銅鐸","土偶","埴輪","石包丁"],ans:0,exp:"<b>銅鐸</b>（弥生時代）。米づくりといっしょに大陸から伝わった青銅器の一つで、豊作をいのる祭りに使われたと考えられている。表面に、米づくりやくらしの絵がえがかれたものもある。"},
+      {img:"art_haniwa.jpg",q:"古墳の上やまわりにならべられた、写真の焼き物を何という？",opts:["埴輪","土偶","銅鐸","縄文土器"],ans:0,exp:"<b>埴輪</b>（古墳時代）。はじめは筒の形（円筒埴輪）が多く、やがて人・馬・家などの形のものもつくられた。写真は、よろいとかぶとをつけた武人の埴輪。当時の服装や武具がわかる。"}
+     ]},
     {type:"pick", name:"まちがいさがし・なかまはずれ", intro:"4つのうち1つだけ、まちがいやなかまはずれがまじっておる。見つけ出せ！", ask:"",
      qs:[
       {q:"縄文時代について、<b>まちがっている</b>文は？",opts:["石包丁で稲の穂をつみとった","竪穴住居に住んでいた","骨角器でつりばりをつくった","土偶をつくっていのった"],ans:0,exp:"石包丁は弥生時代の道具。縄文時代には米づくりはまだ広まっていない。",why:{1:"これは正しいよ。縄文時代に竪穴住居が広まった。",2:"これは正しいよ。シカの角やけものの骨を使った。",3:"これは正しいよ。女性の姿をしたものが多い。"}},
@@ -327,6 +343,7 @@ const APP = {
      ]}
   ]
 };
+APP.credits=(APP.credits||[]).concat(["写真・作品画像はWikimedia Commonsなどから、出典を書けば使ってよいものを縮小して使っています（CCはクリエイティブ・コモンズの略）。", "火焔型土器（伝 新潟県長岡市馬高出土）：写真 Saigen Jiro／パブリックドメイン", "遮光器土偶（青森県つがる市亀ヶ岡出土）：写真 Saigen Jiro／パブリックドメイン", "弥生土器の壺：The Metropolitan Museum of Art（CC0）", "銅鐸：The Metropolitan Museum of Art（CC0）", "埴輪 武装男子像：The Metropolitan Museum of Art（CC0）"]);
 
 const ICON={sort:"🗂",match:"🔗",order:"⏳",pick:"🔍",type:"✍️",flow:"➡️"};
 const KIND={sort:"仕分け",match:"ペア合わせ",order:"ならべかえ",pick:"さがせ！",type:"書いてこたえる",flow:"流れをつなげ"};
@@ -533,12 +550,13 @@ function playMatch(st){
   S.L=shuffle(st.pairs.map((p,i)=>i)); S.R=shuffle(st.pairs.map((p,i)=>i)); S.sel=null; S.mdone=[]; S.mmiss={}; S.mqrs=st.pairs.map(p=>QR(st,p[0],"",1));
   drawMatch(st);
 }
+function MIMG(p,h){ return p&&p[3]?`<img src="${IMG(p[3])}" alt="" style="display:block;max-width:100%;max-height:${h||96}px;margin:0 auto 4px;border-radius:6px">`:""; }
 function drawMatch(st,fb){
   app.innerHTML=`<div class="card">
     <div class="small">${st.ask||"ペアになるものをつなごう"}（${S.mdone.length} / ${st.pairs.length}）</div>
     <div class="mcols" style="margin-top:8px">
-      <div>${S.L.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""} ${S.sel===i?"sel":""}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mL(${i})">${st.pairs[i][0]}${S.mdone.includes(i)?"":S.mqrs[i]}</button>`).join("")}</div>
-      <div>${S.R.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""}" id="mr${i}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mR(${i})">${st.pairs[i][1]}</button>`).join("")}</div>
+      <div>${S.L.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""} ${S.sel===i?"sel":""}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mL(${i})">${st.pairs[i][4]==="L"?MIMG(st.pairs[i]):""}${st.pairs[i][0]}${S.mdone.includes(i)?"":S.mqrs[i]}</button>`).join("")}</div>
+      <div>${S.R.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""}" id="mr${i}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mR(${i})">${st.pairs[i][4]==="L"?"":MIMG(st.pairs[i])}${st.pairs[i][1]}</button>`).join("")}</div>
     </div>
     <div id="fb">${fb||""}</div>
   </div>`;
@@ -553,8 +571,8 @@ function mR(j){
   if(i===j){
     if(!S.mmiss[i]) mark(true);
     S.mdone.push(i); S.sel=null; stepDone();
-    const fb=`<div class="fb good">⭕ ${st.pairs[i][0]} ＝ ${st.pairs[i][1]}${st.pairs[i][2]?`<div class="n">${st.pairs[i][2]}</div>`:""}</div>`;
-    if(S.mdone.length===st.pairs.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.pairs.map(p=>p[0]),!Object.keys(S.mmiss).length); }catch(e){} app.innerHTML=`<div class="card">${fb}<div class="exp">${st.pairs.map(p=>`<div style="margin-bottom:8px">・<b>${p[0]} ＝ ${p[1]}</b>${p[2]?`<div style="font-size:14px;margin:2px 0 0 1em">${p[2]}</div>`:""}</div>`).join("")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
+    const fb=`<div class="fb good">${MIMG(st.pairs[i],140)}⭕ ${st.pairs[i][0]} ＝ ${st.pairs[i][1]}${st.pairs[i][2]?`<div class="n">${st.pairs[i][2]}</div>`:""}</div>`;
+    if(S.mdone.length===st.pairs.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.pairs.map(p=>p[0]),!Object.keys(S.mmiss).length); }catch(e){} app.innerHTML=`<div class="card">${fb}<div class="exp">${st.pairs.map(p=>`<div style="margin-bottom:8px;overflow:hidden">${p[3]?`<img src="${IMG(p[3])}" alt="" style="height:56px;float:right;margin:0 0 4px 8px;border-radius:4px">`:""}・<b>${p[0]} ＝ ${p[1]}</b>${p[2]?`<div style="font-size:14px;margin:2px 0 0 1em">${p[2]}</div>`:""}</div>`).join("")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
     drawMatch(st,fb);
   }else{
     if(!S.mmiss[i]){ S.mmiss[i]=1; mark(false,{si:S.si,q:st.pairs[i][0],a:st.pairs[i][1]}); }

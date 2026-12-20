@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612192324"></script><script src="admin.js?v=202612192324"></script>
+<head><script src="cloud.js?v=202612200015"></script><script src="admin.js?v=202612200015"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>天皇中心の国づくり！飛鳥時代</title>
@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612192324"></script><script src="hubkit.js?v=202612192324"></script><script src="items.js?v=202612192324"></script><script src="cats.js?v=202612192324"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612200015"></script><script src="hubkit.js?v=202612200015"></script><script src="items.js?v=202612200015"></script><script src="cats.js?v=202612200015"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -263,6 +263,11 @@ const APP = {
       {items:["天智天皇が亡くなる","壬申の乱で大海人皇子が勝つ","天武天皇として天皇の力を強める"],exp:"豪族の力が弱まり、天皇中心の国づくりが一気に進んだ。"}
      ]},
 
+    {type:"pick", name:"写真で見よう　飛鳥の文化", intro:"写真を見て答えよう。🔍タップで大きくなるぞ。", ask:"",
+     qs:[
+      {img:"art_horyuji.jpg",q:"写真の寺は、聖徳太子が建てたとされる寺。今に残る木造建築では世界で最も古い。この寺は？",opts:["法隆寺","藤原京","大仙古墳","高松塚古墳"],ans:0,exp:"<b>法隆寺</b>（奈良県斑鳩町）。左が金堂、右が五重塔。一度焼けて建て直されたが、それでも今に残る木造建築では世界で最も古い。1993年に姫路城とともに日本で最初の世界遺産になった。飛鳥文化を代表する寺。"},
+      {img:"art_horyuji.jpg",q:"写真の法隆寺は、何文化を代表する寺？",opts:["飛鳥文化","白鳳文化","天平文化","国風文化"],ans:0,exp:"<b>飛鳥文化</b>。7世紀前半、聖徳太子のころの、日本で最初の仏教文化。朝鮮半島や中国（南北朝）、さらに遠くインドや西アジアのえいきょうも受けている。白鳳文化はそのあと、天武・持統天皇のころの文化。"}
+     ]},
     {type:"pick", name:"まちがいさがし・なかまはずれ", intro:"4つのうち1つだけ、まちがいやなかまはずれがまじっておる。見つけ出せ！", ask:"",
      qs:[
       {q:"聖徳太子について、<b>まちがっている</b>文は？",opts:["中臣鎌足と手を組み、蘇我氏をほろぼした","推古天皇の摂政になった","冠位十二階を定めた","遣隋使を送った"],ans:0,exp:"蘇我氏をほろぼしたのは中大兄皇子と中臣鎌足（645年）。太子は蘇我馬子と協力していた。",why:{1:"これは正しいよ。593年。",2:"これは正しいよ。603年。",3:"これは正しいよ。607年に小野妹子を送った。"}},
@@ -308,6 +313,7 @@ const APP = {
      ]}
   ]
 };
+APP.credits=(APP.credits||[]).concat(["写真・作品画像はWikimedia Commonsなどから、出典を書けば使ってよいものを縮小して使っています（CCはクリエイティブ・コモンズの略）。", "法隆寺 金堂と五重塔：写真 ONO Masanobu（CC0）"]);
 
 const ICON={sort:"🗂",match:"🔗",order:"⏳",pick:"🔍",type:"✍️",flow:"➡️"};
 const KIND={sort:"仕分け",match:"ペア合わせ",order:"ならべかえ",pick:"さがせ！",type:"書いてこたえる",flow:"流れをつなげ"};
@@ -514,12 +520,13 @@ function playMatch(st){
   S.L=shuffle(st.pairs.map((p,i)=>i)); S.R=shuffle(st.pairs.map((p,i)=>i)); S.sel=null; S.mdone=[]; S.mmiss={}; S.mqrs=st.pairs.map(p=>QR(st,p[0],"",1));
   drawMatch(st);
 }
+function MIMG(p,h){ return p&&p[3]?`<img src="${IMG(p[3])}" alt="" style="display:block;max-width:100%;max-height:${h||96}px;margin:0 auto 4px;border-radius:6px">`:""; }
 function drawMatch(st,fb){
   app.innerHTML=`<div class="card">
     <div class="small">${st.ask||"ペアになるものをつなごう"}（${S.mdone.length} / ${st.pairs.length}）</div>
     <div class="mcols" style="margin-top:8px">
-      <div>${S.L.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""} ${S.sel===i?"sel":""}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mL(${i})">${st.pairs[i][0]}${S.mdone.includes(i)?"":S.mqrs[i]}</button>`).join("")}</div>
-      <div>${S.R.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""}" id="mr${i}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mR(${i})">${st.pairs[i][1]}</button>`).join("")}</div>
+      <div>${S.L.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""} ${S.sel===i?"sel":""}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mL(${i})">${st.pairs[i][4]==="L"?MIMG(st.pairs[i]):""}${st.pairs[i][0]}${S.mdone.includes(i)?"":S.mqrs[i]}</button>`).join("")}</div>
+      <div>${S.R.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""}" id="mr${i}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mR(${i})">${st.pairs[i][4]==="L"?"":MIMG(st.pairs[i])}${st.pairs[i][1]}</button>`).join("")}</div>
     </div>
     <div id="fb">${fb||""}</div>
   </div>`;
@@ -534,8 +541,8 @@ function mR(j){
   if(i===j){
     if(!S.mmiss[i]) mark(true);
     S.mdone.push(i); S.sel=null; stepDone();
-    const fb=`<div class="fb good">⭕ ${st.pairs[i][0]} ＝ ${st.pairs[i][1]}${st.pairs[i][2]?`<div class="n">${st.pairs[i][2]}</div>`:""}</div>`;
-    if(S.mdone.length===st.pairs.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.pairs.map(p=>p[0]),!Object.keys(S.mmiss).length); }catch(e){} app.innerHTML=`<div class="card">${fb}<div class="exp">${st.pairs.map(p=>`<div style="margin-bottom:8px">・<b>${p[0]} ＝ ${p[1]}</b>${p[2]?`<div style="font-size:14px;margin:2px 0 0 1em">${p[2]}</div>`:""}</div>`).join("")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
+    const fb=`<div class="fb good">${MIMG(st.pairs[i],140)}⭕ ${st.pairs[i][0]} ＝ ${st.pairs[i][1]}${st.pairs[i][2]?`<div class="n">${st.pairs[i][2]}</div>`:""}</div>`;
+    if(S.mdone.length===st.pairs.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.pairs.map(p=>p[0]),!Object.keys(S.mmiss).length); }catch(e){} app.innerHTML=`<div class="card">${fb}<div class="exp">${st.pairs.map(p=>`<div style="margin-bottom:8px;overflow:hidden">${p[3]?`<img src="${IMG(p[3])}" alt="" style="height:56px;float:right;margin:0 0 4px 8px;border-radius:4px">`:""}・<b>${p[0]} ＝ ${p[1]}</b>${p[2]?`<div style="font-size:14px;margin:2px 0 0 1em">${p[2]}</div>`:""}</div>`).join("")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
     drawMatch(st,fb);
   }else{
     if(!S.mmiss[i]){ S.mmiss[i]=1; mark(false,{si:S.si,q:st.pairs[i][0],a:st.pairs[i][1]}); }

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612192324"></script><script src="admin.js?v=202612192324"></script>
+<head><script src="cloud.js?v=202612200015"></script><script src="admin.js?v=202612200015"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>室町の仕分け道場</title>
@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612192324"></script><script src="hubkit.js?v=202612192324"></script><script src="items.js?v=202612192324"></script><script src="cats.js?v=202612192324"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612200015"></script><script src="hubkit.js?v=202612200015"></script><script src="items.js?v=202612200015"></script><script src="cats.js?v=202612200015"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -216,6 +216,22 @@ const APP = {
     {type:"match", name:"産業と民衆の言葉", intro:"村や町のくらしに出てくる言葉じゃ。言葉と意味をつなげよ。", ask:"言葉と意味をつなごう",
      pairs:[["寄合","村の重要な問題を相談する集会"],["村掟","村のきまり"],["惣（惣村）","農民がつくった自治的な村"],["座","商工業者の同業者の組合"],["土倉","高利貸（質屋）"],["馬借","馬を使った運送業者"],["問屋","問丸から発展した運送・倉庫業者"]]},
 
+    {type:"sort", name:"写真で仕分け　北山？東山？", intro:"写真の建物や庭・絵が、義満のころの北山文化か、義政のころの東山文化か、仕分けよ。", ask:"どっちの文化？",
+     bins:["北山文化（足利義満）","東山文化（足利義政）"],
+     items:[
+      ["金閣",0,"義満が京都の北山に建てた。金ぱくのはなやかな3階建て",null,"art_kinkaku.jpg"],
+      ["銀閣",1,"義政が京都の東山に建てた。下の階は書院造ふうの、落ち着いた2階建て",null,"art_ginkaku.jpg"],
+      ["竜安寺（龍安寺）の石庭",1,"石と白い砂だけで景色をあらわす枯山水の庭",null,"art_ryoanji.jpg"],
+      ["雪舟の水墨画",1,"『秋冬山水図』のうち冬の図。墨の濃い・うすいだけでえがいた",null,"art_sesshu.jpg"]
+     ]},
+    {type:"pick", name:"写真で見よう　室町の文化", intro:"写真を見て答えよ。🔍タップで大きくなるぞ。", ask:"",
+     qs:[
+      {img:"art_kinkaku.jpg",q:"写真の建物を建てた将軍は？",opts:["足利義満","足利義政","足利尊氏","後醍醐天皇"],ans:0,exp:"<b>足利義満</b>が京都の北山に建てた<b>金閣</b>。金ぱくがはられた3階建てで、公家風（寝殿造）と武家風・禅宗風をあわせた建て方。義満のころの文化を北山文化という。"},
+      {img:"art_ginkaku.jpg",q:"写真の建物を建てた将軍は？",opts:["足利義政","足利義満","足利尊氏","後醍醐天皇"],ans:0,exp:"<b>足利義政</b>が応仁の乱のあと、京都の東山に建てた<b>銀閣</b>。銀ぱくははられていない。はなやかな金閣とちがい、落ち着いた味わい（わび・さび）を大切にした。義政のころの文化を東山文化という。"},
+      {img:"art_ryoanji.jpg",q:"写真のように、水を使わず石と白い砂だけで山や川・海をあらわした庭を何という？",opts:["枯山水","書院造","寝殿造","茶の湯"],ans:0,exp:"<b>枯山水</b>。禅寺で多くつくられた。写真は京都の竜安寺（龍安寺）の石庭。白い砂で水の流れ、石で山や島をあらわしている。"},
+      {img:"art_sesshu.jpg",q:"写真のように、墨の濃い・うすいだけでえがく絵を何という？",opts:["水墨画","大和絵","枯山水","連歌"],ans:0,exp:"<b>水墨画</b>。写真は雪舟の『秋冬山水図』のうち冬の図。雪舟は明にわたって絵を学び、日本の水墨画を大成した。"},
+      {img:"art_sesshu.jpg",q:"写真の水墨画をえがき、日本の水墨画を大成した画家は？",opts:["雪舟","世阿弥","足利義政","足利義満"],ans:0,exp:"<b>雪舟</b>。明にわたって絵を学んだ禅僧。代表作に『天橋立図』『秋冬山水図』がある。世阿弥は父の観阿弥とともに能を大成した人。"}
+     ]},
     {type:"pick", name:"なかまはずれ・まちがいさがし", intro:"4つのうち1つだけ、なかまはずれやまちがいがまじっておる。見つけ出せ！", ask:"",
      qs:[
       {q:"建武の新政について、<b>まちがっている</b>文は？",opts:["後醍醐天皇が年号を建武と改めた","倒幕の恩賞が武士中心だったので、公家が不満をもった","約2年でくずれた","二条河原落書で世の中の混乱が風刺された"],ans:1,exp:"恩賞は公家中心。不満をもったのは武士のほう。",why:{0:"これは正しいよ。1334年、年号を建武に改めた。",2:"これは正しいよ。尊氏が兵をあげて約2年でくずれた。",3:"これは正しいよ。『このごろ都ではやるもの…』で始まる落書。"}},
@@ -262,6 +278,7 @@ APP.stages.forEach(st=>{if(st.type!=="sort")return;st.items.forEach(it=>{if(F[it
 
 </script>
 <script>
+APP.credits=(APP.credits||[]).concat(["写真・作品画像はWikimedia Commonsなどから、出典を書けば使ってよいものを縮小して使っています（CCはクリエイティブ・コモンズの略）。", "金閣：写真 Jaycangel（CC BY-SA 3.0）", "銀閣：写真 Moja（CC BY-SA 3.0）", "竜安寺の石庭：写真 663highland（CC BY-SA 4.0）", "雪舟『秋冬山水図』冬景図：ColBase 国立博物館所蔵品統合検索システム（東京国立博物館所蔵、CC BY 4.0）"]);
 const ICON={sort:"🗂",match:"🔗",order:"⏳",pick:"🔍",type:"✍️",flow:"➡️"};
 const KIND={sort:"仕分け",match:"ペア合わせ",order:"ならべかえ",pick:"さがせ！",type:"書いてこたえる",flow:"流れをつなげ"};
 const MK=["ア","イ","ウ","エ","オ"];
@@ -480,12 +497,13 @@ function playMatch(st){
   S.L=shuffle(st.pairs.map((p,i)=>i)); S.R=shuffle(st.pairs.map((p,i)=>i)); S.sel=null; S.mdone=[]; S.mmiss={}; S.mqrs=st.pairs.map(p=>QR(st,p[0],"",1));
   drawMatch(st);
 }
+function MIMG(p,h){ return p&&p[3]?`<img src="${IMG(p[3])}" alt="" style="display:block;max-width:100%;max-height:${h||96}px;margin:0 auto 4px;border-radius:6px">`:""; }
 function drawMatch(st,fb){
   app.innerHTML=`<div class="card">
     <div class="small">${st.ask||"ペアになるものをつなごう"}（${S.mdone.length} / ${st.pairs.length}）</div>
     <div class="mcols" style="margin-top:8px">
-      <div>${S.L.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""} ${S.sel===i?"sel":""}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mL(${i})">${st.pairs[i][0]}${S.mdone.includes(i)?"":S.mqrs[i]}</button>`).join("")}</div>
-      <div>${S.R.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""}" id="mr${i}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mR(${i})">${st.pairs[i][1]}</button>`).join("")}</div>
+      <div>${S.L.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""} ${S.sel===i?"sel":""}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mL(${i})">${st.pairs[i][4]==="L"?MIMG(st.pairs[i]):""}${st.pairs[i][0]}${S.mdone.includes(i)?"":S.mqrs[i]}</button>`).join("")}</div>
+      <div>${S.R.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""}" id="mr${i}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mR(${i})">${st.pairs[i][4]==="L"?"":MIMG(st.pairs[i])}${st.pairs[i][1]}</button>`).join("")}</div>
     </div>
     <div id="fb">${fb||""}</div>
   </div>`;
@@ -500,8 +518,8 @@ function mR(j){
   if(i===j){
     if(!S.mmiss[i]) mark(true);
     S.mdone.push(i); S.sel=null; stepDone();
-    const fb=`<div class="fb good">⭕ ${st.pairs[i][0]} ＝ ${st.pairs[i][1]}${st.pairs[i][2]?`<div class="n">${st.pairs[i][2]}</div>`:""}</div>`;
-    if(S.mdone.length===st.pairs.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.pairs.map(p=>p[0]),!Object.keys(S.mmiss).length); }catch(e){} app.innerHTML=`<div class="card">${fb}<div class="exp">${st.pairs.map(p=>`<div style="margin-bottom:8px">・<b>${p[0]} ＝ ${p[1]}</b>${p[2]?`<div style="font-size:14px;margin:2px 0 0 1em">${p[2]}</div>`:""}</div>`).join("")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
+    const fb=`<div class="fb good">${MIMG(st.pairs[i],140)}⭕ ${st.pairs[i][0]} ＝ ${st.pairs[i][1]}${st.pairs[i][2]?`<div class="n">${st.pairs[i][2]}</div>`:""}</div>`;
+    if(S.mdone.length===st.pairs.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.pairs.map(p=>p[0]),!Object.keys(S.mmiss).length); }catch(e){} app.innerHTML=`<div class="card">${fb}<div class="exp">${st.pairs.map(p=>`<div style="margin-bottom:8px;overflow:hidden">${p[3]?`<img src="${IMG(p[3])}" alt="" style="height:56px;float:right;margin:0 0 4px 8px;border-radius:4px">`:""}・<b>${p[0]} ＝ ${p[1]}</b>${p[2]?`<div style="font-size:14px;margin:2px 0 0 1em">${p[2]}</div>`:""}</div>`).join("")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
     drawMatch(st,fb);
   }else{
     if(!S.mmiss[i]){ S.mmiss[i]=1; mark(false,{si:S.si,q:st.pairs[i][0],a:st.pairs[i][1]}); }

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612192324"></script><script src="admin.js?v=202612192324"></script>
+<head><script src="cloud.js?v=202612200015"></script><script src="admin.js?v=202612200015"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>鎌倉の新仏教と文化</title>
@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612192324"></script><script src="hubkit.js?v=202612192324"></script><script src="items.js?v=202612192324"></script><script src="cats.js?v=202612192324"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||''):''};</script>
+</script><script src="buddy.js?v=202612200015"></script><script src="hubkit.js?v=202612200015"></script><script src="items.js?v=202612200015"></script><script src="cats.js?v=202612200015"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -207,11 +207,25 @@ const APP = {
       ["『平家物語』","琵琶法師が語り伝えた","<b>どんなお話？</b>：平氏が栄えてから、源平の戦いで壇ノ浦にほろびるまでをえがいた軍記物語。「祇園精舎の鐘の声、諸行無常のひびきあり」で始まり、どんなに栄えたものもいつかはおとろえる（無常）ことを伝える。<br><b>なぜ琵琶法師？</b>：目の見えない僧（琵琶法師）が、琵琶をひきながら語って聞かせたので、字の読めない人々にも広まった。"],
       ["『新古今和歌集』","藤原定家らが編集","<b>どんな作品？</b>：後鳥羽上皇の命令でつくられた和歌集。<br><b>なぜ定家？</b>：藤原定家は和歌の名人で、『小倉百人一首』を選んだともいわれる。上皇の命令で、定家ら歌人が歌を選んだ。後鳥羽上皇は、のちに承久の乱をおこした人。平安の『古今和歌集』（醍醐天皇の命令・紀貫之ら）とまちがえないように。"],
       ["『徒然草』","吉田兼好（兼好法師）","<b>どんな作品？</b>：「つれづれなるままに（することがなく、たいくつなままに）」で始まる随筆。人の生き方、世の中の無常、ちょっとした失敗話などを、思いつくままに書いた。<br><b>なぜ兼好？</b>：兼好は出家した人（法師）で、世の中から少しはなれた目で人のすがたを見つめた。平安の清少納言『枕草子』とならぶ随筆の代表。"],
-      ["金剛力士像","運慶・快慶ら","<b>どんな作品？</b>：東大寺南大門の左右に立つ、高さ8mをこえる仁王像。寺を守るため、筋肉もりもりの力強いすがたでにらんでいる。<br><b>なぜ運慶・快慶？</b>：源平の争いで焼けた東大寺を建て直すとき、仏師の運慶・快慶らが約70日でつくった。武士の時代らしい、力強く本物そっくりの彫刻。"],
+      ["金剛力士像","運慶・快慶ら","<b>どんな作品？</b>：東大寺南大門の左右に立つ、高さ8mをこえる仁王像。寺を守るため、筋肉もりもりの力強いすがたでにらんでいる。<br><b>なぜ運慶・快慶？</b>：源平の争いで焼けた東大寺を建て直すとき、仏師の運慶・快慶らが約70日でつくった。武士の時代らしい、力強く本物そっくりの彫刻。","art_kongorikishi.jpg","L"],
       ["金沢文庫","北条（金沢）実時","<b>どんなもの？</b>：武蔵国の金沢（今の横浜市）にある自分の屋しきに、日本や中国の書物を集めてつくった図書館。<br><b>なぜ実時？</b>：実時は執権北条氏の一族で、学問を大切にした。武士も学問に力を入れるようになったことがわかる。"],
       ["一遍上人絵伝","時宗の一遍の生涯","<b>どんな作品？</b>：時宗を開いた一遍が、念仏の札をくばりながら全国を旅し、踊念仏で教えを広めたようすをえがいた絵巻物。<br><b>ここも大事</b>：旅のとちゅうの市（備前の福岡の市）のにぎわいもえがかれていて、鎌倉時代に定期市が開かれていたことがわかる資料になっている。"]
      ]},
 
+    {type:"sort", name:"写真で仕分け　平安？鎌倉？", intro:"写真の建物や作品が、平安時代のものか鎌倉時代のものか仕分けましょう。貴族の文化と武士の文化をくらべます。", ask:"どっちの時代？",
+     bins:["平安時代","鎌倉時代"],
+     items:[
+      ["平等院鳳凰堂",0,"藤原頼通が建てた阿弥陀堂。貴族の浄土教",null,"art_byodoin.jpg"],
+      ["『源氏物語絵巻』",0,"やわらかな大和絵。貴族のくらし",null,"art_genji.jpg"],
+      ["東大寺南大門",1,"源平の争乱で焼けたあと、宋の建て方で建て直された",null,"art_nandaimon.jpg"],
+      ["金剛力士像",1,"運慶・快慶ら。力強く本物そっくりの、武士の時代らしい彫刻",null,"art_kongorikishi.jpg"]
+     ]},
+    {type:"pick", name:"写真で見よう　鎌倉文化", intro:"写真を見て答えましょう。🔍タップで大きくなります。", ask:"",
+     qs:[
+      {img:"art_kongorikishi.jpg",q:"写真の仁王像を何という？",opts:["金剛力士像","大仏","埴輪","土偶"],ans:0,exp:"<b>金剛力士像</b>。東大寺南大門の左右に立つ、高さ約8mの像。運慶・快慶らが、わずか70日ほどでつくりあげた。筋肉や血管まで本物そっくりの力強さが、武士の時代の好みに合った。"},
+      {img:"art_kongorikishi.jpg",q:"写真の金剛力士像をつくった中心人物は？",opts:["運慶","道元","親鸞","藤原定家"],ans:0,exp:"<b>運慶</b>（快慶らと共同）。鎌倉時代を代表する仏師。道元・親鸞は鎌倉仏教の僧、藤原定家は『新古今和歌集』の編者。"},
+      {img:"art_nandaimon.jpg",q:"金剛力士像が左右に立つ、写真の門は？",opts:["東大寺南大門","平等院鳳凰堂","法隆寺","正倉院"],ans:0,exp:"<b>東大寺南大門</b>。源平の争乱で東大寺が焼けたあと、宋の建て方を取り入れて建て直された。太い柱をつらぬく横木で組んだ、力強く大きな門。"}
+     ]},
     {type:"pick", name:"まちがいさがし", intro:"説明パネルに1つずつまちがいがあります。見つけ出しましょう。", ask:"まちがっているのはどれ？",
      qs:[
       {q:"鎌倉時代の産業について、<b>まちがっている</b>文は？",opts:["牛や馬による耕作が広まった","近畿地方を中心に米と麦の二毛作が行われた","寺や神社の門前で月3回の定期市が開かれた","商業には日本でつくった和同開珎がおもに使われた"],ans:3,exp:"使われたのは、中国から輸入された宋銭。"},
@@ -294,6 +308,7 @@ const HINTS={
 APP.stages.forEach(st=>{if(st.type!=="sort")return;st.items.forEach(it=>{if(F[it[0]]){if(it.length<3)it[2]="";it[3]=F[it[0]];}});});})();
 </script>
 <script>
+APP.credits=(APP.credits||[]).concat(["写真・作品画像はWikimedia Commonsなどから、出典を書けば使ってよいものを縮小して使っています（CCはクリエイティブ・コモンズの略）。", "平等院鳳凰堂：写真 663highland（CC BY 2.5）", "『源氏物語絵巻』東屋：パブリックドメイン", "東大寺南大門：写真 663highland（CC BY 2.5）", "東大寺南大門 金剛力士像：写真 Mass Ave 975（CC BY-SA 3.0）"]);
 const ICON={sort:"🗂",match:"🔗",order:"⏳",pick:"🔍",type:"✍️",flow:"➡️"};
 const KIND={sort:"仕分け",match:"ペア合わせ",order:"ならべかえ",pick:"さがせ！",type:"書いてこたえる",flow:"流れをつなげ"};
 const MK=["ア","イ","ウ","エ","オ"];
@@ -499,12 +514,13 @@ function playMatch(st){
   S.L=shuffle(st.pairs.map((p,i)=>i)); S.R=shuffle(st.pairs.map((p,i)=>i)); S.sel=null; S.mdone=[]; S.mmiss={}; S.mqrs=st.pairs.map(p=>QR(st,p[0],"",1));
   drawMatch(st);
 }
+function MIMG(p,h){ return p&&p[3]?`<img src="${IMG(p[3])}" alt="" style="display:block;max-width:100%;max-height:${h||96}px;margin:0 auto 4px;border-radius:6px">`:""; }
 function drawMatch(st,fb){
   app.innerHTML=`<div class="card">
     <div class="small">${st.ask||"ペアになるものをつなごう"}（${S.mdone.length} / ${st.pairs.length}）</div>
     <div class="mcols" style="margin-top:8px">
-      <div>${S.L.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""} ${S.sel===i?"sel":""}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mL(${i})">${st.pairs[i][0]}${S.mdone.includes(i)?"":S.mqrs[i]}</button>`).join("")}</div>
-      <div>${S.R.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""}" id="mr${i}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mR(${i})">${st.pairs[i][1]}</button>`).join("")}</div>
+      <div>${S.L.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""} ${S.sel===i?"sel":""}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mL(${i})">${st.pairs[i][4]==="L"?MIMG(st.pairs[i]):""}${st.pairs[i][0]}${S.mdone.includes(i)?"":S.mqrs[i]}</button>`).join("")}</div>
+      <div>${S.R.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""}" id="mr${i}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mR(${i})">${st.pairs[i][4]==="L"?"":MIMG(st.pairs[i])}${st.pairs[i][1]}</button>`).join("")}</div>
     </div>
     <div id="fb">${fb||""}</div>
   </div>`;
@@ -519,8 +535,8 @@ function mR(j){
   if(i===j){
     if(!S.mmiss[i]) mark(true);
     S.mdone.push(i); S.sel=null; stepDone();
-    const fb=`<div class="fb good">⭕ ${st.pairs[i][0]} ＝ ${st.pairs[i][1]}${st.pairs[i][2]?`<div class="n">${st.pairs[i][2]}</div>`:""}</div>`;
-    if(S.mdone.length===st.pairs.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.pairs.map(p=>p[0]),!Object.keys(S.mmiss).length); }catch(e){} app.innerHTML=`<div class="card">${fb}<div class="exp">${st.pairs.map(p=>`<div style="margin-bottom:8px">・<b>${p[0]} ＝ ${p[1]}</b>${p[2]?`<div style="font-size:14px;margin:2px 0 0 1em">${p[2]}</div>`:""}</div>`).join("")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
+    const fb=`<div class="fb good">${MIMG(st.pairs[i],140)}⭕ ${st.pairs[i][0]} ＝ ${st.pairs[i][1]}${st.pairs[i][2]?`<div class="n">${st.pairs[i][2]}</div>`:""}</div>`;
+    if(S.mdone.length===st.pairs.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.pairs.map(p=>p[0]),!Object.keys(S.mmiss).length); }catch(e){} app.innerHTML=`<div class="card">${fb}<div class="exp">${st.pairs.map(p=>`<div style="margin-bottom:8px;overflow:hidden">${p[3]?`<img src="${IMG(p[3])}" alt="" style="height:56px;float:right;margin:0 0 4px 8px;border-radius:4px">`:""}・<b>${p[0]} ＝ ${p[1]}</b>${p[2]?`<div style="font-size:14px;margin:2px 0 0 1em">${p[2]}</div>`:""}</div>`).join("")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
     drawMatch(st,fb);
   }else{
     if(!S.mmiss[i]){ S.mmiss[i]=1; mark(false,{si:S.si,q:st.pairs[i][0],a:st.pairs[i][1]}); }

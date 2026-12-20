@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612192324"></script><script src="admin.js?v=202612192324"></script>
+<head><script src="cloud.js?v=202612200015"></script><script src="admin.js?v=202612200015"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>文明開化と近代国家！明治時代</title>
@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612192324"></script><script src="hubkit.js?v=202612192324"></script><script src="items.js?v=202612192324"></script><script src="cats.js?v=202612192324"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612200015"></script><script src="hubkit.js?v=202612200015"></script><script src="items.js?v=202612200015"></script><script src="cats.js?v=202612200015"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -274,7 +274,7 @@ const APP = {
       ["野口英世","黄熱病の研究","北里の研究所で学んだのちアメリカにわたり、黄熱病などの研究をした。アフリカで黄熱病を研究中に、自分も感染して亡くなった。2024年までの千円札の人"],
       ["夏目漱石","『坊っちゃん』『吾輩は猫である』","イギリス留学ののち小説家になった。『吾輩は猫である』は先生の家のねこの目から人間をおもしろくえがいた話。『坊っちゃん』は、正直でまっすぐな若い先生が四国・松山の中学校で大あばれする話"],
       ["樋口一葉","『たけくらべ』『にごりえ』","東京の下町で貧しいくらしをしながら小説を書いた女性。『たけくらべ』は、下町でくらす子どもたちの、大人になる前のあわい恋の話。24才の若さで亡くなった。2024年までの五千円札の人"],
-      ["黒田清輝","西洋画『湖畔』","フランスで西洋の油絵を学び、明るい光の画風を日本に広めた。『湖畔』は、箱根の芦ノ湖のほとりで、うちわを持ってすずむ女性をえがいた"],
+      ["黒田清輝","西洋画『湖畔』","フランスで西洋の油絵を学び、明るい光の画風を日本に広めた。『湖畔』は、箱根の芦ノ湖のほとりで、うちわを持ってすずむ女性をえがいた","art_kohan.jpg"],
       ["津田梅子","女子の教育","6才で岩倉使節団といっしょにアメリカへ留学。帰国後、女子英学塾（今の津田塾大学）をつくり、女子の教育につくした。今の五千円札の人"]
      ]},
 
@@ -306,6 +306,11 @@ const APP = {
       {items:["足尾銅山から渡良瀬川に有害な物質が流れ出す","田畑や魚に大きな被害が出る","田中正造が政府の責任を問いつづける"],exp:"日本の公害問題の原点といわれる。"}
      ]},
 
+    {type:"pick", name:"写真で見よう　明治の美術", intro:"作品の写真を見て答えよう。🔍タップで大きくなるぞ。", ask:"",
+     qs:[
+      {img:"art_kohan.jpg",q:"写真の絵（『湖畔』）をえがいた画家は？",opts:["黒田清輝","雪舟","狩野永徳","夏目漱石"],ans:0,exp:"<b>黒田清輝</b>。フランスで西洋の油絵を学び、明るい光と色づかいの画風を日本に広めた。『湖畔』（1897年）は、箱根の芦ノ湖のほとりで、うちわを持ってすずむ女性をえがいた。"},
+      {img:"art_kohan.jpg",q:"写真の『湖畔』のように、油絵の具などを使って西洋のえがき方でえがいた絵を何という？",opts:["西洋画","水墨画","大和絵","障壁画"],ans:0,exp:"<b>西洋画</b>。文明開化のころから西洋の美術が取り入れられ、黒田清輝がフランスで学んだ明るい画風を広めた。水墨画は室町、大和絵は平安、障壁画は安土桃山の絵。"}
+     ]},
     {type:"pick", name:"まちがいさがし・なかまはずれ", intro:"4つのうち1つだけ、まちがいやなかまはずれがまじっておる。見つけ出せ！", ask:"",
      qs:[
       {q:"五か条の御誓文について、<b>まちがっている</b>文は？",opts:["民衆に向けて5枚の立て札で示した","明治天皇が神々にちかう形で示した","広く会議を開いて政治を決めることをかかげた","新しい政府の政治の方針だった"],ans:0,exp:"5枚の立て札は五榜の掲示（一揆やキリスト教を禁止した）。",why:{1:"これは正しいよ。1868年。",2:"これは正しいよ。",3:"これは正しいよ。"}},
@@ -357,6 +362,7 @@ const APP = {
      ]}
   ]
 };
+APP.credits=(APP.credits||[]).concat(["写真・作品画像はWikimedia Commonsなどから、出典を書けば使ってよいものを縮小して使っています（CCはクリエイティブ・コモンズの略）。", "黒田清輝『湖畔』：パブリックドメイン"]);
 
 const ICON={sort:"🗂",match:"🔗",order:"⏳",pick:"🔍",type:"✍️",flow:"➡️"};
 const KIND={sort:"仕分け",match:"ペア合わせ",order:"ならべかえ",pick:"さがせ！",type:"書いてこたえる",flow:"流れをつなげ"};
@@ -563,12 +569,13 @@ function playMatch(st){
   S.L=shuffle(st.pairs.map((p,i)=>i)); S.R=shuffle(st.pairs.map((p,i)=>i)); S.sel=null; S.mdone=[]; S.mmiss={}; S.mqrs=st.pairs.map(p=>QR(st,p[0],"",1));
   drawMatch(st);
 }
+function MIMG(p,h){ return p&&p[3]?`<img src="${IMG(p[3])}" alt="" style="display:block;max-width:100%;max-height:${h||96}px;margin:0 auto 4px;border-radius:6px">`:""; }
 function drawMatch(st,fb){
   app.innerHTML=`<div class="card">
     <div class="small">${st.ask||"ペアになるものをつなごう"}（${S.mdone.length} / ${st.pairs.length}）</div>
     <div class="mcols" style="margin-top:8px">
-      <div>${S.L.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""} ${S.sel===i?"sel":""}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mL(${i})">${st.pairs[i][0]}${S.mdone.includes(i)?"":S.mqrs[i]}</button>`).join("")}</div>
-      <div>${S.R.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""}" id="mr${i}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mR(${i})">${st.pairs[i][1]}</button>`).join("")}</div>
+      <div>${S.L.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""} ${S.sel===i?"sel":""}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mL(${i})">${st.pairs[i][4]==="L"?MIMG(st.pairs[i]):""}${st.pairs[i][0]}${S.mdone.includes(i)?"":S.mqrs[i]}</button>`).join("")}</div>
+      <div>${S.R.map(i=>`<button class="mc ${S.mdone.includes(i)?"done":""}" id="mr${i}" style="${S.mdone.includes(i)?`background:${PC[S.mdone.indexOf(i)%PC.length]}`:""}" ${S.mdone.includes(i)?"disabled":""} onclick="mR(${i})">${st.pairs[i][4]==="L"?"":MIMG(st.pairs[i])}${st.pairs[i][1]}</button>`).join("")}</div>
     </div>
     <div id="fb">${fb||""}</div>
   </div>`;
@@ -583,8 +590,8 @@ function mR(j){
   if(i===j){
     if(!S.mmiss[i]) mark(true);
     S.mdone.push(i); S.sel=null; stepDone();
-    const fb=`<div class="fb good">⭕ ${st.pairs[i][0]} ＝ ${st.pairs[i][1]}${st.pairs[i][2]?`<div class="n">${st.pairs[i][2]}</div>`:""}</div>`;
-    if(S.mdone.length===st.pairs.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.pairs.map(p=>p[0]),!Object.keys(S.mmiss).length); }catch(e){} app.innerHTML=`<div class="card">${fb}<div class="exp">${st.pairs.map(p=>`<div style="margin-bottom:8px">・<b>${p[0]} ＝ ${p[1]}</b>${p[2]?`<div style="font-size:14px;margin:2px 0 0 1em">${p[2]}</div>`:""}</div>`).join("")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
+    const fb=`<div class="fb good">${MIMG(st.pairs[i],140)}⭕ ${st.pairs[i][0]} ＝ ${st.pairs[i][1]}${st.pairs[i][2]?`<div class="n">${st.pairs[i][2]}</div>`:""}</div>`;
+    if(S.mdone.length===st.pairs.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.pairs.map(p=>p[0]),!Object.keys(S.mmiss).length); }catch(e){} app.innerHTML=`<div class="card">${fb}<div class="exp">${st.pairs.map(p=>`<div style="margin-bottom:8px;overflow:hidden">${p[3]?`<img src="${IMG(p[3])}" alt="" style="height:56px;float:right;margin:0 0 4px 8px;border-radius:4px">`:""}・<b>${p[0]} ＝ ${p[1]}</b>${p[2]?`<div style="font-size:14px;margin:2px 0 0 1em">${p[2]}</div>`:""}</div>`).join("")}</div><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
     drawMatch(st,fb);
   }else{
     if(!S.mmiss[i]){ S.mmiss[i]=1; mark(false,{si:S.si,q:st.pairs[i][0],a:st.pairs[i][1]}); }

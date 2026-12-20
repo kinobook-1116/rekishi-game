@@ -13,6 +13,8 @@
    "gaikou",
    "sougou",
    "sougou",
+   "bunka",
+   "bunka",
    "sougou",
    "sougou",
    "sougou"
@@ -31,6 +33,7 @@
    "sougou",
    "sougou",
    "sougou",
+   "bunka",
    "sougou",
    "seiji",
    "sougou"
@@ -50,6 +53,8 @@
    "bunka",
    "sougou",
    "sougou",
+   "bunka",
+   "bunka",
    "sougou",
    "sougou",
    "sougou"
@@ -64,9 +69,12 @@
   "cats": [
    "seiji",
    "seiji",
+   "seiji",
    "sougou",
    "sougou",
    "sougou",
+   "bunka",
+   "bunka",
    "bunka",
    "bunka",
    "bunka",
@@ -111,6 +119,7 @@
    "bunka",
    "sougou",
    "sougou",
+   "bunka",
    "sougou",
    "sougou",
    "sougou"
@@ -163,6 +172,7 @@
   "t": "焼け跡から高度成長へ 戦後の日本",
   "d": "民主化の仕分け・2つの憲法・首相と条約・国交の回復。",
   "cats": [
+   "seiji",
    "seiji",
    "seiji",
    "gaikou",
