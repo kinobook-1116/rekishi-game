@@ -334,7 +334,7 @@ for eid,ename,esub in ERAS:
             w0=base(g['w']); ans=[w0]; kn=list(kana); tail=""
             for sx,sk in SUFX_KANA:
                 r0=g['r'].replace('・','')
-                if w0.endswith(sx) and len(w0)>len(sx) and r0.endswith(sk):
+                if w0.endswith(sx) and len(w0)>len(sx) and r0.endswith(sk) and not (sx=='氏' and r0.endswith('うじ')):  # 尊氏（たかうじ）の「氏」は名前の一部なので切らない
                     tail=sx; ans=[w0,w0[:-len(sx)]]; kn=[r0,r0[:-len(sk)]]; break
             for a0,(a1,k1) in ALT.items():
                 if w0==a0: ans=ans+[a1]; kn=kn+[k1]
