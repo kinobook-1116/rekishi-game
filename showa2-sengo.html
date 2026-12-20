@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612200058"></script><script src="admin.js?v=202612200058"></script>
+<head><script src="cloud.js?v=202612200103"></script><script src="admin.js?v=202612200103"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>焼け跡から高度成長へ 戦後の日本</title>
@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612200058"></script><script src="hubkit.js?v=202612200058"></script><script src="imgsrc.js?v=202612200058"></script><script src="items.js?v=202612200058"></script><script src="cats.js?v=202612200058"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612200103"></script><script src="hubkit.js?v=202612200103"></script><script src="imgsrc.js?v=202612200103"></script><script src="items.js?v=202612200103"></script><script src="cats.js?v=202612200103"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -325,7 +325,7 @@ const APP = {
 };
 
 const ICON={sort:"🗂",match:"🔗",order:"⏳",pick:"🔍",type:"✍️",flow:"➡️"};
-const KIND={sort:"仕分け",match:"ペア合わせ",order:"ならべかえ",pick:"さがせ！",type:"書いてこたえる",flow:"流れをつなげ"};
+const KIND={sort:"仕分け",match:"組み合わせ（ペア）",order:"ならべかえ",pick:"選択肢でこたえる",type:"記述（書いてこたえる）",flow:"流れをつなげ（ならべかえ）"};
 const MK=["ア","イ","ウ","エ","オ"];
 const app=document.getElementById("app"), topEl=document.getElementById("top"), pbar=document.getElementById("pbar"), pfill=document.getElementById("pfill");
 let G={best:{}}, S=null;
@@ -477,7 +477,7 @@ function finalScreen(){
 function play(){ const st=APP.stages[S.si]; ({sort:playSort,match:playMatch,order:playOrder,pick:playPick,type:playType,flow:playFlow})[st.type](st); toTop(); }
 
 /* ---------- 画像 ---------- */
-function PICMAIN(s){ const a=s.type==="sort"?s.items.map(x=>x[4]):s.type==="match"?s.pairs.map(p=>p[3]):(s.qs||[]).map(q=>q.img); return a.length>0&&a.filter(Boolean).length*2>=a.length; }
+function PICMAIN(s){ const a=s.type==="sort"?s.items.map(x=>x[4]):s.type==="match"?s.pairs.map(p=>p[3]):(s.qs||[]).map(q=>q.img); return a.length>0&&a.filter(x=>x&&(!window.IMGSRC||IMGSRC[x])).length*2>=a.length; }
 function pic(src,cap){ return src?`<div class="pic">${window.PW?PW(src,`<img src="${IMG(src)}" alt="" onclick="zoom(this.src)">`):`<img src="${IMG(src)}" alt="" onclick="zoom(this.src)">`}<div class="zm">${cap?cap+"　":""}🔍タップで拡大</div></div>`:""; }
 function zoom(src){ let lb=document.getElementById("lb"); if(!lb){lb=document.createElement("div");lb.id="lb";lb.onclick=()=>lb.style.display="none";document.body.appendChild(lb);} lb.innerHTML=`<img src="${src}">`; lb.style.display="flex"; }
 
