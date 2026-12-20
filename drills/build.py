@@ -6,7 +6,7 @@ root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 G=json.loads(open(os.path.join(root,'glossary.js'),encoding='utf-8').read().split('=',1)[1].rsplit(';',1)[0])
 # 正式な歴史用語でない言葉（説明の言い回し）は、言葉をえらぶ・書く問題の答えにも語句の選択肢にもしない。
 # 出来事の理解は必要なので、正誤問題（文の形）には使う。辞書にものこす
-NOTERM=set("""室町幕府の滅亡 キリスト教の禁止 下関砲台の占領 鉄道の開通 国会開設の約束 日本の参戦 市民生活の変化 国際連盟からの脱退 ソ連の参戦 連合国軍の占領 男女平等の普通選挙 ソ連の解体 士族の反乱""".split())
+NOTERM=set("""室町幕府の滅亡 キリスト教の禁止 下関砲台の占領 鉄道の開通 国会開設の約束 日本の参戦 市民生活の変化 国際連盟からの脱退 ソ連の参戦 連合国軍の占領 男女平等の普通選挙 ソ連の解体 士族の反乱 副葬品""".split())
 # 問題用の説明（drills/qtext.txt）：辞書の説明に答えの一部・略称が入っているものを書きかえる
 QTEXT={}
 for _l in open(os.path.join(root,'drills','qtext.txt'),encoding='utf-8'):

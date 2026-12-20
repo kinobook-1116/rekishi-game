@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612200056"></script><script src="admin.js?v=202612200056"></script>
+<head><script src="cloud.js?v=202612200058"></script><script src="admin.js?v=202612200058"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ムラからクニへ！原始・古墳</title>
@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612200056"></script><script src="hubkit.js?v=202612200056"></script><script src="imgsrc.js?v=202612200056"></script><script src="items.js?v=202612200056"></script><script src="cats.js?v=202612200056"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612200058"></script><script src="hubkit.js?v=202612200058"></script><script src="imgsrc.js?v=202612200058"></script><script src="items.js?v=202612200058"></script><script src="cats.js?v=202612200058"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -302,6 +302,12 @@ const APP = {
       {img:"art_takayuka.jpg",q:"写真は、弥生時代に、とれた米をたくわえた倉を復元したもの。この倉を何という？",opts:["高床倉庫","竪穴住居","校倉造","古墳"],ans:0,exp:"<b>高床倉庫</b>。床を高くして、湿気やネズミから米を守った。柱の上の「ねずみ返し」の板でネズミが登れないようにした。米をたくわえられるようになると、貧富の差や身分の差が生まれた。"},
       {img:"art_daisen.jpg",q:"写真は、空から見た大阪府堺市の大仙古墳（仁徳天皇陵古墳）。このような形の古墳を何という？",opts:["前方後円墳","円墳","方墳","貝塚"],ans:0,exp:"<b>前方後円墳</b>。四角（前方）と円（後円）を組み合わせたかぎ穴のような形。大仙古墳は長さ約486mで日本最大。これほどの墓をつくらせたことから、ヤマト政権の大王が強い力をもっていたことがわかる。"}
      ]},
+    {type:"pick", name:"副葬品から考えよう", intro:"古墳には、死んだ人といっしょに品物（副葬品）がおさめられた。何がおさめられたかを見ると、葬られた人がどんな人だったかが見えてくるぞ。", ask:"",
+     qs:[
+      {q:"古墳がつくられはじめたころの副葬品には、鏡・玉・剣など、まじないに使う品が多い。ここから考えられる、葬られた人の性格は？",opts:["まじないや祭りで人々をまとめる指導者","馬に乗って戦う武人","田を耕して米をつくる農民","海をわたって品物を売り買いする商人"],ans:0,exp:"鏡・玉・剣は、まじないや祭りに使う品。古墳がつくられはじめたころの王や豪族は、祭りを行って人々をまとめる、宗教的な指導者の性格が強かったと考えられている。"},
+      {q:"古墳時代の後半になると、副葬品に武器や馬具がふえる。ここから考えられることは？",opts:["王や豪族が、武力をもつ武人としての性格を強めた","まじないや祭りが、前よりさかんになった","戦いがなくなり、平和な世の中になった","米づくりをやめて、狩りでくらすようになった"],ans:0,exp:"武器や馬具がふえたのは、葬られた人が武人の性格を強めたため。大陸から馬に乗る文化も伝わり、王や豪族は武力で各地を従えていった。副葬品の変化から、指導者の性格が「まじない・祭り」から「武力」へ移っていったことがわかる。"}
+     ]},
+
     {type:"pick", name:"まちがいさがし・なかまはずれ", intro:"4つのうち1つだけ、まちがいやなかまはずれがまじっておる。見つけ出せ！", ask:"",
      qs:[
       {q:"縄文時代について、<b>まちがっている</b>文は？",opts:["石包丁で稲の穂をつみとった","竪穴住居に住んでいた","骨角器でつりばりをつくった","土偶をつくっていのった"],ans:0,exp:"石包丁は弥生時代の道具。縄文時代には米づくりはまだ広まっていない。",why:{1:"これは正しいよ。縄文時代に竪穴住居が広まった。",2:"これは正しいよ。シカの角やけものの骨を使った。",3:"これは正しいよ。女性の姿をしたものが多い。"}},
