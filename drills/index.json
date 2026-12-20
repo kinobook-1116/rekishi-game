@@ -621,11 +621,15 @@
     "sougou"
    ],
    [
+    "もう一歩①（改革のしくみと学問）",
+    "sougou"
+   ],
+   [
     "年とできごと",
     "sougou"
    ]
   ],
-  "n": 110
+  "n": 119
  },
  "drill-bakumatsu.html": {
   "era": "bakumatsu",
@@ -677,6 +681,10 @@
     "bunka"
    ],
    [
+    "もう一歩②（開国から幕府の終わりまで）",
+    "sougou"
+   ],
+   [
     "時代をつなげて考えよう",
     "sougou"
    ],
@@ -685,7 +693,7 @@
     "sougou"
    ]
   ],
-  "n": 104
+  "n": 111
  },
  "drill-meiji.html": {
   "era": "meiji",
