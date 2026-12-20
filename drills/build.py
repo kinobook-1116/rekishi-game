@@ -345,7 +345,7 @@ for eid,ename,esub in ERAS:
         tws=ws if len(ws)>=5 else ws+[x for x in words if x not in ws]
         tq=tfq(tws,rnd,ERA_LABEL.get(eid,ename+"時代")+("の"+CTOPIC.get(cid,cname) if len(ws)>=5 else ""))
         if len(tq)>=2:
-            n3=f"{cname}のことば③（正誤問題）"
+            n3=f"{cname}のことば③（正誤問題）" if len(ws)>=5 else f"{cname}とほかの分野のことば（正誤問題）"   # 言葉が少なく他の分野をまぜたときは、名前でそれとわかるように
             stages.append({"type":"tf","name":n3,"intro":f"{ename}{'の'+cname if len(ws)>=5 else ''}の言葉と説明の組み合わせ。正しい？まちがい？「1つ」「2つ」「すべて」「誤っているもの」をよく読もう。","qs":tq})
             cats.append([n3,cid])
     # 地名・地図（drills/maps.json → tools/mkmap.py が maps.js を書く）
