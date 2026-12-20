@@ -358,7 +358,7 @@ function wordTitle(){
     <h1>「${WORD}」の問題</h1>
     ${R.found?`<p class="lead">この言葉が出てくる問題を、全部のゲームから${R.found}問集めたよ。</p><button class="btn main" onclick="startWord()">${R.found}問をとく</button>`
       :`<p class="lead">この言葉が出てくる問題は、まだゲーム館にないよ。<br>新しい時代や分野の問題ができたら、ここで解けるようになるよ。</p>`}
-    <p class="small" style="margin-top:12px">物語のゲーム（シミュレーション）や年表クイズの問題は、ここには出ないよ。</p>
+    <p class="small" style="margin-top:12px">物語のゲーム（相談役）や年表クイズの問題は、ここには出ないよ。</p>
   </div>`;
 }
 function startWord(){ APP.stages=buildWord(WORD).stages; if(APP.stages.length) startRun(APP.stages.map((s,i)=>i)); }
