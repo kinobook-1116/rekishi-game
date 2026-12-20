@@ -80,7 +80,7 @@ window.HUBKIT = (function () {
        これまでの「1回目の答え」の正解数 / 出題数を、まちがえたことがあれば html で返す（なければ ""）。
        呼んだ問題は「新しく出した」と覚えておき、次の答えを1回目として数える
        （同じページで同じ問題をもう一度出したときも、出題回数に入るように） */
-  var shown = {}, lastGame = "";
+  var shown = {}, lastGame = "", pend4 = {};
   function hstrip(s) {
     if (s === undefined || s === null) return "";
     var d = document.createElement("div"); d.innerHTML = String(s);
@@ -91,7 +91,7 @@ window.HUBKIT = (function () {
   function qstat(o) {
     var x = loadRev()[qkey(o)];
     if (!x || !x.miss || !x.fn) return null;
-    return { n: x.fn, ok: Math.max(0, x.fn - x.fmiss), miss: x.miss };
+    return { n: x.fn, ok: Math.max(0, x.fn - x.fmiss), miss: x.miss, h: x.h || [] };
   }
   function qrate(o) {
     o = o || {}; if (!player()) return "";
@@ -100,8 +100,11 @@ window.HUBKIT = (function () {
     var cn = o.mini ? "" : coinTag(k);
     if (!st) return cn ? '<div class="hk-qline">' + cn + '</div>' : "";
     var pct = Math.round(st.ok / st.n * 100), cls = pct >= 80 ? "hi" : pct >= 50 ? "mid" : "lo";
-    if (o.mini) return ' <span class="hk-qrate mini ' + cls + '" title="この問題の正答率（これまで ' + st.n + '回中 ' + st.ok + '回正解）">📊' + pct + '%</span>';
-    return '<div class="hk-qline">' + cn + '<span class="hk-qrate ' + cls + '">📊 この問題の正答率 <b>' + pct + '%</b><span>（これまで ' + st.n + '回中 ' + st.ok + '回正解）</span></span></div>';
+    /* 直近5回の1回目（左が古く、右はしが最新）：🔴ヒントなしで正解　🔵4択にして正解　❌まちがい */
+    var hm = st.h.map(function (c) { return { o: "🔴", b: "🔵", x: "❌" }[c] || ""; }).join("");
+    var ht = "直近" + st.h.length + "回（左が古い→右が最新）　🔴ヒントなしで正解　🔵4択にして正解　❌まちがい";
+    if (o.mini) return ' <span class="hk-qrate mini ' + cls + '" title="この問題の正答率（これまで ' + st.n + '回中 ' + st.ok + '回正解）' + (hm ? "　" + ht : "") + '">📊' + pct + '%' + (hm ? '<i class="hk-hist">' + hm + '</i>' : "") + '</span>';
+    return '<div class="hk-qline">' + cn + '<span class="hk-qrate ' + cls + '">📊 この問題の正答率 <b>' + pct + '%</b><span>（これまで ' + st.n + '回中 ' + st.ok + '回正解）</span>' + (hm ? '<i class="hk-hist" title="' + ht + '">直近 ' + hm + '</i>' : "") + '</span></div>';
   }
   /* 稼げる問題の目印（items.js の ITEMS.earn）。1回目で正解するとコインがもらえるか、きょうはもうもらったか */
   var EARN = {
@@ -272,6 +275,18 @@ window.HUBKIT = (function () {
     var o = loadRev(), k = key(r), x = o[k] || { g: r.game, t: r.title, sec: r.sec, q: r.q, step: r.step || "", n: 0, miss: 0, fn: 0, fmiss: 0 };
     x.c = r.correct; x.t = r.title; x.n++; if (r.ok === "×") x.miss++;
     var first = r.tryNo === 1 || shown[k]; delete shown[k];
+    /* 直近5回のしるし（2026-12-20 木野さん）："o"=ヒントなしで正解🔴（用語のヒントは見てもよい）
+       "b"=書けずに「わからない」→4択で1回目に正解🔵　"x"=まちがい❌
+       記述の「わからない」はまず❌で入れ、つづく4択の1回目が正解なら🔵に直す */
+    var is4 = r.step === "4択で再挑戦", p4 = is4 ? [r.game, r.sec, r.q, "記述"].join("|") : k;
+    if (pend4[p4] && (is4 || r.kind !== "記述")) {
+      var y = p4 === k ? x : o[p4];
+      if (y && y.h && y.h.length && r.ok === "○") y.h[y.h.length - 1] = "b";
+      delete pend4[p4];
+    } else if (first && !is4) {
+      x.h = (x.h || []).concat(r.ok === "○" ? "o" : "x").slice(-5);
+      if (r.ok === "×" && r.kind === "記述" && r.ans === "（わからない）") pend4[k] = 1; else delete pend4[k];
+    }
     if (first) {
       x.fn++; if (r.ok === "×") x.fmiss++;
       /* 2回続けて1回目でまちがえたら、1時間は復習で選べない（ひと休み） */
@@ -348,7 +363,7 @@ window.HUBKIT = (function () {
   }
 
   /* ---------- 📖 ボタンと辞書パネル ---------- */
-  var css = ".hk-qline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px}.hk-qline .hk-qrate{margin:0}.hk-earn{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:800;border:1.5px solid}.hk-earn.on{background:#fff6d6;color:#6b4e00;border-color:#e2bf55}.hk-earn.rc{background:#fff0c2;border-color:#d9a521}.hk-earn.rv{background:#eef3fa;color:#35557f;border-color:#b9cbe3}.hk-earn.off{background:#f1efeb;color:#8a8175;border-color:#dcd6cc;font-weight:700}.hk-earn.sm{font-size:12px;padding:1px 8px;white-space:nowrap}.hk-qrate{display:inline-block;margin:6px 0 2px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#fdecea;color:#a23b2a;border:1.5px solid #f0b8ad}.hk-qrate b{font-size:15px;margin:0 2px}.hk-qrate span{font-weight:600;font-size:12px;opacity:.85}.hk-qrate.mini{margin:0 0 0 4px;padding:0 6px;font-size:11px;vertical-align:middle;white-space:nowrap}.hk-qrate.mid{background:#fff4dc;color:#8a5a00;border-color:#efd28f}.hk-qrate.hi{background:#e6f4ea;color:#2d6a3e;border-color:#aed8b9}" +
+  var css = ".hk-qline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px}.hk-qline .hk-qrate{margin:0}.hk-earn{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:800;border:1.5px solid}.hk-earn.on{background:#fff6d6;color:#6b4e00;border-color:#e2bf55}.hk-earn.rc{background:#fff0c2;border-color:#d9a521}.hk-earn.rv{background:#eef3fa;color:#35557f;border-color:#b9cbe3}.hk-earn.off{background:#f1efeb;color:#8a8175;border-color:#dcd6cc;font-weight:700}.hk-earn.sm{font-size:12px;padding:1px 8px;white-space:nowrap}.hk-qrate{display:inline-block;margin:6px 0 2px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#fdecea;color:#a23b2a;border:1.5px solid #f0b8ad}.hk-qrate b{font-size:15px;margin:0 2px}.hk-qrate span{font-weight:600;font-size:12px;opacity:.85}.hk-qrate.mini{margin:0 0 0 4px;padding:0 6px;font-size:11px;vertical-align:middle;white-space:nowrap}.hk-qrate.mid{background:#fff4dc;color:#8a5a00;border-color:#efd28f}.hk-qrate.hi{background:#e6f4ea;color:#2d6a3e;border-color:#aed8b9}.hk-qrate .hk-hist{font-style:normal;font-weight:700;font-size:12px;margin-left:6px;padding-left:6px;border-left:1.5px solid currentColor;letter-spacing:1px;white-space:nowrap}.hk-qrate.mini .hk-hist{font-size:10px;margin-left:3px;padding-left:3px;letter-spacing:0}" +
     "rt{font-size:.5em;font-weight:700;color:#7a6a55}ruby{ruby-position:over}.hk-bar{position:fixed;left:0;right:0;bottom:0;z-index:9100;display:flex;justify-content:space-around;background:#fffdf7;border-top:2px solid #e6d9bf;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.08)}" +
     ".hk-bar button{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;border-radius:12px;padding:4px 2px;font:800 12px/1.2 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;color:#6f6151;cursor:pointer}" +
     ".hk-bar button .i{position:relative;font-size:24px;line-height:28px;height:28px;display:block}" +
