@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612200121"></script><script src="admin.js?v=202612200121"></script>
+<head><script src="cloud.js?v=202612200126"></script><script src="admin.js?v=202612200126"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>天皇中心の国づくり！飛鳥時代</title>
@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612200121"></script><script src="hubkit.js?v=202612200121"></script><script src="imgsrc.js?v=202612200121"></script><script src="items.js?v=202612200121"></script><script src="cats.js?v=202612200121"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612200126"></script><script src="hubkit.js?v=202612200126"></script><script src="imgsrc.js?v=202612200126"></script><script src="items.js?v=202612200126"></script><script src="cats.js?v=202612200126"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -263,12 +263,12 @@ const APP = {
       {items:["天智天皇が亡くなる","壬申の乱で大海人皇子が勝つ","天武天皇として天皇の力を強める"],exp:"豪族の力が弱まり、天皇中心の国づくりが一気に進んだ。"}
      ]},
 
-    {type:"pick", name:"写真で見よう　飛鳥の文化", intro:"写真を見て答えよう。🔍タップで大きくなるぞ。", ask:"",
+    {type:"pick", name:"写真で見よう　飛鳥時代", intro:"写真を見て答えよう。🔍タップで大きくなるぞ。", ask:"",
      qs:[
-      {img:"art_horyuji.jpg",q:"写真の寺は、聖徳太子が建てたとされる寺。今に残る木造建築では世界で最も古い。この寺は？",opts:["法隆寺","藤原京","大仙古墳","高松塚古墳"],ans:0,exp:"<b>法隆寺</b>（奈良県斑鳩町）。左が金堂、右が五重塔。一度焼けて建て直されたが、それでも今に残る木造建築では世界で最も古い。1993年に姫路城とともに日本で最初の世界遺産になった。飛鳥文化を代表する寺。"},
-      {img:"art_horyuji.jpg",q:"写真の法隆寺は、何文化を代表する寺？",opts:["飛鳥文化","白鳳文化","天平文化","国風文化"],ans:0,exp:"<b>飛鳥文化</b>。7世紀前半、聖徳太子のころの、日本で最初の仏教文化。朝鮮半島や中国（南北朝）、さらに遠くインドや西アジアのえいきょうも受けている。白鳳文化はそのあと、天武・持統天皇のころの文化。"},
+      {img:"art_horyuji.jpg",q:"写真の建物は、聖徳太子が建てたとされ、今に残る木造建築では世界で最も古い。これは？",opts:["法隆寺","藤原京","大仙古墳","高松塚古墳"],ans:0,exp:"<b>法隆寺</b>（奈良県斑鳩町）。左が金堂、右が五重塔。一度焼けて建て直されたが、それでも今に残る木造建築では世界で最も古い。1993年に姫路城とともに日本で最初の世界遺産になった。飛鳥文化を代表する寺。"},
+      {img:"art_horyuji.jpg",q:"写真の寺は、何文化を代表する寺？",opts:["飛鳥文化","白鳳文化","天平文化","国風文化"],ans:0,exp:"<b>飛鳥文化</b>。7世紀前半、聖徳太子のころの、日本で最初の仏教文化。朝鮮半島や中国（南北朝）、さらに遠くインドや西アジアのえいきょうも受けている。白鳳文化はそのあと、天武・持統天皇のころの文化。"},
       {img:"art_takamatsu.jpg",q:"写真は、奈良県明日香村の古墳の石室で見つかった、色あざやかな女性たちのかべ画。この古墳は？",opts:["高松塚古墳","大仙古墳","法隆寺","藤原京"],ans:0,exp:"<b>高松塚古墳</b>。7世紀末〜8世紀はじめの古墳で、1972年に見つかった。女性たちの服装には唐や朝鮮半島のえいきょうが見られる。天武・持統天皇のころの<b>白鳳文化</b>を代表する。"},
-      {img:"art_takamatsu.jpg",q:"写真の高松塚古墳のかべ画は、何文化のもの？",opts:["白鳳文化","飛鳥文化","天平文化","国風文化"],ans:0,exp:"<b>白鳳文化</b>。7世紀後半〜8世紀はじめ、天武・持統天皇のころの文化。聖徳太子のころの飛鳥文化（法隆寺）より後で、唐のえいきょうが強くなっている。"}
+      {img:"art_takamatsu.jpg",q:"写真の古墳のかべ画は、何文化のもの？",opts:["白鳳文化","飛鳥文化","天平文化","国風文化"],ans:0,exp:"<b>白鳳文化</b>。7世紀後半〜8世紀はじめ、天武・持統天皇のころの文化。聖徳太子のころの飛鳥文化（法隆寺）より後で、唐のえいきょうが強くなっている。"}
      ]},
     {type:"pick", name:"まちがいさがし・なかまはずれ", intro:"4つのうち1つだけ、まちがいやなかまはずれがまじっておる。見つけ出せ！", ask:"",
      qs:[
