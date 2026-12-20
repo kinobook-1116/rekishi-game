@@ -180,7 +180,7 @@ ERA_LABEL={"edo1":"江戸時代前期","edo2":"江戸時代中期","bakumatsu":"
 CTOPIC={"seiji":"政治","keizai":"社会・経済","bunka":"文化","gaikou":"外交"}
 # 「＿＿時代」のように、決まった後ろの部分は答えの外に出す（読みも分かるものだけ）
 # 別の書き方でも正解にする答え
-ALT={"比叡山延暦寺":("延暦寺","えんりゃくじ"),"いわゆる人間宣言":("人間宣言","にんげんせんげん")}
+ALT={"比叡山延暦寺":[("延暦寺","えんりゃくじ")],"いわゆる人間宣言":[("人間宣言","にんげんせんげん")],"足尾銅山鉱毒事件":[("足尾鉱毒事件","あしおこうどくじけん")]}  # 別の言い方も正解に
 SUFX_KANA=[("氏","し"),("氏","じ"),("時代","じだい"),("文化","ぶんか"),("の乱","のらん"),("の変","のへん"),("の役","のえき"),("の戦い","のたたかい"),("条約","じょうやく"),("戦争","せんそう"),("天皇","てんのう"),("上皇","じょうこう"),("遺跡","いせき"),("古墳","こふん"),("貝塚","かいづか"),("事件","じけん"),("運動","うんどう"),("改革","かいかく"),("一揆","いっき"),("和歌集","わかしゅう"),("物語","ものがたり"),("貿易","ぼうえき"),("文化","ぶんか")]
 def tfq(ws,rnd,cname):
     """正誤問題：「言葉」は、説明。正しい組み合わせ／入れかえた組み合わせ"""
@@ -331,17 +331,12 @@ for eid,ename,esub in ERAS:
             qtxt=("この説明にあてはまる言葉は？　"+cl[1]) if cl[0]=='desc' else ("（　　　）にあてはまる言葉は？　"+cl[1])
             if base(g['w']) not in NOPICK: qs.append({"q":qtxt,"opts":opts,"ans":0,"exp":base(g['w'])+"（"+g['r']+"）"+("" if (cl[0]=='desc' and cl[1]==g['d'] and g.get('x')) else "："+g['d'])+("<br>💡"+xs(g['x']) if g.get('x') else "")+hk(g['w'])})
             kana=[g['r'].replace('・','')]
-            w0=base(g['w']); ans=[w0]; kn=list(kana); tail=""
-            for sx,sk in SUFX_KANA:
-                r0=g['r'].replace('・','')
-                if w0.endswith(sx) and len(w0)>len(sx) and r0.endswith(sk) and not (sx=='氏' and r0.endswith('うじ')):  # 尊氏（たかうじ）の「氏」は名前の一部なので切らない
-                    tail=sx; ans=[w0,w0[:-len(sx)]]; kn=[r0,r0[:-len(sk)]]; break
-            for a0,(a1,k1) in ALT.items():
-                if w0==a0: ans=ans+[a1]; kn=kn+[k1]
-            if tail and not all(o.endswith(tail) for o in opts): tail_show=''   # 「＿＿条約」の形で正解がわかるときは、後ろの部分を出さない
-            else: tail_show=tail
-            if cl[0]=='desc': cz=cl[1]+"<br>👉 答え：＿＿"+tail_show
-            else: cz=cl[1].replace('（　　　）','＿＿'+tail_show)
+            # 空欄は言葉全体（「＿＿」）、正解も言葉全体。前は「＿＿事件」と出して「足尾鉱毒事件／足尾鉱毒」の両方を正解にしていたが、空欄と正解がずれるのでやめた（2026-12-20 木野さん）
+            w0=base(g['w']); ans=[w0]; kn=list(kana)
+            for a1,k1 in ALT.get(w0,[]):
+                ans=ans+[a1]; kn=kn+[k1]
+            if cl[0]=='desc': cz=cl[1]+"<br>👉 答え：＿＿"
+            else: cz=cl[1].replace('（　　　）','＿＿')
             ts.append({"cloze":cz,"ans":ans,"kana":kn,"choices":opts,"exp":w0+"（"+g['r']+"）"+("<br>💡"+xs(g['x']) if g.get('x') else "")+hk(g['w'])})
         rnd.shuffle(qs); rnd.shuffle(ts)
         n1=f"{cname}のことば①（説明→言葉）"; n2=f"{cname}のことば②（書いてみよう）"
