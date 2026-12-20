@@ -289,6 +289,7 @@ window.ADMIN = (function () {
   function drillAddon() {
     var MULTI = { pick: 1, type: 1, tf: 1, flow: 1, map: 1 };
     var DRAW = { pick: "drawPick", type: "drawType", tf: "drawTf", flow: "drawFlow", map: "drawMap", sort: "drawSort" };
+    var ORD = {};
     function stages() { return G("APP").stages; }
     function S() { return G("S"); }
     function cnt(st) { return MULTI[st.type] ? st.qs.length : st.type === "sort" ? st.items.length : 1; }
@@ -303,8 +304,16 @@ window.ADMIN = (function () {
       var st = A[si];
       s.count = cnt(st); s.done = 0; s.stStart = s.score; s.stTotal = s.total;
       window.play();
+      /* play() は毎回問題をシャッフルするので、管理人がめくるときは順番を固定する（2026-12-20 木野さん）。
+         4択・書く・正誤・仕分けは問題データの順（1番から）、地図はそのステージで最初に出た順をおぼえておく */
+      var key = st.type === "sort" ? "sq" : st.type === "map" ? "mq" : MULTI[st.type] ? "qs" : "";
+      if (key) {
+        var ord = key === "mq" ? (ORD[si] || (ORD[si] = s.mq.slice())) : (key === "sq" ? st.items : st.qs).map(function (x, i) { return i; });
+        s[key] = ord.slice();
+      }
       if (k === "last") k = cnt(st) - 1;
-      if (k > 0) { if (st.type === "sort") s.sk = k; else s.qk = k; var f = window[DRAW[st.type]]; if (f) f(st); }
+      if (k > 0) { if (st.type === "sort") s.sk = k; else s.qk = k; }
+      if (key || k > 0) { s.sqrK = -1; s.boK = -1; var f = window[DRAW[st.type]]; if (f) f(st); }
       try { window.header(); } catch (e) { }
       try { window.scrollTo(0, 0); } catch (e) { }
     }
