@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612200015"></script><script src="admin.js?v=202612200015"></script>
+<head><script src="cloud.js?v=202612200050"></script><script src="admin.js?v=202612200050"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>室町の仕分け道場</title>
@@ -168,7 +168,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612200015"></script><script src="hubkit.js?v=202612200015"></script><script src="items.js?v=202612200015"></script><script src="cats.js?v=202612200015"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612200050"></script><script src="hubkit.js?v=202612200050"></script><script src="imgsrc.js?v=202612200050"></script><script src="items.js?v=202612200050"></script><script src="cats.js?v=202612200050"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -345,7 +345,7 @@ function goTitle(){
     <div class="host" style="text-align:left"><div class="f">${APP.host.face}</div><div class="b"><b>${APP.host.name}</b><br>${APP.host.say}</div></div>
     <button class="btn main" onclick="startRun(APP.stages.map((s,i)=>i))">全ステージに挑戦（${APP.stages.length}ステージ）</button>
     <div style="text-align:left;margin-top:16px;font-weight:800">📚 ステージをえらぶ</div>
-    ${APP.stages.map((s,i)=>`<button class="stagebtn" onclick="startRun([${i}])"><span class="ic">${ICON[s.type]}</span><span><span class="small">${KIND[s.type]}</span><br>${s.name}</span><span class="st">${G.best[i]!=null?"ベスト "+G.best[i]+"%":""}</span></button>`).join("")}
+    ${APP.stages.map((s,i)=>`<button class="stagebtn" onclick="startRun([${i}])"><span class="ic">${ICON[s.type]}</span><span><span class="small">${KIND[s.type]}</span><br>${PICMAIN(s)?"🖼 ":""}${s.name}</span><span class="st">${G.best[i]!=null?"ベスト "+G.best[i]+"%":""}</span></button>`).join("")}
     <p class="small" style="margin-top:14px">1回目で正解した問題の割合が「正答率」だよ。まちがえたところは最後にまとめて復習できるよ。</p>
     ${APP.credits?`<details class="credits"><summary>🖼 画像の出典</summary><ul>${APP.credits.map(c=>`<li>${c}</li>`).join("")}</ul></details>`:""}
   </div>`;
@@ -367,7 +367,7 @@ function stageIntro(){
   S.count=countOf(st); S.done=0; S.stStart=S.score; S.stTotal=S.total;
   header();
   app.innerHTML=`<div class="card">
-    <div class="band"><div class="k">ステージ ${S.pi+1} / ${S.plan.length}　${ICON[st.type]} ${KIND[st.type]}</div><div class="t">${st.name}</div></div>
+    <div class="band"><div class="k">ステージ ${S.pi+1} / ${S.plan.length}　${ICON[st.type]} ${KIND[st.type]}</div><div class="t">${PICMAIN(st)?"🖼 ":""}${st.name}</div></div>
     <div class="host"><div class="f">${APP.host.face}</div><div class="b">${st.intro}</div></div>
     <p class="small">${HOW[st.type]||""}</p>
     <p class="small">🎯 ${STARRULE[st.type]||STARRULE._}</p>
@@ -398,7 +398,7 @@ function stageEnd(){
   if(G.best[S.si]==null||pct>G.best[S.si]){G.best[S.si]=pct;saveBest();}
   const last=S.pi===S.plan.length-1;
   app.innerHTML=`<div class="card center">
-    <div class="band" style="text-align:left"><div class="k">ステージクリア！</div><div class="t">${st.name}</div></div>
+    <div class="band" style="text-align:left"><div class="k">ステージクリア！</div><div class="t">${PICMAIN(st)?"🖼 ":""}${st.name}</div></div>
     <div class="small" style="font-weight:800">正答率</div><div class="score">${pct}<span style="font-size:22px">%</span></div><div class="small">1回目で正解 ${got} / ${tot}問</div>
     <div style="font-weight:800">${pct>=90?"🎉 かんぺき！":pct>=70?"👍 いい調子！":"💪 もう一回やると、もっとのびる！"}</div>
     ${st.summary?`<div class="exp" style="text-align:left">${st.summary}</div>`:""}
@@ -432,7 +432,8 @@ function finalScreen(){
 function play(){ const st=APP.stages[S.si]; ({sort:playSort,match:playMatch,order:playOrder,pick:playPick,type:playType,flow:playFlow})[st.type](st); toTop(); }
 
 /* ---------- 画像 ---------- */
-function pic(src,cap){ return src?`<div class="pic"><img src="${IMG(src)}" alt="" onclick="zoom(this.src)"><div class="zm">${cap?cap+"　":""}🔍タップで拡大</div></div>`:""; }
+function PICMAIN(s){ const a=s.type==="sort"?s.items.map(x=>x[4]):s.type==="match"?s.pairs.map(p=>p[3]):(s.qs||[]).map(q=>q.img); return a.length>0&&a.filter(Boolean).length*2>=a.length; }
+function pic(src,cap){ return src?`<div class="pic">${window.PW?PW(src,`<img src="${IMG(src)}" alt="" onclick="zoom(this.src)">`):`<img src="${IMG(src)}" alt="" onclick="zoom(this.src)">`}<div class="zm">${cap?cap+"　":""}🔍タップで拡大</div></div>`:""; }
 function zoom(src){ let lb=document.getElementById("lb"); if(!lb){lb=document.createElement("div");lb.id="lb";lb.onclick=()=>lb.style.display="none";document.body.appendChild(lb);} lb.innerHTML=`<img src="${src}">`; lb.style.display="flex"; }
 
 /* ---------- 仕分け ---------- */
@@ -457,7 +458,7 @@ function drawSort(st,fb){
   if(S.sqrK!==S.sk){ S.sqrK=S.sk; S.sqr=QR(st,(st.ask||"どのグループ？")+"："+(it[0]||it[4])); }
   app.innerHTML=`<div class="card">
     <div class="small">${S.sk+1} / ${st.items.length}　${st.ask||"どのグループ？"}</div>${S.sqr}
-    ${it[4]?`<div class="itemcard withpic" id="ic"><img src="${IMG(it[4])}" alt="" onclick="zoom(this.src)"><span class="small">🔍タップで拡大</span></div>`:`<div class="itemcard" id="ic">${it[0]}</div>`}
+    ${it[4]?`<div class="itemcard withpic" id="ic">${window.PW?PW(it[4],`<img src="${IMG(it[4])}" alt="" onclick="zoom(this.src)">`):`<img src="${IMG(it[4])}" alt="" onclick="zoom(this.src)">`}<span class="small">🔍タップで拡大</span></div>`:`<div class="itemcard" id="ic">${it[0]}</div>`}
     ${it[3]&&it[3].length?`<div class="shint" id="sh">${sHintHTML(it)}</div>`:""}
     <div class="bins ${st.bins.length===3?"n3":""}">${(!st.shuffleBins?st.bins.map((b,i)=>i):(S.boK===S.sk&&S.bo?S.bo:(S.boK=S.sk,S.bo=shuffle(st.bins.map((b,i)=>i))))).map(i=>`<button class="bin" id="bin${i}" onclick="sortPick(${i})">${st.bins[i]}</button>`).join("")}</div>
     <div id="fb">${fb||""}</div>
@@ -497,7 +498,7 @@ function playMatch(st){
   S.L=shuffle(st.pairs.map((p,i)=>i)); S.R=shuffle(st.pairs.map((p,i)=>i)); S.sel=null; S.mdone=[]; S.mmiss={}; S.mqrs=st.pairs.map(p=>QR(st,p[0],"",1));
   drawMatch(st);
 }
-function MIMG(p,h){ return p&&p[3]?`<img src="${IMG(p[3])}" alt="" style="display:block;max-width:100%;max-height:${h||96}px;margin:0 auto 4px;border-radius:6px">`:""; }
+function MIMG(p,h){ if(!(p&&p[3])) return ""; const t=`<img src="${IMG(p[3])}" alt="" style="display:block;max-width:100%;max-height:${h||96}px;margin:0 auto 4px;border-radius:6px">`; return window.PW?PW(p[3],t,1):t; }
 function drawMatch(st,fb){
   app.innerHTML=`<div class="card">
     <div class="small">${st.ask||"ペアになるものをつなごう"}（${S.mdone.length} / ${st.pairs.length}）</div>
