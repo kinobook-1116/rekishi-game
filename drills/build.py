@@ -11,6 +11,9 @@ G=[g for g in G if not g.get('o')]   # 辞書だけの言葉（glossary/90_jisho
 # 正式な歴史用語でない言葉（説明の言い回し）は、言葉をえらぶ・書く問題の答えにも語句の選択肢にもしない。
 # 出来事の理解は必要なので、正誤問題（文の形）には使う。辞書にものこす
 NOTERM=set("""室町幕府の滅亡 キリスト教の禁止 下関砲台の占領 鉄道の開通 国会開設の約束 日本の参戦 市民生活の変化 国際連盟からの脱退 ソ連の参戦 連合国軍の占領 男女平等の普通選挙 ソ連の解体 士族の反乱 副葬品""".split())
+# 解説：問題文が辞書の説明そのままのときは、くり返さずに「くわしい解説」だけ出す（2026-12-20 木野さん採用：Museの指摘「解説が問題文と同じ」）
+# 説明を読めば答えがわかってしまうので、選択肢の問題にはしない（「書いてみよう」にだけ出す。2026-12-20 木野さん「もはや選択肢なくていい」）
+NOPICK={"目安箱"}
 # 問題用の説明（drills/qtext.txt）：辞書の説明に答えの一部・略称が入っているものを書きかえる
 QTEXT={}
 for _l in open(os.path.join(root,'drills','qtext.txt'),encoding='utf-8'):
@@ -147,6 +150,11 @@ def hktable(h):
         rs.append('<tr>'+cells+'</tr>')
     return ('<div style="margin-top:8px"><b>📋 くらべてみよう：'+h['t']+'</b><div style="overflow-x:auto">'
             '<table style="border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%">'+''.join(rs)+'</table></div></div>')
+def xs(x):
+    """くわしい解説（glossary の5つ目）の <table> に、くらべてみようの表と同じ見た目をつける"""
+    td='border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left'
+    x=x.replace('<table>','<div style="overflow-x:auto;margin-top:6px"><table style="border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%">').replace('</table>','</table></div>')
+    return x.replace('<th>',f'<th style="{td};background:#f3ead8">').replace('<td>',f'<td style="{td}">')
 def hk(*ws):
     ws=[base(w) for w in ws]
     for h in HK:
@@ -321,7 +329,7 @@ for eid,ename,esub in ERAS:
             lk=leaks(cl[1],base(g['w']),opts[1:])
             if lk: LEAKS.append(f"{eid} {cname} {base(g['w'])} {lk} 説明：{cl[1][:40]}")
             qtxt=("この説明にあてはまる言葉は？　"+cl[1]) if cl[0]=='desc' else ("（　　　）にあてはまる言葉は？　"+cl[1])
-            qs.append({"q":qtxt,"opts":opts,"ans":0,"exp":base(g['w'])+"（"+g['r']+"）："+g['d']+("<br>💡"+g['x'] if g.get('x') else "")+hk(g['w'])})
+            if base(g['w']) not in NOPICK: qs.append({"q":qtxt,"opts":opts,"ans":0,"exp":base(g['w'])+"（"+g['r']+"）"+("" if (cl[0]=='desc' and cl[1]==g['d'] and g.get('x')) else "："+g['d'])+("<br>💡"+xs(g['x']) if g.get('x') else "")+hk(g['w'])})
             kana=[g['r'].replace('・','')]
             w0=base(g['w']); ans=[w0]; kn=list(kana); tail=""
             for sx,sk in SUFX_KANA:
@@ -334,7 +342,7 @@ for eid,ename,esub in ERAS:
             else: tail_show=tail
             if cl[0]=='desc': cz=cl[1]+"<br>👉 答え：＿＿"+tail_show
             else: cz=cl[1].replace('（　　　）','＿＿'+tail_show)
-            ts.append({"cloze":cz,"ans":ans,"kana":kn,"choices":opts,"exp":w0+"（"+g['r']+"）"+("<br>💡"+g['x'] if g.get('x') else "")+hk(g['w'])})
+            ts.append({"cloze":cz,"ans":ans,"kana":kn,"choices":opts,"exp":w0+"（"+g['r']+"）"+("<br>💡"+xs(g['x']) if g.get('x') else "")+hk(g['w'])})
         rnd.shuffle(qs); rnd.shuffle(ts)
         n1=f"{cname}のことば①（説明→言葉）"; n2=f"{cname}のことば②（書いてみよう）"
         if qs:

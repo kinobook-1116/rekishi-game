@@ -391,6 +391,7 @@ window.HUBKIT = (function () {
     ".hk-body{flex:1;overflow:auto;padding:12px 14px 30px;border-top:2px solid #e6d9bf}" +
     ".hk-body input{width:100%;font:600 17px/1 inherit;font-family:inherit;padding:12px;border-radius:12px;border:2px solid #e6d9bf;margin-bottom:10px}" +
     ".hk-it{border:2px solid #e6d9bf;border-radius:14px;padding:10px 12px;margin:0 0 10px;background:#fff}" +
+    ".hk-it table{border-collapse:collapse;font-size:12.5px;line-height:1.5;margin-top:4px}.hk-it th,.hk-it td{border:1px solid #d9cbb0;padding:2px 5px;text-align:left;vertical-align:top}.hk-it th{background:#f3ead8}" +
     ".hk-it .w{font:900 18px/1.3 inherit;font-family:inherit;display:flex;gap:8px;align-items:flex-start}" +
     ".hk-it .w span{flex:1}" +
     ".hk-it .w button{border:0;background:none;font-size:20px;cursor:pointer;color:#d9a521;padding:0}" +
@@ -489,7 +490,7 @@ window.HUBKIT = (function () {
       var g = lookup(e.w); if (g) e = { w: e.w, n: g.d, x: g.x, o: g.o, t: e.t || "", sec: e.sec || "", q: e.q, r: g.r, en: g.en, s: g.s };
       return '<div class="hk-it"><div class="w"><span>' + esc(e.w) + (e.r ? '<small style="font-weight:700;font-size:12px;color:#8a7c69;margin-left:6px">' + esc(e.r) + '</small>' : '') + '</span><button type="button" data-w="' + esc(e.w) + '" aria-label="' + (on ? "はずす" : "入れる") + '">' + (on ? "★" : "☆") + '</button></div>' +
         (e.n ? '<div class="n">' + esc(e.n) + '</div>' : "") +
-        (e.x ? '<div class="n">💡' + esc(e.x) + '</div>' : "") +
+        (e.x ? '<div class="n" style="overflow-x:auto">💡' + esc(e.x).replace(/&lt;(\/?)(table|tr|th|td)&gt;/g, "<$1$2>") + '</div>' : "") +
         (e.s === "kokugo" || e.o ? "" : '<a class="hk-go" href="sougou.html?mode=word&amp;w=' + encodeURIComponent(e.w) + '">▶ この言葉の問題をとく</a>') +
         '<div class="src">' + esc([e.en, e.t, e.sec].filter(Boolean).join("｜")) + (e.q && e.q !== e.w ? '<br>問題：' + esc(e.q) : "") + '</div></div>';
     }
