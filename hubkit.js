@@ -697,3 +697,30 @@ window.mapEntries = function (q, M) {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hook);
   else hook();
 })();
+
+/* ---------- 版番号：画面の上に小さく出す（更新が届いたかを見るため） ----------
+   tools/bump.sh が書く hubkit.js?v=YYYYMMDDhhmm（日本時間）を読む。
+   ページが古いまま残っていれば古い番号が出るので、そのページの本当の版がわかる */
+(function () {
+  var s = document.currentScript || document.querySelector('script[src*="hubkit.js"]');
+  var m = s && /[?&]v=(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})/.exec(s.getAttribute("src") || "");
+  if (!m) return;
+  var txt = "ver." + (+m[2]) + "/" + (+m[3]) + " " + m[4] + ":" + m[5];
+  function put() {
+    if (document.getElementById("hk-ver")) return;
+    var sp = document.createElement("span");
+    sp.id = "hk-ver"; sp.textContent = txt;
+    sp.title = "このページの版（更新した日時）";
+    var back = document.getElementById("hub-back"), band = document.querySelector("header.band");
+    if (back) {
+      sp.style.cssText = "float:right;font:400 11px/15px sans-serif;opacity:.65;letter-spacing:0";
+      back.appendChild(sp);
+    } else if (band) {
+      if (getComputedStyle(band).position === "static") band.style.position = "relative";
+      sp.style.cssText = "position:absolute;top:6px;right:10px;font:400 11px/1 sans-serif;opacity:.55;pointer-events:none";
+      band.appendChild(sp);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", put);
+  else put();
+})();
