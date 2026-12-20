@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612200104"></script><script src="admin.js?v=202612200104"></script>
+<head><script src="cloud.js?v=202612200111"></script><script src="admin.js?v=202612200111"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>原始・古墳 分野別ドリル</title>
@@ -177,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612200104"></script><script src="hubkit.js?v=202612200104"></script><script src="imgsrc.js?v=202612200104"></script><script src="items.js?v=202612200104"></script><script src="maps.js?v=202612200104"></script><script src="cats.js?v=202612200104"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612200111"></script><script src="hubkit.js?v=202612200111"></script><script src="imgsrc.js?v=202612200111"></script><script src="items.js?v=202612200111"></script><script src="maps.js?v=202612200111"></script><script src="cats.js?v=202612200111"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -2115,6 +2115,19 @@ function stageIntro(){
     <button class="btn main" onclick="play()">スタート！</button>
   </div>`;
   toTop();
+  skipIntro();
+}
+/* ステージの説明画面は出さずにすぐ始める（木野さん：ホームのカードでこたえ方がわかるので1工程へらす）。
+   説明は最初の問題の上に、相棒のひとことと「あそびかた・正解の数え方」（タップで開く）として出す */
+function skipIntro(){
+  if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded",skipIntro,{once:true}); return; } /* tf.js などあとで読むスクリプトを待つ */
+  const c=app.querySelector(".card"); if(!c||c.querySelector(".stnote")) return;
+  const h=c.querySelector(".host"), sm=[...c.querySelectorAll("p.small")].map(p=>p.innerHTML).filter(x=>x.trim());
+  play();
+  const top=app.querySelector(".card"); if(!top) return;
+  const d=document.createElement("div"); d.className="stnote";
+  d.innerHTML=(h?`<div class="host">${h.innerHTML}</div>`:"")+(sm.length?`<details class="small" style="margin:0 0 8px"><summary style="cursor:pointer">あそびかた・正解の数え方</summary>${sm.map(x=>`<p class="small">${x}</p>`).join("")}</details>`:"");
+  top.insertBefore(d,top.firstChild);
 }
 const STARRULE={map:"ヒントを見ても、1回目で当てれば正解に数えるよ。最後のヒント（答えの名前）を見たときは数えないよ。",type:"1回目に漢字で書けたら正解に数えるよ。ひらがなだけ・ヒント追加・4択で当てたときは数えないよ。",_:"1回目で正解した問題の割合が正答率になるよ。まちがえても、えらび直してたしかめよう。"};
 const HOW={
@@ -2432,6 +2445,6 @@ function tDone(st,q,head){
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 (function(){ let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 </script>
-<script src="tf.js?v=202612200104"></script>
+<script src="tf.js?v=202612200111"></script>
 </body>
 </html>
