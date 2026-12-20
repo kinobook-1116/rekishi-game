@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612202142"></script><script src="admin.js?v=202612202142"></script>
+<head><script src="cloud.js?v=202612202221"></script><script src="admin.js?v=202612202221"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>貴族から武士へ！平安絵巻</title>
@@ -169,7 +169,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612202142"></script><script src="hubkit.js?v=202612202142"></script><script src="imgsrc.js?v=202612202142"></script><script src="items.js?v=202612202142"></script><script src="cats.js?v=202612202142"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612202221"></script><script src="hubkit.js?v=202612202221"></script><script src="imgsrc.js?v=202612202221"></script><script src="items.js?v=202612202221"></script><script src="cats.js?v=202612202221"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -442,7 +442,7 @@ function goTitle(){
 function countOf(st){
   if(st.type==="sort") return st.items.length;
   if(st.type==="match") return st.pairs.length;
-  if(st.type==="order") return st.items.length;
+  if(st.type==="order") return st.qs?st.qs.reduce((a,q)=>a+q.items.length,0):st.items.length;
   return st.qs.length;
 }
 function startRun(plan){
@@ -618,28 +618,36 @@ function mR(j){
 }
 
 /* ---------- ならべかえ ---------- */
-function playOrder(st){ S.os=shuffle(st.items.map((x,i)=>i)); S.on=0; S.omiss={}; S.oqr=st.items.map((x,i)=>QR(st,(st.ask||"古い順")+"："+(i+1)+"番目")); drawOrder(st); }
+/* ならべかえ：st.items（1組）か st.qs（3つずつの組をいくつか。2026-12-20 木野さん「3つ並べ替えるくらいでいい」） */
+function OI(st){ return st.qs ? st.qs[S.ok].items : st.items; }
+function OQ(st,i){ const it=OI(st); return (st.ask||"古い順")+(st.qs?"「"+it.map(x=>x[0]).join("／")+"」":"")+"："+(i+1)+"番目"; }
+function playOrder(st){ S.ok=0; oSet(st); }
+function oSet(st){ const it=OI(st); S.os=shuffle(it.map((x,i)=>i)); S.on=0; S.omiss={}; S.oqr=it.map((x,i)=>QR(st,OQ(st,i))); drawOrder(st); }
 function drawOrder(st,fb){
+  const it=OI(st);
   app.innerHTML=`<div class="card">
-    <div class="small">${st.ask||"古い順にタップしよう"}</div>
-    <ol class="ordlist">${st.items.map((it,i)=>i<S.on?`<li><span class="y">${it[1]}</span>${it[0]}</li>`:(i===S.on?`<li class="empty">${i+1}番目は…？ ${S.oqr[i]}</li>`:"")).join("")}</ol>
-    ${S.os.filter(i=>i>=S.on).map(i=>`<button class="opt" id="o${i}" onclick="oPick(${i})"><span>${st.items[i][0]}</span></button>`).join("")}
+    <div class="small">${st.qs?`${S.ok+1} / ${st.qs.length}　`:""}${st.ask||"古い順にタップしよう"}</div>
+    <ol class="ordlist">${it.map((x,i)=>i<S.on?`<li><span class="y">${x[1]}</span>${x[0]}</li>`:(i===S.on?`<li class="empty">${i+1}番目は…？ ${S.oqr[i]}</li>`:"")).join("")}</ol>
+    ${S.os.filter(i=>i>=S.on).map(i=>`<button class="opt" id="o${i}" onclick="oPick(${i})"><span>${it[i][0]}</span></button>`).join("")}
     <div id="fb">${fb||""}</div>
   </div>`;
 }
 function oPick(i){
-  const st=APP.stages[S.si];
-  HUB.log({sec:st.name, q:(st.ask||"古い順")+"："+(S.on+1)+"番目", ans:st.items[i][0], ok:i===S.on, correct:st.items[S.on][0], kind:"ならべかえ"});
+  const st=APP.stages[S.si], it=OI(st);
+  HUB.log({sec:st.name, q:OQ(st,S.on), ans:it[i][0], ok:i===S.on, correct:it[S.on][0], kind:"ならべかえ"});
   if(i===S.on){
     if(!S.omiss[i]) mark(true);
     S.on++; stepDone();
-    if(S.on>=st.items.length){ app.innerHTML=`<div class="card"><div class="fb good">⭕ ならべかえ完成！</div><ol class="ordlist">${st.items.map(it=>`<li><span class="y">${it[1]}</span>${it[0]}</li>`).join("")}</ol><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
+    if(S.on>=it.length){
+      try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(it.map((x,i)=>OQ(st,i)),!Object.keys(S.omiss).length,"ならべかえ"); }catch(e){}
+      const last=!st.qs||S.ok>=st.qs.length-1, ex=st.qs&&st.qs[S.ok].exp;
+      app.innerHTML=`<div class="card">${st.qs?`<div class="small">${S.ok+1} / ${st.qs.length}</div>`:""}<div class="fb good">⭕ ならべかえ完成！${ex?`<div class="n">${ex}</div>`:""}</div><ol class="ordlist">${it.map(x=>`<li><span class="y">${x[1]}</span>${x[0]}</li>`).join("")}</ol>${last?`<button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button>`:`<button class="btn main" onclick="S.ok++;oSet(APP.stages[S.si])">次へ ▶</button>`}</div>`; return; }
     drawOrder(st,"");
   }else{
     const want=S.on;
-    if(!S.omiss[want]){ S.omiss[want]=1; mark(false,{si:S.si,q:`${want+1}番目`,a:`${st.items[want][1]} ${st.items[want][0]}`}); }
+    if(!S.omiss[want]){ S.omiss[want]=1; mark(false,{si:S.si,q:`${st.qs?"「"+it.map(x=>x[0]).join("／")+"」の":""}${want+1}番目`,a:`${it[want][1]} ${it[want][0]}`}); }
     const el=document.getElementById("o"+i); el.classList.add("ng","shake");
-    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 「${st.items[i][0]}」はもっとあと！</div>`;
+    document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 「${it[i][0]}」はもっとあと！</div>`;
   }
 }
 
@@ -664,6 +672,7 @@ function fPick(i){
   if(i===S.fn){
     S.fn++;
     if(S.fn>=q.items.length){
+      try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(q.items.map((x,i)=>"流れ「"+q.items.join("→")+"」の"+(i+1)+"番目"),!S.fmiss,"流れ"); }catch(e){}
       mark(!S.fmiss, S.fmiss?null:undefined); stepDone();
       const last=S.qk===st.qs.length-1;
       app.innerHTML=`<div class="card">

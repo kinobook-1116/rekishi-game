@@ -783,7 +783,8 @@ window.ITEMS = (function () {
     }
     if (r.ok !== "○") return;
     /* ペア合わせは完答のときだけ（組が終わったら buddy.js の pairDone → pairSet でまとめてわたす） */
-    if (r.kind === "ペア" && !r.setDone) return;
+    /* ならべかえ・流れも、組を1回もまちがえずに並べたときだけ（2026-12-20 木野さん「1回目で正解したときだけ満額」） */
+    if ((r.kind === "ペア" || r.kind === "ならべかえ" || r.kind === "流れ") && !r.setDone) return;
     /* 正誤問題（説明文を読んでえらぶ）はコイン2倍 */
     var mul = r.kind === "正誤" ? 2 : 1;
     var got = 0, msg = "";
@@ -817,9 +818,9 @@ window.ITEMS = (function () {
   }
   /* ペア合わせの組が終わったとき（buddy.js の pairDone から）。完答なら、組のペアごとのコインをまとめて1回だけ知らせる。
      まちがえがあった組はコインなし（2026-12-14 木野さん：組み合わせ問題は完答で正解） */
-  function pairSet(rows, perfect) {
+  function pairSet(rows, perfect, label) {
     if (!player()) return;
-    if (!perfect) { toast("🔗 ペアは全部1回で合わせると（完答）コインがもらえるよ", 2600); return; }
+    if (!perfect) { toast(label === "ならべかえ" || label === "流れ" ? "🔢 ならべかえは、1回もまちがえずに並べると（完答）コインがもらえるよ" : "🔗 ペアは全部1回で合わせると（完答）コインがもらえるよ", 2600); return; }
     var sum = 0, recall = 0, bonus = "";
     (rows || []).forEach(function (r) {
       var o = onAnswer(Object.assign({}, r, { setDone: 1 }), true); if (!o) return;

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612202142"></script><script src="admin.js?v=202612202142"></script>
+<head><script src="cloud.js?v=202612202221"></script><script src="admin.js?v=202612202221"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>飛鳥 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612202142"></script><script src="hubkit.js?v=202612202142"></script><script src="imgsrc.js?v=202612202142"></script><script src="items.js?v=202612202142"></script><script src="maps.js?v=202612202142"></script><script src="cats.js?v=202612202142"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612202221"></script><script src="hubkit.js?v=202612202221"></script><script src="imgsrc.js?v=202612202221"></script><script src="items.js?v=202612202221"></script><script src="maps.js?v=202612202221"></script><script src="cats.js?v=202612202221"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1891,7 +1891,7 @@ function oPick(i){
   if(i===S.on){
     if(!S.omiss[i]) mark(true);
     S.on++; stepDone();
-    if(S.on>=st.items.length){ app.innerHTML=`<div class="card"><div class="fb good">⭕ ならべかえ完成！</div><ol class="ordlist">${st.items.map(it=>`<li><span class="y">${it[1]}</span>${it[0]}</li>`).join("")}</ol><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
+    if(S.on>=st.items.length){ try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(st.items.map((x,i)=>(st.ask||"古い順")+"："+(i+1)+"番目"),!Object.keys(S.omiss).length,"ならべかえ"); }catch(e){} app.innerHTML=`<div class="card"><div class="fb good">⭕ ならべかえ完成！</div><ol class="ordlist">${st.items.map(it=>`<li><span class="y">${it[1]}</span>${it[0]}</li>`).join("")}</ol><button class="btn main" onclick="stageEnd()">ステージ結果へ ▶</button></div>`; return; }
     drawOrder(st,"");
   }else{
     const want=S.on;
@@ -1922,6 +1922,7 @@ function fPick(i){
   if(i===S.fn){
     S.fn++;
     if(S.fn>=q.items.length){
+      try{ if(window.BUDDY&&BUDDY.pairDone) BUDDY.pairDone(q.items.map((x,i)=>"流れ「"+q.items.join("→")+"」の"+(i+1)+"番目"),!S.fmiss,"流れ"); }catch(e){}
       mark(!S.fmiss, S.fmiss?null:undefined); stepDone();
       const last=S.qk===st.qs.length-1;
       app.innerHTML=`<div class="card">
@@ -2083,6 +2084,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612202142"></script>
+<script src="tf.js?v=202612202221"></script>
 </body>
 </html>

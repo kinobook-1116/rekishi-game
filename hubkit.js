@@ -157,6 +157,7 @@ window.HUBKIT = (function () {
     var ask = st.ask || "";
     if (st.type === "sort") return st.items.map(function (it) { return [K((st.ask || "どのグループ？") + "：" + (it[0] || it[4]))]; });
     if (st.type === "match") return st.pairs.map(function (it) { return [K(it[0])]; });
+    if (st.type === "order" && st.qs) return [].concat.apply([], st.qs.map(function (q) { return q.items.map(function (x, i) { return [K((st.ask || "古い順") + "「" + q.items.map(function (y) { return y[0]; }).join("／") + "」：" + (i + 1) + "番目")]; }); }));
     if (st.type === "order") return st.items.map(function (x, i) { return [K((st.ask || "古い順") + "：" + (i + 1) + "番目")]; });
     if (st.type === "map") return st.qs.map(function (q) { return [K(q.q)]; });
     if (st.type === "pick") return st.qs.map(function (q) {
@@ -557,7 +558,7 @@ window.HUBKIT = (function () {
   var FU = null, FRE = null, fuBusy = false;
   function loadFuri() {
     if (window.FURIGANA) { setFuri(); return; }
-    var sc = document.createElement("script"); sc.src = (document.querySelector('script[src*="hubkit.js"]') || {}).src.replace(/hubkit\.js.*$/, "furigana.js?v=1");
+    var sc = document.createElement("script"); sc.src = (document.querySelector('script[src*="hubkit.js"]') || {}).src.replace(/hubkit\.js(\?v=(\d+))?.*$/, function (m, q, v) { return "furigana.js?v=" + (v || "1"); });
     sc.onload = setFuri; document.head.appendChild(sc);
   }
   function setFuri() {
