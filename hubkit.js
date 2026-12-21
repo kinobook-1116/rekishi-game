@@ -558,6 +558,37 @@ window.HUBKIT = (function () {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountFab); else mountFab();
   loadGl();
 
+  /* ---------- 記述で英語・ローマ字で書いたとき（2026-12-22 木野さん「今回は、にして」）
+     正解にもまちがいにもしない（記録もしない）。「今回は日本語で書こう」と出して、そのまま書き直してもらう */
+  (function () {
+    function latin(v) { v = String(v || "").trim(); return /[A-Za-zＡ-Ｚａ-ｚ]/.test(v) && !/[぀-ヿ㐀-鿿々〆]/.test(v); }
+    function box(inp) { var c = inp.closest(".card") || inp.parentNode; return c; }
+    function note(inp) {
+      var id = "hkEng", d = document.getElementById(id);
+      if (d) d.remove();
+      d = document.createElement("div"); d.id = id;
+      d.style.cssText = "margin:10px 0;padding:10px 14px;border-radius:14px;border:2px solid #3a5a8c;background:#eef3fb;font-weight:700;line-height:1.6";
+      d.innerHTML = "🔤 英語（ローマ字）で書いたね。今回は<b>日本語</b>で書こう！<br><span style=\"font-weight:500;font-size:.92em\">まちがいには数えないよ。上の欄に日本語で書き直してね。</span>";
+      inp.insertAdjacentElement("afterend", d);
+      try { inp.focus(); inp.select(); } catch (e) { }
+    }
+    function check(inp, e) {
+      if (!inp || !latin(inp.value)) { var o = document.getElementById("hkEng"); if (o) o.remove(); return false; }
+      e.preventDefault(); e.stopImmediatePropagation(); note(inp); return true;
+    }
+    document.addEventListener("keydown", function (e) {
+      var t = e.target;
+      if (e.key !== "Enter" || e.isComposing || !t || t.id !== "ansIn") return;
+      check(t, e);
+    }, true);
+    document.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest && e.target.closest("button"); if (!b) return;
+      var tx = b.textContent || ""; if (tx.indexOf("こたえる") < 0 || tx.indexOf("✍") < 0) return;
+      var inp = document.getElementById("ansIn"); if (!inp || inp.disabled || inp.readOnly) return;
+      check(inp, e);
+    }, true);
+  })();
+
   /* ---------- ふりがな：小学校で習わない漢字をふくむ言葉に（furigana.js をあとから読む） ---------- */
   var FU = null, FRE = null, fuBusy = false;
   function loadFuri() {
