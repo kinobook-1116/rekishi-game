@@ -600,6 +600,7 @@ window.HUBKIT = (function () {
       var rt = document.createElement("rt"); rt.textContent = FU[m[0]]; rb.appendChild(rt); frag.appendChild(rb);
       /* よみが漢字より長いときは、そのぶん左右をあけて、となりの字やよみと重ならないようにする（2026-12-20） */
       var ex = FU[m[0]].length * 0.5 - m[0].length; if (ex > 0) rb.style.padding = "0.6em " + (ex / 2 + 0.05).toFixed(2) + "em 0";
+      fuNew.push(rb);
       last = m.index + m[0].length;
     }
     if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
@@ -607,6 +608,21 @@ window.HUBKIT = (function () {
     var pd = getComputedStyle(t.parentNode).display;
     if (/flex|grid/.test(pd)) { var sp = document.createElement("span"); sp.appendChild(frag); frag = sp; }
     t.parentNode.replaceChild(frag, t);
+    if (!fuRaf && fuNew.length) fuRaf = requestAnimationFrame(fuFit);
+  }
+  /* よみの実際の幅を測って、漢字より広いぶんだけ左右をあける（文字数での見つもりでは、ブラウザの最小フォントサイズなどで
+     よみが大きくなったときに、となりのよみや字と重なった。2026-12-22 木野さん「白村江と朝鮮のふりがながぶつかる」） */
+  var fuNew = [], fuRaf = 0;
+  function fuFit() {
+    fuRaf = 0; var list = fuNew; fuNew = [];
+    list.forEach(function (rb) {
+      var rt = rb.querySelector("rt"); if (!rt || !rb.isConnected) return;
+      rb.style.paddingLeft = rb.style.paddingRight = "0px";
+      var w = rt.getBoundingClientRect().width, bw = rb.getBoundingClientRect().width;
+      if (!bw) { rb.style.paddingLeft = rb.style.paddingRight = ""; return; }
+      var pad = w > bw ? (w - bw) / 2 + 1 : 0;
+      rb.style.paddingLeft = rb.style.paddingRight = pad.toFixed(1) + "px";
+    });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadFuri); else setTimeout(loadFuri, 0);
   return { qrate: qrate, qstat: qstat, earnCount: earnCount, earnBadge: earnBadge, stageKeys: stageKeys, fillEarn: fillEarn, earnFor: earnFor, rikaUnits: rikaUnits, hinshiUnits: hinshiUnits, pageEarn: pageEarn, addCss: addCss, revCount: revCount, onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key, barActive: barActive };
