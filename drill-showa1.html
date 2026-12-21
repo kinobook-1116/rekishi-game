@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612220344"></script><script src="admin.js?v=202612220344"></script>
+<head><script src="cloud.js?v=202612220346"></script><script src="admin.js?v=202612220346"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>昭和（戦前・戦中） 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612220344"></script><script src="hubkit.js?v=202612220344"></script><script src="imgsrc.js?v=202612220344"></script><script src="items.js?v=202612220344"></script><script src="maps.js?v=202612220344"></script><script src="cats.js?v=202612220344"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612220346"></script><script src="hubkit.js?v=202612220346"></script><script src="imgsrc.js?v=202612220346"></script><script src="items.js?v=202612220346"></script><script src="maps.js?v=202612220346"></script><script src="cats.js?v=202612220346"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1712,7 +1712,7 @@ const APP = {
 ]
 },
 {
-"q": "満州事変で日本が占領し、満州国がつくられた満州は、今のどの国の一部？1つえらぼう",
+"q": "満州事変で日本が占領し、満州国がつくられた満州（地図のオレンジの部分）は、今のどの国の一部？1つえらぼう",
 "opts": [
 "中国",
 "ロシア",
@@ -1728,7 +1728,9 @@ const APP = {
 "❌ ロシアではない。満州は中国の東北部。",
 "❌ モンゴルは満州の西どなり。満州は中国の東北部。",
 "❌ 韓国は朝鮮半島の南部。満州は朝鮮半島の北の中国東北部。"
-]
+],
+"img": "art_manshu_map.jpg",
+"credit": "満州の地図：Natural Earth（パブリックドメイン）の国境・州境データをもとに作成"
 },
 {
 "q": "戦争中、働き手が足りなくなったため、中学生や女学生などが学校を休んで工場や農村で働かされた。これを何という？1つえらぼう",
@@ -1753,7 +1755,8 @@ const APP = {
 }
 ],
 "credits": [
-"地図：地球地図日本（国土地理院）の都道府県境データ（dataofjapan/land）と、Natural Earth の陸地・湖のデータをもとに作成"
+"地図：地球地図日本（国土地理院）の都道府県境データ（dataofjapan/land）と、Natural Earth の陸地・湖のデータをもとに作成",
+"満州の地図：Natural Earth（パブリックドメイン）の国境・州境データをもとに作成"
 ]
 };
 /* 分野ごとに分ける：?cat= の分野のステージだけにする。cat がなければ分野をえらぶ画面 */
@@ -2380,6 +2383,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612220344"></script>
+<script src="tf.js?v=202612220346"></script>
 </body>
 </html>
