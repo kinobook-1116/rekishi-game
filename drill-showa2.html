@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612220202"></script><script src="admin.js?v=202612220202"></script>
+<head><script src="cloud.js?v=202612220315"></script><script src="admin.js?v=202612220315"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>昭和（戦後） 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612220202"></script><script src="hubkit.js?v=202612220202"></script><script src="imgsrc.js?v=202612220202"></script><script src="items.js?v=202612220202"></script><script src="maps.js?v=202612220202"></script><script src="cats.js?v=202612220202"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612220315"></script><script src="hubkit.js?v=202612220315"></script><script src="imgsrc.js?v=202612220315"></script><script src="items.js?v=202612220315"></script><script src="maps.js?v=202612220315"></script><script src="cats.js?v=202612220315"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -2088,32 +2088,21 @@ const APP = {
 "❌ 「日中共同声明」は、田中角栄首相が署名し、中華人民共和国との国交を正常にもどした声明。",
 "❌ 「日韓基本条約」は、佐藤栄作内閣のときに韓国と結び、国交を開いた条約。"
 ]
-}
-]
 },
 {
-"type": "type",
-"name": "🔥難問ステージ（書いてみよう）",
-"intro": "難問に挑戦したい人用。正式な名前を漢字で書こう。",
-"qs": [
-{
-"cloze": "1970年に大阪で開かれた、アジアで初めての万国博覧会。テーマは「人類の進歩と調和」。ふつう「大阪万博」とよばれるが、正式な名前は？<br>👉 答え：＿＿",
-"ans": [
-"日本万国博覧会"
-],
-"kana": [
-"にほんばんこくはくらんかい"
-],
-"choices": [
+"q": "1970年に大阪で開かれた、アジアで初めての万国博覧会。テーマは「人類の進歩と調和」。ふつう「大阪万博」とよばれるが、正式な名前は？<br>これにあてはまるものは？1つえらぼう",
+"opts": [
 "日本万国博覧会",
 "大阪万国博覧会",
 "国際万国博覧会",
 "日本国際博覧会"
 ],
+"ans": [
+0
+],
 "exp": "日本万国博覧会（にほんばんこくはくらんかい）。ふつうは「大阪万博」「EXPO'70」とよばれる。<br>💡東京オリンピック（1964年）とならぶ、高度経済成長期の国の大きな行事。2025年に大阪で開かれた万博の正式な名前は「2025年日本国際博覧会」で、名前がちがうので注意しよう。"
 }
-],
-"q": "説明を読んで、＿＿に入る言葉を書こう"
+]
 }
 ],
 "credits": [
@@ -2744,6 +2733,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612220202"></script>
+<script src="tf.js?v=202612220315"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612220202"></script><script src="admin.js?v=202612220202"></script>
+<head><script src="cloud.js?v=202612220315"></script><script src="admin.js?v=202612220315"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>飛鳥 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612220202"></script><script src="hubkit.js?v=202612220202"></script><script src="imgsrc.js?v=202612220202"></script><script src="items.js?v=202612220202"></script><script src="maps.js?v=202612220202"></script><script src="cats.js?v=202612220202"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612220315"></script><script src="hubkit.js?v=202612220315"></script><script src="imgsrc.js?v=202612220315"></script><script src="items.js?v=202612220315"></script><script src="maps.js?v=202612220315"></script><script src="cats.js?v=202612220315"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1782,32 +1782,27 @@ const APP = {
 "❌ 「防人」は、九州北部の守りにつかされた兵士。",
 "❌ 環濠は弥生時代のむらのまわりの堀。"
 ]
-}
-]
 },
 {
-"type": "type",
-"name": "🔥難問ステージ（書いてみよう）",
-"intro": "難問に挑戦したい人用。漢字で書こう。",
-"qs": [
-{
-"cloze": "白村江の戦いのあと、唐・新羅の攻撃にそなえて、大宰府を守るため九州北部にきずかれた土の堤防。<br>👉 答え：＿＿",
-"ans": [
-"水城"
-],
-"kana": [
-"みずき"
-],
-"choices": [
+"q": "白村江の戦いのあと、唐・新羅の攻撃にそなえて、大宰府を守るため九州北部にきずかれた土の堤防。<br>これにあてはまるものは？1つえらぼう",
+"opts": [
 "水城",
 "防人",
 "環濠集落",
 "大野城"
 ],
-"exp": "水城（みずき）。<br>💡大きな負けをきっかけに、国を守るしくみを整えたことがわかる。防人とあわせて、外からの危機が律令国家づくりを急がせた。"
-}
+"ans": [
+0
 ],
-"q": "説明を読んで、＿＿に入る言葉を書こう"
+"exp": "水城（みずき）。<br>💡大きな負けをきっかけに、国を守るしくみを整えたことがわかる。防人とあわせて、外からの危機が律令国家づくりを急がせた。",
+"why": [
+"",
+"❌ 「防人」は、九州北部の守りにつかされた兵士。",
+"❌ 「環濠集落」は、ふだんくらす平地などで、まわりを深い堀でぐるりとかこんだ弥生時代のむら。",
+""
+]
+}
+]
 }
 ],
 "credits": [
@@ -2438,6 +2433,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612220202"></script>
+<script src="tf.js?v=202612220315"></script>
 </body>
 </html>

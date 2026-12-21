@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612220202"></script><script src="admin.js?v=202612220202"></script>
+<head><script src="cloud.js?v=202612220315"></script><script src="admin.js?v=202612220315"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸中期 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612220202"></script><script src="hubkit.js?v=202612220202"></script><script src="imgsrc.js?v=202612220202"></script><script src="items.js?v=202612220202"></script><script src="maps.js?v=202612220202"></script><script src="cats.js?v=202612220202"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612220315"></script><script src="hubkit.js?v=202612220315"></script><script src="imgsrc.js?v=202612220315"></script><script src="items.js?v=202612220315"></script><script src="maps.js?v=202612220315"></script><script src="cats.js?v=202612220315"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -2105,7 +2105,7 @@ const APP = {
 ]
 },
 {
-"q": "松平定信が藩主だった白河藩は、今の何県にあった？1つえらぼう",
+"q": "狂歌「白河の清きに魚もすみかねて…」の「白河」は、ある老中が藩主だった藩のこと。白河藩は今の何県にあった？1つえらぼう",
 "opts": [
 "福島県",
 "静岡県",
@@ -2217,34 +2217,21 @@ const APP = {
 "❌ 岐阜県と長野県の境は御嶽山。",
 "❌ 宮崎県と鹿児島県の境は霧島山。"
 ]
-}
-]
 },
 {
-"type": "type",
-"name": "🔥難問ステージ（書いてみよう）",
-"intro": "難問に挑戦したい人用。地名を漢字で書こう。",
-"qs": [
-{
-"cloze": "2025年から始まった調査で、松平定信の大名庭園「浴恩園」の池のあとが見つかった、東京都中央区の市場の跡地。この市場は2018年に豊洲へうつった。<br>👉 答え：＿＿",
-"ans": [
-"築地",
-"築地市場"
-],
-"kana": [
-"つきじ",
-"つきじしじょう"
-],
-"choices": [
+"q": "2025年から始まった調査で、江戸時代の老中の大名庭園のあとが見つかった、東京都中央区の市場の跡地。この市場は2018年に豊洲へうつった。<br>これにあてはまるものは？1つえらぼう",
+"opts": [
 "築地",
 "日本橋",
 "品川",
 "佃島"
 ],
+"ans": [
+0
+],
 "exp": "築地（つきじ）。もとは海だった所を埋め立てて「築いた土地」なので築地という。<br>💡江戸時代には大名屋敷がならび、幕末には講武所・軍艦操練所が置かれ、明治には外国人居留地にもなった。1つの場所を掘ると、江戸の改革から幕末・明治までのあとが重なって出てくる。"
 }
-],
-"q": "説明を読んで、＿＿に入る言葉を書こう"
+]
 }
 ],
 "credits": [
@@ -2875,6 +2862,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612220202"></script>
+<script src="tf.js?v=202612220315"></script>
 </body>
 </html>

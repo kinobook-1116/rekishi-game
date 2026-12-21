@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612220202"></script><script src="admin.js?v=202612220202"></script>
+<head><script src="cloud.js?v=202612220315"></script><script src="admin.js?v=202612220315"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>原始・古墳 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612220202"></script><script src="hubkit.js?v=202612220202"></script><script src="imgsrc.js?v=202612220202"></script><script src="items.js?v=202612220202"></script><script src="maps.js?v=202612220202"></script><script src="cats.js?v=202612220202"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612220315"></script><script src="hubkit.js?v=202612220315"></script><script src="imgsrc.js?v=202612220315"></script><script src="items.js?v=202612220315"></script><script src="maps.js?v=202612220315"></script><script src="cats.js?v=202612220315"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -2014,7 +2014,7 @@ const APP = {
 ]
 },
 {
-"q": "大仙古墳をふくむ古墳のまとまりで、2019年に世界文化遺産になったものは？1つえらぼう",
+"q": "堺市にある日本最大の前方後円墳をふくむ古墳のまとまりで、2019年に世界文化遺産になったものは？1つえらぼう",
 "opts": [
 "百舌鳥・古市古墳群",
 "さきたま古墳群",
@@ -2033,7 +2033,7 @@ const APP = {
 ]
 },
 {
-"q": "大仙古墳の全長（前方部の先から後円部のはしまで）は、およそどれくらい？1つえらぼう",
+"q": "堺市にある日本最大の前方後円墳の全長（前方部の先から後円部のはしまで）は、およそどれくらい？1つえらぼう",
 "opts": [
 "約50m",
 "約500m",
@@ -2124,42 +2124,27 @@ const APP = {
 "❌ 「前方後円墳」は、四角い部分と円い部分をつなげた、かぎ穴のような形の古墳。",
 "❌ 方墳は四角い古墳。富雄丸山古墳は円墳。"
 ]
-}
-]
 },
 {
-"type": "type",
-"name": "🔥難問ステージ（書いてみよう）",
-"intro": "難問に挑戦したい人用。古墳の名前を漢字で書こう。",
-"qs": [
-{
-"cloze": "大阪府堺市にある日本最大の前方後円墳。全長は約486m。宮内庁は仁徳天皇の陵として管理している。<br>👉 答え：＿＿",
-"ans": [
-"大仙古墳",
-"大仙陵古墳",
-"大山古墳",
-"仁徳天皇陵古墳",
-"仁徳天皇陵",
-"仁徳陵古墳"
-],
-"kana": [
-"だいせんこふん",
-"だいせんりょうこふん",
-"だいせんこふん",
-"にんとくてんのうりょうこふん",
-"にんとくてんのうりょう",
-"にんとくりょうこふん"
-],
-"choices": [
+"q": "大阪府堺市にある日本最大の前方後円墳。全長は約486m。宮内庁は仁徳天皇の陵として管理している。<br>これにあてはまるものは？1つえらぼう",
+"opts": [
 "大仙古墳",
 "稲荷山古墳",
 "江田船山古墳",
 "富雄丸山古墳"
 ],
-"exp": "大仙古墳（だいせんこふん）。大仙陵古墳・仁徳天皇陵古墳ともよぶ。<br>💡大王の墓がこれほど大きいのは、ヤマト政権の大王が各地の豪族をしたがえ、多くの人を働かせることができたから。2019年に百舌鳥・古市古墳群として世界文化遺産になった。"
-}
+"ans": [
+0
 ],
-"q": "説明を読んで、＿＿に入る言葉を書こう"
+"exp": "大仙古墳（だいせんこふん）。大仙陵古墳・仁徳天皇陵古墳ともよぶ。<br>💡大王の墓がこれほど大きいのは、ヤマト政権の大王が各地の豪族をしたがえ、多くの人を働かせることができたから。2019年に百舌鳥・古市古墳群として世界文化遺産になった。",
+"why": [
+"⭕ 「大仙古墳」は、大阪府堺市にある、日本で最大の前方後円墳（大山古墳とも書く）。",
+"",
+"",
+""
+]
+}
+]
 }
 ],
 "credits": [
@@ -2790,6 +2775,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612220202"></script>
+<script src="tf.js?v=202612220315"></script>
 </body>
 </html>

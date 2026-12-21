@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612220202"></script><script src="admin.js?v=202612220202"></script>
+<head><script src="cloud.js?v=202612220315"></script><script src="admin.js?v=202612220315"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>安土・桃山 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612220202"></script><script src="hubkit.js?v=202612220202"></script><script src="imgsrc.js?v=202612220202"></script><script src="items.js?v=202612220202"></script><script src="maps.js?v=202612220202"></script><script src="cats.js?v=202612220202"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612220315"></script><script src="hubkit.js?v=202612220315"></script><script src="imgsrc.js?v=202612220315"></script><script src="items.js?v=202612220315"></script><script src="maps.js?v=202612220315"></script><script src="cats.js?v=202612220315"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -2120,30 +2120,6 @@ const APP = {
 ]
 }
 ]
-},
-{
-"type": "type",
-"name": "🔥難問ステージ（書いてみよう）",
-"intro": "難問に挑戦したい人用。漢字で書こう。",
-"qs": [
-{
-"cloze": "兵庫県にある城で、白い姿から「白鷺城」ともよばれる。1993年に日本で最初の世界文化遺産の一つになった。<br>👉 答え：＿＿",
-"ans": [
-"姫路城"
-],
-"kana": [
-"ひめじじょう"
-],
-"choices": [
-"姫路城",
-"大阪城",
-"安土城",
-"伏見城"
-],
-"exp": "姫路城（ひめじじょう）。<br>💡戦国時代の終わりから江戸時代のはじめにかけて、天守をもつ大きな城が各地にきずかれた。城は戦いの場から、大名の力を見せる政治の中心へと変わった。"
-}
-],
-"q": "説明を読んで、＿＿に入る言葉を書こう"
 }
 ],
 "credits": [
@@ -2774,6 +2750,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612220202"></script>
+<script src="tf.js?v=202612220315"></script>
 </body>
 </html>
