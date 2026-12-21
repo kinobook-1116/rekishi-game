@@ -620,13 +620,20 @@ window.HUBKIT = (function () {
     fuRaf = 0; var list = fuNew; fuNew = [];
     list.forEach(function (rb) {
       var rt = rb.querySelector("rt"); if (!rt || !rb.isConnected) return;
-      rb.style.paddingLeft = rb.style.paddingRight = "0px";
-      var w = rt.getBoundingClientRect().width, bw = rb.getBoundingClientRect().width;
+      rb.style.paddingLeft = rb.style.paddingRight = "0px"; rt.style.transform = "";
+      var bw = rb.getBoundingClientRect().width;
       if (!bw) { rb.style.paddingLeft = rb.style.paddingRight = ""; return; }
-      var pad = w > bw ? (w - bw) / 2 + 1 : 0;
+      /* ブラウザの「最小フォントサイズ」で、よみが本文の .42 倍より大きくなることがある → 縮めてもとの大きさに */
+      var fs = parseFloat(getComputedStyle(rb).fontSize) || 16, rfs = parseFloat(getComputedStyle(rt).fontSize) || fs * .42;
+      var s = Math.min(1, fs * .42 / rfs), w = rt.getBoundingClientRect().width * s, sx = 1;
+      /* よみが漢字より長いときは、まず少し横に詰める（7割まで）。それでもはみ出すぶんだけ左右をあける */
+      if (w > bw) { sx = Math.max(.7, bw / w); w *= sx; }
+      if (s < 1 || sx < 1) { rt.style.transformOrigin = "50% 0"; rt.style.transform = "translateX(-50%) scale(" + (s * sx).toFixed(3) + "," + s.toFixed(3) + ")"; }
+      var pad = w > bw ? (w - bw) / 2 + .5 : 0;
       rb.style.paddingLeft = rb.style.paddingRight = pad.toFixed(1) + "px";
     });
   }
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadFuri); else setTimeout(loadFuri, 0);
   return { qrate: qrate, qstat: qstat, earnCount: earnCount, earnBadge: earnBadge, stageKeys: stageKeys, fillEarn: fillEarn, earnFor: earnFor, rikaUnits: rikaUnits, hinshiUnits: hinshiUnits, pageEarn: pageEarn, addCss: addCss, revCount: revCount, onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key, barActive: barActive };
 })();
