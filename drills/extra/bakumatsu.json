@@ -28,7 +28,7 @@
     "ans": [
      0
     ],
-    "exp": "輸出の中心は生糸、ついで茶。毛織物・綿織物・武器・艦船は外国から入ってきた輸入品。米・菜種油は、品不足で値上がりしたくらしの品。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px\"><tr><th style=\"border:1px solid #ccc;padding:3px 6px\">輸出（日本→外国）</th><td style=\"border:1px solid #ccc;padding:3px 6px\">生糸・茶</td></tr><tr><th style=\"border:1px solid #ccc;padding:3px 6px\">輸入（外国→日本）</th><td style=\"border:1px solid #ccc;padding:3px 6px\">毛織物・綿織物・武器・艦船</td></tr></table></div>"
+    "exp": "輸出の中心は生糸（1865年の輸出の約8割）、ついで茶（約1割）。毛織物・綿織物・武器・艦船は外国から入ってきた輸入品。米・菜種油は、品不足で値上がりしたくらしの品。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px\"><tr><th style=\"border:1px solid #ccc;padding:3px 6px\">輸出（日本→外国）</th><td style=\"border:1px solid #ccc;padding:3px 6px\">生糸・茶</td></tr><tr><th style=\"border:1px solid #ccc;padding:3px 6px\">輸入（外国→日本）</th><td style=\"border:1px solid #ccc;padding:3px 6px\">毛織物・綿織物・武器・艦船</td></tr></table></div>"
    },
    {
     "q": "開国後、外国から日本にたくさん入ってきた（輸入された）ものとして、正しいものをすべてえらぼう",
@@ -43,7 +43,7 @@
      1,
      2
     ],
-    "exp": "毛織物・綿織物は機械でつくったイギリスの安い製品。幕末は国内の対立が深まり、武器や艦船も買われた。生糸は日本からの輸出品。"
+    "exp": "1865年の輸入は、毛織物（約4割）と綿織物（約3割）で7割をこえる。どちらも機械でつくったイギリスの安い製品。国内の対立が深まり、武器や艦船も買われた。生糸は日本からの輸出品（輸出の約8割）。"
    },
    {
     "q": "開国のころ、日本ともっとも多く貿易した国は？1つえらぼう",
@@ -96,7 +96,7 @@
     "ans": [
      0
     ],
-    "exp": "イギリスの工場で機械でつくった綿織物は安く、手作業の国内の綿織物は売れなくなった。綿は「輸入が多い」品、生糸は「輸出が多い」品とおさえよう。関税自主権がない日本は、関税を上げて国内の産業を守ることもできなかった。"
+    "exp": "イギリスの工場で機械でつくった綿織物は安く、手作業の国内の綿織物は売れなくなった。輸入の1位は毛織物、2位が綿織物。生糸は「輸出」、毛織物・綿織物は「輸入」とおさえよう。関税自主権がない日本は、関税を上げて国内の産業を守ることもできなかった。"
    },
    {
     "q": "日米修好通商条約で日本に関税自主権がなかったため、困ったこととして正しいものを1つえらぼう",
