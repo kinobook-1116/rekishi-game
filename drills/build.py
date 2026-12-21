@@ -368,7 +368,8 @@ for eid,ename,esub in ERAS:
     if os.path.exists(xp):
         X=json.load(open(xp,encoding='utf-8'))
         for X1 in (X if isinstance(X,list) else [X]):
-            stages.append(dict({"type":"tf","name":X1['name'],"intro":X1['intro'],"qs":X1['qs']},**({"relay":True} if X1.get('relay') else {})))
+            T=X1.get('type','tf')   # 🔥難問の記述は type（2026-12-21）
+            stages.append(dict({"type":T,"name":X1['name'],"intro":X1['intro'],"qs":X1['qs']},**({"q":X1['q']} if X1.get('q') else {}),**({"relay":True} if X1.get('relay') else {})))
             cats.append([X1['name'],X1['cat']])
     if not stages: continue
     title=f"{ename} 分野別ドリル"
