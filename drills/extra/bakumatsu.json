@@ -116,14 +116,14 @@
     "opts": [
      "百姓一揆は、村の百姓たちが年貢を軽くすることなどを、領主（藩や幕府）に集団でうったえたもの",
      "打ちこわしは、都市の貧しい人々が、米を買いしめて値上がりさせた米屋や大商人の家・店をこわしたもの",
-     "打ちこわしは、お金や品物をぬすむことが目的の強盗だった",
+     "打ちこわしは、米や金品をうばい取ることが目的だった",
      "百姓一揆は、都市の町人が米屋をおそったものだった"
     ],
     "ans": [
      0,
      1
     ],
-    "exp": "百姓一揆＝村（農村）の百姓が、領主に年貢を軽くすることなどを求めたもの。打ちこわし＝都市の人々が、米を買いしめて値をつり上げた米屋や大商人をこらしめたもの。打ちこわしは、ぬすみが目的の強盗ではなく、米の値上がりへの抗議だった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5\"><tr><th style=\"border:1px solid #ccc;padding:3px 6px\"></th><th style=\"border:1px solid #ccc;padding:3px 6px\">百姓一揆</th><th style=\"border:1px solid #ccc;padding:3px 6px\">打ちこわし</th></tr><tr><th style=\"border:1px solid #ccc;padding:3px 6px\">どこで</th><td style=\"border:1px solid #ccc;padding:3px 6px\">農村</td><td style=\"border:1px solid #ccc;padding:3px 6px\">都市（江戸・大阪など）</td></tr><tr><th style=\"border:1px solid #ccc;padding:3px 6px\">だれが</th><td style=\"border:1px solid #ccc;padding:3px 6px\">百姓</td><td style=\"border:1px solid #ccc;padding:3px 6px\">町の貧しい人々</td></tr><tr><th style=\"border:1px solid #ccc;padding:3px 6px\">相手</th><td style=\"border:1px solid #ccc;padding:3px 6px\">領主（藩・幕府）</td><td style=\"border:1px solid #ccc;padding:3px 6px\">米屋・大商人</td></tr><tr><th style=\"border:1px solid #ccc;padding:3px 6px\">求めたこと</th><td style=\"border:1px solid #ccc;padding:3px 6px\">年貢を軽く・役人の交代など</td><td style=\"border:1px solid #ccc;padding:3px 6px\">米の買いしめ・値上がりをやめさせる</td></tr></table></div>"
+    "exp": "百姓一揆＝村（農村）の百姓が、領主に年貢を軽くすることなどを求めたもの。打ちこわし＝都市の人々が、米を買いしめて値をつり上げた米屋や大商人をこらしめたもの。打ちこわしは、米や金品をうばい取ることが目的ではなく、米の値上がりへの抗議だった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5\"><tr><th style=\"border:1px solid #ccc;padding:3px 6px\"></th><th style=\"border:1px solid #ccc;padding:3px 6px\">百姓一揆</th><th style=\"border:1px solid #ccc;padding:3px 6px\">打ちこわし</th></tr><tr><th style=\"border:1px solid #ccc;padding:3px 6px\">どこで</th><td style=\"border:1px solid #ccc;padding:3px 6px\">農村</td><td style=\"border:1px solid #ccc;padding:3px 6px\">都市（江戸・大阪など）</td></tr><tr><th style=\"border:1px solid #ccc;padding:3px 6px\">だれが</th><td style=\"border:1px solid #ccc;padding:3px 6px\">百姓</td><td style=\"border:1px solid #ccc;padding:3px 6px\">町の貧しい人々</td></tr><tr><th style=\"border:1px solid #ccc;padding:3px 6px\">相手</th><td style=\"border:1px solid #ccc;padding:3px 6px\">領主（藩・幕府）</td><td style=\"border:1px solid #ccc;padding:3px 6px\">米屋・大商人</td></tr><tr><th style=\"border:1px solid #ccc;padding:3px 6px\">求めたこと</th><td style=\"border:1px solid #ccc;padding:3px 6px\">年貢を軽く・役人の交代など</td><td style=\"border:1px solid #ccc;padding:3px 6px\">米の買いしめ・値上がりをやめさせる</td></tr></table></div>"
    }
   ]
  },
