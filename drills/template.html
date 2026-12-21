@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612211226"></script><script src="admin.js?v=202612211226"></script>
+<head><script src="cloud.js?v=202612211236"></script><script src="admin.js?v=202612211236"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612211226"></script><script src="hubkit.js?v=202612211226"></script><script src="imgsrc.js?v=202612211226"></script><script src="items.js?v=202612211226"></script><script src="maps.js?v=202612211226"></script><script src="cats.js?v=202612211226"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612211236"></script><script src="hubkit.js?v=202612211236"></script><script src="imgsrc.js?v=202612211236"></script><script src="items.js?v=202612211236"></script><script src="maps.js?v=202612211236"></script><script src="cats.js?v=202612211236"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -333,9 +333,21 @@ function drawPref(st,q,M,B){
   </div>`;
 }
 function pLab(B,n,cls){ const c=B.cx[n]; if(!c) return; const g=document.getElementById("pflab"); g.insertAdjacentHTML("beforeend",`<text x="${c[0]}" y="${c[1]}" text-anchor="middle" class="mlab show ${cls}">${n}</text>`); }
+function near(ev,name){
+  const svg=ev.currentTarget&&ev.currentTarget.getScreenCTM?ev.currentTarget:ev.target.ownerSVGElement; if(!svg) return null;
+  const t=svg.querySelector(`.pf[data-n="${name}"]`), m=svg.getScreenCTM(); if(!t||!m||!t.isPointInFill) return null;
+  const r=14/m.a, c=svg.createSVGPoint(); c.x=ev.clientX; c.y=ev.clientY; const o=c.matrixTransform(m.inverse());
+  for(const k of [0.5,1]) for(let a=0;a<16;a++){ const pt=svg.createSVGPoint(); pt.x=o.x+Math.cos(a*Math.PI/8)*r*k; pt.y=o.y+Math.sin(a*Math.PI/8)*r*k; if(t.isPointInFill(pt)) return t; }
+  return null;
+}
 function pTap(ev){
-  const p=ev.target.closest&&ev.target.closest(".pf"); if(!p||S.mdone) return;
-  const st=APP.stages[S.si], q=st.qs[S.mq[S.qk]], M=MAPS[q.v], B=MAPS[M.base], n=p.dataset.n;
+  if(S.mdone) return;
+  const st=APP.stages[S.si], q=st.qs[S.mq[S.qk]], M=MAPS[q.v], B=MAPS[M.base];
+  let p=ev.target.closest&&ev.target.closest(".pf");
+  if(!p){ p=near(ev,q.pref); if(!p) return; }
+  let n=p.dataset.n;
+  /* 県ざかいのすぐそば（指の幅くらい）で正解の県にふれていれば正解にする（県ざかいは細かく、指ではずれやすい。2026-12-21） */
+  if(n!==q.pref){ const t=near(ev,q.pref); if(t){ p=t; n=q.pref; } }
   if(S.mwrong[n]) return;
   const ok=n===q.pref;
   HUB.log({sec:st.name, q:q.q, ans:n, ok, correct:q.pref, kind:"地図", note:S.mh?"ヒント"+S.mh+"まで見た":""});
@@ -345,7 +357,7 @@ function pTap(ev){
     const last=S.qk===st.qs.length-1;
     document.getElementById("fb").innerHTML=`<div class="fb good">⭕ 正解！「${n}」<div class="n">${q.exp||""}</div></div>
       <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawMap(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
-    setTimeout(()=>{const f=document.getElementById("fb");f&&f.scrollIntoView({behavior:"smooth",block:"center"});},60);
+    setTimeout(()=>{const f=document.getElementById("fb");if(!f)return;const b=f.querySelector(".btn.main")||(f.nextElementSibling&&f.nextElementSibling.matches(".btn")?f.nextElementSibling:null);(b||f).scrollIntoView({behavior:"smooth",block:b?"end":"center"});},60);
   }else{
     S.mwrong[n]=1; S.mmiss=(S.mmiss||0)+1; p.classList.add("ng"); pLab(B,n,"ng");
     document.getElementById("fb").innerHTML=`<div class="fb bad">❌ そこは「${n}」。もう一度さがしてみよう！</div>`;
@@ -385,7 +397,7 @@ function mTap(id){
     const last=S.qk===st.qs.length-1;
     document.getElementById("fb").innerHTML=`<div class="fb good">⭕ 正解！「${name}」<div class="n">${q.exp||""}</div></div>
       <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawMap(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
-    setTimeout(()=>{const f=document.getElementById("fb");f&&f.scrollIntoView({behavior:"smooth",block:"center"});},60);
+    setTimeout(()=>{const f=document.getElementById("fb");if(!f)return;const b=f.querySelector(".btn.main")||(f.nextElementSibling&&f.nextElementSibling.matches(".btn")?f.nextElementSibling:null);(b||f).scrollIntoView({behavior:"smooth",block:b?"end":"center"});},60);
   }else{
     S.mwrong[id]=1;
     S.mmiss=(S.mmiss||0)+1;
@@ -519,12 +531,15 @@ function sortPick(b){
   HUB.log({sec:st.name, q:(st.ask||"どのグループ？")+"："+(it[0]||it[4]), ans:st.bins[b], ok:b===it[1], correct:st.bins[it[1]], kind:"仕分け"});
   if(b===it[1]){
     if(!S.miss1) mark(true);
-    S.placed[b].push(it[0]); S.sk++; S.miss1=false; S.sh=0; stepDone();
-    const fb=`<div class="fb good">⭕ ${it[4]?`<img src="${IMG(it[4])}" style="height:48px;vertical-align:middle;border-radius:4px;margin-right:6px">`:""}${it[0]} → ${st.bins[b]}${it[2]?`<div class="n">${it[2]}</div>`:""}</div>`;
+    /* まちがえて選んだ箱の説明も、次のカードの上に残す（すぐ次へ進むので見直せなかった。2026-12-21 Museの報告） */
+    const bad=(S.sbad||[]).map(k=>`<div class="n">🔎 えらんだ「${st.bins[k]}」は… ${st.binHint[k]}</div>`).join("");
+    S.placed[b].push(it[0]); S.sk++; S.miss1=false; S.sh=0; S.sbad=[]; stepDone();
+    const fb=`<div class="fb good">⭕ ${it[4]?`<img src="${IMG(it[4])}" style="height:48px;vertical-align:middle;border-radius:4px;margin-right:6px">`:""}${it[0]} → ${st.bins[b]}${it[2]?`<div class="n">${it[2]}</div>`:""}${bad}</div>`;
     if(S.sk>=st.items.length){ drawSortDone(st,fb); return; }
     drawSort(st,fb);
   }else{
     if(!S.miss1){ mark(false,{si:S.si,q:it[0],a:st.bins[it[1]]}); S.miss1=true; }
+    if(st.binHint&&st.binHint[b]){ S.sbad=S.sbad||[]; if(!S.sbad.includes(b)) S.sbad.push(b); }
     const btn=document.getElementById("bin"+b); btn.classList.add("ng","shake");
     document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 「${st.bins[b]}」ではないよ。もう一度！${st.binHint&&st.binHint[b]?`<div class="n">${st.binHint[b]}</div>`:""}</div>`;
   }
@@ -662,7 +677,7 @@ function pPick(i){
     const last=S.qk===st.qs.length-1;
     document.getElementById("fb").innerHTML=`<div class="fb good">${!S.pmiss?"⭕ 正解！":S.pmiss===1?"⭕ 2回目で正解！":"⭕ 正解！"}<div class="n">${q.exp||""}</div></div>
       <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawPick(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
-    setTimeout(()=>{const f=document.getElementById("fb");f&&f.scrollIntoView({behavior:"smooth",block:"center"});},60);
+    setTimeout(()=>{const f=document.getElementById("fb");if(!f)return;const b=f.querySelector(".btn.main")||(f.nextElementSibling&&f.nextElementSibling.matches(".btn")?f.nextElementSibling:null);(b||f).scrollIntoView({behavior:"smooth",block:b?"end":"center"});},60);
   }else{
     S.pmiss=(S.pmiss||0)+1;
     el.classList.add("ng","shake"); el.disabled=true;
@@ -741,7 +756,7 @@ function tDone(st,q,head){
   document.querySelectorAll(".card .row2, .card .btn.main").forEach(b=>{ if(!b.closest("#fb")) b.style.display="none"; });
   document.getElementById("fb").innerHTML=`<div class="fb good">${head}<div class="n">${q.exp||""}</div></div>
     <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawType(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
-  setTimeout(()=>{const f=document.getElementById("fb");f&&f.scrollIntoView({behavior:"smooth",block:"center"});},60);
+  setTimeout(()=>{const f=document.getElementById("fb");if(!f)return;const b=f.querySelector(".btn.main")||(f.nextElementSibling&&f.nextElementSibling.matches(".btn")?f.nextElementSibling:null);(b||f).scrollIntoView({behavior:"smooth",block:b?"end":"center"});},60);
 }
 
 if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
@@ -781,6 +796,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612211226"></script>
+<script src="tf.js?v=202612211236"></script>
 </body>
 </html>

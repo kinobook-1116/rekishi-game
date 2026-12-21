@@ -268,8 +268,9 @@ window.ITEMS = (function () {
     ".it-kzcard img{display:block;width:100%;border-radius:7px}.it-kzcard span{display:block;margin-top:4px}.it-kzcard b{color:#c0392b;font-size:15px}" +
     ".it-boost{position:fixed;right:10px;top:10px;z-index:9500;background:#fff6d8;border:2px solid #e9c95c;color:#6b4c00;font:800 14px/1 'Zen Maru Gothic',sans-serif;padding:7px 12px;border-radius:99px;box-shadow:0 3px 10px rgba(0,0,0,.15);pointer-events:none}.it-boost b{color:#c0392b;font-size:16px}" +
     ".it-nudge b{color:#f5d77a;font-size:20px}.it-nudge span{font-size:15px;font-weight:700}" +
-    ".it-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9600;background:#fff6d8;border:2px solid #e9c95c;color:#6b4c00;font:900 17px/1.4 'Zen Maru Gothic',sans-serif;padding:8px 16px;border-radius:20px;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.12);animation:it-up 1.3s ease-out forwards;pointer-events:none}" +
-    "@keyframes it-up{0%{opacity:0;transform:translate(-50%,8px)}15%{opacity:1;transform:translate(-50%,0)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}" +
+    /* コインのお知らせは右上のすみに小さく（問題文に重ならないように。2026-12-21 Museの報告） */
+    ".it-toast{position:fixed;right:8px;top:4px;z-index:9600;background:#fff6d8;border:2px solid #e9c95c;color:#6b4c00;font:900 14px/1.3 'Zen Maru Gothic',sans-serif;padding:4px 12px;border-radius:16px;width:max-content;max-width:min(260px,calc(100vw - 16px));box-sizing:border-box;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.12);animation:it-up 1.3s ease-out forwards;pointer-events:none}" +
+    "@keyframes it-up{0%{opacity:0;transform:translateY(-6px)}15%{opacity:1;transform:translateY(0)}75%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}" +
     ".it-f .lb{align-self:center;font-weight:800;font-size:14px;color:var(--sub,#6f6151);margin-right:2px}" +
     ".it-flip{position:relative;width:min(360px,88vw)}" +
     ".it-grid.wide{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}" +

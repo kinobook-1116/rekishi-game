@@ -62,8 +62,9 @@ window.IMGSRC = {
 (function () {
   try {
     var st = document.createElement("style");
-    st.textContent = ".pw{position:relative;display:inline-block;max-width:100%;line-height:0;vertical-align:top}.pw img{max-width:100%}" +
-      ".pws{position:absolute;right:3px;bottom:3px;font:9px/1.25 sans-serif;color:#333;background:rgba(255,255,255,.82);padding:1px 4px;border-radius:3px;pointer-events:none;max-width:92%;text-align:right;white-space:normal}";
+    /* 出典は写真の上に重ねず、写真のすぐ下に小さく書く（小さい写真だと絵や問題文にかぶった。2026-12-21 Museの報告） */
+    st.textContent = ".pw{position:relative;display:inline-flex;flex-direction:column;max-width:100%;vertical-align:top}.pw img{max-width:100%;display:block;margin:0 auto}" +
+      ".pws{display:block;width:0;min-width:100%;box-sizing:border-box;font:10px/1.3 sans-serif;color:#777;padding:2px 2px 0;text-align:right;white-space:normal;word-break:break-all;pointer-events:none}";
     document.head.appendChild(st);
   } catch (e) {}
 })();

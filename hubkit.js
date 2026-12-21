@@ -350,7 +350,8 @@ window.HUBKIT = (function () {
     var box = null, cands = document.querySelectorAll("#fb .fb, #res .result, .fb.good, .fb.bad, .result");
     if (cands.length) box = cands[cands.length - 1];
     if (!box || box.querySelector(".hk-star")) return;
-    if (wrongCase && !/正解は|こたえ|答え/.test(textOf(box))) return; /* まちがいの直後で正解が出ていないときは出さない */
+    /* まちがいの直後で正解が出ていないときは出さない。書き直し・再チャレンジができる間も出さない（☆に答えの言葉が出て、書き写しになるため。2026-12-21 Museの報告） */
+    if (wrongCase && (!/正解は|こたえ|答え/.test(textOf(box)) || /再チャレンジ|書き直して|もう一度|こたえなおす|まきもどして/.test(textOf(box)))) return;
     var n = tm.g ? tm.g.d : tm.pre + (textOf(box.querySelector(".n")) || textOf(box).replace(/^[^\s]*\s*/, "").slice(0, 140));
     var b = document.createElement("button");
     b.type = "button"; b.className = "hk-star";
@@ -373,7 +374,9 @@ window.HUBKIT = (function () {
     ".hk-bar button .i .hk-rc{position:absolute;right:-14px;top:-6px;font-style:normal;font-size:15px}.hk-bar button .i b{position:absolute;right:-12px;top:-4px;min-width:18px;height:18px;border-radius:9px;background:#d9a521;color:#2a2118;font:900 11px/18px sans-serif;padding:0 4px}" +
     ".hk-bar button{white-space:nowrap;min-width:0}.hk-bar .sm{font-size:10px;letter-spacing:-.03em}" +
     ".hk-bar button.on{color:#1d3557;background:#e8eef5}" +
-    "body.hk-has-bar{padding-bottom:90px}" +
+    "body.hk-has-bar{padding-bottom:calc(104px + env(safe-area-inset-bottom))}body.hk-has-bar .btn,body.hk-has-bar button{scroll-margin-bottom:calc(110px + env(safe-area-inset-bottom))}" +
+    /* ボタンの最後の行に「紀）」「中）」だけが落ちないように行の長さをそろえる。言葉の途中で行を分けない（対応するブラウザだけ。2026-12-21 Museの報告） */
+    "body{word-break:auto-phrase}h1,h2,.lead,button,.btn,.opt,.stagebtn,.tile{text-wrap:balance;word-break:auto-phrase}.q,.fb,.result,.hk-star{text-wrap:pretty;word-break:auto-phrase}" +
     ".hk-fab{position:fixed;left:14px;bottom:14px;z-index:9000;width:58px;height:58px;border-radius:50%;border:3px solid #fff;background:#1d3557;color:#fff;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}" +
     ".hk-fab b{position:absolute;right:-6px;top:-6px;min-width:22px;height:22px;border-radius:11px;background:#d9a521;color:#2a2118;font:900 12px/22px sans-serif;padding:0 5px}" +
     ".hk-star{display:block;margin-top:8px;font:800 14px/1.3 'Zen Maru Gothic',sans-serif;padding:7px 12px;border-radius:99px;border:2px solid #d9a521;background:#fffbea;color:#6b4e00;cursor:pointer;text-align:left}" +
@@ -727,4 +730,31 @@ window.mapEntries = function (q, M) {
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", put);
   else put();
+})();
+
+/* ---------- 地図の大きさ：縦長の画面でも横長の画面でも、地図の形のまま枠に入れる ----------
+   svg に max-height をつけると、横長の画面で枠の左右に余白ができ（地図が小さく真ん中に寄る）、
+   overflow:visible だと余白に枠の外の陸地まで見えて、見えている県と当たり判定がずれて見えた（2026-12-21 Museの報告）。
+   かわりに、枠（.mapbox）の幅を「画面の高さ−260px（最低300px）」×地図の横縦比までにして、svg は枠いっぱい */
+(function () {
+  var st = document.createElement("style");
+  st.textContent = ".pfmap .pf{stroke:#7d6f5a!important;stroke-width:2.2!important;stroke-linejoin:round}.mapbox{max-width:calc(max(300px,100vh - 260px) * var(--hk-r,1));margin-left:auto!important;margin-right:auto!important}.mapbox svg{max-height:none!important;overflow:hidden!important}";
+  (document.head || document.documentElement).appendChild(st);
+  function fit(root) {
+    var list = (root.querySelectorAll ? root.querySelectorAll(".mapbox > svg[viewBox]") : []);
+    for (var i = 0; i < list.length; i++) {
+      var vb = (list[i].getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+      if (vb.length === 4 && vb[2] > 0 && vb[3] > 0) list[i].parentNode.style.setProperty("--hk-r", (vb[2] / vb[3]).toFixed(4));
+    }
+  }
+  function start() {
+    fit(document);
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) {
+        var n = ms[i].addedNodes[j]; if (n.nodeType === 1 && (n.querySelector && (n.matches(".mapbox,.mapbox *") || n.querySelector(".mapbox")))) { fit(n.closest && n.closest(".mapbox") ? n.closest(".mapbox").parentNode : n); }
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();
