@@ -673,6 +673,10 @@
     "chimei"
    ],
    [
+    "グラフを読もう（百姓一揆と打ちこわし）",
+    "keizai"
+   ],
+   [
     "時代をつなげて考えよう",
     "sougou"
    ],
@@ -693,7 +697,7 @@
     "nanmon"
    ]
   ],
-  "n": 113
+  "n": 119
  },
  "drill-bakumatsu.html": {
   "era": "bakumatsu",
@@ -745,6 +749,10 @@
     "keizai"
    ],
    [
+    "グラフを読もう（開国と貿易）",
+    "keizai"
+   ],
+   [
     "文化④（幕末の学問・塾・思想）",
     "bunka"
    ],
@@ -765,7 +773,7 @@
     "nanmon"
    ]
   ],
-  "n": 125
+  "n": 133
  },
  "drill-meiji.html": {
   "era": "meiji",
