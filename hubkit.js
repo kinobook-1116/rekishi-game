@@ -584,7 +584,7 @@ window.HUBKIT = (function () {
     if (!el || SKIP[el.nodeName] || (el.namespaceURI && el.namespaceURI.indexOf("svg") >= 0) || (el.classList && (el.classList.contains("hk-drawer") || el.classList.contains("hk-bar")))) return;
     for (var n = el.firstChild; n; ) {
       var nx = n.nextSibling;
-      if (n.nodeType === 3) { if (FRE.test(n.nodeValue)) { FRE.lastIndex = 0; rubyText(n); } FRE.lastIndex = 0; }
+      if (n.nodeType === 3) { var mm = n.nodeValue.match(FRE); if (mm && mm.some(function (x) { return FU[x]; })) rubyText(n); FRE.lastIndex = 0; }
       else if (n.nodeType === 1) walk(n);
       n = nx;
     }
@@ -594,6 +594,8 @@ window.HUBKIT = (function () {
     FRE.lastIndex = 0;
     while ((m = FRE.exec(s))) {
       if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+      /* よみが空の言葉は、短い言葉のふりがなに引っかからないためのよけ（外国人 が「国人＝こくじん」にならない。2026-12-22） */
+      if (!FU[m[0]]) { frag.appendChild(document.createTextNode(m[0])); last = m.index + m[0].length; continue; }
       var rb = document.createElement("ruby"); rb.textContent = m[0];
       var rt = document.createElement("rt"); rt.textContent = FU[m[0]]; rb.appendChild(rt); frag.appendChild(rb);
       /* よみが漢字より長いときは、そのぶん左右をあけて、となりの字やよみと重ならないようにする（2026-12-20） */

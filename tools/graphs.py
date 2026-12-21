@@ -16,12 +16,12 @@ def donut(cx, cy, r, items, title, colors):
         b = a + 2*math.pi*v/tot
         large = 1 if b-a > math.pi else 0
         x1, y1 = cx+r*math.cos(a), cy+r*math.sin(a); x2, y2 = cx+r*math.cos(b), cy+r*math.sin(b)
-        ri = r*0.45
+        ri = r*0.40
         x3, y3 = cx+ri*math.cos(b), cy+ri*math.sin(b); x4, y4 = cx+ri*math.cos(a), cy+ri*math.sin(a)
         out.append(f'<path d="M{x1:.1f},{y1:.1f}A{r},{r} 0 {large} 1 {x2:.1f},{y2:.1f}L{x3:.1f},{y3:.1f}A{ri},{ri} 0 {large} 0 {x4:.1f},{y4:.1f}Z" fill="{colors[k%len(colors)]}" stroke="#fff" stroke-width="1"/>')
         m = (a+b)/2; big = v/tot > 0.15
         if big:
-            tx, ty = cx+r*0.73*math.cos(m), cy+r*0.73*math.sin(m)
+            tx, ty = cx+r*0.71*math.cos(m), cy+r*0.71*math.sin(m)
             out.append(f'<text x="{tx:.1f}" y="{ty-1:.1f}" font-size="11" text-anchor="middle" font-weight="700">{lab}</text>'
                        f'<text x="{tx:.1f}" y="{ty+10:.1f}" font-size="10" text-anchor="middle">{v}%</text>')
         else:
@@ -37,8 +37,8 @@ def boueki_pie(exp_first="ア", imp_first="イ"):
     """1865年の主要輸出入品の割合。1位の品をア・イで伏せる"""
     ex = [(exp_first, 79.4), ("茶", 10.5), ("蚕卵紙", 3.9), ("海産物", 2.9), ("その他", 3.3)]
     im = [(imp_first, 40.3), ("綿織物", 33.5), ("武器", 7.0), ("艦船", 6.3), ("綿糸", 5.8), ("その他", 7.1)]
-    b = donut(85, 92, 58, ex, "輸出品", ["#9fc5e8", "#4f8fc9", "#b9d4ee", "#7fb0dc", "#e3eef8"])
-    b += donut(260, 92, 58, im, "輸入品", ["#f6c48b", "#fbe0bd", "#c97f3a", "#e6a35f", "#a86424", "#f3ead9"])
+    b = donut(85, 92, 62, ex, "輸出品", ["#9fc5e8", "#4f8fc9", "#b9d4ee", "#7fb0dc", "#e3eef8"])
+    b += donut(260, 92, 62, im, "輸入品", ["#f6c48b", "#fbe0bd", "#c97f3a", "#e6a35f", "#a86424", "#f3ead9"])
     b += '<text x="172" y="14" font-size="12" text-anchor="middle" font-weight="700">主な輸出入品の割合（1865年）</text>'
     return svg(345, 196, b, "『幕末貿易史の研究』より作図")
 
@@ -85,10 +85,10 @@ def ikki_series(end):
 def ikki(end=1850, marks=True):
     W, L, T, R, B = 345, 30, 30, 326, 160
     span = end-1600
-    X = lambda y: L + (R-L)*(y-1600)/span; Y = lambda v: B - (B-T)*v/100
+    X = lambda y: L + (R-L)*(y-1600)/span; Y = lambda v: B - (B-T)*v/120
     b = '<text x="172" y="12" font-size="12" text-anchor="middle" font-weight="700">百姓一揆の件数（1年ごと）</text>'
     b += f'<text x="2" y="{T-8}" font-size="8">（件）</text>'
-    for v in range(0, 101, 20):
+    for v in range(0, 121, 20):
         b += f'<line x1="{L}" y1="{Y(v):.1f}" x2="{R}" y2="{Y(v):.1f}" stroke="#e4e4e4"/><text x="{L-4}" y="{Y(v)+3:.1f}" font-size="8" text-anchor="end">{v}</text>'
     for y in range(1600, end+1, 50):
         b += f'<text x="{X(y):.1f}" y="{B+11}" font-size="8" text-anchor="middle">{y}{"年" if y==1600 else ""}</text>'

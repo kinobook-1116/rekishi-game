@@ -54,5 +54,7 @@ for w,r in MORE.items():
 # 読める字だけになった言葉はけす（MOREの地名も同じ）。特別な読みの言葉は足す
 for w in [w for w in F if not hard(w)]: F.pop(w)
 for w,r in NANDOKU.items(): F[w]=r
+# 長い言葉の中の一部が、別の言葉のふりがなにならないようにする（外国人→「国人＝こくじん」。2026-12-22 Museの報告）。よみ "" はふりがななし
+for w in ["外国人","中国人","異国人","米国人","英国人","各国人","全国人","自国人","敵国人"]: F[w]=""
 open(os.path.join(root,'furigana.js'),'w',encoding='utf-8').write('/* tools/furigana.py が書く。読みにくい言葉のよみ（習わない漢字をふくむ言葉の、読みにくい部分＋特別な読みの言葉） */\nwindow.FURIGANA='+json.dumps(F,ensure_ascii=False)+';\n')
 print(len(F))

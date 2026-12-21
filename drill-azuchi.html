@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612220050"></script><script src="admin.js?v=202612220050"></script>
+<head><script src="cloud.js?v=202612220202"></script><script src="admin.js?v=202612220202"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>安土・桃山 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612220050"></script><script src="hubkit.js?v=202612220050"></script><script src="imgsrc.js?v=202612220050"></script><script src="items.js?v=202612220050"></script><script src="maps.js?v=202612220050"></script><script src="cats.js?v=202612220050"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612220202"></script><script src="hubkit.js?v=202612220202"></script><script src="imgsrc.js?v=202612220202"></script><script src="items.js?v=202612220202"></script><script src="maps.js?v=202612220202"></script><script src="cats.js?v=202612220202"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -2095,8 +2095,8 @@ const APP = {
 "exp": "長篠の戦いの場所は愛知県新城市。織田信長・徳川家康の連合軍が、鉄砲を大量に使って武田勝頼の騎馬隊をやぶったとされる。<br>鉄砲は種子島（鹿児島県）に伝わり、堺（大阪府）や国友（滋賀県）で大量につくられた。",
 "why": [
 "⭕ 長篠の戦いは愛知県新城市。",
-"❌ 静岡県ではない（すぐ東どなりだが愛知県）。",
-"❌ 岐阜県ではない。",
+"❌ 静岡県は今川義元の駿河。長篠は愛知県の東部（三河）。",
+"❌ 岐阜県は信長が稲葉山城を取って岐阜と名づけた美濃。",
 "❌ 長野県ではない。武田氏の領地だった甲斐は山梨県。"
 ]
 },
@@ -2114,8 +2114,8 @@ const APP = {
 "exp": "有田焼は佐賀県有田町の焼き物。積み出した港の名前から伊万里焼ともよばれ、江戸時代にはオランダ東インド会社を通じてヨーロッパにも輸出された。<br>朝鮮出兵は「焼き物戦争」ともよばれ、萩焼（山口県）・薩摩焼（鹿児島県）も朝鮮の陶工が始めた。",
 "why": [
 "⭕ 有田焼は佐賀県有田町の焼き物。",
-"❌ 長崎県ではない（となりの県）。",
-"❌ 福岡県ではない。",
+"❌ 長崎県は南蛮貿易の長崎・平戸。有田は佐賀県。",
+"❌ 福岡県は博多。有田焼ではない。",
 "❌ 鹿児島県は薩摩焼。"
 ]
 }
@@ -2305,10 +2305,10 @@ function atPoint(ev){
   for(const p of ps){ if(p.isPointInFill&&p.isPointInFill(o)) return p; }
   return null;
 }
-function near(ev,name){
+function near(ev,name,px){
   const svg=ev.currentTarget&&ev.currentTarget.getScreenCTM?ev.currentTarget:ev.target.ownerSVGElement; if(!svg) return null;
   const t=svg.querySelector(`.pf[data-n="${name}"]`), m=svg.getScreenCTM(); if(!t||!m||!t.isPointInFill) return null;
-  const r=14/m.a, c=svg.createSVGPoint(); c.x=ev.clientX; c.y=ev.clientY; const o=c.matrixTransform(m.inverse());
+  const r=(px||14)/m.a, c=svg.createSVGPoint(); c.x=ev.clientX; c.y=ev.clientY; const o=c.matrixTransform(m.inverse());
   for(const k of [0.5,1]) for(let a=0;a<16;a++){ const pt=svg.createSVGPoint(); pt.x=o.x+Math.cos(a*Math.PI/8)*r*k; pt.y=o.y+Math.sin(a*Math.PI/8)*r*k; if(t.isPointInFill(pt)) return t; }
   return null;
 }
@@ -2320,8 +2320,10 @@ function pTap(ev){
   let p=atPoint(ev)||(ev.target.closest&&ev.target.closest(".pf"));
   if(!p){ p=near(ev,q.pref); if(!p) return; }
   let n=p.dataset.n;
-  /* 県ざかいのすぐそば（指の幅くらい）で正解の県にふれていれば正解にする（県ざかいは細かく、指ではずれやすい。2026-12-21） */
-  if(n!==q.pref){ const t=near(ev,q.pref); if(t){ p=t; n=q.pref; } }
+  /* 県ざかいのすぐそばで正解の県にふれていれば正解にする（県ざかいは細かく、指ではずれやすい。2026-12-21）。
+     となりの県の中をタップしたときは、ほんの境目（6px）だけにする（となりの県をねらって押しても正解になっていた。2026-12-22 Museの報告）。
+     海をタップしたときは指の幅（14px）まで。 */
+  if(n!==q.pref){ const t=near(ev,q.pref,6); if(t){ p=t; n=q.pref; } }
   if(S.mwrong[n]) return;
   const ok=n===q.pref;
   HUB.log({sec:st.name, q:q.q, ans:n, ok, correct:q.pref, kind:"地図", note:S.mh?"ヒント"+S.mh+"まで見た":""});
@@ -2772,6 +2774,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612220050"></script>
+<script src="tf.js?v=202612220202"></script>
 </body>
 </html>
