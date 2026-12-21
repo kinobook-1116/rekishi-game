@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612212331"></script><script src="admin.js?v=202612212331"></script>
+<head><script src="cloud.js?v=202612212332"></script><script src="admin.js?v=202612212332"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸中期 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612212331"></script><script src="hubkit.js?v=202612212331"></script><script src="imgsrc.js?v=202612212331"></script><script src="items.js?v=202612212331"></script><script src="maps.js?v=202612212331"></script><script src="cats.js?v=202612212331"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612212332"></script><script src="hubkit.js?v=202612212332"></script><script src="imgsrc.js?v=202612212332"></script><script src="items.js?v=202612212332"></script><script src="maps.js?v=202612212332"></script><script src="cats.js?v=202612212332"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1756,6 +1756,33 @@ const APP = {
 0
 ],
 "exp": "円形なら、だれが最初に書いたか（中心人物はだれか）がわからない。一揆の指導者は重い罰を受けたので、みなが対等で、だれか1人に責任をおわせない工夫だった。団結をちかう署名でもある。"
+},
+{
+"q": "百姓一揆と打ちこわしについて、誤っているものを1つえらぼう",
+"opts": [
+"村の百姓たちが、年貢を軽くするよう求めて、打ちこわしを起こした",
+"村の百姓たちが、年貢を軽くするよう求めて、領主に百姓一揆を起こした",
+"都市の町人たちが、米を買いしめた米屋や大商人をこらしめるため、打ちこわしを起こした",
+"大きなききんのころには、百姓一揆も打ちこわしも全国でふえた"
+],
+"ans": [
+0
+],
+"exp": "年貢を軽くするよう領主に求めたのは百姓一揆。打ちこわしは、都市の町人が米を買いしめた米屋や大商人をこらしめたもの。「だれが・どこで・だれに・何を求めて」で見分けよう。"
+},
+{
+"q": "百姓一揆と打ちこわしについて、正しいものを2つえらぼう",
+"opts": [
+"百姓一揆に参加した人々は、円の形にならべた署名（からかさ連判状）で団結をちかった",
+"打ちこわしでは、米を道にばらまくなどして、米の値上がりに抗議した",
+"都市の町人たちが、米を買いしめた商人をこらしめるため、百姓一揆を起こした",
+"村の百姓たちが、年貢を軽くするよう求めて、米屋の打ちこわしを起こした"
+],
+"ans": [
+0,
+1
+],
+"exp": "3つ目は「百姓一揆」が、4つ目は「打ちこわし」がまちがい。町人が商人をこらしめた＝打ちこわし、百姓が領主に年貢を軽くするよう求めた＝百姓一揆。"
 }
 ]
 },
@@ -2688,6 +2715,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612212331"></script>
+<script src="tf.js?v=202612212332"></script>
 </body>
 </html>

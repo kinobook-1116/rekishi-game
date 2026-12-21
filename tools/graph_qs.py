@@ -60,6 +60,7 @@ def put(era, stage, before=None):
     i = next((k for k, s in enumerate(d) if before and s["name"].startswith(before)), len(d))
     d.insert(i, stage); json.dump(d, open(p, "w"), ensure_ascii=False, indent=1)
 
+EDO2["qs"] += json.load(open(os.path.join(os.path.dirname(__file__), "ikki_tf.json")))
 put("edo2", EDO2, before="時代をつなげて")
 put("bakumatsu", BAKU, before="文化④")
 p = "drills/extra/bakumatsu.json"; d = json.load(open(p))
