@@ -71,7 +71,8 @@ window.ADMIN = (function () {
     ".adm-over{position:fixed;inset:0;z-index:99999;background:rgba(20,16,12,.6);display:flex;align-items:center;justify-content:center;padding:16px}" +
     ".adm-pad{background:#fffdf7;border-radius:20px;padding:20px 18px 16px;width:min(320px,100%);box-shadow:0 10px 40px rgba(0,0,0,.35);text-align:center;font:700 16px/1.4 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;color:#2a2118}" +
     ".adm-pad h3{margin:0 0 10px;font-size:18px}" +
-    ".adm-dots{min-height:34px;font-size:26px;letter-spacing:6px;color:#1d3557;margin-bottom:4px}" +
+    ".adm-in{display:block;box-sizing:border-box;width:100%;height:46px;margin:0 0 4px;padding:0 10px;border:2px solid #c9bda9;border-radius:12px;background:#fff;text-align:center;font:700 26px/1 sans-serif;letter-spacing:6px;color:#1d3557}" +
+    ".adm-in:focus{outline:none;border-color:#1d3557}" +
     ".adm-msg{min-height:22px;font-size:14px;color:#a23b2a}" +
     ".adm-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}" +
     ".adm-keys button{height:58px;border-radius:14px;border:2px solid #e6d9bf;background:#fff;font-size:24px;font-weight:900;color:#2a2118}" +
@@ -135,15 +136,28 @@ window.ADMIN = (function () {
     }
     var pin = "", busy = false;
     var o = overlay('<div class="adm-pad" role="dialog" aria-label="管理人パスワード"><h3>🔑 管理人パスワード</h3>' +
-      '<div class="adm-dots" aria-live="polite"></div><div class="adm-msg"></div><div class="adm-keys">' +
+      '<input class="adm-in" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="16" placeholder="キーボードでも入れられます" aria-label="パスワード（数字）"><div class="adm-msg" aria-live="polite"></div><div class="adm-keys">' +
       [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return '<button type="button" data-n="' + n + '">' + n + '</button>'; }).join("") +
       '<button type="button" class="bs" data-bs aria-label="1文字けす">⌫</button><button type="button" data-n="0">0</button><button type="button" class="ok" data-ok>OK</button>' +
       '</div><button type="button" class="x" data-x>やめる</button></div>');
-    var box = o.querySelector(".adm-pad"), dots = o.querySelector(".adm-dots"), msg = o.querySelector(".adm-msg");
-    function show() { dots.textContent = pin.replace(/./g, "●") || " "; }
+    var box = o.querySelector(".adm-pad"), inp = o.querySelector(".adm-in"), msg = o.querySelector(".adm-msg");
+    /* 数字のボタンでも、キーボード（スマホの数字キー・パソコン）でも入れられる（2026-12-22 木野さん）。
+       全角の数字は半角にし、数字以外はすてる。password 欄なので日本語入力（IME）はかからない */
+    function show() { if (inp.value !== pin) inp.value = pin; }
     function say(t) { msg.textContent = t; }
     function add(n) { if (busy || pin.length >= 16) return; pin += n; say(""); show(); }
     function back() { if (busy) return; pin = pin.slice(0, -1); show(); }
+    inp.addEventListener("input", function () {
+      if (busy) { show(); return; }
+      var v = inp.value.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/[^0-9]/g, "").slice(0, 16);
+      if (v !== pin) say("");
+      pin = v; show();
+    });
+    inp.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); ok(); }
+      e.stopPropagation();  /* 下の o.onKey で二重に入らないように（Escape だけは閉じる） */
+      if (e.key === "Escape") o.close();
+    });
     function ok() {
       if (busy || !pin) return;
       var w = waitUntil - Date.now();
@@ -163,9 +177,14 @@ window.ADMIN = (function () {
       if (b.dataset.n != null) add(b.dataset.n); else if (b.hasAttribute("data-bs")) back(); else if (b.hasAttribute("data-ok")) ok();
     });
     o.onKey = function (e) {
-      if (/^[0-9]$/.test(e.key)) add(e.key); else if (e.key === "Backspace") back(); else if (e.key === "Enter") ok();
+      /* 入力欄の外にフォーカスがあるとき（ボタンをおしたあとなど）：数字なら欄にもどして入れる */
+      if (/^[0-9]$/.test(e.key)) { e.preventDefault(); add(e.key); inp.focus(); }
+      else if (e.key === "Backspace") { e.preventDefault(); back(); }
+      else if (e.key === "Enter") { e.preventDefault(); ok(); }
     };
     show();
+    /* パソコン（マウス）ではすぐ打てるように欄にフォーカス。スマホはキーボードが数字ボタンをかくすので、欄をタップしたときだけ */
+    if (window.matchMedia && matchMedia("(pointer:fine)").matches) setTimeout(function () { inp.focus(); }, 0);
   }
 
   /* 長押し（スマホ・パソコン共通）かダブルクリックで pad() を開く（指を動かしたり、早くはなしたら長押しはやめる） */
