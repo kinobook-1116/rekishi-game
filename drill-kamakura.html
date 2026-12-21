@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612211335"></script><script src="admin.js?v=202612211335"></script>
+<head><script src="cloud.js?v=202612211413"></script><script src="admin.js?v=202612211413"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>鎌倉 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612211335"></script><script src="hubkit.js?v=202612211335"></script><script src="imgsrc.js?v=202612211335"></script><script src="items.js?v=202612211335"></script><script src="maps.js?v=202612211335"></script><script src="cats.js?v=202612211335"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612211413"></script><script src="hubkit.js?v=202612211413"></script><script src="imgsrc.js?v=202612211413"></script><script src="items.js?v=202612211413"></script><script src="maps.js?v=202612211413"></script><script src="cats.js?v=202612211413"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -2163,7 +2163,7 @@ const HOW={
   order:"古いものから順番にタップしよう。",
   pick:"正しいものを1つえらぼう。",
   flow:"3つのできごとを、起きた順（原因→結果）にタップしよう。",
-  type:"答えを打ちこもう。ひらがなで読みが合っていたら『漢字で！』と教えてくれるよ。わからなければ4択にできる。"
+  type:"答えを打ちこもう。ひらがなで読みが合っていたら『漢字で！』と教えてくれるよ。わからなければ選択肢にできる。"
 };
 function half(missRec){ S.total++; if(missRec) S.miss.push(missRec); header(); }
 function mark(ok, missRec){
@@ -2422,10 +2422,10 @@ function renderType(st,q,msg){
   if(!S.tfb){
     body=`<div class="inbox"><input id="ansIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここに答えを入力" onkeydown="if(event.key==='Enter'&&!event.isComposing){tSubmit()}"></div>
       <button class="btn main" onclick="tSubmit()">こたえる ✍️</button>
-      <div class="row2">${more}<button class="btn sub" style="flex:1" onclick="tGive()">わからない（4択にする）</button></div>`;
+      <div class="row2">${more}<button class="btn sub" style="flex:1" onclick="tGive()">わからない（${(q.choices||[]).length||4}択にする）</button></div>`;
   }else{
     S.to=S.to||shuffle(q.choices.map((x,i)=>i));
-    body=`<div class="small" style="margin-top:8px;font-weight:700">🔁 4択で再チャレンジ！</div>`+S.to.map((i,k)=>`<button class="opt" id="t${i}" onclick="tPick(${i})"><span class="mk">${MK[k]}</span><span>${q.choices[i]}</span></button>`).join("");
+    body=`<div class="small" style="margin-top:8px;font-weight:700">🔁 ${S.to.length}択で再チャレンジ！</div>`+S.to.map((i,k)=>`<button class="opt" id="t${i}" onclick="tPick(${i})"><span class="mk">${MK[k]}</span><span>${q.choices[i]}</span></button>`).join("");
   }
   app.innerHTML=`<div class="card">
     <div class="small">${S.qk+1} / ${st.qs.length}${q.hints?`　（ヒントが少ないほどすごい！）`:""}</div>
@@ -2477,7 +2477,9 @@ if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 /* 再読み込みしても、とちゅうの問題からつづける（2026-12-20 Museの報告）。
    問題を出すたびに S をこのタブの sessionStorage に入れ、ページを開き直したら同じ問題から。ステージ結果・一覧にもどると消す */
 const SNAPK="hub-snap:"+(location.pathname.split("/").pop()||"index.html")+location.search.replace(/[?&]v=[^&]*/,"");
-function snapSave(fn){ try{ if(S&&S.plan) sessionStorage.setItem(SNAPK, JSON.stringify({t:Date.now(),fn,S})); }catch(e){} }
+/* ステージの中身が変わった（問題を足した・直した）あとに古い続きを開くと、問題の番号がずれて「次へ」が進まなくなる（2026-12-21 Museの報告）→ 中身の指紋が同じときだけ再開 */
+function snapSig(si){ const t=JSON.stringify(APP.stages[si]||null); let h=0; for(let i=0;i<t.length;i++) h=(h*31+t.charCodeAt(i))|0; return h+":"+t.length; }
+function snapSave(fn){ try{ if(S&&S.plan) sessionStorage.setItem(SNAPK, JSON.stringify({t:Date.now(),fn,S,sig:snapSig(S.si)})); }catch(e){} }
 function snapClear(){ try{ sessionStorage.removeItem(SNAPK); }catch(e){} }
 function snapWrap(){
   ["drawMap","drawSort","drawMatch","drawOrder","drawFlow","drawPick","drawType","drawTf"].forEach(n=>{
@@ -2492,7 +2494,7 @@ function snapWrap(){
 snapWrap();
 function snapResume(d){
   snapWrap();
-  const f=window[d.fn]; if(typeof f!=="function"||!APP.stages[d.S.si]) return false;
+  const f=window[d.fn]; if(typeof f!=="function"||!APP.stages[d.S.si]||d.sig!==snapSig(d.S.si)) return false;
   S=d.S; header(); f(APP.stages[S.si]);
   const top=app.querySelector(".card");
   if(top){ const n=document.createElement("div"); n.className="small"; n.style.cssText="margin:0 0 8px;padding:6px 10px;border-radius:10px;background:#fff3d6;font-weight:700";
@@ -2503,13 +2505,13 @@ function snapResume(d){
 (function(){
   let d=null; try{ d=JSON.parse(sessionStorage.getItem(SNAPK)||"null"); }catch(e){}
   if(d&&d.S&&Date.now()-d.t<6*3600e3){
-    const go=()=>{ if(!snapResume(d)) snapClear(); };
+    const go=()=>{ if(!snapResume(d)){ snapClear(); let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} const i=n?APP.stages.findIndex(s=>s.name===n):-1; if(i>=0) startRun([i]); } };
     if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",go,{once:true}); else go();
     return;
   }
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612211335"></script>
+<script src="tf.js?v=202612211413"></script>
 </body>
 </html>
