@@ -1,0 +1,41 @@
+# 全問リスト（zenmon/*.csv）を main の問題データから作り直す。
+# Googleスプレッドシート「寺子屋クエスト 歴史 全問チェック表」がこの CSV を読むので、
+# 問題を直して main に push すると、数分〜1時間ほどでシートも新しくなる。
+name: 全問リストを更新
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['zenmon/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: zenmon
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 問題データを読み出す
+        run: node tools/zenmon/extract.js /tmp/zm
+      - name: CSV を作る
+        run: python3 tools/zenmon/build.py /tmp/zm zenmon
+      - name: 変わっていたらコミット
+        run: |
+          git config user.name "zenmon-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 更新日時の行だけ変わったときはコミットしない
+          if git diff --quiet -- zenmon/drill.csv zenmon/soudan.csv zenmon/game.csv && git ls-files --error-unmatch zenmon/drill.csv >/dev/null 2>&1; then
+            echo "問題に変化なし"; exit 0
+          fi
+          git add zenmon
+          git commit -m "全問リストを更新（${GITHUB_SHA::7}）"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
