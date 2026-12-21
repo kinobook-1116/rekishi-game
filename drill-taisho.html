@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612220343"></script><script src="admin.js?v=202612220343"></script>
+<head><script src="cloud.js?v=202612220344"></script><script src="admin.js?v=202612220344"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>大正 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612220343"></script><script src="hubkit.js?v=202612220343"></script><script src="imgsrc.js?v=202612220343"></script><script src="items.js?v=202612220343"></script><script src="maps.js?v=202612220343"></script><script src="cats.js?v=202612220343"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612220344"></script><script src="hubkit.js?v=202612220344"></script><script src="imgsrc.js?v=202612220344"></script><script src="items.js?v=202612220344"></script><script src="maps.js?v=202612220344"></script><script src="cats.js?v=202612220344"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1776,22 +1776,22 @@ const APP = {
 "intro": "難問に挑戦したい人用。地理・公民や、最近のニュースの知識もつかう歴史の問題だよ。まちがえても気にしないで、解説を読もう。",
 "qs": [
 {
-"q": "関東大震災がおきた9月1日は、今、何の日になっている？1つえらぼう",
+"q": "関東大震災がおきた日は、今は「防災の日」になっている。何月何日？1つえらぼう",
 "opts": [
-"防災の日",
-"憲法記念日",
-"文化の日",
-"終戦記念日"
+"9月1日",
+"8月15日",
+"5月3日",
+"11月3日"
 ],
 "ans": [
 0
 ],
 "exp": "関東大震災（1923年9月1日）では、火災で多くの家が焼け、10万人以上がなくなった。それを忘れず災害にそなえるため、9月1日は「防災の日」になっている。<br>震災の混乱の中で、朝鮮人が暴動をおこすといううわさが広がり、多くの朝鮮人などが殺される事件もおきた。",
 "why": [
-"⭕ 9月1日は防災の日。",
-"❌ 憲法記念日は5月3日（日本国憲法の施行）。",
-"❌ 文化の日は11月3日（日本国憲法の公布）。",
-"❌ 終戦記念日は8月15日。"
+"⭕ 1923年9月1日に関東大震災がおきた。",
+"❌ 8月15日は終戦記念日（1945年、戦争が終わったことが国民に知らされた日）。",
+"❌ 5月3日は憲法記念日（日本国憲法が施行された日）。",
+"❌ 11月3日は文化の日（日本国憲法が公布された日）。"
 ]
 },
 {
@@ -2482,6 +2482,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612220343"></script>
+<script src="tf.js?v=202612220344"></script>
 </body>
 </html>
