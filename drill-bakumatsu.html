@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612212249"></script><script src="admin.js?v=202612212249"></script>
+<head><script src="cloud.js?v=202612212252"></script><script src="admin.js?v=202612212252"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸後期（幕末） 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612212249"></script><script src="hubkit.js?v=202612212249"></script><script src="imgsrc.js?v=202612212249"></script><script src="items.js?v=202612212249"></script><script src="maps.js?v=202612212249"></script><script src="cats.js?v=202612212249"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612212252"></script><script src="hubkit.js?v=202612212252"></script><script src="imgsrc.js?v=202612212252"></script><script src="items.js?v=202612212252"></script><script src="maps.js?v=202612212252"></script><script src="cats.js?v=202612212252"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1613,6 +1613,120 @@ const APP = {
 },
 {
 "type": "tf",
+"name": "社会・経済④（開国と貿易・くらし）",
+"intro": "開国して貿易が始まると、日本の経済とくらしはどう変わった？港・品物・金・物価のつながりで考えよう。",
+"qs": [
+{
+"q": "貿易が始まると、貿易額がもっとも多くなった港は？1つえらぼう",
+"opts": [
+"横浜",
+"長崎",
+"函館",
+"新潟"
+],
+"ans": [
+0
+],
+"exp": "横浜（神奈川県）。大消費地の江戸に近く、外国の商館や居留地が集まった。生糸の産地の関東・甲信（群馬・長野など）からも近く、輸出の中心になった。長崎は鎖国中もオランダ・中国と貿易した港だが、開国後は横浜が中心になった。"
+},
+{
+"q": "開国後の日本のおもな輸出品の組み合わせとして、正しいものを1つえらぼう",
+"opts": [
+"生糸・茶",
+"毛織物・綿織物",
+"武器・艦船",
+"米・菜種油"
+],
+"ans": [
+0
+],
+"exp": "輸出の中心は生糸、ついで茶。毛織物・綿織物・武器・艦船は外国から入ってきた輸入品。米・菜種油は、品不足で値上がりしたくらしの品。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px\"><tr><th style=\"border:1px solid #ccc;padding:3px 6px\">輸出（日本→外国）</th><td style=\"border:1px solid #ccc;padding:3px 6px\">生糸・茶</td></tr><tr><th style=\"border:1px solid #ccc;padding:3px 6px\">輸入（外国→日本）</th><td style=\"border:1px solid #ccc;padding:3px 6px\">毛織物・綿織物・武器・艦船</td></tr></table></div>"
+},
+{
+"q": "開国後、外国から日本にたくさん入ってきた（輸入された）ものとして、正しいものをすべてえらぼう",
+"opts": [
+"毛織物",
+"綿織物",
+"武器や艦船",
+"生糸"
+],
+"ans": [
+0,
+1,
+2
+],
+"exp": "毛織物・綿織物は機械でつくったイギリスの安い製品。幕末は国内の対立が深まり、武器や艦船も買われた。生糸は日本からの輸出品。"
+},
+{
+"q": "開国のころ、日本ともっとも多く貿易した国は？1つえらぼう",
+"opts": [
+"イギリス",
+"アメリカ",
+"オランダ",
+"フランス"
+],
+"ans": [
+0
+],
+"exp": "イギリス。最初に通商条約を結んだのはアメリカだが、アメリカでは南北戦争（1861〜65年）が起こり、貿易どころではなかった。世界の工業の中心だったイギリスが、日本の生糸を買い、綿織物などを売った。"
+},
+{
+"q": "開国後、日本から金（金貨）が大量に外国へ流れ出た。その理由として正しいものを1つえらぼう",
+"opts": [
+"日本と外国で金と銀の交換比率がちがい、外国の銀貨を日本で金貨にかえて持ち出すと得をしたから",
+"日本が金を一番の輸出品として外国に売ったから",
+"幕府が外国からの借金を金で返したから",
+"関税を金貨で納めることが条約で決められたから"
+],
+"ans": [
+0
+],
+"exp": "日本では金1＝銀5ほどだったが、外国では金1＝銀15ほどだった。外国人は銀を日本に持ちこんで金にかえ、外国で銀にかえるだけで3倍近くもうけられた。そこで幕府は金の量を減らした小判をつくって流出を止めたが、お金の価値が下がり、物価がさらに上がった。"
+},
+{
+"q": "開国後に物価が大きく上がった理由として、正しいものを2つえらぼう",
+"opts": [
+"生糸などが大量に輸出され、国内で品物が足りなくなったから",
+"金の流出を防ぐため、幕府が金の量を減らした小判をつくったから",
+"外国から米が大量に輸入されたから",
+"幕府が株仲間を解散させたから"
+],
+"ans": [
+0,
+1
+],
+"exp": "①輸出で国内の品不足（生糸を織物に使う職人も困った）②質を落とした小判でお金の価値が下がった、の2つが重なった。米や菜種油などくらしに必要な品まで値上がりし、世直しを求める一揆や打ちこわしがふえ、幕府への不満が高まった。株仲間の解散は、天保の改革で物価を下げようとした政策。"
+},
+{
+"q": "安い綿織物が外国から大量に入ってくると、日本ではどうなった？1つえらぼう",
+"opts": [
+"国内の綿織物づくりや綿の栽培が打撃を受けた",
+"国内の綿織物がよく売れるようになった",
+"日本が綿織物を外国へ輸出するようになった",
+"幕府が綿織物の輸入を禁止した"
+],
+"ans": [
+0
+],
+"exp": "イギリスの工場で機械でつくった綿織物は安く、手作業の国内の綿織物は売れなくなった。綿は「輸入が多い」品、生糸は「輸出が多い」品とおさえよう。関税自主権がない日本は、関税を上げて国内の産業を守ることもできなかった。"
+},
+{
+"q": "日米修好通商条約で日本に関税自主権がなかったため、困ったこととして正しいものを1つえらぼう",
+"opts": [
+"安い外国製品が入ってきても、関税を高くして国内の産業を守れなかった",
+"日本で罪をおかした外国人を、日本の法律で裁けなかった",
+"外国船のために港を開くことができなかった",
+"外国と貿易することができなかった"
+],
+"ans": [
+0
+],
+"exp": "関税自主権＝輸入品にかける税（関税）を自分の国で決める権利。これがないと、安い綿織物などが入ってきても関税で国内の産業を守れない。外国人を日本の法律で裁けないのは領事裁判権（治外法権）を認めたため。この2つを取りもどす条約改正が、明治政府の大きな目標になった。"
+}
+]
+},
+{
+"type": "tf",
 "name": "文化④（幕末の学問・塾・思想）",
 "intro": "幕末の学問や教育、考え方の問題。政治や外交とすこし重なるところもあるよ。答えはいくつあるか、問題文をよく読もう。",
 "qs": [
@@ -2642,6 +2756,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612212249"></script>
+<script src="tf.js?v=202612212252"></script>
 </body>
 </html>
