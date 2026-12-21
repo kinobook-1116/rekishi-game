@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612212218"></script><script src="admin.js?v=202612212218"></script>
+<head><script src="cloud.js?v=202612212221"></script><script src="admin.js?v=202612212221"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>鎌倉 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612212218"></script><script src="hubkit.js?v=202612212218"></script><script src="imgsrc.js?v=202612212218"></script><script src="items.js?v=202612212218"></script><script src="maps.js?v=202612212218"></script><script src="cats.js?v=202612212218"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612212221"></script><script src="hubkit.js?v=202612212221"></script><script src="imgsrc.js?v=202612212221"></script><script src="items.js?v=202612212221"></script><script src="maps.js?v=202612212221"></script><script src="cats.js?v=202612212221"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1891,6 +1891,65 @@ const APP = {
 "exp": "1333年。ほかは、1192年＝源頼朝が征夷大将軍に／1467年＝応仁の乱／1543年＝鉄砲が伝わる。"
 }
 ]
+},
+{
+"type": "tf",
+"name": "🔥難問ステージ（鎌倉）",
+"intro": "難問に挑戦したい人用。地理・公民や、最近のニュースの知識もつかう歴史の問題だよ。まちがえても気にしないで、解説を読もう。",
+"qs": [
+{
+"q": "2022年の大河ドラマ「鎌倉殿の13人」の主人公で、承久の乱で幕府を勝利にみちびいた執権は？1つえらぼう",
+"opts": [
+"北条義時",
+"北条泰時",
+"北条時宗",
+"源頼朝"
+],
+"ans": [
+0
+],
+"exp": "「鎌倉殿」とは鎌倉幕府の将軍のこと。頼朝の死後、有力な御家人13人の話し合いで政治が進められ、その中から北条義時が力をのばした。<br>📋 北条氏：義時＝承久の乱（1221）、泰時＝御成敗式目（1232）、時宗＝元寇。"
+},
+{
+"q": "承久の乱にやぶれた後鳥羽上皇が流された島は？1つえらぼう",
+"opts": [
+"隠岐",
+"佐渡",
+"対馬",
+"淡路島"
+],
+"ans": [
+0
+],
+"exp": "後鳥羽上皇は隠岐（今の島根県）に流された。幕府は京都に六波羅探題を置いて朝廷を見はり、上皇方の土地を取りあげて御家人にあたえた。<br>これで幕府の力が西日本にもおよぶようになった。"
+},
+{
+"q": "元寇にそなえて博多湾ぞいにきずかれた石の防塁のあとが残る県は？1つえらぼう",
+"opts": [
+"福岡県",
+"長崎県",
+"佐賀県",
+"山口県"
+],
+"ans": [
+0
+],
+"exp": "元寇防塁は福岡市の博多湾ぞいに今も残る。1度目の文永の役のあと、北条時宗が御家人に命じてきずかせた。<br>2度目の弘安の役では、防塁にはばまれた元軍は上陸できず、暴風雨で大きな被害を受けた。長崎県の鷹島沖の海底からは、沈んだ元の船が見つかっている。"
+},
+{
+"q": "屋根のない野ざらしの大仏で、国宝になっている鎌倉の大仏がある県は？1つえらぼう",
+"opts": [
+"神奈川県",
+"東京都",
+"静岡県",
+"奈良県"
+],
+"ans": [
+0
+],
+"exp": "鎌倉大仏（高徳院）は神奈川県鎌倉市にある。もとは大仏殿があったが、地震や津波でこわれ、今は屋外に座っている。<br>鎌倉は三方を山、一方を海にかこまれ、守りやすい地形だったことから、頼朝が幕府の場所に選んだ。"
+}
+]
 }
 ],
 "credits": [
@@ -2519,6 +2578,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612212218"></script>
+<script src="tf.js?v=202612212221"></script>
 </body>
 </html>
