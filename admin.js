@@ -240,6 +240,8 @@ window.ADMIN = (function () {
     addCss2();
     var bs = [].slice.call(document.querySelectorAll(sel));
     if (!bs.length || bs.some(function (b) { return !b.disabled; })) return;
+    /* 正解が出るまでは見せない（まちがえたあと少しのあいだ全部おせなくなるのを、答えずみとまちがえないように。2026-12-22 木野さん「これまずいよ」） */
+    if (!bs.some(function (b) { return b.classList.contains("ok"); })) return;
     bs.forEach(function (b) {
       if (b.classList.contains("ok")) return;
       var idx = attr(b); if (idx == null) return;
@@ -283,7 +285,7 @@ window.ADMIN = (function () {
     var L = window.GLOSSARY; if (!L || !t) return "";
     if (!GL) { GL = {}; L.forEach(function (x) { var w = String(x.w || ""); GL[w] = GL[w] || x; var b = w.replace(/（[^）]*）$/, ""); GL[b] = GL[b] || x; }); }
     var k = String(t).replace(/\s+/g, ""), x = GL[k] || GL[k.replace(/（[^）]*）$/, "")];
-    return x ? '<div>📖 <b>' + x.w + '</b>（' + (x.r || "") + '）：' + x.d + (x.x ? '<br>💡' + x.x : "") + '</div>' : "";
+    return x ? '<div>📖 <b>' + x.w + '</b>：' + x.d + (x.x ? '<br>💡' + x.x : "") + '</div>' : "";
   }
   function navBar(prev, next, where) {
     addCss2();
