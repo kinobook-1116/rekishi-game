@@ -73,7 +73,7 @@
     "nanmon"
    ]
   ],
-  "n": 127
+  "n": 118
  },
  "drill-asuka.html": {
   "era": "asuka",
@@ -137,7 +137,7 @@
     "sougou"
    ]
   ],
-  "n": 86
+  "n": 80
  },
  "drill-nara.html": {
   "era": "nara",
@@ -205,7 +205,7 @@
     "sougou"
    ]
   ],
-  "n": 112
+  "n": 107
  },
  "drill-heian.html": {
   "era": "heian",
@@ -257,10 +257,6 @@
     "gaikou"
    ],
    [
-    "外交のことば③（正誤問題）",
-    "gaikou"
-   ],
-   [
     "地図でさがせ！",
     "chimei"
    ],
@@ -285,7 +281,7 @@
     "sougou"
    ]
   ],
-  "n": 110
+  "n": 105
  },
  "drill-kamakura.html": {
   "era": "kamakura",
@@ -353,7 +349,7 @@
     "sougou"
    ]
   ],
-  "n": 117
+  "n": 108
  },
  "drill-muromachi.html": {
   "era": "muromachi",
@@ -405,10 +401,6 @@
     "gaikou"
    ],
    [
-    "外交のことば③（正誤問題）",
-    "gaikou"
-   ],
-   [
     "地図でさがせ！",
     "chimei"
    ],
@@ -421,7 +413,7 @@
     "sougou"
    ]
   ],
-  "n": 126
+  "n": 119
  },
  "drill-azuchi.html": {
   "era": "azuchi",
@@ -493,7 +485,7 @@
     "sougou"
    ]
   ],
-  "n": 116
+  "n": 108
  },
  "drill-edo1.html": {
   "era": "edo1",
@@ -565,7 +557,7 @@
     "sougou"
    ]
   ],
-  "n": 151
+  "n": 147
  },
  "drill-edo2.html": {
   "era": "edo2",
@@ -645,7 +637,7 @@
     "nanmon"
    ]
   ],
-  "n": 126
+  "n": 113
  },
  "drill-bakumatsu.html": {
   "era": "bakumatsu",
@@ -777,7 +769,7 @@
     "sougou"
    ]
   ],
-  "n": 160
+  "n": 159
  },
  "drill-taisho.html": {
   "era": "taisho",
@@ -849,7 +841,7 @@
     "sougou"
    ]
   ],
-  "n": 105
+  "n": 92
  },
  "drill-showa1.html": {
   "era": "showa1",
@@ -909,7 +901,7 @@
     "sougou"
    ]
   ],
-  "n": 94
+  "n": 84
  },
  "drill-showa2.html": {
   "era": "showa2",
@@ -981,6 +973,6 @@
     "nanmon"
    ]
   ],
-  "n": 119
+  "n": 110
  }
 }

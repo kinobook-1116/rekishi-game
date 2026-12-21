@@ -191,27 +191,33 @@ def tfq(ws,rnd,cname):
     """正誤問題：「言葉」は、説明。正しい組み合わせ／入れかえた組み合わせ"""
     if len(ws)<5: return []
     PAT=[("one","{c}について、正しいものを1つえらぼう"),("ng","{c}について、誤っているものを1つえらぼう"),("two","{c}について、正しいものを2つえらぼう"),("all","{c}について、正しいものをすべてえらぼう"),("one","{c}について、正しいものを1つえらぼう"),("ng","{c}について、誤っているものを1つえらぼう"),("all","{c}について、正しいものをすべてえらぼう"),("two","{c}について、正しいものを2つえらぼう")]
-    out=[]
+    out=[]; useN={}
+    # 言葉が少ない分野で同じ文ばかり出ないように、問題の数を言葉の数に合わせる（5語→3問、6語→4問…最大8問）。2026-12-21 Museの報告
+    PAT=PAT[:max(2,min(len(PAT),len(ws)//2))]
     for k,(p,qt) in enumerate(PAT):
       for _try in range(12):
           nt={"one":1,"ng":3,"two":2,"all":rnd.choice([1,2,3,4])}[p]
           # 4つの言葉の説明が、たがいに答え合わせにならないように（「菅原道真」と「遣唐使の停止」など）
           for _ in range(40):
-              pick=rnd.sample(ws,4)
+              # まだ使っていない言葉から先に（同じ文のくり返しをへらす）
+              fresh=[x for x in ws if useN.get(x['w'],0)<2]
+              pool=fresh if len(fresh)>=4 else sorted(ws,key=lambda x:(useN.get(x['w'],0),rnd.random()))[:6]
+              pick=rnd.sample(pool,4) if _<35 else rnd.sample(ws,4)
               if not any(related(a['w'],b['w']) or any(p in first(b['d']) for p in parts(a['w'])) for a in pick for b in pick if a is not b): break
-          opts=[]; ans=[]; notes=[]; used=set(); tabs=[]
+          opts=[]; ans=[]; notes=[]; used=set(); tabs=[]; why=[]
           for i,g in enumerate(pick):
               true_=i<nt or base(g['w']) in NOTERM
               if true_:
-                  opts.append("「"+base(g['w'])+"」は、"+first(g['d']))
+                  opts.append("「"+base(g['w'])+"」は、"+first(g['d'])); why.append("⭕ 正しい組み合わせ。")
               else:
                   cand=[x for x in ws if x['k']==g['k'] and okc(x,pick) and x not in pick and x['w'] not in used and ok_distr(g,x)] or [x for x in ws if x['k']==g['k'] and okc(x,pick) and x not in pick[:nt] and x is not g and x['w'] not in used and ok_distr(g,x)] or [x for x in G if x['e']==g['e'] and x['k']==g['k'] and okc(x,pick) and x not in pick and x['w'] not in used and ok_distr(g,x)] or [x for x in G if x['e']!=g['e'] and x['e'] in EORD and abs(EORD.index(x['e'])-EORD.index(g['e']))==1 and x['k']==g['k'] and okc(x,pick) and x['w'] not in used and ok_distr(g,x)]
-                  if not cand: true_=True; opts.append("「"+base(g['w'])+"」は、"+first(g['d']))
+                  if not cand: true_=True; opts.append("「"+base(g['w'])+"」は、"+first(g['d'])); why.append("⭕ 正しい組み合わせ。")
                   else:
                       x=rnd.choice(cand); used.add(x['w'])
                       cx=clue(x)
                       opts.append("「"+base(g['w'])+"」は、"+first(cx[1]))
                       notes.append("「"+base(g['w'])+"」はまちがい。その説明は「"+base(x['w'])+"」のこと。")
+                      why.append("❌ この説明は「"+base(x['w'])+"」のこと。「"+base(g['w'])+"」は、"+first(g['d']))
                       hx=hk(g['w'],x['w'])
                       if hx and hx not in tabs: tabs.append(hx)
               if (p!="ng" and true_) or (p=="ng" and not true_): ans.append(i)
@@ -219,7 +225,8 @@ def tfq(ws,rnd,cname):
           if not ans or (need and len(ans)!=need): continue   # 「1つ」「2つ」の数と正解の数がちがう問題は作らない
           order=list(range(4)); rnd.shuffle(order)
           o2=[opts[i] for i in order]; a2=sorted(order.index(i) for i in ans)
-          out.append({"q":qt.format(c=cname),"opts":o2,"ans":a2,"exp":("<br>".join(notes) or "4つとも正しい組み合わせ。")+"".join(tabs[:1])})
+          for g in pick: useN[g['w']]=useN.get(g['w'],0)+1
+          out.append({"q":qt.format(c=cname),"opts":o2,"ans":a2,"why":[why[i] for i in order],"exp":("<br>".join(notes) or "4つとも正しい組み合わせ。")+"".join(tabs[:1])})
           break
     return out
 # 上位と下位の言葉（「大名」と「外様大名」など）は、同じ問題の選択肢にしない

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612211413"></script><script src="admin.js?v=202612211413"></script>
+<head><script src="cloud.js?v=202612212218"></script><script src="admin.js?v=202612212218"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>平安 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612211413"></script><script src="hubkit.js?v=202612211413"></script><script src="imgsrc.js?v=202612211413"></script><script src="items.js?v=202612211413"></script><script src="maps.js?v=202612211413"></script><script src="cats.js?v=202612211413"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612212218"></script><script src="hubkit.js?v=202612212218"></script><script src="imgsrc.js?v=202612212218"></script><script src="items.js?v=202612212218"></script><script src="maps.js?v=202612212218"></script><script src="cats.js?v=202612212218"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -572,6 +572,12 @@ const APP = {
 "ans": [
 1
 ],
+"why": [
+"❌ この説明は「蝦夷」のこと。「武士」は、弓矢や馬を使った戦いを仕事とした人々。",
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「僧兵」のこと。「蝦夷」は、朝廷が、東北地方などに住み、朝廷に従わない人々をよんだ言葉。",
+"❌ この説明は「武士団」のこと。「僧兵」は、比叡山延暦寺や奈良の興福寺など、大寺院が武装させた僧たち。"
+],
 "exp": "「僧兵」はまちがい。その説明は「武士団」のこと。<br>「蝦夷」はまちがい。その説明は「僧兵」のこと。<br>「武士」はまちがい。その説明は「蝦夷」のこと。"
 },
 {
@@ -585,89 +591,133 @@ const APP = {
 "ans": [
 0
 ],
+"why": [
+"❌ この説明は「坂上田村麻呂」のこと。「平清盛」は、平治の乱に勝って力をのばし、武士として初めて太政大臣になった人物。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。"
+],
 "exp": "「平清盛」はまちがい。その説明は「坂上田村麻呂」のこと。"
 },
 {
 "q": "平安時代の政治について、正しいものを2つえらぼう",
 "opts": [
 "「武士団」は、戦いを仕事とする人々が、かしら（棟梁）のもとに一族や家来をまとめてつくった集団。",
-"「坂上田村麻呂」は、11世紀後半、東北地方でおきた2度の戦い（前九年合戦・後三年合戦）で活やくした武士。",
-"「太政大臣」は、もとは、東北地方の蝦夷をしたがわせるために、そのつど任命された軍の長。",
-"「院政」は、天皇が位をゆずって上皇となったあとも、その御所（院）で政治の実権をにぎりつづけた政治のかたち。"
+"「院政」は、天皇が位をゆずって上皇となったあとも、その御所（院）で政治の実権をにぎりつづけた政治のかたち。",
+"「桓武天皇」は、11世紀末に、位をおさない子にゆずったあとも、政治の実権をにぎりつづけた人物。",
+"「坂上田村麻呂」は、11世紀後半、東北地方でおきた2度の戦い（前九年合戦・後三年合戦）で活やくした武士。"
 ],
 "ans": [
 0,
-3
+1
 ],
-"exp": "「坂上田村麻呂」はまちがい。その説明は「源義家」のこと。<br>「太政大臣」はまちがい。その説明は「征夷大将軍」のこと。"
+"why": [
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「白河上皇」のこと。「桓武天皇」は、8世紀末の天皇。仏教勢力の強い奈良をはなれ、長岡京をへて平安京へ都を移した。",
+"❌ この説明は「源義家」のこと。「坂上田村麻呂」は、8世紀末から9世紀はじめに活やくした武官。"
+],
+"exp": "「坂上田村麻呂」はまちがい。その説明は「源義家」のこと。<br>「桓武天皇」はまちがい。その説明は「白河上皇」のこと。"
 },
 {
 "q": "平安時代の政治について、正しいものをすべてえらぼう",
 "opts": [
-"「武士」は、弓矢や馬を使った戦いを仕事とした人々。",
-"「僧兵」は、比叡山延暦寺や奈良の興福寺など、大寺院が武装させた僧たち。",
-"「藤原氏」は、中臣鎌足の子孫の一族。娘を天皇のきさきにし、生まれた皇子を天皇に立てて、その祖父として摂政や関白の地位を独占した。",
-"「平安京」は、元明天皇が藤原京から移した奈良の都。"
+"「藤原道長」は、11世紀のはじめに、藤原氏の全盛を築いた貴族。",
+"「源義家」は、8世紀末から9世紀はじめに活やくした武官。",
+"「平清盛」は、平治の乱に勝って力をのばし、武士として初めて太政大臣になった人物。",
+"「奥州藤原氏」は、11世紀の終わりから約100年、3代にわたって平泉（岩手県）を拠点に東北地方を支配した一族。"
 ],
 "ans": [
 0,
-1,
-2
+2,
+3
 ],
-"exp": "「平安京」はまちがい。その説明は「平城京」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：藤原京・平城京・平安京</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">藤原京</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平城京</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平安京</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">都になった年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">694年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">710年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">794年</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天皇</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">持統天皇</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">元明天皇</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">桓武天皇</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">場所</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良県（橿原市）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良県（奈良市）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">京都府（京都市）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ポイント</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の本格的な都</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の都・長安を手本にした</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">仏教の勢力から離れ、政治を立て直すためにうつした</td></tr></table></div></div>"
+"why": [
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「坂上田村麻呂」のこと。「源義家」は、11世紀後半、東北地方でおきた2度の戦い（前九年合戦・後三年合戦）で活やくした武士。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。"
+],
+"exp": "「源義家」はまちがい。その説明は「坂上田村麻呂」のこと。"
 },
 {
 "q": "平安時代の政治について、正しいものを1つえらぼう",
 "opts": [
-"「源義家」は、8世紀末から9世紀はじめに活やくした武官。",
-"「平治の乱」は、平清盛と源義朝の対立からおきた都での戦い。",
-"「平将門の乱」は、10世紀前半、伊予（愛媛県）の役人だった人物が、瀬戸内海の海賊をひきいて朝廷にそむいた反乱。",
-"「関白」は、もとは、東北地方の蝦夷をしたがわせるために、そのつど任命された軍の長。"
+"「平安時代」は、平城京に都が移されてから、平安京へ移るまでの、およそ80年あまりの時代。",
+"「藤原純友の乱」は、10世紀前半、伊予（愛媛県）の役人だった人物が、瀬戸内海の海賊をひきいて朝廷にそむいた反乱。",
+"「蝦夷」は、かしら（棟梁）のもとに一族や家来をまとめてつくった、戦いを仕事とする人々の集団。",
+"「白河上皇」は、仏教勢力の強い奈良をはなれ、長岡京をへて平安京へ都を移した人物。"
 ],
 "ans": [
 1
 ],
-"exp": "「源義家」はまちがい。その説明は「坂上田村麻呂」のこと。<br>「平将門の乱」はまちがい。その説明は「藤原純友の乱」のこと。<br>「関白」はまちがい。その説明は「征夷大将軍」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：武士が力をのばした争い</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">争い</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">年</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこで・だれが</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">結果</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平将門の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">939年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">関東で、平将門が「新皇」と名のって朝廷にそむいた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ほかの武士がしずめた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">藤原純友の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">939年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">瀬戸内海で、藤原純友が海賊をひきいて朝廷にそむいた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">武士の力でしずめた → 朝廷は武士の力をたよるようになる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">保元の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1156年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇と上皇の争いに、源氏・平氏の武士が両方に分かれて加わった</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇方（平清盛・源義朝）が勝つ → 武士の力が政治を動かすように</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平治の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1159年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">平清盛と源義朝の争い</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清盛が勝ち、義朝の子・頼朝は伊豆へ流される → 平氏の全盛へ</td></tr></table></div></div>"
+"why": [
+"❌ この説明は「奈良時代」のこと。「平安時代」は、都が京都に移されてから、鎌倉に武士の政権ができるまでの、およそ400年間の時代。",
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「武士団」のこと。「蝦夷」は、朝廷が、東北地方などに住み、朝廷に従わない人々をよんだ言葉。",
+"❌ この説明は「桓武天皇」のこと。「白河上皇」は、11世紀末に、位をおさない子にゆずって上皇となり、院政を始めた人物。"
+],
+"exp": "「平安時代」はまちがい。その説明は「奈良時代」のこと。<br>「蝦夷」はまちがい。その説明は「武士団」のこと。<br>「白河上皇」はまちがい。その説明は「桓武天皇」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：藤原京・平城京・平安京</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">藤原京</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平城京</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平安京</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">都になった年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">694年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">710年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">794年</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天皇</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">持統天皇</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">元明天皇</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">桓武天皇</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">場所</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良県（橿原市）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良県（奈良市）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">京都府（京都市）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ポイント</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の本格的な都</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の都・長安を手本にした</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">仏教の勢力から離れ、政治を立て直すためにうつした</td></tr></table></div></div>"
 },
 {
 "q": "平安時代の政治について、誤っているものを1つえらぼう",
 "opts": [
-"「奥州藤原氏」は、11世紀の終わりから約100年、3代にわたって平泉（岩手県）を拠点に東北地方を支配した一族。",
-"「保元の乱」は、上皇と天皇の対立に、藤原氏の内部の争いがからんでおきた都での戦い。",
-"「藤原純友の乱」は、10世紀前半、伊予（愛媛県）の役人だった人物が、瀬戸内海の海賊をひきいて朝廷にそむいた反乱。",
-"「関白」は、朝廷の役職の中で最も高い位。"
+"「平治の乱」は、10世紀前半、伊予（愛媛県）の役人だった人物が、瀬戸内海の海賊をひきいて朝廷にそむいた反乱。",
+"「桓武天皇」は、8世紀末の天皇。仏教勢力の強い奈良をはなれ、長岡京をへて平安京へ都を移した。",
+"「白河上皇」は、11世紀末に、位をおさない子にゆずって上皇となり、院政を始めた人物。",
+"「藤原氏」は、中臣鎌足の子孫の一族。娘を天皇のきさきにし、生まれた皇子を天皇に立てて、その祖父として摂政や関白の地位を独占した。"
 ],
 "ans": [
-3
+0
 ],
-"exp": "「関白」はまちがい。その説明は「太政大臣」のこと。"
+"why": [
+"❌ この説明は「藤原純友の乱」のこと。「平治の乱」は、平清盛と源義朝の対立からおきた都での戦い。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。"
+],
+"exp": "「平治の乱」はまちがい。その説明は「藤原純友の乱」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：武士が力をのばした争い</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">争い</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">年</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこで・だれが</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">結果</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平将門の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">939年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">関東で、平将門が「新皇」と名のって朝廷にそむいた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ほかの武士がしずめた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">藤原純友の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">939年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">瀬戸内海で、藤原純友が海賊をひきいて朝廷にそむいた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">武士の力でしずめた → 朝廷は武士の力をたよるようになる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">保元の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1156年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇と上皇の争いに、源氏・平氏の武士が両方に分かれて加わった</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇方（平清盛・源義朝）が勝つ → 武士の力が政治を動かすように</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平治の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1159年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">平清盛と源義朝の争い</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清盛が勝ち、義朝の子・頼朝は伊豆へ流される → 平氏の全盛へ</td></tr></table></div></div>"
 },
 {
 "q": "平安時代の政治について、正しいものをすべてえらぼう",
 "opts": [
-"「源義家」は、平治の乱に勝って力をのばし、武士として初めて太政大臣になった人物。",
-"「桓武天皇」は、11世紀末に、位をおさない子にゆずったあとも、政治の実権をにぎりつづけた人物。",
-"「坂上田村麻呂」は、8世紀末から9世紀はじめに活やくした武官。",
-"「藤原道長」は、9世紀末の学者・貴族。遣唐使をやめるよう朝廷に申し出た。"
+"「関白」は、大人になった天皇を補佐して、政治の実権をにぎった役目。",
+"「藤原純友の乱」は、平清盛と源義朝の対立からおきた都での戦い。",
+"「武士」は、弓矢や馬を使った戦いを仕事とした人々。",
+"「保元の乱」は、上皇と天皇の対立に、藤原氏の内部の争いがからんでおきた都での戦い。"
 ],
 "ans": [
-2
+0,
+2,
+3
 ],
-"exp": "「桓武天皇」はまちがい。その説明は「白河上皇」のこと。<br>「藤原道長」はまちがい。その説明は「菅原道真」のこと。<br>「源義家」はまちがい。その説明は「平清盛」のこと。"
+"why": [
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「平治の乱」のこと。「藤原純友の乱」は、10世紀前半、伊予（愛媛県）の役人だった人物が、瀬戸内海の海賊をひきいて朝廷にそむいた反乱。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。"
+],
+"exp": "「藤原純友の乱」はまちがい。その説明は「平治の乱」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：武士が力をのばした争い</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">争い</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">年</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこで・だれが</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">結果</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平将門の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">939年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">関東で、平将門が「新皇」と名のって朝廷にそむいた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ほかの武士がしずめた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">藤原純友の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">939年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">瀬戸内海で、藤原純友が海賊をひきいて朝廷にそむいた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">武士の力でしずめた → 朝廷は武士の力をたよるようになる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">保元の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1156年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇と上皇の争いに、源氏・平氏の武士が両方に分かれて加わった</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇方（平清盛・源義朝）が勝つ → 武士の力が政治を動かすように</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平治の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1159年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">平清盛と源義朝の争い</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清盛が勝ち、義朝の子・頼朝は伊豆へ流される → 平氏の全盛へ</td></tr></table></div></div>"
 },
 {
 "q": "平安時代の政治について、正しいものを2つえらぼう",
 "opts": [
-"「奥州藤原氏」は、11世紀の終わりから約100年、3代にわたって平泉（岩手県）を拠点に東北地方を支配した一族。",
-"「武士団」は、朝廷が、東北地方などに住み、朝廷に従わない人々をよんだ言葉。",
-"「平治の乱」は、10世紀前半、伊予（愛媛県）の役人だった人物が、瀬戸内海の海賊をひきいて朝廷にそむいた反乱。",
-"「平将門の乱」は、10世紀前半、関東の武士が国府をおそい、自ら「新皇」と名のって関東を支配しようとした反乱。"
+"「平治の乱」は、平清盛と源義朝の対立からおきた都での戦い。",
+"「武士団」は、比叡山延暦寺や奈良の興福寺など、大寺院が武装させた僧たち。",
+"「院政」は、天皇が位をゆずって上皇となったあとも、その御所（院）で政治の実権をにぎりつづけた政治のかたち。",
+"「摂関政治」は、律と令にもとづいて行われた、天皇を中心とする政治。"
 ],
 "ans": [
 0,
-3
+2
 ],
-"exp": "「平治の乱」はまちがい。その説明は「藤原純友の乱」のこと。<br>「武士団」はまちがい。その説明は「蝦夷」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：武士が力をのばした争い</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">争い</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">年</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこで・だれが</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">結果</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平将門の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">939年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">関東で、平将門が「新皇」と名のって朝廷にそむいた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ほかの武士がしずめた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">藤原純友の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">939年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">瀬戸内海で、藤原純友が海賊をひきいて朝廷にそむいた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">武士の力でしずめた → 朝廷は武士の力をたよるようになる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">保元の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1156年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇と上皇の争いに、源氏・平氏の武士が両方に分かれて加わった</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇方（平清盛・源義朝）が勝つ → 武士の力が政治を動かすように</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平治の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1159年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">平清盛と源義朝の争い</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清盛が勝ち、義朝の子・頼朝は伊豆へ流される → 平氏の全盛へ</td></tr></table></div></div>"
+"why": [
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「僧兵」のこと。「武士団」は、戦いを仕事とする人々が、かしら（棟梁）のもとに一族や家来をまとめてつくった集団。",
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「律令政治」のこと。「摂関政治」は、藤原氏が、天皇がおさないときは摂政、大人になってからは関白となって、政治の実権をにぎった政治のかたち。"
+],
+"exp": "「武士団」はまちがい。その説明は「僧兵」のこと。<br>「摂関政治」はまちがい。その説明は「律令政治」のこと。"
 }
 ]
 },
@@ -678,26 +728,26 @@ const APP = {
 "ask": "あてはまる言葉は？",
 "qs": [
 {
-"q": "この説明にあてはまる言葉は？　荘園が、国に税を納めなくてもよいと認められた権利。",
-"opts": [
-"不輸の権",
-"不入の権",
-"条里制",
-"調"
-],
-"ans": 0,
-"exp": "不輸の権（ふゆのけん）<br>💡ふつうの土地からは国に税（租）を納めるが、不輸の権があればそれが要らない。この権利がほしくて、地方の豪族は土地を有力な貴族や寺社に寄進した。荘園がふえるほど国に入る税はへり、朝廷の力は弱まった。「輸」は「おくる（税を納める）」の意味。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：荘園と寄進</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">言葉</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">意味</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">不輸の権</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園の税を国に納めなくてよい権利</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">不入の権</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司の役人を荘園に入れない権利</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寄進</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方の有力者が荘園を有力な貴族や寺社にさし出し、その力でこれらの権利を得ること → 摂関家などに荘園が集まり、力のもとになった</td></tr></table></div></div>"
-},
-{
 "q": "この説明にあてはまる言葉は？　国司など国の役人が、荘園に立ち入って調べることをこばめる権利。",
 "opts": [
 "不入の権",
 "不輸の権",
-"口分田",
-"条里制"
+"租",
+"雑徭"
 ],
 "ans": 0,
 "exp": "不入の権（ふにゅうのけん）<br>💡不輸の権（税を納めない）とセットで覚える。国司の使いが入れないので、荘園の中は荘園の持ち主が支配する「国の手のとどかない土地」になった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">不輸の権</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">不入の権</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">税を納めなくてよい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">役人の立ち入りをこばめる</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：荘園と寄進</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">言葉</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">意味</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">不輸の権</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園の税を国に納めなくてよい権利</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">不入の権</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司の役人を荘園に入れない権利</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寄進</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方の有力者が荘園を有力な貴族や寺社にさし出し、その力でこれらの権利を得ること → 摂関家などに荘園が集まり、力のもとになった</td></tr></table></div></div>"
+},
+{
+"q": "この説明にあてはまる言葉は？　荘園が、国に税を納めなくてもよいと認められた権利。",
+"opts": [
+"不輸の権",
+"不入の権",
+"調",
+"口分田"
+],
+"ans": 0,
+"exp": "不輸の権（ふゆのけん）<br>💡ふつうの土地からは国に税（租）を納めるが、不輸の権があればそれが要らない。この権利がほしくて、地方の豪族は土地を有力な貴族や寺社に寄進した。荘園がふえるほど国に入る税はへり、朝廷の力は弱まった。「輸」は「おくる（税を納める）」の意味。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：荘園と寄進</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">言葉</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">意味</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">不輸の権</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園の税を国に納めなくてよい権利</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">不入の権</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司の役人を荘園に入れない権利</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寄進</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方の有力者が荘園を有力な貴族や寺社にさし出し、その力でこれらの権利を得ること → 摂関家などに荘園が集まり、力のもとになった</td></tr></table></div></div>"
 }
 ]
 },
@@ -707,22 +757,6 @@ const APP = {
 "intro": "平安の社会・経済の言葉を漢字で書けるかな？ひらがなで読みが合っていたら教えてくれるよ。",
 "q": "説明を読んで、＿＿に入る言葉を書こう",
 "qs": [
-{
-"cloze": "荘園が、国に税を納めなくてもよいと認められた権利。<br>👉 答え：＿＿",
-"ans": [
-"不輸の権"
-],
-"kana": [
-"ふゆのけん"
-],
-"choices": [
-"不輸の権",
-"不入の権",
-"条里制",
-"調"
-],
-"exp": "不輸の権（ふゆのけん）<br>💡ふつうの土地からは国に税（租）を納めるが、不輸の権があればそれが要らない。この権利がほしくて、地方の豪族は土地を有力な貴族や寺社に寄進した。荘園がふえるほど国に入る税はへり、朝廷の力は弱まった。「輸」は「おくる（税を納める）」の意味。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：荘園と寄進</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">言葉</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">意味</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">不輸の権</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園の税を国に納めなくてよい権利</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">不入の権</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司の役人を荘園に入れない権利</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寄進</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方の有力者が荘園を有力な貴族や寺社にさし出し、その力でこれらの権利を得ること → 摂関家などに荘園が集まり、力のもとになった</td></tr></table></div></div>"
-},
 {
 "cloze": "国司など国の役人が、荘園に立ち入って調べることをこばめる権利。<br>👉 答え：＿＿",
 "ans": [
@@ -734,10 +768,26 @@ const APP = {
 "choices": [
 "不入の権",
 "不輸の権",
-"口分田",
-"条里制"
+"租",
+"雑徭"
 ],
 "exp": "不入の権（ふにゅうのけん）<br>💡不輸の権（税を納めない）とセットで覚える。国司の使いが入れないので、荘園の中は荘園の持ち主が支配する「国の手のとどかない土地」になった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">不輸の権</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">不入の権</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">税を納めなくてよい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">役人の立ち入りをこばめる</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：荘園と寄進</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">言葉</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">意味</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">不輸の権</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園の税を国に納めなくてよい権利</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">不入の権</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司の役人を荘園に入れない権利</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寄進</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方の有力者が荘園を有力な貴族や寺社にさし出し、その力でこれらの権利を得ること → 摂関家などに荘園が集まり、力のもとになった</td></tr></table></div></div>"
+},
+{
+"cloze": "荘園が、国に税を納めなくてもよいと認められた権利。<br>👉 答え：＿＿",
+"ans": [
+"不輸の権"
+],
+"kana": [
+"ふゆのけん"
+],
+"choices": [
+"不輸の権",
+"不入の権",
+"調",
+"口分田"
+],
+"exp": "不輸の権（ふゆのけん）<br>💡ふつうの土地からは国に税（租）を納めるが、不輸の権があればそれが要らない。この権利がほしくて、地方の豪族は土地を有力な貴族や寺社に寄進した。荘園がふえるほど国に入る税はへり、朝廷の力は弱まった。「輸」は「おくる（税を納める）」の意味。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：荘園と寄進</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">言葉</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">意味</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">不輸の権</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園の税を国に納めなくてよい権利</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">不入の権</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司の役人を荘園に入れない権利</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寄進</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方の有力者が荘園を有力な貴族や寺社にさし出し、その力でこれらの権利を得ること → 摂関家などに荘園が集まり、力のもとになった</td></tr></table></div></div>"
 }
 ]
 },
@@ -749,89 +799,67 @@ const APP = {
 {
 "q": "平安時代について、正しいものを1つえらぼう",
 "opts": [
-"「平等院鳳凰堂」は、奥州藤原氏が岩手県の平泉に建てた阿弥陀堂。",
-"「古今和歌集」は、かぐや姫が竹の中から見つかり、やがて月に帰っていく話をえがいた作品。",
-"「金剛峯寺」は、瀬戸内海にうかぶ宮島（広島県）にある社。",
-"「武士団」は、戦いを仕事とする人々が、かしら（棟梁）のもとに一族や家来をまとめてつくった集団。"
+"「僧兵」は、かしら（棟梁）のもとに一族や家来をまとめてつくった、戦いを仕事とする人々の集団。",
+"「寝殿造」は、平安時代の貴族の屋敷のつくり。",
+"「平治の乱」は、10世紀前半、関東の武士が国府をおそい、自ら「新皇」と名のって関東を支配しようとした反乱。",
+"「藤原頼通」は、4人の娘を天皇のきさきにし、娘が3人目のきさきとなったときに「この世をば わが世とぞ思ふ…」の歌をよんだとされる。"
 ],
 "ans": [
-3
+1
 ],
-"exp": "「平等院鳳凰堂」はまちがい。その説明は「中尊寺金色堂」のこと。<br>「金剛峯寺」はまちがい。その説明は「厳島神社」のこと。<br>「古今和歌集」はまちがい。その説明は「竹取物語」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：平安時代の文学</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作品</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類・ポイント</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部（中宮彰子＝道長の娘に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">光源氏を主人公にした長編の物語</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言（中宮定子に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宮廷の生活を書いた随筆</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紀貫之ら</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令でつくった最初の和歌集</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">竹取物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">作者はわからない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かぐや姫の話。日本で最も古い物語</td></tr></table></div></div>"
+"why": [
+"❌ この説明は「武士団」のこと。「僧兵」は、比叡山延暦寺や奈良の興福寺など、大寺院が武装させた僧たち。",
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「平将門の乱」のこと。「平治の乱」は、平清盛と源義朝の対立からおきた都での戦い。",
+"❌ この説明は「藤原道長」のこと。「藤原頼通」は、道長の子。約50年にわたって摂政・関白をつとめ、京都の宇治に平等院鳳凰堂を建てた。"
+],
+"exp": "「平治の乱」はまちがい。その説明は「平将門の乱」のこと。<br>「藤原頼通」はまちがい。その説明は「藤原道長」のこと。<br>「僧兵」はまちがい。その説明は「武士団」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：武士が力をのばした争い</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">争い</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">年</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこで・だれが</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">結果</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平将門の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">939年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">関東で、平将門が「新皇」と名のって朝廷にそむいた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ほかの武士がしずめた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">藤原純友の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">939年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">瀬戸内海で、藤原純友が海賊をひきいて朝廷にそむいた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">武士の力でしずめた → 朝廷は武士の力をたよるようになる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">保元の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1156年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇と上皇の争いに、源氏・平氏の武士が両方に分かれて加わった</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇方（平清盛・源義朝）が勝つ → 武士の力が政治を動かすように</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平治の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1159年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">平清盛と源義朝の争い</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清盛が勝ち、義朝の子・頼朝は伊豆へ流される → 平氏の全盛へ</td></tr></table></div></div>"
 },
 {
 "q": "平安時代について、誤っているものを1つえらぼう",
 "opts": [
-"「藤原純友の乱」は、10世紀前半、伊予（愛媛県）の役人だった人物が、瀬戸内海の海賊をひきいて朝廷にそむいた反乱。",
-"「藤原氏」は、中臣鎌足の子孫の一族。娘を天皇のきさきにし、生まれた皇子を天皇に立てて、その祖父として摂政や関白の地位を独占した。",
-"「平清盛」は、11世紀後半、東北地方でおきた2度の戦い（前九年合戦・後三年合戦）で活やくした武士。",
-"「平等院鳳凰堂」は、藤原頼通が京都府宇治市の別荘を寺に改め、建てた阿弥陀堂。"
+"「征夷大将軍」は、もとは、東北地方の蝦夷をしたがわせるために、そのつど任命された軍の長。",
+"「藤原純友の乱」は、10世紀前半、関東の武士が国府をおそい、自ら「新皇」と名のって関東を支配しようとした反乱。",
+"「空海」は、9世紀はじめに唐で密教を学び、帰国して真言宗を開いた僧。",
+"「藤原氏」は、中臣鎌足の子孫の一族。娘を天皇のきさきにし、生まれた皇子を天皇に立てて、その祖父として摂政や関白の地位を独占した。"
 ],
 "ans": [
-2
+1
 ],
-"exp": "「平清盛」はまちがい。その説明は「源義家」のこと。"
+"why": [
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「平将門の乱」のこと。「藤原純友の乱」は、10世紀前半、伊予（愛媛県）の役人だった人物が、瀬戸内海の海賊をひきいて朝廷にそむいた反乱。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。"
+],
+"exp": "「藤原純友の乱」はまちがい。その説明は「平将門の乱」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：武士が力をのばした争い</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">争い</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">年</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこで・だれが</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">結果</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平将門の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">939年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">関東で、平将門が「新皇」と名のって朝廷にそむいた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ほかの武士がしずめた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">藤原純友の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">939年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">瀬戸内海で、藤原純友が海賊をひきいて朝廷にそむいた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">武士の力でしずめた → 朝廷は武士の力をたよるようになる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">保元の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1156年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇と上皇の争いに、源氏・平氏の武士が両方に分かれて加わった</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇方（平清盛・源義朝）が勝つ → 武士の力が政治を動かすように</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平治の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1159年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">平清盛と源義朝の争い</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清盛が勝ち、義朝の子・頼朝は伊豆へ流される → 平氏の全盛へ</td></tr></table></div></div>"
 },
 {
 "q": "平安時代について、正しいものを2つえらぼう",
 "opts": [
-"「桓武天皇」は、11世紀末に、位をおさない子にゆずったあとも、政治の実権をにぎりつづけた人物。",
-"「不入の権」は、国司など国の役人が、荘園に立ち入って調べることをこばめる権利。",
-"「僧兵」は、比叡山延暦寺や奈良の興福寺など、大寺院が武装させた僧たち。",
-"「大和絵」は、かぐや姫が竹の中から見つかり、やがて月に帰っていく話をえがいた作品。"
+"「保元の乱」は、10世紀前半、関東の武士が国府をおそい、自ら「新皇」と名のって関東を支配しようとした反乱。",
+"「不入の権」は、荘園が、国に税を納めなくてもよいと認められた権利。",
+"「坂上田村麻呂」は、8世紀末から9世紀はじめに活やくした武官。",
+"「清少納言」は、一条天皇のきさき・定子（藤原道隆の娘）に仕えた女性。"
 ],
 "ans": [
-1,
-2
+2,
+3
 ],
-"exp": "「桓武天皇」はまちがい。その説明は「白河上皇」のこと。<br>「大和絵」はまちがい。その説明は「竹取物語」のこと。"
+"why": [
+"❌ この説明は「平将門の乱」のこと。「保元の乱」は、上皇と天皇の対立に、藤原氏の内部の争いがからんでおきた都での戦い。",
+"❌ この説明は「不輸の権」のこと。「不入の権」は、国司など国の役人が、荘園に立ち入って調べることをこばめる権利。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。"
+],
+"exp": "「保元の乱」はまちがい。その説明は「平将門の乱」のこと。<br>「不入の権」はまちがい。その説明は「不輸の権」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：武士が力をのばした争い</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">争い</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">年</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこで・だれが</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">結果</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平将門の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">939年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">関東で、平将門が「新皇」と名のって朝廷にそむいた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ほかの武士がしずめた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">藤原純友の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">939年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">瀬戸内海で、藤原純友が海賊をひきいて朝廷にそむいた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">武士の力でしずめた → 朝廷は武士の力をたよるようになる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">保元の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1156年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇と上皇の争いに、源氏・平氏の武士が両方に分かれて加わった</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇方（平清盛・源義朝）が勝つ → 武士の力が政治を動かすように</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平治の乱</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1159年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">平清盛と源義朝の争い</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清盛が勝ち、義朝の子・頼朝は伊豆へ流される → 平氏の全盛へ</td></tr></table></div></div>"
 },
 {
 "q": "平安時代について、正しいものをすべてえらぼう",
 "opts": [
-"「空海」は、10世紀の終わりに『往生要集』を書き、極楽に生まれるための念仏の教えを説いた僧。",
-"「藤原氏」は、中臣鎌足の子孫の一族。娘を天皇のきさきにし、生まれた皇子を天皇に立てて、その祖父として摂政や関白の地位を独占した。",
-"「征夷大将軍」は、朝廷の役職の中で最も高い位。",
-"「桓武天皇」は、8世紀末の天皇。仏教勢力の強い奈良をはなれ、長岡京をへて平安京へ都を移した。"
-],
-"ans": [
-1,
-3
-],
-"exp": "「空海」はまちがい。その説明は「源信」のこと。<br>「征夷大将軍」はまちがい。その説明は「太政大臣」のこと。"
-},
-{
-"q": "平安時代について、正しいものを1つえらぼう",
-"opts": [
-"「源氏物語」は、紀貫之らが天皇の命令でえらんだ、平安時代はじめの歌の本。",
-"「清少納言」は、『古今和歌集』の中心となって歌をえらんだ歌人。",
-"「保元の乱」は、10世紀前半、伊予（愛媛県）の役人だった人物が、瀬戸内海の海賊をひきいて朝廷にそむいた反乱。",
-"「源信」は、10世紀の終わりに『往生要集』を書き、極楽に生まれるための念仏の教えを説いた僧。"
-],
-"ans": [
-3
-],
-"exp": "「源氏物語」はまちがい。その説明は「古今和歌集」のこと。<br>「保元の乱」はまちがい。その説明は「藤原純友の乱」のこと。<br>「清少納言」はまちがい。その説明は「紀貫之」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：平安時代の文学</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作品</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類・ポイント</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部（中宮彰子＝道長の娘に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">光源氏を主人公にした長編の物語</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言（中宮定子に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宮廷の生活を書いた随筆</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紀貫之ら</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令でつくった最初の和歌集</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">竹取物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">作者はわからない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かぐや姫の話。日本で最も古い物語</td></tr></table></div></div>"
-},
-{
-"q": "平安時代について、誤っているものを1つえらぼう",
-"opts": [
-"「大和絵」は、日本の風景や行事、人々のくらしを、やわらかな線とあざやかな色でえがいた日本風の絵。",
-"「寝殿造」は、平安時代の貴族の屋敷のつくり。",
-"「保元の乱」は、上皇と天皇の対立に、藤原氏の内部の争いがからんでおきた都での戦い。",
-"「竹取物語」は、紀貫之らが天皇の命令でえらんだ、平安時代はじめの歌の本。"
-],
-"ans": [
-3
-],
-"exp": "「竹取物語」はまちがい。その説明は「古今和歌集」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：平安時代の文学</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作品</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類・ポイント</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部（中宮彰子＝道長の娘に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">光源氏を主人公にした長編の物語</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言（中宮定子に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宮廷の生活を書いた随筆</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紀貫之ら</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令でつくった最初の和歌集</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">竹取物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">作者はわからない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かぐや姫の話。日本で最も古い物語</td></tr></table></div></div>"
-},
-{
-"q": "平安時代について、正しいものをすべてえらぼう",
-"opts": [
+"「不輸の権」は、荘園が、国に税を納めなくてもよいと認められた権利。",
 "「宋」は、10世紀後半に中国を統一した王朝。",
-"「最澄」は、9世紀はじめに唐で学び、帰国して天台宗を開いた僧。",
-"「空也」は、10世紀中ごろ、都の町なかで念仏をとなえて歩き、民衆に浄土教を広めた僧。",
+"「浄土教」は、阿弥陀仏を信じて念仏（南無阿弥陀仏）をとなえれば、死んだあと極楽に生まれかわれるという教え。",
 "「古今和歌集」は、10世紀はじめ、醍醐天皇の命令で紀貫之らがえらんだ歌の本。"
 ],
 "ans": [
@@ -840,21 +868,91 @@ const APP = {
 2,
 3
 ],
+"why": [
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。"
+],
 "exp": "4つとも正しい組み合わせ。"
+},
+{
+"q": "平安時代について、正しいものを1つえらぼう",
+"opts": [
+"「中尊寺金色堂」は、最澄が比叡山に建てた天台宗の中心の寺。",
+"「武士」は、港や川ぞいで、年貢などの品物を保管したり運んだりした業者。",
+"「紫式部」は、『古今和歌集』の中心となって歌をえらんだ歌人。",
+"「蝦夷」は、朝廷が、東北地方などに住み、朝廷に従わない人々をよんだ言葉。"
+],
+"ans": [
+3
+],
+"why": [
+"❌ この説明は「延暦寺」のこと。「中尊寺金色堂」は、奥州藤原氏が岩手県の平泉に建てた阿弥陀堂。",
+"❌ この説明は「問丸」のこと。「武士」は、弓矢や馬を使った戦いを仕事とした人々。",
+"❌ この説明は「紀貫之」のこと。「紫式部」は、一条天皇のきさき・彰子（藤原道長の娘）に仕えた女性。",
+"⭕ 正しい組み合わせ。"
+],
+"exp": "「紫式部」はまちがい。その説明は「紀貫之」のこと。<br>「中尊寺金色堂」はまちがい。その説明は「延暦寺」のこと。<br>「武士」はまちがい。その説明は「問丸」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：平安時代の文学</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作品</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類・ポイント</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部（中宮彰子＝道長の娘に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">光源氏を主人公にした長編の物語</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言（中宮定子に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宮廷の生活を書いた随筆</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紀貫之ら</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令でつくった最初の和歌集</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">竹取物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">作者はわからない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かぐや姫の話。日本で最も古い物語</td></tr></table></div></div>"
+},
+{
+"q": "平安時代について、誤っているものを1つえらぼう",
+"opts": [
+"「源氏物語」は、紫式部が11世紀のはじめに書いた長い物語。",
+"「院政」は、藤原氏が、天皇がおさないときは摂政、大人になってからは関白となって、政治の実権をにぎった政治のかたち。",
+"「蝦夷」は、朝廷が、東北地方などに住み、朝廷に従わない人々をよんだ言葉。",
+"「藤原道長」は、11世紀のはじめに、藤原氏の全盛を築いた貴族。"
+],
+"ans": [
+1
+],
+"why": [
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「摂関政治」のこと。「院政」は、天皇が位をゆずって上皇となったあとも、その御所（院）で政治の実権をにぎりつづけた政治のかたち。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。"
+],
+"exp": "「院政」はまちがい。その説明は「摂関政治」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：摂関政治・院政・平氏の政治</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">摂関政治</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">院政</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平氏の政治</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中心の人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">藤原氏（道長・頼通）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">上皇（白河上皇から）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">平清盛</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">力のもと</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">娘を天皇のきさきにし、天皇の祖父として摂政・関白につく</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の父や祖父として、位をゆずったあとも実権をにぎる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">武士の力と、娘を天皇のきさきにすること</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">いつ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">11世紀前半が全盛</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1086年から</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1167年に太政大臣</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">藤原氏と血のつながりがうすい天皇が出て、おとろえる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">争いに武士を使ったため武士が力をのばし、保元・平治の乱へ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">貴族や寺社、ほかの武士の反発を受け、源平の争乱で1185年にほろびる</td></tr></table></div></div>"
+},
+{
+"q": "平安時代について、正しいものをすべてえらぼう",
+"opts": [
+"「平安京」は、元明天皇が藤原京から移した奈良の都。",
+"「奥州藤原氏」は、11世紀の終わりから約100年、3代にわたって平泉（岩手県）を拠点に東北地方を支配した一族。",
+"「藤原道長」は、11世紀のはじめに、藤原氏の全盛を築いた貴族。",
+"「平清盛」は、8世紀末から9世紀はじめに活やくした武官。"
+],
+"ans": [
+1,
+2
+],
+"why": [
+"❌ この説明は「平城京」のこと。「平安京」は、今の京都市にあった都。唐の長安にならった碁盤の目のような町割りで、明治のはじめに東京へ移るまで、1000年以上にわたり都でありつづけた。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「坂上田村麻呂」のこと。「平清盛」は、平治の乱に勝って力をのばし、武士として初めて太政大臣になった人物。"
+],
+"exp": "「平安京」はまちがい。その説明は「平城京」のこと。<br>「平清盛」はまちがい。その説明は「坂上田村麻呂」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：藤原京・平城京・平安京</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">藤原京</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平城京</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平安京</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">都になった年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">694年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">710年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">794年</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天皇</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">持統天皇</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">元明天皇</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">桓武天皇</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">場所</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良県（橿原市）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良県（奈良市）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">京都府（京都市）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ポイント</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の本格的な都</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の都・長安を手本にした</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">仏教の勢力から離れ、政治を立て直すためにうつした</td></tr></table></div></div>"
 },
 {
 "q": "平安時代について、正しいものを2つえらぼう",
 "opts": [
-"「白河上皇」は、仏教勢力の強い奈良をはなれ、長岡京をへて平安京へ都を移した人物。",
-"「大和絵」は、日本の風景や行事、人々のくらしを、やわらかな線とあざやかな色でえがいた日本風の絵。",
-"「寝殿造」は、断面が三角形の木材を井げたに組んで、かべをつくる建て方。",
-"「摂関政治」は、藤原氏が、天皇がおさないときは摂政、大人になってからは関白となって、政治の実権をにぎった政治のかたち。"
+"「延暦寺」は、最澄が比叡山に建てた天台宗の中心の寺。",
+"「源信」は、9世紀はじめに唐で密教を学び、帰国して真言宗を開いた僧。",
+"「平将門の乱」は、10世紀前半、関東の武士が国府をおそい、自ら「新皇」と名のって関東を支配しようとした反乱。",
+"「厳島神社」は、空海が和歌山県の高野山に開いた、真言宗の中心の寺。"
 ],
 "ans": [
-1,
-3
+0,
+2
 ],
-"exp": "「白河上皇」はまちがい。その説明は「桓武天皇」のこと。<br>「寝殿造」はまちがい。その説明は「校倉造」のこと。"
+"why": [
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「空海」のこと。「源信」は、10世紀の終わりに『往生要集』を書き、極楽に生まれるための念仏の教えを説いた僧。",
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「金剛峯寺」のこと。「厳島神社」は、瀬戸内海にうかぶ宮島（広島県）にある神社。"
+],
+"exp": "「厳島神社」はまちがい。その説明は「金剛峯寺」のこと。<br>「源信」はまちがい。その説明は「空海」のこと。"
 }
 ]
 },
@@ -865,47 +963,59 @@ const APP = {
 "ask": "あてはまる言葉は？",
 "qs": [
 {
+"q": "この説明にあてはまる言葉は？　漢字をもとに日本でつくられた、音をあらわす字。漢字をくずしたひらがなと、漢字の一部をとったカタカナがあり、とくにひらがなは宮廷の女性に好まれて、物語や日記の文学が花開いた。",
+"opts": [
+"かな文字",
+"木簡",
+"万葉がな",
+"戸籍"
+],
+"ans": 0,
+"exp": "かな文字（かなもじ）<br>💡漢字は1字ごとに意味があり、書くのも大変。かなは音だけをあらわすので、日本語の話し言葉どおりに気持ちを書けるようになった。正式な文書は漢字が中心で、男性の役人が使った。かなは女性が多く使い、その結果、紫式部や清少納言など女性の文学が国風文化の中心になった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：飛鳥・白鳳・天平・国風文化</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">飛鳥文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">白鳳文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国風文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀前半（聖徳太子のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀後半〜8世紀はじめ（天武・持統天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀（聖武天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10〜11世紀（藤原氏のころ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">若々しく明るい仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の影響が強い、国際的な仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">遣唐使の停止後に育った、日本風の貴族の文化</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">法隆寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高松塚古墳の壁画・薬師寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺の大仏・正倉院</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字・源氏物語・平等院鳳凰堂</td></tr></table></div></div>"
+},
+{
+"q": "この説明にあてはまる言葉は？　10世紀から11世紀ごろ、唐の文化をもとに、日本の風土や人々の感覚に合うように生まれた、はなやかで優美な貴族の文化。かなで書かれた文学がさかえた。",
+"opts": [
+"国風文化",
+"天平文化",
+"白鳳文化",
+"飛鳥文化"
+],
+"ans": 0,
+"exp": "国風文化（こくふうぶんか）<br>💡遣唐使の停止（894年）のあと、それまでに取り入れた唐の文化を、日本人の感覚に合うように作りかえた。主役は都の貴族で、特に宮廷の女性がかな文字で文学を生んだ。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化（奈良）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国風文化（平安）</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特ちょう</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の影響が強い・仏教的</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本風・はなやか</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文字・文学</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">漢字（万葉がな）・万葉集</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字・源氏物語・枕草子</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">建物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺・正倉院</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">寝殿造・平等院鳳凰堂</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：飛鳥・白鳳・天平・国風文化</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">飛鳥文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">白鳳文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国風文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀前半（聖徳太子のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀後半〜8世紀はじめ（天武・持統天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀（聖武天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10〜11世紀（藤原氏のころ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">若々しく明るい仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の影響が強い、国際的な仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">遣唐使の停止後に育った、日本風の貴族の文化</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">法隆寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高松塚古墳の壁画・薬師寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺の大仏・正倉院</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字・源氏物語・平等院鳳凰堂</td></tr></table></div></div>"
+},
+{
 "q": "この説明にあてはまる言葉は？　空海が和歌山県の高野山に開いた、真言宗の中心の寺。",
 "opts": [
 "金剛峯寺",
-"延暦寺",
 "中尊寺金色堂",
+"厳島神社",
 "平等院鳳凰堂"
 ],
 "ans": 0,
 "exp": "金剛峯寺（こんごうぶじ）<br>💡奈良の大寺院が都の中にあったのに対し、高野山・比叡山のように山の中に寺を建てたのが平安仏教の特ちょう。都の政治から離れて修行に打ちこむためだった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：最澄と空海</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">最澄</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">空海</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">宗派</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天台宗</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">真言宗</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寺</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">比叡山の延暦寺（滋賀県・京都府）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高野山の金剛峯寺（和歌山県）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">山で修行し、だれもがさとりを開けると説く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">密教。祈とうで国や人々を守る教え</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">延暦寺で学んだ僧から、鎌倉時代の新しい仏教の開祖が多く出た</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">祈とうが貴族の心をとらえ、広まった</td></tr></table></div></div>"
 },
 {
-"q": "この説明にあてはまる言葉は？　9世紀はじめに唐で密教を学び、帰国して真言宗を開いた僧。高野山（和歌山県）に金剛峯寺を建て、のちに弘法大師とよばれた。書の名人としても知られる。",
-"opts": [
-"空海",
-"空也",
-"源信",
-"最澄"
-],
-"ans": 0,
-"exp": "空海（くうかい）<br>💡同じころ唐で学んだ最澄とならべて覚えよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">最澄</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">空海</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">宗派</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天台宗</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">真言宗</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寺</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">比叡山延暦寺（滋賀県）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高野山金剛峯寺（和歌山県）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">のちのよび名</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">伝教大師</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弘法大師</td></tr></table></div>奈良の仏教が都で政治と結びついたのに対し、2人は山の中で修行する仏教を開いた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：最澄と空海</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">最澄</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">空海</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">宗派</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天台宗</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">真言宗</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寺</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">比叡山の延暦寺（滋賀県・京都府）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高野山の金剛峯寺（和歌山県）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">山で修行し、だれもがさとりを開けると説く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">密教。祈とうで国や人々を守る教え</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">延暦寺で学んだ僧から、鎌倉時代の新しい仏教の開祖が多く出た</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">祈とうが貴族の心をとらえ、広まった</td></tr></table></div></div>"
-},
-{
 "q": "この説明にあてはまる言葉は？　10世紀の終わりに『往生要集』を書き、極楽に生まれるための念仏の教えを説いた僧。",
 "opts": [
 "源信",
-"空海",
 "最澄",
-"空也"
+"空也",
+"空海"
 ],
 "ans": 0,
 "exp": "源信（げんしん）<br>💡『往生要集』では、地獄のおそろしさと極楽のすばらしさを、経典を引いてくわしく書いた。それを読んだ貴族たちは極楽へ行くことを強く願うようになり、藤原道長も臨終のとき阿弥陀仏の手と自分の手を糸で結んだと伝えられる。"
 },
 {
-"q": "この説明にあてはまる言葉は？　阿弥陀仏を信じて念仏（南無阿弥陀仏）をとなえれば、死んだあと極楽に生まれかわれるという教え。世の中の不安が高まった10世紀ごろから、貴族や民衆に広まった。",
+"q": "この説明にあてはまる言葉は？　平安時代の貴族の屋敷のつくり。主人の住む中心の建物を南向きに建て、まわりの建物を渡り廊下でつなぎ、南に池のある庭をもうけた。",
 "opts": [
-"浄土教",
-"法華信仰",
-"密教"
+"寝殿造",
+"校倉造",
+"高床倉庫",
+"竪穴住居"
 ],
 "ans": 0,
-"exp": "浄土教（じょうどきょう）<br>💡なぜ不安が高まったのか？ ①仏の教えがおとろえて世が乱れる「末法」の時代が1052年から始まると信じられた ②地方の反乱や、都での病気・火事・盗賊。この世に希望が持てないので、死んだあと極楽浄土に生まれかわることを願った。念仏をとなえるだけでよいというわかりやすさで、貴族から民衆にまで広まった。"
+"exp": "寝殿造（しんでんづくり）<br>💡中国風の建物とちがい、床は板の間、壁は少なく、すだれや屏風で部屋を仕切った。南の池は、舟あそびや行事をする場所でもあった。貴族の住まいは国風文化を、のちの書院造（室町時代）は武士の住まいを代表する。"
 },
 {
 "q": "この説明にあてはまる言葉は？　一条天皇のきさき・定子（藤原道隆の娘）に仕えた女性。随筆『枕草子』を書いた。",
@@ -919,6 +1029,17 @@ const APP = {
 "exp": "清少納言（せいしょうなごん）<br>💡定子と彰子はどちらも一条天皇のきさき。定子の父・道隆、彰子の父・道長はどちらも藤原氏で、娘のまわりに才能ある女性を集めてきそい合った。だから清少納言と紫式部という2人の文学者が同じころに生まれた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：平安時代の文学</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作品</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類・ポイント</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部（中宮彰子＝道長の娘に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">光源氏を主人公にした長編の物語</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言（中宮定子に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宮廷の生活を書いた随筆</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紀貫之ら</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令でつくった最初の和歌集</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">竹取物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">作者はわからない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かぐや姫の話。日本で最も古い物語</td></tr></table></div></div>"
 },
 {
+"q": "この説明にあてはまる言葉は？　清少納言が書いた随筆。宮廷での出来事や、四季の自然・ものごとへの感じ方を、するどい観察とさえた言葉でつづった。「春はあけぼの」で始まる。",
+"opts": [
+"枕草子",
+"源氏物語",
+"大和絵",
+"古今和歌集"
+],
+"ans": 0,
+"exp": "枕草子（まくらのそうし）<br>💡同じ時代の『源氏物語』とならべて覚えよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">随筆（思ったことを書いた文）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">物語（作り話）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">仕えたきさき</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">定子</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">彰子（藤原道長の娘）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">始まり</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">春はあけぼの</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">いづれの御時にか</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：平安時代の文学</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作品</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類・ポイント</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部（中宮彰子＝道長の娘に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">光源氏を主人公にした長編の物語</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言（中宮定子に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宮廷の生活を書いた随筆</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紀貫之ら</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令でつくった最初の和歌集</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">竹取物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">作者はわからない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かぐや姫の話。日本で最も古い物語</td></tr></table></div></div>"
+},
+{
 "q": "この説明にあてはまる言葉は？　10世紀中ごろ、都の町なかで念仏をとなえて歩き、民衆に浄土教を広めた僧。「市聖」とよばれた。世の中が不安になるなか、念仏をとなえれば救われるという教えが人々の心をとらえた。",
 "opts": [
 "空也",
@@ -930,89 +1051,55 @@ const APP = {
 "exp": "空也（くうや）<br>💡密教の祈りは貴族のものだったが、空也は町や村を歩いて、庶民にもわかる念仏を広めた。井戸をほったり道や橋をつくったりもした。口から6体の小さな仏が出ている像（六波羅蜜寺）が有名で、「南無阿弥陀仏」の6文字をあらわしている。"
 },
 {
-"q": "この説明にあてはまる言葉は？　最澄が比叡山に建てた天台宗の中心の寺。多くの僧兵をかかえて大きな力をもった。",
+"q": "この説明にあてはまる言葉は？　9世紀はじめに唐で学び、帰国して天台宗を開いた僧。比叡山（滋賀県・京都府）に延暦寺を建て、のちに伝教大師とよばれた。",
 "opts": [
-"延暦寺",
-"中尊寺金色堂",
-"平等院鳳凰堂",
-"金剛峯寺"
+"最澄",
+"空也",
+"空海",
+"源信"
 ],
 "ans": 0,
-"exp": "延暦寺（えんりゃくじ）<br>💡のちに織田信長に焼き討ちされた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：最澄と空海</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">最澄</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">空海</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">宗派</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天台宗</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">真言宗</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寺</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">比叡山の延暦寺（滋賀県・京都府）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高野山の金剛峯寺（和歌山県）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">山で修行し、だれもがさとりを開けると説く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">密教。祈とうで国や人々を守る教え</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">延暦寺で学んだ僧から、鎌倉時代の新しい仏教の開祖が多く出た</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">祈とうが貴族の心をとらえ、広まった</td></tr></table></div></div>"
-},
-{
-"q": "この説明にあてはまる言葉は？　道長の子。約50年にわたって摂政・関白をつとめ、京都の宇治に平等院鳳凰堂を建てた。",
-"opts": [
-"藤原頼通",
-"菅原道真",
-"藤原道長",
-"阿倍仲麻呂"
-],
-"ans": 0,
-"exp": "藤原頼通（ふじわらのよりみち）<br>💡父の道長とあわせて、摂関政治の全盛期をつくった。しかし頼通の娘には皇子が生まれず、天皇の祖父になれなかった。そのため藤原氏と関係のうすい後三条天皇が位につき、つづく白河上皇の院政で藤原氏の力はおとろえていく。平等院鳳凰堂は、栄華のなかでも極楽へ行くことを願った浄土教の広まりを示す。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：摂関政治・院政・平氏の政治</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">摂関政治</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">院政</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平氏の政治</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中心の人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">藤原氏（道長・頼通）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">上皇（白河上皇から）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">平清盛</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">力のもと</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">娘を天皇のきさきにし、天皇の祖父として摂政・関白につく</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の父や祖父として、位をゆずったあとも実権をにぎる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">武士の力と、娘を天皇のきさきにすること</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">いつ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">11世紀前半が全盛</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1086年から</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1167年に太政大臣</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">藤原氏と血のつながりがうすい天皇が出て、おとろえる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">争いに武士を使ったため武士が力をのばし、保元・平治の乱へ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">貴族や寺社、ほかの武士の反発を受け、源平の争乱で1185年にほろびる</td></tr></table></div></div>"
-},
-{
-"q": "この説明にあてはまる言葉は？　漢字をもとに日本でつくられた、音をあらわす字。漢字をくずしたひらがなと、漢字の一部をとったカタカナがあり、とくにひらがなは宮廷の女性に好まれて、物語や日記の文学が花開いた。",
-"opts": [
-"かな文字",
-"木簡",
-"万葉がな",
-"戸籍"
-],
-"ans": 0,
-"exp": "かな文字（かなもじ）<br>💡漢字は1字ごとに意味があり、書くのも大変。かなは音だけをあらわすので、日本語の話し言葉どおりに気持ちを書けるようになった。正式な文書は漢字が中心で、男性の役人が使った。かなは女性が多く使い、その結果、紫式部や清少納言など女性の文学が国風文化の中心になった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：飛鳥・白鳳・天平・国風文化</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">飛鳥文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">白鳳文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国風文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀前半（聖徳太子のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀後半〜8世紀はじめ（天武・持統天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀（聖武天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10〜11世紀（藤原氏のころ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">若々しく明るい仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の影響が強い、国際的な仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">遣唐使の停止後に育った、日本風の貴族の文化</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">法隆寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高松塚古墳の壁画・薬師寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺の大仏・正倉院</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字・源氏物語・平等院鳳凰堂</td></tr></table></div></div>"
-},
-{
-"q": "この説明にあてはまる言葉は？　一条天皇のきさき・彰子（藤原道長の娘）に仕えた女性。長編の物語『源氏物語』を書いた。",
-"opts": [
-"紫式部",
-"紀貫之",
-"清少納言",
-"山上憶良"
-],
-"ans": 0,
-"exp": "紫式部（むらさきしきぶ）<br>💡今の2000円札のうらには、『源氏物語絵巻』の一場面と紫式部がえがかれている。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：平安時代の文学</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作品</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類・ポイント</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部（中宮彰子＝道長の娘に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">光源氏を主人公にした長編の物語</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言（中宮定子に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宮廷の生活を書いた随筆</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紀貫之ら</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令でつくった最初の和歌集</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">竹取物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">作者はわからない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かぐや姫の話。日本で最も古い物語</td></tr></table></div></div>"
-},
-{
-"q": "この説明にあてはまる言葉は？　平安時代の貴族の屋敷のつくり。主人の住む中心の建物を南向きに建て、まわりの建物を渡り廊下でつなぎ、南に池のある庭をもうけた。",
-"opts": [
-"寝殿造",
-"校倉造",
-"竪穴住居",
-"高床倉庫"
-],
-"ans": 0,
-"exp": "寝殿造（しんでんづくり）<br>💡中国風の建物とちがい、床は板の間、壁は少なく、すだれや屏風で部屋を仕切った。南の池は、舟あそびや行事をする場所でもあった。貴族の住まいは国風文化を、のちの書院造（室町時代）は武士の住まいを代表する。"
+"exp": "最澄（さいちょう）<br>💡延暦寺はのちに多くの僧が学ぶ場となり、鎌倉時代に新しい仏教を開いた法然・親鸞・道元・日蓮らも延暦寺で学んだ。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：最澄と空海</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">最澄</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">空海</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">宗派</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天台宗</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">真言宗</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寺</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">比叡山の延暦寺（滋賀県・京都府）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高野山の金剛峯寺（和歌山県）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">山で修行し、だれもがさとりを開けると説く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">密教。祈とうで国や人々を守る教え</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">延暦寺で学んだ僧から、鎌倉時代の新しい仏教の開祖が多く出た</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">祈とうが貴族の心をとらえ、広まった</td></tr></table></div></div>"
 },
 {
 "q": "この説明にあてはまる言葉は？　奥州藤原氏が岩手県の平泉に建てた阿弥陀堂。内も外も金ぱくでおおわれ、浄土教が地方にまで広がったことを示している。",
 "opts": [
 "中尊寺金色堂",
-"平等院鳳凰堂",
-"延暦寺",
-"金剛峯寺"
+"厳島神社",
+"金剛峯寺",
+"延暦寺"
 ],
 "ans": 0,
 "exp": "中尊寺金色堂（ちゅうそんじこんじきどう）<br>💡平泉は金がとれたので、堂全体を金ぱくでおおうことができた。都の浄土教が東北にまで広まったことを示す。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平等院鳳凰堂</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中尊寺金色堂</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">場所</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">京都府宇治市</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩手県平泉町</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">建てた人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">藤原頼通</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奥州藤原氏（藤原清衡）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">共通点</th><td colspan=\"2\">阿弥陀仏をまつる阿弥陀堂（浄土教）</td></tr></table></div>"
 },
 {
-"q": "この説明にあてはまる言葉は？　瀬戸内海にうかぶ宮島（広島県）にある社。平清盛が一族の守り神としてあつくうやまい、社殿を整えた。海の上に建つような社殿で知られる。",
+"q": "この説明にあてはまる言葉は？　阿弥陀仏を信じて念仏（南無阿弥陀仏）をとなえれば、死んだあと極楽に生まれかわれるという教え。世の中の不安が高まった10世紀ごろから、貴族や民衆に広まった。",
 "opts": [
-"厳島神社",
-"中尊寺金色堂",
-"金剛峯寺",
-"延暦寺"
+"浄土教",
+"密教",
+"法華信仰"
 ],
 "ans": 0,
-"exp": "厳島神社（いつくしまじんじゃ）：瀬戸内海にうかぶ宮島（広島県）にある神社。平清盛が一族の守り神としてあつくうやまい、社殿を整えた。海の上に建つような社殿で知られ、世界遺産に登録されている。<br>💡平氏が瀬戸内海の海の道を大事にしていたことの表れ。清盛は一族で『平家納経』というはなやかな経典を納めた。海の中に立つ大鳥居が有名で、潮が満ちると社殿が海にうかんで見える。"
+"exp": "浄土教（じょうどきょう）<br>💡なぜ不安が高まったのか？ ①仏の教えがおとろえて世が乱れる「末法」の時代が1052年から始まると信じられた ②地方の反乱や、都での病気・火事・盗賊。この世に希望が持てないので、死んだあと極楽浄土に生まれかわることを願った。念仏をとなえるだけでよいというわかりやすさで、貴族から民衆にまで広まった。"
+},
+{
+"q": "この説明にあてはまる言葉は？　9世紀はじめに唐で密教を学び、帰国して真言宗を開いた僧。高野山（和歌山県）に金剛峯寺を建て、のちに弘法大師とよばれた。書の名人としても知られる。",
+"opts": [
+"空海",
+"源信",
+"最澄",
+"空也"
+],
+"ans": 0,
+"exp": "空海（くうかい）<br>💡同じころ唐で学んだ最澄とならべて覚えよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">最澄</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">空海</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">宗派</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天台宗</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">真言宗</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寺</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">比叡山延暦寺（滋賀県）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高野山金剛峯寺（和歌山県）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">のちのよび名</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">伝教大師</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弘法大師</td></tr></table></div>奈良の仏教が都で政治と結びついたのに対し、2人は山の中で修行する仏教を開いた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：最澄と空海</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">最澄</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">空海</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">宗派</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天台宗</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">真言宗</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寺</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">比叡山の延暦寺（滋賀県・京都府）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高野山の金剛峯寺（和歌山県）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">山で修行し、だれもがさとりを開けると説く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">密教。祈とうで国や人々を守る教え</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">延暦寺で学んだ僧から、鎌倉時代の新しい仏教の開祖が多く出た</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">祈とうが貴族の心をとらえ、広まった</td></tr></table></div></div>"
 },
 {
 "q": "この説明にあてはまる言葉は？　紀貫之らが天皇の命令でえらんだ、平安時代はじめの歌の本。天皇の命令でつくられた最初のものとして知られる。",
 "opts": [
 "古今和歌集",
-"竹取物語",
-"枕草子",
-"大和絵"
+"大和絵",
+"源氏物語",
+"枕草子"
 ],
 "ans": 0,
 "exp": "古今和歌集（こきんわかしゅう）：10世紀はじめ、醍醐天皇の命令で紀貫之らがえらんだ歌の本。天皇の命令でつくられた最初の歌集で、約1100首をおさめる。かな文字で書かれた序文もあり、国風文化を代表する作品の一つ。<br>💡奈良時代の『万葉集』とくらべて覚えよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">万葉集</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">平安（10世紀はじめ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どうやってつくられた</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大伴家持らがまとめた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令（最初の勅撰和歌集）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文字</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">漢字で書く（万葉がな）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">よんだ人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇から農民・防人まで</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">主に貴族</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：平安時代の文学</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作品</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類・ポイント</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部（中宮彰子＝道長の娘に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">光源氏を主人公にした長編の物語</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言（中宮定子に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宮廷の生活を書いた随筆</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紀貫之ら</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令でつくった最初の和歌集</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">竹取物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">作者はわからない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かぐや姫の話。日本で最も古い物語</td></tr></table></div></div>"
@@ -1021,12 +1108,23 @@ const APP = {
 "q": "この説明にあてはまる言葉は？　かぐや姫が竹の中から見つかり、やがて月に帰っていく話をえがいた作品。かなで書かれた作品としては最も古いものの一つ。",
 "opts": [
 "竹取物語",
-"古今和歌集",
 "源氏物語",
-"枕草子"
+"古今和歌集",
+"大和絵"
 ],
 "ans": 0,
 "exp": "竹取物語（たけとりものがたり）<br>💡作者はわかっていない。『源氏物語』の中で「物語の出で来はじめの祖（物語の元祖）」とよばれている。かな文字が広まって、こうした物語を日本語で書けるようになった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：平安時代の文学</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作品</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類・ポイント</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部（中宮彰子＝道長の娘に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">光源氏を主人公にした長編の物語</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言（中宮定子に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宮廷の生活を書いた随筆</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紀貫之ら</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令でつくった最初の和歌集</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">竹取物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">作者はわからない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かぐや姫の話。日本で最も古い物語</td></tr></table></div></div>"
+},
+{
+"q": "この説明にあてはまる言葉は？　紫式部が11世紀のはじめに書いた長い物語。光り輝くような皇子を主人公に、宮廷の貴族たちの恋や悩みをこまやかにえがいた。かな文字を使った女性たちの文学が花開いた、国風文化を代表する作品。",
+"opts": [
+"源氏物語",
+"枕草子",
+"古今和歌集",
+"竹取物語"
+],
+"ans": 0,
+"exp": "源氏物語（げんじものがたり）<br>💡今の2000円札のうらには、『源氏物語絵巻』の一場面と紫式部がえがかれている。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：平安時代の文学</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作品</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類・ポイント</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部（中宮彰子＝道長の娘に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">光源氏を主人公にした長編の物語</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言（中宮定子に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宮廷の生活を書いた随筆</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紀貫之ら</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令でつくった最初の和歌集</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">竹取物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">作者はわからない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かぐや姫の話。日本で最も古い物語</td></tr></table></div></div>"
 }
 ]
 },
@@ -1037,6 +1135,102 @@ const APP = {
 "q": "説明を読んで、＿＿に入る言葉を書こう",
 "qs": [
 {
+"cloze": "10世紀の終わりに『往生要集』を書き、極楽に生まれるための念仏の教えを説いた僧。<br>👉 答え：＿＿",
+"ans": [
+"源信"
+],
+"kana": [
+"げんしん"
+],
+"choices": [
+"源信",
+"最澄",
+"空也",
+"空海"
+],
+"exp": "源信（げんしん）<br>💡『往生要集』では、地獄のおそろしさと極楽のすばらしさを、経典を引いてくわしく書いた。それを読んだ貴族たちは極楽へ行くことを強く願うようになり、藤原道長も臨終のとき阿弥陀仏の手と自分の手を糸で結んだと伝えられる。"
+},
+{
+"cloze": "藤原頼通が京都府宇治市の別荘を寺に改め、建てた阿弥陀堂。極楽のようすをこの世にあらわそうとした建物で、10円硬貨のもようにもなっている。世の中の不安から、死後に極楽浄土へ生まれかわることを願う浄土教が、貴族にも広まったことを示している。<br>👉 答え：＿＿",
+"ans": [
+"平等院鳳凰堂"
+],
+"kana": [
+"びょうどういんほうおうどう"
+],
+"choices": [
+"平等院鳳凰堂",
+"中尊寺金色堂",
+"金剛峯寺",
+"厳島神社"
+],
+"exp": "平等院鳳凰堂（びょうどういんほうおうどう）<br>💡末法の始まりとされた1052年の翌年に建てられた。極楽にある宮殿をこの世にあらわそうとし、池の向こう岸から阿弥陀仏をおがむつくりになっている。中には定朝がつくった阿弥陀如来像がある。都の平等院と、東北の中尊寺金色堂はセットで覚えよう。"
+},
+{
+"cloze": "一条天皇のきさき・彰子（藤原道長の娘）に仕えた女性。長編の物語『源氏物語』を書いた。<br>👉 答え：＿＿",
+"ans": [
+"紫式部"
+],
+"kana": [
+"むらさきしきぶ"
+],
+"choices": [
+"紫式部",
+"清少納言",
+"紀貫之",
+"山上憶良"
+],
+"exp": "紫式部（むらさきしきぶ）<br>💡今の2000円札のうらには、『源氏物語絵巻』の一場面と紫式部がえがかれている。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：平安時代の文学</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作品</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類・ポイント</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部（中宮彰子＝道長の娘に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">光源氏を主人公にした長編の物語</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言（中宮定子に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宮廷の生活を書いた随筆</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紀貫之ら</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令でつくった最初の和歌集</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">竹取物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">作者はわからない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かぐや姫の話。日本で最も古い物語</td></tr></table></div></div>"
+},
+{
+"cloze": "日本の風景や行事、人々のくらしを、やわらかな線とあざやかな色でえがいた日本風の絵。屏風やふすまにえがかれ、物語を絵にした絵巻物も生まれた（『源氏物語絵巻』など）。<br>👉 答え：＿＿",
+"ans": [
+"大和絵"
+],
+"kana": [
+"やまとえ"
+],
+"choices": [
+"大和絵",
+"古今和歌集",
+"枕草子",
+"竹取物語"
+],
+"exp": "大和絵（やまとえ）<br>💡唐の絵（唐絵）に対して、日本の風景や人をえがいたので「大和絵」という。絵巻物は、絵と文を交互にならべて物語を見せるもの。顔は「引目かぎ鼻」という細い目・小さな鼻でえがくのが特ちょうで、見る人が自分で表情を想像できるようにした。"
+},
+{
+"cloze": "奥州藤原氏が岩手県の平泉に建てた阿弥陀堂。内も外も金ぱくでおおわれ、浄土教が地方にまで広がったことを示している。<br>👉 答え：＿＿",
+"ans": [
+"中尊寺金色堂"
+],
+"kana": [
+"ちゅうそんじこんじきどう"
+],
+"choices": [
+"中尊寺金色堂",
+"厳島神社",
+"金剛峯寺",
+"延暦寺"
+],
+"exp": "中尊寺金色堂（ちゅうそんじこんじきどう）<br>💡平泉は金がとれたので、堂全体を金ぱくでおおうことができた。都の浄土教が東北にまで広まったことを示す。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平等院鳳凰堂</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中尊寺金色堂</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">場所</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">京都府宇治市</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩手県平泉町</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">建てた人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">藤原頼通</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奥州藤原氏（藤原清衡）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">共通点</th><td colspan=\"2\">阿弥陀仏をまつる阿弥陀堂（浄土教）</td></tr></table></div>"
+},
+{
+"cloze": "瀬戸内海にうかぶ宮島（広島県）にある社。平清盛が一族の守り神としてあつくうやまい、社殿を整えた。海の上に建つような社殿で知られる。<br>👉 答え：＿＿",
+"ans": [
+"厳島神社"
+],
+"kana": [
+"いつくしまじんじゃ"
+],
+"choices": [
+"厳島神社",
+"延暦寺",
+"中尊寺金色堂",
+"金剛峯寺"
+],
+"exp": "厳島神社（いつくしまじんじゃ）<br>💡平氏が瀬戸内海の海の道を大事にしていたことの表れ。清盛は一族で『平家納経』というはなやかな経典を納めた。海の中に立つ大鳥居が有名で、潮が満ちると社殿が海にうかんで見える。"
+},
+{
 "cloze": "『古今和歌集』の中心となって歌をえらんだ歌人。女性のふりをして、かなで『土佐日記』を書いた。<br>👉 答え：＿＿",
 "ans": [
 "紀貫之"
@@ -1046,27 +1240,11 @@ const APP = {
 ],
 "choices": [
 "紀貫之",
-"清少納言",
 "紫式部",
+"清少納言",
 "山上憶良"
 ],
 "exp": "紀貫之（きのつらゆき）<br>💡当時、日記は男性が漢字で書くものだった。貫之は「男もすなる日記といふものを、女もしてみむとてするなり」（男が書く日記を女の私も書いてみよう）と女性のふりをして、土佐（高知県）から都に帰る旅をかなで書いた。かなで気持ちを自由に書く文学の先がけになった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：平安時代の文学</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作品</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類・ポイント</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部（中宮彰子＝道長の娘に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">光源氏を主人公にした長編の物語</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言（中宮定子に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宮廷の生活を書いた随筆</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紀貫之ら</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令でつくった最初の和歌集</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">竹取物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">作者はわからない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かぐや姫の話。日本で最も古い物語</td></tr></table></div></div>"
-},
-{
-"cloze": "紀貫之らが天皇の命令でえらんだ、平安時代はじめの歌の本。天皇の命令でつくられた最初のものとして知られる。<br>👉 答え：＿＿",
-"ans": [
-"古今和歌集"
-],
-"kana": [
-"こきんわかしゅう"
-],
-"choices": [
-"古今和歌集",
-"竹取物語",
-"枕草子",
-"大和絵"
-],
-"exp": "古今和歌集（こきんわかしゅう）<br>💡奈良時代の『万葉集』とくらべて覚えよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">万葉集</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">平安（10世紀はじめ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どうやってつくられた</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大伴家持らがまとめた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令（最初の勅撰和歌集）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文字</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">漢字で書く（万葉がな）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">よんだ人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇から農民・防人まで</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">主に貴族</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：平安時代の文学</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作品</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類・ポイント</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部（中宮彰子＝道長の娘に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">光源氏を主人公にした長編の物語</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言（中宮定子に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宮廷の生活を書いた随筆</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紀貫之ら</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令でつくった最初の和歌集</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">竹取物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">作者はわからない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かぐや姫の話。日本で最も古い物語</td></tr></table></div></div>"
 },
 {
 "cloze": "9世紀はじめに唐で学び、帰国して天台宗を開いた僧。比叡山（滋賀県・京都府）に延暦寺を建て、のちに伝教大師とよばれた。<br>👉 答え：＿＿",
@@ -1079,122 +1257,42 @@ const APP = {
 "choices": [
 "最澄",
 "空也",
-"源信",
-"空海"
+"空海",
+"源信"
 ],
 "exp": "最澄（さいちょう）<br>💡延暦寺はのちに多くの僧が学ぶ場となり、鎌倉時代に新しい仏教を開いた法然・親鸞・道元・日蓮らも延暦寺で学んだ。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：最澄と空海</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">最澄</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">空海</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">宗派</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天台宗</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">真言宗</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寺</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">比叡山の延暦寺（滋賀県・京都府）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高野山の金剛峯寺（和歌山県）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">山で修行し、だれもがさとりを開けると説く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">密教。祈とうで国や人々を守る教え</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">延暦寺で学んだ僧から、鎌倉時代の新しい仏教の開祖が多く出た</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">祈とうが貴族の心をとらえ、広まった</td></tr></table></div></div>"
 },
 {
-"cloze": "空海が和歌山県の高野山に開いた、真言宗の中心の寺。<br>👉 答え：＿＿",
+"cloze": "一条天皇のきさき・定子（藤原道隆の娘）に仕えた女性。随筆『枕草子』を書いた。<br>👉 答え：＿＿",
 "ans": [
-"金剛峯寺"
+"清少納言"
 ],
 "kana": [
-"こんごうぶじ"
+"せいしょうなごん"
 ],
 "choices": [
-"金剛峯寺",
-"延暦寺",
-"中尊寺金色堂",
-"平等院鳳凰堂"
+"清少納言",
+"紫式部",
+"紀貫之",
+"山上憶良"
 ],
-"exp": "金剛峯寺（こんごうぶじ）<br>💡奈良の大寺院が都の中にあったのに対し、高野山・比叡山のように山の中に寺を建てたのが平安仏教の特ちょう。都の政治から離れて修行に打ちこむためだった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：最澄と空海</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">最澄</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">空海</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">宗派</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天台宗</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">真言宗</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寺</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">比叡山の延暦寺（滋賀県・京都府）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高野山の金剛峯寺（和歌山県）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">山で修行し、だれもがさとりを開けると説く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">密教。祈とうで国や人々を守る教え</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">延暦寺で学んだ僧から、鎌倉時代の新しい仏教の開祖が多く出た</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">祈とうが貴族の心をとらえ、広まった</td></tr></table></div></div>"
+"exp": "清少納言（せいしょうなごん）<br>💡定子と彰子はどちらも一条天皇のきさき。定子の父・道隆、彰子の父・道長はどちらも藤原氏で、娘のまわりに才能ある女性を集めてきそい合った。だから清少納言と紫式部という2人の文学者が同じころに生まれた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：平安時代の文学</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作品</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類・ポイント</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部（中宮彰子＝道長の娘に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">光源氏を主人公にした長編の物語</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言（中宮定子に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宮廷の生活を書いた随筆</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紀貫之ら</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令でつくった最初の和歌集</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">竹取物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">作者はわからない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かぐや姫の話。日本で最も古い物語</td></tr></table></div></div>"
 },
 {
-"cloze": "10世紀の終わりに『往生要集』を書き、極楽に生まれるための念仏の教えを説いた僧。<br>👉 答え：＿＿",
+"cloze": "10世紀から11世紀ごろ、唐の文化をもとに、日本の風土や人々の感覚に合うように生まれた、はなやかで優美な貴族の文化。かなで書かれた文学がさかえた。<br>👉 答え：＿＿",
 "ans": [
-"源信"
+"国風文化"
 ],
 "kana": [
-"げんしん"
+"こくふうぶんか"
 ],
 "choices": [
-"源信",
-"空海",
-"最澄",
-"空也"
+"国風文化",
+"天平文化",
+"白鳳文化",
+"飛鳥文化"
 ],
-"exp": "源信（げんしん）<br>💡『往生要集』では、地獄のおそろしさと極楽のすばらしさを、経典を引いてくわしく書いた。それを読んだ貴族たちは極楽へ行くことを強く願うようになり、藤原道長も臨終のとき阿弥陀仏の手と自分の手を糸で結んだと伝えられる。"
-},
-{
-"cloze": "瀬戸内海にうかぶ宮島（広島県）にある社。平清盛が一族の守り神としてあつくうやまい、社殿を整えた。海の上に建つような社殿で知られる。<br>👉 答え：＿＿",
-"ans": [
-"厳島神社"
-],
-"kana": [
-"いつくしまじんじゃ"
-],
-"choices": [
-"厳島神社",
-"中尊寺金色堂",
-"金剛峯寺",
-"延暦寺"
-],
-"exp": "厳島神社（いつくしまじんじゃ）<br>💡平氏が瀬戸内海の海の道を大事にしていたことの表れ。清盛は一族で『平家納経』というはなやかな経典を納めた。海の中に立つ大鳥居が有名で、潮が満ちると社殿が海にうかんで見える。"
-},
-{
-"cloze": "9世紀はじめに唐で密教を学び、帰国して真言宗を開いた僧。高野山（和歌山県）に金剛峯寺を建て、のちに弘法大師とよばれた。書の名人としても知られる。<br>👉 答え：＿＿",
-"ans": [
-"空海"
-],
-"kana": [
-"くうかい"
-],
-"choices": [
-"空海",
-"空也",
-"源信",
-"最澄"
-],
-"exp": "空海（くうかい）<br>💡同じころ唐で学んだ最澄とならべて覚えよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">最澄</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">空海</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">宗派</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天台宗</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">真言宗</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寺</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">比叡山延暦寺（滋賀県）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高野山金剛峯寺（和歌山県）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">のちのよび名</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">伝教大師</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弘法大師</td></tr></table></div>奈良の仏教が都で政治と結びついたのに対し、2人は山の中で修行する仏教を開いた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：最澄と空海</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">最澄</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">空海</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">宗派</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天台宗</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">真言宗</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寺</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">比叡山の延暦寺（滋賀県・京都府）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高野山の金剛峯寺（和歌山県）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">山で修行し、だれもがさとりを開けると説く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">密教。祈とうで国や人々を守る教え</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">延暦寺で学んだ僧から、鎌倉時代の新しい仏教の開祖が多く出た</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">祈とうが貴族の心をとらえ、広まった</td></tr></table></div></div>"
-},
-{
-"cloze": "藤原頼通が京都府宇治市の別荘を寺に改め、建てた阿弥陀堂。極楽のようすをこの世にあらわそうとした建物で、10円硬貨のもようにもなっている。世の中の不安から、死後に極楽浄土へ生まれかわることを願う浄土教が、貴族にも広まったことを示している。<br>👉 答え：＿＿",
-"ans": [
-"平等院鳳凰堂"
-],
-"kana": [
-"びょうどういんほうおうどう"
-],
-"choices": [
-"平等院鳳凰堂",
-"延暦寺",
-"金剛峯寺",
-"中尊寺金色堂"
-],
-"exp": "平等院鳳凰堂（びょうどういんほうおうどう）<br>💡末法の始まりとされた1052年の翌年に建てられた。極楽にある宮殿をこの世にあらわそうとし、池の向こう岸から阿弥陀仏をおがむつくりになっている。中には定朝がつくった阿弥陀如来像がある。都の平等院と、東北の中尊寺金色堂はセットで覚えよう。"
-},
-{
-"cloze": "かぐや姫が竹の中から見つかり、やがて月に帰っていく話をえがいた作品。かなで書かれた作品としては最も古いものの一つ。<br>👉 答え：＿＿",
-"ans": [
-"竹取物語"
-],
-"kana": [
-"たけとりものがたり"
-],
-"choices": [
-"竹取物語",
-"古今和歌集",
-"源氏物語",
-"枕草子"
-],
-"exp": "竹取物語（たけとりものがたり）<br>💡作者はわかっていない。『源氏物語』の中で「物語の出で来はじめの祖（物語の元祖）」とよばれている。かな文字が広まって、こうした物語を日本語で書けるようになった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：平安時代の文学</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作品</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類・ポイント</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部（中宮彰子＝道長の娘に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">光源氏を主人公にした長編の物語</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言（中宮定子に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宮廷の生活を書いた随筆</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紀貫之ら</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令でつくった最初の和歌集</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">竹取物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">作者はわからない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かぐや姫の話。日本で最も古い物語</td></tr></table></div></div>"
-},
-{
-"cloze": "日本の風景や行事、人々のくらしを、やわらかな線とあざやかな色でえがいた日本風の絵。屏風やふすまにえがかれ、物語を絵にした絵巻物も生まれた（『源氏物語絵巻』など）。<br>👉 答え：＿＿",
-"ans": [
-"大和絵"
-],
-"kana": [
-"やまとえ"
-],
-"choices": [
-"大和絵",
-"枕草子",
-"竹取物語",
-"古今和歌集"
-],
-"exp": "大和絵（やまとえ）<br>💡唐の絵（唐絵）に対して、日本の風景や人をえがいたので「大和絵」という。絵巻物は、絵と文を交互にならべて物語を見せるもの。顔は「引目かぎ鼻」という細い目・小さな鼻でえがくのが特ちょうで、見る人が自分で表情を想像できるようにした。"
+"exp": "国風文化（こくふうぶんか）<br>💡遣唐使の停止（894年）のあと、それまでに取り入れた唐の文化を、日本人の感覚に合うように作りかえた。主役は都の貴族で、特に宮廷の女性がかな文字で文学を生んだ。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化（奈良）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国風文化（平安）</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特ちょう</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の影響が強い・仏教的</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本風・はなやか</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文字・文学</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">漢字（万葉がな）・万葉集</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字・源氏物語・枕草子</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">建物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺・正倉院</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">寝殿造・平等院鳳凰堂</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：飛鳥・白鳳・天平・国風文化</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">飛鳥文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">白鳳文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国風文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀前半（聖徳太子のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀後半〜8世紀はじめ（天武・持統天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀（聖武天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10〜11世紀（藤原氏のころ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">若々しく明るい仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の影響が強い、国際的な仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">遣唐使の停止後に育った、日本風の貴族の文化</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">法隆寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高松塚古墳の壁画・薬師寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺の大仏・正倉院</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字・源氏物語・平等院鳳凰堂</td></tr></table></div></div>"
 }
 ]
 },
@@ -1206,114 +1304,161 @@ const APP = {
 {
 "q": "平安時代の文化について、正しいものを1つえらぼう",
 "opts": [
-"「厳島神社」は、藤原頼通が京都府宇治市の別荘を寺に改め、建てた阿弥陀堂。",
-"「空也」は、10世紀中ごろ、都の町なかで念仏をとなえて歩き、民衆に浄土教を広めた僧。",
-"「真言宗」は、最澄が唐から伝えた仏教の宗派。",
-"「竹取物語」は、紫式部が11世紀のはじめに書いた長い物語。"
+"「源氏物語」は、紀貫之らが天皇の命令でえらんだ、平安時代はじめの歌の本。",
+"「大和絵」は、日本の風景や行事、人々のくらしを、やわらかな線とあざやかな色でえがいた日本風の絵。",
+"「平等院鳳凰堂」は、奥州藤原氏が岩手県の平泉に建てた阿弥陀堂。",
+"「空海」は、10世紀の終わりに『往生要集』を書き、極楽に生まれるための念仏の教えを説いた僧。"
 ],
 "ans": [
 1
 ],
-"exp": "「真言宗」はまちがい。その説明は「天台宗」のこと。<br>「厳島神社」はまちがい。その説明は「平等院鳳凰堂」のこと。<br>「竹取物語」はまちがい。その説明は「源氏物語」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：最澄と空海</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">最澄</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">空海</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">宗派</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天台宗</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">真言宗</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寺</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">比叡山の延暦寺（滋賀県・京都府）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高野山の金剛峯寺（和歌山県）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">山で修行し、だれもがさとりを開けると説く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">密教。祈とうで国や人々を守る教え</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">延暦寺で学んだ僧から、鎌倉時代の新しい仏教の開祖が多く出た</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">祈とうが貴族の心をとらえ、広まった</td></tr></table></div></div>"
+"why": [
+"❌ この説明は「古今和歌集」のこと。「源氏物語」は、紫式部が11世紀のはじめに書いた長い物語。",
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「中尊寺金色堂」のこと。「平等院鳳凰堂」は、藤原頼通が京都府宇治市の別荘を寺に改め、建てた阿弥陀堂。",
+"❌ この説明は「源信」のこと。「空海」は、9世紀はじめに唐で密教を学び、帰国して真言宗を開いた僧。"
+],
+"exp": "「平等院鳳凰堂」はまちがい。その説明は「中尊寺金色堂」のこと。<br>「源氏物語」はまちがい。その説明は「古今和歌集」のこと。<br>「空海」はまちがい。その説明は「源信」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：平安時代の文学</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作品</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類・ポイント</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部（中宮彰子＝道長の娘に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">光源氏を主人公にした長編の物語</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言（中宮定子に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宮廷の生活を書いた随筆</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紀貫之ら</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令でつくった最初の和歌集</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">竹取物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">作者はわからない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かぐや姫の話。日本で最も古い物語</td></tr></table></div></div>"
 },
 {
 "q": "平安時代の文化について、誤っているものを1つえらぼう",
 "opts": [
-"「中尊寺金色堂」は、奥州藤原氏が岩手県の平泉に建てた阿弥陀堂。",
-"「国風文化」は、聖武天皇のころを中心とする奈良時代の文化。",
-"「大和絵」は、日本の風景や行事、人々のくらしを、やわらかな線とあざやかな色でえがいた日本風の絵。",
-"「寝殿造」は、平安時代の貴族の屋敷のつくり。"
+"「平等院鳳凰堂」は、藤原頼通が京都府宇治市の別荘を寺に改め、建てた阿弥陀堂。",
+"「枕草子」は、日本の風景や行事、人々のくらしを、やわらかな線とあざやかな色でえがいた日本風の絵。",
+"「真言宗」は、空海が開いた仏教の宗派。",
+"「天台宗」は、最澄が唐から伝えた仏教の宗派。"
 ],
 "ans": [
 1
 ],
-"exp": "「国風文化」はまちがい。その説明は「天平文化」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：飛鳥・白鳳・天平・国風文化</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">飛鳥文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">白鳳文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国風文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀前半（聖徳太子のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀後半〜8世紀はじめ（天武・持統天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀（聖武天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10〜11世紀（藤原氏のころ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">若々しく明るい仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の影響が強い、国際的な仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">遣唐使の停止後に育った、日本風の貴族の文化</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">法隆寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高松塚古墳の壁画・薬師寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺の大仏・正倉院</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字・源氏物語・平等院鳳凰堂</td></tr></table></div></div>"
+"why": [
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「大和絵」のこと。「枕草子」は、清少納言が書いた随筆。宮廷での出来事や、四季の自然・ものごとへの感じ方を、するどい観察とさえた言葉でつづった。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。"
+],
+"exp": "「枕草子」はまちがい。その説明は「大和絵」のこと。"
 },
 {
 "q": "平安時代の文化について、正しいものを2つえらぼう",
 "opts": [
+"「浄土教」は、座禅によって自分の力で悟りを開こうとする仏教。",
 "「源氏物語」は、紫式部が11世紀のはじめに書いた長い物語。",
-"「中尊寺金色堂」は、瀬戸内海にうかぶ宮島（広島県）にある社。",
-"「空也」は、10世紀中ごろ、都の町なかで念仏をとなえて歩き、民衆に浄土教を広めた僧。",
-"「藤原頼通」は、4人の娘を天皇のきさきにし、娘が3人目のきさきとなったときに「この世をば わが世とぞ思ふ…」の歌をよんだとされる。"
+"「枕草子」は、清少納言が書いた随筆。宮廷での出来事や、四季の自然・ものごとへの感じ方を、するどい観察とさえた言葉でつづった。",
+"「最澄」は、9世紀はじめに唐で密教を学び、帰国して真言宗を開いた僧。"
 ],
 "ans": [
-0,
+1,
 2
 ],
-"exp": "「藤原頼通」はまちがい。その説明は「藤原道長」のこと。<br>「中尊寺金色堂」はまちがい。その説明は「厳島神社」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：摂関政治・院政・平氏の政治</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">摂関政治</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">院政</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平氏の政治</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中心の人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">藤原氏（道長・頼通）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">上皇（白河上皇から）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">平清盛</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">力のもと</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">娘を天皇のきさきにし、天皇の祖父として摂政・関白につく</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の父や祖父として、位をゆずったあとも実権をにぎる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">武士の力と、娘を天皇のきさきにすること</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">いつ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">11世紀前半が全盛</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1086年から</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1167年に太政大臣</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">藤原氏と血のつながりがうすい天皇が出て、おとろえる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">争いに武士を使ったため武士が力をのばし、保元・平治の乱へ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">貴族や寺社、ほかの武士の反発を受け、源平の争乱で1185年にほろびる</td></tr></table></div></div>"
+"why": [
+"❌ この説明は「禅宗」のこと。「浄土教」は、阿弥陀仏を信じて念仏（南無阿弥陀仏）をとなえれば、死んだあと極楽に生まれかわれるという教え。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「空海」のこと。「最澄」は、9世紀はじめに唐で学び、帰国して天台宗を開いた僧。"
+],
+"exp": "「浄土教」はまちがい。その説明は「禅宗」のこと。<br>「最澄」はまちがい。その説明は「空海」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：最澄と空海</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">最澄</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">空海</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">宗派</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天台宗</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">真言宗</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寺</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">比叡山の延暦寺（滋賀県・京都府）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高野山の金剛峯寺（和歌山県）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">山で修行し、だれもがさとりを開けると説く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">密教。祈とうで国や人々を守る教え</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">延暦寺で学んだ僧から、鎌倉時代の新しい仏教の開祖が多く出た</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">祈とうが貴族の心をとらえ、広まった</td></tr></table></div></div>"
 },
 {
 "q": "平安時代の文化について、正しいものをすべてえらぼう",
 "opts": [
 "「浄土教」は、阿弥陀仏を信じて念仏（南無阿弥陀仏）をとなえれば、死んだあと極楽に生まれかわれるという教え。",
-"「藤原頼通」は、道長の子。約50年にわたって摂政・関白をつとめ、京都の宇治に平等院鳳凰堂を建てた。",
-"「国風文化」は、10世紀から11世紀ごろ、唐の文化をもとに、日本の風土や人々の感覚に合うように生まれた、はなやかで優美な貴族の文化。",
-"「厳島神社」は、瀬戸内海にうかぶ宮島（広島県）にある神社。"
+"「中尊寺金色堂」は、奥州藤原氏が岩手県の平泉に建てた阿弥陀堂。",
+"「大和絵」は、日本の風景や行事、人々のくらしを、やわらかな線とあざやかな色でえがいた日本風の絵。",
+"「古今和歌集」は、清少納言が書いた随筆。宮廷での出来事や、四季の自然・ものごとへの感じ方を、するどい観察とさえた言葉でつづった。"
 ],
 "ans": [
 0,
 1,
-2,
-3
+2
 ],
-"exp": "4つとも正しい組み合わせ。"
+"why": [
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「枕草子」のこと。「古今和歌集」は、10世紀はじめ、醍醐天皇の命令で紀貫之らがえらんだ歌の本。"
+],
+"exp": "「古今和歌集」はまちがい。その説明は「枕草子」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：平安時代の文学</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作品</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類・ポイント</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部（中宮彰子＝道長の娘に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">光源氏を主人公にした長編の物語</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言（中宮定子に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宮廷の生活を書いた随筆</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紀貫之ら</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令でつくった最初の和歌集</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">竹取物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">作者はわからない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かぐや姫の話。日本で最も古い物語</td></tr></table></div></div>"
 },
 {
 "q": "平安時代の文化について、正しいものを1つえらぼう",
 "opts": [
-"「紀貫之」は、『古今和歌集』の中心となって歌をえらんだ歌人。",
-"「清少納言」は、一条天皇のきさき・彰子（藤原道長の娘）に仕えた女性。",
+"「源信」は、10世紀中ごろ、都の町なかで念仏をとなえて歩き、民衆に浄土教を広めた僧。",
+"「厳島神社」は、藤原頼通が京都府宇治市の別荘を寺に改め、建てた阿弥陀堂。",
 "「真言宗」は、最澄が唐から伝えた仏教の宗派。",
-"「天台宗」は、空海が開いた仏教の宗派。"
-],
-"ans": [
-0
-],
-"exp": "「清少納言」はまちがい。その説明は「紫式部」のこと。<br>「真言宗」はまちがい。その説明は「天台宗」のこと。<br>「天台宗」はまちがい。その説明は「真言宗」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：平安時代の文学</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作品</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類・ポイント</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部（中宮彰子＝道長の娘に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">光源氏を主人公にした長編の物語</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言（中宮定子に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宮廷の生活を書いた随筆</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紀貫之ら</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令でつくった最初の和歌集</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">竹取物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">作者はわからない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かぐや姫の話。日本で最も古い物語</td></tr></table></div></div>"
-},
-{
-"q": "平安時代の文化について、誤っているものを1つえらぼう",
-"opts": [
-"「源氏物語」は、紫式部が11世紀のはじめに書いた長い物語。",
-"「枕草子」は、清少納言が書いた随筆。宮廷での出来事や、四季の自然・ものごとへの感じ方を、するどい観察とさえた言葉でつづった。",
-"「紀貫之」は、『古今和歌集』の中心となって歌をえらんだ歌人。",
-"「浄土教」は、座禅によって自分の力で悟りを開こうとする仏教。"
+"「紀貫之」は、『古今和歌集』の中心となって歌をえらんだ歌人。"
 ],
 "ans": [
 3
 ],
-"exp": "「浄土教」はまちがい。その説明は「禅宗」のこと。"
+"why": [
+"❌ この説明は「空也」のこと。「源信」は、10世紀の終わりに『往生要集』を書き、極楽に生まれるための念仏の教えを説いた僧。",
+"❌ この説明は「平等院鳳凰堂」のこと。「厳島神社」は、瀬戸内海にうかぶ宮島（広島県）にある神社。",
+"❌ この説明は「天台宗」のこと。「真言宗」は、空海が開いた仏教の宗派。",
+"⭕ 正しい組み合わせ。"
+],
+"exp": "「源信」はまちがい。その説明は「空也」のこと。<br>「真言宗」はまちがい。その説明は「天台宗」のこと。<br>「厳島神社」はまちがい。その説明は「平等院鳳凰堂」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：最澄と空海</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">最澄</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">空海</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">宗派</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天台宗</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">真言宗</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寺</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">比叡山の延暦寺（滋賀県・京都府）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高野山の金剛峯寺（和歌山県）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">山で修行し、だれもがさとりを開けると説く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">密教。祈とうで国や人々を守る教え</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">延暦寺で学んだ僧から、鎌倉時代の新しい仏教の開祖が多く出た</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">祈とうが貴族の心をとらえ、広まった</td></tr></table></div></div>"
+},
+{
+"q": "平安時代の文化について、誤っているものを1つえらぼう",
+"opts": [
+"「空也」は、10世紀中ごろ、都の町なかで念仏をとなえて歩き、民衆に浄土教を広めた僧。",
+"「紫式部」は、一条天皇のきさき・定子（藤原道隆の娘）に仕えた女性。",
+"「古今和歌集」は、10世紀はじめ、醍醐天皇の命令で紀貫之らがえらんだ歌の本。",
+"「金剛峯寺」は、空海が和歌山県の高野山に開いた、真言宗の中心の寺。"
+],
+"ans": [
+1
+],
+"why": [
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「清少納言」のこと。「紫式部」は、一条天皇のきさき・彰子（藤原道長の娘）に仕えた女性。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。"
+],
+"exp": "「紫式部」はまちがい。その説明は「清少納言」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：平安時代の文学</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作品</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類・ポイント</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部（中宮彰子＝道長の娘に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">光源氏を主人公にした長編の物語</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言（中宮定子に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宮廷の生活を書いた随筆</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紀貫之ら</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令でつくった最初の和歌集</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">竹取物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">作者はわからない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かぐや姫の話。日本で最も古い物語</td></tr></table></div></div>"
 },
 {
 "q": "平安時代の文化について、正しいものをすべてえらぼう",
 "opts": [
-"「藤原頼通」は、道長の子。約50年にわたって摂政・関白をつとめ、京都の宇治に平等院鳳凰堂を建てた。",
-"「古今和歌集」は、10世紀はじめ、醍醐天皇の命令で紀貫之らがえらんだ歌の本。",
 "「中尊寺金色堂」は、奥州藤原氏が岩手県の平泉に建てた阿弥陀堂。",
-"「寝殿造」は、平安時代の貴族の屋敷のつくり。"
+"「空也」は、10世紀中ごろ、都の町なかで念仏をとなえて歩き、民衆に浄土教を広めた僧。",
+"「空海」は、9世紀はじめに唐で密教を学び、帰国して真言宗を開いた僧。",
+"「国風文化」は、10世紀から11世紀ごろ、唐の文化をもとに、日本の風土や人々の感覚に合うように生まれた、はなやかで優美な貴族の文化。"
 ],
 "ans": [
 0,
 1,
 2,
 3
+],
+"why": [
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。"
 ],
 "exp": "4つとも正しい組み合わせ。"
 },
 {
 "q": "平安時代の文化について、正しいものを2つえらぼう",
 "opts": [
-"「源氏物語」は、紫式部が11世紀のはじめに書いた長い物語。",
-"「空也」は、9世紀はじめに唐で密教を学び、帰国して真言宗を開いた僧。",
-"「清少納言」は、一条天皇のきさき・彰子（藤原道長の娘）に仕えた女性。",
-"「厳島神社」は、瀬戸内海にうかぶ宮島（広島県）にある神社。"
+"「竹取物語」は、日本の風景や行事、人々のくらしを、やわらかな線とあざやかな色でえがいた日本風の絵。",
+"「かな文字」は、ひらがなやカタカナが生まれる前に、漢字の音や訓を借りて日本語を書き表した文字づかい。",
+"「金剛峯寺」は、空海が和歌山県の高野山に開いた、真言宗の中心の寺。",
+"「紫式部」は、一条天皇のきさき・彰子（藤原道長の娘）に仕えた女性。"
 ],
 "ans": [
-0,
+2,
 3
 ],
-"exp": "「清少納言」はまちがい。その説明は「紫式部」のこと。<br>「空也」はまちがい。その説明は「空海」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：平安時代の文学</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作品</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">作者</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">種類・ポイント</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">源氏物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紫式部（中宮彰子＝道長の娘に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">光源氏を主人公にした長編の物語</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枕草子</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">清少納言（中宮定子に仕えた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宮廷の生活を書いた随筆</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古今和歌集</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紀貫之ら</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の命令でつくった最初の和歌集</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">竹取物語</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">作者はわからない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かぐや姫の話。日本で最も古い物語</td></tr></table></div></div>"
+"why": [
+"❌ この説明は「大和絵」のこと。「竹取物語」は、かぐや姫が竹の中から見つかり、やがて月に帰っていく話をえがいた作品。",
+"❌ この説明は「万葉がな」のこと。「かな文字」は、漢字をもとに日本でつくられた、音をあらわす字。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。"
+],
+"exp": "「かな文字」はまちがい。その説明は「万葉がな」のこと。<br>「竹取物語」はまちがい。その説明は「大和絵」のこと。"
 }
 ]
 },
@@ -1324,6 +1469,17 @@ const APP = {
 "ask": "あてはまる言葉は？",
 "qs": [
 {
+"q": "この説明にあてはまる言葉は？　10世紀後半に中国を統一した王朝。日本とは正式な国交は開かなかったが、商人の行き来がさかんで、平清盛は貿易に力を入れた。",
+"opts": [
+"宋",
+"唐",
+"漢",
+"隋"
+],
+"ans": 0,
+"exp": "宋（そう）：10世紀後半に中国を統一した王朝。日本とは正式な国交は開かなかったが、商人の行き来がさかんで、平清盛は貿易に力を入れた。日宋貿易で輸入された宋銭は、日本でお金として広く使われるようになった。<br>💡唐がほろんだ（907年）あとの王朝。日本は遣唐使をやめたあと、宋とも国どうしの正式な国交は結ばなかったが、商人の貿易は盛んだった。輸入された宋銭がお金として使われたことが、日本の経済の変化につながる。"
+},
+{
 "q": "この説明にあてはまる言葉は？　9世紀末の学者・貴族。遣唐使をやめるよう朝廷に申し出た。のちに藤原氏との争いにやぶれて大宰府に左遷され、その地で亡くなった。今は学問の神として天満宮にまつられている。遣唐使をやめたのは、唐がおとろえ、航海も危険だったため。これをきっかけに、日本風の国風文化が育った。",
 "opts": [
 "菅原道真",
@@ -1333,17 +1489,6 @@ const APP = {
 ],
 "ans": 0,
 "exp": "菅原道真（すがわらのみちざね）：9世紀末の学者・貴族。894年に遣唐使をやめるよう朝廷に申し出た。のちに藤原氏との争いにやぶれて大宰府に左遷され、その地で亡くなった。今は学問の神として天満宮にまつられている。遣唐使をやめたのは、唐がおとろえ、航海も危険だったため。これをきっかけに、日本風の国風文化が育った。<br>💡遣唐使の停止は「唐がおとろえ（907年にほろびる）、航海も危険」だから。これで中国の文化をまねる時代が終わり、それまで取り入れた文化を日本風に消化した国風文化が育った。道真が大宰府に流されたあと都で災いがつづき、人々は道真のたたりだとおそれて天満宮にまつった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：遣隋使と遣唐使</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣隋使</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣唐使</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">相手の国</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">600年ごろ〜（607年に小野妹子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">630年〜（894年に停止）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">目的</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">対等な国のつきあいを求め、進んだ制度や文化を学ぶ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">律令・仏教・文化を学ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">有名な人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小野妹子</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">阿倍仲麻呂（唐で役人に）、鑑真（唐から来日）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋がほろびて唐へ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">菅原道真の意見で停止 → 日本風の国風文化が育つ</td></tr></table></div></div>"
-},
-{
-"q": "この説明にあてはまる言葉は？　10世紀後半に中国を統一した王朝。日本とは正式な国交は開かなかったが、商人の行き来がさかんで、平清盛は貿易に力を入れた。",
-"opts": [
-"宋",
-"唐",
-"魏",
-"隋"
-],
-"ans": 0,
-"exp": "宋（そう）：10世紀後半に中国を統一した王朝。日本とは正式な国交は開かなかったが、商人の行き来がさかんで、平清盛は貿易に力を入れた。日宋貿易で輸入された宋銭は、日本でお金として広く使われるようになった。<br>💡唐がほろんだ（907年）あとの王朝。日本は遣唐使をやめたあと、宋とも国どうしの正式な国交は結ばなかったが、商人の貿易は盛んだった。輸入された宋銭がお金として使われたことが、日本の経済の変化につながる。"
 }
 ]
 },
@@ -1380,88 +1525,10 @@ const APP = {
 "choices": [
 "宋",
 "唐",
-"魏",
+"漢",
 "隋"
 ],
 "exp": "宋（そう）<br>💡唐がほろんだ（907年）あとの王朝。日本は遣唐使をやめたあと、宋とも国どうしの正式な国交は結ばなかったが、商人の貿易は盛んだった。輸入された宋銭がお金として使われたことが、日本の経済の変化につながる。"
-}
-]
-},
-{
-"type": "tf",
-"name": "外交のことば③（正誤問題）",
-"intro": "平安の外交の言葉と説明の組み合わせ。正しい？まちがい？「1つ」「2つ」「すべて」「誤っているもの」をよく読もう。",
-"qs": [
-{
-"q": "平安時代の外交について、誤っているものを1つえらぼう",
-"opts": [
-"「日宋貿易」は、平清盛が力を入れた、中国との貿易。",
-"「宋」は、13世紀にフビライ=ハンが中国にたてた王朝。",
-"「遣唐使の停止」は、菅原道真の進言で、中国へ使節を送るのを取りやめたこと。",
-"「大輪田泊」は、平清盛が中国との貿易のために修築した港。"
-],
-"ans": [
-1
-],
-"exp": "「宋」はまちがい。その説明は「元」のこと。"
-},
-{
-"q": "平安時代の外交について、正しいものをすべてえらぼう",
-"opts": [
-"「大輪田泊」は、平清盛が中国との貿易のために修築した港。",
-"「日宋貿易」は、平清盛が力を入れた、中国との貿易。",
-"「菅原道真」は、9世紀末の学者・貴族。遣唐使をやめるよう朝廷に申し出た。",
-"「宋」は、10世紀後半に中国を統一した王朝。"
-],
-"ans": [
-0,
-1,
-2,
-3
-],
-"exp": "4つとも正しい組み合わせ。"
-},
-{
-"q": "平安時代の外交について、誤っているものを1つえらぼう",
-"opts": [
-"「菅原道真」は、道長の子。約50年にわたって摂政・関白をつとめ、京都の宇治に平等院鳳凰堂を建てた。",
-"「遣唐使の停止」は、菅原道真の進言で、中国へ使節を送るのを取りやめたこと。",
-"「日宋貿易」は、平清盛が力を入れた、中国との貿易。",
-"「大輪田泊」は、平清盛が中国との貿易のために修築した港。"
-],
-"ans": [
-0
-],
-"exp": "「菅原道真」はまちがい。その説明は「藤原頼通」のこと。"
-},
-{
-"q": "平安時代の外交について、正しいものをすべてえらぼう",
-"opts": [
-"「日宋貿易」は、平清盛が力を入れた、中国との貿易。",
-"「菅原道真」は、9世紀末の学者・貴族。遣唐使をやめるよう朝廷に申し出た。",
-"「宋」は、13世紀にフビライ=ハンが中国にたてた王朝。",
-"「遣唐使の停止」は、菅原道真の進言で、中国へ使節を送るのを取りやめたこと。"
-],
-"ans": [
-0,
-1,
-3
-],
-"exp": "「宋」はまちがい。その説明は「元」のこと。"
-},
-{
-"q": "平安時代の外交について、正しいものを2つえらぼう",
-"opts": [
-"「大輪田泊」は、平清盛が中国との貿易のために修築した港。",
-"「遣唐使の停止」は、菅原道真の進言で、中国へ使節を送るのを取りやめたこと。",
-"「宋」は、13世紀にフビライ=ハンが中国にたてた王朝。",
-"「菅原道真」は、4人の娘を天皇のきさきにし、娘が3人目のきさきとなったときに「この世をば わが世とぞ思ふ…」の歌をよんだとされる。"
-],
-"ans": [
-0,
-1
-],
-"exp": "「菅原道真」はまちがい。その説明は「藤原道長」のこと。<br>「宋」はまちがい。その説明は「元」のこと。"
 }
 ]
 },
@@ -2445,6 +2512,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612211413"></script>
+<script src="tf.js?v=202612212218"></script>
 </body>
 </html>

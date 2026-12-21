@@ -4,7 +4,7 @@
   if(typeof ICON==="undefined") return;
   ICON.tf="⭕"; KIND.tf="正誤問題"; if(typeof HOW!=="undefined") HOW.tf="説明文を読んで、正しいもの（または誤っているもの）をえらぼう。いくつえらぶかは、問題文をよく読もう。";
   var css=document.createElement("style");
-  css.textContent=".opt.sel{border-color:#1d3557!important;background:#e8eef5!important}.opt.sel .mk{background:#1d3557;color:#fff}.tfq{font-weight:900;color:#d8452f}.tfx{margin:6px 0 0;padding-left:1.1em;font-size:14px}.rl{margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff7e0;border:2px solid #f0b429;color:#3a2a00;font-weight:700;line-height:1.7}.rnext{margin:12px 0 4px;padding:10px 12px;border-radius:10px;background:#eef4fb;border:2px dashed #1d3557;font-size:14px;line-height:1.6}.rnext b{display:block;font-size:15px;margin-top:2px}.rtag{display:inline-block;font-size:12px;font-weight:700;background:#1d3557;color:#fff;border-radius:99px;padding:2px 10px;margin-bottom:6px}";
+  css.textContent=".opt.sel{border-color:#1d3557!important;background:#e8eef5!important}.opt.sel .mk{background:#1d3557;color:#fff}.tfq{font-weight:900;color:#d8452f}.tfx{margin:6px 0 0;padding-left:1.1em;font-size:14px}.rl{margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff7e0;border:2px solid #f0b429;color:#3a2a00;font-weight:700;line-height:1.7}.rnext{margin:12px 0 4px;padding:10px 12px;border-radius:10px;background:#eef4fb;border:2px dashed #1d3557;font-size:14px;line-height:1.6}.rnext b{display:block;font-size:15px;margin-top:2px}.opt .tfw{display:block;margin-top:6px;font-size:13px;font-weight:600;line-height:1.5;color:#5a4a36;text-align:left}.rtag{display:inline-block;font-size:12px;font-weight:700;background:#1d3557;color:#fff;border-radius:99px;padding:2px 10px;margin-bottom:6px}";
   document.head.appendChild(css);
   function tfKey(q){ return q.q+"（"+q.opts.slice().sort().join("／").slice(0,160)+"）"; }
   function cur(){ var st=APP.stages[S.si]; return {st:st,q:st.qs[S.qs[S.qk]]}; }
@@ -48,7 +48,9 @@
     else { S.total++; S.miss.push(rec); header(); }
     stepDone();
     q.opts.forEach(function(x,j){ var b=document.getElementById("f"+j); if(!b) return; b.disabled=true;
-      if(q.ans.indexOf(j)>=0) b.classList.add("ok"); else if(S.sel.indexOf(j)>=0) b.classList.add("ng"); b.classList.remove("sel","shake"); });
+      if(q.ans.indexOf(j)>=0) b.classList.add("ok"); else if(S.sel.indexOf(j)>=0) b.classList.add("ng"); b.classList.remove("sel","shake");
+      /* 答えたあと、それぞれの選択肢がなぜ正しい・まちがいかを下に出す（えらばなかったものも読める。2026-12-21 Museの報告） */
+      if(q.why&&q.why[j]&&!b.querySelector(".tfw")) (b.children[1]||b).insertAdjacentHTML("beforeend",'<span class="tfw">'+q.why[j]+'</span>'); });
     document.getElementById("tfGo").style.display="none";
     var last=S.qk===st.qs.length-1;
     document.getElementById("fb").innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?(S.tfMiss?'⭕ 2回目で正解！':'⭕ 正解！'):'❌ 正解は緑のもの')+(q.exp?'<div class="n">'+q.exp+'</div>':'')+'</div>'+
