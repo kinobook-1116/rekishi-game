@@ -295,3 +295,12 @@ with open(OUT + 'info.csv', 'w', encoding='utf-8', newline='') as f:
     t = [sum(cnt[e][i] for _, e in ERAS) for i in range(3)]
     w.writerow(['合計'] + t + [sum(t)])
     w.writerow(['更新', jst.strftime('%Y-%m-%d %H:%M') + '（日本時間）', sha, '', ''])
+
+# 相談役・ゲームの内わけ（シートの「進み具合」タブ用）
+with open(OUT + 'uchiwake.csv', 'w', encoding='utf-8', newline='') as f:
+    w = csv.writer(f, quoting=csv.QUOTE_ALL, lineterminator='\n')
+    w.writerow(['時代', '種類', '名前', '問題数'])
+    for sid, title, era, sc, n in SIMINFO:
+        w.writerow([LABEL[era], '相談役', f'{title}（{sc}場面）', n])
+    for gid, title, era, n in sorted(APPINFO, key=lambda x: ORDER[x[2]]):
+        w.writerow([LABEL[era], 'ゲーム', title, n])
