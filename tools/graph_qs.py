@@ -54,7 +54,13 @@ SHIBUZOME = {"q": "渋染一揆について、正しいものを1つえらぼう
  "opts": ["岡山藩で、百姓・町人より低い身分とされた人々が、着物の色を制限する命令などに反対し、取り消させた", "大阪で、元役人がききんに苦しむ人々を救おうとして兵をあげた", "九州で、重い年貢とキリスト教の取りしまりに反対して人々が立ち上がった", "天からお札が降ったといううわさから、人々がおどり歩いた"], "ans": [0],
  "exp": "渋染一揆（1856年、岡山藩）。百姓・町人より低い身分とされた人々が、柿の渋や藍で染めた服以外を着てはならないなどの差別的な命令に反対し、藩と交渉して命令を取り消させた。2つ目は大塩平八郎の乱、3つ目は島原・天草一揆、4つ目はええじゃないか。"}
 
+WHY = json.load(open(os.path.join(os.path.dirname(__file__), "graph_why.json")))  # 答えたあとに出る各選択肢の理由（問題文で引く）
+def addwhy(q):
+    if q.get("q") in WHY: q["why"] = WHY[q["q"]]
+    return q
+
 def put(era, stage, before=None):
+    for q in stage["qs"]: addwhy(q)
     p = f"drills/extra/{era}.json"; d = json.load(open(p))
     d = [s for s in d if s["name"] != stage["name"]]
     i = next((k for k, s in enumerate(d) if before and s["name"].startswith(before)), len(d))
@@ -65,5 +71,5 @@ put("edo2", EDO2, before="時代をつなげて")
 put("bakumatsu", BAKU, before="文化④")
 p = "drills/extra/bakumatsu.json"; d = json.load(open(p))
 nm = [s for s in d if s["name"].startswith("🔥難問ステージ（幕末）")][0]
-nm["qs"] = [q for q in nm["qs"] if not q["q"].startswith("渋染一揆")] + [SHIBUZOME]
+nm["qs"] = [q for q in nm["qs"] if not q["q"].startswith("渋染一揆")] + [addwhy(SHIBUZOME)]
 json.dump(d, open(p, "w"), ensure_ascii=False, indent=1)

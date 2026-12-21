@@ -178,6 +178,19 @@ def first(d):
     # 1文目が短い（「米づくり。」など）ときは2文目まで（説明ぜんぶにすると、正しい文だけ長くなって答えがわかる）
     m=re.match(r'(.+?。.+?。)',d)
     return m.group(1) if m else d
+GW={}
+def xwhy(q):
+    """手作りの正誤・4択（extra）で、答えたあと各選択肢の下に出す理由（q.why）。
+       書いてあればそのまま、なければ辞書にある言葉の選択肢だけ辞書の説明でうめる（2026-12-21 木野さん）"""
+    if not GW:
+        for g in G: GW.setdefault(base(g['w']),g); GW.setdefault(g['w'],g)
+    w=list(q.get('why') or [])+['']*len(q['opts'])
+    for j,o in enumerate(q['opts']):
+        if w[j]: continue
+        g=GW.get(o.strip())
+        if g: w[j]=('⭕ ' if j in q['ans'] else '❌ ')+'「'+base(g['w'])+'」は、'+first(g['d'])
+    w=w[:len(q['opts'])]
+    if any(w): q['why']=w
 def hide(g,d):
     for p in sorted(set(parts(g['w'])),key=len,reverse=True): d=d.replace(p,'これ')
     return d
@@ -377,6 +390,8 @@ for eid,ename,esub in ERAS:
         X=json.load(open(xp,encoding='utf-8'))
         for X1 in (X if isinstance(X,list) else [X]):
             T=X1.get('type','tf')   # 🔥難問の記述は type（2026-12-21）
+            if T=='tf':
+                for q in X1['qs']: xwhy(q)
             stages.append(dict({"type":T,"name":X1['name'],"intro":X1['intro'],"qs":X1['qs']},**({"q":X1['q']} if X1.get('q') else {}),**({"relay":True} if X1.get('relay') else {})))
             cats.append([X1['name'],X1['cat']])
     if not stages: continue
