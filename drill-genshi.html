@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612211242"></script><script src="admin.js?v=202612211242"></script>
+<head><script src="cloud.js?v=202612211335"></script><script src="admin.js?v=202612211335"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>原始・古墳 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612211242"></script><script src="hubkit.js?v=202612211242"></script><script src="imgsrc.js?v=202612211242"></script><script src="items.js?v=202612211242"></script><script src="maps.js?v=202612211242"></script><script src="cats.js?v=202612211242"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612211335"></script><script src="hubkit.js?v=202612211335"></script><script src="imgsrc.js?v=202612211335"></script><script src="items.js?v=202612211335"></script><script src="maps.js?v=202612211335"></script><script src="cats.js?v=202612211335"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -2198,6 +2198,14 @@ function drawPref(st,q,M,B){
   </div>`;
 }
 function pLab(B,n,cls){ const c=B.cx[n]; if(!c) return; const g=document.getElementById("pflab"); g.insertAdjacentHTML("beforeend",`<text x="${c[0]}" y="${c[1]}" text-anchor="middle" class="mlab show ${cls}">${n}</text>`); }
+function atPoint(ev){
+  const svg=ev.currentTarget&&ev.currentTarget.getScreenCTM?ev.currentTarget:ev.target.ownerSVGElement; if(!svg||!ev.clientX&&!ev.clientY) return null;
+  const m=svg.getScreenCTM(); if(!m) return null;
+  const c=svg.createSVGPoint(); c.x=ev.clientX; c.y=ev.clientY; const o=c.matrixTransform(m.inverse());
+  const ps=[...svg.querySelectorAll(".pf")].reverse();
+  for(const p of ps){ if(p.isPointInFill&&p.isPointInFill(o)) return p; }
+  return null;
+}
 function near(ev,name){
   const svg=ev.currentTarget&&ev.currentTarget.getScreenCTM?ev.currentTarget:ev.target.ownerSVGElement; if(!svg) return null;
   const t=svg.querySelector(`.pf[data-n="${name}"]`), m=svg.getScreenCTM(); if(!t||!m||!t.isPointInFill) return null;
@@ -2208,7 +2216,9 @@ function near(ev,name){
 function pTap(ev){
   if(S.mdone) return;
   const st=APP.stages[S.si], q=st.qs[S.mq[S.qk]], M=MAPS[q.v], B=MAPS[M.base];
-  let p=ev.target.closest&&ev.target.closest(".pf");
+  /* どの県かは、タップした位置が県の形の中にあるかで決める（ev.target にたよらない。
+     自動で操作する道具は県の要素の「四角い範囲」でクリックすることがあり、となりの県と判定されていた。2026-12-21 Museの報告） */
+  let p=atPoint(ev)||(ev.target.closest&&ev.target.closest(".pf"));
   if(!p){ p=near(ev,q.pref); if(!p) return; }
   let n=p.dataset.n;
   /* 県ざかいのすぐそば（指の幅くらい）で正解の県にふれていれば正解にする（県ざかいは細かく、指ではずれやすい。2026-12-21） */
@@ -2661,6 +2671,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612211242"></script>
+<script src="tf.js?v=202612211335"></script>
 </body>
 </html>
