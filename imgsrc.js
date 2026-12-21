@@ -55,7 +55,7 @@ window.IMGSRC = {
   "art_nandaimon.jpg": "写真 663highland／CC BY 2.5／Wikimedia Commons",
   "art_kongorikishi.jpg": "写真 Mass Ave 975／CC BY-SA 3.0／Wikimedia Commons",
   "art_kinkaku.jpg": "写真 Jaycangel／CC BY-SA 3.0／Wikimedia Commons",
-  "art_ginkaku.jpg": "写真 Moja／CC BY-SA 3.0／Wikimedia Commons",
+  "art_ginkaku.jpg": "木野さん撮影",
   "art_ryoanji.jpg": "写真 663highland／CC BY-SA 4.0／Wikimedia Commons",
   "art_sesshu.jpg": "ColBase（東京国立博物館）CC BY 4.0",
   "art_himeji.jpg": "写真 Reggaeman／パブリックドメイン／Wikimedia Commons",
