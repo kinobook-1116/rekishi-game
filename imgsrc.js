@@ -1,6 +1,7 @@
 /* 作品・史料の画像の出典（写真の右下に小さく出す）。画像名 → 短い出典。
    くわしいライセンスは各ゲームのメニュー「🖼 画像の出典」(APP.credits) に書く。 */
 window.IMGSRC = {
+  "art_nisenen.jpg": "木野さん撮影（見本）",
   "art_kinin.jpg": "Wikimedia Commons（パブリックドメイン）",
   "art_sannai.jpg": "DoWhile／パブリックドメイン／Wikimedia Commons",
   "art_yoshinogari.jpg": "Saigen Jiro／CC0／Wikimedia Commons",
