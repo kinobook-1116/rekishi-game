@@ -354,7 +354,7 @@ for eid,ename,esub in ERAS:
             lk=leaks(cl[1],base(g['w']),opts[1:])
             if lk: LEAKS.append(f"{eid} {cname} {base(g['w'])} {lk} 説明：{cl[1][:40]}")
             qtxt=("この説明にあてはまる言葉は？　"+cl[1]) if cl[0]=='desc' else ("（　　　）にあてはまる言葉は？　"+cl[1])
-            if base(g['w']) not in NOPICK and g['w'] not in NOANS and base(g['w']) not in NOANS: qs.append({"q":qtxt,"opts":opts,"ans":0,"exp":base(g['w'])+"（"+g['r']+"）"+("" if (cl[0]=='desc' and cl[1]==g['d'] and g.get('x')) else "："+g['d'])+("<br>💡"+xs(g['x']) if g.get('x') else "")+hk(g['w'])})
+            if base(g['w']) not in NOPICK and g['w'] not in NOANS and base(g['w']) not in NOANS: qs.append({"q":qtxt,"opts":opts,"ans":0,"exp":base(g['w'])+("" if (cl[0]=='desc' and cl[1]==g['d'] and g.get('x')) else "："+g['d'])+("<br>💡"+xs(g['x']) if g.get('x') else "")+hk(g['w'])})
             kana=[g['r'].replace('・','')]
             # 空欄は言葉全体（「＿＿」）、正解も言葉全体。前は「＿＿事件」と出して「足尾鉱毒事件／足尾鉱毒」の両方を正解にしていたが、空欄と正解がずれるのでやめた（2026-12-20 木野さん）
             w0=base(g['w']); ans=[w0]; kn=list(kana)
@@ -362,7 +362,7 @@ for eid,ename,esub in ERAS:
                 ans=ans+[a1]; kn=kn+[k1]
             if cl[0]=='desc': cz=cl[1]+"<br>👉 答え：＿＿"
             else: cz=cl[1].replace('（　　　）','＿＿')
-            if g['w'] not in NOANS and base(g['w']) not in NOANS and base(g['w']) not in NOTYPE: ts.append({"cloze":cz,"ans":ans,"kana":kn,"choices":opts,"exp":w0+"（"+g['r']+"）"+("<br>💡"+xs(g['x']) if g.get('x') else "")+hk(g['w'])})
+            if g['w'] not in NOANS and base(g['w']) not in NOANS and base(g['w']) not in NOTYPE: ts.append({"cloze":cz,"ans":ans,"kana":kn,"choices":opts,"exp":w0+("<br>💡"+xs(g['x']) if g.get('x') else "")+hk(g['w'])})
         rnd.shuffle(qs); rnd.shuffle(ts)
         n1=f"{cname}のことば①（説明→言葉）"; n2=f"{cname}のことば②（書いてみよう）"
         if qs:
