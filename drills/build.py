@@ -16,7 +16,9 @@ NOTERM=set("""室町幕府の滅亡 キリスト教の禁止 下関砲台の占�
 NOPICK={"目安箱"}
 # 意味が広く、説明から1つに決まらない（ゆらぐ）言葉は、4択・記述の答えにしない（2026-12-20 木野さん「条約改正って言葉はゆらぐ」）。辞書と正誤問題には残す
 NOANS={"条約改正","定住","交易","金属器","くに（国）","中央集権国家","士族の反乱","植民地","社会運動","労働運動","市民生活の変化","軍国主義","全国統一","キリスト教の禁止","キリスト教の禁止（江戸）","朝鮮侵略","日本の参戦","国際連盟からの脱退","ソ連の参戦","鎌倉文化","武家と公家","特産物","国会開設の約束","鉄道の開通","室町幕府の滅亡","終戦","連合国軍の占領","資本主義"}
-NOTERM|=NOANS   # 選択肢（まちがいの方）にも使わない
+NOTERM|=NOANS
+# 名前を書かせるのはむずかしい言葉（4択の答えにはする。2026-12-21 木野さん「大仙陵古墳の記述は難しい。堺市にある、前方後円墳だ、を問うならわかる」）
+NOTYPE={"大仙古墳"}   # 選択肢（まちがいの方）にも使わない
 # 問題用の説明（drills/qtext.txt）：辞書の説明に答えの一部・略称が入っているものを書きかえる
 QTEXT={}
 for _l in open(os.path.join(root,'drills','qtext.txt'),encoding='utf-8'):
@@ -340,7 +342,7 @@ for eid,ename,esub in ERAS:
                 ans=ans+[a1]; kn=kn+[k1]
             if cl[0]=='desc': cz=cl[1]+"<br>👉 答え：＿＿"
             else: cz=cl[1].replace('（　　　）','＿＿')
-            if g['w'] not in NOANS and base(g['w']) not in NOANS: ts.append({"cloze":cz,"ans":ans,"kana":kn,"choices":opts,"exp":w0+"（"+g['r']+"）"+("<br>💡"+xs(g['x']) if g.get('x') else "")+hk(g['w'])})
+            if g['w'] not in NOANS and base(g['w']) not in NOANS and base(g['w']) not in NOTYPE: ts.append({"cloze":cz,"ans":ans,"kana":kn,"choices":opts,"exp":w0+"（"+g['r']+"）"+("<br>💡"+xs(g['x']) if g.get('x') else "")+hk(g['w'])})
         rnd.shuffle(qs); rnd.shuffle(ts)
         n1=f"{cname}のことば①（説明→言葉）"; n2=f"{cname}のことば②（書いてみよう）"
         if qs:

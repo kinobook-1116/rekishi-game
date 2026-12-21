@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612210028"></script><script src="admin.js?v=202612210028"></script>
+<head><script src="cloud.js?v=202612211215"></script><script src="admin.js?v=202612211215"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>原始・古墳 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612210028"></script><script src="hubkit.js?v=202612210028"></script><script src="imgsrc.js?v=202612210028"></script><script src="items.js?v=202612210028"></script><script src="maps.js?v=202612210028"></script><script src="cats.js?v=202612210028"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612211215"></script><script src="hubkit.js?v=202612211215"></script><script src="imgsrc.js?v=202612211215"></script><script src="items.js?v=202612211215"></script><script src="maps.js?v=202612211215"></script><script src="cats.js?v=202612211215"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -331,19 +331,20 @@ const APP = {
 "exp": "古墳（こふん）<br>💡大きな古墳をつくるには、たくさんの人を長い間働かせる必要がある。大きな古墳は、そこにほうむられた王や豪族が強い力をもっていた証拠。古墳から見つかる鏡・剣・玉などの副葬品からも、王の力がわかる。"
 },
 {
-"cloze": "大阪府堺市にある、日本で最大の前方後円墳。全長は約486mで、仁徳天皇の墓と伝えられ、まわりを三重の堀がかこむ。<br>👉 答え：＿＿",
+"cloze": "王や豪族の大きな墓が各地でさかんにつくられた、3世紀後半から7世紀ごろまでの時代。<br>👉 答え：＿＿",
 "ans": [
-"大仙古墳"
+"古墳時代"
 ],
 "kana": [
-"だいせんこふん"
+"こふんじだい"
 ],
 "choices": [
-"大仙古墳",
-"江田船山古墳",
-"稲荷山古墳"
+"古墳時代",
+"旧石器時代",
+"弥生時代",
+"縄文時代"
 ],
-"exp": "大仙古墳（だいせんこふん）<br>💡世界最大級の墓で、エジプトのピラミッドや秦の始皇帝陵とならべられることもある。こんなに大きな墓をつくれたのは、大王が多くの人々を働かせる力をもっていたから。2019年に「百舌鳥・古市古墳群」として世界遺産になった。"
+"exp": "古墳時代（こふんじだい）<br>💡大王を中心にヤマト政権が力をのばし、各地の豪族を従えていった時代。朝鮮半島との交流で、渡来人が技術や文字・儒教・仏教を伝えた。古墳の大きさと広がりが、政権の力を表している。"
 },
 {
 "cloze": "佐賀県にある、弥生時代を代表する集落の遺跡。二重の堀にかこまれた国内最大級の環濠集落で、物見やぐらのあとや、遺体をおさめた大きなかめ棺がたくさん見つかった。<br>👉 答え：＿＿",
@@ -360,22 +361,6 @@ const APP = {
 "登呂遺跡"
 ],
 "exp": "吉野ヶ里遺跡（よしのがりいせき）<br>💡堀やさく、物見やぐらがあることから、弥生時代にむらどうしの戦いがあったことがわかる。首のない人骨や矢がささった人骨も見つかっている。魏志倭人伝に書かれた邪馬台国のようすに似ているともいわれる。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">道具</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">食べ物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">住まい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>"
-},
-{
-"cloze": "王や豪族の大きな墓が各地でさかんにつくられた、3世紀後半から7世紀ごろまでの時代。<br>👉 答え：＿＿",
-"ans": [
-"古墳時代"
-],
-"kana": [
-"こふんじだい"
-],
-"choices": [
-"古墳時代",
-"旧石器時代",
-"弥生時代",
-"縄文時代"
-],
-"exp": "古墳時代（こふんじだい）<br>💡大王を中心にヤマト政権が力をのばし、各地の豪族を従えていった時代。朝鮮半島との交流で、渡来人が技術や文字・儒教・仏教を伝えた。古墳の大きさと広がりが、政権の力を表している。"
 },
 {
 "cloze": "3世紀の倭で、30ほどの小さな国をまとめていた国。女王の卑弥呼がおさめた。どこにあったかはいまも決着がついておらず、九州北部とする説と、近畿の大和（奈良県）とする説が有力。卑弥呼は魏に使いを送って「親魏倭王」の称号や金印・銅鏡を受け、ほかの国より上に立とうとした。<br>👉 答え：＿＿",
@@ -2530,6 +2515,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612210028"></script>
+<script src="tf.js?v=202612211215"></script>
 </body>
 </html>
