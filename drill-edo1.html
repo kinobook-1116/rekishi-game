@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612212221"></script><script src="admin.js?v=202612212221"></script>
+<head><script src="cloud.js?v=202612212241"></script><script src="admin.js?v=202612212241"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸前期 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612212221"></script><script src="hubkit.js?v=202612212221"></script><script src="imgsrc.js?v=202612212221"></script><script src="items.js?v=202612212221"></script><script src="maps.js?v=202612212221"></script><script src="cats.js?v=202612212221"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612212241"></script><script src="hubkit.js?v=202612212241"></script><script src="imgsrc.js?v=202612212241"></script><script src="items.js?v=202612212241"></script><script src="maps.js?v=202612212241"></script><script src="cats.js?v=202612212241"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -880,8 +880,8 @@ const APP = {
 "opts": [
 "飛脚",
 "地主",
-"町人",
-"百姓"
+"百姓",
+"町人"
 ],
 "ans": 0,
 "exp": "飛脚（ひきゃく）<br>💡幕府や大名の公用の手紙を運ぶ飛脚のほか、町人の手紙を運ぶ町飛脚もあった。江戸と大阪を数日で結んだ。郵便の制度ができるまでの通信手段。"
@@ -3187,6 +3187,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612212221"></script>
+<script src="tf.js?v=202612212241"></script>
 </body>
 </html>
