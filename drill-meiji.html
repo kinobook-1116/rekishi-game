@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612220338"></script><script src="admin.js?v=202612220338"></script>
+<head><script src="cloud.js?v=202612220339"></script><script src="admin.js?v=202612220339"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>明治 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612220338"></script><script src="hubkit.js?v=202612220338"></script><script src="imgsrc.js?v=202612220338"></script><script src="items.js?v=202612220338"></script><script src="maps.js?v=202612220338"></script><script src="cats.js?v=202612220338"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612220339"></script><script src="hubkit.js?v=202612220339"></script><script src="imgsrc.js?v=202612220339"></script><script src="items.js?v=202612220339"></script><script src="maps.js?v=202612220339"></script><script src="cats.js?v=202612220339"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -2804,7 +2804,7 @@ const APP = {
 "q": "大日本帝国憲法の中で、日本の人々は何とよばれた？1つえらぼう",
 "opts": [
 "臣民",
-"庶民",
+"家臣",
 "市民",
 "人民"
 ],
@@ -2814,7 +2814,7 @@ const APP = {
 "exp": "大日本帝国憲法では、主権は天皇にあり、人々は天皇の「臣民」とされた。権利は「法律の範囲内で」認められただけだった。<br>日本国憲法では主権は国民にあり、基本的人権は「侵すことのできない永久の権利」とされている（公民）。",
 "why": [
 "⭕ 天皇に治められる「臣民」とされた。",
-"❌ 「庶民」はふつうの人々という意味の言葉で、憲法の中のよび方ではない。",
+"❌ 「家臣」は、大名などに仕える武士のこと。憲法の中のよび方ではない。",
 "❌ 「市民」は憲法の中のよび方ではない。",
 "❌ 「人民」は憲法の中のよび方ではない。"
 ]
@@ -3450,6 +3450,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612220338"></script>
+<script src="tf.js?v=202612220339"></script>
 </body>
 </html>
