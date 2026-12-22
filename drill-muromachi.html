@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612221605"></script><script src="admin.js?v=202612221605"></script>
+<head><script src="cloud.js?v=202612221618"></script><script src="admin.js?v=202612221618"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>室町 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612221605"></script><script src="hubkit.js?v=202612221605"></script><script src="imgsrc.js?v=202612221605"></script><script src="items.js?v=202612221605"></script><script src="maps.js?v=202612221605"></script><script src="cats.js?v=202612221605"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612221618"></script><script src="hubkit.js?v=202612221618"></script><script src="imgsrc.js?v=202612221618"></script><script src="items.js?v=202612221618"></script><script src="maps.js?v=202612221618"></script><script src="cats.js?v=202612221618"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -361,7 +361,7 @@ const APP = {
 "exp": "新田義貞：上野（群馬県）の御家人。後醍醐天皇の側について鎌倉をせめ、1333年に鎌倉幕府をほろぼした。<br>💡鎌倉幕府をたおした中心人物を整理しよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">人物</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">したこと</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">足利尊氏</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">京都の六波羅探題をせめ落とす</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">新田義貞</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鎌倉をせめて幕府をほろぼす</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">楠木正成</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">千早城などで幕府軍を足止め</td></tr></table></div>のちに義貞と正成は後醍醐天皇の側、尊氏は天皇に反対する側に分かれて戦った。"
 },
 {
-"q": "この説明にあてはまる言葉は？　「このごろ都にはやるもの、夜討・強盗・にせ綸旨」で始まり、都の混乱をあざやかに伝える。",
+"q": "この説明にあてはまる言葉は？　建武の新政のころ、京都でかかげられたといわれる、世の中を皮肉った文。「このごろ都にはやるもの、夜討・強盗・にせ綸旨」で始まり、都の混乱をあざやかに伝える。",
 "opts": [
 "二条河原落書",
 "御伽草子",
@@ -795,9 +795,9 @@ const APP = {
 "q": "この説明にあてはまる言葉は？　農民や馬借などが団結して、年貢を減らすことや借金の帳消し（徳政）を求めておこした一揆。15世紀に近畿地方でたびたびおこり、徳政を求めるものは徳政一揆ともいう。",
 "opts": [
 "土一揆",
-"山城の国一揆",
+"加賀の一向一揆",
 "応仁の乱",
-"加賀の一向一揆"
+"山城の国一揆"
 ],
 "ans": 0,
 "exp": "土一揆<br>💡鎌倉時代の徳政令は幕府が御家人を救うために出したもの。室町時代の土一揆は、農民が自分たちで「徳政」を要求した点がちがう。下の人々が力を合わせて上に要求するようになったことが、時代の変化を示している。"
@@ -1000,9 +1000,9 @@ const APP = {
 ],
 "choices": [
 "土一揆",
-"山城の国一揆",
+"加賀の一向一揆",
 "応仁の乱",
-"加賀の一向一揆"
+"山城の国一揆"
 ],
 "exp": "土一揆<br>💡鎌倉時代の徳政令は幕府が御家人を救うために出したもの。室町時代の土一揆は、農民が自分たちで「徳政」を要求した点がちがう。下の人々が力を合わせて上に要求するようになったことが、時代の変化を示している。"
 },
@@ -1032,106 +1032,108 @@ const APP = {
 {
 "q": "室町時代の社会・経済について、正しいものを1つえらぼう",
 "opts": [
-"「惣」は、足利尊氏が京都に開いた武家の政権。",
-"「明銭」は、明から輸入された銅銭。室町時代に国内で広く使われ、永楽通宝がよく知られている。",
-"「正長の土一揆」は、京都の南部で、地元の武士（国人）と農民がまとまって守護大名の軍を追い出し、8年にわたって自分たちでおさめた一揆。",
-"「木綿」は、朝鮮出兵のときに日本へ連れてこられた朝鮮の陶工たちが始めた、佐賀県の焼き物。"
+"「馬借」は、京都の豊かな商人や職人たち。",
+"「木綿」は、綿の実の繊維からつくる、あたたかく汗をよく吸う布。",
+"「土倉」は、品物を商人どうしや小売りの商人に売りさばく、卸売りの商人。",
+"「港町」は、戦国大名などが、自分の本拠地のまわりに、家来の武士や商人・職人を集めてできた所。"
 ],
 "ans": [
 1
 ],
 "why": [
-"❌ この説明は「室町幕府」のこと。「惣」は、室町時代に、農民たちが自分たちでまとまって運営した村（惣村）。",
+"❌ この説明は「町衆」のこと。「馬借」は、馬の背に荷物をのせて運んだ運送業者。",
 "⭕ 正しい組み合わせ。",
-"❌ この説明は「山城の国一揆」のこと。「正長の土一揆」は、近江（滋賀県）の馬借の行動をきっかけに、京都周辺の農民たちが借金の帳消しを求めて、土倉や酒屋をおそった一揆。",
-"❌ この説明は「有田焼」のこと。「木綿」は、綿の実の繊維からつくる、あたたかく汗をよく吸う布。"
+"❌ この説明は「問屋」のこと。「土倉」は、お金を高い利子で貸した業者で、今の質屋にあたる。",
+"❌ この説明は「城下町」のこと。「港町」は、港を中心に発達した町。日明貿易でさかえた博多や堺のほか、兵庫・敦賀など。"
 ],
-"exp": "「木綿」はまちがい。その説明は「有田焼」のこと。<br>「正長の土一揆」はまちがい。その説明は「山城の国一揆」のこと。<br>「惣」はまちがい。その説明は「室町幕府」のこと。"
+"exp": "「馬借」はまちがい。その説明は「町衆」のこと。<br>「土倉」はまちがい。その説明は「問屋」のこと。<br>「港町」はまちがい。その説明は「城下町」のこと。"
 },
 {
 "q": "室町時代の社会・経済について、誤っているものを1つえらぼう",
 "opts": [
-"「寄合」は、惣村の農民たちが、神社などに集まって開いた話し合い。",
-"「土倉」は、お金を高い利子で貸した業者で、今の質屋にあたる。",
-"「馬借」は、馬の背に荷物をのせて運んだ運送業者。",
-"「町衆」は、品物を商人どうしや小売りの商人に売りさばく、卸売りの商人。"
+"「門前町」は、有名な寺社の門前に発達した町。",
+"「一揆」は、同じ目的のために、人々がかたく団結して行動すること。",
+"「町衆」は、動物の背に荷物をのせて運んだ運送業者。",
+"「明銭」は、明から輸入された銅銭。室町時代に国内で広く使われ、永楽通宝がよく知られている。"
 ],
 "ans": [
-3
+2
 ],
 "why": [
 "⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。",
-"⭕ 正しい組み合わせ。",
-"❌ この説明は「問屋」のこと。「町衆」は、京都の豊かな商人や職人たち。"
+"❌ この説明は「馬借」のこと。「町衆」は、京都の豊かな商人や職人たち。",
+"⭕ 正しい組み合わせ。"
 ],
-"exp": "「町衆」はまちがい。その説明は「問屋」のこと。"
+"exp": "「町衆」はまちがい。その説明は「馬借」のこと。"
 },
 {
 "q": "室町時代の社会・経済について、正しいものを2つえらぼう",
 "opts": [
-"「土倉」は、品物を商人どうしや小売りの商人に売りさばく、卸売りの商人。",
-"「明銭」は、明から輸入された銅銭。室町時代に国内で広く使われ、永楽通宝がよく知られている。",
+"「町衆」は、動物の背に荷物をのせて運んだ運送業者。",
+"「三毛作」は、同じ田畑で1年に3回、ちがう作物をつくること。",
 "「木綿」は、綿の実の繊維からつくる、あたたかく汗をよく吸う布。",
-"「馬借」は、京都の豊かな商人や職人たち。"
+"「土一揆」は、11年にわたって京都を中心に続いた大きな戦乱。"
 ],
 "ans": [
 1,
 2
 ],
 "why": [
-"❌ この説明は「問屋」のこと。「土倉」は、お金を高い利子で貸した業者で、今の質屋にあたる。",
+"❌ この説明は「馬借」のこと。「町衆」は、京都の豊かな商人や職人たち。",
 "⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。",
-"❌ この説明は「町衆」のこと。「馬借」は、馬の背に荷物をのせて運んだ運送業者。"
+"❌ この説明は「応仁の乱」のこと。「土一揆」は、農民や馬借などが団結して、年貢を減らすことや借金の帳消し（徳政）を求めておこした一揆。"
 ],
-"exp": "「馬借」はまちがい。その説明は「町衆」のこと。<br>「土倉」はまちがい。その説明は「問屋」のこと。"
+"exp": "「土一揆」はまちがい。その説明は「応仁の乱」のこと。<br>「町衆」はまちがい。その説明は「馬借」のこと。"
 },
 {
 "q": "室町時代の社会・経済について、正しいものをすべてえらぼう",
 "opts": [
-"「三毛作」は、1年のうちに同じ田で2種類の作物をつくること。",
-"「寄合」は、惣村の農民たちが、神社などに集まって開いた話し合い。",
-"「正長の土一揆」は、今の石川県で浄土真宗の信者たちが守護をたおし、約100年にわたって国を支配した一揆。",
-"「問屋」は、品物を問屋どうしや小売りの商人に売りさばく卸売りの商人。"
+"「門前町」は、有名な寺社の門前に発達した町。",
+"「三毛作」は、同じ田畑で1年に3回、ちがう作物をつくること。",
+"「惣」は、室町時代に、農民たちが自分たちでまとまって運営した村（惣村）。",
+"「一揆」は、同じ目的のために、人々がかたく団結して行動すること。"
 ],
 "ans": [
+0,
 1,
+2,
 3
 ],
 "why": [
-"❌ この説明は「二毛作」のこと。「三毛作」は、同じ田畑で1年に3回、ちがう作物をつくること。",
 "⭕ 正しい組み合わせ。",
-"❌ この説明は「加賀の一向一揆」のこと。「正長の土一揆」は、近江（滋賀県）の馬借の行動をきっかけに、京都周辺の農民たちが借金の帳消しを求めて、土倉や酒屋をおそった一揆。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「三毛作」はまちがい。その説明は「二毛作」のこと。<br>「正長の土一揆」はまちがい。その説明は「加賀の一向一揆」のこと。"
+"exp": "4つとも正しい組み合わせ。"
 },
 {
 "q": "室町時代の社会・経済について、正しいものを1つえらぼう",
 "opts": [
-"「一揆」は、11年にわたって京都を中心に続いた大きな戦乱。",
-"「町衆」は、動物の背に荷物をのせて運んだ運送業者。",
-"「港町」は、港を中心に発達した町。日明貿易でさかえた博多や堺のほか、兵庫・敦賀など。",
-"「三毛作」は、1年のうちに同じ田で2種類の作物をつくること。"
+"「明銭」は、明から輸入された銅銭。室町時代に国内で広く使われ、永楽通宝がよく知られている。",
+"「惣」は、同じ品物をあつかう商人や職人がつくった組合。",
+"「港町」は、戦国大名などが、自分の本拠地のまわりに、家来の武士や商人・職人を集めてできた所。",
+"「土倉」は、品物を商人どうしや小売りの商人に売りさばく、卸売りの商人。"
 ],
 "ans": [
-2
+0
 ],
 "why": [
-"❌ この説明は「応仁の乱」のこと。「一揆」は、同じ目的のために、人々がかたく団結して行動すること。",
-"❌ この説明は「馬借」のこと。「町衆」は、京都の豊かな商人や職人たち。",
 "⭕ 正しい組み合わせ。",
-"❌ この説明は「二毛作」のこと。「三毛作」は、同じ田畑で1年に3回、ちがう作物をつくること。"
+"❌ この説明は「座」のこと。「惣」は、室町時代に、農民たちが自分たちでまとまって運営した村（惣村）。",
+"❌ この説明は「城下町」のこと。「港町」は、港を中心に発達した町。日明貿易でさかえた博多や堺のほか、兵庫・敦賀など。",
+"❌ この説明は「問屋」のこと。「土倉」は、お金を高い利子で貸した業者で、今の質屋にあたる。"
 ],
-"exp": "「町衆」はまちがい。その説明は「馬借」のこと。<br>「三毛作」はまちがい。その説明は「二毛作」のこと。<br>「一揆」はまちがい。その説明は「応仁の乱」のこと。"
+"exp": "「惣」はまちがい。その説明は「座」のこと。<br>「土倉」はまちがい。その説明は「問屋」のこと。<br>「港町」はまちがい。その説明は「城下町」のこと。"
 },
 {
 "q": "室町時代の社会・経済について、誤っているものを1つえらぼう",
 "opts": [
-"「惣」は、室町時代に、農民たちが自分たちでまとまって運営した村（惣村）。",
-"「一揆」は、同じ目的のために、人々がかたく団結して行動すること。",
-"「港町」は、戦国大名などが、自分の本拠地のまわりに、家来の武士や商人・職人を集めてできた所。",
+"「寄合」は、惣村の農民たちが、神社などに集まって開いた話し合い。",
+"「問屋」は、品物を問屋どうしや小売りの商人に売りさばく卸売りの商人。",
+"「土一揆」は、11年にわたって京都を中心に続いた大きな戦乱。",
 "「特産物」は、その土地ならではの産物。"
 ],
 "ans": [
@@ -1140,31 +1142,30 @@ const APP = {
 "why": [
 "⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。",
-"❌ この説明は「城下町」のこと。「港町」は、港を中心に発達した町。日明貿易でさかえた博多や堺のほか、兵庫・敦賀など。",
+"❌ この説明は「応仁の乱」のこと。「土一揆」は、農民や馬借などが団結して、年貢を減らすことや借金の帳消し（徳政）を求めておこした一揆。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「港町」はまちがい。その説明は「城下町」のこと。"
+"exp": "「土一揆」はまちがい。その説明は「応仁の乱」のこと。"
 },
 {
 "q": "室町時代の社会・経済について、正しいものをすべてえらぼう",
 "opts": [
-"「門前町」は、有名な寺社の門前に発達した町。",
 "「特産物」は、その土地ならではの産物。",
-"「土一揆」は、農民や馬借などが団結して、年貢を減らすことや借金の帳消し（徳政）を求めておこした一揆。",
-"「問屋」は、動物の背に荷物をのせて運んだ運送業者。"
+"「問屋」は、品物を問屋どうしや小売りの商人に売りさばく卸売りの商人。",
+"「寄合」は、足利尊氏が京都に開いた武家の政権。",
+"「正長の土一揆」は、11年にわたって京都を中心に続いた大きな戦乱。"
 ],
 "ans": [
 0,
-1,
-2
+1
 ],
 "why": [
 "⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。",
-"⭕ 正しい組み合わせ。",
-"❌ この説明は「馬借」のこと。「問屋」は、品物を問屋どうしや小売りの商人に売りさばく卸売りの商人。"
+"❌ この説明は「室町幕府」のこと。「寄合」は、惣村の農民たちが、神社などに集まって開いた話し合い。",
+"❌ この説明は「応仁の乱」のこと。「正長の土一揆」は、近江（滋賀県）の馬借の行動をきっかけに、京都周辺の農民たちが借金の帳消しを求めて、土倉や酒屋をおそった一揆。"
 ],
-"exp": "「問屋」はまちがい。その説明は「馬借」のこと。"
+"exp": "「寄合」はまちがい。その説明は「室町幕府」のこと。<br>「正長の土一揆」はまちがい。その説明は「応仁の乱」のこと。"
 }
 ]
 },
@@ -1174,6 +1175,17 @@ const APP = {
 "intro": "室町の文化の言葉。説明を読んで、あてはまる言葉をえらぼう。",
 "ask": "あてはまる言葉は？",
 "qs": [
+{
+"q": "この説明にあてはまる言葉は？　床の間やちがい棚をもうけ、畳をしきつめ、ふすまや障子で部屋を仕切った建て方。室町時代に生まれ、今の和室のもとになった。銀閣と同じ敷地の東求堂の一室が代表。",
+"opts": [
+"書院造",
+"枯山水",
+"寝殿造",
+"校倉造"
+],
+"ans": 0,
+"exp": "書院造<br>💡平安時代の寝殿造は板の間で、部屋の仕切りが少なかった。書院造では畳をしきつめ、ふすまや障子で部屋を分けた。床の間に掛け軸や生け花をかざる習慣もここから生まれた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寝殿造</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">書院造</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">平安（貴族）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">室町（武士）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">床</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">板の間</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">畳をしきつめる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">仕切り</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">すだれ・屏風</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ふすま・障子</td></tr></table></div>"
+},
 {
 "q": "この説明にあてはまる言葉は？　足利義満に保護され、それまでの猿楽や田楽をもとに能を大成した親子。子は能の心得を書いた『風姿花伝』を残した。",
 "opts": [
@@ -1186,15 +1198,14 @@ const APP = {
 "exp": "観阿弥・世阿弥<br>💡父が観阿弥、子が世阿弥。将軍の保護を受けたことで能は武士の教養となり、今まで続く伝統芸能になった。世阿弥の『風姿花伝』の「秘すれば花」は有名な言葉。"
 },
 {
-"q": "この説明にあてはまる言葉は？　3代将軍足利義満のころの文化。公家の文化と武家の文化がまじり合い、金閣や、観阿弥・世阿弥の能に代表される、はなやかな文化。",
+"q": "この説明にあてはまる言葉は？　足利義満が京都の北山に建てた別荘の、3階建ての建物。義満の死後、鹿苑寺という寺になった。",
 "opts": [
-"北山文化",
-"東山文化",
-"国風文化",
-"白鳳文化"
+"金閣",
+"銀閣",
+"花の御所"
 ],
 "ans": 0,
-"exp": "北山文化<br>💡東山文化とくらべて覚えよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">北山文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">東山文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">将軍</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">3代 足利義満</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8代 足利義政</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特ちょう</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">はなやか（公家＋武家）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">簡素・落ち着き（禅の影響）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">建物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">金閣</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">銀閣・書院造</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">芸能・美術</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">能（観阿弥・世阿弥）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">水墨画（雪舟）・枯山水</td></tr></table></div>"
+"exp": "金閣：足利義満が京都の北山に建てた別荘の建物で、金ぱくがはられた3階建ての建物。義満の死後、鹿苑寺という寺になった。<br>💡1階は公家風の寝殿造、2階は武家風、3階は禅宗の仏殿風と、階ごとにつくりがちがう。公家と武家の両方の頂点に立った義満の力をあらわしている。"
 },
 {
 "q": "この説明にあてはまる言葉は？　明にわたって絵を学び、日本の水墨画を大成した禅僧。『天橋立図』や『秋冬山水図』などをえがいた。",
@@ -1207,37 +1218,15 @@ const APP = {
 "exp": "雪舟<br>💡子どものころ、しかられて柱にしばられたとき、こぼした涙で足の指でねずみをえがいたという話が有名。明にわたって本場の絵を学び、帰国後は各地を旅して日本の風景をえがいた。東山文化を代表する画家。"
 },
 {
-"q": "この説明にあてはまる言葉は？　黒一色の濃い・うすいだけで、山や川などの景色をえがいたもの。中国で学んだ雪舟が、日本風のえがき方をつくりあげた。",
+"q": "この説明にあてはまる言葉は？　水を使わずに、石と白い砂だけで山や川・海の景色をあらわした庭。禅寺で多くつくられ、京都の竜安寺（龍安寺）の石庭がよく知られている。",
 "opts": [
-"水墨画",
-"茶の湯",
-"狂言",
-"連歌"
+"枯山水",
+"書院造",
+"寝殿造",
+"校倉造"
 ],
 "ans": 0,
-"exp": "水墨画：墨の濃い・うすいだけで、山や川などの景色をえがく絵。中国で学んだ雪舟が、日本風の画法をつくりあげた。<br>💡中国の宋・元で発達した絵で、禅宗とともに日本に伝わった。色を使わず墨の濃さだけで表す簡素さが、禅や東山文化の好みに合った。雪舟は明で学び、日本の風景をえがく日本風の水墨画をつくりあげた。"
-},
-{
-"q": "この説明にあてはまる言葉は？　何人かで、五・七・五と七・七をかわるがわるつなげていく文芸。室町時代に武士や民衆の間でもさかんになった。",
-"opts": [
-"連歌",
-"狂言",
-"水墨画",
-"茶の湯"
-],
-"ans": 0,
-"exp": "連歌：何人かで、和歌の上の句（五・七・五）と下の句（七・七）をかわるがわるつなげていく文芸。室町時代に武士や民衆の間でもさかんになった。<br>💡江戸時代には、連歌の最初の五・七・五（発句）が独立して俳諧（俳句）となり、松尾芭蕉が芸術に高めた。"
-},
-{
-"q": "この説明にあてはまる言葉は？　8代将軍足利義政のころの文化。禅宗の影響を受けた、簡素で落ち着いた美しさを重んじ、銀閣や書院造、水墨画、枯山水の庭などが代表。",
-"opts": [
-"東山文化",
-"北山文化",
-"国風文化",
-"飛鳥文化"
-],
-"ans": 0,
-"exp": "東山文化<br>💡応仁の乱で世の中が荒れるなか、義政は東山に引きこもって静かな美しさを追い求めた。この文化は今の日本人のくらし（和室・生け花・茶の湯）のもとになっている。"
+"exp": "枯山水<br>💡禅宗では、ものごとの本質を見ることを大切にする。水を使わずに石と砂だけで景色をあらわすのは、余分なものをけずって想像させる禅の考え方の表れ。東山文化の簡素な美しさを代表する。"
 },
 {
 "q": "この説明にあてはまる言葉は？　足利義政が応仁の乱のあと、京都の東山に建てた別荘の2階建ての建物。下の階は書院造ふうで、義政の死後、慈照寺という寺になった。",
@@ -1250,69 +1239,81 @@ const APP = {
 "exp": "銀閣<br>💡名前は「銀閣」だが、銀ははられていない。金閣のはなやかさに対し、落ち着いた美しさを重んじた東山文化を代表する。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">金閣</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">銀閣</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">建てた人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">足利義満</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">足利義政</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寺の名</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鹿苑寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">慈照寺</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">階数</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">3階建て</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">2階建て</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">北山文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東山文化</td></tr></table></div>"
 },
 {
-"q": "この説明にあてはまる言葉は？　足利義満が京都の北山に建てた別荘の、3階建ての建物。義満の死後、鹿苑寺という寺になった。",
-"opts": [
-"金閣",
-"銀閣",
-"花の御所"
-],
-"ans": 0,
-"exp": "金閣：足利義満が京都の北山に建てた別荘の建物で、金ぱくがはられた3階建ての建物。義満の死後、鹿苑寺という寺になった。<br>💡1階は公家風の寝殿造、2階は武家風、3階は禅宗の仏殿風と、階ごとにつくりがちがう。公家と武家の両方の頂点に立った義満の力をあらわしている。"
-},
-{
-"q": "この説明にあてはまる言葉は？　室町時代に生まれた、絵入りの短い物語。「浦島太郎」「一寸法師」「物くさ太郎」など、庶民にも親しまれた。",
-"opts": [
-"御伽草子",
-"狂言",
-"能",
-"茶の湯"
-],
-"ans": 0,
-"exp": "御伽草子<br>💡それまでの文学は貴族や僧のものだったが、御伽草子は庶民が楽しめるわかりやすい話。「物くさ太郎」のように身分の低い者が出世する話もあり、下剋上の時代の気分をあらわしている。"
-},
-{
 "q": "この説明にあてはまる言葉は？　客をもてなす作法。禅寺で始まり、室町時代に武士や町の人々の間にも広まった。のちに千利休が大成した。",
 "opts": [
 "茶の湯",
-"水墨画",
+"狂言",
 "御伽草子",
-"狂言"
+"能"
 ],
 "ans": 0,
 "exp": "茶の湯：茶をたてて客をもてなす作法。禅寺で始まり、室町時代に武士や町の人々の間にも広まった。<br>💡のちに千利休が大成した。"
 },
 {
-"q": "この説明にあてはまる言葉は？　床の間やちがい棚をもうけ、畳をしきつめ、ふすまや障子で部屋を仕切った建て方。室町時代に生まれ、今の和室のもとになった。銀閣と同じ敷地の東求堂の一室が代表。",
+"q": "この説明にあてはまる言葉は？　室町時代に生まれた、絵入りの短い物語。「浦島太郎」「一寸法師」「物くさ太郎」など、庶民にも親しまれた。",
 "opts": [
-"書院造",
-"枯山水",
-"寝殿造",
-"竪穴住居"
+"御伽草子",
+"茶の湯",
+"狂言",
+"連歌"
 ],
 "ans": 0,
-"exp": "書院造<br>💡平安時代の寝殿造は板の間で、部屋の仕切りが少なかった。書院造では畳をしきつめ、ふすまや障子で部屋を分けた。床の間に掛け軸や生け花をかざる習慣もここから生まれた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寝殿造</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">書院造</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">平安（貴族）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">室町（武士）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">床</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">板の間</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">畳をしきつめる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">仕切り</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">すだれ・屏風</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ふすま・障子</td></tr></table></div>"
+"exp": "御伽草子<br>💡それまでの文学は貴族や僧のものだったが、御伽草子は庶民が楽しめるわかりやすい話。「物くさ太郎」のように身分の低い者が出世する話もあり、下剋上の時代の気分をあらわしている。"
+},
+{
+"q": "この説明にあてはまる言葉は？　黒一色の濃い・うすいだけで、山や川などの景色をえがいたもの。中国で学んだ雪舟が、日本風のえがき方をつくりあげた。",
+"opts": [
+"水墨画",
+"連歌",
+"御伽草子",
+"二条河原落書"
+],
+"ans": 0,
+"exp": "水墨画：墨の濃い・うすいだけで、山や川などの景色をえがく絵。中国で学んだ雪舟が、日本風の画法をつくりあげた。<br>💡中国の宋・元で発達した絵で、禅宗とともに日本に伝わった。色を使わず墨の濃さだけで表す簡素さが、禅や東山文化の好みに合った。雪舟は明で学び、日本の風景をえがく日本風の水墨画をつくりあげた。"
 },
 {
 "q": "この説明にあてはまる言葉は？　能の合間に演じられた、こっけいなせりふ劇。当時の話しことばを使い、大名や僧をからかうような内容が多く、民衆に喜ばれた。",
 "opts": [
 "狂言",
-"茶の湯",
+"連歌",
 "御伽草子",
-"水墨画"
+"茶の湯"
 ],
 "ans": 0,
 "exp": "狂言<br>💡能がまじめで重い話なのに対し、狂言は笑い。大名や僧をからかう内容が民衆に喜ばれたのは、下の者が上の者に負けない力をつけてきた時代だったから。"
 },
 {
-"q": "この説明にあてはまる言葉は？　水を使わずに、石と白い砂だけで山や川・海の景色をあらわした庭。禅寺で多くつくられ、京都の竜安寺（龍安寺）の石庭がよく知られている。",
+"q": "この説明にあてはまる言葉は？　何人かで、五・七・五と七・七をかわるがわるつなげていく文芸。室町時代に武士や民衆の間でもさかんになった。",
 "opts": [
-"枯山水",
-"書院造",
-"寝殿造",
-"校倉造"
+"連歌",
+"能",
+"茶の湯",
+"御伽草子"
 ],
 "ans": 0,
-"exp": "枯山水<br>💡禅宗では、ものごとの本質を見ることを大切にする。水を使わずに石と砂だけで景色をあらわすのは、余分なものをけずって想像させる禅の考え方の表れ。東山文化の簡素な美しさを代表する。"
+"exp": "連歌：何人かで、和歌の上の句（五・七・五）と下の句（七・七）をかわるがわるつなげていく文芸。室町時代に武士や民衆の間でもさかんになった。<br>💡江戸時代には、連歌の最初の五・七・五（発句）が独立して俳諧（俳句）となり、松尾芭蕉が芸術に高めた。"
+},
+{
+"q": "この説明にあてはまる言葉は？　8代将軍足利義政のころの文化。禅宗の影響を受けた、簡素で落ち着いた美しさを重んじ、銀閣や書院造、水墨画、枯山水の庭などが代表。",
+"opts": [
+"東山文化",
+"北山文化",
+"国風文化",
+"白鳳文化"
+],
+"ans": 0,
+"exp": "東山文化<br>💡応仁の乱で世の中が荒れるなか、義政は東山に引きこもって静かな美しさを追い求めた。この文化は今の日本人のくらし（和室・生け花・茶の湯）のもとになっている。"
+},
+{
+"q": "この説明にあてはまる言葉は？　3代将軍足利義満のころの文化。公家の文化と武家の文化がまじり合い、金閣や、観阿弥・世阿弥の能に代表される、はなやかな文化。",
+"opts": [
+"北山文化",
+"東山文化",
+"国風文化",
+"天平文化"
+],
+"ans": 0,
+"exp": "北山文化<br>💡東山文化とくらべて覚えよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">北山文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">東山文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">将軍</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">3代 足利義満</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8代 足利義政</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特ちょう</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">はなやか（公家＋武家）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">簡素・落ち着き（禅の影響）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">建物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">金閣</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">銀閣・書院造</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">芸能・美術</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">能（観阿弥・世阿弥）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">水墨画（雪舟）・枯山水</td></tr></table></div>"
 }
 ]
 },
@@ -1323,54 +1324,36 @@ const APP = {
 "q": "説明を読んで、＿＿に入る言葉を書こう",
 "qs": [
 {
-"cloze": "足利義政が応仁の乱のあと、京都の東山に建てた別荘の2階建ての建物。下の階は書院造ふうで、義政の死後、慈照寺という寺になった。<br>👉 答え：＿＿",
+"cloze": "8代将軍足利義政のころの文化。禅宗の影響を受けた、簡素で落ち着いた美しさを重んじ、銀閣や書院造、水墨画、枯山水の庭などが代表。<br>👉 答え：＿＿",
 "ans": [
-"銀閣",
-"銀閣寺",
-"慈照寺銀閣"
+"東山文化"
 ],
 "kana": [
-"ぎんかく",
-"ぎんかくじ",
-"じしょうじぎんかく"
+"ひがしやまぶんか"
 ],
 "choices": [
-"銀閣",
-"金閣",
-"花の御所"
+"東山文化",
+"北山文化",
+"国風文化",
+"白鳳文化"
 ],
-"exp": "銀閣<br>💡名前は「銀閣」だが、銀ははられていない。金閣のはなやかさに対し、落ち着いた美しさを重んじた東山文化を代表する。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">金閣</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">銀閣</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">建てた人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">足利義満</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">足利義政</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寺の名</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鹿苑寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">慈照寺</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">階数</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">3階建て</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">2階建て</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">北山文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東山文化</td></tr></table></div>"
+"exp": "東山文化<br>💡応仁の乱で世の中が荒れるなか、義政は東山に引きこもって静かな美しさを追い求めた。この文化は今の日本人のくらし（和室・生け花・茶の湯）のもとになっている。"
 },
 {
-"cloze": "明にわたって絵を学び、日本の水墨画を大成した禅僧。『天橋立図』や『秋冬山水図』などをえがいた。<br>👉 答え：＿＿",
+"cloze": "3代将軍足利義満のころの文化。公家の文化と武家の文化がまじり合い、金閣や、観阿弥・世阿弥の能に代表される、はなやかな文化。<br>👉 答え：＿＿",
 "ans": [
-"雪舟"
+"北山文化"
 ],
 "kana": [
-"せっしゅう"
+"きたやまぶんか"
 ],
 "choices": [
-"雪舟",
-"運慶",
-"観阿弥・世阿弥"
+"北山文化",
+"東山文化",
+"国風文化",
+"天平文化"
 ],
-"exp": "雪舟<br>💡子どものころ、しかられて柱にしばられたとき、こぼした涙で足の指でねずみをえがいたという話が有名。明にわたって本場の絵を学び、帰国後は各地を旅して日本の風景をえがいた。東山文化を代表する画家。"
-},
-{
-"cloze": "室町時代に生まれた、絵入りの短い物語。「浦島太郎」「一寸法師」「物くさ太郎」など、庶民にも親しまれた。<br>👉 答え：＿＿",
-"ans": [
-"御伽草子"
-],
-"kana": [
-"おとぎぞうし"
-],
-"choices": [
-"御伽草子",
-"狂言",
-"能",
-"茶の湯"
-],
-"exp": "御伽草子<br>💡それまでの文学は貴族や僧のものだったが、御伽草子は庶民が楽しめるわかりやすい話。「物くさ太郎」のように身分の低い者が出世する話もあり、下剋上の時代の気分をあらわしている。"
+"exp": "北山文化<br>💡東山文化とくらべて覚えよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">北山文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">東山文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">将軍</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">3代 足利義満</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8代 足利義政</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特ちょう</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">はなやか（公家＋武家）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">簡素・落ち着き（禅の影響）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">建物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">金閣</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">銀閣・書院造</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">芸能・美術</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">能（観阿弥・世阿弥）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">水墨画（雪舟）・枯山水</td></tr></table></div>"
 },
 {
 "cloze": "黒一色の濃い・うすいだけで、山や川などの景色をえがいたもの。中国で学んだ雪舟が、日本風のえがき方をつくりあげた。<br>👉 答え：＿＿",
@@ -1384,63 +1367,26 @@ const APP = {
 ],
 "choices": [
 "水墨画",
-"茶の湯",
-"狂言",
-"連歌"
+"連歌",
+"御伽草子",
+"二条河原落書"
 ],
 "exp": "水墨画<br>💡中国の宋・元で発達した絵で、禅宗とともに日本に伝わった。色を使わず墨の濃さだけで表す簡素さが、禅や東山文化の好みに合った。雪舟は明で学び、日本の風景をえがく日本風の水墨画をつくりあげた。"
 },
 {
-"cloze": "何人かで、五・七・五と七・七をかわるがわるつなげていく文芸。室町時代に武士や民衆の間でもさかんになった。<br>👉 答え：＿＿",
+"cloze": "足利義満が京都の北山に建てた別荘の、3階建ての建物。義満の死後、鹿苑寺という寺になった。<br>👉 答え：＿＿",
 "ans": [
-"連歌"
+"金閣"
 ],
 "kana": [
-"れんが"
+"きんかく"
 ],
 "choices": [
-"連歌",
-"狂言",
-"水墨画",
-"茶の湯"
+"金閣",
+"銀閣",
+"花の御所"
 ],
-"exp": "連歌<br>💡江戸時代には、連歌の最初の五・七・五（発句）が独立して俳諧（俳句）となり、松尾芭蕉が芸術に高めた。"
-},
-{
-"cloze": "足利義満に保護され、それまでの猿楽や田楽をもとに能を大成した親子。子は能の心得を書いた『風姿花伝』を残した。<br>👉 答え：＿＿",
-"ans": [
-"観阿弥・世阿弥"
-],
-"kana": [
-"かんあみぜあみ"
-],
-"choices": [
-"観阿弥・世阿弥",
-"運慶・快慶",
-"最澄・空海",
-"法然・親鸞"
-],
-"exp": "観阿弥・世阿弥<br>💡父が観阿弥、子が世阿弥。将軍の保護を受けたことで能は武士の教養となり、今まで続く伝統芸能になった。世阿弥の『風姿花伝』の「秘すれば花」は有名な言葉。"
-},
-{
-"cloze": "客をもてなす作法。禅寺で始まり、室町時代に武士や町の人々の間にも広まった。のちに千利休が大成した。<br>👉 答え：＿＿",
-"ans": [
-"茶の湯",
-"茶道",
-"わび茶"
-],
-"kana": [
-"ちゃのゆ",
-"さどう",
-"わびちゃ"
-],
-"choices": [
-"茶の湯",
-"水墨画",
-"御伽草子",
-"狂言"
-],
-"exp": "茶の湯<br>💡のちに千利休が大成した。"
+"exp": "金閣<br>💡1階は公家風の寝殿造、2階は武家風、3階は禅宗の仏殿風と、階ごとにつくりがちがう。公家と武家の両方の頂点に立った義満の力をあらわしている。"
 },
 {
 "cloze": "水を使わずに、石と白い砂だけで山や川・海の景色をあらわした庭。禅寺で多くつくられ、京都の竜安寺（龍安寺）の石庭がよく知られている。<br>👉 答え：＿＿",
@@ -1459,35 +1405,87 @@ const APP = {
 "exp": "枯山水<br>💡禅宗では、ものごとの本質を見ることを大切にする。水を使わずに石と砂だけで景色をあらわすのは、余分なものをけずって想像させる禅の考え方の表れ。東山文化の簡素な美しさを代表する。"
 },
 {
-"cloze": "8代将軍足利義政のころの文化。禅宗の影響を受けた、簡素で落ち着いた美しさを重んじ、銀閣や書院造、水墨画、枯山水の庭などが代表。<br>👉 答え：＿＿",
+"cloze": "能の合間に演じられた、こっけいなせりふ劇。当時の話しことばを使い、大名や僧をからかうような内容が多く、民衆に喜ばれた。<br>👉 答え：＿＿",
 "ans": [
-"東山文化"
+"狂言"
 ],
 "kana": [
-"ひがしやまぶんか"
+"きょうげん"
 ],
 "choices": [
-"東山文化",
-"北山文化",
-"国風文化",
-"飛鳥文化"
+"狂言",
+"連歌",
+"御伽草子",
+"茶の湯"
 ],
-"exp": "東山文化<br>💡応仁の乱で世の中が荒れるなか、義政は東山に引きこもって静かな美しさを追い求めた。この文化は今の日本人のくらし（和室・生け花・茶の湯）のもとになっている。"
+"exp": "狂言<br>💡能がまじめで重い話なのに対し、狂言は笑い。大名や僧をからかう内容が民衆に喜ばれたのは、下の者が上の者に負けない力をつけてきた時代だったから。"
 },
 {
-"cloze": "足利義満が京都の北山に建てた別荘の、3階建ての建物。義満の死後、鹿苑寺という寺になった。<br>👉 答え：＿＿",
+"cloze": "客をもてなす作法。禅寺で始まり、室町時代に武士や町の人々の間にも広まった。のちに千利休が大成した。<br>👉 答え：＿＿",
 "ans": [
-"金閣"
+"茶の湯",
+"茶道",
+"わび茶"
 ],
 "kana": [
-"きんかく"
+"ちゃのゆ",
+"さどう",
+"わびちゃ"
 ],
 "choices": [
-"金閣",
-"銀閣",
-"花の御所"
+"茶の湯",
+"狂言",
+"御伽草子",
+"能"
 ],
-"exp": "金閣<br>💡1階は公家風の寝殿造、2階は武家風、3階は禅宗の仏殿風と、階ごとにつくりがちがう。公家と武家の両方の頂点に立った義満の力をあらわしている。"
+"exp": "茶の湯<br>💡のちに千利休が大成した。"
+},
+{
+"cloze": "床の間やちがい棚をもうけ、畳をしきつめ、ふすまや障子で部屋を仕切った建て方。室町時代に生まれ、今の和室のもとになった。銀閣と同じ敷地の東求堂の一室が代表。<br>👉 答え：＿＿",
+"ans": [
+"書院造"
+],
+"kana": [
+"しょいんづくり"
+],
+"choices": [
+"書院造",
+"枯山水",
+"寝殿造",
+"校倉造"
+],
+"exp": "書院造<br>💡平安時代の寝殿造は板の間で、部屋の仕切りが少なかった。書院造では畳をしきつめ、ふすまや障子で部屋を分けた。床の間に掛け軸や生け花をかざる習慣もここから生まれた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寝殿造</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">書院造</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">平安（貴族）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">室町（武士）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">床</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">板の間</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">畳をしきつめる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">仕切り</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">すだれ・屏風</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ふすま・障子</td></tr></table></div>"
+},
+{
+"cloze": "足利義満に保護され、それまでの猿楽や田楽をもとに能を大成した親子。子は能の心得を書いた『風姿花伝』を残した。<br>👉 答え：＿＿",
+"ans": [
+"観阿弥・世阿弥"
+],
+"kana": [
+"かんあみぜあみ"
+],
+"choices": [
+"観阿弥・世阿弥",
+"運慶・快慶",
+"最澄・空海",
+"法然・親鸞"
+],
+"exp": "観阿弥・世阿弥<br>💡父が観阿弥、子が世阿弥。将軍の保護を受けたことで能は武士の教養となり、今まで続く伝統芸能になった。世阿弥の『風姿花伝』の「秘すれば花」は有名な言葉。"
+},
+{
+"cloze": "明にわたって絵を学び、日本の水墨画を大成した禅僧。『天橋立図』や『秋冬山水図』などをえがいた。<br>👉 答え：＿＿",
+"ans": [
+"雪舟"
+],
+"kana": [
+"せっしゅう"
+],
+"choices": [
+"雪舟",
+"運慶",
+"観阿弥・世阿弥"
+],
+"exp": "雪舟<br>💡子どものころ、しかられて柱にしばられたとき、こぼした涙で足の指でねずみをえがいたという話が有名。明にわたって本場の絵を学び、帰国後は各地を旅して日本の風景をえがいた。東山文化を代表する画家。"
 }
 ]
 },
@@ -1499,137 +1497,139 @@ const APP = {
 {
 "q": "室町時代の文化について、正しいものを1つえらぼう",
 "opts": [
-"「北山文化」は、3代将軍足利義満のころの文化。",
-"「銀閣」は、足利義満が京都の北山に建てた別荘の、3階建ての建物。",
-"「枯山水」は、床の間やちがい棚をもうけ、畳をしきつめ、ふすまや障子で部屋を仕切った建て方。",
-"「金閣」は、足利義政が応仁の乱のあと、京都の東山に建てた別荘の2階建ての建物。"
+"「東山文化」は、3代将軍足利義満のころの文化。",
+"「書院造」は、床の間やちがい棚をもうけ、畳をしきつめ、ふすまや障子で部屋を仕切った建て方。",
+"「茶の湯」は、何人かで、五・七・五と七・七をかわるがわるつなげていく文芸。",
+"「北山文化」は、8代将軍足利義政のころの文化。"
 ],
 "ans": [
-0
+1
 ],
 "why": [
+"❌ この説明は「北山文化」のこと。「東山文化」は、8代将軍足利義政のころの文化。",
 "⭕ 正しい組み合わせ。",
-"❌ この説明は「金閣」のこと。「銀閣」は、足利義政が応仁の乱のあと、京都の東山に建てた別荘の2階建ての建物。",
-"❌ この説明は「書院造」のこと。「枯山水」は、水を使わずに、石と白い砂だけで山や川・海の景色をあらわした庭。",
-"❌ この説明は「銀閣」のこと。「金閣」は、足利義満が京都の北山に建てた別荘の建物で、金ぱくがはられた3階建ての建物。"
+"❌ この説明は「連歌」のこと。「茶の湯」は、茶をたてて客をもてなす作法。",
+"❌ この説明は「東山文化」のこと。「北山文化」は、3代将軍足利義満のころの文化。"
 ],
-"exp": "「銀閣」はまちがい。その説明は「金閣」のこと。<br>「金閣」はまちがい。その説明は「銀閣」のこと。<br>「枯山水」はまちがい。その説明は「書院造」のこと。"
+"exp": "「東山文化」はまちがい。その説明は「北山文化」のこと。<br>「北山文化」はまちがい。その説明は「東山文化」のこと。<br>「茶の湯」はまちがい。その説明は「連歌」のこと。"
 },
 {
 "q": "室町時代の文化について、誤っているものを1つえらぼう",
 "opts": [
-"「茶の湯」は、黒一色の濃い・うすいだけで、山や川などの景色をえがいたもの。",
-"「狂言」は、能の合間に演じられた、こっけいなせりふ劇。",
 "「東山文化」は、8代将軍足利義政のころの文化。",
+"「連歌」は、何人かで、和歌の上の句（五・七・五）と下の句（七・七）をかわるがわるつなげていく文芸。",
+"「北山文化」は、織田信長・豊臣秀吉のころの、大名や大商人の力と富を反映した、豪華でスケールの大きな文化。",
 "「書院造」は、床の間やちがい棚をもうけ、畳をしきつめ、ふすまや障子で部屋を仕切った建て方。"
 ],
 "ans": [
-0
+2
 ],
 "why": [
-"❌ この説明は「水墨画」のこと。「茶の湯」は、茶をたてて客をもてなす作法。",
 "⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。",
+"❌ この説明は「桃山文化」のこと。「北山文化」は、3代将軍足利義満のころの文化。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「茶の湯」はまちがい。その説明は「水墨画」のこと。"
+"exp": "「北山文化」はまちがい。その説明は「桃山文化」のこと。"
 },
 {
 "q": "室町時代の文化について、正しいものを2つえらぼう",
 "opts": [
-"「北山文化」は、織田信長・豊臣秀吉のころの、大名や大商人の力と富を反映した、豪華でスケールの大きな文化。",
-"「東山文化」は、8代将軍足利義政のころの文化。",
-"「枯山水」は、床の間やちがい棚をもうけ、畳をしきつめ、ふすまや障子で部屋を仕切った建て方。",
-"「水墨画」は、墨の濃い・うすいだけで、山や川などの景色をえがく絵。"
+"「連歌」は、何人かで、和歌の上の句（五・七・五）と下の句（七・七）をかわるがわるつなげていく文芸。",
+"「金閣」は、足利義政が応仁の乱のあと、京都の東山に建てた別荘の2階建ての建物。",
+"「茶の湯」は、室町時代に生まれた、絵入りの短い物語。",
+"「狂言」は、能の合間に演じられた、こっけいなせりふ劇。"
 ],
 "ans": [
-1,
+0,
 3
 ],
 "why": [
-"❌ この説明は「桃山文化」のこと。「北山文化」は、3代将軍足利義満のころの文化。",
 "⭕ 正しい組み合わせ。",
-"❌ この説明は「書院造」のこと。「枯山水」は、水を使わずに、石と白い砂だけで山や川・海の景色をあらわした庭。",
+"❌ この説明は「銀閣」のこと。「金閣」は、足利義満が京都の北山に建てた別荘の建物で、金ぱくがはられた3階建ての建物。",
+"❌ この説明は「御伽草子」のこと。「茶の湯」は、茶をたてて客をもてなす作法。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「枯山水」はまちがい。その説明は「書院造」のこと。<br>「北山文化」はまちがい。その説明は「桃山文化」のこと。"
+"exp": "「金閣」はまちがい。その説明は「銀閣」のこと。<br>「茶の湯」はまちがい。その説明は「御伽草子」のこと。"
 },
 {
 "q": "室町時代の文化について、正しいものをすべてえらぼう",
 "opts": [
-"「雪舟」は、金ぱくの地に、あざやかな色で力強い絵をえがいた画家。",
-"「書院造」は、水を使わずに、石と白い砂だけで山や川・海の景色をあらわした庭。",
-"「連歌」は、何人かで、和歌の上の句（五・七・五）と下の句（七・七）をかわるがわるつなげていく文芸。",
-"「能」は、足利義満の保護を受けて、観阿弥・世阿弥の親子が大成した芸能。"
+"「枯山水」は、水を使わずに、石と白い砂だけで山や川・海の景色をあらわした庭。",
+"「雪舟」は、明にわたって絵を学び、日本の水墨画を大成した禅僧。",
+"「御伽草子」は、室町時代に生まれた、絵入りの短い物語。",
+"「能」は、何人かで、五・七・五と七・七をかわるがわるつなげていく文芸。"
 ],
 "ans": [
-2,
-3
+0,
+1,
+2
 ],
 "why": [
-"❌ この説明は「狩野永徳」のこと。「雪舟」は、明にわたって絵を学び、日本の水墨画を大成した禅僧。",
-"❌ この説明は「枯山水」のこと。「書院造」は、床の間やちがい棚をもうけ、畳をしきつめ、ふすまや障子で部屋を仕切った建て方。",
 "⭕ 正しい組み合わせ。",
-"⭕ 正しい組み合わせ。"
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「連歌」のこと。「能」は、足利義満の保護を受けて、観阿弥・世阿弥の親子が大成した芸能。"
 ],
-"exp": "「雪舟」はまちがい。その説明は「狩野永徳」のこと。<br>「書院造」はまちがい。その説明は「枯山水」のこと。"
+"exp": "「能」はまちがい。その説明は「連歌」のこと。"
 },
 {
 "q": "室町時代の文化について、正しいものを1つえらぼう",
 "opts": [
-"「雪舟」は、鎌倉時代を代表する仏師。",
-"「能」は、黒一色の濃い・うすいだけで、山や川などの景色をえがいたもの。",
-"「茶の湯」は、室町時代に生まれた、絵入りの短い物語。",
-"「連歌」は、何人かで、和歌の上の句（五・七・五）と下の句（七・七）をかわるがわるつなげていく文芸。"
+"「狂言」は、客をもてなす作法。禅寺で始まり、室町時代に武士や町の人々の間にも広まった。",
+"「枯山水」は、床の間やちがい棚をもうけ、畳をしきつめ、ふすまや障子で部屋を仕切った建て方。",
+"「雪舟」は、明にわたって絵を学び、日本の水墨画を大成した禅僧。",
+"「観阿弥・世阿弥」は、堺の大商人で、豊臣秀吉に仕えた茶人。"
 ],
 "ans": [
-3
+2
 ],
 "why": [
-"❌ この説明は「運慶」のこと。「雪舟」は、明にわたって絵を学び、日本の水墨画を大成した禅僧。",
-"❌ この説明は「水墨画」のこと。「能」は、足利義満の保護を受けて、観阿弥・世阿弥の親子が大成した芸能。",
-"❌ この説明は「御伽草子」のこと。「茶の湯」は、茶をたてて客をもてなす作法。",
-"⭕ 正しい組み合わせ。"
+"❌ この説明は「茶の湯」のこと。「狂言」は、能の合間に演じられた、こっけいなせりふ劇。",
+"❌ この説明は「書院造」のこと。「枯山水」は、水を使わずに、石と白い砂だけで山や川・海の景色をあらわした庭。",
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「千利休」のこと。「観阿弥・世阿弥」は、足利義満に保護され、それまでの猿楽や田楽をもとに能を大成した親子。"
 ],
-"exp": "「雪舟」はまちがい。その説明は「運慶」のこと。<br>「能」はまちがい。その説明は「水墨画」のこと。<br>「茶の湯」はまちがい。その説明は「御伽草子」のこと。"
+"exp": "「観阿弥・世阿弥」はまちがい。その説明は「千利休」のこと。<br>「枯山水」はまちがい。その説明は「書院造」のこと。<br>「狂言」はまちがい。その説明は「茶の湯」のこと。"
 },
 {
 "q": "室町時代の文化について、誤っているものを1つえらぼう",
 "opts": [
-"「水墨画」は、墨の濃い・うすいだけで、山や川などの景色をえがく絵。",
-"「御伽草子」は、能の合間に演じられた、こっけいなせりふ劇。",
-"「銀閣」は、足利義政が応仁の乱のあと、京都の東山に建てた別荘の2階建ての建物。",
-"「観阿弥・世阿弥」は、足利義満に保護され、それまでの猿楽や田楽をもとに能を大成した親子。"
+"「金閣」は、足利義満が京都の北山に建てた別荘の建物で、金ぱくがはられた3階建ての建物。",
+"「水墨画」は、何人かで、五・七・五と七・七をかわるがわるつなげていく文芸。",
+"「観阿弥・世阿弥」は、足利義満に保護され、それまでの猿楽や田楽をもとに能を大成した親子。",
+"「御伽草子」は、室町時代に生まれた、絵入りの短い物語。"
 ],
 "ans": [
 1
 ],
 "why": [
 "⭕ 正しい組み合わせ。",
-"❌ この説明は「狂言」のこと。「御伽草子」は、室町時代に生まれた、絵入りの短い物語。",
+"❌ この説明は「連歌」のこと。「水墨画」は、墨の濃い・うすいだけで、山や川などの景色をえがく絵。",
 "⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「御伽草子」はまちがい。その説明は「狂言」のこと。"
+"exp": "「水墨画」はまちがい。その説明は「連歌」のこと。"
 },
 {
 "q": "室町時代の文化について、正しいものをすべてえらぼう",
 "opts": [
-"「観阿弥・世阿弥」は、17世紀のはじめに京都で、はなやかなおどりを始めた女性。",
-"「狂言」は、能の合間に演じられた、こっけいなせりふ劇。",
-"「金閣」は、足利義政が応仁の乱のあと、京都の東山に建てた別荘の2階建ての建物。",
-"「御伽草子」は、何人かで、五・七・五と七・七をかわるがわるつなげていく文芸。"
+"「北山文化」は、3代将軍足利義満のころの文化。",
+"「能」は、室町時代に生まれた、絵入りの短い物語。",
+"「茶の湯」は、何人かで、五・七・五と七・七をかわるがわるつなげていく文芸。",
+"「銀閣」は、足利義政が応仁の乱のあと、京都の東山に建てた別荘の2階建ての建物。"
 ],
 "ans": [
-1
+0,
+3
 ],
 "why": [
-"❌ この説明は「出雲の阿国」のこと。「観阿弥・世阿弥」は、足利義満に保護され、それまでの猿楽や田楽をもとに能を大成した親子。",
 "⭕ 正しい組み合わせ。",
-"❌ この説明は「銀閣」のこと。「金閣」は、足利義満が京都の北山に建てた別荘の建物で、金ぱくがはられた3階建ての建物。",
-"❌ この説明は「連歌」のこと。「御伽草子」は、室町時代に生まれた、絵入りの短い物語。"
+"❌ この説明は「御伽草子」のこと。「能」は、足利義満の保護を受けて、観阿弥・世阿弥の親子が大成した芸能。",
+"❌ この説明は「連歌」のこと。「茶の湯」は、茶をたてて客をもてなす作法。",
+"⭕ 正しい組み合わせ。"
 ],
-"exp": "「金閣」はまちがい。その説明は「銀閣」のこと。<br>「観阿弥・世阿弥」はまちがい。その説明は「出雲の阿国」のこと。<br>「御伽草子」はまちがい。その説明は「連歌」のこと。"
+"exp": "「能」はまちがい。その説明は「御伽草子」のこと。<br>「茶の湯」はまちがい。その説明は「連歌」のこと。"
 }
 ]
 },
@@ -1640,37 +1640,26 @@ const APP = {
 "ask": "あてはまる言葉は？",
 "qs": [
 {
-"q": "この説明にあてはまる言葉は？　朝鮮半島や中国の沿岸をあらした海賊。はじめは九州北部や瀬戸内海の日本人が多かった。",
-"opts": [
-"倭寇",
-"守護大名",
-"問屋",
-"土倉"
-],
-"ans": 0,
-"exp": "倭寇<br>💡倭寇がさかんになったのは、南北朝の争乱で日本の取りしまりがゆるんでいたから。明は倭寇に困って日本に取りしまりを求め、義満がそれにこたえたことで、明との正式な貿易が始まった。倭寇（原因）→勘合貿易（結果）という流れが大事。"
-},
-{
-"q": "この説明にあてはまる言葉は？　明との貿易で、正式な貿易船と海賊船とを見分けるために使った合い札。",
-"opts": [
-"勘合",
-"かな文字",
-"金印",
-"戸籍"
-],
-"ans": 0,
-"exp": "勘合<br>💡1枚の紙を2つに分け、片方を日本、片方を明が持ち、明の港で照らし合わせて本物の貿易船か確かめた。倭寇とまちがえられないための工夫。"
-},
-{
 "q": "この説明にあてはまる言葉は？　14世紀後半に、元を北に追いはらって中国に成立した王朝。まわりの国々に朝貢をもとめ、日本には海賊の取りしまりを求めた。",
 "opts": [
 "明",
 "宋",
-"秦",
-"魏"
+"隋",
+"漢"
 ],
 "ans": 0,
 "exp": "明<br>💡元（モンゴル）を追いはらい、漢民族が建てた王朝。まわりの国に貢ぎ物を送らせ、皇帝が国王と認めるかわりに貿易を許した（朝貢）。日本には倭寇の取りしまりを求めた。"
+},
+{
+"q": "この説明にあてはまる言葉は？　朝鮮半島や中国の沿岸をあらした海賊。はじめは九州北部や瀬戸内海の日本人が多かった。",
+"opts": [
+"倭寇",
+"土倉",
+"守護大名",
+"問屋"
+],
+"ans": 0,
+"exp": "倭寇<br>💡倭寇がさかんになったのは、南北朝の争乱で日本の取りしまりがゆるんでいたから。明は倭寇に困って日本に取りしまりを求め、義満がそれにこたえたことで、明との正式な貿易が始まった。倭寇（原因）→勘合貿易（結果）という流れが大事。"
 },
 {
 "q": "この説明にあてはまる言葉は？　高麗にかわって、15世紀に日本のとなりの半島をおさめていた国。独自の文字であるハングルをつくった。日本とも貿易を行い、木綿や仏教の経典などが日本に入った。",
@@ -1706,11 +1695,22 @@ const APP = {
 "q": "この説明にあてはまる言葉は？　15世紀前半に、沖縄島の3つの勢力が統一されてできた国。首里を都とし、日本・中国・朝鮮・東南アジアをむすぶ中継貿易で栄えた。",
 "opts": [
 "琉球王国",
-"ルソン",
-"シャム"
+"シャム",
+"ルソン"
 ],
 "ans": 0,
 "exp": "琉球王国<br>💡山が少なく、売れる産物が多くない島国だったが、海の道の真ん中という場所を生かして中継貿易で栄えた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこから</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">何を</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">刀剣・扇</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">中国（明）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・陶磁器</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東南アジア</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">こしょう・象牙</td></tr></table></div>それぞれの品を別の国へ売った。"
+},
+{
+"q": "この説明にあてはまる言葉は？　明との貿易で、正式な貿易船と海賊船とを見分けるために使った合い札。",
+"opts": [
+"勘合",
+"かな文字",
+"金印",
+"戸籍"
+],
+"ans": 0,
+"exp": "勘合<br>💡1枚の紙を2つに分け、片方を日本、片方を明が持ち、明の港で照らし合わせて本物の貿易船か確かめた。倭寇とまちがえられないための工夫。"
 }
 ]
 },
@@ -1721,19 +1721,19 @@ const APP = {
 "q": "説明を読んで、＿＿に入る言葉を書こう",
 "qs": [
 {
-"cloze": "ある国から買い入れた品物を、手を加えずにほかの国へ売る貿易。琉球王国が東アジアと東南アジアの間で行った。<br>👉 答え：＿＿",
+"cloze": "足利義満が始めた、中国の明との貿易（日明貿易）。正式な貿易船であることを示す合い札を使ったことから、この名がある。日本からは刀剣・銅・硫黄などを送り、明からは銅銭・生糸・絹織物・陶磁器などを手に入れた。<br>👉 答え：＿＿",
 "ans": [
-"中継貿易"
+"勘合貿易"
 ],
 "kana": [
-"ちゅうけいぼうえき"
+"かんごうぼうえき"
 ],
 "choices": [
-"中継貿易",
 "勘合貿易",
+"中継貿易",
 "日宋貿易"
 ],
-"exp": "中継貿易<br>💡自分の国の産物ではなく「よその品を運んで売る」ことでもうける貿易。琉球は日本・中国・朝鮮・東南アジアの間にあるという場所を生かした。"
+"exp": "勘合貿易<br>💡平安末の日宋貿易とくらべよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日宋貿易</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日明（勘合）貿易</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">始めた人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">平清盛</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">足利義満</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">形</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">商人による貿易</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">朝貢の形（日本国王として）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">輸入品</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宋銭・陶磁器・書物</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">明銭（永楽通宝）・生糸・絹織物</td></tr></table></div>どちらも中国のお金が大量に入り、日本の商業が発達するもとになった。"
 },
 {
 "cloze": "14世紀後半に、元を北に追いはらって中国に成立した王朝。まわりの国々に朝貢をもとめ、日本には海賊の取りしまりを求めた。<br>👉 答え：＿＿",
@@ -1746,8 +1746,8 @@ const APP = {
 "choices": [
 "明",
 "宋",
-"秦",
-"魏"
+"隋",
+"漢"
 ],
 "exp": "明<br>💡元（モンゴル）を追いはらい、漢民族が建てた王朝。まわりの国に貢ぎ物を送らせ、皇帝が国王と認めるかわりに貿易を許した（朝貢）。日本には倭寇の取りしまりを求めた。"
 },
@@ -1767,37 +1767,6 @@ const APP = {
 "exp": "朝鮮<br>💡高麗（鎌倉時代の元寇で兵を出させられた国）のあとにできた国。日本からは銅や硫黄を送り、朝鮮からは木綿や大蔵経（仏教の経典）が入った。木綿は日本人の衣服を大きく変えた。"
 },
 {
-"cloze": "朝鮮半島や中国の沿岸をあらした海賊。はじめは九州北部や瀬戸内海の日本人が多かった。<br>👉 答え：＿＿",
-"ans": [
-"倭寇"
-],
-"kana": [
-"わこう"
-],
-"choices": [
-"倭寇",
-"守護大名",
-"問屋",
-"土倉"
-],
-"exp": "倭寇<br>💡倭寇がさかんになったのは、南北朝の争乱で日本の取りしまりがゆるんでいたから。明は倭寇に困って日本に取りしまりを求め、義満がそれにこたえたことで、明との正式な貿易が始まった。倭寇（原因）→勘合貿易（結果）という流れが大事。"
-},
-{
-"cloze": "15世紀前半に、沖縄島の3つの勢力が統一されてできた国。首里を都とし、日本・中国・朝鮮・東南アジアをむすぶ中継貿易で栄えた。<br>👉 答え：＿＿",
-"ans": [
-"琉球王国"
-],
-"kana": [
-"りゅうきゅうおうこく"
-],
-"choices": [
-"琉球王国",
-"ルソン",
-"シャム"
-],
-"exp": "琉球王国<br>💡山が少なく、売れる産物が多くない島国だったが、海の道の真ん中という場所を生かして中継貿易で栄えた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこから</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">何を</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">刀剣・扇</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">中国（明）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・陶磁器</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東南アジア</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">こしょう・象牙</td></tr></table></div>それぞれの品を別の国へ売った。"
-},
-{
 "cloze": "明との貿易で、正式な貿易船と海賊船とを見分けるために使った合い札。<br>👉 答え：＿＿",
 "ans": [
 "勘合"
@@ -1814,26 +1783,103 @@ const APP = {
 "exp": "勘合<br>💡1枚の紙を2つに分け、片方を日本、片方を明が持ち、明の港で照らし合わせて本物の貿易船か確かめた。倭寇とまちがえられないための工夫。"
 },
 {
-"cloze": "足利義満が始めた、中国の明との貿易（日明貿易）。正式な貿易船であることを示す合い札を使ったことから、この名がある。日本からは刀剣・銅・硫黄などを送り、明からは銅銭・生糸・絹織物・陶磁器などを手に入れた。<br>👉 答え：＿＿",
+"cloze": "15世紀前半に、沖縄島の3つの勢力が統一されてできた国。首里を都とし、日本・中国・朝鮮・東南アジアをむすぶ中継貿易で栄えた。<br>👉 答え：＿＿",
 "ans": [
-"勘合貿易"
+"琉球王国"
 ],
 "kana": [
-"かんごうぼうえき"
+"りゅうきゅうおうこく"
 ],
 "choices": [
-"勘合貿易",
+"琉球王国",
+"シャム",
+"ルソン"
+],
+"exp": "琉球王国<br>💡山が少なく、売れる産物が多くない島国だったが、海の道の真ん中という場所を生かして中継貿易で栄えた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこから</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">何を</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">刀剣・扇</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">中国（明）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・陶磁器</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東南アジア</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">こしょう・象牙</td></tr></table></div>それぞれの品を別の国へ売った。"
+},
+{
+"cloze": "ある国から買い入れた品物を、手を加えずにほかの国へ売る貿易。琉球王国が東アジアと東南アジアの間で行った。<br>👉 答え：＿＿",
+"ans": [
+"中継貿易"
+],
+"kana": [
+"ちゅうけいぼうえき"
+],
+"choices": [
 "中継貿易",
+"勘合貿易",
 "日宋貿易"
 ],
-"exp": "勘合貿易<br>💡平安末の日宋貿易とくらべよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日宋貿易</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日明（勘合）貿易</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">始めた人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">平清盛</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">足利義満</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">形</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">商人による貿易</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">朝貢の形（日本国王として）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">輸入品</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宋銭・陶磁器・書物</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">明銭（永楽通宝）・生糸・絹織物</td></tr></table></div>どちらも中国のお金が大量に入り、日本の商業が発達するもとになった。"
+"exp": "中継貿易<br>💡自分の国の産物ではなく「よその品を運んで売る」ことでもうける貿易。琉球は日本・中国・朝鮮・東南アジアの間にあるという場所を生かした。"
+},
+{
+"cloze": "朝鮮半島や中国の沿岸をあらした海賊。はじめは九州北部や瀬戸内海の日本人が多かった。<br>👉 答え：＿＿",
+"ans": [
+"倭寇"
+],
+"kana": [
+"わこう"
+],
+"choices": [
+"倭寇",
+"土倉",
+"守護大名",
+"問屋"
+],
+"exp": "倭寇<br>💡倭寇がさかんになったのは、南北朝の争乱で日本の取りしまりがゆるんでいたから。明は倭寇に困って日本に取りしまりを求め、義満がそれにこたえたことで、明との正式な貿易が始まった。倭寇（原因）→勘合貿易（結果）という流れが大事。"
+}
+]
+},
+{
+"type": "tf",
+"name": "外交のことば③（正誤問題）",
+"intro": "室町の外交の言葉と説明の組み合わせ。正しい？まちがい？「1つ」「2つ」「すべて」「誤っているもの」をよく読もう。",
+"qs": [
+{
+"q": "室町時代の外交について、誤っているものを1つえらぼう",
+"opts": [
+"「琉球王国」は、15世紀前半に、沖縄島の3つの勢力が統一されてできた国。",
+"「倭寇」は、朝鮮半島や中国の沿岸をあらした海賊。",
+"「中継貿易」は、足利義満が始めた、中国の明との貿易（日明貿易）。",
+"「勘合」は、明との貿易で、正式な貿易船と海賊船とを見分けるために使った合い札。"
+],
+"ans": [
+2
+],
+"why": [
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「勘合貿易」のこと。「中継貿易」は、ある国から買い入れた品物を、手を加えずにほかの国へ売る貿易。",
+"⭕ 正しい組み合わせ。"
+],
+"exp": "「中継貿易」はまちがい。その説明は「勘合貿易」のこと。"
+},
+{
+"q": "室町時代の外交について、正しいものを2つえらぼう",
+"opts": [
+"「中継貿易」は、足利義満が始めた、中国の明との貿易（日明貿易）。",
+"「琉球王国」は、15世紀前半に、沖縄島の3つの勢力が統一されてできた国。",
+"「朝鮮」は、14世紀末、高麗にかわって朝鮮半島にできた国。",
+"「勘合貿易」は、ある国から買い入れた品物を、手を加えずにほかの国へ売る貿易。"
+],
+"ans": [
+1,
+2
+],
+"why": [
+"❌ この説明は「勘合貿易」のこと。「中継貿易」は、ある国から買い入れた品物を、手を加えずにほかの国へ売る貿易。",
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「中継貿易」のこと。「勘合貿易」は、足利義満が始めた、中国の明との貿易（日明貿易）。"
+],
+"exp": "「中継貿易」はまちがい。その説明は「勘合貿易」のこと。<br>「勘合貿易」はまちがい。その説明は「中継貿易」のこと。"
 }
 ]
 },
 {
 "type": "map",
 "name": "地図でさがせ！",
-"intro": "室町の地名を、地図の上でさがそう。●をタップして答えてね。",
+"intro": "室町の地名を、地図の上でさがそう。●や都道府県をタップして答えてね。",
 "qs": [
 {
 "q": "足利義満が花の御所を建てた場所は、どこにある？",
@@ -2460,7 +2506,7 @@ function stageEnd(){
   app.innerHTML=`<div class="card center">
     <div class="band" style="text-align:left"><div class="k">ステージクリア！</div><div class="t">${PICMAIN(st)?"🖼 ":""}${st.name}</div></div>
     <div class="small" style="font-weight:800">正答率</div><div class="score">${pct}<span style="font-size:22px">%</span></div><div class="small">1回目で正解 ${got} / ${tot}問</div>
-    <div style="font-weight:800">${pct>=90?"🎉 かんぺき！":pct>=70?"👍 いい調子！":"💪 もう一回やると、もっとのびる！"}</div>
+    <div style="font-weight:800">${pct===100?"🎉 かんぺき！":pct>=90?"🌟 すばらしい！":pct>=70?"👍 いい調子！":"💪 もう一回やると、もっとのびる！"}</div>
     ${st.summary?`<div class="exp" style="text-align:left">${st.summary}</div>`:""}
     ${!last?`<button class="btn main" onclick="S.pi++;S.si=S.plan[S.pi];stageIntro()">次のステージへ ▶</button>`:(S.si<APP.stages.length-1?`<button class="btn main" onclick="S.plan.push(${S.si+1});S.pi++;S.si=${S.si+1};stageIntro()">次のステージ「${APP.stages[S.si+1].name}」へ ▶${earnBadge([APP.stages[S.si+1]])?"<br>"+earnBadge([APP.stages[S.si+1]]):""}</button>`:"")}
     <button class="btn sub" onclick="finalScreen()">ここで結果を見る 🏆</button>
@@ -2484,7 +2530,7 @@ function finalScreen(){
   </div>
   ${S.miss.length?`<div class="card" style="margin-top:16px"><h2>🔁 まちがえたところ（${S.miss.length}）</h2>
     ${S.miss.map(m=>`<div class="miss"><span class="small">${APP.stages[m.si].name}</span><br>${m.q}<br>→ <b>${m.a}</b></div>`).join("")}
-    </div>`:`<div class="card center" style="margin-top:16px"><h2>🎉 ノーミス！</h2></div>`}
+    </div>`:S.total?`<div class="card center" style="margin-top:16px"><h2>🎉 ノーミス！</h2></div>`:""}
   ${missStages.length?`<button class="btn main" onclick="startRun(${JSON.stringify(missStages)})">まちがえたステージだけもう一度</button>`:""}
   <button class="btn ${missStages.length?"sub":"main"}" onclick="goTitle()">タイトルにもどる</button>`;
   toTop();
@@ -2794,6 +2840,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612221605"></script>
+<script src="tf.js?v=202612221618"></script>
 </body>
 </html>

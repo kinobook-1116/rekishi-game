@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612221605"></script><script src="admin.js?v=202612221605"></script>
+<head><script src="cloud.js?v=202612221618"></script><script src="admin.js?v=202612221618"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>奈良の相談役 ～聖武天皇と鑑真～</title>
@@ -188,7 +188,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612221605"></script><script src="hubkit.js?v=202612221605"></script><script src="items.js?v=202612221605"></script><script src="cats.js?v=202612221605"></script><script src="maps.js?v=202612221605"></script><script src="simmaps/sim-nara.js?v=88426fa2"></script>
+</script><script src="buddy.js?v=202612221618"></script><script src="hubkit.js?v=202612221618"></script><script src="items.js?v=202612221618"></script><script src="cats.js?v=202612221618"></script><script src="maps.js?v=202612221618"></script><script src="simmaps/sim-nara.js?v=88426fa2"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -259,11 +259,11 @@ const CHAPTERS=[
  {no:"第2章",title:"聖武天皇と大仏",years:"740〜752年",color:"var(--c6)",
   leader:{face:"👑",name:"聖武天皇",role:"仏教の力で国を守ろうとする天皇"},
   intro:"ききんや病気の流行、反乱。世の中の不安がおさまらない。聖武天皇は、仏教の力にたよろうと考える。",
-  keywords:["国分寺・国分尼寺（741年）","大仏造立の詔（743年）","行基","墾田永年私財法（743年）","大仏の開眼（752年）"],
+  keywords:["国分寺・国分尼寺（741年）","東大寺の大仏","行基","墾田永年私財法（743年）","大仏の開眼（752年）"],
   scenes:[
-   SC({y:"741年",t:"病気やききんが続いて、国が不安だ。仏教の力で国を守るために、国ごとに寺を建てさせよう。",q:"国ごとに建てさせる、この寺を何とよぶ？",cq:true,ci:["国分寺", "国分寺と国分尼寺", "国分寺・国分尼寺", "国分尼寺"],ck:["こくぶんじ", "こくぶんにじ"],
+   SC({y:"741年",t:"病気やききんが続いて、国が不安だ。仏教の力で国を守るために、国ごとに、僧の寺と尼の寺を建てさせよう。",q:"国ごとに建てさせる、僧の寺の方を何とよぶ？",cq:true,ci:["国分寺", "国分寺と国分尼寺", "国分寺・国分尼寺"],ck:["こくぶんじ"],
     c:[["国分寺"], ["延暦寺", "天皇「延暦寺？ 聞いたことがないのう。わたしは、国ごとに一つずつ建てる寺の話をしておるのじゃ」", "延暦寺は平安時代の初めに最澄が比叡山に開いた。"], ["中尊寺", "天皇「中尊寺？ 聞いたことがない名じゃ。国ごとに建てる寺の名を言うてくれ」", "中尊寺は平泉の寺で、平安時代の終わりに奥州藤原氏が金色堂などを建てて栄えた。"], ["金剛峯寺", "天皇「金剛峯寺？ 聞いたことがない名じゃ。国ごとに建てる寺の名を言うてくれ」", "金剛峯寺は平安時代の初めに空海が高野山に開いた。"]],
-    h:"『国』ごとに『分けて』建てる寺じゃ。女性の僧（尼）のための寺もある。",
+    h:"『国』ごとに『分けて』建てる寺じゃ。尼の寺の名には、これに『尼』の字が入る。",
     wq:"天皇「国分寺の中心となる、都の総国分寺は？」",
     w:[["東大寺"],
        ["法隆寺","天皇「法隆寺は斑鳩にある、聖徳太子の寺じゃ。わたしは平城京に、新しく大きな寺を建てるのじゃ」","法隆寺は飛鳥時代に聖徳太子が建てた。"],
@@ -301,7 +301,7 @@ const CHAPTERS=[
  {no:"第3章",title:"海をこえて来た僧",years:"753年〜",color:"var(--c4)",
   leader:{face:"🙏🏻",name:"鑑真",role:"唐の高僧"},
   intro:"日本には、正しい戒律を授けられる僧が足りなかった。唐の高僧・鑑真は、日本へ行く決心をする。",
-  keywords:["遣唐使","鑑真の来日（753年）","唐招提寺","阿倍仲麻呂","正倉院・天平文化"],
+  keywords:["遣唐使","鑑真の来日（753年）","唐招提寺","正倉院・天平文化"],
   scenes:[
    SC({y:"753年",t:"唐から日本へわたろうとして、5度も船が失敗し、目も見えなくなりました。それでも6度目の航海で、ついに日本に着きました。日本には、正しく僧を認める決まりを授けられる者がいなかったのです。",q:"わたしが日本の僧に授けた、僧が守るべききまりを何という？",cq:true,ci:["戒律"],ck:["かいりつ"],
     c:[["戒律"], ["律令", "「律令は、国を治めるための法律ですね。わたしが授けたのは、僧が守るべききまりですよ」", "律令は大宝律令など、国のしくみと刑罰のきまり。"], ["念仏", "「念仏は、仏の名をとなえることですね。わたしが授けたのは、僧が守るべききまりです」", "念仏は平安時代の中ごろから広まった。"], ["題目", "「題目？ 聞いたことのない言葉です。わたしが授けたのは、僧が守るべききまりです」", "題目（南無妙法蓮華経）は鎌倉時代に日蓮が広めた。"]],
@@ -478,7 +478,10 @@ function hintData(step){
   const h = step===1 ? s.hint1 : s.hint2;
   const showC = !(stepInput(s,step)&&!state.fb[step]) && !stepMap(s,step);
   const vis = step===1 ? plain(s.text)+plain(s.q)+(showC?s.choices.map(x=>x.t).join(""):"") : plain(s.why.q)+(showC?s.why.choices.map(x=>x.t).join(""):"");
-  const words = (s.words||[]).filter(w=>vis.indexOf(w[0])>=0);
+  /* 答えの言葉（名前を問う短い正解）の説明は出さない。問いの文にもう出ている言葉ならよい */
+  const ask = step===1 ? plain(s.text)+plain(s.q) : plain(s.why.q);
+  const oks = (step===1?s.choices:s.why.choices).filter(x=>x.ok).map(x=>plain(x.t)).filter(t=>t.length<=12);
+  const words = (s.words||[]).filter(w=>vis.indexOf(w[0])>=0 && (ask.indexOf(w[0])>=0 || !oks.some(t=>t.indexOf(w[0])>=0)));
   return (h||words.length) ? {h, words} : null;
 }
 function hintHTML(step){
@@ -517,6 +520,8 @@ function tally(ok, step, wrong, note){
   state.tallied[step]=true;
   const {ci,si} = cur();
   if(state.review){ if(ok) rScore++; return; }
+  /* 前の場面にもどって解き直しても、数えるのは最初の1回だけ */
+  const sk=ci+"-"+si+"-"+step; state.seen=state.seen||{}; if(state.seen[sk]) return; state.seen[sk]=1;
   state.total++;
   if(ok) state.score++;
   else state.missed.push({ci, si, step, wrong, note:note||""});
@@ -743,11 +748,13 @@ function chapterEnd(){
     ${hasNext
       ? `<button class="btn main" onclick="nextChapter()">次の章へ ▶</button><button class="btn sub" onclick="finalScreen()">ここまでの結果を見る</button>`
       : `<button class="btn main" onclick="finalScreen()">結果を見る 🏆</button>
-         ${state.plan.length===1 && nextIdx<CHAPTERS.length ? `<button class="btn sub" onclick="startGame([${nextIdx}])">続けて${CHAPTERS[nextIdx].no}「${CHAPTERS[nextIdx].title}」へ ▶</button>`:""}`}
+         ${nextIdx<CHAPTERS.length && !state.plan.includes(nextIdx) ? `<button class="btn sub" onclick="contChapter(${nextIdx})">続けて${CHAPTERS[nextIdx].no}「${CHAPTERS[nextIdx].title}」へ ▶</button>`:""}`}
   </div>`;
   toTop();
 }
 
+/* 1章ずつ続けて遊んだときも、最後の結果は遊んだ章ぜんぶの合計にする（2026-12-22 Museの報告：最終章だけの成績になっていた） */
+function contChapter(i){ state.plan.push(i); nextChapter(); }
 function nextChapter(){ state.pi++; state.ci = state.plan[state.pi]; chapterIntro(); }
 
 function summaryTable(){ return typeof SUMMARY==="function"?SUMMARY():""; }
@@ -764,6 +771,7 @@ function finalScreen(){
     <div class="small" style="font-weight:700">あなたの相談役ランク</div>
     <div class="rank">${r.name}</div>
     <div class="scorebig">${state.score}<span style="font-size:24px"> / ${state.total}</span></div>
+    <div class="small">1回目で正解した数／答えた問題の数${played.length&&played.length<CHAPTERS.length?`（遊んだ${played.length}つの章の合計。全部で${CHAPTERS.length}章）`:""}</div>
     <p style="font-weight:700">${r.msg}</p>
     <div class="chap-list" style="text-align:left">
       ${played.map(i=>{const c=CHAPTERS[i];const g=state.chapScore[i];return `<div><i style="background:${c.color}"></i>${c.title}<span style="margin-left:auto;font-weight:800">${Math.round(g/chapQ(c)*100)}%</span></div>`}).join("")}
@@ -774,7 +782,7 @@ function finalScreen(){
     <h2>🔁 復習リスト（${state.missed.length}問）</h2>
     ${state.missed.map(m=>{const c=CHAPTERS[m.ci], s=c.scenes[m.si]; const list = m.step===1?s.choices:s.why.choices; const ok=list.filter(x=>x.ok).map(x=>x.t).join("・"); const q = m.step===1 ? s.text.replace(/<br>/g," ")+"<br>→ "+s.q : s.why.q;
       return `<div class="miss"><div class="t">${c.no} ${c.title}・${s.year}・${m.step===1?"助言":"なぜ？"}</div><div style="font-weight:700">${q}</div><div class="small">あなたの答え：${m.wrong}</div><div class="ans">正解：${ok}</div>${m.note?`<div class="small" style="color:#5a3a33">${m.note}</div>`:""}</div>`}).join("")}
-  </div>`:`<div class="card center" style="margin-top:18px"><h2>🎉 パーフェクト！</h2><p>選択肢の順番は毎回変わるので、もう一度やっても力だめしになるよ。</p></div>`}
+  </div>`:state.total?`<div class="card center" style="margin-top:18px"><h2>🎉 パーフェクト！</h2><p>選択肢の順番は毎回変わるので、もう一度やっても力だめしになるよ。</p></div>`:""}
   ${summaryTable()}
   ${state.missed.length?`<button class="btn main" onclick="retryMissed()">まちがえた場面だけ挑戦する</button>`:""}
   <button class="btn ${state.missed.length?"sub":"main"}" onclick="titleScreen()">タイトルにもどる</button>`;

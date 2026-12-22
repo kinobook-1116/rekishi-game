@@ -327,7 +327,7 @@ window.ADMIN = (function () {
       if (!s) { window.startRun([si]); s = S(); }
       if (!Array.isArray(s.plan)) s.plan = [];
       if (s.plan.indexOf(si) < 0) s.plan.push(si);
-      var same = s.si === si && s.stTotal != null && k !== 0;
+      var same = s.si === si && s.stTotal != null && !(k === 0 && atEnd());
       s.pi = s.plan.indexOf(si); s.si = si;
       var st = A[si];
       /* 同じステージの中でめくるだけのときは、正答率の数えはじめをもどさない（結果が「0/1問」になっていた。2026-12-22 Museの報告） */
@@ -349,20 +349,28 @@ window.ADMIN = (function () {
       try { window.scrollTo(0, 0); } catch (e) { }
     }
     function cur() { var s = S(); if (!s) return null; var st = stages()[s.si]; return { s: s, st: st, k: idxOf(st, s) || 0 }; }
+    function atEnd() { return /ステージクリア/.test((document.querySelector("#app .band .k") || {}).textContent || ""); }
+    function atFinal() { return !!document.querySelector("#app .rank") && !document.querySelector("#app .band"); }
     function inQ() { return !!document.querySelector("#app .opt,#app .mdot,#app .mc,#app #ansIn,#app .bin,#app .card .q"); }
     function next() {
       var c = cur(); if (!c) return go(0, 0);
-      /* ステージのはじめの画面なら、その1問目。ステージ結果の画面なら、次のステージへ */
-      if (!inQ()) return document.querySelector('#app [onclick="play()"]') ? go(c.s.si, 0) : go(c.s.si + 1, 0);
+      if (atFinal()) return;   /* さいごのまとめの画面では、これより先はない */
+      /* ステージのはじめの画面なら、その1問目。ステージ結果の画面なら、次のステージへ（最後のステージなら、まとめの結果へ） */
+      if (atEnd()) { if (c.s.si + 1 < stages().length) return go(c.s.si + 1, 0); return window.finalScreen(); }
+      if (!inQ() && document.querySelector('#app [onclick="play()"]')) return go(c.s.si, 0);
       if (c.k < cnt(c.st) - 1) return go(c.s.si, c.k + 1);
-      go(c.s.si + 1, 0);
+      /* 最後の問題のあとは、かならずステージ結果の画面を見せる（結果が出ずに次のステージへ飛んでいた。2026-12-22 Museの報告） */
+      window.stageEnd();
+      var skip = cnt(c.st) - (S().total - S().stTotal), card = document.querySelector("#app .card");
+      if (c.st.type !== "match" && c.st.type !== "order" && skip > 0 && card) card.insertAdjacentHTML("afterbegin", '<div class="small" style="margin-bottom:8px;color:#8b1e1e;font-weight:700">🔑 「次の問題」でとばした' + skip + '問は、正答率に数えていません</div>');
     }
     function prev() {
       var c = cur(); if (!c) return go(0, 0);
+      if (atEnd()) return go(c.s.si, "last");
       if (c.k > 0) return go(c.s.si, c.k - 1);
       if (c.s.si > 0) go(c.s.si - 1, "last");
     }
-    function where() { var c = cur(); if (!c) return ""; return "ステージ" + (c.s.si + 1) + "・" + (c.k + 1) + "/" + cnt(c.st); }
+    function where() { var c = cur(); if (!c) return ""; return "ステージ" + (c.s.si + 1) + "・" + Math.min(c.k + 1, cnt(c.st)) + "/" + cnt(c.st); }
     var upd = navBar(prev, next, where);
     /* 「次へ」で進んだときも、下の「ステージ○・○/○」を今の問題に合わせる */
     ["header", "drawPick", "drawTf", "drawType", "drawFlow", "drawMap", "drawSort"].forEach(function (n) { wrapAfter(n, upd); });
@@ -411,22 +419,30 @@ window.ADMIN = (function () {
     function start(ci) { var s0 = st(); if (!s0 || s0.ci == null || !s0.plan) window.startGame(chs().map(function (c, i) { return i; })); var s = st(); s.plan = chs().map(function (c, i) { return i; }); s.review = false; s.ci = ci; s.pi = ci; }
     function go(ci, si, step) {
       var C = chs(); if (ci < 0 || ci >= C.length) return;
-      var s0 = st(), same = !!s0 && s0.ci === ci && s0.chapStart != null && (si !== 0 || step === 2);
+      var s0 = st(), same = !!s0 && s0.ci === ci && s0.chapStart != null && s0.mode === "scene";
       start(ci); var s = st(); s.si = Math.max(0, Math.min(si === "last" ? C[ci].scenes.length - 1 : si, C[ci].scenes.length - 1)); if (!same) s.chapStart = s.score;
       window.scene();
-      if (step === 2 && C[ci].scenes[s.si].why) window.toWhy();
+      if (step === 2 && C[ci].scenes[s.si].why) {
+        window.toWhy();
+        /* 1段目に答えずに進んだとき、答えたように見えないようにする（2026-12-22 Museの報告） */
+        var ad = document.querySelector("#app .adopted"), ok1 = C[ci].scenes[s.si].choices.filter(function (x) { return x.ok; })[0];
+        if (ad && ok1) ad.innerHTML = "🔑 1段目は、まだ答えていません（正解は「" + ok1.t + "」）";
+      }
     }
     function cur() { var s = st(); if (!s || s.ci == null || !chs()[s.ci]) return null; if (s.review) { var r = G("retryList")[G("ri")]; return { ci: r.ci, si: r.si, step: s.step || 1, s: s }; } return { ci: s.ci, si: s.si, step: s.step || 1, s: s, inScene: s.mode === "scene" }; }
     function next() {
       var c = cur(), C = chs(); if (!c) return go(0, 0, 1);
-      if (!c.inScene) return go(c.ci, c.si, 1);
+      if (c.s.mode === "final") return;
+      if (!c.inScene) { if (c.s.mode === "chapEnd") return c.ci + 1 < C.length ? go(c.ci + 1, 0, 1) : window.finalScreen(); return go(c.ci, c.si, 1); }
       var sc = C[c.ci].scenes[c.si];
       if (c.step === 1 && sc.why) return go(c.ci, c.si, 2);
       if (c.si < C[c.ci].scenes.length - 1) return go(c.ci, c.si + 1, 1);
-      go(c.ci + 1, 0, 1);
+      /* 章の最後のあとは、かならず章のまとめを出す（2026-12-22 Museの報告） */
+      if (!c.s.review) window.chapterEnd();
     }
     function prev() {
       var c = cur(), C = chs(); if (!c) return go(0, 0, 1);
+      if (c.s.mode === "chapEnd" || c.s.mode === "final") return go(c.ci, c.si, C[c.ci].scenes[c.si].why ? 2 : 1);
       if (c.inScene && c.step === 2) return go(c.ci, c.si, 1);
       if (c.si > 0) { var p = C[c.ci].scenes[c.si - 1]; return go(c.ci, c.si - 1, p.why ? 2 : 1); }
       if (c.ci > 0) { var pc = C[c.ci - 1].scenes, l = pc[pc.length - 1]; go(c.ci - 1, "last", l.why ? 2 : 1); }

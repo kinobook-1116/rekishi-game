@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612221605"></script><script src="admin.js?v=202612221605"></script>
+<head><script src="cloud.js?v=202612221618"></script><script src="admin.js?v=202612221618"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>享保の改革の相談役 ～8代将軍徳川吉宗～</title>
@@ -188,7 +188,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612221605"></script><script src="hubkit.js?v=202612221605"></script><script src="items.js?v=202612221605"></script><script src="cats.js?v=202612221605"></script><script src="maps.js?v=202612221605"></script><script src="simmaps/sim-yoshimune.js?v=9596c440"></script>
+</script><script src="buddy.js?v=202612221618"></script><script src="hubkit.js?v=202612221618"></script><script src="items.js?v=202612221618"></script><script src="cats.js?v=202612221618"></script><script src="maps.js?v=202612221618"></script><script src="simmaps/sim-yoshimune.js?v=9596c440"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -222,7 +222,7 @@ const CHAPTERS=[
  {no:"第1章",title:"財政を立て直せ",years:"1716〜1730年ごろ",color:"var(--c6)",
   leader:{face:"🌾",name:"徳川吉宗",role:"8代将軍（紀伊藩主から）"},
   intro:"幕府の財政は苦しい。紀伊藩から将軍になった吉宗は、家康の時代の政治を手本に改革を始めた。",
-  keywords:["質素・倹約","上げ米の制","新田開発","米将軍"],
+  keywords:["質素・倹約","上げ米の制","新田開発","米将軍・大阪の米市場"],
   scenes:[
    SC({y:"1716年",t:"紀伊藩から将軍になった。幕府の金庫がさびしい。わし自身も武士たちも質素・倹約につとめ、幕府の政治を立て直そう。",q:"わしが行う、この改革を何という？",cq:true,ci:["享保の改革"],ck:["きょうほうのかいかく"],
     c:[["享保の改革"], ["寛政の改革", "吉宗「寛政？ 聞いたことのない年号じゃ。いまの年号をつけた名じゃぞ」", "寛政の改革は、のちに老中松平定信が行う（1787年〜）。"], ["天保の改革", "吉宗「天保？ 聞いたことのない年号じゃ。いまの年号をつけた名じゃぞ」", "天保の改革は、のちに老中水野忠邦が行う（1841年〜）。"], ["大化の改新", "吉宗「大化の改新は、はるか昔、中大兄皇子が始めた改革じゃ。わしの改革には、いまの年号の名をつけたい」", "大化の改新は645年。"]],
@@ -263,7 +263,7 @@ const CHAPTERS=[
  {no:"第2章",title:"政治と学問の改革",years:"1720〜1745年",color:"var(--c3)",
   leader:{face:"⚖️",name:"江戸の町奉行",role:"江戸の町の裁判や警察を受けもつ"},
   intro:"財政だけではない。裁判や人々の声、新しい学問にも吉宗は目を向けた。",
-  keywords:["公事方御定書","目安箱","漢訳洋書の輸入をゆるめる","青木昆陽・さつまいも"],
+  keywords:["公事方御定書","目安箱","漢訳洋書の輸入をゆるめる","蘭学"],
   scenes:[
    SC({y:"1742年",t:"裁判の判決が奉行によってばらばらでは困ります。どうしましょう？",
     c:[["裁判や刑罰の基準となる法律をまとめる"],
@@ -453,7 +453,10 @@ function hintData(step){
   const h = step===1 ? s.hint1 : s.hint2;
   const showC = !(stepInput(s,step)&&!state.fb[step]) && !stepMap(s,step);
   const vis = step===1 ? plain(s.text)+plain(s.q)+(showC?s.choices.map(x=>x.t).join(""):"") : plain(s.why.q)+(showC?s.why.choices.map(x=>x.t).join(""):"");
-  const words = (s.words||[]).filter(w=>vis.indexOf(w[0])>=0);
+  /* 答えの言葉（名前を問う短い正解）の説明は出さない。問いの文にもう出ている言葉ならよい */
+  const ask = step===1 ? plain(s.text)+plain(s.q) : plain(s.why.q);
+  const oks = (step===1?s.choices:s.why.choices).filter(x=>x.ok).map(x=>plain(x.t)).filter(t=>t.length<=12);
+  const words = (s.words||[]).filter(w=>vis.indexOf(w[0])>=0 && (ask.indexOf(w[0])>=0 || !oks.some(t=>t.indexOf(w[0])>=0)));
   return (h||words.length) ? {h, words} : null;
 }
 function hintHTML(step){
@@ -492,6 +495,8 @@ function tally(ok, step, wrong, note){
   state.tallied[step]=true;
   const {ci,si} = cur();
   if(state.review){ if(ok) rScore++; return; }
+  /* 前の場面にもどって解き直しても、数えるのは最初の1回だけ */
+  const sk=ci+"-"+si+"-"+step; state.seen=state.seen||{}; if(state.seen[sk]) return; state.seen[sk]=1;
   state.total++;
   if(ok) state.score++;
   else state.missed.push({ci, si, step, wrong, note:note||""});
@@ -718,11 +723,13 @@ function chapterEnd(){
     ${hasNext
       ? `<button class="btn main" onclick="nextChapter()">次の章へ ▶</button><button class="btn sub" onclick="finalScreen()">ここまでの結果を見る</button>`
       : `<button class="btn main" onclick="finalScreen()">結果を見る 🏆</button>
-         ${state.plan.length===1 && nextIdx<CHAPTERS.length ? `<button class="btn sub" onclick="startGame([${nextIdx}])">続けて${CHAPTERS[nextIdx].no}「${CHAPTERS[nextIdx].title}」へ ▶</button>`:""}`}
+         ${nextIdx<CHAPTERS.length && !state.plan.includes(nextIdx) ? `<button class="btn sub" onclick="contChapter(${nextIdx})">続けて${CHAPTERS[nextIdx].no}「${CHAPTERS[nextIdx].title}」へ ▶</button>`:""}`}
   </div>`;
   toTop();
 }
 
+/* 1章ずつ続けて遊んだときも、最後の結果は遊んだ章ぜんぶの合計にする（2026-12-22 Museの報告：最終章だけの成績になっていた） */
+function contChapter(i){ state.plan.push(i); nextChapter(); }
 function nextChapter(){ state.pi++; state.ci = state.plan[state.pi]; chapterIntro(); }
 
 function summaryTable(){ return typeof SUMMARY==="function"?SUMMARY():""; }
@@ -739,6 +746,7 @@ function finalScreen(){
     <div class="small" style="font-weight:700">あなたの相談役ランク</div>
     <div class="rank">${r.name}</div>
     <div class="scorebig">${state.score}<span style="font-size:24px"> / ${state.total}</span></div>
+    <div class="small">1回目で正解した数／答えた問題の数${played.length&&played.length<CHAPTERS.length?`（遊んだ${played.length}つの章の合計。全部で${CHAPTERS.length}章）`:""}</div>
     <p style="font-weight:700">${r.msg}</p>
     <div class="chap-list" style="text-align:left">
       ${played.map(i=>{const c=CHAPTERS[i];const g=state.chapScore[i];return `<div><i style="background:${c.color}"></i>${c.title}<span style="margin-left:auto;font-weight:800">${Math.round(g/chapQ(c)*100)}%</span></div>`}).join("")}
@@ -749,7 +757,7 @@ function finalScreen(){
     <h2>🔁 復習リスト（${state.missed.length}問）</h2>
     ${state.missed.map(m=>{const c=CHAPTERS[m.ci], s=c.scenes[m.si]; const list = m.step===1?s.choices:s.why.choices; const ok=list.filter(x=>x.ok).map(x=>x.t).join("・"); const q = m.step===1 ? s.text.replace(/<br>/g," ")+"<br>→ "+s.q : s.why.q;
       return `<div class="miss"><div class="t">${c.no} ${c.title}・${s.year}・${m.step===1?"助言":"なぜ？"}</div><div style="font-weight:700">${q}</div><div class="small">あなたの答え：${m.wrong}</div><div class="ans">正解：${ok}</div>${m.note?`<div class="small" style="color:#5a3a33">${m.note}</div>`:""}</div>`}).join("")}
-  </div>`:`<div class="card center" style="margin-top:18px"><h2>🎉 パーフェクト！</h2><p>選択肢の順番は毎回変わるので、もう一度やっても力だめしになるよ。</p></div>`}
+  </div>`:state.total?`<div class="card center" style="margin-top:18px"><h2>🎉 パーフェクト！</h2><p>選択肢の順番は毎回変わるので、もう一度やっても力だめしになるよ。</p></div>`:""}
   ${summaryTable()}
   ${state.missed.length?`<button class="btn main" onclick="retryMissed()">まちがえた場面だけ挑戦する</button>`:""}
   <button class="btn ${state.missed.length?"sub":"main"}" onclick="titleScreen()">タイトルにもどる</button>`;

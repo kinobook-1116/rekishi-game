@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612221605"></script><script src="admin.js?v=202612221605"></script>
+<head><script src="cloud.js?v=202612221618"></script><script src="admin.js?v=202612221618"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>元寇の相談役 ～北条時宗から鎌倉幕府の滅亡へ～</title>
@@ -188,7 +188,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612221605"></script><script src="hubkit.js?v=202612221605"></script><script src="items.js?v=202612221605"></script><script src="cats.js?v=202612221605"></script><script src="maps.js?v=202612221605"></script><script src="simmaps/sim-mongol.js?v=2146f496"></script>
+</script><script src="buddy.js?v=202612221618"></script><script src="hubkit.js?v=202612221618"></script><script src="items.js?v=202612221618"></script><script src="cats.js?v=202612221618"></script><script src="maps.js?v=202612221618"></script><script src="simmaps/sim-mongol.js?v=2146f496"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -223,7 +223,7 @@ const CHAPTERS=[
  {no:"第1章",title:"モンゴルの襲来",years:"1268〜1281年",color:"var(--c4)",
   leader:{face:"🛡️",name:"北条時宗",role:"8代執権"},
   intro:"アジアからヨーロッパにまたがるモンゴル帝国。その皇帝フビライが、日本にも従うよう使いを送ってきた。",
-  keywords:["フビライ=ハン・元","高麗","文永の役（1274年）","集団戦法・火薬","石塁（防塁）","弘安の役（1281年）"],
+  keywords:["フビライ=ハン・元","高麗","文永の役（1274年）","集団戦法・てつはう","石塁（防塁）","弘安の役（1281年）"],
   scenes:[
    SC({y:"1268年",t:"中国を支配した元の皇帝から『元に従え』という手紙が来た。わしは、この要求をしりぞけることにした。",q:"この元の皇帝の名は？",cq:true,ci:["フビライ=ハン", "フビライ", "フビライ・ハン", "フビライハン"],ck:["ふびらいはん", "ふびらい"],
     c:[["フビライ=ハン"], ["チンギス=ハン", "時宗「チンギス=ハンは、モンゴル帝国をおこした先の皇帝じゃ。手紙をよこしたのは、その孫じゃ」", "チンギス=ハンはフビライの祖父。"], ["始皇帝", "時宗「始皇帝は、はるか昔に中国をはじめて統一した秦の皇帝じゃ」", "始皇帝は紀元前221年に中国を統一した。"], ["李舜臣", "時宗「李舜臣？ 聞いたことのない名じゃ。元の皇帝の名を言うてくれ」", "李舜臣は、のちに豊臣秀吉の朝鮮出兵のとき、朝鮮の水軍をひきいた将軍。"]],
@@ -277,7 +277,7 @@ const CHAPTERS=[
  {no:"第2章",title:"ゆらぐ幕府",years:"1281〜1333年",color:"var(--c9)",
   leader:{face:"👨🏻",name:"困った御家人",role:"命がけで戦ったが…"},
   intro:"二度の戦いに勝った。しかし、新しい土地を得たわけではない。御家人たちの不満がふくらんでいく。",
-  keywords:["ほうびがもらえない","永仁の徳政令（1297年）","幕府の信用低下","後醍醐天皇","鎌倉幕府の滅亡（1333年）"],
+  keywords:["ほうびがもらえない","永仁の徳政令（1297年）","幕府の信用低下","後醍醐天皇・楠木正成","足利尊氏・新田義貞","鎌倉幕府の滅亡（1333年）"],
   scenes:[
    SC({y:"1285年ごろ",t:"命がけで元と戦い、費用もたくさん使ったのに、ほうびの土地がほとんどもらえません！ なぜでしょう？",
     c:[["新しい土地を得た戦いではないので、幕府もほうびを出せない"],
@@ -476,7 +476,10 @@ function hintData(step){
   const h = step===1 ? s.hint1 : s.hint2;
   const showC = !(stepInput(s,step)&&!state.fb[step]) && !stepMap(s,step);
   const vis = step===1 ? plain(s.text)+plain(s.q)+(showC?s.choices.map(x=>x.t).join(""):"") : plain(s.why.q)+(showC?s.why.choices.map(x=>x.t).join(""):"");
-  const words = (s.words||[]).filter(w=>vis.indexOf(w[0])>=0);
+  /* 答えの言葉（名前を問う短い正解）の説明は出さない。問いの文にもう出ている言葉ならよい */
+  const ask = step===1 ? plain(s.text)+plain(s.q) : plain(s.why.q);
+  const oks = (step===1?s.choices:s.why.choices).filter(x=>x.ok).map(x=>plain(x.t)).filter(t=>t.length<=12);
+  const words = (s.words||[]).filter(w=>vis.indexOf(w[0])>=0 && (ask.indexOf(w[0])>=0 || !oks.some(t=>t.indexOf(w[0])>=0)));
   return (h||words.length) ? {h, words} : null;
 }
 function hintHTML(step){
@@ -515,6 +518,8 @@ function tally(ok, step, wrong, note){
   state.tallied[step]=true;
   const {ci,si} = cur();
   if(state.review){ if(ok) rScore++; return; }
+  /* 前の場面にもどって解き直しても、数えるのは最初の1回だけ */
+  const sk=ci+"-"+si+"-"+step; state.seen=state.seen||{}; if(state.seen[sk]) return; state.seen[sk]=1;
   state.total++;
   if(ok) state.score++;
   else state.missed.push({ci, si, step, wrong, note:note||""});
@@ -741,11 +746,13 @@ function chapterEnd(){
     ${hasNext
       ? `<button class="btn main" onclick="nextChapter()">次の章へ ▶</button><button class="btn sub" onclick="finalScreen()">ここまでの結果を見る</button>`
       : `<button class="btn main" onclick="finalScreen()">結果を見る 🏆</button>
-         ${state.plan.length===1 && nextIdx<CHAPTERS.length ? `<button class="btn sub" onclick="startGame([${nextIdx}])">続けて${CHAPTERS[nextIdx].no}「${CHAPTERS[nextIdx].title}」へ ▶</button>`:""}`}
+         ${nextIdx<CHAPTERS.length && !state.plan.includes(nextIdx) ? `<button class="btn sub" onclick="contChapter(${nextIdx})">続けて${CHAPTERS[nextIdx].no}「${CHAPTERS[nextIdx].title}」へ ▶</button>`:""}`}
   </div>`;
   toTop();
 }
 
+/* 1章ずつ続けて遊んだときも、最後の結果は遊んだ章ぜんぶの合計にする（2026-12-22 Museの報告：最終章だけの成績になっていた） */
+function contChapter(i){ state.plan.push(i); nextChapter(); }
 function nextChapter(){ state.pi++; state.ci = state.plan[state.pi]; chapterIntro(); }
 
 function summaryTable(){ return typeof SUMMARY==="function"?SUMMARY():""; }
@@ -762,6 +769,7 @@ function finalScreen(){
     <div class="small" style="font-weight:700">あなたの相談役ランク</div>
     <div class="rank">${r.name}</div>
     <div class="scorebig">${state.score}<span style="font-size:24px"> / ${state.total}</span></div>
+    <div class="small">1回目で正解した数／答えた問題の数${played.length&&played.length<CHAPTERS.length?`（遊んだ${played.length}つの章の合計。全部で${CHAPTERS.length}章）`:""}</div>
     <p style="font-weight:700">${r.msg}</p>
     <div class="chap-list" style="text-align:left">
       ${played.map(i=>{const c=CHAPTERS[i];const g=state.chapScore[i];return `<div><i style="background:${c.color}"></i>${c.title}<span style="margin-left:auto;font-weight:800">${Math.round(g/chapQ(c)*100)}%</span></div>`}).join("")}
@@ -772,7 +780,7 @@ function finalScreen(){
     <h2>🔁 復習リスト（${state.missed.length}問）</h2>
     ${state.missed.map(m=>{const c=CHAPTERS[m.ci], s=c.scenes[m.si]; const list = m.step===1?s.choices:s.why.choices; const ok=list.filter(x=>x.ok).map(x=>x.t).join("・"); const q = m.step===1 ? s.text.replace(/<br>/g," ")+"<br>→ "+s.q : s.why.q;
       return `<div class="miss"><div class="t">${c.no} ${c.title}・${s.year}・${m.step===1?"助言":"なぜ？"}</div><div style="font-weight:700">${q}</div><div class="small">あなたの答え：${m.wrong}</div><div class="ans">正解：${ok}</div>${m.note?`<div class="small" style="color:#5a3a33">${m.note}</div>`:""}</div>`}).join("")}
-  </div>`:`<div class="card center" style="margin-top:18px"><h2>🎉 パーフェクト！</h2><p>選択肢の順番は毎回変わるので、もう一度やっても力だめしになるよ。</p></div>`}
+  </div>`:state.total?`<div class="card center" style="margin-top:18px"><h2>🎉 パーフェクト！</h2><p>選択肢の順番は毎回変わるので、もう一度やっても力だめしになるよ。</p></div>`:""}
   ${summaryTable()}
   ${state.missed.length?`<button class="btn main" onclick="retryMissed()">まちがえた場面だけ挑戦する</button>`:""}
   <button class="btn ${state.missed.length?"sub":"main"}" onclick="titleScreen()">タイトルにもどる</button>`;

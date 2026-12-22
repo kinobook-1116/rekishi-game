@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612221605"></script><script src="admin.js?v=202612221605"></script>
+<head><script src="cloud.js?v=202612221618"></script><script src="admin.js?v=202612221618"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>いざ鎌倉！武士の世のはじまり</title>
@@ -169,7 +169,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612221605"></script><script src="hubkit.js?v=202612221605"></script><script src="imgsrc.js?v=202612221605"></script><script src="items.js?v=202612221605"></script><script src="cats.js?v=202612221605"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612221618"></script><script src="hubkit.js?v=202612221618"></script><script src="imgsrc.js?v=202612221618"></script><script src="items.js?v=202612221618"></script><script src="cats.js?v=202612221618"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -286,9 +286,9 @@ const APP = {
 
     {type:"pick", name:"写真で見よう　元寇", intro:"元寇をえがいた本物の絵巻物を見て答えよう。🔍タップで大きくなるぞ。", ask:"",
      qs:[
-      {img:"art_moko.jpg",q:"写真の絵巻物は、ある外国の軍と、馬に乗った日本の武士の戦いをえがいたもの。この戦いは？",opts:["元寇","承久の乱","壇ノ浦の戦い","白村江の戦い"],ans:0,exp:"<b>元寇</b>（文永の役1274年・弘安の役1281年）。この絵巻物は『蒙古襲来絵詞』で、戦いに加わった九州の御家人・竹崎季長が、自分の手がらを幕府にうったえるためにえがかせた。元軍は集団で戦い、火薬を使った武器を使った。"},
+      {img:"art_moko.jpg",q:"この絵巻物は、ある外国の軍と、馬に乗った日本の武士の戦いをえがいたもの。この戦いは？",opts:["元寇","承久の乱","壇ノ浦の戦い","白村江の戦い"],ans:0,exp:"<b>元寇</b>（文永の役1274年・弘安の役1281年）。この絵巻物は『蒙古襲来絵詞』で、戦いに加わった九州の御家人・竹崎季長が、自分の手がらを幕府にうったえるためにえがかせた。元軍は集団で戦い、火薬を使った武器を使った。"},
       {img:"art_moko.jpg",q:"写真の戦いのとき、元の服属の要求をことわり、御家人を指揮して戦った執権は？",opts:["北条時宗","北条泰時","北条義時","北条政子"],ans:0,exp:"<b>北条時宗</b>（8代執権）。元のフビライ=ハンの使いを追い返し、2度の元の襲来をしりぞけた。ただ、外国との戦いで新しい領地は手に入らず、御家人に十分な恩賞をあたえられなかったため、御家人の不満が高まった。"},
-      {img:"art_moko.jpg",q:"写真の絵巻物は、戦った御家人が、自分の手がらを幕府に認めてもらうためにえがかせたもの。なぜ手がらを認めてもらう必要があった？",opts:["手がらに応じて、幕府から恩賞（ほうび）の土地をもらうため","元の皇帝にほめてもらうため","朝廷から位をもらうため","寺に寄進するため"],ans:0,exp:"<b>御恩と奉公</b>。御家人は戦いで命がけで働き（奉公）、そのかわりに将軍から土地をもらう（御恩）。だから手がらを証明することが大切だった。元寇では新しい土地が手に入らず、恩賞が足りなかったので、幕府と御家人の関係がゆらいだ。"}
+      {img:"art_moko.jpg",q:"この絵巻物は、戦った御家人が、自分の手がらを幕府に認めてもらうためにえがかせたもの。なぜ手がらを認めてもらう必要があった？",opts:["手がらに応じて、幕府から恩賞（ほうび）の土地をもらうため","元の皇帝にほめてもらうため","朝廷から位をもらうため","寺に寄進するため"],ans:0,exp:"<b>御恩と奉公</b>。御家人は戦いで命がけで働き（奉公）、そのかわりに将軍から土地をもらう（御恩）。だから手がらを証明することが大切だった。元寇では新しい土地が手に入らず、恩賞が足りなかったので、幕府と御家人の関係がゆらいだ。"}
      ]},
     {type:"pick", name:"まちがいさがし・なかまはずれ", intro:"4つのうち1つだけ、まちがいやなかまはずれがまじっておる。見つけ出せ！", ask:"",
      qs:[
@@ -473,7 +473,7 @@ function stageEnd(){
   app.innerHTML=`<div class="card center">
     <div class="band" style="text-align:left"><div class="k">ステージクリア！</div><div class="t">${PICMAIN(st)?"🖼 ":""}${st.name}</div></div>
     <div class="small" style="font-weight:800">正答率</div><div class="score">${pct}<span style="font-size:22px">%</span></div><div class="small">1回目で正解 ${got} / ${tot}問</div>
-    <div style="font-weight:800">${pct>=90?"🎉 かんぺき！":pct>=70?"👍 いい調子！":"💪 もう一回やると、もっとのびる！"}</div>
+    <div style="font-weight:800">${pct===100?"🎉 かんぺき！":pct>=90?"🌟 すばらしい！":pct>=70?"👍 いい調子！":"💪 もう一回やると、もっとのびる！"}</div>
     ${st.summary?`<div class="exp" style="text-align:left">${st.summary}</div>`:""}
     ${!last?`<button class="btn main" onclick="S.pi++;S.si=S.plan[S.pi];stageIntro()">次のステージへ ▶</button>`:(S.si<APP.stages.length-1?`<button class="btn main" onclick="S.plan.push(${S.si+1});S.pi++;S.si=${S.si+1};stageIntro()">次のステージ「${APP.stages[S.si+1].name}」へ ▶</button>`:"")}
     <button class="btn sub" onclick="finalScreen()">ここで結果を見る 🏆</button>
@@ -497,7 +497,7 @@ function finalScreen(){
   </div>
   ${S.miss.length?`<div class="card" style="margin-top:16px"><h2>🔁 まちがえたところ（${S.miss.length}）</h2>
     ${S.miss.map(m=>`<div class="miss"><span class="small">${APP.stages[m.si].name}</span><br>${m.q}<br>→ <b>${m.a}</b></div>`).join("")}
-    </div>`:`<div class="card center" style="margin-top:16px"><h2>🎉 ノーミス！</h2></div>`}
+    </div>`:S.total?`<div class="card center" style="margin-top:16px"><h2>🎉 ノーミス！</h2></div>`:""}
   ${missStages.length?`<button class="btn main" onclick="startRun(${JSON.stringify(missStages)})">まちがえたステージだけもう一度</button>`:""}
   <button class="btn ${missStages.length?"sub":"main"}" onclick="goTitle()">タイトルにもどる</button>`;
   toTop();

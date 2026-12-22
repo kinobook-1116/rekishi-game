@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612221605"></script><script src="admin.js?v=202612221605"></script>
+<head><script src="cloud.js?v=202612221618"></script><script src="admin.js?v=202612221618"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>総合テスト</title>
@@ -183,7 +183,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612221605"></script><script src="hubkit.js?v=202612221605"></script><script src="imgsrc.js?v=202612221605"></script><script src="items.js?v=202612221605"></script><script src="cats.js?v=202612221605"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612221618"></script><script src="hubkit.js?v=202612221618"></script><script src="imgsrc.js?v=202612221618"></script><script src="items.js?v=202612221618"></script><script src="cats.js?v=202612221618"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -194,7 +194,7 @@ const APP = {
   id:"sougou", icon:"🌏", title:"総合テスト", sub:"これまでの時代から、政治・社会と経済・文化・外交をまぜて出題",
   host:{face:"🦉", name:"総合テストの案内人", say:"時代も分野もまぜて出すぞ。前にやったところも出てくるから、思い出しながら答えよう！"},
   ranks:[
-    {min:95,name:"歴史博士",face:"🎓",msg:"時代をまたいでもばっちり！"},
+    {min:95,name:"歴史博士",face:"🎓",msg:"ばっちり！"},
     {min:80,name:"老中級",face:"🎖️",msg:"ほとんど頭に入っている。まちがえたところだけ見直そう。"},
     {min:60,name:"見習い役人",face:"📜",msg:"いい調子。まちがえた問題は「復習」にたまっているよ。"},
     {min:0,name:"寺子屋の子",face:"🌱",msg:"ここから！まちがえたステージをもう一度まわろう。"}
@@ -410,7 +410,7 @@ function nigateTitle(){
     <p class="lead">${names}のゲーム・ドリルの問題から、正答率（1回目で正解した割合）が80%に届いていない問題だけを、毎回ランダムに${NIGATE_N}問出すよ。</p>
     ${n?`<p style="font-weight:800">いま苦手な問題：${n}問</p><button class="btn main" onclick="startNigate()">${Math.min(n,NIGATE_N)}問にちょうせん！</button>${n<NIGATE_N?`<p class="small" style="margin-top:6px">${NIGATE_N}問に足りないので、全部出すよ。</p>`:""}`
       :`<p style="margin-top:16px">まだ苦手な問題はないよ。この時代のゲームやドリルで遊んで、まちがえた問題がここに集まるよ。</p>`}
-    <p class="small" style="margin-top:12px">正解して正答率が80%以上になった問題は、ここから外れるよ。<br>コインは「復習」と同じきまり（まちがえたことのある問題も、ここで1回目に正解するともらえる。1問1日1回）。<br>ペア合わせは組をまるごと出すよ（1組で1問）。地図・ならべかえ・写真の問題と物語のゲームは出ないよ。</p>
+    <p class="small" style="margin-top:12px">正解して正答率が80%以上になった問題は、ここから外れるよ。<br>コインは「復習」と同じきまり（まちがえたことのある問題も、ここで1回目に正解するともらえる。1問1日1回）。<br>ペア合わせは組をまるごと出すよ（1組で1問）。「流れをつなげ」は、1つの流れで1問だよ。地図・順番のならべかえ・写真の問題と物語のゲームは出ないよ。</p>
   </div>`;
 }
 function startNigate(){
@@ -444,7 +444,7 @@ async function goTitle(){
     <div style="text-align:left;margin-top:12px;font-weight:800">⏱ 長さ</div>
     <div class="chips">${[[5,"みじかめ"],[8,"ふつう"],[12,"たっぷり"]].map(([n,t])=>`<button type="button" class="chip ${PICK.n===n?"on":""}" onclick="PICK.n=${n};goTitle()">${t}（${n}ステージ）</button>`).join("")}</div>
     <button class="btn main" ${cnt?"":"disabled"} onclick="startTest()">${cnt?"スタート！":"この組み合わせの問題はまだないよ"}</button>
-    <p class="small" style="margin-top:12px">出てくるステージは、毎回えらび直されるよ（1ステージ3〜5問）。まちがえた問題は「復習」にたまるよ。</p>
+    <p class="small" style="margin-top:12px">出てくるステージは、毎回えらび直されるよ（1ステージ2〜5問）。まちがえた問題は「復習」にたまるよ。</p>
   </div>`;
 }
 function tgEra(id){ const i=PICK.eras.indexOf(id); if(i>=0){ if(PICK.eras.length>1) PICK.eras.splice(i,1);} else PICK.eras.push(id); goTitle(); }
@@ -670,7 +670,7 @@ function stageEnd(){
   app.innerHTML=`<div class="card center">
     <div class="band" style="text-align:left"><div class="k">ステージクリア！</div><div class="t">${PICMAIN(st)?"🖼 ":""}${st.name}</div></div>
     <div class="small" style="font-weight:800">正答率</div><div class="score">${pct}<span style="font-size:22px">%</span></div><div class="small">1回目で正解 ${got} / ${tot}問</div>
-    <div style="font-weight:800">${pct>=90?"🎉 かんぺき！":pct>=70?"👍 いい調子！":"💪 もう一回やると、もっとのびる！"}</div>
+    <div style="font-weight:800">${pct===100?"🎉 かんぺき！":pct>=90?"🌟 すばらしい！":pct>=70?"👍 いい調子！":"💪 もう一回やると、もっとのびる！"}</div>
     ${st.summary?`<div class="exp" style="text-align:left">${st.summary}</div>`:""}
     ${!last?`<button class="btn main" onclick="S.pi++;S.si=S.plan[S.pi];stageIntro()">次のステージへ ▶</button>`:(S.si<APP.stages.length-1?`<button class="btn main" onclick="S.plan.push(${S.si+1});S.pi++;S.si=${S.si+1};stageIntro()">次のステージ「${APP.stages[S.si+1].name}」へ ▶</button>`:"")}
     <button class="btn sub" onclick="finalScreen()">ここで結果を見る 🏆</button>
@@ -694,7 +694,7 @@ function finalScreen(){
   </div>
   ${S.miss.length?`<div class="card" style="margin-top:16px"><h2>🔁 まちがえたところ（${S.miss.length}）</h2>
     ${S.miss.map(m=>`<div class="miss"><span class="small">${APP.stages[m.si].name}</span><br>${m.q}<br>→ <b>${m.a}</b></div>`).join("")}
-    </div>`:`<div class="card center" style="margin-top:16px"><h2>🎉 ノーミス！</h2></div>`}
+    </div>`:S.total?`<div class="card center" style="margin-top:16px"><h2>🎉 ノーミス！</h2></div>`:""}
   ${missStages.length?`<button class="btn main" onclick="startRun(${JSON.stringify(missStages)})">まちがえたステージだけもう一度</button>`:""}
   <button class="btn ${missStages.length?"sub":"main"}" onclick="goTitle()">タイトルにもどる</button>`;
   toTop();
@@ -965,6 +965,6 @@ function tDone(st,q,head){
 goTitle();
 (function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":MODE==="nigate"?"苦手10問":"総合テスト"}); return L(o); }; })();
 </script>
-<script src="glossary.js?v=202612221605"></script><script src="kinds.js?v=202612221605"></script><script src="tf.js?v=202612221605"></script>
+<script src="glossary.js?v=202612221618"></script><script src="kinds.js?v=202612221618"></script><script src="tf.js?v=202612221618"></script>
 </body>
 </html>

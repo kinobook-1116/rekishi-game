@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612221605"></script><script src="admin.js?v=202612221605"></script>
+<head><script src="cloud.js?v=202612221618"></script><script src="admin.js?v=202612221618"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>あおによし平城京！奈良時代</title>
@@ -169,7 +169,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612221605"></script><script src="hubkit.js?v=202612221605"></script><script src="imgsrc.js?v=202612221605"></script><script src="items.js?v=202612221605"></script><script src="cats.js?v=202612221605"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612221618"></script><script src="hubkit.js?v=202612221618"></script><script src="imgsrc.js?v=202612221618"></script><script src="items.js?v=202612221618"></script><script src="cats.js?v=202612221618"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -200,7 +200,7 @@ const APP = {
      ]},
 
     {type:"sort", name:"土地のきまり", intro:"奈良時代の土地のきまりは3つ。口分田→足りなくなる→開墾をすすめる、という流れで区別しよう。", ask:"どのきまりのこと？",
-     bins:["班田収授法","三世一身の法","墾田永年私財法"],
+     bins:["班田収授の法","三世一身の法","墾田永年私財法"],
      items:[
       ["6歳以上の男女に口分田をわりあてる",0,"男子2段、女子はその3分の2"],
       ["死ぬと田を国に返させる",0,"戸籍は6年ごとにつくり直した"],
@@ -318,14 +318,14 @@ const APP = {
     {type:"type", name:"書いて覚えよう", intro:"用語を漢字で書けるかチャレンジ！ひらがなで読みが合っていたら教えてくれるよ。", q:"＿＿に入る言葉は？",
      qs:[
       {cloze:"701年に完成した、唐を手本とする国の基本法＝＿＿",ans:["大宝律令"],kana:["たいほうりつりょう"],choices:["大宝律令","改新の詔","三世一身の法","墾田永年私財法"],exp:"大宝律令。律は刑罰、令は政治のしくみや税のきまり。"},
-      {cloze:"律令による中央の役所のしくみ＝＿＿",ans:["二官八省"],kana:["にかんはっしょう"],choices:["二官八省","律令政治","班田収授法","公地公民"],exp:"二官八省。神祇官と太政官、その下の8つの省。"},
+      {cloze:"律令による中央の役所のしくみ＝＿＿",ans:["二官八省"],kana:["にかんはっしょう"],choices:["二官八省","律令政治","班田収授の法","公地公民"],exp:"二官八省。神祇官と太政官、その下の8つの省。"},
       {cloze:"710年に移された奈良の都＝＿＿京",ans:["平城"],kana:["へいじょう"],choices:["平城","藤原","平安","長岡"],exp:"平城京。"},
       {cloze:"708年につくられた銅銭＝＿＿",ans:["和同開珎"],kana:["わどうかいちん","わどうかいほう"],choices:["和同開珎","富本銭","金印","銅鐸"],exp:"和同開珎。地方では物々交換がつづいた。"},
       {cloze:"6歳以上の男女にわりあてた田＝＿＿",ans:["口分田"],kana:["くぶんでん"],choices:["口分田","墾田","荘園","新田"],exp:"口分田。"},
-      {cloze:"戸籍にもとづいて田をわりあてるきまり＝＿＿",ans:["班田収授法","班田収授の法"],kana:["はんでんしゅうじゅほう","はんでんしゅうじゅのほう"],choices:["班田収授法","三世一身の法","墾田永年私財法","公地公民"],exp:"班田収授法。"},
+      {cloze:"戸籍にもとづいて田をわりあてるきまり＝＿＿",ans:["班田収授の法","班田収授法"],kana:["はんでんしゅうじゅほう","はんでんしゅうじゅのほう"],choices:["班田収授の法","三世一身の法","墾田永年私財法","公地公民"],exp:"班田収授の法。"},
       {cloze:"文字を墨で書いた、荷札などに使われた細長い板＝＿＿",ans:["木簡"],kana:["もっかん"],choices:["木簡","金印","銅鏡","和同開珎"],exp:"木簡。"},
-      {cloze:"723年、開いた土地を3代まで私有できるきまり＝＿＿",ans:["三世一身の法","三世一身法"],kana:["さんぜいっしんのほう"],choices:["三世一身の法","墾田永年私財法","班田収授法","大宝律令"],exp:"三世一身の法。"},
-      {cloze:"743年、開いた田の私有を永久に認めたきまり＝＿＿",ans:["墾田永年私財法"],kana:["こんでんえいねんしざいほう"],choices:["墾田永年私財法","三世一身の法","班田収授法","大宝律令"],exp:"墾田永年私財法。荘園のもとになった。"},
+      {cloze:"723年、開いた土地を3代まで私有できるきまり＝＿＿",ans:["三世一身の法","三世一身法"],kana:["さんぜいっしんのほう"],choices:["三世一身の法","墾田永年私財法","班田収授の法","大宝律令"],exp:"三世一身の法。"},
+      {cloze:"743年、開いた田の私有を永久に認めたきまり＝＿＿",ans:["墾田永年私財法"],kana:["こんでんえいねんしざいほう"],choices:["墾田永年私財法","三世一身の法","班田収授の法","大宝律令"],exp:"墾田永年私財法。荘園のもとになった。"},
       {cloze:"貴族や寺社がもった私有地＝＿＿",ans:["荘園"],kana:["しょうえん"],choices:["荘園","口分田","公領","国分寺"],exp:"荘園。"},
       {cloze:"全国の国分寺のまとめ役で、大仏がある寺＝＿＿",ans:["東大寺"],kana:["とうだいじ"],choices:["東大寺","法隆寺","唐招提寺","薬師寺"],exp:"東大寺。"},
       {cloze:"鑑真が奈良に開いた寺＝＿＿",ans:["唐招提寺"],kana:["とうしょうだいじ"],choices:["唐招提寺","東大寺","法隆寺","薬師寺"],exp:"唐招提寺。"},
@@ -472,7 +472,7 @@ function stageEnd(){
   app.innerHTML=`<div class="card center">
     <div class="band" style="text-align:left"><div class="k">ステージクリア！</div><div class="t">${PICMAIN(st)?"🖼 ":""}${st.name}</div></div>
     <div class="small" style="font-weight:800">正答率</div><div class="score">${pct}<span style="font-size:22px">%</span></div><div class="small">1回目で正解 ${got} / ${tot}問</div>
-    <div style="font-weight:800">${pct>=90?"🎉 かんぺき！":pct>=70?"👍 いい調子！":"💪 もう一回やると、もっとのびる！"}</div>
+    <div style="font-weight:800">${pct===100?"🎉 かんぺき！":pct>=90?"🌟 すばらしい！":pct>=70?"👍 いい調子！":"💪 もう一回やると、もっとのびる！"}</div>
     ${st.summary?`<div class="exp" style="text-align:left">${st.summary}</div>`:""}
     ${!last?`<button class="btn main" onclick="S.pi++;S.si=S.plan[S.pi];stageIntro()">次のステージへ ▶</button>`:(S.si<APP.stages.length-1?`<button class="btn main" onclick="S.plan.push(${S.si+1});S.pi++;S.si=${S.si+1};stageIntro()">次のステージ「${APP.stages[S.si+1].name}」へ ▶</button>`:"")}
     <button class="btn sub" onclick="finalScreen()">ここで結果を見る 🏆</button>
@@ -496,7 +496,7 @@ function finalScreen(){
   </div>
   ${S.miss.length?`<div class="card" style="margin-top:16px"><h2>🔁 まちがえたところ（${S.miss.length}）</h2>
     ${S.miss.map(m=>`<div class="miss"><span class="small">${APP.stages[m.si].name}</span><br>${m.q}<br>→ <b>${m.a}</b></div>`).join("")}
-    </div>`:`<div class="card center" style="margin-top:16px"><h2>🎉 ノーミス！</h2></div>`}
+    </div>`:S.total?`<div class="card center" style="margin-top:16px"><h2>🎉 ノーミス！</h2></div>`:""}
   ${missStages.length?`<button class="btn main" onclick="startRun(${JSON.stringify(missStages)})">まちがえたステージだけもう一度</button>`:""}
   <button class="btn ${missStages.length?"sub":"main"}" onclick="goTitle()">タイトルにもどる</button>`;
   toTop();

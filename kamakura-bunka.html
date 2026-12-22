@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612221605"></script><script src="admin.js?v=202612221605"></script>
+<head><script src="cloud.js?v=202612221618"></script><script src="admin.js?v=202612221618"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>鎌倉の新仏教と文化</title>
@@ -169,7 +169,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612221605"></script><script src="hubkit.js?v=202612221605"></script><script src="imgsrc.js?v=202612221605"></script><script src="items.js?v=202612221605"></script><script src="cats.js?v=202612221605"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612221618"></script><script src="hubkit.js?v=202612221618"></script><script src="imgsrc.js?v=202612221618"></script><script src="items.js?v=202612221618"></script><script src="cats.js?v=202612221618"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -254,7 +254,7 @@ const APP = {
     {type:"type", name:"穴うめに挑戦", intro:"用語を漢字で！", q:"＿＿に入る言葉は？",
      qs:[
       {cloze:"同じ田畑で米と麦をつくる＝＿＿",ans:["二毛作"],kana:["にもうさく"],choices:["二毛作","二期作","輪作","新田開発"],exp:"二毛作。近畿地方を中心に広まった。"},
-      {cloze:"寺や神社の門前などで月3回開かれた＝＿＿",ans:["定期市"],kana:["ていきいち"],choices:["定期市","楽市","座","問丸"],exp:"定期市。 【定期市】交通の便のよいところで、月3回など定期的にたった市。取り引きには宋銭が使われた。四日市・五日市などの地名のもと。"},
+      {cloze:"寺や神社の門前などで月3回開かれた＝＿＿",ans:["定期市","三斎市"],kana:["ていきいち","さんさいいち"],choices:["定期市","楽市","座","問丸"],exp:"定期市。 【定期市】交通の便のよいところで、月3回など定期的にたった市。取り引きには宋銭が使われた。四日市・五日市などの地名のもと。"},
       {cloze:"中国から輸入され、商業で使われたお金＝＿＿",ans:["宋銭"],kana:["そうせん"],choices:["宋銭","明銭","和同開珎","寛永通宝"],exp:"宋銭。室町時代には明銭も使われる。"},
       {cloze:"浄土宗などで唱える念仏＝「＿＿」",ans:["南無阿弥陀仏"],kana:["なむあみだぶつ"],choices:["南無阿弥陀仏","南無妙法蓮華経","踊念仏","座禅"],exp:"南無阿弥陀仏。"},
       {cloze:"法華宗で唱える題目＝「＿＿」",ans:["南無妙法蓮華経"],kana:["なむみょうほうれんげきょう"],choices:["南無妙法蓮華経","南無阿弥陀仏","踊念仏","座禅"],exp:"南無妙法蓮華経。"},
@@ -445,7 +445,7 @@ function stageEnd(){
   app.innerHTML=`<div class="card center">
     <div class="band" style="text-align:left"><div class="k">ステージクリア！</div><div class="t">${PICMAIN(st)?"🖼 ":""}${st.name}</div></div>
     <div class="small" style="font-weight:800">正答率</div><div class="score">${pct}<span style="font-size:22px">%</span></div><div class="small">1回目で正解 ${got} / ${tot}問</div>
-    <div style="font-weight:800">${pct>=90?"🎉 かんぺき！":pct>=70?"👍 いい調子！":"💪 もう一回やると、もっとのびる！"}</div>
+    <div style="font-weight:800">${pct===100?"🎉 かんぺき！":pct>=90?"🌟 すばらしい！":pct>=70?"👍 いい調子！":"💪 もう一回やると、もっとのびる！"}</div>
     ${st.summary?`<div class="exp" style="text-align:left">${st.summary}</div>`:""}
     ${!last?`<button class="btn main" onclick="S.pi++;S.si=S.plan[S.pi];stageIntro()">次のステージへ ▶</button>`:(S.si<APP.stages.length-1?`<button class="btn main" onclick="S.plan.push(${S.si+1});S.pi++;S.si=${S.si+1};stageIntro()">次のステージ「${APP.stages[S.si+1].name}」へ ▶</button>`:"")}
     <button class="btn sub" onclick="finalScreen()">ここで結果を見る 🏆</button>
@@ -469,7 +469,7 @@ function finalScreen(){
   </div>
   ${S.miss.length?`<div class="card" style="margin-top:16px"><h2>🔁 まちがえたところ（${S.miss.length}）</h2>
     ${S.miss.map(m=>`<div class="miss"><span class="small">${APP.stages[m.si].name}</span><br>${m.q}<br>→ <b>${m.a}</b></div>`).join("")}
-    </div>`:`<div class="card center" style="margin-top:16px"><h2>🎉 ノーミス！</h2></div>`}
+    </div>`:S.total?`<div class="card center" style="margin-top:16px"><h2>🎉 ノーミス！</h2></div>`:""}
   ${missStages.length?`<button class="btn main" onclick="startRun(${JSON.stringify(missStages)})">まちがえたステージだけもう一度</button>`:""}
   <button class="btn ${missStages.length?"sub":"main"}" onclick="goTitle()">タイトルにもどる</button>`;
   toTop();

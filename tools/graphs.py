@@ -28,9 +28,9 @@ def donut(cx, cy, r, items, title, colors):
             small.append((lab, v, colors[k%len(colors)]))
         a = b
     out.append(f'<text x="{cx}" y="{cy+4}" font-size="11" text-anchor="middle" font-weight="700">{title}</text>')
-    for k, (lab, v, c) in enumerate(small):   # 小さい品は下に一覧で
-        x = cx - r + (k % 2)*r; y = cy + r + 14 + (k//2)*12
-        out.append(f'<rect x="{x:.1f}" y="{y-8}" width="9" height="9" fill="{c}" stroke="#999" stroke-width=".5"/><text x="{x+12:.1f}" y="{y}" font-size="9">{lab} {v}%</text>')
+    for k, (lab, v, c) in enumerate(small):   # 小さい品は下に一覧で（となりとくっつかないように、列の間をあける）
+        x = cx - r - 8 + (k % 2)*(r+16); y = cy + r + 14 + (k//2)*13
+        out.append(f'<rect x="{x:.1f}" y="{y-8}" width="9" height="9" fill="{c}" stroke="#999" stroke-width=".5"/><text x="{x+12:.1f}" y="{y}" font-size="10">{lab} {v}%</text>')
     return "".join(out)
 
 def boueki_pie(exp_first="ア", imp_first="イ"):
@@ -40,7 +40,7 @@ def boueki_pie(exp_first="ア", imp_first="イ"):
     b = donut(85, 92, 62, ex, "輸出品", ["#9fc5e8", "#4f8fc9", "#b9d4ee", "#7fb0dc", "#e3eef8"])
     b += donut(260, 92, 62, im, "輸入品", ["#f6c48b", "#fbe0bd", "#c97f3a", "#e6a35f", "#a86424", "#f3ead9"])
     b += '<text x="172" y="14" font-size="12" text-anchor="middle" font-weight="700">主な輸出入品の割合（1865年）</text>'
-    return svg(345, 196, b, "『幕末貿易史の研究』より作図")
+    return svg(345, 198, b, "『幕末貿易史の研究』より作図")
 
 # 貿易額（百万ドル）。教材のグラフから読んだおおよその値
 YRS = list(range(1859, 1868))
