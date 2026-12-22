@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612220452"></script><script src="admin.js?v=202612220452"></script>
+<head><script src="cloud.js?v=202612221034"></script><script src="admin.js?v=202612221034"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>幕末の相談役 ～江戸時代（3）～</title>
@@ -188,7 +188,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612220452"></script><script src="hubkit.js?v=202612220452"></script><script src="items.js?v=202612220452"></script><script src="cats.js?v=202612220452"></script><script src="maps.js?v=202612220452"></script><script src="simmaps/bakumatsu-soudan.js?v=89f20818"></script>
+</script><script src="buddy.js?v=202612221034"></script><script src="hubkit.js?v=202612221034"></script><script src="items.js?v=202612221034"></script><script src="cats.js?v=202612221034"></script><script src="maps.js?v=202612221034"></script><script src="simmaps/bakumatsu-soudan.js?v=89f20818"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -387,10 +387,10 @@ const CHAPTERS=[
     wh:"まず時間をかせいで、大名たちの意見も聞きたい…。",
     g:[["黒船","黒くぬった、蒸気で動く外国の軍艦。"]],
     e:"1853年、アメリカ東インド艦隊司令長官ペリーが軍艦4隻で浦賀に来航し、フィルモア大統領の国書をわたして開国を求めた。人々は『泰平の眠りをさます上喜撰たった四はいで夜も寝られず』とよんだ。上喜撰＝上等なお茶と蒸気船をかけている。",k:"ペリー来航（1853年・浦賀）"}),
-   SC({y:"1854年",t:"約束どおり、ペリーが7隻をひきいて、また来た。もう断れそうにない…。どんな条約を結ぶ？",
+   SC({y:"1854年",t:"約束どおり、ペリーが、前より多くの軍艦をひきいて、また来た。もう断れそうにない…。どんな条約を結ぶ？",
     c:[["港を開き、水・食料・燃料をあたえる条約"],
        ["港を開き、商人どうしで自由に貿易をする条約","商人どうしの貿易が、すぐに始まった！ だが、お金や税のきまりは何もない。日本の品物は安く買いたたかれ…","貿易が始まるのは、4年後の日米修好通商条約から。","準備なき貿易｜国内の品物はたちまち足りなくなり、人々のくらしは苦しくなった。"],
-       ["条約は結ばず、浦賀の砲台で黒船と戦う","浦賀の砲台が火をふいた！ だが7隻の黒船の大砲は、砲台をひとつ残らずふきとばした…","幕府は日米和親条約を結んだ。","黒船の勝利｜幕府は負けて、アメリカの言うとおりの条約を結ばされた。"]],
+       ["条約は結ばず、浦賀の砲台で黒船と戦う","浦賀の砲台が火をふいた！ だが黒船の大砲は、砲台をひとつ残らずふきとばした…","幕府は日米和親条約を結んだ。","黒船の勝利｜幕府は負けて、アメリカの言うとおりの条約を結ばされた。"]],
     h:"ペリーが最もほしがっているのは、アメリカの船が立ち寄って、水や燃料を補給できる港じゃ。",
     wq:"老中「日米和親条約で開く港は、どこじゃ？ 2つえらぼう」",
     w:[["下田"], ["函館"], ["横浜", "老中「横浜は、のちに貿易の条約で開く港じゃ。こたびは、船に水や食料をあたえる港じゃ」", "横浜（神奈川）は1858年の日米修好通商条約で開港。"], ["長崎", "老中「長崎は、もともとオランダ・中国の船の港じゃ。こたびアメリカに開く港は、ちがう所じゃ」", "長崎も、のちの日米修好通商条約で開く港に入る。"], ["浦賀", "老中「浦賀は、ペリーが最初に来た所じゃが、江戸に近すぎる。開くのは、もっとはなれた港じゃ」", "浦賀は江戸湾の入り口。"], ["新潟", "老中「新潟は日本海の港じゃ。こたびの条約ではない」", "新潟は、のちの日米修好通商条約で開く港に入る。"]],
@@ -817,6 +817,7 @@ function submitInput(){
   const v = el.value; const nv = norm(v);
   if(!nv){ document.getElementById("hint").innerHTML='<div class="hintbox">答えを入力してね</div>'; return; }
   const {s} = cur(); const step=state.step; const inp = stepInput(s, step);
+  if(!inp.ans.concat(inp.kana).some(a=>norm(a)===nv)&&window.HUBNEAR&&HUBNEAR(inp.ans,nv,norm)){ document.getElementById("hint").innerHTML=`<div class="hintbox">${HUBNEARMSG}</div>`; return; }
   HUB.log({sec:cur().c.no+" "+cur().c.title, q:SCQ(step), step:step===1?"判断":"理由", ans:v, ok:inp.ans.some(a=>norm(a)===nv), correct:inp.ans[0], kind:"記述", mode:state.review?"復習":"本番", note:[(!inp.ans.some(a=>norm(a)===nv)&&(inp.kana.some(k=>norm(k)===nv)||mixOK(inp.ans,inp.kana,nv)))?"読みは合っている（漢字で書けず）":"", hintNote(step)].filter(Boolean).join("・")});
   document.getElementById("hint").innerHTML=""; document.getElementById("res").innerHTML="";
   if(inp.ans.some(a=>norm(a)===nv)){
@@ -824,7 +825,7 @@ function submitInput(){
     const again = state.tallied[step];
     tally(true, step, v);
     const head = again ? `✅ こんどは正解！「${inp.ans[0]}」<span class='small'>（正答率に数えるのは1回目で当てたときだけ）</span>` : `⭐ 正解！「${inp.ans[0]}」`;
-    if(step===1){
+    if(step===1 && s.why){
       showRes(`<div class="result good"><div class="head">${head}</div><div>…でも、まだ終わりじゃない。つぎの質問が来るぞ！</div></div>
         <button class="btn main" onclick="toWhy()">つぎへ ▶</button>`);
     } else finishScene(!again, head);
@@ -991,7 +992,7 @@ function chapterEnd(){
     <h3>🔑 この章のキーワード</h3>
     <div class="kw">${c.keywords.map(k=>`<span>${k}</span>`).join("")}</div>
     ${hasNext
-      ? `<button class="btn main" onclick="nextChapter()">次の時代へ ▶</button><button class="btn sub" onclick="finalScreen()">ここまでの結果を見る</button>`
+      ? `<button class="btn main" onclick="nextChapter()">次の章へ ▶</button><button class="btn sub" onclick="finalScreen()">ここまでの結果を見る</button>`
       : `<button class="btn main" onclick="finalScreen()">結果を見る 🏆</button>
          ${state.plan.length===1 && nextIdx<CHAPTERS.length ? `<button class="btn sub" onclick="startGame([${nextIdx}])">続けて${CHAPTERS[nextIdx].no}「${CHAPTERS[nextIdx].title}」へ ▶</button>`:""}`}
   </div>`;
@@ -1022,8 +1023,8 @@ function finalScreen(){
   ${state.missed.length?`
   <div class="card" style="margin-top:18px">
     <h2>🔁 復習リスト（${state.missed.length}問）</h2>
-    ${state.missed.map(m=>{const c=CHAPTERS[m.ci], s=c.scenes[m.si]; const list = m.step===1?s.choices:s.why.choices; const ok=list.find(x=>x.ok); const q = m.step===1 ? s.text.replace(/<br>/g," ")+"<br>→ "+s.q : s.why.q;
-      return `<div class="miss"><div class="t">${c.no} ${c.title}・${s.year}・${m.step===1?"助言":"なぜ？"}</div><div style="font-weight:700">${q}</div><div class="small">あなたの答え：${m.wrong}</div><div class="ans">正解：${ok.t}</div>${m.note?`<div class="small" style="color:#5a3a33">${m.note}</div>`:""}</div>`}).join("")}
+    ${state.missed.map(m=>{const c=CHAPTERS[m.ci], s=c.scenes[m.si]; const list = m.step===1?s.choices:s.why.choices; const ok=list.filter(x=>x.ok).map(x=>x.t).join("・"); const q = m.step===1 ? s.text.replace(/<br>/g," ")+"<br>→ "+s.q : s.why.q;
+      return `<div class="miss"><div class="t">${c.no} ${c.title}・${s.year}・${m.step===1?"助言":"なぜ？"}</div><div style="font-weight:700">${q}</div><div class="small">あなたの答え：${m.wrong}</div><div class="ans">正解：${ok}</div>${m.note?`<div class="small" style="color:#5a3a33">${m.note}</div>`:""}</div>`}).join("")}
   </div>`:`<div class="card center" style="margin-top:18px"><h2>🎉 パーフェクト！</h2><p>選択肢の順番は毎回変わるので、もう一度やっても力だめしになるよ。</p></div>`}
   ${summaryTable()}
   ${state.missed.length?`<button class="btn main" onclick="retryMissed()">まちがえた場面だけ挑戦する</button>`:""}

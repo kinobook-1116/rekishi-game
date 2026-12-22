@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612220452"></script><script src="admin.js?v=202612220452"></script>
+<head><script src="cloud.js?v=202612221034"></script><script src="admin.js?v=202612221034"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ヒヨシ丸転生記</title>
@@ -242,7 +242,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612220452"></script><script src="hubkit.js?v=202612220452"></script><script src="items.js?v=202612220452"></script>
+</script><script src="buddy.js?v=202612221034"></script><script src="hubkit.js?v=202612221034"></script><script src="items.js?v=202612221034"></script>
 <div class="game" id="game" aria-live="polite"></div>
 
 <script>
@@ -1025,6 +1025,7 @@ window.HUB = (function () {
   const FORK = new Set(Object.keys(FQ));
 
   function title(carry) {
+    snapClear();
     S.st = { ch: 0, na: 0, ma: 0, ta: 0 }; S.path = []; S.turn = 0; S.lastResult = ""; S.flags = []; S.redo = 0; S.chosen = {};
     render(`
       ${scene("転生", "？？？年", "bg-tensei", false)}
@@ -1040,8 +1041,19 @@ window.HUB = (function () {
     document.getElementById("go").onclick = () => node("n1");
   }
 
+  /* 再読み込みしても、とちゅうの場面からつづける（ほかのゲームと同じく、このタブの中だけ・6時間まで。2026-12-22 Museの報告） */
+  const SNAPK = "hub-snap:hiyoshimaru";
+  function snapSave(id) { try { sessionStorage.setItem(SNAPK, JSON.stringify({ t: Date.now(), id, S })); } catch (e) {} }
+  function snapClear() { try { sessionStorage.removeItem(SNAPK); } catch (e) {} }
+  function snapResume() {
+    let d = null; try { d = JSON.parse(sessionStorage.getItem(SNAPK) || "null"); } catch (e) {}
+    if (!d || !d.S || !N[d.id] || Date.now() - d.t > 6 * 3600e3) return false;
+    Object.assign(S, d.S); node(d.id); return true;
+  }
+
   function node(id) {
     const n = N[id];
+    snapSave(id);
     S.path.push(id);
     S.turn += 1;
     const res = S.lastResult;
@@ -1205,6 +1217,7 @@ window.HUB = (function () {
   }
 
   function ending(id, override, pre) {
+    snapClear();
     const e = E[id];
     HUB.mark("エンディング",{ans:e.title, note:S.turn+"手・やり直し"+S.redo+"回"});
     if (!found.includes(e.key)) { found.push(e.key); saveFound(found); }
@@ -1260,7 +1273,7 @@ window.HUB = (function () {
     document.getElementById("again").onclick = () => title();
   }
 
-  title();
+  if (!snapResume()) title();
 })();
 </script>
 

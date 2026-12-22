@@ -307,6 +307,12 @@ window.ADMIN = (function () {
     return upd;
   }
 
+  /* wrap() は1つの関数に1回だけなので、位置の表示の更新は別に包む */
+  function wrapAfter(n, after) {
+    var f = window[n]; if (typeof f !== "function" || f.__admAfter) return;
+    var w = function () { var r = f.apply(this, arguments); try { setTimeout(after, 0); } catch (e) { } return r; };
+    w.__admAfter = 1; w.__adm = f.__adm; w.__admPre = f.__admPre; window[n] = w;
+  }
   function drillAddon() {
     var MULTI = { pick: 1, type: 1, tf: 1, flow: 1, map: 1 };
     var DRAW = { pick: "drawPick", type: "drawType", tf: "drawTf", flow: "drawFlow", map: "drawMap", sort: "drawSort" };
@@ -321,9 +327,13 @@ window.ADMIN = (function () {
       if (!s) { window.startRun([si]); s = S(); }
       if (!Array.isArray(s.plan)) s.plan = [];
       if (s.plan.indexOf(si) < 0) s.plan.push(si);
+      var same = s.si === si && s.stTotal != null && k !== 0;
       s.pi = s.plan.indexOf(si); s.si = si;
       var st = A[si];
-      s.count = cnt(st); s.done = 0; s.stStart = s.score; s.stTotal = s.total;
+      /* 同じステージの中でめくるだけのときは、正答率の数えはじめをもどさない（結果が「0/1問」になっていた。2026-12-22 Museの報告） */
+      
+      s.count = cnt(st); s.done = MULTI[st.type] || st.type === "sort" ? (k === "last" ? cnt(st) - 1 : k || 0) : 0;
+      if (!same) { s.stStart = s.score; s.stTotal = s.total; }
       window.play();
       /* play() は毎回問題をシャッフルするので、管理人がめくるときは順番を固定する（2026-12-20 木野さん）。
          4択・書く・正誤・仕分けは問題データの順（1番から）、地図はそのステージで最初に出た順をおぼえておく */
@@ -353,7 +363,9 @@ window.ADMIN = (function () {
       if (c.s.si > 0) go(c.s.si - 1, "last");
     }
     function where() { var c = cur(); if (!c) return ""; return "ステージ" + (c.s.si + 1) + "・" + (c.k + 1) + "/" + cnt(c.st); }
-    navBar(prev, next, where);
+    var upd = navBar(prev, next, where);
+    /* 「次へ」で進んだときも、下の「ステージ○・○/○」を今の問題に合わせる */
+    ["header", "drawPick", "drawTf", "drawType", "drawFlow", "drawMap", "drawSort"].forEach(function (n) { wrapAfter(n, upd); });
     drillPeek();
   }
   /* 正解のあと、ほかの選択肢の説明を見られる（管理人だけでなく、あそぶ人みんな。2026-12-18 木野さん） */
@@ -399,7 +411,8 @@ window.ADMIN = (function () {
     function start(ci) { var s0 = st(); if (!s0 || s0.ci == null || !s0.plan) window.startGame(chs().map(function (c, i) { return i; })); var s = st(); s.plan = chs().map(function (c, i) { return i; }); s.review = false; s.ci = ci; s.pi = ci; }
     function go(ci, si, step) {
       var C = chs(); if (ci < 0 || ci >= C.length) return;
-      start(ci); var s = st(); s.si = Math.max(0, Math.min(si === "last" ? C[ci].scenes.length - 1 : si, C[ci].scenes.length - 1)); s.chapStart = s.score;
+      var s0 = st(), same = !!s0 && s0.ci === ci && s0.chapStart != null && (si !== 0 || step === 2);
+      start(ci); var s = st(); s.si = Math.max(0, Math.min(si === "last" ? C[ci].scenes.length - 1 : si, C[ci].scenes.length - 1)); if (!same) s.chapStart = s.score;
       window.scene();
       if (step === 2 && C[ci].scenes[s.si].why) window.toWhy();
     }
@@ -419,7 +432,8 @@ window.ADMIN = (function () {
       if (c.ci > 0) { var pc = C[c.ci - 1].scenes, l = pc[pc.length - 1]; go(c.ci - 1, "last", l.why ? 2 : 1); }
     }
     function where() { var c = cur(); if (!c) return ""; var C = chs(); return (C[c.ci].no || "") + " 場面" + (c.si + 1) + "/" + C[c.ci].scenes.length + (C[c.ci].scenes[c.si].why ? (c.step === 2 ? "・理由" : "・判断") : ""); }
-    navBar(prev, next, where);
+    var upd = navBar(prev, next, where);
+    ["scene", "toWhy", "chapterEnd", "chapterIntro"].forEach(function (n) { wrapAfter(n, upd); });
     function fb(i) {
       var s = st(), sc = window.cur().s, list = window.stepList(sc, s.step || 1), ch = list[i]; if (!ch) return "";
       var h = "";

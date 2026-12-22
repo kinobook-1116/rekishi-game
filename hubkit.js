@@ -58,16 +58,27 @@ window.HUBKIT = (function () {
     GL.forEach(function (g) { var w = norm(g.w); if (w.length >= 2 && n.indexOf(w) >= 0) out.push(g); });
     return out.filter(function (g) { return !out.some(function (h) { return h !== g && norm(h.w).length > norm(g.w).length && norm(h.w).indexOf(norm(g.w)) >= 0; }); });
   }
+  /* 辞書とぴったり同じ言葉だけ */
+  function exact(t) {
+    if (!GL || !t) return null; var n = norm(t);
+    return GL.filter(function (g) { var raw = String(g.w), alt = (raw.match(/（([^）]*)）/) || [])[1]; return norm(raw.replace(/（[^）]*）/g, "")) === n || (alt && norm(alt) === n); })[0] || null;
+  }
+  /* 「覚える言葉」に入れる言葉。文・まちがいさがしの答え・「藤原」のような部分だけの言葉は入れない（2026-12-22 Museの報告） */
   function termOf(r) {
     if (!r.correct || r.kind === "正誤" || r.kind === "仕分け" || r.kind === "ペア") return null;
-    var a = String(r.correct).replace(/^[『「]|[』」]$/g, "");
-    if (isTerm(a)) {
-      /* 答えの表記のまま入れる（「天守閣」は「天守閣」）。説明は辞書から */
-      var g = lookup(a);
-      return { w: a, pre: "", g: g };
+    var q = String(r.q || ""), a = String(r.correct).replace(/^[『「]|[』」]$/g, ""), g;
+    if (/まちがっている|まちがい|誤って|誤り|正しくない|なかまはずれ|あてはまらない|ふくまれない|ちがうもの|でないもの|でないのは|ではないもの/.test(q)) return null;
+    /* 「＿＿の乱」のように空欄のうしろ（前）に続きがあるときは、つなげた形にする */
+    var m = /(大正|倭の)?＿＿((の?[一-龥]{1,3}い?|の?[一-龥]{4}|・アナトミア)(?=[。、（）』」\s]|$|と))?/.exec(q);
+    if (r.kind === "記述" && m && (m[1] || m[2])) {
+      var f = (m[1] || "") + a + (m[2] || ""); g = exact(f);
+      return { w: f, pre: "", g: g };
     }
+    if ((g = exact(a))) return { w: a, pre: "", g: g };
+    if (r.kind === "記述" && isTerm(a)) return { w: a, pre: "", g: null };
     var ws = wordsIn(a);
-    if (ws.length === 1) return { w: ws[0].w, pre: "", g: ws[0] };
+    if (ws.length === 1 && a.length <= norm(ws[0].w).length + 12) return { w: ws[0].w, pre: "", g: ws[0] };
+    if (!ws.length && isTerm(a) && a.length >= 2 && a.length <= 9 && !/[をがはにで]|[0-9０-９約]|[るたうくすむい]$|から|まで|ため|どおり/.test(a)) return { w: a, pre: "", g: null };
     return null;
   }
   function baseTerm(r) {
@@ -558,10 +569,40 @@ window.HUBKIT = (function () {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountFab); else mountFab();
   loadGl();
 
+  /* ---------- 記述：正解の言葉をふくんでいるが別のもの（hit() のゆるい判定で正解にしない。2026-12-22 Museの報告「後白河上皇で白河上皇が正解になる」） ----------
+     左＝正解、右＝正解にしない入力（どちらも norm() のあとの形）。確かめ方：全問の正解×辞書の全語で当たる組を出す */
+  var NOHITS = [
+    [/^白河(上皇|天皇|法皇|院)$/, /後白河/], [/^日本国憲法$/, /大日本|帝国/], [/^国分寺$/, /尼/], [/^国分尼寺$/, /^国分寺$/],
+    [/^朝鮮$/, /侵略|出兵|通信使|総督府|戦争|特需|人民/], [/^貴族$/, /院/], [/^古事記$/, /伝$/], [/^財閥$/, /解体/], [/^古墳$/, /時代/],
+    [/^藤原$/, /^藤原(?!京)/], [/^藤原氏$/, /奥州/], [/^日蓮$/, /宗/], [/^元寇$/, /防塁/], [/^労働組合$/, /法/], [/^蘭学$/, /事始/],
+    [/^大阪$/, /陣|万博|万国/], [/^下関$/, /条約/], [/^奈良$/, /時代|仏教/], [/^大和$/, /政権|朝廷/], [/^浄土$/, /宗/], [/^守護$/, /大名/], [/^東大寺$/, /南大門|正倉院/]
+  ];
+  /* 正解の一部だけ・名字だけ・名前だけで書いたとき（「東条」「総動員法」「秀吉」）。まちがいにも正解にも数えず、最後まで書いてもらう。
+     「天皇」「条約」のようにどの答えにもつく言葉と、それだけで別の用語になる言葉はふつうに判定する（2026-12-22 Museの報告） */
+  var GENERIC = /^(天皇|上皇|皇子|皇后|太子|将軍|大将軍|大名|幕府|朝廷|貴族|武士|農民|百姓|戦争|戦い|条約|改革|事件|運動|貿易|文化|時代|土器|石器|古墳|遺跡|貝塚|憲法|法律|法令|宣言|革命|一揆|仏教|物語|日記|政治|内閣|会議|同盟|連盟|制度|工業|工場|銀行|学校|航路|街道|城|寺|都|銅山|製鉄所|景気|特需|裁判|日本|中国|朝鮮|アメリカ|ロシア|ソ連|イギリス|フランス|経済|社会|世界|第一次|第二次|国際|大戦|世界大戦|平和|独立|使節団|藤原|源|平|北条|徳川|足利)$/;
+  window.HUBNEAR = function (ans, v, norm) {
+    if (!v || v.length < 2 || GENERIC.test(v) || !/[ァ-ヶ㐀-鿿]/.test(v)) return false;
+    if (GL && GL.some(function (g) { return norm(String(g.w).replace(/（.*?）/g, "")) === v; })) return false;
+    return (ans || []).some(function (a) { var n = norm(a); return n.length > v.length && n.indexOf(v) >= 0 && v.length * 4 >= n.length; });
+  };
+  window.HUBNEARMSG = "👍 おしい！ そこまでは合っているよ。<b>とちゅうを略さず、全部</b>書いてみよう<span class='small'>（まちがいには数えないよ）</span>";
+  window.NOHIT = function (a, v) { return NOHITS.some(function (p) { return p[0].test(a) && p[1].test(v); }); };
+
+  /* ---------- 「次へ」などをダブルタップしたとき、2回目のタップで次の問題の選択肢をえらんでしまわないようにする（2026-12-22） ---------- */
+  (function () {
+    var last = null, at = 0, px = 0, py = 0;
+    document.addEventListener("click", function (e) {
+      if (!e.isTrusted) return;
+      var now = Date.now();
+      if (last && (!last.isConnected || (last === e.target && /^こたえる/.test((last.textContent || "").trim()))) && now - at < 350 && Math.abs(e.clientX - px) < 30 && Math.abs(e.clientY - py) < 30) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+      last = e.target; at = now; px = e.clientX; py = e.clientY;
+    }, true);
+  })();
+
   /* ---------- 記述で英語・ローマ字で書いたとき（2026-12-22 木野さん「今回は、にして」）
      正解にもまちがいにもしない（記録もしない）。「今回は日本語で書こう」と出して、そのまま書き直してもらう */
   (function () {
-    function latin(v) { v = String(v || "").trim(); return /[A-Za-zＡ-Ｚａ-ｚ]/.test(v) && !/[぀-ヿ㐀-鿿々〆]/.test(v); }
+    function latin(v) { v = String(v || "").trim(); /* GHQ のように、英字の略称そのものが正解のものは止めない */ if (/^(ghq|nato|un|eu|ec|pko|npt|ilo|oecd|wto|imf|ngo|sdgs|gatt|gdp|gnp)$/i.test(v.normalize("NFKC"))) return false; return /[A-Za-zＡ-Ｚａ-ｚ]/.test(v) && !/[぀-ヿ㐀-鿿々〆]/.test(v); }
     function box(inp) { var c = inp.closest(".card") || inp.parentNode; return c; }
     function note(inp) {
       var id = "hkEng", d = document.getElementById(id);

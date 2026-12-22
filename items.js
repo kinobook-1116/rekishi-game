@@ -632,7 +632,8 @@ window.ITEMS = (function () {
     tick(); if (kozuchiLeft() || boostLeft()) badgeT = setInterval(tick, 1000);
   }
   /* ページを開いたとき・ほかのタブでコインが変わったときにも帯をかきなおす（下のメニューは hubkit.js が DOMContentLoaded で作る） */
-  function statInit() { setTimeout(boostBadge, 0); }
+  function statInit() { setTimeout(boostBadge, 0);
+    if (/(^|\/)(index\.html)?$/.test(location.pathname)) setTimeout(openWaiting, 1200); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", statInit); else statInit();
   window.addEventListener("storage", function (e) { if (e.key === key()) statCoins(); });
   function dayStart() { var d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
@@ -651,7 +652,10 @@ window.ITEMS = (function () {
     f.last = now;
     if (now - f.start >= FOCUS_GACHA_LEN && gachaReady(s) && !(f.g === today())) {
       f.g = today(); s.focusGacha = today(); s.focus = f; save(s);
-      setTimeout(focusGacha, 1400);
+      /* 問題のとちゅうでは開かない：印だけつけて、ステージ・章が終わったとき（またはホームにもどったとき）に開く。
+         とちゅうで開くと選択肢や「次へ」が押せなくなる（2026-12-22 Museの報告） */
+      s = load(); s.gachaWait = 1; save(s);
+      setTimeout(function () { toast("⏱ " + FOCUS_GACHA_MIN + "分集中できた！ このステージが終わったら宝箱が開くよ", 3000); }, 1400);
       return;
     }
     if (now - f.start >= FOCUS_LEN) {
@@ -909,6 +913,12 @@ window.ITEMS = (function () {
       chooseChest(box, { t1: "🎁 ふしぎな宝箱", t2: "★1〜★4、なにが出るかな？", how: "ふしぎな宝箱", memo: "🪙" + BOX_PRICE + " つかった", title: "ふしぎな宝箱から出た！" });
     });
   }
+  /* 待っている集中ガチャがあれば開く（ステージ・章の終わり、ホームを開いたとき） */
+  function openWaiting() {
+    if (opts.preview || !player() || document.querySelector(".it-over")) return;
+    var s = load(); if (!s.gachaWait) return;
+    delete s.gachaWait; save(s); focusGacha();
+  }
   /* 集中ガチャ：開いているたながまだないときは 🪙+50 */
   function focusGacha() {
     loadData(function () {
@@ -956,6 +966,7 @@ window.ITEMS = (function () {
       var res = m.apply(this, arguments);
       try { if (/クリア/.test(ev)) setTimeout(function () { onClear(o && o.sec); }, 900); } catch (e) { }
       try { if (/クリア|終了|結果/.test(ev)) setTimeout(focusNudge, 1200); } catch (e) { }
+      try { if (/クリア|終了|結果|エンディング/.test(ev)) setTimeout(openWaiting, 2400); } catch (e) { }
       return res;
     };
     HUB.__it = 1;
