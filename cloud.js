@@ -28,7 +28,7 @@ window.CLOUD = (function () {
 
   var LS = window.localStorage, SP = Storage.prototype;
   var oSet = SP.setItem, oRem = SP.removeItem, oGet = SP.getItem;
-  var SKIP = /^(hub-pending|hub-items-pending|cloud-|hub-admin|hanbai-)|:管理人$/;  /* :管理人 は管理人モード（admin.js）の記録。hanbai- は同じサイトにある販売版の記録。どちらもクラウドに送らない */
+  var SKIP = /^(hub-pending|hub-items-pending|cloud-|hub-admin|hub-bdpos|hanbai-)|:管理人$/;  /* :管理人 は管理人モード（admin.js）の記録。hanbai- は同じサイトにある販売版の記録。hub-bdpos は相棒を置いた場所（端末ごと）。どれもクラウドに送らない */
   function get(k) { try { return oGet.call(LS, k); } catch (e) { return null; } }
   function set(k, v) { try { oSet.call(LS, k, v); } catch (e) { } }
   function rem(k) { try { oRem.call(LS, k); } catch (e) { } }
