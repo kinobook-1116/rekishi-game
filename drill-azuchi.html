@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612221034"></script><script src="admin.js?v=202612221034"></script>
+<head><script src="cloud.js?v=202612221057"></script><script src="admin.js?v=202612221057"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>安土・桃山 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612221034"></script><script src="hubkit.js?v=202612221034"></script><script src="imgsrc.js?v=202612221034"></script><script src="items.js?v=202612221034"></script><script src="maps.js?v=202612221034"></script><script src="cats.js?v=202612221034"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612221057"></script><script src="hubkit.js?v=202612221057"></script><script src="imgsrc.js?v=202612221057"></script><script src="items.js?v=202612221057"></script><script src="maps.js?v=202612221057"></script><script src="cats.js?v=202612221057"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -229,26 +229,81 @@ const APP = {
 "ask": "あてはまる言葉は？",
 "qs": [
 {
-"q": "この説明にあてはまる言葉は？　敵に味方して統一のじゃまをする仏教勢力として、織田信長に焼き討ちされた。",
+"q": "この説明にあてはまる言葉は？　応仁の乱のころから織田信長が天下統一を進めるまでの、およそ100年間。各地の大名が領地を広げようと、たがいにはげしく争った。",
 "opts": [
-"比叡山延暦寺",
-"石山本願寺",
-"東大寺南大門",
-"正倉院"
+"戦国時代",
+"平安時代",
+"鎌倉時代",
+"奈良時代"
 ],
 "ans": 0,
-"exp": "比叡山延暦寺：最澄が比叡山に開いた天台宗の中心の寺。1571年、敵に味方して統一のじゃまをする仏教勢力として、織田信長に焼き討ちされた。<br>💡延暦寺は平安時代から僧兵をかかえ、大きな力を持っていた。信長に敵対する浅井・朝倉氏に味方したため、焼き討ちにされた。「古い権威にこだわらない」信長の姿勢を示す出来事。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：最澄と空海</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">最澄</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">空海</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">宗派</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天台宗</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">真言宗</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寺</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">比叡山の延暦寺（滋賀県・京都府）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高野山の金剛峯寺（和歌山県）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">山で修行し、だれもがさとりを開けると説く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">密教。祈とうで国や人々を守る教え</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">延暦寺で学んだ僧から、鎌倉時代の新しい仏教の開祖が多く出た</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">祈とうが貴族の心をとらえ、広まった</td></tr></table></div></div>"
+"exp": "戦国時代<br>💡始まりは応仁の乱（1467年）のころ、終わりは信長・秀吉の天下統一のころ。幕府が名前だけになり、全国を一つにまとめる力がなくなったことで、各地の大名が争う時代になった。この争いが、鉄砲の広まりや城下町・産業の発達をうながした。"
+},
+{
+"q": "この説明にあてはまる言葉は？　大阪にあった浄土真宗（一向宗）の本拠地。各地の一向一揆をみちびき、10年にわたって織田信長と戦った。あとの地に豊臣秀吉が大阪城を築いた。",
+"opts": [
+"石山本願寺",
+"比叡山延暦寺",
+"東大寺",
+"金剛峯寺"
+],
+"ans": 0,
+"exp": "石山本願寺<br>💡一向一揆の中心で、信者の強い団結で約10年も信長に抵抗した。信長が苦戦した最大の敵だった。広い場所で水運もよく、のちに秀吉はこの場所に大阪城を築いた。"
+},
+{
+"q": "この説明にあてはまる言葉は？　尾張（愛知県）の身分の低い家に生まれ、織田信長の家来として出世した人物。山崎の戦いで明智光秀を破って信長のあとをつぎ、大阪城を築き、関白・太政大臣となって全国を統一した。検地・刀狩を行い、2度朝鮮に兵を送った。",
+"opts": [
+"豊臣秀吉",
+"武田信玄",
+"上杉謙信",
+"毛利元就"
+],
+"ans": 0,
+"exp": "豊臣秀吉：尾張（愛知県）の身分の低い家に生まれ、織田信長の家来として出世した人物。山崎の戦いで明智光秀を破って信長のあとをつぎ、大阪城を築き、関白・太政大臣となって1590年に全国を統一した。検地・刀狩を行い、2度朝鮮に兵を送った。<br>💡身分の低い生まれから天下人になった、下剋上の代表。武士の家がらではなかったので征夷大将軍にはならず、朝廷から関白の位を受けて天下を治めた。検地・刀狩で、武士と農民の身分をはっきり分けた（兵農分離）ことが最も大きな仕事。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">織田信長</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">豊臣秀吉</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">城</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">安土城</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大阪城</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">主な政策</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">楽市・楽座・関所の廃止</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">太閤検地・刀狩</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">キリスト教</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">保護</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宣教師を追放</td></tr></table></div>"
 },
 {
 "q": "この説明にあてはまる言葉は？　尾張（愛知県）の戦国大名。桶狭間の戦いで今川義元を破ってから勢力をのばし、室町幕府をほろぼし、長篠の戦いで武田氏を破り、安土城を築いて天下統一を進めたが、本能寺の変でたおれた。",
 "opts": [
 "織田信長",
-"楠木正成",
-"源義経",
-"武田勝頼"
+"武田信玄",
+"上杉謙信",
+"毛利元就"
 ],
 "ans": 0,
 "exp": "織田信長：尾張（愛知県）の戦国大名。桶狭間の戦いで今川義元を破ってから勢力をのばし、室町幕府をほろぼし、長篠の戦いで武田氏を破り、安土城を築いて天下統一を進めたが、1582年に本能寺の変でたおれた。<br>💡信長が強かった理由を3つにまとめよう。①鉄砲を大量に使った（長篠の戦い）②楽市・楽座で商業をさかんにし、富を集めた ③逆らう仏教勢力をおさえた（延暦寺・石山本願寺）。古いしくみや権威にこだわらず、新しいものを取り入れたのが特ちょう。"
+},
+{
+"q": "この説明にあてはまる言葉は？　敵に味方して統一のじゃまをする仏教勢力として、織田信長に焼き討ちされた。",
+"opts": [
+"比叡山延暦寺",
+"石山本願寺",
+"東大寺",
+"興福寺"
+],
+"ans": 0,
+"exp": "比叡山延暦寺：最澄が比叡山に開いた天台宗の中心の寺。1571年、敵に味方して統一のじゃまをする仏教勢力として、織田信長に焼き討ちされた。<br>💡延暦寺は平安時代から僧兵をかかえ、大きな力を持っていた。信長に敵対する浅井・朝倉氏に味方したため、焼き討ちにされた。「古い権威にこだわらない」信長の姿勢を示す出来事。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：最澄と空海</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">最澄</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">空海</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">宗派</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天台宗</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">真言宗</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寺</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">比叡山の延暦寺（滋賀県・京都府）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高野山の金剛峯寺（和歌山県）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">山で修行し、だれもがさとりを開けると説く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">密教。祈とうで国や人々を守る教え</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">延暦寺で学んだ僧から、鎌倉時代の新しい仏教の開祖が多く出た</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">祈とうが貴族の心をとらえ、広まった</td></tr></table></div></div>"
+},
+{
+"q": "この説明にあてはまる言葉は？　織田信長・徳川家康の連合軍が、武田勝頼の騎馬隊を破った戦い（愛知県）。大量の鉄砲が効果的に使われた。",
+"opts": [
+"長篠の戦い",
+"桶狭間の戦い",
+"山崎の戦い",
+"本能寺の変"
+],
+"ans": 0,
+"exp": "長篠の戦い：1575年、織田信長・徳川家康の連合軍が、武田勝頼の騎馬隊を破った戦い（愛知県）。大量の鉄砲が効果的に使われた。<br>💡武田の騎馬隊に対し、信長は柵をつくって大量の鉄砲隊で迎えうった。鉄砲が戦いの勝ち負けを決める時代になったことを示す。鉄砲を大量に用意できたのは、堺や国友を支配し、お金を持っていたから。"
+},
+{
+"q": "この説明にあてはまる言葉は？　織田信長の家来。本能寺で信長をたおしたが、すぐに山崎の戦いで羽柴（豊臣）秀吉に敗れた。",
+"opts": [
+"明智光秀",
+"柴田勝家",
+"武田勝頼",
+"今川義元"
+],
+"ans": 0,
+"exp": "明智光秀：織田信長の家来。1582年に本能寺で信長をたおしたが、すぐに山崎の戦いで羽柴（豊臣）秀吉に敗れた。<br>💡本能寺の変からわずか11日後に山崎の戦いで敗れたので、「三日天下」と言われる（実際は約11日）。中国地方で戦っていた秀吉が、急いで京都にもどってきた（中国大返し）ことが勝敗を分けた。"
 },
 {
 "q": "この説明にあてはまる言葉は？　豊臣秀吉が、石山本願寺のあとに築いた城。全国統一の拠点となった。",
@@ -262,17 +317,6 @@ const APP = {
 "exp": "大阪城<br>💡石山本願寺のあとに築いた。大阪は瀬戸内海の水運の中心で、全国の物が集まる場所。安土城よりさらに大きく、金をふんだんに使った豪華な城で、秀吉の富と力を示した。"
 },
 {
-"q": "この説明にあてはまる言葉は？　織田信長・徳川家康の連合軍が、武田勝頼の騎馬隊を破った戦い（愛知県）。大量の鉄砲が効果的に使われた。",
-"opts": [
-"長篠の戦い",
-"本能寺の変",
-"山崎の戦い",
-"桶狭間の戦い"
-],
-"ans": 0,
-"exp": "長篠の戦い：1575年、織田信長・徳川家康の連合軍が、武田勝頼の騎馬隊を破った戦い（愛知県）。大量の鉄砲が効果的に使われた。<br>💡武田の騎馬隊に対し、信長は柵をつくって大量の鉄砲隊で迎えうった。鉄砲が戦いの勝ち負けを決める時代になったことを示す。鉄砲を大量に用意できたのは、堺や国友を支配し、お金を持っていたから。"
-},
-{
 "q": "この説明にあてはまる言葉は？　応仁の乱のあと、自分の力で一国あるいは数国を支配した領主。守護をたおした者も多く、領地を広げるためにたがいに争い、城下町づくりや産業の育成で国力を高めた。",
 "opts": [
 "戦国大名",
@@ -282,6 +326,28 @@ const APP = {
 ],
 "ans": 0,
 "exp": "戦国大名：応仁の乱のあと、自分の力で一国あるいは数国を支配した大名。守護大名をたおした者も多く、領地を広げるためにたがいに争い、城下町づくりや産業の育成で国力を高めた。<br>💡守護大名とのちがいが大事。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">守護大名（室町）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">戦国大名（戦国）</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">力のもと</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">幕府に任命される</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分の実力</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">例</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">細川・山名など</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">武田・上杉・北条・毛利など</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国の治め方</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">幕府の法に従う</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">分国法・城下町・産業の育成</td></tr></table></div>戦いに勝つために国を豊かにする必要があったので、堤防を築いたり鉱山を開いたりした。"
+},
+{
+"q": "この説明にあてはまる言葉は？　検地や刀狩によって、戦う武士と、田畑を耕す百姓の身分がはっきり分けられたこと。",
+"opts": [
+"兵農分離",
+"楽市・楽座",
+"分国法",
+"下剋上"
+],
+"ans": 0,
+"exp": "兵農分離<br>💡江戸時代の身分のしくみのもとになった。"
+},
+{
+"q": "この説明にあてはまる言葉は？　織田信長が琵琶湖の東岸（滋賀県）に築いた城。5層7階の高い天守をもち、天下統一の拠点となった。本能寺の変のあとに焼けた。",
+"opts": [
+"安土城",
+"大阪城",
+"姫路城",
+"伏見城"
+],
+"ans": 0,
+"exp": "安土城<br>💡それまでの城は、守るための山の上の小さな城が中心だった。安土城は高い天守を持ち、まわりに城下町をつくって、政治と経済の中心にした。京都に近く、琵琶湖の水運も使える場所を選んだ。"
 },
 {
 "q": "この説明にあてはまる言葉は？　尾張の織田信長が、大軍をひきいて進んできた駿河の今川義元を少ない兵で討ちとった戦い。",
@@ -295,80 +361,15 @@ const APP = {
 "exp": "桶狭間の戦い：1560年、尾張の織田信長が、大軍をひきいて進んできた駿河の今川義元を少ない兵で討ちとった戦い。<br>💡約2万5000の今川軍に対し、信長はわずか数千で、雨にまぎれて今川義元の本陣を急襲した。小さな大名だった信長が一気に名を上げたきっかけ。この戦いで今川氏から独立した徳川家康は、その後信長と同盟を結んだ。"
 },
 {
-"q": "この説明にあてはまる言葉は？　織田信長の家来。本能寺で信長をたおしたが、すぐに山崎の戦いで羽柴（豊臣）秀吉に敗れた。",
-"opts": [
-"明智光秀",
-"新田義貞",
-"源義経",
-"今川義元"
-],
-"ans": 0,
-"exp": "明智光秀：織田信長の家来。1582年に本能寺で信長をたおしたが、すぐに山崎の戦いで羽柴（豊臣）秀吉に敗れた。<br>💡本能寺の変からわずか11日後に山崎の戦いで敗れたので、「三日天下」と言われる（実際は約11日）。中国地方で戦っていた秀吉が、急いで京都にもどってきた（中国大返し）ことが勝敗を分けた。"
-},
-{
-"q": "この説明にあてはまる言葉は？　応仁の乱のころから織田信長が天下統一を進めるまでの、およそ100年間。各地の大名が領地を広げようと、たがいにはげしく争った。",
-"opts": [
-"戦国時代",
-"旧石器時代",
-"古墳時代",
-"縄文時代"
-],
-"ans": 0,
-"exp": "戦国時代<br>💡始まりは応仁の乱（1467年）のころ、終わりは信長・秀吉の天下統一のころ。幕府が名前だけになり、全国を一つにまとめる力がなくなったことで、各地の大名が争う時代になった。この争いが、鉄砲の広まりや城下町・産業の発達をうながした。"
-},
-{
-"q": "この説明にあてはまる言葉は？　検地や刀狩によって、戦う武士と、田畑を耕す百姓の身分がはっきり分けられたこと。",
-"opts": [
-"兵農分離",
-"氏姓制度",
-"冠位十二階"
-],
-"ans": 0,
-"exp": "兵農分離<br>💡江戸時代の身分のしくみのもとになった。"
-},
-{
-"q": "この説明にあてはまる言葉は？　大阪にあった浄土真宗（一向宗）の本拠地。各地の一向一揆をみちびき、10年にわたって織田信長と戦った。あとの地に豊臣秀吉が大阪城を築いた。",
-"opts": [
-"石山本願寺",
-"比叡山延暦寺",
-"東大寺南大門",
-"国分寺"
-],
-"ans": 0,
-"exp": "石山本願寺<br>💡一向一揆の中心で、信者の強い団結で約10年も信長に抵抗した。信長が苦戦した最大の敵だった。広い場所で水運もよく、のちに秀吉はこの場所に大阪城を築いた。"
-},
-{
-"q": "この説明にあてはまる言葉は？　尾張（愛知県）の身分の低い家に生まれ、織田信長の家来として出世した人物。山崎の戦いで明智光秀を破って信長のあとをつぎ、大阪城を築き、関白・太政大臣となって全国を統一した。検地・刀狩を行い、2度朝鮮に兵を送った。",
-"opts": [
-"豊臣秀吉",
-"新田義貞",
-"源義経",
-"今川義元"
-],
-"ans": 0,
-"exp": "豊臣秀吉：尾張（愛知県）の身分の低い家に生まれ、織田信長の家来として出世した人物。山崎の戦いで明智光秀を破って信長のあとをつぎ、大阪城を築き、関白・太政大臣となって1590年に全国を統一した。検地・刀狩を行い、2度朝鮮に兵を送った。<br>💡身分の低い生まれから天下人になった、下剋上の代表。武士の家がらではなかったので征夷大将軍にはならず、朝廷から関白の位を受けて天下を治めた。検地・刀狩で、武士と農民の身分をはっきり分けた（兵農分離）ことが最も大きな仕事。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">織田信長</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">豊臣秀吉</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">城</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">安土城</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大阪城</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">主な政策</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">楽市・楽座・関所の廃止</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">太閤検地・刀狩</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">キリスト教</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">保護</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宣教師を追放</td></tr></table></div>"
-},
-{
 "q": "この説明にあてはまる言葉は？　戦国大名が、自分の領国をおさめるために定めた独自の法律。家来どうしのけんかを両方とも罰するなど、きびしい決まりが多い。武田氏の『甲州法度之次第』や今川氏の『今川仮名目録』が知られる。",
 "opts": [
 "分国法",
-"徳政令",
 "御成敗式目",
-"憲法十七条"
+"徳政令",
+"三世一身の法"
 ],
 "ans": 0,
 "exp": "分国法<br>💡戦国大名は、幕府の法ではなく自分の国のための法律をつくった。「けんか両成敗」（理由があっても両方を罰する）は、家来どうしの争いで国がまとまらなくなるのをふせぐため。鎌倉の御成敗式目のように武士の法の流れにある。"
-},
-{
-"q": "この説明にあてはまる言葉は？　織田信長が琵琶湖の東岸（滋賀県）に築いた城。5層7階の高い天守をもち、天下統一の拠点となった。本能寺の変のあとに焼けた。",
-"opts": [
-"安土城",
-"大阪城",
-"伏見城",
-"姫路城"
-],
-"ans": 0,
-"exp": "安土城<br>💡それまでの城は、守るための山の上の小さな城が中心だった。安土城は高い天守を持ち、まわりに城下町をつくって、政治と経済の中心にした。京都に近く、琵琶湖の水運も使える場所を選んだ。"
 }
 ]
 },
@@ -379,101 +380,20 @@ const APP = {
 "q": "説明を読んで、＿＿に入る言葉を書こう",
 "qs": [
 {
-"cloze": "検地や刀狩によって、戦う武士と、田畑を耕す百姓の身分がはっきり分けられたこと。<br>👉 答え：＿＿",
+"cloze": "戦国大名が、自分の領国をおさめるために定めた独自の法律。家来どうしのけんかを両方とも罰するなど、きびしい決まりが多い。武田氏の『甲州法度之次第』や今川氏の『今川仮名目録』が知られる。<br>👉 答え：＿＿",
 "ans": [
-"兵農分離"
+"分国法"
 ],
 "kana": [
-"へいのうぶんり"
+"ぶんこくほう"
 ],
 "choices": [
-"兵農分離",
-"氏姓制度",
-"冠位十二階"
+"分国法",
+"御成敗式目",
+"徳政令",
+"三世一身の法"
 ],
-"exp": "兵農分離<br>💡江戸時代の身分のしくみのもとになった。"
-},
-{
-"cloze": "尾張（愛知県）の戦国大名。桶狭間の戦いで今川義元を破ってから勢力をのばし、室町幕府をほろぼし、長篠の戦いで武田氏を破り、安土城を築いて天下統一を進めたが、本能寺の変でたおれた。<br>👉 答え：＿＿",
-"ans": [
-"織田信長"
-],
-"kana": [
-"おだのぶなが"
-],
-"choices": [
-"織田信長",
-"楠木正成",
-"源義経",
-"武田勝頼"
-],
-"exp": "織田信長<br>💡信長が強かった理由を3つにまとめよう。①鉄砲を大量に使った（長篠の戦い）②楽市・楽座で商業をさかんにし、富を集めた ③逆らう仏教勢力をおさえた（延暦寺・石山本願寺）。古いしくみや権威にこだわらず、新しいものを取り入れたのが特ちょう。"
-},
-{
-"cloze": "織田信長が琵琶湖の東岸（滋賀県）に築いた城。5層7階の高い天守をもち、天下統一の拠点となった。本能寺の変のあとに焼けた。<br>👉 答え：＿＿",
-"ans": [
-"安土城"
-],
-"kana": [
-"あづちじょう"
-],
-"choices": [
-"安土城",
-"大阪城",
-"伏見城",
-"姫路城"
-],
-"exp": "安土城<br>💡それまでの城は、守るための山の上の小さな城が中心だった。安土城は高い天守を持ち、まわりに城下町をつくって、政治と経済の中心にした。京都に近く、琵琶湖の水運も使える場所を選んだ。"
-},
-{
-"cloze": "応仁の乱のあと、自分の力で一国あるいは数国を支配した領主。守護をたおした者も多く、領地を広げるためにたがいに争い、城下町づくりや産業の育成で国力を高めた。<br>👉 答え：＿＿",
-"ans": [
-"戦国大名"
-],
-"kana": [
-"せんごくだいみょう"
-],
-"choices": [
-"戦国大名",
-"守護大名",
-"国人",
-"地頭"
-],
-"exp": "戦国大名<br>💡守護大名とのちがいが大事。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">守護大名（室町）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">戦国大名（戦国）</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">力のもと</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">幕府に任命される</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分の実力</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">例</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">細川・山名など</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">武田・上杉・北条・毛利など</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国の治め方</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">幕府の法に従う</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">分国法・城下町・産業の育成</td></tr></table></div>戦いに勝つために国を豊かにする必要があったので、堤防を築いたり鉱山を開いたりした。"
-},
-{
-"cloze": "尾張（愛知県）の身分の低い家に生まれ、織田信長の家来として出世した人物。山崎の戦いで明智光秀を破って信長のあとをつぎ、大阪城を築き、関白・太政大臣となって全国を統一した。検地・刀狩を行い、2度朝鮮に兵を送った。<br>👉 答え：＿＿",
-"ans": [
-"豊臣秀吉"
-],
-"kana": [
-"とよとみひでよし"
-],
-"choices": [
-"豊臣秀吉",
-"新田義貞",
-"源義経",
-"今川義元"
-],
-"exp": "豊臣秀吉<br>💡身分の低い生まれから天下人になった、下剋上の代表。武士の家がらではなかったので征夷大将軍にはならず、朝廷から関白の位を受けて天下を治めた。検地・刀狩で、武士と農民の身分をはっきり分けた（兵農分離）ことが最も大きな仕事。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">織田信長</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">豊臣秀吉</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">城</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">安土城</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大阪城</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">主な政策</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">楽市・楽座・関所の廃止</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">太閤検地・刀狩</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">キリスト教</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">保護</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宣教師を追放</td></tr></table></div>"
-},
-{
-"cloze": "敵に味方して統一のじゃまをする仏教勢力として、織田信長に焼き討ちされた。<br>👉 答え：＿＿",
-"ans": [
-"比叡山延暦寺",
-"延暦寺"
-],
-"kana": [
-"ひえいざんえんりゃくじ",
-"えんりゃくじ"
-],
-"choices": [
-"比叡山延暦寺",
-"石山本願寺",
-"東大寺南大門",
-"正倉院"
-],
-"exp": "比叡山延暦寺<br>💡延暦寺は平安時代から僧兵をかかえ、大きな力を持っていた。信長に敵対する浅井・朝倉氏に味方したため、焼き討ちにされた。「古い権威にこだわらない」信長の姿勢を示す出来事。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：最澄と空海</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">最澄</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">空海</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">宗派</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天台宗</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">真言宗</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寺</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">比叡山の延暦寺（滋賀県・京都府）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高野山の金剛峯寺（和歌山県）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">山で修行し、だれもがさとりを開けると説く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">密教。祈とうで国や人々を守る教え</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">延暦寺で学んだ僧から、鎌倉時代の新しい仏教の開祖が多く出た</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">祈とうが貴族の心をとらえ、広まった</td></tr></table></div></div>"
+"exp": "分国法<br>💡戦国大名は、幕府の法ではなく自分の国のための法律をつくった。「けんか両成敗」（理由があっても両方を罰する）は、家来どうしの争いで国がまとまらなくなるのをふせぐため。鎌倉の御成敗式目のように武士の法の流れにある。"
 },
 {
 "cloze": "大阪にあった浄土真宗（一向宗）の本拠地。各地の一向一揆をみちびき、10年にわたって織田信長と戦った。あとの地に豊臣秀吉が大阪城を築いた。<br>👉 答え：＿＿",
@@ -486,8 +406,8 @@ const APP = {
 "choices": [
 "石山本願寺",
 "比叡山延暦寺",
-"東大寺南大門",
-"国分寺"
+"東大寺",
+"金剛峯寺"
 ],
 "exp": "石山本願寺<br>💡一向一揆の中心で、信者の強い団結で約10年も信長に抵抗した。信長が苦戦した最大の敵だった。広い場所で水運もよく、のちに秀吉はこの場所に大阪城を築いた。"
 },
@@ -508,20 +428,84 @@ const APP = {
 "exp": "大阪城<br>💡石山本願寺のあとに築いた。大阪は瀬戸内海の水運の中心で、全国の物が集まる場所。安土城よりさらに大きく、金をふんだんに使った豪華な城で、秀吉の富と力を示した。"
 },
 {
-"cloze": "戦国大名が、自分の領国をおさめるために定めた独自の法律。家来どうしのけんかを両方とも罰するなど、きびしい決まりが多い。武田氏の『甲州法度之次第』や今川氏の『今川仮名目録』が知られる。<br>👉 答え：＿＿",
+"cloze": "尾張の織田信長が、大軍をひきいて進んできた駿河の今川義元を少ない兵で討ちとった戦い。<br>👉 答え：＿＿",
 "ans": [
-"分国法"
+"桶狭間の戦い"
 ],
 "kana": [
-"ぶんこくほう"
+"おけはざまのたたかい"
 ],
 "choices": [
-"分国法",
-"徳政令",
-"御成敗式目",
-"憲法十七条"
+"桶狭間の戦い",
+"長篠の戦い",
+"山崎の戦い",
+"本能寺の変"
 ],
-"exp": "分国法<br>💡戦国大名は、幕府の法ではなく自分の国のための法律をつくった。「けんか両成敗」（理由があっても両方を罰する）は、家来どうしの争いで国がまとまらなくなるのをふせぐため。鎌倉の御成敗式目のように武士の法の流れにある。"
+"exp": "桶狭間の戦い<br>💡約2万5000の今川軍に対し、信長はわずか数千で、雨にまぎれて今川義元の本陣を急襲した。小さな大名だった信長が一気に名を上げたきっかけ。この戦いで今川氏から独立した徳川家康は、その後信長と同盟を結んだ。"
+},
+{
+"cloze": "織田信長の家来。本能寺で信長をたおしたが、すぐに山崎の戦いで羽柴（豊臣）秀吉に敗れた。<br>👉 答え：＿＿",
+"ans": [
+"明智光秀"
+],
+"kana": [
+"あけちみつひで"
+],
+"choices": [
+"明智光秀",
+"柴田勝家",
+"武田勝頼",
+"今川義元"
+],
+"exp": "明智光秀<br>💡本能寺の変からわずか11日後に山崎の戦いで敗れたので、「三日天下」と言われる（実際は約11日）。中国地方で戦っていた秀吉が、急いで京都にもどってきた（中国大返し）ことが勝敗を分けた。"
+},
+{
+"cloze": "応仁の乱のころから織田信長が天下統一を進めるまでの、およそ100年間。各地の大名が領地を広げようと、たがいにはげしく争った。<br>👉 答え：＿＿",
+"ans": [
+"戦国時代"
+],
+"kana": [
+"せんごくじだい"
+],
+"choices": [
+"戦国時代",
+"平安時代",
+"鎌倉時代",
+"奈良時代"
+],
+"exp": "戦国時代<br>💡始まりは応仁の乱（1467年）のころ、終わりは信長・秀吉の天下統一のころ。幕府が名前だけになり、全国を一つにまとめる力がなくなったことで、各地の大名が争う時代になった。この争いが、鉄砲の広まりや城下町・産業の発達をうながした。"
+},
+{
+"cloze": "尾張（愛知県）の戦国大名。桶狭間の戦いで今川義元を破ってから勢力をのばし、室町幕府をほろぼし、長篠の戦いで武田氏を破り、安土城を築いて天下統一を進めたが、本能寺の変でたおれた。<br>👉 答え：＿＿",
+"ans": [
+"織田信長"
+],
+"kana": [
+"おだのぶなが"
+],
+"choices": [
+"織田信長",
+"武田信玄",
+"上杉謙信",
+"毛利元就"
+],
+"exp": "織田信長<br>💡信長が強かった理由を3つにまとめよう。①鉄砲を大量に使った（長篠の戦い）②楽市・楽座で商業をさかんにし、富を集めた ③逆らう仏教勢力をおさえた（延暦寺・石山本願寺）。古いしくみや権威にこだわらず、新しいものを取り入れたのが特ちょう。"
+},
+{
+"cloze": "応仁の乱のあと、自分の力で一国あるいは数国を支配した領主。守護をたおした者も多く、領地を広げるためにたがいに争い、城下町づくりや産業の育成で国力を高めた。<br>👉 答え：＿＿",
+"ans": [
+"戦国大名"
+],
+"kana": [
+"せんごくだいみょう"
+],
+"choices": [
+"戦国大名",
+"守護大名",
+"国人",
+"地頭"
+],
+"exp": "戦国大名<br>💡守護大名とのちがいが大事。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">守護大名（室町）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">戦国大名（戦国）</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">力のもと</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">幕府に任命される</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分の実力</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">例</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">細川・山名など</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">武田・上杉・北条・毛利など</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国の治め方</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">幕府の法に従う</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">分国法・城下町・産業の育成</td></tr></table></div>戦いに勝つために国を豊かにする必要があったので、堤防を築いたり鉱山を開いたりした。"
 },
 {
 "cloze": "織田信長・徳川家康の連合軍が、武田勝頼の騎馬隊を破った戦い（愛知県）。大量の鉄砲が効果的に使われた。<br>👉 答え：＿＿",
@@ -533,11 +517,29 @@ const APP = {
 ],
 "choices": [
 "長篠の戦い",
-"本能寺の変",
+"桶狭間の戦い",
 "山崎の戦い",
-"桶狭間の戦い"
+"本能寺の変"
 ],
 "exp": "長篠の戦い<br>💡武田の騎馬隊に対し、信長は柵をつくって大量の鉄砲隊で迎えうった。鉄砲が戦いの勝ち負けを決める時代になったことを示す。鉄砲を大量に用意できたのは、堺や国友を支配し、お金を持っていたから。"
+},
+{
+"cloze": "敵に味方して統一のじゃまをする仏教勢力として、織田信長に焼き討ちされた。<br>👉 答え：＿＿",
+"ans": [
+"比叡山延暦寺",
+"延暦寺"
+],
+"kana": [
+"ひえいざんえんりゃくじ",
+"えんりゃくじ"
+],
+"choices": [
+"比叡山延暦寺",
+"石山本願寺",
+"東大寺",
+"興福寺"
+],
+"exp": "比叡山延暦寺<br>💡延暦寺は平安時代から僧兵をかかえ、大きな力を持っていた。信長に敵対する浅井・朝倉氏に味方したため、焼き討ちにされた。「古い権威にこだわらない」信長の姿勢を示す出来事。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：最澄と空海</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">最澄</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">空海</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">宗派</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天台宗</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">真言宗</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寺</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">比叡山の延暦寺（滋賀県・京都府）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高野山の金剛峯寺（和歌山県）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">山で修行し、だれもがさとりを開けると説く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">密教。祈とうで国や人々を守る教え</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">延暦寺で学んだ僧から、鎌倉時代の新しい仏教の開祖が多く出た</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">祈とうが貴族の心をとらえ、広まった</td></tr></table></div></div>"
 }
 ]
 },
@@ -714,12 +716,23 @@ const APP = {
 "ask": "あてはまる言葉は？",
 "qs": [
 {
+"q": "この説明にあてはまる言葉は？　戦国大名などが、自分の本拠地のまわりに、家来の武士や商人・職人を集めてできた所。",
+"opts": [
+"城下町",
+"港町",
+"門前町",
+"寺内町"
+],
+"ans": 0,
+"exp": "城下町：戦国大名などの城のまわりに、家来の武士や商人・職人が集められてできた町。<br>💡なぜ城下町？：戦国大名が、城のまわり（城の下）に家臣の武士や商人・職人を集めて住まわせたから。いざという時にすぐ戦えるようにし、領国の政治と商工業の中心にした。織田信長は安土城の城下町で楽市・楽座を行い、だれでも自由に商売できるようにして町をにぎわせた。北条氏の小田原（神奈川県）、朝倉氏の一乗谷（福井県）なども有名。江戸・名古屋・金沢など、今の大きな都市には城下町から発展したものが多い。"
+},
+{
 "q": "この説明にあてはまる言葉は？　現在の大阪府にある港町。日明貿易で栄え、戦国時代には博多とならんで、大商人たちが自ら町を運営する自治が行われた。鉄砲の産地でもあり、茶道を大成した千利休もこの町の大商人。",
 "opts": [
 "堺",
 "種子島",
-"長安",
-"シルクロード"
+"平戸",
+"小田原"
 ],
 "ans": 0,
 "exp": "堺：現在の大阪府にある港町。日明貿易で栄え、戦国時代には博多とならんで、大商人たちが自ら町を運営する自治が行われた。町のまわりに堀をめぐらせ、宣教師が「日本で堺ほど安全な町はない」と書いたほど。鉄砲の産地でもあり、茶道を大成した千利休もこの町の大商人。<br>💡大名にたよらず、豊かな商人たち（会合衆）が町を治めた自治都市。南蛮貿易・日明貿易でもうけ、鉄砲もつくったので、大名にとって手に入れたい町だった。信長は堺を支配下に置き、その富と鉄砲を天下統一に使った。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">町</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこ</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特ちょう</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">堺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大阪府</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自治・鉄砲・千利休</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">博多</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">福岡県</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大陸との貿易・自治</td></tr></table></div>"
@@ -736,25 +749,15 @@ const APP = {
 "exp": "関所<br>💡戦国時代は、大名や寺社が勝手に関所を置いて通行料を取っていたので、物を運ぶたびにお金がかかった。信長が関所をなくしたことで物の流れがよくなり、楽市・楽座とあわせて商業が発達した。江戸時代の関所（「入り鉄砲に出女」の取りしまり）は、目的がちがう。"
 },
 {
-"q": "この説明にあてはまる言葉は？　戦国大名などの城のまわりに、家来の武士や商人・職人が集められてできた町。",
-"opts": [
-"城下町",
-"港町",
-"門前町",
-"寺内町"
-],
-"ans": 0,
-"exp": "城下町<br>💡なぜ城下町？：戦国大名が、城のまわり（城の下）に家臣の武士や商人・職人を集めて住まわせたから。いざという時にすぐ戦えるようにし、領国の政治と商工業の中心にした。織田信長は安土城の城下町で楽市・楽座を行い、だれでも自由に商売できるようにして町をにぎわせた。北条氏の小田原（神奈川県）、朝倉氏の一乗谷（福井県）なども有名。江戸・名古屋・金沢など、今の大きな都市には城下町から発展したものが多い。"
-},
-{
-"q": "この説明にあてはまる言葉は？　田畑でとれる米の量で、土地の生産力をあらわしたもの。1石はおよそ180リットル。",
+"q": "この説明にあてはまる言葉は？　田畑でとれる米の量で、土地の生産力をあらわしたもの。大名や武士の力の大きさをくらべる基準にもなった。",
 "opts": [
 "石高",
-"稲作",
-"国書"
+"刀狩",
+"口分田",
+"荘園"
 ],
 "ans": 0,
-"exp": "石高<br>💡大名の大きさも「何万石」と石高であらわすようになった。石高に応じて年貢や兵の数が決まった。「加賀百万石」のように、国の力を米の量であらわすしくみは江戸時代までつづく。"
+"exp": "石高：田畑でとれる米の量で、土地の生産力をあらわしたもの。1石はおよそ180リットル。<br>💡大名の大きさも「何万石」と石高であらわすようになった。石高に応じて年貢や兵の数が決まった。「加賀百万石」のように、国の力を米の量であらわすしくみは江戸時代までつづく。"
 }
 ]
 },
@@ -765,35 +768,20 @@ const APP = {
 "q": "説明を読んで、＿＿に入る言葉を書こう",
 "qs": [
 {
-"cloze": "田畑でとれる米の量で、土地の生産力をあらわしたもの。1石はおよそ180リットル。<br>👉 答え：＿＿",
+"cloze": "現在の大阪府にある港町。日明貿易で栄え、戦国時代には博多とならんで、大商人たちが自ら町を運営する自治が行われた。鉄砲の産地でもあり、茶道を大成した千利休もこの町の大商人。<br>👉 答え：＿＿",
 "ans": [
-"石高"
+"堺"
 ],
 "kana": [
-"こくだか"
+"さかい"
 ],
 "choices": [
-"石高",
-"稲作",
-"国書"
+"堺",
+"種子島",
+"平戸",
+"小田原"
 ],
-"exp": "石高<br>💡大名の大きさも「何万石」と石高であらわすようになった。石高に応じて年貢や兵の数が決まった。「加賀百万石」のように、国の力を米の量であらわすしくみは江戸時代までつづく。"
-},
-{
-"cloze": "戦国大名などの城のまわりに、家来の武士や商人・職人が集められてできた町。<br>👉 答え：＿＿",
-"ans": [
-"城下町"
-],
-"kana": [
-"じょうかまち"
-],
-"choices": [
-"城下町",
-"港町",
-"門前町",
-"寺内町"
-],
-"exp": "城下町<br>💡なぜ城下町？：戦国大名が、城のまわり（城の下）に家臣の武士や商人・職人を集めて住まわせたから。いざという時にすぐ戦えるようにし、領国の政治と商工業の中心にした。織田信長は安土城の城下町で楽市・楽座を行い、だれでも自由に商売できるようにして町をにぎわせた。北条氏の小田原（神奈川県）、朝倉氏の一乗谷（福井県）なども有名。江戸・名古屋・金沢など、今の大きな都市には城下町から発展したものが多い。"
+"exp": "堺<br>💡大名にたよらず、豊かな商人たち（会合衆）が町を治めた自治都市。南蛮貿易・日明貿易でもうけ、鉄砲もつくったので、大名にとって手に入れたい町だった。信長は堺を支配下に置き、その富と鉄砲を天下統一に使った。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">町</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこ</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特ちょう</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">堺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大阪府</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自治・鉄砲・千利休</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">博多</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">福岡県</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大陸との貿易・自治</td></tr></table></div>"
 },
 {
 "cloze": "交通の要所におかれた、人や荷物を調べる所。戦国時代には通行料をとって商工業のさまたげになっていたため、織田信長はこれをなくしていった。<br>👉 答え：＿＿",
@@ -812,20 +800,36 @@ const APP = {
 "exp": "関所<br>💡戦国時代は、大名や寺社が勝手に関所を置いて通行料を取っていたので、物を運ぶたびにお金がかかった。信長が関所をなくしたことで物の流れがよくなり、楽市・楽座とあわせて商業が発達した。江戸時代の関所（「入り鉄砲に出女」の取りしまり）は、目的がちがう。"
 },
 {
-"cloze": "現在の大阪府にある港町。日明貿易で栄え、戦国時代には博多とならんで、大商人たちが自ら町を運営する自治が行われた。鉄砲の産地でもあり、茶道を大成した千利休もこの町の大商人。<br>👉 答え：＿＿",
+"cloze": "戦国大名などが、自分の本拠地のまわりに、家来の武士や商人・職人を集めてできた所。<br>👉 答え：＿＿",
 "ans": [
-"堺"
+"城下町"
 ],
 "kana": [
-"さかい"
+"じょうかまち"
 ],
 "choices": [
-"堺",
-"種子島",
-"長安",
-"シルクロード"
+"城下町",
+"港町",
+"門前町",
+"寺内町"
 ],
-"exp": "堺<br>💡大名にたよらず、豊かな商人たち（会合衆）が町を治めた自治都市。南蛮貿易・日明貿易でもうけ、鉄砲もつくったので、大名にとって手に入れたい町だった。信長は堺を支配下に置き、その富と鉄砲を天下統一に使った。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">町</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこ</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特ちょう</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">堺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大阪府</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自治・鉄砲・千利休</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">博多</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">福岡県</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大陸との貿易・自治</td></tr></table></div>"
+"exp": "城下町<br>💡なぜ城下町？：戦国大名が、城のまわり（城の下）に家臣の武士や商人・職人を集めて住まわせたから。いざという時にすぐ戦えるようにし、領国の政治と商工業の中心にした。織田信長は安土城の城下町で楽市・楽座を行い、だれでも自由に商売できるようにして町をにぎわせた。北条氏の小田原（神奈川県）、朝倉氏の一乗谷（福井県）なども有名。江戸・名古屋・金沢など、今の大きな都市には城下町から発展したものが多い。"
+},
+{
+"cloze": "田畑でとれる米の量で、土地の生産力をあらわしたもの。大名や武士の力の大きさをくらべる基準にもなった。<br>👉 答え：＿＿",
+"ans": [
+"石高"
+],
+"kana": [
+"こくだか"
+],
+"choices": [
+"石高",
+"刀狩",
+"口分田",
+"荘園"
+],
+"exp": "石高<br>💡大名の大きさも「何万石」と石高であらわすようになった。石高に応じて年貢や兵の数が決まった。「加賀百万石」のように、国の力を米の量であらわすしくみは江戸時代までつづく。"
 }
 ]
 },
@@ -837,81 +841,80 @@ const APP = {
 {
 "q": "安土・桃山時代の社会・経済について、正しいものを1つえらぼう",
 "opts": [
-"「太閤検地」は、豊臣秀吉が全国で行った検地。",
-"「石高」は、江戸時代、幕府や藩、大商人が、海や沼をうめたてたり荒れ地を開いたりして田を広げたこと。",
-"「信玄堤」は、交通の要所におかれた、人や荷物を調べる所。",
-"「城下町」は、港を中心に発達した町。日明貿易でさかえた博多や堺のほか、兵庫・敦賀など。"
+"「関所」は、海水を砂浜に引きこみ、日光で水分を蒸発させる所。",
+"「楽市・楽座」は、織田信長が安土の城下町などで行った政策。",
+"「石高」は、海や沼をうめたてたり荒れ地を開いたりして、耕地を広げたこと。",
+"「太閤検地」は、豊臣秀吉が農民から刀ややり・鉄砲などの武器を取りあげたこと。"
 ],
 "ans": [
-0
+1
 ],
 "why": [
+"❌ この説明は「塩田」のこと。「関所」は、交通の要所におかれた、人や荷物を調べる所。",
 "⭕ 正しい組み合わせ。",
 "❌ この説明は「新田開発」のこと。「石高」は、田畑でとれる米の量で、土地の生産力をあらわしたもの。",
-"❌ この説明は「関所」のこと。「信玄堤」は、甲斐（山梨県）の戦国大名・武田信玄が、釜無川などの洪水から甲府盆地を守るために築いた堤防。",
-"❌ この説明は「港町」のこと。「城下町」は、戦国大名などの城のまわりに、家来の武士や商人・職人が集められてできた町。"
+"❌ この説明は「刀狩」のこと。「太閤検地」は、豊臣秀吉が全国で行った検地。"
 ],
-"exp": "「石高」はまちがい。その説明は「新田開発」のこと。<br>「城下町」はまちがい。その説明は「港町」のこと。<br>「信玄堤」はまちがい。その説明は「関所」のこと。"
+"exp": "「太閤検地」はまちがい。その説明は「刀狩」のこと。<br>「石高」はまちがい。その説明は「新田開発」のこと。<br>「関所」はまちがい。その説明は「塩田」のこと。"
 },
 {
 "q": "安土・桃山時代の社会・経済について、誤っているものを1つえらぼう",
 "opts": [
+"「堺」は、現在の大阪府にある港町。",
+"「検地」は、田畑の広さや土地のよしあしを調べ、そこでとれる米の量を決めること。",
 "「関所」は、交通の要所におかれた、人や荷物を調べる所。",
-"「太閤検地」は、豊臣秀吉が全国で行った検地。",
-"「石高」は、江戸時代、幕府や藩、大商人が、海や沼をうめたてたり荒れ地を開いたりして田を広げたこと。",
-"「信玄堤」は、甲斐（山梨県）の戦国大名・武田信玄が、釜無川などの洪水から甲府盆地を守るために築いた堤防。"
+"「信玄堤」は、海水を砂浜に引きこみ、日光で水分を蒸発させる所。"
 ],
 "ans": [
-2
+3
 ],
 "why": [
 "⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。",
-"❌ この説明は「新田開発」のこと。「石高」は、田畑でとれる米の量で、土地の生産力をあらわしたもの。",
-"⭕ 正しい組み合わせ。"
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「塩田」のこと。「信玄堤」は、甲斐（山梨県）の戦国大名・武田信玄が、釜無川などの洪水から甲府盆地を守るために築いた堤防。"
 ],
-"exp": "「石高」はまちがい。その説明は「新田開発」のこと。"
+"exp": "「信玄堤」はまちがい。その説明は「塩田」のこと。"
 },
 {
 "q": "安土・桃山時代の社会・経済について、正しいものを2つえらぼう",
 "opts": [
 "「堺」は、鹿児島県の南の島。ここに流れついたポルトガル人から、日本に初めて鉄砲が伝わった。",
-"「関所」は、交通の要所におかれた、人や荷物を調べる所。",
-"「検地」は、田畑の広さや土地のよしあしを調べ、そこでとれる米の量を決めること。",
-"「城下町」は、街道沿いに発達した町。品川・神奈川・草津など。"
+"「楽市・楽座」は、織田信長が安土の城下町などで行った政策。",
+"「石高」は、海や沼をうめたてたり荒れ地を開いたりして、耕地を広げたこと。",
+"「検地」は、田畑の広さや土地のよしあしを調べ、そこでとれる米の量を決めること。"
 ],
 "ans": [
 1,
-2
+3
 ],
 "why": [
 "❌ この説明は「種子島」のこと。「堺」は、現在の大阪府にある港町。",
 "⭕ 正しい組み合わせ。",
-"⭕ 正しい組み合わせ。",
-"❌ この説明は「宿場町」のこと。「城下町」は、戦国大名などの城のまわりに、家来の武士や商人・職人が集められてできた町。"
+"❌ この説明は「新田開発」のこと。「石高」は、田畑でとれる米の量で、土地の生産力をあらわしたもの。",
+"⭕ 正しい組み合わせ。"
 ],
-"exp": "「堺」はまちがい。その説明は「種子島」のこと。<br>「城下町」はまちがい。その説明は「宿場町」のこと。"
+"exp": "「堺」はまちがい。その説明は「種子島」のこと。<br>「石高」はまちがい。その説明は「新田開発」のこと。"
 },
 {
 "q": "安土・桃山時代の社会・経済について、正しいものをすべてえらぼう",
 "opts": [
-"「楽市・楽座」は、織田信長が安土の城下町などで行った政策。",
-"「関所」は、交通の要所におかれた、人や荷物を調べる所。",
+"「城下町」は、街道沿いに発達した町。品川・神奈川・草津など。",
 "「信玄堤」は、甲斐（山梨県）の戦国大名・武田信玄が、釜無川などの洪水から甲府盆地を守るために築いた堤防。",
-"「石高」は、江戸時代、幕府や藩、大商人が、海や沼をうめたてたり荒れ地を開いたりして田を広げたこと。"
+"「石高」は、田畑でとれる米の量で、土地の生産力をあらわしたもの。",
+"「検地」は、豊臣秀吉が農民から刀ややり・鉄砲などの武器を取りあげたこと。"
 ],
 "ans": [
-0,
 1,
 2
 ],
 "why": [
+"❌ この説明は「宿場町」のこと。「城下町」は、戦国大名などの城のまわりに、家来の武士や商人・職人が集められてできた町。",
 "⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。",
-"⭕ 正しい組み合わせ。",
-"❌ この説明は「新田開発」のこと。「石高」は、田畑でとれる米の量で、土地の生産力をあらわしたもの。"
+"❌ この説明は「刀狩」のこと。「検地」は、田畑の広さや土地のよしあしを調べ、そこでとれる米の量を決めること。"
 ],
-"exp": "「石高」はまちがい。その説明は「新田開発」のこと。"
+"exp": "「城下町」はまちがい。その説明は「宿場町」のこと。<br>「検地」はまちがい。その説明は「刀狩」のこと。"
 }
 ]
 },
@@ -921,6 +924,17 @@ const APP = {
 "intro": "安土・桃山の文化の言葉。説明を読んで、あてはまる言葉をえらぼう。",
 "ask": "あてはまる言葉は？",
 "qs": [
+{
+"q": "この説明にあてはまる言葉は？　琉球（沖縄）の三線をもとにつくられた、3本の弦をはじく楽器。その伴奏で物語を語る浄瑠璃が広まった。",
+"opts": [
+"三味線",
+"琵琶",
+"尺八",
+"琴"
+],
+"ans": 0,
+"exp": "三味線<br>💡琉球の三線は蛇の皮をはったもの。日本では猫や犬の皮にかえてつくられた。三味線の伴奏は浄瑠璃や、のちの歌舞伎・民謡に欠かせない楽器になった。"
+},
 {
 "q": "この説明にあてはまる言葉は？　17世紀のはじめに京都で、はなやかなおどりを始めた女性。これがのちの歌舞伎のもとになった。",
 "opts": [
@@ -933,23 +947,23 @@ const APP = {
 "exp": "出雲の阿国：17世紀のはじめに京都で、はなやかなおどり（かぶきおどり）を始めた女性。<br>💡これがのちの歌舞伎のもとになった。"
 },
 {
-"q": "この説明にあてはまる言葉は？　金ぱくの地に、あざやかな色で力強い絵をえがいた画家。信長や秀吉に仕え、城のふすまやびょうぶに絵をえがいた。『唐獅子図屏風』が代表作。",
+"q": "この説明にあてはまる言葉は？　豊臣秀吉が晩年に京都の南に築いた城。あとに桃の木が植えられて「桃山」とよばれ、この時代の名のもとになったといわれる。",
 "opts": [
-"狩野永徳",
-"雪舟",
-"運慶",
-"千利休"
+"伏見城",
+"姫路城",
+"大阪城",
+"安土城"
 ],
 "ans": 0,
-"exp": "狩野永徳<br>💡室町時代の狩野派（水墨画）を受けつぎ、金ぱくにあざやかな色を使う豪華な絵にした。大きな城のふすまを飾るため、力強く大きな画面をえがいた。安土城や大阪城の絵は、城とともに焼けて残っていない。"
+"exp": "伏見城<br>💡伏見城のあとが「桃山」とよばれたので、信長の安土と、秀吉の桃山（伏見）を合わせて「安土桃山時代」という。"
 },
 {
-"q": "（　　　）にあてはまる言葉は？　城の中心にそびえ立つ、いちばん高い建物（（　　　）閣）。",
+"q": "この説明にあてはまる言葉は？　城の中心にそびえ立つ、いちばん高い建物。安土城・大阪城・姫路城などで、大名の力を示した。",
 "opts": [
 "天守",
-"枯山水",
+"石垣",
 "書院造",
-"竪穴住居"
+"寝殿造"
 ],
 "ans": 0,
 "exp": "天守：城の中心にそびえ立つ、いちばん高い建物（天守閣）。安土城・大阪城・姫路城などで、大名の力を示した。<br>💡天守は戦いのためだけでなく、城下町から見上げさせて、大名の力を見せつけるためのもの。安土城から始まり、大阪城・姫路城とつづいた。"
@@ -959,33 +973,11 @@ const APP = {
 "opts": [
 "姫路城",
 "伏見城",
-"安土城",
-"大阪城"
+"大阪城",
+"安土城"
 ],
 "ans": 0,
 "exp": "姫路城：兵庫県姫路市にある城。白いかべの美しさから「白鷺城」ともよばれ、1993年に法隆寺とともに日本で最初の世界遺産になった。<br>💡今も当時の天守が残る、数少ない城の一つ。白いしっくいのかべは、火に強く、鉄砲にもそなえたもの。桃山文化の城の代表として、世界遺産になった。"
-},
-{
-"q": "この説明にあてはまる言葉は？　琉球（沖縄）の三線をもとにつくられた、3本の弦をはじく楽器。その伴奏で物語を語る浄瑠璃が広まった。",
-"opts": [
-"三味線",
-"琵琶",
-"琴",
-"尺八"
-],
-"ans": 0,
-"exp": "三味線<br>💡琉球の三線は蛇の皮をはったもの。日本では猫や犬の皮にかえてつくられた。三味線の伴奏は浄瑠璃や、のちの歌舞伎・民謡に欠かせない楽器になった。"
-},
-{
-"q": "この説明にあてはまる言葉は？　織田信長・豊臣秀吉のころの、大名や大商人の力と富を反映した、豪華でスケールの大きな文化。南蛮文化の影響も受けた。高い天守をもつ城や、金をふんだんに使ったふすま絵が代表。",
-"opts": [
-"桃山文化",
-"東山文化",
-"北山文化",
-"国風文化"
-],
-"ans": 0,
-"exp": "桃山文化<br>💡室町時代の文化とくらべよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">東山文化（室町）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">桃山文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中心</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">将軍・禅僧</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大名・大商人</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特ちょう</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">簡素・落ち着き</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">豪華・雄大</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">建物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">銀閣・書院造</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天守のある城（姫路城）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">絵</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">水墨画（雪舟）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">金ぱくの障壁画（狩野永徳）</td></tr></table></div>天下統一をなしとげた大名や、貿易でもうけた大商人の力と富が、豪華さにあらわれている。"
 },
 {
 "q": "この説明にあてはまる言葉は？　堺の大商人で、豊臣秀吉に仕えた茶人。質素で静かな「わび茶」の作法を完成させた。のちに秀吉の怒りにふれ、切腹を命じられた。",
@@ -999,26 +991,37 @@ const APP = {
 "exp": "千利休<br>💡豪華な桃山文化の中で、利休は反対に、せまく質素な茶室で静かに茶を楽しむ「わび茶」を完成させた。秀吉の黄金の茶室とは正反対。茶の湯は大名や商人の社交の場となり、政治にも関わった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">黄金の茶室</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">わび茶</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">秀吉が好んだ・豪華</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">千利休が完成・質素で静か</td></tr></table></div>"
 },
 {
-"q": "この説明にあてはまる言葉は？　ふすまやびょうぶ・かべなどにえがかれた絵。桃山文化では、狩野派の画家たちが金や銀をつかった豪華な作品をえがいた。",
+"q": "この説明にあてはまる言葉は？　織田信長・豊臣秀吉のころの、大名や大商人の力と富を反映した、豪華でスケールの大きな文化。南蛮文化の影響も受けた。高い天守をもつ城や、金をふんだんに使ったふすま絵が代表。",
 "opts": [
-"障壁画",
-"水墨画",
-"茶の湯",
-"能"
+"桃山文化",
+"東山文化",
+"北山文化",
+"国風文化"
 ],
 "ans": 0,
-"exp": "障壁画<br>💡城の大広間を、金ぱくのふすま絵でかざった。うす暗い城の中でも金が光を反射して明るく見え、訪れた人に大名の力を見せつける効果があった。"
+"exp": "桃山文化<br>💡室町時代の文化とくらべよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">東山文化（室町）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">桃山文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中心</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">将軍・禅僧</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大名・大商人</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特ちょう</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">簡素・落ち着き</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">豪華・雄大</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">建物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">銀閣・書院造</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天守のある城（姫路城）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">絵</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">水墨画（雪舟）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">金ぱくの障壁画（狩野永徳）</td></tr></table></div>天下統一をなしとげた大名や、貿易でもうけた大商人の力と富が、豪華さにあらわれている。"
 },
 {
-"q": "この説明にあてはまる言葉は？　豊臣秀吉が晩年に京都の南に築いた城。あとに桃の木が植えられて「桃山」とよばれ、この時代の名のもとになったといわれる。",
+"q": "この説明にあてはまる言葉は？　金ぱくの地に、あざやかな色で力強い絵をえがいた画家。信長や秀吉に仕え、城のふすまやびょうぶに絵をえがいた。『唐獅子図屏風』が代表作。",
 "opts": [
-"伏見城",
-"姫路城",
-"大阪城",
-"安土城"
+"狩野永徳",
+"雪舟",
+"運慶",
+"千利休"
 ],
 "ans": 0,
-"exp": "伏見城<br>💡伏見城のあとが「桃山」とよばれたので、信長の安土と、秀吉の桃山（伏見）を合わせて「安土桃山時代」という。"
+"exp": "狩野永徳<br>💡室町時代の狩野派（水墨画）を受けつぎ、金ぱくにあざやかな色を使う豪華な絵にした。大きな城のふすまを飾るため、力強く大きな画面をえがいた。安土城や大阪城の絵は、城とともに焼けて残っていない。"
+},
+{
+"q": "この説明にあてはまる言葉は？　ふすまやびょうぶなどにえがかれた絵。桃山文化では、狩野派の画家たちが金や銀をつかった豪華な作品をえがいた。",
+"opts": [
+"障壁画",
+"連歌",
+"御伽草子",
+"茶の湯"
+],
+"ans": 0,
+"exp": "障壁画：ふすまやびょうぶ・かべなどにえがかれた絵。桃山文化では、狩野派の画家たちが金や銀をつかった豪華な作品をえがいた。<br>💡城の大広間を、金ぱくのふすま絵でかざった。うす暗い城の中でも金が光を反射して明るく見え、訪れた人に大名の力を見せつける効果があった。"
 }
 ]
 },
@@ -1028,6 +1031,56 @@ const APP = {
 "intro": "安土・桃山の文化の言葉を漢字で書けるかな？ひらがなで読みが合っていたら教えてくれるよ。",
 "q": "説明を読んで、＿＿に入る言葉を書こう",
 "qs": [
+{
+"cloze": "兵庫県にある、白いかべの美しさから「白鷺城」ともよばれる建物。法隆寺とともに日本で最初の世界遺産になった。<br>👉 答え：＿＿",
+"ans": [
+"姫路城",
+"白鷺城"
+],
+"kana": [
+"ひめじじょう",
+"しらさぎじょう"
+],
+"choices": [
+"姫路城",
+"伏見城",
+"大阪城",
+"安土城"
+],
+"exp": "姫路城<br>💡今も当時の天守が残る、数少ない城の一つ。白いしっくいのかべは、火に強く、鉄砲にもそなえたもの。桃山文化の城の代表として、世界遺産になった。"
+},
+{
+"cloze": "17世紀のはじめに京都で、はなやかなおどりを始めた女性。これがのちの歌舞伎のもとになった。<br>👉 答え：＿＿",
+"ans": [
+"出雲の阿国"
+],
+"kana": [
+"いずものおくに"
+],
+"choices": [
+"出雲の阿国",
+"千利休",
+"観阿弥・世阿弥",
+"狩野永徳"
+],
+"exp": "出雲の阿国<br>💡これがのちの歌舞伎のもとになった。"
+},
+{
+"cloze": "ふすまやびょうぶなどにえがかれた絵。桃山文化では、狩野派の画家たちが金や銀をつかった豪華な作品をえがいた。<br>👉 答え：＿＿",
+"ans": [
+"障壁画"
+],
+"kana": [
+"しょうへきが"
+],
+"choices": [
+"障壁画",
+"連歌",
+"御伽草子",
+"茶の湯"
+],
+"exp": "障壁画<br>💡城の大広間を、金ぱくのふすま絵でかざった。うす暗い城の中でも金が光を反射して明るく見え、訪れた人に大名の力を見せつける効果があった。"
+},
 {
 "cloze": "琉球（沖縄）の三線をもとにつくられた、3本の弦をはじく楽器。その伴奏で物語を語る浄瑠璃が広まった。<br>👉 答え：＿＿",
 "ans": [
@@ -1039,8 +1092,8 @@ const APP = {
 "choices": [
 "三味線",
 "琵琶",
-"琴",
-"尺八"
+"尺八",
+"琴"
 ],
 "exp": "三味線<br>💡琉球の三線は蛇の皮をはったもの。日本では猫や犬の皮にかえてつくられた。三味線の伴奏は浄瑠璃や、のちの歌舞伎・民謡に欠かせない楽器になった。"
 },
@@ -1061,40 +1114,6 @@ const APP = {
 "exp": "千利休<br>💡豪華な桃山文化の中で、利休は反対に、せまく質素な茶室で静かに茶を楽しむ「わび茶」を完成させた。秀吉の黄金の茶室とは正反対。茶の湯は大名や商人の社交の場となり、政治にも関わった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">黄金の茶室</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">わび茶</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">秀吉が好んだ・豪華</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">千利休が完成・質素で静か</td></tr></table></div>"
 },
 {
-"cloze": "17世紀のはじめに京都で、はなやかなおどりを始めた女性。これがのちの歌舞伎のもとになった。<br>👉 答え：＿＿",
-"ans": [
-"出雲の阿国"
-],
-"kana": [
-"いずものおくに"
-],
-"choices": [
-"出雲の阿国",
-"千利休",
-"観阿弥・世阿弥",
-"狩野永徳"
-],
-"exp": "出雲の阿国<br>💡これがのちの歌舞伎のもとになった。"
-},
-{
-"cloze": "兵庫県にある、白いかべの美しさから「白鷺城」ともよばれる建物。法隆寺とともに日本で最初の世界遺産になった。<br>👉 答え：＿＿",
-"ans": [
-"姫路城",
-"白鷺城"
-],
-"kana": [
-"ひめじじょう",
-"しらさぎじょう"
-],
-"choices": [
-"姫路城",
-"伏見城",
-"安土城",
-"大阪城"
-],
-"exp": "姫路城<br>💡今も当時の天守が残る、数少ない城の一つ。白いしっくいのかべは、火に強く、鉄砲にもそなえたもの。桃山文化の城の代表として、世界遺産になった。"
-},
-{
 "cloze": "金ぱくの地に、あざやかな色で力強い絵をえがいた画家。信長や秀吉に仕え、城のふすまやびょうぶに絵をえがいた。『唐獅子図屏風』が代表作。<br>👉 答え：＿＿",
 "ans": [
 "狩野永徳"
@@ -1111,23 +1130,7 @@ const APP = {
 "exp": "狩野永徳<br>💡室町時代の狩野派（水墨画）を受けつぎ、金ぱくにあざやかな色を使う豪華な絵にした。大きな城のふすまを飾るため、力強く大きな画面をえがいた。安土城や大阪城の絵は、城とともに焼けて残っていない。"
 },
 {
-"cloze": "豊臣秀吉が晩年に京都の南に築いた城。あとに桃の木が植えられて「桃山」とよばれ、この時代の名のもとになったといわれる。<br>👉 答え：＿＿",
-"ans": [
-"伏見城"
-],
-"kana": [
-"ふしみじょう"
-],
-"choices": [
-"伏見城",
-"姫路城",
-"大阪城",
-"安土城"
-],
-"exp": "伏見城<br>💡伏見城のあとが「桃山」とよばれたので、信長の安土と、秀吉の桃山（伏見）を合わせて「安土桃山時代」という。"
-},
-{
-"cloze": "城の中心にそびえ立つ、いちばん高い建物（＿＿閣）。",
+"cloze": "城の中心にそびえ立つ、いちばん高い建物。安土城・大阪城・姫路城などで、大名の力を示した。<br>👉 答え：＿＿",
 "ans": [
 "天守"
 ],
@@ -1136,9 +1139,9 @@ const APP = {
 ],
 "choices": [
 "天守",
-"枯山水",
+"石垣",
 "書院造",
-"竪穴住居"
+"寝殿造"
 ],
 "exp": "天守<br>💡天守は戦いのためだけでなく、城下町から見上げさせて、大名の力を見せつけるためのもの。安土城から始まり、大阪城・姫路城とつづいた。"
 },
@@ -1159,20 +1162,20 @@ const APP = {
 "exp": "桃山文化<br>💡室町時代の文化とくらべよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">東山文化（室町）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">桃山文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中心</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">将軍・禅僧</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大名・大商人</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特ちょう</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">簡素・落ち着き</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">豪華・雄大</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">建物</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">銀閣・書院造</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天守のある城（姫路城）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">絵</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">水墨画（雪舟）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">金ぱくの障壁画（狩野永徳）</td></tr></table></div>天下統一をなしとげた大名や、貿易でもうけた大商人の力と富が、豪華さにあらわれている。"
 },
 {
-"cloze": "ふすまやびょうぶ・かべなどにえがかれた絵。桃山文化では、狩野派の画家たちが金や銀をつかった豪華な作品をえがいた。<br>👉 答え：＿＿",
+"cloze": "豊臣秀吉が晩年に京都の南に築いた城。あとに桃の木が植えられて「桃山」とよばれ、この時代の名のもとになったといわれる。<br>👉 答え：＿＿",
 "ans": [
-"障壁画"
+"伏見城"
 ],
 "kana": [
-"しょうへきが"
+"ふしみじょう"
 ],
 "choices": [
-"障壁画",
-"水墨画",
-"茶の湯",
-"能"
+"伏見城",
+"姫路城",
+"大阪城",
+"安土城"
 ],
-"exp": "障壁画<br>💡城の大広間を、金ぱくのふすま絵でかざった。うす暗い城の中でも金が光を反射して明るく見え、訪れた人に大名の力を見せつける効果があった。"
+"exp": "伏見城<br>💡伏見城のあとが「桃山」とよばれたので、信長の安土と、秀吉の桃山（伏見）を合わせて「安土桃山時代」という。"
 }
 ]
 },
@@ -1184,29 +1187,29 @@ const APP = {
 {
 "q": "安土・桃山時代の文化について、正しいものを1つえらぼう",
 "opts": [
-"「桃山文化」は、17世紀末から18世紀はじめ、大阪・京都など上方の町人を中心に栄えた、明るく活気のある文化。",
-"「出雲の阿国」は、17世紀のはじめに京都で、はなやかなおどり（かぶきおどり）を始めた女性。",
-"「狩野永徳」は、江戸の町のくらしや人物をえがき、浮世絵を始めた絵師。",
-"「天守」は、水を使わずに、石と白い砂だけで山や川・海の景色をあらわした庭。"
+"「障壁画」は、能の合間に演じられた、こっけいなせりふ劇。",
+"「三味線」は、琉球（沖縄）の三線をもとにつくられた、3本の弦をはじく楽器。",
+"「天守」は、水を使わずに、石と白い砂だけで山や川・海の景色をあらわした庭。",
+"「千利休」は、17世紀のはじめに京都で、はなやかなおどりを始めた女性。"
 ],
 "ans": [
 1
 ],
 "why": [
-"❌ この説明は「元禄文化」のこと。「桃山文化」は、織田信長・豊臣秀吉のころの、大名や大商人の力と富を反映した、豪華でスケールの大きな文化。",
+"❌ この説明は「狂言」のこと。「障壁画」は、ふすまやびょうぶ・かべなどにえがかれた絵。",
 "⭕ 正しい組み合わせ。",
-"❌ この説明は「菱川師宣」のこと。「狩野永徳」は、金ぱくの地に、あざやかな色で力強い絵をえがいた画家。",
-"❌ この説明は「枯山水」のこと。「天守」は、城の中心にそびえ立つ、いちばん高い建物（天守閣）。"
+"❌ この説明は「枯山水」のこと。「天守」は、城の中心にそびえ立つ、いちばん高い建物（天守閣）。",
+"❌ この説明は「出雲の阿国」のこと。「千利休」は、堺の大商人で、豊臣秀吉に仕えた茶人。"
 ],
-"exp": "「天守」はまちがい。その説明は「枯山水」のこと。<br>「桃山文化」はまちがい。その説明は「元禄文化」のこと。<br>「狩野永徳」はまちがい。その説明は「菱川師宣」のこと。"
+"exp": "「天守」はまちがい。その説明は「枯山水」のこと。<br>「千利休」はまちがい。その説明は「出雲の阿国」のこと。<br>「障壁画」はまちがい。その説明は「狂言」のこと。"
 },
 {
 "q": "安土・桃山時代の文化について、誤っているものを1つえらぼう",
 "opts": [
+"「狩野永徳」は、金ぱくの地に、あざやかな色で力強い絵をえがいた画家。",
 "「伏見城」は、豊臣秀吉が晩年に京都の南に築いた城。",
 "「有田焼」は、朝鮮出兵のときに日本へ連れてこられた朝鮮の陶工たちが始めた、佐賀県の焼き物。",
-"「天守」は、城の中心にそびえ立つ、いちばん高い建物（天守閣）。",
-"「桃山文化」は、8代将軍足利義政のころの文化。"
+"「桃山文化」は、17世紀末から18世紀はじめ、大阪・京都など上方の町人を中心に栄えた、明るく活気のある文化。"
 ],
 "ans": [
 3
@@ -1215,69 +1218,70 @@ const APP = {
 "⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。",
-"❌ この説明は「東山文化」のこと。「桃山文化」は、織田信長・豊臣秀吉のころの、大名や大商人の力と富を反映した、豪華でスケールの大きな文化。"
+"❌ この説明は「元禄文化」のこと。「桃山文化」は、織田信長・豊臣秀吉のころの、大名や大商人の力と富を反映した、豪華でスケールの大きな文化。"
 ],
-"exp": "「桃山文化」はまちがい。その説明は「東山文化」のこと。"
+"exp": "「桃山文化」はまちがい。その説明は「元禄文化」のこと。"
 },
 {
 "q": "安土・桃山時代の文化について、正しいものを2つえらぼう",
 "opts": [
-"「狩野永徳」は、明にわたって絵を学び、日本の水墨画を大成した禅僧。",
-"「有田焼」は、朝鮮出兵のときに日本へ連れてこられた朝鮮の陶工たちが始めた、佐賀県の焼き物。",
 "「千利休」は、堺の大商人で、豊臣秀吉に仕えた茶人。",
-"「姫路城」は、豊臣秀吉が晩年に京都の南に築いた城。"
+"「狩野永徳」は、江戸の町のくらしや人物をえがき、浮世絵を始めた絵師。",
+"「天守」は、城の中心にそびえ立つ、いちばん高い建物（天守閣）。",
+"「桃山文化」は、17世紀末から18世紀はじめ、大阪・京都など上方の町人を中心に栄えた、明るく活気のある文化。"
 ],
 "ans": [
-1,
+0,
 2
 ],
 "why": [
-"❌ この説明は「雪舟」のこと。「狩野永徳」は、金ぱくの地に、あざやかな色で力強い絵をえがいた画家。",
 "⭕ 正しい組み合わせ。",
+"❌ この説明は「菱川師宣」のこと。「狩野永徳」は、金ぱくの地に、あざやかな色で力強い絵をえがいた画家。",
 "⭕ 正しい組み合わせ。",
-"❌ この説明は「伏見城」のこと。「姫路城」は、兵庫県姫路市にある城。白いかべの美しさから「白鷺城」ともよばれ、法隆寺とともに日本で最初の世界遺産になった。"
+"❌ この説明は「元禄文化」のこと。「桃山文化」は、織田信長・豊臣秀吉のころの、大名や大商人の力と富を反映した、豪華でスケールの大きな文化。"
 ],
-"exp": "「狩野永徳」はまちがい。その説明は「雪舟」のこと。<br>「姫路城」はまちがい。その説明は「伏見城」のこと。"
+"exp": "「桃山文化」はまちがい。その説明は「元禄文化」のこと。<br>「狩野永徳」はまちがい。その説明は「菱川師宣」のこと。"
 },
 {
 "q": "安土・桃山時代の文化について、正しいものをすべてえらぼう",
 "opts": [
 "「障壁画」は、ふすまやびょうぶ・かべなどにえがかれた絵。",
-"「伏見城」は、豊臣秀吉が晩年に京都の南に築いた城。",
-"「千利休」は、堺の大商人で、豊臣秀吉に仕えた茶人。",
-"「姫路城」は、豊臣秀吉が、石山本願寺のあとに築いた城。"
+"「有田焼」は、朝鮮出兵のときに日本へ連れてこられた朝鮮の陶工たちが始めた、佐賀県の焼き物。",
+"「三味線」は、琉球（沖縄）の三線をもとにつくられた、3本の弦をはじく楽器。",
+"「伏見城」は、豊臣秀吉が晩年に京都の南に築いた城。"
 ],
 "ans": [
 0,
 1,
-2
+2,
+3
 ],
 "why": [
 "⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。",
-"❌ この説明は「大阪城」のこと。「姫路城」は、兵庫県姫路市にある城。白いかべの美しさから「白鷺城」ともよばれ、法隆寺とともに日本で最初の世界遺産になった。"
+"⭕ 正しい組み合わせ。"
 ],
-"exp": "「姫路城」はまちがい。その説明は「大阪城」のこと。"
+"exp": "4つとも正しい組み合わせ。"
 },
 {
 "q": "安土・桃山時代の文化について、正しいものを1つえらぼう",
 "opts": [
-"「障壁画」は、能の合間に演じられた、こっけいなせりふ劇。",
-"「出雲の阿国」は、17世紀のはじめに京都で、はなやかなおどり（かぶきおどり）を始めた女性。",
-"「有田焼」は、綿の実の繊維からつくる、あたたかく汗をよく吸う布。",
-"「姫路城」は、豊臣秀吉が晩年に京都の南に築いた城。"
+"「有田焼」は、朝鮮出兵のときに日本へ連れてこられた朝鮮の陶工たちが始めた、佐賀県の焼き物。",
+"「桃山文化」は、17世紀末から18世紀はじめ、大阪・京都など上方の町人を中心に栄えた、明るく活気のある文化。",
+"「姫路城」は、豊臣秀吉が晩年に京都の南に築いた城。",
+"「天守」は、水を使わずに、石と白い砂だけで山や川・海の景色をあらわした庭。"
 ],
 "ans": [
-1
+0
 ],
 "why": [
-"❌ この説明は「狂言」のこと。「障壁画」は、ふすまやびょうぶ・かべなどにえがかれた絵。",
 "⭕ 正しい組み合わせ。",
-"❌ この説明は「木綿」のこと。「有田焼」は、朝鮮出兵のときに日本へ連れてこられた朝鮮の陶工たちが始めた、佐賀県の焼き物。",
-"❌ この説明は「伏見城」のこと。「姫路城」は、兵庫県姫路市にある城。白いかべの美しさから「白鷺城」ともよばれ、法隆寺とともに日本で最初の世界遺産になった。"
+"❌ この説明は「元禄文化」のこと。「桃山文化」は、織田信長・豊臣秀吉のころの、大名や大商人の力と富を反映した、豪華でスケールの大きな文化。",
+"❌ この説明は「伏見城」のこと。「姫路城」は、兵庫県姫路市にある城。白いかべの美しさから「白鷺城」ともよばれ、法隆寺とともに日本で最初の世界遺産になった。",
+"❌ この説明は「枯山水」のこと。「天守」は、城の中心にそびえ立つ、いちばん高い建物（天守閣）。"
 ],
-"exp": "「有田焼」はまちがい。その説明は「木綿」のこと。<br>「姫路城」はまちがい。その説明は「伏見城」のこと。<br>「障壁画」はまちがい。その説明は「狂言」のこと。"
+"exp": "「桃山文化」はまちがい。その説明は「元禄文化」のこと。<br>「姫路城」はまちがい。その説明は「伏見城」のこと。<br>「天守」はまちがい。その説明は「枯山水」のこと。"
 }
 ]
 },
@@ -1287,71 +1291,6 @@ const APP = {
 "intro": "安土・桃山の外交の言葉。説明を読んで、あてはまる言葉をえらぼう。",
 "ask": "あてはまる言葉は？",
 "qs": [
-{
-"q": "この説明にあてはまる言葉は？　戦国時代の日本人が、南の海からやって来たポルトガル人やスペイン人をよんだ言葉。",
-"opts": [
-"南蛮人",
-"キリシタン大名",
-"宣教師",
-"守護大名"
-],
-"ans": 0,
-"exp": "南蛮人<br>💡中国では、南の異民族を「南蛮」とよんだ。その言い方にならい、南の海を通ってやって来たポルトガル人・スペイン人を南蛮人とよんだ。のちに来たオランダ人・イギリス人は「紅毛人」とよんで区別した。"
-},
-{
-"q": "この説明にあてはまる言葉は？　ある宗教を広めるために、外国へ送られた人。",
-"opts": [
-"宣教師",
-"南蛮人",
-"キリシタン大名",
-"土倉"
-],
-"ans": 0,
-"exp": "宣教師：ある宗教を広めるために、外国へ送られた人。戦国時代には、イエズス会の宣教師たちが日本に来た。<br>💡宗教改革でヨーロッパにプロテスタントが広まったので、カトリックの側は海外に信者をふやそうとした。その中心がイエズス会で、ザビエルらがアジアに送られた。"
-},
-{
-"q": "この説明にあてはまる言葉は？　宣教師ザビエルが日本に伝えた宗教。宣教師たちは教会のほか学校や病院もつくって布教し、16世紀末には信者が数十万人にふえた。",
-"opts": [
-"キリスト教",
-"道教",
-"神道",
-"仏教"
-],
-"ans": 0,
-"exp": "キリスト教：1549年に宣教師ザビエルが日本に伝えた宗教。宣教師たちは教会のほか学校や病院もつくって布教し、16世紀末には信者（キリシタン）が数十万人にふえた。<br>💡なぜ広まったのか？ ①宣教師が学校・病院をつくり、貧しい人を助けた ②大名は南蛮貿易の利益を期待して布教を許した ③戦乱で不安な人々の心にこたえた。しかし、のちに秀吉・徳川幕府は信者の団結を警戒して禁止していく。"
-},
-{
-"q": "この説明にあてはまる言葉は？　イエズス会の宣教師で、鹿児島に上陸し、日本に初めてキリスト教を伝えた人物。山口や京都などで教えを広め、2年あまりで日本を去った。",
-"opts": [
-"フランシスコ=ザビエル",
-"マルコ=ポーロ",
-"ルイス=フロイス",
-"イグナティウス=ロヨラ"
-],
-"ans": 0,
-"exp": "フランシスコ=ザビエル：イエズス会の宣教師で、1549年に鹿児島に上陸し、日本に初めてキリスト教を伝えた人物。山口や京都などで教えを広め、2年あまりで日本を去った。<br>💡ザビエルはイエズス会をつくったメンバーの一人。インドなどで布教したあと、日本人のアンジローに出会い、日本に来た。日本人を「知りたがりで、理を重んじる」と高く評価した。"
-},
-{
-"q": "この説明にあてはまる言葉は？　朝鮮の水軍の将軍。亀甲船とよばれる、屋根でおおった船などをひきいて、日本の水軍を何度も破った。",
-"opts": [
-"李舜臣",
-"フビライ=ハン",
-"李成桂",
-"チンギス=ハン"
-],
-"ans": 0,
-"exp": "李舜臣<br>💡日本軍は陸では強かったが、海で李舜臣に負け、兵や食料を運ぶ道を断たれた。今も韓国では国を守った英雄として尊敬されている。"
-},
-{
-"q": "この説明にあてはまる言葉は？　ポルトガルやスペインの人々との貿易。長崎や平戸などで行われ、鉄砲・火薬や中国産の生糸・絹織物がもたらされ、日本からはおもに銀が輸出された。",
-"opts": [
-"南蛮貿易",
-"勘合貿易",
-"日宋貿易"
-],
-"ans": 0,
-"exp": "南蛮貿易<br>💡輸出入品を整理しよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本から（輸出）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">南蛮人から（輸入）</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">銀（石見銀山など）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鉄砲・火薬・中国産の生糸・絹織物</td></tr></table></div>ポルトガル人は、明と日本の間の品物を運んでもうける中継貿易をした。当時、日本は世界有数の銀の産地だった。"
-},
 {
 "q": "この説明にあてはまる言葉は？　西洋から伝わった宗教の信者になった、九州などの領主。南蛮貿易の利益も期待して布教を保護し、九州の大友・有馬・大村氏は4人の少年をローマ教皇のもとに送った。",
 "opts": [
@@ -1364,37 +1303,102 @@ const APP = {
 "exp": "キリシタン大名：キリスト教の信者になった大名。南蛮貿易の利益も期待して布教を保護し、九州の大友・有馬・大村氏は1582年に4人の少年をローマ教皇のもとに送った（天正遣欧使節）。<br>💡大名が信者になったのは、信仰だけでなく、宣教師を保護すると南蛮船が自分の港に来て、鉄砲や火薬が手に入ったから。大村純忠は長崎の土地をイエズス会に寄付したほど。"
 },
 {
-"q": "この説明にあてはまる言葉は？　豊臣秀吉による2回目の朝鮮出兵。翌年の秀吉の死で兵を引きあげた。",
+"q": "この説明にあてはまる言葉は？　豊臣秀吉による1回目の朝鮮出兵。",
 "opts": [
-"慶長の役",
 "文禄の役",
-"本能寺の変",
-"長篠の戦い"
+"慶長の役",
+"長篠の戦い",
+"山崎の戦い"
 ],
 "ans": 0,
-"exp": "慶長の役：豊臣秀吉による2回目の朝鮮出兵（1597年）。翌年の秀吉の死で兵を引きあげた。<br>💡講和の話し合いがまとまらず2回目の出兵をしたが、前回ほど進めなかった。秀吉の死（1598年）で兵を引きあげた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文禄の役</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">慶長の役</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1592年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1597年</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">結果</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">休戦</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">秀吉の死で撤退</td></tr></table></div>"
+"exp": "文禄の役：豊臣秀吉による1回目の朝鮮出兵（1592年）。<br>💡1回目は、はじめは首都の漢城（今のソウル）まで攻めこんだが、李舜臣の水軍に海の補給路をたたれ、朝鮮の義兵（民衆の兵）や明の援軍にも苦しんで、休戦した。"
+},
+{
+"q": "この説明にあてはまる言葉は？　宣教師ザビエルが日本に伝えた宗教。宣教師たちは教会のほか学校や病院もつくって布教し、16世紀末には信者が数十万人にふえた。",
+"opts": [
+"キリスト教",
+"神道",
+"道教",
+"仏教"
+],
+"ans": 0,
+"exp": "キリスト教：1549年に宣教師ザビエルが日本に伝えた宗教。宣教師たちは教会のほか学校や病院もつくって布教し、16世紀末には信者（キリシタン）が数十万人にふえた。<br>💡なぜ広まったのか？ ①宣教師が学校・病院をつくり、貧しい人を助けた ②大名は南蛮貿易の利益を期待して布教を許した ③戦乱で不安な人々の心にこたえた。しかし、のちに秀吉・徳川幕府は信者の団結を警戒して禁止していく。"
+},
+{
+"q": "この説明にあてはまる言葉は？　イエズス会の宣教師で、鹿児島に上陸し、日本に初めてキリスト教を伝えた人物。山口や京都などで教えを広め、2年あまりで日本を去った。",
+"opts": [
+"フランシスコ=ザビエル",
+"マルコ=ポーロ",
+"ガスパル=ヴィレラ",
+"イグナティウス=ロヨラ"
+],
+"ans": 0,
+"exp": "フランシスコ=ザビエル：イエズス会の宣教師で、1549年に鹿児島に上陸し、日本に初めてキリスト教を伝えた人物。山口や京都などで教えを広め、2年あまりで日本を去った。<br>💡ザビエルはイエズス会をつくったメンバーの一人。インドなどで布教したあと、日本人のアンジローに出会い、日本に来た。日本人を「知りたがりで、理を重んじる」と高く評価した。"
 },
 {
 "q": "この説明にあてはまる言葉は？　鹿児島県の南の島。ここに流れついたポルトガル人から、日本に初めて鉄砲が伝わった。",
 "opts": [
 "種子島",
 "堺",
-"長安",
-"大輪田泊"
+"平戸",
+"対馬"
 ],
 "ans": 0,
 "exp": "種子島：鹿児島県の南の島。1543年、ここに流れついたポルトガル人から、日本に初めて鉄砲が伝わった。<br>💡鉄砲のことを、伝わった島の名から「種子島」とよんだほど。島の領主が大金で鉄砲を2丁買い、刀鍛冶にまねてつくらせたのが日本の鉄砲づくりの始まり。"
 },
 {
-"q": "この説明にあてはまる言葉は？　豊臣秀吉による1回目の朝鮮出兵。",
+"q": "この説明にあてはまる言葉は？　ポルトガルやスペインの人々との貿易。長崎や平戸などで行われ、鉄砲・火薬や中国産の生糸・絹織物がもたらされ、日本からはおもに銀が輸出された。",
 "opts": [
-"文禄の役",
+"南蛮貿易",
+"勘合貿易",
+"日宋貿易"
+],
+"ans": 0,
+"exp": "南蛮貿易<br>💡輸出入品を整理しよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本から（輸出）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">南蛮人から（輸入）</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">銀（石見銀山など）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鉄砲・火薬・中国産の生糸・絹織物</td></tr></table></div>ポルトガル人は、明と日本の間の品物を運んでもうける中継貿易をした。当時、日本は世界有数の銀の産地だった。"
+},
+{
+"q": "この説明にあてはまる言葉は？　ある宗教を広めるために、外国へ送られた人。",
+"opts": [
+"宣教師",
+"キリシタン大名",
+"渡来人",
+"倭寇"
+],
+"ans": 0,
+"exp": "宣教師：ある宗教を広めるために、外国へ送られた人。戦国時代には、イエズス会の宣教師たちが日本に来た。<br>💡宗教改革でヨーロッパにプロテスタントが広まったので、カトリックの側は海外に信者をふやそうとした。その中心がイエズス会で、ザビエルらがアジアに送られた。"
+},
+{
+"q": "この説明にあてはまる言葉は？　戦国時代の日本人が、南の海からやって来たポルトガル人やスペイン人をよんだ言葉。",
+"opts": [
+"南蛮人",
+"宣教師",
+"キリシタン大名",
+"馬借"
+],
+"ans": 0,
+"exp": "南蛮人<br>💡中国では、南の異民族を「南蛮」とよんだ。その言い方にならい、南の海を通ってやって来たポルトガル人・スペイン人を南蛮人とよんだ。のちに来たオランダ人・イギリス人は「紅毛人」とよんで区別した。"
+},
+{
+"q": "この説明にあてはまる言葉は？　朝鮮の水軍の将軍。亀甲船とよばれる、屋根でおおった船などをひきいて、日本の水軍を何度も破った。",
+"opts": [
+"李舜臣",
+"フビライ=ハン",
+"チンギス=ハン",
+"李成桂"
+],
+"ans": 0,
+"exp": "李舜臣<br>💡日本軍は陸では強かったが、海で李舜臣に負け、兵や食料を運ぶ道を断たれた。今も韓国では国を守った英雄として尊敬されている。"
+},
+{
+"q": "この説明にあてはまる言葉は？　豊臣秀吉による2回目の朝鮮出兵。翌年の秀吉の死で兵を引きあげた。",
+"opts": [
 "慶長の役",
+"文禄の役",
 "本能寺の変",
 "山崎の戦い"
 ],
 "ans": 0,
-"exp": "文禄の役：豊臣秀吉による1回目の朝鮮出兵（1592年）。<br>💡1回目は、はじめは首都の漢城（今のソウル）まで攻めこんだが、李舜臣の水軍に海の補給路をたたれ、朝鮮の義兵（民衆の兵）や明の援軍にも苦しんで、休戦した。"
+"exp": "慶長の役：豊臣秀吉による2回目の朝鮮出兵（1597年）。翌年の秀吉の死で兵を引きあげた。<br>💡講和の話し合いがまとまらず2回目の出兵をしたが、前回ほど進めなかった。秀吉の死（1598年）で兵を引きあげた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文禄の役</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">慶長の役</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1592年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1597年</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">結果</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">休戦</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">秀吉の死で撤退</td></tr></table></div>"
 }
 ]
 },
@@ -1405,20 +1409,52 @@ const APP = {
 "q": "説明を読んで、＿＿に入る言葉を書こう",
 "qs": [
 {
-"cloze": "戦国時代の日本人が、南の海からやって来たポルトガル人やスペイン人をよんだ言葉。<br>👉 答え：＿＿",
+"cloze": "宣教師ザビエルが日本に伝えた宗教。宣教師たちは教会のほか学校や病院もつくって布教し、16世紀末には信者が数十万人にふえた。<br>👉 答え：＿＿",
 "ans": [
-"南蛮人"
+"キリスト教"
 ],
 "kana": [
-"なんばんじん"
+"きりすときょう"
 ],
 "choices": [
-"南蛮人",
-"キリシタン大名",
-"宣教師",
-"守護大名"
+"キリスト教",
+"神道",
+"道教",
+"仏教"
 ],
-"exp": "南蛮人<br>💡中国では、南の異民族を「南蛮」とよんだ。その言い方にならい、南の海を通ってやって来たポルトガル人・スペイン人を南蛮人とよんだ。のちに来たオランダ人・イギリス人は「紅毛人」とよんで区別した。"
+"exp": "キリスト教<br>💡なぜ広まったのか？ ①宣教師が学校・病院をつくり、貧しい人を助けた ②大名は南蛮貿易の利益を期待して布教を許した ③戦乱で不安な人々の心にこたえた。しかし、のちに秀吉・徳川幕府は信者の団結を警戒して禁止していく。"
+},
+{
+"cloze": "豊臣秀吉による1回目の朝鮮出兵。<br>👉 答え：＿＿",
+"ans": [
+"文禄の役"
+],
+"kana": [
+"ぶんろくのえき"
+],
+"choices": [
+"文禄の役",
+"慶長の役",
+"長篠の戦い",
+"山崎の戦い"
+],
+"exp": "文禄の役<br>💡1回目は、はじめは首都の漢城（今のソウル）まで攻めこんだが、李舜臣の水軍に海の補給路をたたれ、朝鮮の義兵（民衆の兵）や明の援軍にも苦しんで、休戦した。"
+},
+{
+"cloze": "朝鮮の水軍の将軍。亀甲船とよばれる、屋根でおおった船などをひきいて、日本の水軍を何度も破った。<br>👉 答え：＿＿",
+"ans": [
+"李舜臣"
+],
+"kana": [
+"りしゅんしん"
+],
+"choices": [
+"李舜臣",
+"フビライ=ハン",
+"チンギス=ハン",
+"李成桂"
+],
+"exp": "李舜臣<br>💡日本軍は陸では強かったが、海で李舜臣に負け、兵や食料を運ぶ道を断たれた。今も韓国では国を守った英雄として尊敬されている。"
 },
 {
 "cloze": "ある宗教を広めるために、外国へ送られた人。<br>👉 答え：＿＿",
@@ -1430,27 +1466,61 @@ const APP = {
 ],
 "choices": [
 "宣教師",
-"南蛮人",
 "キリシタン大名",
-"土倉"
+"渡来人",
+"倭寇"
 ],
 "exp": "宣教師<br>💡宗教改革でヨーロッパにプロテスタントが広まったので、カトリックの側は海外に信者をふやそうとした。その中心がイエズス会で、ザビエルらがアジアに送られた。"
 },
 {
-"cloze": "西洋から伝わった宗教の信者になった、九州などの領主。南蛮貿易の利益も期待して布教を保護し、九州の大友・有馬・大村氏は4人の少年をローマ教皇のもとに送った。<br>👉 答え：＿＿",
+"cloze": "豊臣秀吉による2回目の朝鮮出兵。翌年の秀吉の死で兵を引きあげた。<br>👉 答え：＿＿",
 "ans": [
-"キリシタン大名"
+"慶長の役"
 ],
 "kana": [
-"きりしたんだいみょう"
+"けいちょうのえき"
 ],
 "choices": [
-"キリシタン大名",
-"守護大名",
-"宣教師",
+"慶長の役",
+"文禄の役",
+"本能寺の変",
+"山崎の戦い"
+],
+"exp": "慶長の役<br>💡講和の話し合いがまとまらず2回目の出兵をしたが、前回ほど進めなかった。秀吉の死（1598年）で兵を引きあげた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文禄の役</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">慶長の役</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1592年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1597年</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">結果</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">休戦</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">秀吉の死で撤退</td></tr></table></div>"
+},
+{
+"cloze": "戦国時代の日本人が、南の海からやって来たポルトガル人やスペイン人をよんだ言葉。<br>👉 答え：＿＿",
+"ans": [
 "南蛮人"
 ],
-"exp": "キリシタン大名<br>💡大名が信者になったのは、信仰だけでなく、宣教師を保護すると南蛮船が自分の港に来て、鉄砲や火薬が手に入ったから。大村純忠は長崎の土地をイエズス会に寄付したほど。"
+"kana": [
+"なんばんじん"
+],
+"choices": [
+"南蛮人",
+"宣教師",
+"キリシタン大名",
+"馬借"
+],
+"exp": "南蛮人<br>💡中国では、南の異民族を「南蛮」とよんだ。その言い方にならい、南の海を通ってやって来たポルトガル人・スペイン人を南蛮人とよんだ。のちに来たオランダ人・イギリス人は「紅毛人」とよんで区別した。"
+},
+{
+"cloze": "イエズス会の宣教師で、鹿児島に上陸し、日本に初めてキリスト教を伝えた人物。山口や京都などで教えを広め、2年あまりで日本を去った。<br>👉 答え：＿＿",
+"ans": [
+"フランシスコ=ザビエル",
+"ザビエル"
+],
+"kana": [
+"ふらんしすこざびえる",
+"ざびえる"
+],
+"choices": [
+"フランシスコ=ザビエル",
+"マルコ=ポーロ",
+"ガスパル=ヴィレラ",
+"イグナティウス=ロヨラ"
+],
+"exp": "フランシスコ=ザビエル<br>💡ザビエルはイエズス会をつくったメンバーの一人。インドなどで布教したあと、日本人のアンジローに出会い、日本に来た。日本人を「知りたがりで、理を重んじる」と高く評価した。"
 },
 {
 "cloze": "ポルトガルやスペインの人々との貿易。長崎や平戸などで行われ、鉄砲・火薬や中国産の生糸・絹織物がもたらされ、日本からはおもに銀が輸出された。<br>👉 答え：＿＿",
@@ -1478,92 +1548,26 @@ const APP = {
 "choices": [
 "種子島",
 "堺",
-"長安",
-"大輪田泊"
+"平戸",
+"対馬"
 ],
 "exp": "種子島<br>💡鉄砲のことを、伝わった島の名から「種子島」とよんだほど。島の領主が大金で鉄砲を2丁買い、刀鍛冶にまねてつくらせたのが日本の鉄砲づくりの始まり。"
 },
 {
-"cloze": "イエズス会の宣教師で、鹿児島に上陸し、日本に初めてキリスト教を伝えた人物。山口や京都などで教えを広め、2年あまりで日本を去った。<br>👉 答え：＿＿",
+"cloze": "西洋から伝わった宗教の信者になった、九州などの領主。南蛮貿易の利益も期待して布教を保護し、九州の大友・有馬・大村氏は4人の少年をローマ教皇のもとに送った。<br>👉 答え：＿＿",
 "ans": [
-"フランシスコ=ザビエル",
-"ザビエル"
+"キリシタン大名"
 ],
 "kana": [
-"ふらんしすこざびえる",
-"ざびえる"
+"きりしたんだいみょう"
 ],
 "choices": [
-"フランシスコ=ザビエル",
-"マルコ=ポーロ",
-"ルイス=フロイス",
-"イグナティウス=ロヨラ"
+"キリシタン大名",
+"守護大名",
+"宣教師",
+"南蛮人"
 ],
-"exp": "フランシスコ=ザビエル<br>💡ザビエルはイエズス会をつくったメンバーの一人。インドなどで布教したあと、日本人のアンジローに出会い、日本に来た。日本人を「知りたがりで、理を重んじる」と高く評価した。"
-},
-{
-"cloze": "豊臣秀吉による2回目の朝鮮出兵。翌年の秀吉の死で兵を引きあげた。<br>👉 答え：＿＿",
-"ans": [
-"慶長の役"
-],
-"kana": [
-"けいちょうのえき"
-],
-"choices": [
-"慶長の役",
-"文禄の役",
-"本能寺の変",
-"長篠の戦い"
-],
-"exp": "慶長の役<br>💡講和の話し合いがまとまらず2回目の出兵をしたが、前回ほど進めなかった。秀吉の死（1598年）で兵を引きあげた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文禄の役</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">慶長の役</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1592年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1597年</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">結果</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">休戦</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">秀吉の死で撤退</td></tr></table></div>"
-},
-{
-"cloze": "豊臣秀吉による1回目の朝鮮出兵。<br>👉 答え：＿＿",
-"ans": [
-"文禄の役"
-],
-"kana": [
-"ぶんろくのえき"
-],
-"choices": [
-"文禄の役",
-"慶長の役",
-"本能寺の変",
-"山崎の戦い"
-],
-"exp": "文禄の役<br>💡1回目は、はじめは首都の漢城（今のソウル）まで攻めこんだが、李舜臣の水軍に海の補給路をたたれ、朝鮮の義兵（民衆の兵）や明の援軍にも苦しんで、休戦した。"
-},
-{
-"cloze": "朝鮮の水軍の将軍。亀甲船とよばれる、屋根でおおった船などをひきいて、日本の水軍を何度も破った。<br>👉 答え：＿＿",
-"ans": [
-"李舜臣"
-],
-"kana": [
-"りしゅんしん"
-],
-"choices": [
-"李舜臣",
-"フビライ=ハン",
-"李成桂",
-"チンギス=ハン"
-],
-"exp": "李舜臣<br>💡日本軍は陸では強かったが、海で李舜臣に負け、兵や食料を運ぶ道を断たれた。今も韓国では国を守った英雄として尊敬されている。"
-},
-{
-"cloze": "宣教師ザビエルが日本に伝えた宗教。宣教師たちは教会のほか学校や病院もつくって布教し、16世紀末には信者が数十万人にふえた。<br>👉 答え：＿＿",
-"ans": [
-"キリスト教"
-],
-"kana": [
-"きりすときょう"
-],
-"choices": [
-"キリスト教",
-"道教",
-"神道",
-"仏教"
-],
-"exp": "キリスト教<br>💡なぜ広まったのか？ ①宣教師が学校・病院をつくり、貧しい人を助けた ②大名は南蛮貿易の利益を期待して布教を許した ③戦乱で不安な人々の心にこたえた。しかし、のちに秀吉・徳川幕府は信者の団結を警戒して禁止していく。"
+"exp": "キリシタン大名<br>💡大名が信者になったのは、信仰だけでなく、宣教師を保護すると南蛮船が自分の港に来て、鉄砲や火薬が手に入ったから。大村純忠は長崎の土地をイエズス会に寄付したほど。"
 }
 ]
 },
@@ -1573,109 +1577,91 @@ const APP = {
 "intro": "安土・桃山の外交の言葉と説明の組み合わせ。正しい？まちがい？「1つ」「2つ」「すべて」「誤っているもの」をよく読もう。",
 "qs": [
 {
-"q": "安土・桃山時代の外交について、正しいものを1つえらぼう",
-"opts": [
-"「南蛮貿易」は、江戸幕府が日本人の海外への行き来を禁じ、貿易の相手と場所をかぎった体制。",
-"「慶長の役」は、豊臣秀吉による1回目の朝鮮出兵。",
-"「天正遣欧使節」は、となりの国から日本に送られた、数百人の使節団。",
-"「南蛮人」は、戦国時代の日本人が、南の海からやって来たポルトガル人やスペイン人をよんだ言葉。"
-],
-"ans": [
-3
-],
-"why": [
-"❌ この説明は「鎖国」のこと。「南蛮貿易」は、ポルトガルやスペインの人々との貿易。",
-"❌ この説明は「文禄の役」のこと。「慶長の役」は、豊臣秀吉による2回目の朝鮮出兵。",
-"❌ この説明は「朝鮮通信使」のこと。「天正遣欧使節」は、九州のキリシタン大名が、ローマ教皇のもとへ送った4人の少年の使節。",
-"⭕ 正しい組み合わせ。"
-],
-"exp": "「天正遣欧使節」はまちがい。その説明は「朝鮮通信使」のこと。<br>「慶長の役」はまちがい。その説明は「文禄の役」のこと。<br>「南蛮貿易」はまちがい。その説明は「鎖国」のこと。"
-},
-{
 "q": "安土・桃山時代の外交について、誤っているものを1つえらぼう",
 "opts": [
-"「宣教師」は、ある宗教を広めるために、外国へ送られた人。",
-"「南蛮人」は、応仁の乱のあと、自分の力で一国あるいは数国を支配した領主。",
+"「種子島」は、鹿児島県の南の島。ここに流れついたポルトガル人から、日本に初めて鉄砲が伝わった。",
 "「キリシタン大名」は、キリスト教の信者になった大名。",
-"「鉄砲伝来」は、ポルトガル人を乗せた中国の船が種子島に流れつき、鉄砲が日本に伝わったこと。"
-],
-"ans": [
-1
-],
-"why": [
-"⭕ 正しい組み合わせ。",
-"❌ この説明は「戦国大名」のこと。「南蛮人」は、戦国時代の日本人が、南の海からやって来たポルトガル人やスペイン人をよんだ言葉。",
-"⭕ 正しい組み合わせ。",
-"⭕ 正しい組み合わせ。"
-],
-"exp": "「南蛮人」はまちがい。その説明は「戦国大名」のこと。"
-},
-{
-"q": "安土・桃山時代の外交について、正しいものを2つえらぼう",
-"opts": [
-"「天正遣欧使節」は、となりの国から日本に送られた、数百人の使節団。",
 "「南蛮貿易」は、江戸幕府が日本人の海外への行き来を禁じ、貿易の相手と場所をかぎった体制。",
-"「キリスト教」は、宣教師ザビエルが日本に伝えた宗教。",
-"「慶長の役」は、豊臣秀吉による2回目の朝鮮出兵。"
+"「フランシスコ=ザビエル」は、イエズス会の宣教師で、鹿児島に上陸し、日本に初めてキリスト教を伝えた人物。"
 ],
 "ans": [
-2,
-3
-],
-"why": [
-"❌ この説明は「朝鮮通信使」のこと。「天正遣欧使節」は、九州のキリシタン大名が、ローマ教皇のもとへ送った4人の少年の使節。",
-"❌ この説明は「鎖国」のこと。「南蛮貿易」は、ポルトガルやスペインの人々との貿易。",
-"⭕ 正しい組み合わせ。",
-"⭕ 正しい組み合わせ。"
-],
-"exp": "「天正遣欧使節」はまちがい。その説明は「朝鮮通信使」のこと。<br>「南蛮貿易」はまちがい。その説明は「鎖国」のこと。"
-},
-{
-"q": "安土・桃山時代の外交について、正しいものをすべてえらぼう",
-"opts": [
-"「李舜臣」は、朝鮮の水軍の将軍。亀甲船とよばれる、屋根でおおった船などをひきいて、日本の水軍を何度も破った。",
-"「種子島」は、現在の大阪府にある港町。",
-"「朝鮮侵略」は、明を従えようとした豊臣秀吉が、2度にわたって朝鮮に大軍を送ったこと。",
-"「宣教師」は、戦国時代の日本人が、南の海からやって来たポルトガル人やスペイン人をよんだ言葉。"
-],
-"ans": [
-0,
 2
 ],
 "why": [
 "⭕ 正しい組み合わせ。",
-"❌ この説明は「堺」のこと。「種子島」は、鹿児島県の南の島。ここに流れついたポルトガル人から、日本に初めて鉄砲が伝わった。",
 "⭕ 正しい組み合わせ。",
-"❌ この説明は「南蛮人」のこと。「宣教師」は、ある宗教を広めるために、外国へ送られた人。"
+"❌ この説明は「鎖国」のこと。「南蛮貿易」は、ポルトガルやスペインの人々との貿易。",
+"⭕ 正しい組み合わせ。"
 ],
-"exp": "「種子島」はまちがい。その説明は「堺」のこと。<br>「宣教師」はまちがい。その説明は「南蛮人」のこと。"
+"exp": "「南蛮貿易」はまちがい。その説明は「鎖国」のこと。"
 },
 {
-"q": "安土・桃山時代の外交について、正しいものを1つえらぼう",
+"q": "安土・桃山時代の外交について、正しいものを2つえらぼう",
 "opts": [
-"「文禄の役」は、豊臣秀吉による2回目の朝鮮出兵。",
-"「キリシタン大名」は、ある宗教を広めるために、外国へ送られた人。",
-"「種子島」は、現在の大阪府にある港町。",
-"「キリスト教の禁止」は、豊臣秀吉が宣教師を国外に追い出すよう命じたこと（バテレン追放令）。"
+"「南蛮人」は、ある宗教を広めるために、外国へ送られた人。",
+"「李舜臣」は、朝鮮の水軍の将軍。亀甲船とよばれる、屋根でおおった船などをひきいて、日本の水軍を何度も破った。",
+"「南蛮貿易」は、江戸幕府が日本人の海外への行き来を禁じ、貿易の相手と場所をかぎった体制。",
+"「鉄砲伝来」は、ポルトガル人を乗せた中国の船が種子島に流れつき、鉄砲が日本に伝わったこと。"
 ],
 "ans": [
+1,
 3
 ],
 "why": [
-"❌ この説明は「慶長の役」のこと。「文禄の役」は、豊臣秀吉による1回目の朝鮮出兵。",
-"❌ この説明は「宣教師」のこと。「キリシタン大名」は、キリスト教の信者になった大名。",
-"❌ この説明は「堺」のこと。「種子島」は、鹿児島県の南の島。ここに流れついたポルトガル人から、日本に初めて鉄砲が伝わった。",
+"❌ この説明は「宣教師」のこと。「南蛮人」は、戦国時代の日本人が、南の海からやって来たポルトガル人やスペイン人をよんだ言葉。",
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「鎖国」のこと。「南蛮貿易」は、ポルトガルやスペインの人々との貿易。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「文禄の役」はまちがい。その説明は「慶長の役」のこと。<br>「キリシタン大名」はまちがい。その説明は「宣教師」のこと。<br>「種子島」はまちがい。その説明は「堺」のこと。"
+"exp": "「南蛮貿易」はまちがい。その説明は「鎖国」のこと。<br>「南蛮人」はまちがい。その説明は「宣教師」のこと。"
 },
 {
 "q": "安土・桃山時代の外交について、正しいものをすべてえらぼう",
 "opts": [
-"「朝鮮侵略」は、明を従えようとした豊臣秀吉が、2度にわたって朝鮮に大軍を送ったこと。",
-"「キリスト教」は、宣教師ザビエルが日本に伝えた宗教。",
+"「南蛮人」は、戦国時代の日本人が、南の海からやって来たポルトガル人やスペイン人をよんだ言葉。",
+"「種子島」は、鹿児島県の南の島。ここに流れついたポルトガル人から、日本に初めて鉄砲が伝わった。",
+"「キリシタン大名」は、ある宗教を広めるために、外国へ送られた人。",
+"「キリスト教の禁止」は、豊臣秀吉が宣教師を国外に追い出すよう命じたこと（バテレン追放令）。"
+],
+"ans": [
+0,
+1,
+3
+],
+"why": [
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「宣教師」のこと。「キリシタン大名」は、キリスト教の信者になった大名。",
+"⭕ 正しい組み合わせ。"
+],
+"exp": "「キリシタン大名」はまちがい。その説明は「宣教師」のこと。"
+},
+{
+"q": "安土・桃山時代の外交について、誤っているものを1つえらぼう",
+"opts": [
+"「鉄砲伝来」は、ポルトガル人を乗せた中国の船が種子島に流れつき、鉄砲が日本に伝わったこと。",
+"「宣教師」は、ある宗教を広めるために、外国へ送られた人。",
+"「文禄の役」は、豊臣秀吉による2回目の朝鮮出兵。",
+"「天正遣欧使節」は、九州のキリシタン大名が、ローマ教皇のもとへ送った4人の少年の使節。"
+],
+"ans": [
+2
+],
+"why": [
+"⭕ 正しい組み合わせ。",
+"⭕ 正しい組み合わせ。",
+"❌ この説明は「慶長の役」のこと。「文禄の役」は、豊臣秀吉による1回目の朝鮮出兵。",
+"⭕ 正しい組み合わせ。"
+],
+"exp": "「文禄の役」はまちがい。その説明は「慶長の役」のこと。"
+},
+{
+"q": "安土・桃山時代の外交について、正しいものをすべてえらぼう",
+"opts": [
 "「李舜臣」は、朝鮮の水軍の将軍。亀甲船とよばれる、屋根でおおった船などをひきいて、日本の水軍を何度も破った。",
-"「鉄砲伝来」は、ポルトガル人を乗せた中国の船が種子島に流れつき、鉄砲が日本に伝わったこと。"
+"「天正遣欧使節」は、九州のキリシタン大名が、ローマ教皇のもとへ送った4人の少年の使節。",
+"「文禄の役」は、豊臣秀吉による1回目の朝鮮出兵。",
+"「キリスト教の禁止」は、豊臣秀吉が宣教師を国外に追い出すよう命じたこと（バテレン追放令）。"
 ],
 "ans": [
 0,
@@ -2757,6 +2743,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612221034"></script>
+<script src="tf.js?v=202612221057"></script>
 </body>
 </html>

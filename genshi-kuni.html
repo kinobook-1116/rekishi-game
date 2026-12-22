@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612221034"></script><script src="admin.js?v=202612221034"></script>
+<head><script src="cloud.js?v=202612221057"></script><script src="admin.js?v=202612221057"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ムラからクニへ！原始・古墳</title>
@@ -169,7 +169,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612221034"></script><script src="hubkit.js?v=202612221034"></script><script src="imgsrc.js?v=202612221034"></script><script src="items.js?v=202612221034"></script><script src="cats.js?v=202612221034"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612221057"></script><script src="hubkit.js?v=202612221057"></script><script src="imgsrc.js?v=202612221057"></script><script src="items.js?v=202612221057"></script><script src="cats.js?v=202612221057"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -340,17 +340,17 @@ const APP = {
       {cloze:"石を打ちわってつくった石器＝＿＿",ans:["打製石器"],kana:["だせいせっき"],choices:["打製石器","磨製石器","骨角器","青銅器"],exp:"打製石器。旧石器時代の主な道具。みがいてつくったものは磨製石器。"},
       {cloze:"石をみがいてつくった石器＝＿＿",ans:["磨製石器"],kana:["ませいせっき"],choices:["磨製石器","打製石器","骨角器","鉄器"],exp:"磨製石器。縄文時代から使われた。"},
       {cloze:"地面をほり下げて柱を立てた住まい＝＿＿",ans:["竪穴住居"],kana:["たてあなじゅうきょ"],choices:["竪穴住居","高床倉庫","環濠集落","貝塚"],exp:"竪穴住居。"},
-      {cloze:"食べた貝のからなどをすてた場所＝＿＿",ans:["貝塚"],kana:["かいづか"],choices:["貝塚","古墳","環濠","遺跡"],exp:"貝塚。何を食べていたかや、当時の海岸の位置がわかる。"},
+      {cloze:"縄文時代の人々が、食べ物の残りや使えなくなった道具などをすてた場所＝＿＿",ans:["貝塚"],kana:["かいづか"],choices:["貝塚","古墳","環濠","遺跡"],exp:"貝塚。何を食べていたかや、当時の海岸の位置がわかる。"},
       {cloze:"米をたくわえる、床の高い建物＝＿＿",ans:["高床倉庫"],kana:["たかゆかそうこ"],choices:["高床倉庫","竪穴住居","環濠集落","貝塚"],exp:"高床倉庫。ねずみ返しでねずみを防いだ。"},
       {cloze:"稲の穂先をつみとる石器＝＿＿",ans:["石包丁","石庖丁"],kana:["いしぼうちょう"],choices:["石包丁","石おの","田げた","打製石器"],exp:"石包丁。"},
-      {cloze:"銅にすずをまぜた金属でつくった道具＝＿＿器",ans:["青銅"],kana:["せいどう"],choices:["青銅","鉄","骨角","土"],exp:"青銅器。銅鐸・銅剣・銅矛・銅鏡など。"},
+      {cloze:"弥生時代に大陸から伝わり、おもに祭りに使われた金属の道具＝＿＿器",ans:["青銅"],kana:["せいどう"],choices:["青銅","鉄","骨角","土"],exp:"青銅器。銅鐸・銅剣・銅矛・銅鏡など。"},
       {cloze:"まわりを深い堀でかこんだ弥生時代のむら＝＿＿",ans:["環濠集落","環壕集落"],kana:["かんごうしゅうらく"],choices:["環濠集落","高床倉庫","貝塚","古墳"],exp:"環濠集落。争いからむらを守った。"},
       {cloze:"その土地で大きな力をもった一族の長＝＿＿",ans:["豪族"],kana:["ごうぞく"],choices:["豪族","大王","渡来人","倭の五王"],exp:"豪族。小さな国の王になる者もいた。"},
       {cloze:"古代の中国の人が日本をよんだ名前＝＿＿",ans:["倭"],kana:["わ"],choices:["倭","漢","隋","奴"],exp:"倭。"},
       {cloze:"四角と円をつなげた形の古墳＝＿＿",ans:["前方後円墳"],kana:["ぜんぽうこうえんふん"],choices:["前方後円墳","円墳","方墳","環濠集落"],exp:"前方後円墳。大仙古墳が日本最大。"},
       {cloze:"大王を中心に、各地の豪族がまとまった政権＝＿＿",ans:["ヤマト政権","大和政権","ヤマト王権","大和朝廷"],kana:["やまとせいけん"],choices:["ヤマト政権","邪馬台国","奴国","伽耶"],exp:"ヤマト政権（大和政権）。"},
       {cloze:"ヤマト政権の中心となった、もっとも有力な豪族の長＝＿＿",ans:["大王"],kana:["おおきみ","だいおう"],choices:["大王","豪族","渡来人","卑弥呼"],exp:"大王。7世紀後半から「天皇」の称号が使われるようになった。"},
-      {cloze:"豪族を「氏」と「姓」で組み分けたしくみ＝＿＿",ans:["氏姓制度"],kana:["しせいせいど"],choices:["氏姓制度","ヤマト政権","前方後円墳","渡来人"],exp:"氏姓制度。大王から臣・連などの姓をあたえられた。"},
+      {cloze:"大王が、豪族を一族ごとにまとめ、家がらや役目に応じた称号をあたえたしくみ＝＿＿",ans:["氏姓制度"],kana:["しせいせいど"],choices:["氏姓制度","ヤマト政権","前方後円墳","渡来人"],exp:"氏姓制度。大王から臣・連などの姓をあたえられた。"},
       {cloze:"5世紀に中国の南朝に使いを送った5人の王＝倭の＿＿",ans:["五王"],kana:["ごおう"],choices:["五王","奴国王","女王","大王"],exp:"倭の五王。讃・珍・済・興・武。"}
      ]}
   ]
