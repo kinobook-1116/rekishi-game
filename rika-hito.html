@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612221618"></script><script src="admin.js?v=202612221618"></script>
+<head><script src="cloud.js?v=202612221731"></script><script src="admin.js?v=202612221731"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>呼吸・血液の循環｜寺子屋クエスト</title>
@@ -214,7 +214,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612221618"></script><script src="hubkit.js?v=202612221618"></script><script src="items.js?v=202612221618"></script>
+</script><script src="buddy.js?v=202612221731"></script><script src="hubkit.js?v=202612221731"></script><script src="items.js?v=202612221731"></script>
 <div id="app">
  <section id="vMap">
   <h1 class="ttl"><small>理科・生物・ヒトのからだ</small>🫀 呼吸・血液の循環</h1>
@@ -582,10 +582,10 @@ window.FIG = (function () {
     show("vPlay"); drawQ();
   }
   /* 一度でもまちがえた問題に、その問題の正答率を出す（hubkit.js）。HUB.log と同じ sec・q */
-  function QR(sec, q) { try { return window.HUBKIT && HUBKIT.qrate ? HUBKIT.qrate({ game: GID, sec: sec, q: q }) : ""; } catch (x) { return ""; } }
+  function QR(sec, q, kind) { try { return window.HUBKIT && HUBKIT.qrate ? HUBKIT.qrate({ game: GID, sec: sec, q: q, kind: kind }) : ""; } catch (x) { return ""; } }
   function drawQ() {
     var it = RUN.qs[RUN.i], q = it.d;
-    $("qQr").innerHTML = QR(RUN.Q.t, q.k || q.q);
+    $("qQr").innerHTML = QR(RUN.Q.t, q.k || q.q, q.tf ? "正誤" : "");
     $("qNo").textContent = RUN.Q.t + "　" + (RUN.i + 1) + " ／ " + RUN.qs.length + " 問め";
     $("qBar").style.width = (RUN.i / RUN.qs.length * 100) + "%";
     var f = $("qFig");

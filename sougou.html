@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612221618"></script><script src="admin.js?v=202612221618"></script>
+<head><script src="cloud.js?v=202612221731"></script><script src="admin.js?v=202612221731"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>総合テスト</title>
@@ -183,7 +183,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612221618"></script><script src="hubkit.js?v=202612221618"></script><script src="imgsrc.js?v=202612221618"></script><script src="items.js?v=202612221618"></script><script src="cats.js?v=202612221618"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612221731"></script><script src="hubkit.js?v=202612221731"></script><script src="imgsrc.js?v=202612221731"></script><script src="items.js?v=202612221731"></script><script src="cats.js?v=202612221731"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -443,10 +443,13 @@ async function goTitle(){
     <div class="chips"><button type="button" class="chip ${!PICK.cat?"on":""}" onclick="PICK.cat='';goTitle()">ぜんぶまぜる</button>${cats.map(c=>`<button type="button" class="chip ${PICK.cat===c.id?"on":""}" onclick="PICK.cat='${c.id}';goTitle()">${c.icon} ${c.name}</button>`).join("")}</div>
     <div style="text-align:left;margin-top:12px;font-weight:800">⏱ 長さ</div>
     <div class="chips">${[[5,"みじかめ"],[8,"ふつう"],[12,"たっぷり"]].map(([n,t])=>`<button type="button" class="chip ${PICK.n===n?"on":""}" onclick="PICK.n=${n};goTitle()">${t}（${n}ステージ）</button>`).join("")}</div>
-    <button class="btn main" ${cnt?"":"disabled"} onclick="startTest()">${cnt?"スタート！":"この組み合わせの問題はまだないよ"}</button>
+    ${PICK.eras.length>1&&PICK.eras.length<ERAS.length?`<p class="small" style="margin:12px 0 0">いまは<b>${PICK.eras.length}つの時代</b>をまぜて出すよ。いらない時代は、もう一度おすと外れるよ。</p>`:""}
+    <button class="btn main" ${cnt?"":"disabled"} onclick="startTest()">${cnt?`${rangeName()}スタート！`:"この組み合わせの問題はまだないよ"}</button>
     <p class="small" style="margin-top:12px">出てくるステージは、毎回えらび直されるよ（1ステージ2〜5問）。まちがえた問題は「復習」にたまるよ。</p>
   </div>`;
 }
+/* いまえらんでいる範囲を、スタートボタンに書く（前の時代をえらんだまま足すと、まざって出るため） */
+function rangeName(){ const L=ERAS.filter(e=>PICK.eras.includes(e[0])).map(e=>e[1]); return L.length===ERAS.length?"全部の時代で":L.length>3?L.length+"つの時代をまぜて":L.length>1?L.map(x=>`「${x}」`).join("と")+"をまぜて":L[0]+"で"; }
 function tgEra(id){ const i=PICK.eras.indexOf(id); if(i>=0){ if(PICK.eras.length>1) PICK.eras.splice(i,1);} else PICK.eras.push(id); goTitle(); }
 function startTest(){
   APP.stages=buildTest(PICK.eras,PICK.cat,PICK.n);
@@ -965,6 +968,6 @@ function tDone(st,q,head){
 goTitle();
 (function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":MODE==="nigate"?"苦手10問":"総合テスト"}); return L(o); }; })();
 </script>
-<script src="glossary.js?v=202612221618"></script><script src="kinds.js?v=202612221618"></script><script src="tf.js?v=202612221618"></script>
+<script src="glossary.js?v=202612221731"></script><script src="kinds.js?v=202612221731"></script><script src="tf.js?v=202612221731"></script>
 </body>
 </html>

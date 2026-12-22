@@ -71,10 +71,10 @@
     show("vPlay"); drawQ();
   }
   /* 一度でもまちがえた問題に、その問題の正答率を出す（hubkit.js）。HUB.log と同じ sec・q */
-  function QR(sec, q) { try { return window.HUBKIT && HUBKIT.qrate ? HUBKIT.qrate({ game: GID, sec: sec, q: q }) : ""; } catch (x) { return ""; } }
+  function QR(sec, q, kind) { try { return window.HUBKIT && HUBKIT.qrate ? HUBKIT.qrate({ game: GID, sec: sec, q: q, kind: kind }) : ""; } catch (x) { return ""; } }
   function drawQ() {
     var it = RUN.qs[RUN.i], q = it.d;
-    $("qQr").innerHTML = QR(RUN.Q.t, q.k || q.q);
+    $("qQr").innerHTML = QR(RUN.Q.t, q.k || q.q, q.tf ? "正誤" : "");
     $("qNo").textContent = RUN.Q.t + "　" + (RUN.i + 1) + " ／ " + RUN.qs.length + " 問め";
     $("qBar").style.width = (RUN.i / RUN.qs.length * 100) + "%";
     var f = $("qFig");

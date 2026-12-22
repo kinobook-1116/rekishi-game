@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612221618"></script><script src="admin.js?v=202612221618"></script>
+<head><script src="cloud.js?v=202612221731"></script><script src="admin.js?v=202612221731"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>貴族から武士へ！平安絵巻</title>
@@ -169,7 +169,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612221618"></script><script src="hubkit.js?v=202612221618"></script><script src="imgsrc.js?v=202612221618"></script><script src="items.js?v=202612221618"></script><script src="cats.js?v=202612221618"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612221731"></script><script src="hubkit.js?v=202612221731"></script><script src="imgsrc.js?v=202612221731"></script><script src="items.js?v=202612221731"></script><script src="cats.js?v=202612221731"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -309,7 +309,7 @@ const APP = {
       {img:"art_genji.jpg",q:"この絵巻物は、ある女性が書いた長い物語を絵にしたもの。その女性は？",opts:["紫式部","清少納言","紀貫之","源信"],ans:0,exp:"<b>紫式部</b>の『源氏物語』を絵にした『源氏物語絵巻』。紫式部は藤原道長の娘・彰子に仕えた。かな文字が広まり、女性の文学がさかんになった。"},
       {img:"art_itsukushima.jpg",q:"写真の大鳥居がある神社をあつく信仰し、社殿を整えた人物は？",opts:["平清盛","藤原頼通","藤原道長","坂上田村麻呂"],ans:0,exp:"<b>平清盛</b>。広島県の宮島にある<b>厳島神社</b>は、海の上に建つような社殿と大鳥居で知られる。清盛は日宋貿易に力を入れ、瀬戸内海の航海の安全をいのった。"}
      ]},
-    {type:"pick", name:"まちがいさがし・なかまはずれ", intro:"4つのうち1つだけ、まちがいやなかまはずれがまじっておる。見つけ出せ！", ask:"",
+    {type:"pick", name:"まちがいさがし・なかまはずれ", intro:"まちがいや、なかまはずれを見つけ出せ！ ふつうの4択もまじっておるから、何をえらぶのか、問題文をよく読むのじゃ。", ask:"",
      qs:[
       {q:"桓武天皇について、<b>まちがっている</b>文は？",opts:["奈良の仏教勢力を都に呼びよせた","長岡京をへて平安京に都を移した","地方の役人の不正を取りしまった","坂上田村麻呂を東北地方に送った"],ans:0,exp:"仏教勢力の強い奈良をはなれるために、都を移した。",why:{1:"これは正しいよ。794年に平安京へ。",2:"これは正しいよ。",3:"これは正しいよ。"}},
       {q:"摂関政治について、<b>まちがっている</b>文は？",opts:["天皇が大人になると摂政になった","藤原氏が摂政・関白を独占した","娘を天皇のきさきにした","道長・頼通のときに最も栄えた"],ans:0,exp:"大人になった天皇を補佐するのは関白。摂政は天皇がおさないときや女性のとき。",why:{1:"これは正しいよ。",2:"これは正しいよ。",3:"これは正しいよ。"}},
@@ -320,7 +320,7 @@ const APP = {
       {q:"なかまはずれは？（ほかの3つはかなで書かれた作品）",opts:["日本書紀","源氏物語","枕草子","土佐日記"],ans:0,exp:"日本書紀は奈良時代に漢文で書かれた歴史書。"},
       {q:"国風文化について、<b>まちがっている</b>文は？",opts:["唐の文化をそのまま取り入れた国際色ゆたかな文化","かな文字の文学がさかえた","貴族の屋敷は寝殿造だった","大和絵や絵巻物が生まれた"],ans:0,exp:"それは奈良時代の天平文化の説明。国風文化は、唐の文化をもとに日本の風土に合うようにした文化。",why:{1:"これは正しいよ。",2:"これは正しいよ。",3:"これは正しいよ。"}},
       {q:"なかまはずれは？（ほかの3つは阿弥陀仏を信じる浄土教にかかわるもの）",opts:["金剛峯寺","平等院鳳凰堂","中尊寺金色堂","空也"],ans:0,exp:"金剛峯寺は空海が開いた真言宗の寺。"},
-      {q:"僧兵について正しいのは？",opts:["延暦寺や興福寺などの大寺院が武装させた僧","国司にやとわれた僧","奥州藤原氏をまもった僧","遣唐使とともに唐にわたった僧"],ans:0,exp:"神輿をかついで都におしかけ、要求をのませようとした。これをおさえる武士が都で力をつけた。"}
+      {q:"僧兵について、<b>まちがっている</b>文は？",opts:["朝廷が、都を守らせるためにやとった","延暦寺や興福寺などの大寺院が武装させた","神輿をかついで都におしかけ、要求をのませようとした","これをおさえる武士が、都で力をつけた"],ans:0,exp:"僧兵は大寺院の側の力で、朝廷はむしろなやまされていた。都を守るために朝廷や貴族がたよったのが武士で、これが武士が力をつけるきっかけの1つになった。",why:{1:"これは正しいよ。",2:"これは正しいよ。",3:"これは正しいよ。"}}
      ]},
 
     {type:"type", name:"わたしはだれ？", intro:"ヒントを読んで、人物の名前を打ちこもう。漢字で書けたら大正解！", q:"わたしはだれ？",

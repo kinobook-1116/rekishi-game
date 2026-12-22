@@ -5,7 +5,8 @@
      ・あそぶ人は「管理人」。コイン・相棒・復習・ベスト記録などは「…:管理人」のキーに分けて保存し、のんの記録はさわらない
      ・回答ログ（スプレッドシートへの送信）は player が「管理人」の行だけ送らない（のんの未送信分はそのまま送る）
      ・「…:管理人」のキーと hub-admin はクラウド保存に送らない（cloud.js の SKIP）
-     ・骨董屋のたなは全部開く、コイン・経験値の「1日1回」「1回目だけ」の制限なし、小づちもいつでも使える（items.js / buddy.js が ADMIN.on を見る）
+     ・骨董屋のたなは全部開く、経験値の「1日1回」「1回目だけ」の制限なし、小づちもいつでも使える（items.js / buddy.js が ADMIN.on を見る）
+     ・コインは、あそぶ人と同じきまり（1回目で正解・同じ問題は1日1回）。前は制限なしで、まちがえたあとの正解やとき直しでも増えて見えた（2026-12-22）。たくさんほしいときは管理人パネルの「+100」「+1000」
    - どのページでも上に赤い帯が出て、「終わる」で元にもどる
    - cloud.js のすぐあとに読む（localStorage の書きかえを cloud.js より外側で見るため） */
 window.ADMIN = (function () {
@@ -18,7 +19,7 @@ window.ADMIN = (function () {
   var on = false; try { on = pGet.call(LS, FLAG) === "1"; } catch (e) { }
 
   /* 端末ごと・プレイヤーに関係なく保存しているもの（ベスト記録など）も、管理人のあいだは別のキーに */
-  var GLOBAL = /^(best_|hub-played$|hiyoshi-found$)/;
+  var GLOBAL = /^(best_|hub-played$|hub-sel$|hub-subj$|hiyoshi-found$)/;
   function mapKey(k) { k = String(k); return GLOBAL.test(k) ? k + ":" + NAME : k; }
   if (on && LS) {
     SP.getItem = function (k) {
@@ -353,6 +354,7 @@ window.ADMIN = (function () {
     function atFinal() { return !!document.querySelector("#app .rank") && !document.querySelector("#app .band"); }
     function inQ() { return !!document.querySelector("#app .opt,#app .mdot,#app .mc,#app #ansIn,#app .bin,#app .card .q"); }
     function next() {
+      leave();
       var c = cur(); if (!c) return go(0, 0);
       if (atFinal()) return;   /* さいごのまとめの画面では、これより先はない */
       /* ステージのはじめの画面なら、その1問目。ステージ結果の画面なら、次のステージへ（最後のステージなら、まとめの結果へ） */
@@ -361,10 +363,31 @@ window.ADMIN = (function () {
       if (c.k < cnt(c.st) - 1) return go(c.s.si, c.k + 1);
       /* 最後の問題のあとは、かならずステージ結果の画面を見せる（結果が出ずに次のステージへ飛んでいた。2026-12-22 Museの報告） */
       window.stageEnd();
-      var skip = cnt(c.st) - (S().total - S().stTotal), card = document.querySelector("#app .card");
-      if (c.st.type !== "match" && c.st.type !== "order" && skip > 0 && card) card.insertAdjacentHTML("afterbegin", '<div class="small" style="margin-bottom:8px;color:#8b1e1e;font-weight:700">🔑 「次の問題」でとばした' + skip + '問は、正答率に数えていません</div>');
     }
+    /* まちがえたまま「次の問題」で進んだ問題も、まちがいとして数える。
+       ふつうは正解を出したときに数えるので、とばすと誤答が分母から消えて「4/4・100%」になっていた（2026-12-22 Museの報告） */
+    var wrong = null;
+    if (window.HUB && HUB.log) {
+      var log0 = HUB.log;
+      HUB.log = function (o) {
+        var c = cur();
+        if (c && o && o.ok === false && !(wrong && wrong.si === c.s.si && wrong.k === c.k && wrong.total === c.s.total)) wrong = { si: c.s.si, k: c.k, total: c.s.total, q: o.q, a: o.correct };
+        return log0.apply(this, arguments);
+      };
+    }
+    function leave() {
+      var c = cur(), w = wrong; wrong = null;
+      if (c && w && w.si === c.s.si && w.k === c.k && w.total === c.s.total && !atEnd() && !atFinal()) window.half({ si: w.si, q: w.q, a: w.a });
+    }
+    /* とばした問題があるステージの結果には、その数を書き、「かんぺき！」は出さない */
+    wrap("stageEnd", function () {
+      var c = cur(), card = document.querySelector("#app .card"); if (!c || !card || c.st.type === "match" || c.st.type === "order") return;
+      var skip = cnt(c.st) - (c.s.total - c.s.stTotal); if (skip <= 0) return;
+      card.insertAdjacentHTML("afterbegin", '<div class="small" style="margin-bottom:8px;color:#8b1e1e;font-weight:700">🔑 「次の問題」でとばした' + skip + '問は、正答率に数えていません</div>');
+      [].slice.call(card.querySelectorAll("div")).forEach(function (d) { if (!d.children.length && /かんぺき！/.test(d.textContent)) d.textContent = "🔑 とばした問題があります"; });
+    });
     function prev() {
+      leave();
       var c = cur(); if (!c) return go(0, 0);
       if (atEnd()) return go(c.s.si, "last");
       if (c.k > 0) return go(c.s.si, c.k - 1);
