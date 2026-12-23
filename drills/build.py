@@ -498,10 +498,17 @@ def nagare(eid,stages,cats):
             if tuple(r) in used: raise SystemExit(f"nagare/{eid}：「{m[3]}」が2回")
             used.add(tuple(r))
         cur['src'].append(d)
+    # 引きの一文に、次の答えの言葉を書かない
+    for f in F:
+        L=f.get('src') or []
+        for x,y in zip(L,L[1:]):
+            if x.get('n') and y.get('w') and re.sub('（.*','',y['w']) in x['n']: raise SystemExit(f"nagare/{eid}：引きに次の答え「{y['w']}」がある：{x['n']}")
+        if L and L[-1].get('n'): raise SystemExit(f"nagare/{eid}：「{f['name']}」の最後に引きがある")
     rest=[(stages[si]['name'],(stages[si]['qs'][qi].get('opts') or [''])[0] if '説明→' in stages[si]['name'] else stages[si]['qs'][qi]['ans'][0] if '書いて' in stages[si]['name'] else stages[si]['qs'][qi]['q']) for si,s in enumerate(stages) if s['type']!='map' and not s.get('relay') and not s['name'].startswith('🔥') for qi in range(len(s['qs'])) if (si,qi) not in used]
     NOKORI[eid]=rest
     return F
-NOKORI={}
+NOKORI={}; SPARE={}
+NAGAREW={f[:-4]:set(re.findall(r'^w(?:\[.+?\])? (.+)$',open(os.path.join(root,'drills','nagare',f),encoding='utf-8').read(),re.M)) for f in os.listdir(os.path.join(root,'drills','nagare')) if f.endswith('.txt')}
 def tsunagi():
     """drills/tsunagi.txt（つながる組）を {時代:{ステージ名:[[問題,引き,問題,…],…]}} にする"""
     T={}; e=s=None
@@ -566,7 +573,8 @@ for eid,ename,esub in ERAS:
         rnd.shuffle(qs); rnd.shuffle(ts)
         # えらぶ15問・書く10問まで。どちらかに入った言葉は、もう一方の形も後ろに足す（話の流れで「えらぶ→次からは書く」にするため。前からある問題の番号は変わらない。2026-12-23）
         _w=lambda q:q["opts"][q["ans"]] if "opts" in q else q["ans"][0]
-        has={_w(q) for q in qs[:15]}|{_w(q) for q in ts[:10]}
+        has={_w(q) for q in qs[:15]}|{_w(q) for q in ts[:10]}|NAGAREW.get(eid,set())   # 話の流れで使う言葉（drills/nagare/）も足す
+        SPARE.setdefault(eid,[]).extend((_w(q),q['q']) for q in qs if _w(q) not in has)
         qs=qs[:15]+[q for q in qs[15:] if _w(q) in has]; ts=ts[:10]+[q for q in ts[10:] if _w(q) in has]
         n1=f"{cname}のことば①（説明→言葉）"; n2=f"{cname}のことば②（書いてみよう）"
         if qs:
@@ -626,3 +634,4 @@ if LEAKS:
 for e,L in NOKORI.items():
     if '-v' in __import__('sys').argv: print("\n["+e+"] 話の流れに入れていない問題",len(L)); [print("  ",a,"／",b) for a,b in L]
 if KERR: raise SystemExit("\n".join(KERR))
+if '-s' in __import__('sys').argv: json.dump(SPARE,open('/tmp/spare.json','w'),ensure_ascii=False)
