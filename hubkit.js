@@ -602,10 +602,28 @@ window.HUBKIT = (function () {
   /* 昔のよび名を書いたときは、まちがいにせず「今の教科書では？」と書き直してもらう（2026-12-24 木野さん「北支事変」）。答え→昔のよび名 */
   var OLDNAME = { "日中戦争": /^(北支|支那|日支|日華)事変$|^日華戦争$/, "太平洋戦争": /^大東亜戦争$/ };
   var NEARMSG = "👍 おしい！ そこまでは合っているよ。<b>とちゅうを略さず、全部</b>書いてみよう<span class='small'>（まちがいには数えないよ）</span>";
-  window.HUBNEAR = function (ans, v, norm) {
+  var SMALL = "ぁぃぅぇぉっゃゅょゎ", BIG = "あいうえおつやゆよわ";
+  function big(t) { return t.replace(/[ぁぃぅぇぉっゃゅょゎ]/g, function (c) { return BIG[SMALL.indexOf(c)]; }); }
+  function kata(c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); }
+  function sizeMiss(list, v, norm) {
+    list = list || []; var bv = big(v);
+    if (list.some(function (a) { return norm(a) === v; })) return "";
+    for (var i = 0; i < list.length; i++) {
+      var n = norm(list[i]); if (n === v || big(n) !== bv) continue;
+      for (var k = 0; k < n.length && n[k] === v[k];) k++;
+      var now = v[k], ok = n[k]; if (String(list[i]).indexOf(kata(ok)) >= 0) { now = kata(now); ok = kata(ok); }
+      return SMALL.indexOf(v[k]) >= 0 ? "👍 おしい！ 小さい「" + now + "」ではなく、<b>大きい「" + ok + "」</b>だよ。もう一度書いてみよう<span class='small'>（まちがいには数えないよ）</span>"
+        : "👍 おしい！ 大きい「" + now + "」ではなく、<b>小さい「" + ok + "」</b>だよ。もう一度書いてみよう<span class='small'>（まちがいには数えないよ）</span>";
+    }
+    return "";
+  }
+  window.HUBNEAR = function (ans, v, norm, kana) {
     window.HUBNEARMSG = NEARMSG;
     var old = (ans || []).filter(function (a) { return OLDNAME[a] && OLDNAME[a].test(v); })[0];
     if (old) { window.HUBNEARMSG = "📜 よく知っているね！ それは<b>昔のよび名</b>だよ。<b>今の教科書</b>では何とよぶ？ もう一度書いてみよう<span class='small'>（まちがいには数えないよ）</span>"; return true; }
+    /* 小さい字と大きい字だけのちがい（ポッダム宣言）。入試では×なので、正解にはせず、まちがいにも数えない（2026-12-24 木野さん） */
+    var sz = v ? sizeMiss(ans, v, norm) || sizeMiss(kana, v, norm) : "";
+    if (sz) { window.HUBNEARMSG = sz; return true; }
     if (!v || v.length < 2 || GENERIC.test(v) || !/[ァ-ヶ㐀-鿿]/.test(v)) return false;
     if (GL && GL.some(function (g) { return norm(String(g.w).replace(/（.*?）/g, "")) === v; })) return false;
     return (ans || []).some(function (a) { var n = norm(a); return n.length > v.length && n.indexOf(v) >= 0 && v.length * 4 >= n.length; });
