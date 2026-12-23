@@ -86,6 +86,8 @@ for key, era in ERAS:
         if s.get('relay'):
             kind = 'つながりリレー（' + ('正誤' if t == 'tf' else kind) + '）'
         for qi, q in enumerate(s['qs'], 1):
+            if q.get('off'):   # 出さない問題（番号は空けておく）
+                continue
             qid = f'{key}-{si:02d}-{qi:02d}'
             opts = []
             extra = ''

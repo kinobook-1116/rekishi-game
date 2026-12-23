@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612232246"></script><script src="admin.js?v=202612232246"></script>
+<head><script src="cloud.js?v=202612232252"></script><script src="admin.js?v=202612232252"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>明治 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612232246"></script><script src="hubkit.js?v=202612232246"></script><script src="imgsrc.js?v=202612232246"></script><script src="items.js?v=202612232246"></script><script src="maps.js?v=202612232246"></script><script src="cats.js?v=202612232246"></script><script src="stinfo.js?v=202612232246"></script><script src="nagare.js?v=202612232246"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612232252"></script><script src="hubkit.js?v=202612232252"></script><script src="imgsrc.js?v=202612232252"></script><script src="items.js?v=202612232252"></script><script src="maps.js?v=202612232252"></script><script src="cats.js?v=202612232252"></script><script src="stinfo.js?v=202612232252"></script><script src="nagare.js?v=202612232252"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -3075,6 +3075,11 @@ const APP = {
 "のちにロシアが旅順・大連を借りうけた",
 "遼東半島だよ"
 ],
+"show": [
+"ryotou",
+"santou",
+"chosen"
+],
 "v": "meiji_1"
 },
 {
@@ -3087,6 +3092,12 @@ const APP = {
 "日清戦争のあとのこと",
 "中国大陸の東、沖縄の南西にある島",
 "台湾だよ"
+],
+"show": [
+"taiwan",
+"karafuto",
+"okinawa",
+"etorofu"
 ],
 "v": "meiji_1"
 },
@@ -3101,6 +3112,11 @@ const APP = {
 "遼東半島の先の港",
 "旅順だよ"
 ],
+"show": [
+"ryojun",
+"vlad",
+"chintao"
+],
 "v": "meiji_1"
 },
 {
@@ -3114,6 +3130,12 @@ const APP = {
 "北海道の北の細長い島",
 "樺太だよ"
 ],
+"show": [
+"karafuto",
+"taiwan",
+"okinawa",
+"etorofu"
+],
 "v": "meiji_1"
 },
 {
@@ -3121,11 +3143,17 @@ const APP = {
 "ans": [
 "keijo"
 ],
-"exp": "京城（いまのソウル）。1910年の韓国併合のあと、日本は朝鮮総督府をおいて朝鮮を支配した。併合の前は漢城とよばれた。",
+"exp": "京城（いまのソウル）。1910年の韓国併合のあと、日本は朝鮮総督府をおいて朝鮮を支配した。",
 "hints": [
 "朝鮮の政治の中心",
 "いまの韓国の首都",
 "京城（ソウル）だよ"
+],
+"show": [
+"keijo",
+"taihoku",
+"beijing",
+"ryojun"
 ],
 "v": "meiji_1"
 }
@@ -4708,6 +4736,11 @@ const APP = {
 }
 ]
 };
+/* "off":true の地図の問題は出さない（drills/maps.json。2026-12-23 木野さん「新羅がどこかは地図問題にしなくてもいい」）。
+   データには残すので、ほかの問題のIDは変わらない。組（chain）の番号は、出す問題だけの番号に直す */
+APP.stages.forEach(st=>{ if(!(st.qs||[]).some(q=>q.off)) return;
+  const at=st.qs.map((q,i)=>q.off?-1:st.qs.slice(0,i).filter(x=>!x.off).length);
+  st.qs=st.qs.filter(q=>!q.off); if(st.chain) st.chain.forEach(c=>{ c.g=c.g.map(i=>at[i]); }); });
 /* 話の流れ（APP.flow、nagare.js）がある時代は、話の順のステージ一覧にする */
 const NAGARE=!!(window.NAGARE_SETUP&&NAGARE_SETUP(APP));
 /* 分野ごとに分ける：?cat= の分野のステージだけにする。cat がなければ分野をえらぶ画面 */
@@ -5344,6 +5377,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612232246"></script><script>if(NAGARE) NAGARE_START();</script>
+<script src="tf.js?v=202612232252"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>

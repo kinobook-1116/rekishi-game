@@ -181,7 +181,7 @@ window.HUBKIT = (function () {
     if (st.type === "match") return st.pairs.map(function (it) { return [K(it[0])]; });
     if (st.type === "order" && st.qs) return [].concat.apply([], st.qs.map(function (q) { return q.items.map(function (x, i) { return [K((st.ask || "古い順") + "「" + q.items.map(function (y) { return y[0]; }).join("／") + "」：" + (i + 1) + "番目")]; }); }));
     if (st.type === "order") return st.items.map(function (x, i) { return [K((st.ask || "古い順") + "：" + (i + 1) + "番目")]; });
-    if (st.type === "map") return st.qs.map(function (q) { return [K(q.q)]; });
+    if (st.type === "map") return st.qs.filter(function (q) { return !q.off; }).map(function (q) { return [K(q.q)]; });
     if (st.type === "pick") return st.qs.map(function (q) {
       var t = q.q || ask, dup = st.qs.filter(function (x) { return (x.q || ask) === t; }).length > 1;
       return [K(t + (dup ? "（" + q.opts.join("／") + "）" : "") + (q.img ? "［画像：" + q.img + "］" : ""))];
