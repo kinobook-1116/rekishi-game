@@ -11,6 +11,8 @@
   /* 1つの形・1つの分野だけを集めた練習。link はゲームのステージへ */
   var HOWS=[["pick","🔍","言葉をえらぶ",function(d){return d.pick;}],["type","✍️","言葉を書く",function(d){return d.type;}],["tf","⭕","正しい文をえらぶ",function(d){return d.one&&d.one._t==="tf";}],["map","🗾","地図"],
     ["sort","🗂","仕分け"],["match","🧩","組み合わせ（ペア）"],["order","⏳","ならべかえ"],["photo","🖼","写真を見て答える"]];
+  /* 一覧の見出し（2026-12-23 木野さん「飛鳥ドリルって名前やめて飛鳥時代にして」） */
+  var ERANAME={genshi:"原始・古墳時代",asuka:"飛鳥時代",nara:"奈良時代",heian:"平安時代",kamakura:"鎌倉時代",muromachi:"室町時代",azuchi:"安土・桃山時代",edo1:"江戸時代（前期）",edo2:"江戸時代（中期）",bakumatsu:"江戸時代（幕末）",meiji:"明治時代",taisho:"大正時代",showa1:"昭和時代（戦前・戦中）",showa2:"昭和時代（戦後）"};
   var RAW=null, OLD=null, ALL=[];
   /* template.html が const APP のすぐあとで呼ぶ。話の流れの一覧を使うときは true */
   window.NAGARE_SETUP=function(APP){
@@ -31,7 +33,7 @@
       return st; });
     APP.stages=one(function(s){return s.relay;}).concat(mid,one(function(s){return s.type==="map";}),one(function(s){return /^🔥/.test(s.name);}));
     APP.stages.forEach(function(s){ if(s.relay) s.icon="🔗"; else if(/^🔥/.test(s.name)) s.icon="🔥"; });
-    APP.id+="-nagare"; APP.title=APP.title.replace(" 分野別ドリル","ドリル"); document.title=APP.title;
+    APP.id+="-nagare"; APP.title=ERANAME[String(APP.id).replace(/^drill-|-nagare$/g,"")]||APP.title.replace(" 分野別ドリル",""); document.title=APP.title; /* 画面に出る名前だけ。記録の題（HUB の TITLE）はそのまま（2026-12-23 木野さん） */
     var c=/^(分野|解き方)：/.exec(PRM.stage||"")&&PRM.stage; if(c) APP.stages.push(setStage(c));
     return true;
   };
