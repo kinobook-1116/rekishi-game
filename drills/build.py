@@ -507,6 +507,43 @@ def nagare(eid,stages,cats):
     rest=[(stages[si]['name'],(stages[si]['qs'][qi].get('opts') or [''])[0] if '説明→' in stages[si]['name'] else stages[si]['qs'][qi]['ans'][0] if '書いて' in stages[si]['name'] else stages[si]['qs'][qi]['q']) for si,s in enumerate(stages) if s['type']!='map' and not s.get('relay') and not s['name'].startswith('🔥') for qi in range(len(s['qs'])) if (si,qi) not in used]
     NOKORI[eid]=rest
     return F
+def marker(eid,stages,flow):
+    """drills/marker/<時代>.txt：解説の大事な所に黄色いマーカーを引く（2026-12-23 木野さん）。文は変えず <mark class="km"> でかこむだけ
+    「## 言葉」の下は 答え＝所｜所、「## 問題文のはじめ」の下は 問題文のはじめ＝所｜所。1つの解説に3か所まで。次の問題の答えには引けない"""
+    fp=os.path.join(root,'drills','marker',eid+'.txt')
+    if not os.path.exists(fp): return
+    W={}; Q={}; D=None; hit=set()
+    for l in open(fp,encoding='utf-8'):
+        l=l.strip()
+        if l.startswith('## '): D={'## 言葉':W,'## 問題文のはじめ':Q}[l]; continue
+        if not l or l[0]=='#': continue
+        k,v=l.split('＝',1); D[k]=v.split('｜')
+        if len(D[k])>3: raise SystemExit(f"marker/{eid}：「{k}」が3か所より多い")
+    ans=lambda q:q['opts'][q['ans']] if isinstance(q.get('ans'),int) else q['ans'][0] if q.get('ans') and isinstance(q['ans'][0],str) and 'opts' not in q else ''
+    NX={}   # 問題 → すぐあとに出る問題の答えの言葉
+    for fl in flow or []:
+        L=fl.get('src') or []
+        for a,b in zip(L,L[1:]):
+            for k in 'ptr':
+                if a.get(k): NX.setdefault(tuple(a[k]),[]).append(b.get('w',''))
+    for si,st in enumerate(stages):
+        for qi,q in enumerate(st['qs'] if 'qs' in st else []):
+            if not q.get('exp'): continue
+            w=ans(q) if st['type'] in ('pick','type') and not st['name'].startswith('🔥') else ''
+            P=W.get(w)
+            if P is None:
+                ks=[k for k in Q if re.sub('<.*?>','',q.get('q','')).startswith(k)]
+                if not ks: continue
+                P=Q[max(ks,key=len)]
+            for x in P:
+                for n in NX.get((si,qi),[]):
+                    if n and re.sub('（.*','',n) in x: raise SystemExit(f"marker/{eid}：「{x}」は次の答え「{n}」をふくむ")
+                parts=re.split(r'(<mark.*?</mark>|<[^>]*>)',q['exp'].split('<div class="rl"')[0]); rest=q['exp'][len(''.join(parts)):]
+                for i,t in enumerate(parts):
+                    if not t.startswith('<') and x in t: parts[i]=t.replace(x,'<mark class="km">'+x+'</mark>',1); hit.add(x); break
+                q['exp']=''.join(parts)+rest
+    miss=[x for d in (W,Q) for v in d.values() for x in v if x not in hit]
+    if miss: raise SystemExit(f"marker/{eid}：解説にない：{miss}")
 NOKORI={}; SPARE={}
 NAGAREW={f[:-4]:set(re.findall(r'^w(?:\[.+?\])? (.+)$',open(os.path.join(root,'drills','nagare',f),encoding='utf-8').read(),re.M)) for f in os.listdir(os.path.join(root,'drills','nagare')) if f.endswith('.txt')}
 def tsunagi():
@@ -612,6 +649,7 @@ for eid,ename,esub in ERAS:
     if not stages: continue
     chain(eid,stages)
     flow=nagare(eid,stages,cats)
+    marker(eid,stages,flow)
     title=f"{ename} 分野別ドリル"
     APP={"id":"drill-"+eid,"icon":"📝","title":title,"sub":(esub or ename)+"<br>政治・社会と経済・文化・外交の言葉を、分野ごとに練習しよう",
          "host":{"face":"🦉","name":"ドリルの先生","say":"分野ごとに言葉を練習するよ。説明を読んで、どの言葉か考えよう！"},
