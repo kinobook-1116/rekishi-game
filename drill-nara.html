@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612232154"></script><script src="admin.js?v=202612232154"></script>
+<head><script src="cloud.js?v=202612232207"></script><script src="admin.js?v=202612232207"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>奈良 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612232154"></script><script src="hubkit.js?v=202612232154"></script><script src="imgsrc.js?v=202612232154"></script><script src="items.js?v=202612232154"></script><script src="maps.js?v=202612232154"></script><script src="cats.js?v=202612232154"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612232207"></script><script src="hubkit.js?v=202612232207"></script><script src="imgsrc.js?v=202612232207"></script><script src="items.js?v=202612232207"></script><script src="maps.js?v=202612232207"></script><script src="cats.js?v=202612232207"></script><script src="stinfo.js?v=202612232207"></script><script src="nagare.js?v=202612232207"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -225,7 +225,7 @@ const APP = {
 {
 "type": "pick",
 "name": "政治のことば①（説明→言葉）",
-"intro": "奈良の政治の言葉。説明を読んで、あてはまる言葉をえらぼう。",
+"intro": "奈良の政治の言葉。説明を読んで、答えをえらぼう。",
 "ask": "あてはまる言葉は？",
 "qs": [
 {
@@ -237,6 +237,7 @@ const APP = {
 "国府"
 ],
 "ans": 0,
+"k": "この役所の名前は？",
 "exp": "太政官<br>💡太政官のトップには太政大臣・左大臣・右大臣がいて、天皇のもとで政治を話し合った。のちに藤原氏がこの大臣の地位をしめるようになり、政治の実権をにぎっていく。"
 },
 {
@@ -248,6 +249,7 @@ const APP = {
 "摂政"
 ],
 "ans": 0,
+"k": "この役目を何という？",
 "exp": "国司<br>💡国司は都の貴族が任命され、任期ごとに交代した。一方、郡司は地元の豪族が任命され、地元をよく知る人として国司を助けた。都から来る国司と、地元の郡司がいっしょに地方を治めるしくみだった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国司</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">郡司</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">都から送られる貴族</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地元の豪族</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">治める範囲</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国（今の県くらい）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">郡（国の中を分けたもの）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">役所</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国府</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">郡家</td></tr></table></div>"
 },
 {
@@ -258,6 +260,7 @@ const APP = {
 "行基"
 ],
 "ans": 0,
+"k": "この僧はだれ？",
 "exp": "道鏡<br>💡道鏡が天皇の位をねらったとされるできごとで、仏教の勢力が政治に口を出すことが問題になった。のちに桓武天皇が奈良の大寺院から離れて都を移した理由の一つにもなった。"
 },
 {
@@ -268,6 +271,7 @@ const APP = {
 "金印"
 ],
 "ans": 0,
+"k": "これを何という？",
 "exp": "戸籍<br>💡戸籍は田をわりあてるためにも、税を取るためにも、兵士を集めるためにも使われた、国づくりの土台。女子は調・庸・兵役がかからなかったので、税をのがれようと男子を女子といつわる記録が多く見つかっている。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：公地公民がくずれていく流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">順</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できごと</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？・どうなった？</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">①</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">公地公民・班田収授の法</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">土地と人は国のもの。戸籍をもとに6歳以上に口分田をあたえ、死ぬと返させた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">②</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三世一身の法（723年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人口がふえて口分田が足りなくなったので、新しく開いた田は3代まで持ってよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">③</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">墾田永年私財法（743年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">返す時期が近づくと田があれるので、開いた田はずっと自分のものにしてよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">④</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園が広がる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">貴族や寺社が開墾して私有地（荘園）をふやし、公地公民のしくみがくずれていった</td></tr></table></div></div>"
 },
 {
@@ -279,6 +283,7 @@ const APP = {
 "長岡京"
 ],
 "ans": 0,
+"k": "この都の名前は？",
 "exp": "平城京：710年、元明天皇が藤原京から移した奈良の都。唐の都・長安を手本に、道路を碁盤の目のように区切り、北の中央に天皇の住まいや役所が集まる宮、東西に市がおかれた。<br>💡唐の都・長安を手本にした都。北の中央に平城宮があり、そこから南へまっすぐ朱雀大路がのびていた。役人や貴族、市で商売をする人など、約10万人がくらしたといわれる。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：藤原京・平城京・平安京</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">藤原京</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平城京</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平安京</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">都になった年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">694年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">710年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">794年</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天皇</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">持統天皇</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">元明天皇</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">桓武天皇</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">場所</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良県（橿原市）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良県（奈良市）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">京都府（京都市）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ポイント</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の本格的な都</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の都・長安を手本にした</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">仏教の勢力から離れ、政治を立て直すためにうつした</td></tr></table></div></div>"
 },
 {
@@ -290,6 +295,7 @@ const APP = {
 "渡来人"
 ],
 "ans": 0,
+"k": "このような人々を何という？",
 "exp": "貴族<br>💡豪族は、律令のしくみの中で位と役職をもらい、貴族になった。貴族は高い給料と多くの土地をもらい、税の負担もかるかった。その一方で、農民は重い税に苦しんだ。"
 },
 {
@@ -301,6 +307,7 @@ const APP = {
 "墾田永年私財法"
 ],
 "ans": 0,
+"k": "この決まりの名前は？",
 "exp": "大宝律令：701年に完成した、唐のきまりを手本とする国の基本法。刑罰のきまり（律）と、政治のしくみや税などのきまり（令）からなり、天皇を中心とする国のしくみがととのった。<br>💡大化の改新で目ざした国づくりが、約50年かけてようやく完成したといえる。律令は、唐のきまりを手本にしながら、日本に合わせて作りかえたもの。これで、全国を一つのきまりで治める律令国家ができあがった。"
 },
 {
@@ -312,6 +319,7 @@ const APP = {
 "天武天皇"
 ],
 "ans": 0,
+"k": "この天皇はだれ？",
 "exp": "聖武天皇<br>💡位にあったころ、天然痘という伝染病が流行して多くの人が亡くなり、九州では反乱（藤原広嗣の乱）がおきた。不安から都を何度も移し、仏教の力で国を守ろうとして、国分寺・国分尼寺、東大寺の大仏をつくらせた。こうした大事業は人々の大きな負担にもなった。"
 },
 {
@@ -323,6 +331,7 @@ const APP = {
 "古墳時代"
 ],
 "ans": 0,
+"k": "この時代の名前は？",
 "exp": "奈良時代：710年に平城京に都が移されてから、794年に平安京へ移るまでの、およそ80年あまりの時代。<br>💡平城京を都に、律令による国づくりが完成した時代。一方で、ききん・伝染病・反乱があいつぎ、聖武天皇は仏教の力で国を守ろうとして東大寺の大仏をつくった。また、口分田が足りなくなり、墾田永年私財法で土地の私有が認められた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：藤原京・平城京・平安京</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">藤原京</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平城京</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平安京</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">都になった年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">694年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">710年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">794年</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天皇</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">持統天皇</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">元明天皇</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">桓武天皇</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">場所</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良県（橿原市）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良県（奈良市）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">京都府（京都市）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ポイント</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の本格的な都</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の都・長安を手本にした</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">仏教の勢力から離れ、政治を立て直すためにうつした</td></tr></table></div></div>"
 }
 ]
@@ -347,6 +356,7 @@ const APP = {
 "天智天皇",
 "天武天皇"
 ],
+"k": "この天皇はだれ？",
 "exp": "聖武天皇<br>💡位にあったころ、天然痘という伝染病が流行して多くの人が亡くなり、九州では反乱（藤原広嗣の乱）がおきた。不安から都を何度も移し、仏教の力で国を守ろうとして、国分寺・国分尼寺、東大寺の大仏をつくらせた。こうした大事業は人々の大きな負担にもなった。"
 },
 {
@@ -363,6 +373,7 @@ const APP = {
 "恭仁京",
 "長岡京"
 ],
+"k": "この都の名前は？",
 "exp": "平城京<br>💡唐の都・長安を手本にした都。北の中央に平城宮があり、そこから南へまっすぐ朱雀大路がのびていた。役人や貴族、市で商売をする人など、約10万人がくらしたといわれる。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：藤原京・平城京・平安京</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">藤原京</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平城京</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平安京</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">都になった年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">694年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">710年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">794年</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天皇</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">持統天皇</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">元明天皇</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">桓武天皇</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">場所</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良県（橿原市）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良県（奈良市）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">京都府（京都市）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ポイント</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の本格的な都</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の都・長安を手本にした</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">仏教の勢力から離れ、政治を立て直すためにうつした</td></tr></table></div></div>"
 },
 {
@@ -379,6 +390,7 @@ const APP = {
 "大宰府",
 "摂政"
 ],
+"k": "この役目を何という？",
 "exp": "国司<br>💡国司は都の貴族が任命され、任期ごとに交代した。一方、郡司は地元の豪族が任命され、地元をよく知る人として国司を助けた。都から来る国司と、地元の郡司がいっしょに地方を治めるしくみだった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国司</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">郡司</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">都から送られる貴族</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地元の豪族</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">治める範囲</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国（今の県くらい）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">郡（国の中を分けたもの）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">役所</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国府</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">郡家</td></tr></table></div>"
 },
 {
@@ -395,6 +407,7 @@ const APP = {
 "大王",
 "渡来人"
 ],
+"k": "このような人々を何という？",
 "exp": "貴族<br>💡豪族は、律令のしくみの中で位と役職をもらい、貴族になった。貴族は高い給料と多くの土地をもらい、税の負担もかるかった。その一方で、農民は重い税に苦しんだ。"
 },
 {
@@ -411,6 +424,7 @@ const APP = {
 "三世一身の法",
 "墾田永年私財法"
 ],
+"k": "この決まりの名前は？",
 "exp": "大宝律令<br>💡大化の改新で目ざした国づくりが、約50年かけてようやく完成したといえる。律令は、唐のきまりを手本にしながら、日本に合わせて作りかえたもの。これで、全国を一つのきまりで治める律令国家ができあがった。"
 },
 {
@@ -426,6 +440,7 @@ const APP = {
 "木簡",
 "金印"
 ],
+"k": "これを何という？",
 "exp": "戸籍<br>💡戸籍は田をわりあてるためにも、税を取るためにも、兵士を集めるためにも使われた、国づくりの土台。女子は調・庸・兵役がかからなかったので、税をのがれようと男子を女子といつわる記録が多く見つかっている。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：公地公民がくずれていく流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">順</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できごと</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？・どうなった？</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">①</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">公地公民・班田収授の法</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">土地と人は国のもの。戸籍をもとに6歳以上に口分田をあたえ、死ぬと返させた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">②</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三世一身の法（723年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人口がふえて口分田が足りなくなったので、新しく開いた田は3代まで持ってよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">③</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">墾田永年私財法（743年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">返す時期が近づくと田があれるので、開いた田はずっと自分のものにしてよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">④</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園が広がる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">貴族や寺社が開墾して私有地（荘園）をふやし、公地公民のしくみがくずれていった</td></tr></table></div></div>"
 },
 {
@@ -442,6 +457,7 @@ const APP = {
 "神祇官",
 "国府"
 ],
+"k": "この役所の名前は？",
 "exp": "太政官<br>💡太政官のトップには太政大臣・左大臣・右大臣がいて、天皇のもとで政治を話し合った。のちに藤原氏がこの大臣の地位をしめるようになり、政治の実権をにぎっていく。"
 },
 {
@@ -457,6 +473,7 @@ const APP = {
 "鑑真",
 "行基"
 ],
+"k": "この僧はだれ？",
 "exp": "道鏡<br>💡道鏡が天皇の位をねらったとされるできごとで、仏教の勢力が政治に口を出すことが問題になった。のちに桓武天皇が奈良の大寺院から離れて都を移した理由の一つにもなった。"
 },
 {
@@ -473,6 +490,7 @@ const APP = {
 "旧石器時代",
 "古墳時代"
 ],
+"k": "この時代の名前は？",
 "exp": "奈良時代<br>💡平城京を都に、律令による国づくりが完成した時代。一方で、ききん・伝染病・反乱があいつぎ、聖武天皇は仏教の力で国を守ろうとして東大寺の大仏をつくった。また、口分田が足りなくなり、墾田永年私財法で土地の私有が認められた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：藤原京・平城京・平安京</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">藤原京</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平城京</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">平安京</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">都になった年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">694年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">710年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">794年</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天皇</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">持統天皇</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">元明天皇</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">桓武天皇</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">場所</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良県（橿原市）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良県（奈良市）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">京都府（京都市）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ポイント</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の本格的な都</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の都・長安を手本にした</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">仏教の勢力から離れ、政治を立て直すためにうつした</td></tr></table></div></div>"
 }
 ]
@@ -583,7 +601,7 @@ const APP = {
 {
 "type": "pick",
 "name": "社会・経済のことば①（説明→言葉）",
-"intro": "奈良の社会・経済の言葉。説明を読んで、あてはまる言葉をえらぼう。",
+"intro": "奈良の社会・経済の言葉。説明を読んで、答えをえらぼう。",
 "ask": "あてはまる言葉は？",
 "qs": [
 {
@@ -595,6 +613,7 @@ const APP = {
 "憲法十七条"
 ],
 "ans": 0,
+"k": "この決まりの名前は？",
 "exp": "班田収授の法<br>💡国が田をわりあてて、そのかわりに税を取るしくみ。戸籍が正しくないと成り立たないので、6年ごとに戸籍をつくり直した。しかし、税の重さに逃げる人がふえ、人口がふえて田が足りなくなると、うまくいかなくなった。そこで出されたのが三世一身の法、さらに墾田永年私財法。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：公地公民がくずれていく流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">順</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できごと</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？・どうなった？</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">①</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">公地公民・班田収授の法</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">土地と人は国のもの。戸籍をもとに6歳以上に口分田をあたえ、死ぬと返させた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">②</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三世一身の法（723年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人口がふえて口分田が足りなくなったので、新しく開いた田は3代まで持ってよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">③</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">墾田永年私財法（743年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">返す時期が近づくと田があれるので、開いた田はずっと自分のものにしてよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">④</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園が広がる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">貴族や寺社が開墾して私有地（荘園）をふやし、公地公民のしくみがくずれていった</td></tr></table></div></div>"
 },
 {
@@ -606,6 +625,7 @@ const APP = {
 "公地公民"
 ],
 "ans": 0,
+"k": "このしくみを何という？",
 "exp": "条里制<br>💡田を同じ広さの区画に分けておくと、口分田をわりあてやすい。班田収授を行うための土地の整理だった。今も「一条」「三ノ坪」などの地名に、そのなごりがある。"
 },
 {
@@ -616,6 +636,7 @@ const APP = {
 "条里制"
 ],
 "ans": 0,
+"k": "このような土地を何という？",
 "exp": "荘園：貴族や寺社がもった私有地。奈良時代に開墾が進んで生まれ、平安時代には地方の豪族が寄進するなどして各地に広がった。荘園がふえると国の土地と税がへり、公地公民のしくみがくずれていった。<br>💡墾田永年私財法で認められた私有地が、荘園のはじまり。荘園がふえると、国の土地（公領）と税がへっていった。律令の国づくり（公地公民）が、少しずつくずれていくことを表している。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：公地公民がくずれていく流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">順</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できごと</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？・どうなった？</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">①</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">公地公民・班田収授の法</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">土地と人は国のもの。戸籍をもとに6歳以上に口分田をあたえ、死ぬと返させた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">②</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三世一身の法（723年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人口がふえて口分田が足りなくなったので、新しく開いた田は3代まで持ってよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">③</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">墾田永年私財法（743年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">返す時期が近づくと田があれるので、開いた田はずっと自分のものにしてよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">④</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園が広がる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">貴族や寺社が開墾して私有地（荘園）をふやし、公地公民のしくみがくずれていった</td></tr></table></div></div>"
 },
 {
@@ -627,6 +648,7 @@ const APP = {
 "公地公民"
 ],
 "ans": 0,
+"k": "このような土地を何という？",
 "exp": "口分田<br>💡口分田は自分のものではなく、死ぬと国に返さなければならなかった。そのため、田を大切に手入れしようという気持ちがわきにくかった。開墾した田を自分のものにできる墾田永年私財法が出ると、人々は自分の土地を広げることに熱心になった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：公地公民がくずれていく流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">順</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できごと</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？・どうなった？</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">①</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">公地公民・班田収授の法</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">土地と人は国のもの。戸籍をもとに6歳以上に口分田をあたえ、死ぬと返させた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">②</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三世一身の法（723年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人口がふえて口分田が足りなくなったので、新しく開いた田は3代まで持ってよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">③</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">墾田永年私財法（743年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">返す時期が近づくと田があれるので、開いた田はずっと自分のものにしてよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">④</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園が広がる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">貴族や寺社が開墾して私有地（荘園）をふやし、公地公民のしくみがくずれていった</td></tr></table></div></div>"
 },
 {
@@ -638,6 +660,7 @@ const APP = {
 "公地公民"
 ],
 "ans": 0,
+"k": "この負担を何という？",
 "exp": "庸<br>💡本当は都で年に10日働く決まりだったが、そのかわりに布を納めた。調と同じく都まで運ぶ必要があった。租・調・庸は「稲・特産物・布」と、納めるものと納め先でくらべて覚えよう（租の表を見よう）。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：農民の負担</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">負担</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこへ</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">租</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">田の収穫の約3%の稲</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司（地方）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">調</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方の特産物（絹・魚・塩など）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">庸</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">都での労働のかわりに布</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">雑徭</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司のもとで年60日以内の労働</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">防人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">北九州の守り（3年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">九州</td></tr></table></div></div>"
 },
 {
@@ -649,6 +672,7 @@ const APP = {
 "庸"
 ],
 "ans": 0,
+"k": "この負担を何という？",
 "exp": "租<br>💡租・調・庸のうち、租だけは稲で納め、地方（国の役所）にとどまった。調と庸は都まで運んだので、農民にとってはそちらの負担のほうが重かった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">税</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">納めるもの</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">納め先</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">租</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稲（収穫の約3％）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の役所（地方）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">調</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">絹・布・特産物</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">都（自分で運ぶ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">庸</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">布（都で働くかわり）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">都（自分で運ぶ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">雑徭</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">土木工事などの労働（年60日まで）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司の命令で地元で</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：農民の負担</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">負担</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこへ</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">租</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">田の収穫の約3%の稲</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司（地方）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">調</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方の特産物（絹・魚・塩など）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">庸</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">都での労働のかわりに布</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">雑徭</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司のもとで年60日以内の労働</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">防人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">北九州の守り（3年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">九州</td></tr></table></div></div>"
 },
 {
@@ -660,6 +684,7 @@ const APP = {
 "改新の詔"
 ],
 "ans": 0,
+"k": "この決まりの名前は？",
 "exp": "三世一身の法：口分田の不足をおぎなうために出された、新しく用水路をつくって開いた土地は3代まで、もとの水路を使った土地は本人1代にかぎり、自分のものにしてよいというきまり（723年）。期限が近づくと、ふたたび荒れ地になることが多かった。<br>💡田を開いても、3代たてば国に返さなければならないので、期限が近づくと手入れをしなくなった。そこで、いつまでも自分のものにしてよいとしたのが墾田永年私財法（743年）。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">法</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">年</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">開いた田は</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">三世一身の法</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">723年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">3代（または本人1代）まで自分のもの</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">墾田永年私財法</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">743年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">いつまでも自分のもの</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：公地公民がくずれていく流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">順</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できごと</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？・どうなった？</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">①</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">公地公民・班田収授の法</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">土地と人は国のもの。戸籍をもとに6歳以上に口分田をあたえ、死ぬと返させた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">②</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三世一身の法（723年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人口がふえて口分田が足りなくなったので、新しく開いた田は3代まで持ってよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">③</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">墾田永年私財法（743年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">返す時期が近づくと田があれるので、開いた田はずっと自分のものにしてよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">④</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園が広がる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">貴族や寺社が開墾して私有地（荘園）をふやし、公地公民のしくみがくずれていった</td></tr></table></div></div>"
 },
 {
@@ -671,6 +696,7 @@ const APP = {
 "改新の詔"
 ],
 "ans": 0,
+"k": "この決まりの名前は？",
 "exp": "墾田永年私財法：新しく切り開いた田を、いつまでも自分のものにしてよいというきまり（743年）。これで貴族や大寺院が開墾を進めて私有地を広げ、のちの荘園のもとになった。<br>💡開いた田をいつまでも自分のものにできるようになると、人を雇って開墾できる貴族や大寺院が、どんどん私有地を広げた。土地も人も国のものとする公地公民の考えがくずれはじめた、大きな転かん点（三世一身の法の表を見よう）。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：公地公民がくずれていく流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">順</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できごと</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？・どうなった？</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">①</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">公地公民・班田収授の法</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">土地と人は国のもの。戸籍をもとに6歳以上に口分田をあたえ、死ぬと返させた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">②</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三世一身の法（723年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人口がふえて口分田が足りなくなったので、新しく開いた田は3代まで持ってよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">③</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">墾田永年私財法（743年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">返す時期が近づくと田があれるので、開いた田はずっと自分のものにしてよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">④</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園が広がる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">貴族や寺社が開墾して私有地（荘園）をふやし、公地公民のしくみがくずれていった</td></tr></table></div></div>"
 },
 {
@@ -681,6 +707,7 @@ const APP = {
 "金印"
 ],
 "ans": 0,
+"k": "これを何という？",
 "exp": "木簡：文字を墨で書いた細長い木の札。紙が貴重だったころに、記録や荷札に使われた。都のあとから見つかった荷札で、どの国から何が届いたかがわかる。<br>💡木簡が都のあとからたくさん見つかったことで、税として何が都に届いたか、役人がどんな仕事をしていたかがわかった。紙は高価だったので、書いたあと表面をけずってまた使った。"
 },
 {
@@ -692,6 +719,7 @@ const APP = {
 "公地公民"
 ],
 "ans": 0,
+"k": "この負担を何という？",
 "exp": "調<br>💡調は地方の特産物を都に集めるしくみで、都の役人の給料や朝廷の財源になった。荷物には木簡（荷札）がつけられていて、どの国から何が届いたかが今もわかる。都まで運ぶ旅の食料も自分持ちで、帰り道に飢えて亡くなる人もいた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：農民の負担</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">負担</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこへ</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">租</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">田の収穫の約3%の稲</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司（地方）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">調</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方の特産物（絹・魚・塩など）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">庸</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">都での労働のかわりに布</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">雑徭</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司のもとで年60日以内の労働</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">防人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">北九州の守り（3年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">九州</td></tr></table></div></div>"
 },
 {
@@ -703,6 +731,7 @@ const APP = {
 "調"
 ],
 "ans": 0,
+"k": "この負担を何という？",
 "exp": "雑徭<br>💡租・調・庸がものを納める税なのに対し、雑徭は体で働く負担。池や道の工事など、地元の国で国司の命令で働いた。このほかに兵役（防人など）もあり、農民の負担はとても重かった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：農民の負担</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">負担</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこへ</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">租</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">田の収穫の約3%の稲</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司（地方）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">調</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方の特産物（絹・魚・塩など）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">庸</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">都での労働のかわりに布</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">雑徭</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司のもとで年60日以内の労働</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">防人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">北九州の守り（3年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">九州</td></tr></table></div></div>"
 }
 ]
@@ -727,6 +756,7 @@ const APP = {
 "条里制",
 "公地公民"
 ],
+"k": "このような土地を何という？",
 "exp": "口分田<br>💡口分田は自分のものではなく、死ぬと国に返さなければならなかった。そのため、田を大切に手入れしようという気持ちがわきにくかった。開墾した田を自分のものにできる墾田永年私財法が出ると、人々は自分の土地を広げることに熱心になった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：公地公民がくずれていく流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">順</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できごと</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？・どうなった？</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">①</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">公地公民・班田収授の法</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">土地と人は国のもの。戸籍をもとに6歳以上に口分田をあたえ、死ぬと返させた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">②</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三世一身の法（723年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人口がふえて口分田が足りなくなったので、新しく開いた田は3代まで持ってよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">③</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">墾田永年私財法（743年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">返す時期が近づくと田があれるので、開いた田はずっと自分のものにしてよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">④</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園が広がる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">貴族や寺社が開墾して私有地（荘園）をふやし、公地公民のしくみがくずれていった</td></tr></table></div></div>"
 },
 {
@@ -743,6 +773,7 @@ const APP = {
 "租",
 "公地公民"
 ],
+"k": "この負担を何という？",
 "exp": "調<br>💡調は地方の特産物を都に集めるしくみで、都の役人の給料や朝廷の財源になった。荷物には木簡（荷札）がつけられていて、どの国から何が届いたかが今もわかる。都まで運ぶ旅の食料も自分持ちで、帰り道に飢えて亡くなる人もいた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：農民の負担</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">負担</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこへ</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">租</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">田の収穫の約3%の稲</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司（地方）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">調</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方の特産物（絹・魚・塩など）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">庸</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">都での労働のかわりに布</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">雑徭</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司のもとで年60日以内の労働</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">防人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">北九州の守り（3年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">九州</td></tr></table></div></div>"
 },
 {
@@ -759,6 +790,7 @@ const APP = {
 "庸",
 "調"
 ],
+"k": "この負担を何という？",
 "exp": "雑徭<br>💡租・調・庸がものを納める税なのに対し、雑徭は体で働く負担。池や道の工事など、地元の国で国司の命令で働いた。このほかに兵役（防人など）もあり、農民の負担はとても重かった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：農民の負担</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">負担</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこへ</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">租</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">田の収穫の約3%の稲</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司（地方）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">調</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方の特産物（絹・魚・塩など）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">庸</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">都での労働のかわりに布</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">雑徭</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司のもとで年60日以内の労働</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">防人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">北九州の守り（3年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">九州</td></tr></table></div></div>"
 },
 {
@@ -775,6 +807,7 @@ const APP = {
 "租",
 "公地公民"
 ],
+"k": "この負担を何という？",
 "exp": "庸<br>💡本当は都で年に10日働く決まりだったが、そのかわりに布を納めた。調と同じく都まで運ぶ必要があった。租・調・庸は「稲・特産物・布」と、納めるものと納め先でくらべて覚えよう（租の表を見よう）。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：農民の負担</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">負担</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこへ</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">租</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">田の収穫の約3%の稲</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司（地方）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">調</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方の特産物（絹・魚・塩など）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">庸</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">都での労働のかわりに布</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">雑徭</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司のもとで年60日以内の労働</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">防人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">北九州の守り（3年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">九州</td></tr></table></div></div>"
 },
 {
@@ -790,6 +823,7 @@ const APP = {
 "万葉がな",
 "金印"
 ],
+"k": "これを何という？",
 "exp": "木簡<br>💡木簡が都のあとからたくさん見つかったことで、税として何が都に届いたか、役人がどんな仕事をしていたかがわかった。紙は高価だったので、書いたあと表面をけずってまた使った。"
 },
 {
@@ -805,6 +839,7 @@ const APP = {
 "口分田",
 "条里制"
 ],
+"k": "このような土地を何という？",
 "exp": "荘園<br>💡墾田永年私財法で認められた私有地が、荘園のはじまり。荘園がふえると、国の土地（公領）と税がへっていった。律令の国づくり（公地公民）が、少しずつくずれていくことを表している。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：公地公民がくずれていく流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">順</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できごと</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？・どうなった？</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">①</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">公地公民・班田収授の法</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">土地と人は国のもの。戸籍をもとに6歳以上に口分田をあたえ、死ぬと返させた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">②</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三世一身の法（723年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人口がふえて口分田が足りなくなったので、新しく開いた田は3代まで持ってよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">③</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">墾田永年私財法（743年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">返す時期が近づくと田があれるので、開いた田はずっと自分のものにしてよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">④</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園が広がる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">貴族や寺社が開墾して私有地（荘園）をふやし、公地公民のしくみがくずれていった</td></tr></table></div></div>"
 },
 {
@@ -821,6 +856,7 @@ const APP = {
 "調",
 "庸"
 ],
+"k": "この負担を何という？",
 "exp": "租<br>💡租・調・庸のうち、租だけは稲で納め、地方（国の役所）にとどまった。調と庸は都まで運んだので、農民にとってはそちらの負担のほうが重かった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">税</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">納めるもの</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">納め先</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">租</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稲（収穫の約3％）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の役所（地方）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">調</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">絹・布・特産物</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">都（自分で運ぶ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">庸</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">布（都で働くかわり）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">都（自分で運ぶ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">雑徭</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">土木工事などの労働（年60日まで）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司の命令で地元で</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：農民の負担</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">負担</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこへ</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">租</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">田の収穫の約3%の稲</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司（地方）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">調</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方の特産物（絹・魚・塩など）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">庸</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">都での労働のかわりに布</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">雑徭</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司のもとで年60日以内の労働</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">防人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">北九州の守り（3年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">九州</td></tr></table></div></div>"
 },
 {
@@ -837,6 +873,7 @@ const APP = {
 "荘園",
 "公地公民"
 ],
+"k": "このしくみを何という？",
 "exp": "条里制<br>💡田を同じ広さの区画に分けておくと、口分田をわりあてやすい。班田収授を行うための土地の整理だった。今も「一条」「三ノ坪」などの地名に、そのなごりがある。"
 },
 {
@@ -853,6 +890,7 @@ const APP = {
 "大宝律令",
 "改新の詔"
 ],
+"k": "この決まりの名前は？",
 "exp": "墾田永年私財法<br>💡開いた田をいつまでも自分のものにできるようになると、人を雇って開墾できる貴族や大寺院が、どんどん私有地を広げた。土地も人も国のものとする公地公民の考えがくずれはじめた、大きな転かん点（三世一身の法の表を見よう）。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：公地公民がくずれていく流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">順</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できごと</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？・どうなった？</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">①</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">公地公民・班田収授の法</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">土地と人は国のもの。戸籍をもとに6歳以上に口分田をあたえ、死ぬと返させた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">②</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三世一身の法（723年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人口がふえて口分田が足りなくなったので、新しく開いた田は3代まで持ってよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">③</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">墾田永年私財法（743年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">返す時期が近づくと田があれるので、開いた田はずっと自分のものにしてよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">④</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園が広がる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">貴族や寺社が開墾して私有地（荘園）をふやし、公地公民のしくみがくずれていった</td></tr></table></div></div>"
 },
 {
@@ -869,7 +907,25 @@ const APP = {
 "改新の詔",
 "憲法十七条"
 ],
+"k": "この決まりの名前は？",
 "exp": "班田収授の法<br>💡国が田をわりあてて、そのかわりに税を取るしくみ。戸籍が正しくないと成り立たないので、6年ごとに戸籍をつくり直した。しかし、税の重さに逃げる人がふえ、人口がふえて田が足りなくなると、うまくいかなくなった。そこで出されたのが三世一身の法、さらに墾田永年私財法。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：公地公民がくずれていく流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">順</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できごと</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？・どうなった？</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">①</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">公地公民・班田収授の法</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">土地と人は国のもの。戸籍をもとに6歳以上に口分田をあたえ、死ぬと返させた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">②</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三世一身の法（723年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人口がふえて口分田が足りなくなったので、新しく開いた田は3代まで持ってよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">③</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">墾田永年私財法（743年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">返す時期が近づくと田があれるので、開いた田はずっと自分のものにしてよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">④</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園が広がる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">貴族や寺社が開墾して私有地（荘園）をふやし、公地公民のしくみがくずれていった</td></tr></table></div></div>"
+},
+{
+"cloze": "口分田の不足をおぎなうために出された、新しく用水路をつくって開いた土地は3代まで、もとの水路を使った土地は本人1代にかぎり、自分のものにしてよいというきまり。期限が近づくと、ふたたび荒れ地になることが多かった。<br>👉 答え：＿＿",
+"ans": [
+"三世一身の法"
+],
+"kana": [
+"さんぜいっしんのほう"
+],
+"choices": [
+"三世一身の法",
+"墾田永年私財法",
+"大宝律令",
+"改新の詔"
+],
+"k": "この決まりの名前は？",
+"exp": "三世一身の法<br>💡田を開いても、3代たてば国に返さなければならないので、期限が近づくと手入れをしなくなった。そこで、いつまでも自分のものにしてよいとしたのが墾田永年私財法（743年）。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">法</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">年</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">開いた田は</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">三世一身の法</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">723年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">3代（または本人1代）まで自分のもの</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">墾田永年私財法</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">743年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">いつまでも自分のもの</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：公地公民がくずれていく流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">順</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できごと</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？・どうなった？</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">①</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">公地公民・班田収授の法</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">土地と人は国のもの。戸籍をもとに6歳以上に口分田をあたえ、死ぬと返させた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">②</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三世一身の法（723年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人口がふえて口分田が足りなくなったので、新しく開いた田は3代まで持ってよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">③</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">墾田永年私財法（743年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">返す時期が近づくと田があれるので、開いた田はずっと自分のものにしてよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">④</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園が広がる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">貴族や寺社が開墾して私有地（荘園）をふやし、公地公民のしくみがくずれていった</td></tr></table></div></div>"
 }
 ]
 },
@@ -1001,7 +1057,7 @@ const APP = {
 {
 "type": "pick",
 "name": "文化のことば①（説明→言葉）",
-"intro": "奈良の文化の言葉。説明を読んで、あてはまる言葉をえらぼう。",
+"intro": "奈良の文化の言葉。説明を読んで、答えをえらぼう。",
 "ask": "あてはまる言葉は？",
 "qs": [
 {
@@ -1012,6 +1068,7 @@ const APP = {
 "飛鳥文化"
 ],
 "ans": 0,
+"k": "この文化の名前は？",
 "exp": "天平文化<br>💡遣唐使を通して唐の文化が入り、さらに唐を通じてインド・西アジアの影響も伝わった、国際色ゆたかな文化。仏教を中心に、平城京の貴族たちが担い手だった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">飛鳥文化</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀前半（聖徳太子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">法隆寺</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">白鳳文化</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀後半（天武・持統）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">薬師寺・高松塚古墳</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀（聖武天皇）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺の大仏・正倉院</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：飛鳥・白鳳・天平・国風文化</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">飛鳥文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">白鳳文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国風文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀前半（聖徳太子のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀後半〜8世紀はじめ（天武・持統天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀（聖武天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10〜11世紀（藤原氏のころ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">若々しく明るい仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の影響が強い、国際的な仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">遣唐使の停止後に育った、日本風の貴族の文化</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">法隆寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高松塚古墳の壁画・薬師寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺の大仏・正倉院</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字・源氏物語・平等院鳳凰堂</td></tr></table></div></div>"
 },
 {
@@ -1023,6 +1080,7 @@ const APP = {
 "万葉集"
 ],
 "ans": 0,
+"k": "この作品の名前は？",
 "exp": "古事記：712年にまとめられた、日本に残る最も古い歴史書。稗田阿礼が語りおぼえていた神話や伝えを、太安万侶が書き記した。天皇の家の由来を示し、国の成り立ちを伝えようとしたものである。<br>💡天武天皇が、天皇の家の歴史を正しく伝えようと編さんを命じたのが始まり。国の成り立ちを示すことで、天皇が国を治めることを正当なものとした。日本書紀とくらべて覚えよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古事記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本書紀</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">完成</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">712年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">720年</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">書いた人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">太安万侶（稗田阿礼が語る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">舎人親王ら</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">書き方</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本語の言い回しを漢字で</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">漢文（中国の歴史書にならう）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ねらい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の家の由来を伝える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の正式な歴史として外国にも示す</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：奈良時代の書物</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古事記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本書紀</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">風土記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">万葉集</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できた年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">712年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">720年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀後半</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から推古天皇までの歴史</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から持統天皇までの国の歴史（漢文）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国ごとの地名の由来・産物・言い伝え</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇から防人・農民まで、約4500首の歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ポイント</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稗田阿礼が覚えていたことを太安万侶がまとめた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の正式な歴史書</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方のようすがわかる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">万葉がなで書かれ、山上憶良の貧窮問答歌も入る</td></tr></table></div></div>"
 },
 {
@@ -1033,6 +1091,7 @@ const APP = {
 "道鏡"
 ],
 "ans": 0,
+"k": "この僧はだれ？",
 "exp": "行基<br>💡はじめは、朝廷のゆるしなく民衆に仏教を広めたため、活動を禁じられた。しかし、行基を信じる多くの民衆の力が大仏づくりに必要だったので、朝廷は行基を大僧正にして協力を求めた。"
 },
 {
@@ -1043,6 +1102,7 @@ const APP = {
 "法隆寺"
 ],
 "ans": 0,
+"k": "この寺の名前は？",
 "exp": "東大寺<br>💡全国の国分寺の中心として建てられた。大仏づくりには、のべ260万人が関わったといわれる。正倉院には、聖武天皇の遺品などの宝物がおさめられている。"
 },
 {
@@ -1053,6 +1113,7 @@ const APP = {
 "金印"
 ],
 "ans": 0,
+"k": "これを何という？",
 "exp": "万葉がな<br>💡漢字の音や訓を借りて、日本語の音をそのまま書き表した。たとえば「山」を「也末」と書くなど。この万葉がなをくずしたりして、のちにひらがなやカタカナが生まれた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：奈良時代の書物</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古事記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本書紀</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">風土記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">万葉集</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できた年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">712年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">720年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀後半</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から推古天皇までの歴史</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から持統天皇までの国の歴史（漢文）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国ごとの地名の由来・産物・言い伝え</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇から防人・農民まで、約4500首の歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ポイント</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稗田阿礼が覚えていたことを太安万侶がまとめた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の正式な歴史書</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方のようすがわかる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">万葉がなで書かれ、山上憶良の貧窮問答歌も入る</td></tr></table></div></div>"
 },
 {
@@ -1064,6 +1125,7 @@ const APP = {
 "法隆寺"
 ],
 "ans": 0,
+"k": "この寺の名前は？",
 "exp": "国分寺：741年、聖武天皇の命令で国ごとに建てられた、国の平安をいのる寺。尼寺と組になっていて、奈良の東大寺がそのまとめ役とされた。伝染病や反乱が続いて社会が不安だったので、仏教の力で国を守ろうとした（鎮護国家）。<br>💡仏教の力で国の平安を守るという考え（鎮護国家）にもとづいて、全国に建てられた。国分寺には僧が、国分尼寺には尼がおかれた。その中心が都の東大寺で、全国の国分寺を、東大寺がまとめる形になっていた。"
 },
 {
@@ -1075,6 +1137,7 @@ const APP = {
 "国分寺"
 ],
 "ans": 0,
+"k": "この寺の名前は？",
 "exp": "唐招提寺<br>💡鑑真が戒律を教える場として開いた寺。東大寺が国の寺（総国分寺）なのに対し、唐招提寺は鑑真が僧を育てるために開いた寺。鑑真の像は、日本で最も古い肖像彫刻の一つ。"
 },
 {
@@ -1086,6 +1149,7 @@ const APP = {
 "古事記"
 ],
 "ans": 0,
+"k": "この作品の名前は？",
 "exp": "万葉集<br>💡天皇や貴族だけでなく、防人や農民の歌まで集められているのが特徴。防人が家族との別れを悲しむ歌や、山上憶良の貧窮問答歌から、当時の人々のくらしや気持ちがわかる。漢字の音を借りた万葉がなで書かれている。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：奈良時代の書物</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古事記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本書紀</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">風土記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">万葉集</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できた年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">712年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">720年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀後半</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から推古天皇までの歴史</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から持統天皇までの国の歴史（漢文）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国ごとの地名の由来・産物・言い伝え</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇から防人・農民まで、約4500首の歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ポイント</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稗田阿礼が覚えていたことを太安万侶がまとめた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の正式な歴史書</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方のようすがわかる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">万葉がなで書かれ、山上憶良の貧窮問答歌も入る</td></tr></table></div></div>"
 },
 {
@@ -1097,6 +1161,7 @@ const APP = {
 "日本書紀"
 ],
 "ans": 0,
+"k": "この作品の名前は？",
 "exp": "貧窮問答歌：奈良時代の歌人・山上憶良が、重い税や役人の取り立てに苦しむ農民のくらしを、問いと答えの形でよんだ長い歌。『万葉集』に入っている。律令の重い負担に苦しむ農民のくらしを伝える、貴重な資料になっている。<br>💡まずしい農民が、寒さとうえの中で、税を取り立てる役人（里長）におびえるようすがよまれている。律令のしくみが、農民にとってどれほど重い負担だったかがわかる。"
 },
 {
@@ -1107,6 +1172,7 @@ const APP = {
 "高床倉庫"
 ],
 "ans": 0,
+"k": "このつくりを何という？",
 "exp": "校倉造<br>💡木材を組み合わせたかべは、湿気の多い日は木がふくらんですき間がとじ、かわいた日は木がちぢんで風が通る、ともいわれる。そのため宝物を守るのに向いていたと考えられ、正倉院の宝物は1200年以上も残った。"
 },
 {
@@ -1117,6 +1183,7 @@ const APP = {
 "興福寺の阿修羅像"
 ],
 "ans": 0,
+"k": "この像の名前は？",
 "exp": "大仏：聖武天皇の願いで、東大寺につくられた大きな仏像（盧舎那仏）。743年に命令が出され、行基の協力も得て、752年に開眼の儀式が行われた。社会の不安を仏教の力でしずめようとしたもので、国中の人と物を集めて天皇の力を示した。<br>💡大仏づくりには大量の銅が必要で、国中から集められた。民衆の中で人気のあった僧・行基が協力したことで、多くの人々が工事に参加した。開眼の儀式には、インドや中国の僧も参加した、国際的な大行事だった。"
 },
 {
@@ -1128,6 +1195,7 @@ const APP = {
 "小野妹子"
 ],
 "ans": 0,
+"k": "この人物はだれ？",
 "exp": "山上憶良<br>💡遣唐使として唐で学んだ経験をもつ貴族。役人として地方の国司も務めたので、農民の苦しいくらしを近くで見ていた。代表作は「貧窮問答歌」。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：奈良時代の書物</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古事記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本書紀</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">風土記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">万葉集</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できた年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">712年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">720年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀後半</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から推古天皇までの歴史</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から持統天皇までの国の歴史（漢文）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国ごとの地名の由来・産物・言い伝え</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇から防人・農民まで、約4500首の歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ポイント</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稗田阿礼が覚えていたことを太安万侶がまとめた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の正式な歴史書</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方のようすがわかる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">万葉がなで書かれ、山上憶良の貧窮問答歌も入る</td></tr></table></div></div>"
 },
 {
@@ -1139,6 +1207,7 @@ const APP = {
 "日本書紀"
 ],
 "ans": 0,
+"k": "この作品の名前は？",
 "exp": "風土記：713年、朝廷が国ごとに命じてまとめさせた地誌。土地の産物、地名の由来、言い伝えなどが記され、出雲国のものがほぼ完全に残る。<br>💡朝廷は、地方の国々の産物や地名、言い伝えを知ることで、全国をよりよく治めようとした。古事記・日本書紀（国の歴史）に対して、風土記は地方の地理と言い伝えの記録。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：奈良時代の書物</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古事記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本書紀</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">風土記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">万葉集</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できた年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">712年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">720年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀後半</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から推古天皇までの歴史</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から持統天皇までの国の歴史（漢文）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国ごとの地名の由来・産物・言い伝え</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇から防人・農民まで、約4500首の歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ポイント</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稗田阿礼が覚えていたことを太安万侶がまとめた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の正式な歴史書</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方のようすがわかる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">万葉がなで書かれ、山上憶良の貧窮問答歌も入る</td></tr></table></div></div>"
 },
 {
@@ -1150,6 +1219,7 @@ const APP = {
 "貧窮問答歌"
 ],
 "ans": 0,
+"k": "この作品の名前は？",
 "exp": "日本書紀：720年に完成した、朝廷による正式な歴史書。舎人親王らが中国の歴史書にならって漢文で書き、神話の時代から持統天皇までのできごとを年の順に記した。<br>💡中国の歴史書にならって漢文で書かれたのは、唐など外国にも通じる「国の正式な歴史」を示すため。神話から持統天皇までを年の順に記した（古事記の表を見よう）。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：奈良時代の書物</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古事記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本書紀</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">風土記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">万葉集</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できた年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">712年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">720年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀後半</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から推古天皇までの歴史</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から持統天皇までの国の歴史（漢文）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国ごとの地名の由来・産物・言い伝え</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇から防人・農民まで、約4500首の歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ポイント</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稗田阿礼が覚えていたことを太安万侶がまとめた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の正式な歴史書</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方のようすがわかる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">万葉がなで書かれ、山上憶良の貧窮問答歌も入る</td></tr></table></div></div>"
 },
 {
@@ -1161,6 +1231,7 @@ const APP = {
 "中大兄皇子"
 ],
 "ans": 0,
+"k": "この人物はだれ？",
 "exp": "光明皇后<br>💡藤原氏の娘で、皇族以外から初めて皇后になった人。藤原氏が天皇の親せきになって力をのばしていくきっかけになった。夫の聖武天皇とともに仏教をあつく信じた。"
 }
 ]
@@ -1184,6 +1255,7 @@ const APP = {
 "鑑真",
 "道鏡"
 ],
+"k": "この僧はだれ？",
 "exp": "行基<br>💡はじめは、朝廷のゆるしなく民衆に仏教を広めたため、活動を禁じられた。しかし、行基を信じる多くの民衆の力が大仏づくりに必要だったので、朝廷は行基を大僧正にして協力を求めた。"
 },
 {
@@ -1199,6 +1271,7 @@ const APP = {
 "竪穴住居",
 "高床倉庫"
 ],
+"k": "このつくりを何という？",
 "exp": "校倉造<br>💡木材を組み合わせたかべは、湿気の多い日は木がふくらんですき間がとじ、かわいた日は木がちぢんで風が通る、ともいわれる。そのため宝物を守るのに向いていたと考えられ、正倉院の宝物は1200年以上も残った。"
 },
 {
@@ -1214,6 +1287,7 @@ const APP = {
 "白鳳文化",
 "飛鳥文化"
 ],
+"k": "この文化の名前は？",
 "exp": "天平文化<br>💡遣唐使を通して唐の文化が入り、さらに唐を通じてインド・西アジアの影響も伝わった、国際色ゆたかな文化。仏教を中心に、平城京の貴族たちが担い手だった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">飛鳥文化</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀前半（聖徳太子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">法隆寺</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">白鳳文化</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀後半（天武・持統）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">薬師寺・高松塚古墳</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀（聖武天皇）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺の大仏・正倉院</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：飛鳥・白鳳・天平・国風文化</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">飛鳥文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">白鳳文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国風文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀前半（聖徳太子のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀後半〜8世紀はじめ（天武・持統天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀（聖武天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10〜11世紀（藤原氏のころ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">若々しく明るい仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の影響が強い、国際的な仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">遣唐使の停止後に育った、日本風の貴族の文化</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">法隆寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高松塚古墳の壁画・薬師寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺の大仏・正倉院</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字・源氏物語・平等院鳳凰堂</td></tr></table></div></div>"
 },
 {
@@ -1230,6 +1304,7 @@ const APP = {
 "風土記",
 "貧窮問答歌"
 ],
+"k": "この作品の名前は？",
 "exp": "日本書紀<br>💡中国の歴史書にならって漢文で書かれたのは、唐など外国にも通じる「国の正式な歴史」を示すため。神話から持統天皇までを年の順に記した（古事記の表を見よう）。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：奈良時代の書物</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古事記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本書紀</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">風土記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">万葉集</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できた年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">712年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">720年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀後半</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から推古天皇までの歴史</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から持統天皇までの国の歴史（漢文）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国ごとの地名の由来・産物・言い伝え</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇から防人・農民まで、約4500首の歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ポイント</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稗田阿礼が覚えていたことを太安万侶がまとめた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の正式な歴史書</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方のようすがわかる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">万葉がなで書かれ、山上憶良の貧窮問答歌も入る</td></tr></table></div></div>"
 },
 {
@@ -1246,6 +1321,7 @@ const APP = {
 "万葉集",
 "日本書紀"
 ],
+"k": "この作品の名前は？",
 "exp": "風土記<br>💡朝廷は、地方の国々の産物や地名、言い伝えを知ることで、全国をよりよく治めようとした。古事記・日本書紀（国の歴史）に対して、風土記は地方の地理と言い伝えの記録。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：奈良時代の書物</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古事記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本書紀</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">風土記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">万葉集</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できた年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">712年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">720年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀後半</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から推古天皇までの歴史</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から持統天皇までの国の歴史（漢文）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国ごとの地名の由来・産物・言い伝え</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇から防人・農民まで、約4500首の歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ポイント</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稗田阿礼が覚えていたことを太安万侶がまとめた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の正式な歴史書</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方のようすがわかる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">万葉がなで書かれ、山上憶良の貧窮問答歌も入る</td></tr></table></div></div>"
 },
 {
@@ -1262,6 +1338,7 @@ const APP = {
 "風土記",
 "日本書紀"
 ],
+"k": "この作品の名前は？",
 "exp": "貧窮問答歌<br>💡まずしい農民が、寒さとうえの中で、税を取り立てる役人（里長）におびえるようすがよまれている。律令のしくみが、農民にとってどれほど重い負担だったかがわかる。"
 },
 {
@@ -1278,6 +1355,7 @@ const APP = {
 "持統天皇",
 "中大兄皇子"
 ],
+"k": "この人物はだれ？",
 "exp": "光明皇后<br>💡藤原氏の娘で、皇族以外から初めて皇后になった人。藤原氏が天皇の親せきになって力をのばしていくきっかけになった。夫の聖武天皇とともに仏教をあつく信じた。"
 },
 {
@@ -1294,6 +1372,7 @@ const APP = {
 "東大寺",
 "国分寺"
 ],
+"k": "この寺の名前は？",
 "exp": "唐招提寺<br>💡鑑真が戒律を教える場として開いた寺。東大寺が国の寺（総国分寺）なのに対し、唐招提寺は鑑真が僧を育てるために開いた寺。鑑真の像は、日本で最も古い肖像彫刻の一つ。"
 },
 {
@@ -1309,6 +1388,7 @@ const APP = {
 "釈迦三尊像",
 "興福寺の阿修羅像"
 ],
+"k": "この像の名前は？",
 "exp": "大仏<br>💡大仏づくりには大量の銅が必要で、国中から集められた。民衆の中で人気のあった僧・行基が協力したことで、多くの人々が工事に参加した。開眼の儀式には、インドや中国の僧も参加した、国際的な大行事だった。"
 },
 {
@@ -1324,7 +1404,92 @@ const APP = {
 "唐招提寺",
 "法隆寺"
 ],
+"k": "この寺の名前は？",
 "exp": "東大寺<br>💡全国の国分寺の中心として建てられた。大仏づくりには、のべ260万人が関わったといわれる。正倉院には、聖武天皇の遺品などの宝物がおさめられている。"
+},
+{
+"cloze": "奈良時代の終わりごろまでにまとめられた、日本で最も古い和歌集。天皇や貴族から防人・農民までの歌、約4500首を集め、大伴家持がまとめ役の一人と考えられている。<br>👉 答え：＿＿",
+"ans": [
+"万葉集"
+],
+"kana": [
+"まんようしゅう"
+],
+"choices": [
+"万葉集",
+"風土記",
+"日本書紀",
+"古事記"
+],
+"k": "この作品の名前は？",
+"exp": "万葉集<br>💡天皇や貴族だけでなく、防人や農民の歌まで集められているのが特徴。防人が家族との別れを悲しむ歌や、山上憶良の貧窮問答歌から、当時の人々のくらしや気持ちがわかる。漢字の音を借りた万葉がなで書かれている。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：奈良時代の書物</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古事記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本書紀</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">風土記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">万葉集</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できた年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">712年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">720年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀後半</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から推古天皇までの歴史</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から持統天皇までの国の歴史（漢文）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国ごとの地名の由来・産物・言い伝え</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇から防人・農民まで、約4500首の歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ポイント</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稗田阿礼が覚えていたことを太安万侶がまとめた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の正式な歴史書</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方のようすがわかる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">万葉がなで書かれ、山上憶良の貧窮問答歌も入る</td></tr></table></div></div>"
+},
+{
+"cloze": "聖武天皇の命令で国ごとに建てられた、国の平安をいのる寺。尼寺と組になっていて、奈良の東大寺がそのまとめ役とされた。伝染病や反乱が続いて社会が不安だったので、仏教の力で国を守ろうとした（鎮護国家）。<br>👉 答え：＿＿",
+"ans": [
+"国分寺"
+],
+"kana": [
+"こくぶんじ"
+],
+"choices": [
+"国分寺",
+"正倉院",
+"唐招提寺",
+"法隆寺"
+],
+"k": "この寺の名前は？",
+"exp": "国分寺<br>💡仏教の力で国の平安を守るという考え（鎮護国家）にもとづいて、全国に建てられた。国分寺には僧が、国分尼寺には尼がおかれた。その中心が都の東大寺で、全国の国分寺を、東大寺がまとめる形になっていた。"
+},
+{
+"cloze": "日本に残る最も古い歴史書。稗田阿礼が語りおぼえていた神話や伝えを、太安万侶が書き記した。天皇の家の由来を示し、国の成り立ちを伝えようとしたものである。<br>👉 答え：＿＿",
+"ans": [
+"古事記"
+],
+"kana": [
+"こじき"
+],
+"choices": [
+"古事記",
+"貧窮問答歌",
+"風土記",
+"万葉集"
+],
+"k": "この作品の名前は？",
+"exp": "古事記<br>💡天武天皇が、天皇の家の歴史を正しく伝えようと編さんを命じたのが始まり。国の成り立ちを示すことで、天皇が国を治めることを正当なものとした。日本書紀とくらべて覚えよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古事記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本書紀</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">完成</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">712年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">720年</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">書いた人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">太安万侶（稗田阿礼が語る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">舎人親王ら</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">書き方</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本語の言い回しを漢字で</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">漢文（中国の歴史書にならう）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ねらい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇の家の由来を伝える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の正式な歴史として外国にも示す</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：奈良時代の書物</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古事記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本書紀</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">風土記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">万葉集</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できた年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">712年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">720年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀後半</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から推古天皇までの歴史</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から持統天皇までの国の歴史（漢文）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国ごとの地名の由来・産物・言い伝え</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇から防人・農民まで、約4500首の歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ポイント</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稗田阿礼が覚えていたことを太安万侶がまとめた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の正式な歴史書</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方のようすがわかる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">万葉がなで書かれ、山上憶良の貧窮問答歌も入る</td></tr></table></div></div>"
+},
+{
+"cloze": "ひらがなやカタカナが生まれる前に、漢字の音や訓を借りて日本語を書き表した文字づかい。奈良時代の和歌集の歌に多く使われた。<br>👉 答え：＿＿",
+"ans": [
+"万葉がな"
+],
+"kana": [
+"まんようがな"
+],
+"choices": [
+"万葉がな",
+"木簡",
+"金印"
+],
+"k": "これを何という？",
+"exp": "万葉がな<br>💡漢字の音や訓を借りて、日本語の音をそのまま書き表した。たとえば「山」を「也末」と書くなど。この万葉がなをくずしたりして、のちにひらがなやカタカナが生まれた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：奈良時代の書物</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古事記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本書紀</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">風土記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">万葉集</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できた年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">712年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">720年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀後半</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から推古天皇までの歴史</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から持統天皇までの国の歴史（漢文）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国ごとの地名の由来・産物・言い伝え</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇から防人・農民まで、約4500首の歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ポイント</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稗田阿礼が覚えていたことを太安万侶がまとめた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の正式な歴史書</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方のようすがわかる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">万葉がなで書かれ、山上憶良の貧窮問答歌も入る</td></tr></table></div></div>"
+},
+{
+"cloze": "遣唐使として唐にもわたった奈良時代の貴族・歌人。家族への愛情や、まずしい人々のくらしをよんだ歌が『万葉集』に多く残る。<br>👉 答え：＿＿",
+"ans": [
+"山上憶良"
+],
+"kana": [
+"やまのうえのおくら"
+],
+"choices": [
+"山上憶良",
+"行基",
+"鑑真",
+"小野妹子"
+],
+"k": "この人物はだれ？",
+"exp": "山上憶良<br>💡遣唐使として唐で学んだ経験をもつ貴族。役人として地方の国司も務めたので、農民の苦しいくらしを近くで見ていた。代表作は「貧窮問答歌」。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：奈良時代の書物</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">古事記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本書紀</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">風土記</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">万葉集</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できた年</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">712年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">720年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀後半</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から推古天皇までの歴史</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から持統天皇までの国の歴史（漢文）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国ごとの地名の由来・産物・言い伝え</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇から防人・農民まで、約4500首の歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ポイント</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稗田阿礼が覚えていたことを太安万侶がまとめた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の正式な歴史書</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方のようすがわかる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">万葉がなで書かれ、山上憶良の貧窮問答歌も入る</td></tr></table></div></div>"
 }
 ]
 },
@@ -1494,7 +1659,7 @@ const APP = {
 {
 "type": "pick",
 "name": "外交のことば①（説明→言葉）",
-"intro": "奈良の外交の言葉。説明を読んで、あてはまる言葉をえらぼう。",
+"intro": "奈良の外交の言葉。説明を読んで、答えをえらぼう。",
 "ask": "あてはまる言葉は？",
 "qs": [
 {
@@ -1506,6 +1671,7 @@ const APP = {
 "難波宮"
 ],
 "ans": 0,
+"k": "この都はどこ？",
 "exp": "長安<br>💡平城京・平安京はこの都を手本につくられた。阿倍仲麻呂は留学したまま唐の役人になり、ここで一生を終えた。"
 },
 {
@@ -1516,6 +1682,7 @@ const APP = {
 "行基"
 ],
 "ans": 0,
+"k": "この僧はだれ？",
 "exp": "鑑真：日本の招きに応じた唐の高僧。5度の渡航失敗と失明を乗りこえて、753年に来日した。僧が守るべききまり（戒律）を伝え、奈良に唐招提寺を開いた。<br>💡当時の日本には、正式に僧になるためのきまり（戒律）を授けられる人がいなかった。そこで朝廷は唐から高僧を招こうとし、鑑真がそれに応えた。何度も航海に失敗し、目が見えなくなっても日本に来たことで知られる。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：遣隋使と遣唐使</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣隋使</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣唐使</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">相手の国</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">600年ごろ〜（607年に小野妹子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">630年〜（894年に停止）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">目的</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">対等な国のつきあいを求め、進んだ制度や文化を学ぶ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">律令・仏教・文化を学ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">有名な人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小野妹子</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">阿倍仲麻呂（唐で役人に）、鑑真（唐から来日）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋がほろびて唐へ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">菅原道真の意見で停止 → 日本風の国風文化が育つ</td></tr></table></div></div>"
 },
 {
@@ -1527,6 +1694,7 @@ const APP = {
 "摂政"
 ],
 "ans": 0,
+"k": "この役所の名前は？",
 "exp": "大宰府<br>💡朝鮮半島や中国に近い九州北部は、外国との交流の入り口であり、守りの最前線でもあった。白村江の戦いのあと、大宰府のまわりに水城や大野城が築かれ、防人が守った。外交と防衛の両方を受けもつ大切な役所。"
 },
 {
@@ -1538,6 +1706,7 @@ const APP = {
 "聖武天皇"
 ],
 "ans": 0,
+"k": "この人物はだれ？",
 "exp": "阿倍仲麻呂<br>💡遣唐使の留学生は、唐で長く学んで帰国した人が多い。仲麻呂は唐で役人として出世したが、帰国できなかった。故郷を思った「天の原…三笠の山に出でし月かも」の歌で知られる。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：遣隋使と遣唐使</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣隋使</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣唐使</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">相手の国</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">600年ごろ〜（607年に小野妹子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">630年〜（894年に停止）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">目的</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">対等な国のつきあいを求め、進んだ制度や文化を学ぶ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">律令・仏教・文化を学ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">有名な人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小野妹子</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">阿倍仲麻呂（唐で役人に）、鑑真（唐から来日）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋がほろびて唐へ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">菅原道真の意見で停止 → 日本風の国風文化が育つ</td></tr></table></div></div>"
 },
 {
@@ -1549,6 +1718,7 @@ const APP = {
 "正倉院"
 ],
 "ans": 0,
+"k": "これを何という？",
 "exp": "シルクロード<br>💡正倉院の宝物には、この道を通って唐に伝わり、遣唐使が持ち帰った品（ガラスの器・琵琶など）がある。天平文化が国際的と言われるわけ。"
 }
 ]
@@ -1573,6 +1743,7 @@ const APP = {
 "小野妹子",
 "聖武天皇"
 ],
+"k": "この人物はだれ？",
 "exp": "阿倍仲麻呂<br>💡遣唐使の留学生は、唐で長く学んで帰国した人が多い。仲麻呂は唐で役人として出世したが、帰国できなかった。故郷を思った「天の原…三笠の山に出でし月かも」の歌で知られる。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：遣隋使と遣唐使</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣隋使</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣唐使</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">相手の国</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">600年ごろ〜（607年に小野妹子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">630年〜（894年に停止）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">目的</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">対等な国のつきあいを求め、進んだ制度や文化を学ぶ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">律令・仏教・文化を学ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">有名な人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小野妹子</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">阿倍仲麻呂（唐で役人に）、鑑真（唐から来日）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋がほろびて唐へ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">菅原道真の意見で停止 → 日本風の国風文化が育つ</td></tr></table></div></div>"
 },
 {
@@ -1589,6 +1760,7 @@ const APP = {
 "藤原京",
 "難波宮"
 ],
+"k": "この都はどこ？",
 "exp": "長安<br>💡平城京・平安京はこの都を手本につくられた。阿倍仲麻呂は留学したまま唐の役人になり、ここで一生を終えた。"
 },
 {
@@ -1605,6 +1777,7 @@ const APP = {
 "国司",
 "摂政"
 ],
+"k": "この役所の名前は？",
 "exp": "大宰府<br>💡朝鮮半島や中国に近い九州北部は、外国との交流の入り口であり、守りの最前線でもあった。白村江の戦いのあと、大宰府のまわりに水城や大野城が築かれ、防人が守った。外交と防衛の両方を受けもつ大切な役所。"
 },
 {
@@ -1620,6 +1793,7 @@ const APP = {
 "道鏡",
 "行基"
 ],
+"k": "この僧はだれ？",
 "exp": "鑑真<br>💡当時の日本には、正式に僧になるためのきまり（戒律）を授けられる人がいなかった。そこで朝廷は唐から高僧を招こうとし、鑑真がそれに応えた。何度も航海に失敗し、目が見えなくなっても日本に来たことで知られる。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：遣隋使と遣唐使</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣隋使</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣唐使</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">相手の国</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">600年ごろ〜（607年に小野妹子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">630年〜（894年に停止）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">目的</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">対等な国のつきあいを求め、進んだ制度や文化を学ぶ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">律令・仏教・文化を学ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">有名な人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小野妹子</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">阿倍仲麻呂（唐で役人に）、鑑真（唐から来日）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋がほろびて唐へ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">菅原道真の意見で停止 → 日本風の国風文化が育つ</td></tr></table></div></div>"
 }
 ]
@@ -1697,7 +1871,7 @@ const APP = {
 {
 "q": "唐の長安にならってつくられた、奈良時代の都は？",
 "ans": [
-"heijo"
+"nara"
 ],
 "exp": "平城京（奈良県）。710年、元明天皇が藤原京から移した都。唐の都・長安を手本に、道路を碁盤の目のように区切り、北の中央に天皇の住まいと役所（平城宮）、東西に市がおかれた。",
 "hints": [
@@ -1705,7 +1879,13 @@ const APP = {
 "「あをによし」と歌われた都",
 "平城京だよ"
 ],
-"v": "nara_0"
+"show": [
+"nara",
+"osaka",
+"otsu",
+"kobe"
+],
+"v": "nara_1"
 },
 {
 "q": "遣唐使が向かった唐の都は？",
@@ -1732,12 +1912,18 @@ const APP = {
 "のちに坂上田村麻呂が、さらに北へ進んだ",
 "多賀城だよ"
 ],
-"v": "nara_0"
+"show": [
+"taga",
+"aomori",
+"akita",
+"aizu"
+],
+"v": "nara_2"
 },
 {
-"q": "外国の使いをむかえ、九州をおさめた役所は？",
+"q": "外国の使いをむかえ、九州をおさめた役所は、どこにあった？",
 "ans": [
-"dazaifu"
+"fukuoka"
 ],
 "exp": "大宰府（福岡県）。九州全体をおさめるとともに、外国の使節をむかえ、国の西の守りを受けもった役所。大切な役所だったので「遠の朝廷」とよばれた。",
 "hints": [
@@ -1745,7 +1931,13 @@ const APP = {
 "防人がおかれた北九州",
 "大宰府だよ"
 ],
-"v": "nara_0"
+"show": [
+"fukuoka",
+"saga",
+"nagasaki",
+"oita"
+],
+"v": "nara_3"
 },
 {
 "q": "奈良時代に日本と使いを送りあい、毛皮などをもたらした国は？",
@@ -1991,10 +2183,12 @@ const APP = {
 "地図：地球地図日本（国土地理院）の都道府県境データ（dataofjapan/land）と、Natural Earth の陸地・湖のデータをもとに作成"
 ]
 };
+/* 話の流れ（APP.flow、nagare.js）がある時代は、話の順のステージ一覧にする */
+const NAGARE=!!(window.NAGARE_SETUP&&NAGARE_SETUP(APP));
 /* 分野ごとに分ける：?cat= の分野のステージだけにする。cat がなければ分野をえらぶ画面 */
 const DRILL_CAT=(function(){
   let c=""; try{c=new URLSearchParams(location.search).get("cat")||"";}catch(e){}
-  if(!window.CATS) return "";
+  if(!window.CATS||NAGARE) return "";
   const f=decodeURIComponent(location.pathname.split("/").pop()||"");
   const keep=APP.stages.filter(s=>CATS.catOf(f,s.name)===c);
   if(!c||!keep.length) return "";
@@ -2016,6 +2210,9 @@ function drillPick(){
 <script>
 const ICON={map:"🗾",sort:"🗂",match:"🔗",order:"⏳",pick:"🔍",type:"✍️",flow:"➡️",tf:"⭕"};
 const KIND={map:"地図でえらぶ",sort:"仕分け",match:"組み合わせ（ペア）",order:"ならべかえ",pick:"選択肢でこたえる",type:"記述（書いてこたえる）",flow:"流れをつなげ（ならべかえ）",tf:"〇×（正誤）"};
+/* リレーは🔗、難問は🔥（2026-12-23 木野さん） */
+function icOf(s){ return s.icon||(s.relay?"🔗":/^🔥/.test(s.name)?"🔥":ICON[s.type]); }
+function nmOf(s){ return s.name.replace(/^🔥/,""); }
 const MK=["ア","イ","ウ","エ","オ"];
 const app=document.getElementById("app"), topEl=document.getElementById("top"), pbar=document.getElementById("pbar"), pfill=document.getElementById("pfill");
 let G={best:{}}, S=null;
@@ -2087,7 +2284,7 @@ function earnBadge(stages,long){ try{ return window.HUBKIT&&HUBKIT.earnBadge?HUB
 function header(){
   if(!S){topEl.innerHTML=`<a class="home" href="index.html" title="時代・分野えらびにもどる" aria-label="時代・分野えらびにもどる" style="text-decoration:none;display:flex;align-items:center;justify-content:center">↩️</a><a class="pill" href="index.html" style="flex:1;text-decoration:none;color:inherit">時代・分野えらびにもどる</a>`;pbar.style.display="none";return;}
   const st=APP.stages[S.si];
-  topEl.innerHTML=`<button class="home" onclick="goTitle()" title="ステージ一覧にもどる" aria-label="ステージ一覧にもどる">↩️</button><span class="pill" style="flex:1">${ICON[st.type]} ${st.name}</span>`;
+  topEl.innerHTML=`<button class="home" onclick="goTitle()" title="ステージ一覧にもどる" aria-label="ステージ一覧にもどる">↩️</button><span class="pill" style="flex:1">${icOf(st)} ${nmOf(st)}</span>`;
   pbar.style.display="block"; pfill.style.width=(S.done/S.count*100)+"%";
 }
 
@@ -2102,7 +2299,7 @@ function goTitle(){
     <button class="btn main" onclick="startRun(APP.stages.map((s,i)=>i))">全ステージに挑戦（${APP.stages.length}ステージ）</button>
     ${earnBadge(APP.stages)?`<div class="small" style="margin-top:6px">${earnBadge(APP.stages)}　<span style="opacity:.8">きょう、1回目で正解するとコインがもらえる問題の数</span></div>`:""}
     <div style="text-align:left;margin-top:16px;font-weight:800">📚 ステージをえらぶ</div>
-    ${APP.stages.map((s,i)=>`<button class="stagebtn" onclick="startRun([${i}])"><span class="ic">${ICON[s.type]}</span><span><span class="small">${KIND[s.type]}</span><br>${PICMAIN(s)?"🖼 ":""}${s.name}</span><span class="st">${G.best[i]!=null?"ベスト "+G.best[i]+"%":""}${earnBadge([s])?"<br>"+earnBadge([s]):""}</span></button>`).join("")}
+    ${APP.stages.map((s,i)=>`<button class="stagebtn" onclick="startRun([${i}])"><span class="ic">${icOf(s)}</span><span><span class="small">${KIND[s.type]}</span><br>${PICMAIN(s)?"🖼 ":""}${nmOf(s)}</span><span class="st">${G.best[i]!=null?"ベスト "+G.best[i]+"%":""}${earnBadge([s])?"<br>"+earnBadge([s]):""}</span></button>`).join("")}
     <p class="small" style="margin-top:14px">1回目で正解した問題の割合が「正答率」だよ。まちがえたところは最後にまとめて復習できるよ。</p>
     ${APP.credits?`<details class="credits"><summary>🖼 画像の出典</summary><ul>${APP.credits.map(c=>`<li>${c}</li>`).join("")}</ul></details>`:""}
   </div>`;
@@ -2187,7 +2384,7 @@ function pTap(ev){
 function playMap(st){
   /* 地図ごとにまとめて、地図の中では順番をまぜる */
   const vs=[]; st.qs.forEach(q=>{ if(!vs.includes(q.v)) vs.push(q.v); });
-  S.mq=(o=>[].concat(...vs.map(v=>o.filter(i=>st.qs[i].v===v))))(chainOrder(st)); S.qk=0; drawMap(st);
+  S.mq=(u=>[].concat(...vs.map(v=>[].concat(...u.filter(g=>st.qs[g[0]].v===v)))))(shuffle(chainUnits(st))); S.qk=0; drawMap(st);
 }
 function drawMap(st){
   const q=st.qs[S.mq[S.qk]], M=MAPS[q.v], B=M.base?MAPS[M.base]:M; S.mmiss=false; S.mdone=false; S.mwrong={}; S.mh=0; S.mqr=QR(st,q.q);
@@ -2480,7 +2677,7 @@ function drawPick(st){
   const q=st.qs[S.qs[S.qk]]; S.pmiss=0; S.po=shuffle(q.opts.map((x,i)=>i));
   app.innerHTML=`<div class="card">
     <div class="small">${S.qk+1} / ${st.qs.length}</div>
-    <div class="q">${q.q||st.ask}</div>${QR(st,pickQ(st,q))}
+    <div class="q">${QTX(q,q.q||st.ask)}</div>${QR(st,pickQ(st,q))}
     ${pic(q.img,q.cap)}
     ${S.po.map((i,k)=>`<button class="opt" id="p${i}" onclick="pPick(${i})"><span class="mk">${MK[k]}</span><span>${q.opts[i]}</span></button>`).join("")}
     <div id="fb"></div>
@@ -2491,7 +2688,7 @@ function pPick(i){
   const el=document.getElementById("p"+i);
   HUB.log({sec:st.name, q:pickQ(st,q), ans:q.opts[i], ok:i===q.ans, correct:q.opts[q.ans], kind:"選択"});
   if(i===q.ans){
-    const prec={si:S.si,q:(q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")};
+    const prec={si:S.si,q:QTX(q,q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")};
     if(!S.pmiss) mark(true); else if(S.pmiss===1) half(prec); else mark(false,prec);
     stepDone();
     document.querySelectorAll(".opt").forEach(b=>b.disabled=true); el.classList.add("ok");
@@ -2503,7 +2700,7 @@ function pPick(i){
     S.pmiss=(S.pmiss||0)+1;
     el.classList.add("ng","shake"); el.disabled=true;
     if(q.opts.length===2){
-      mark(false,{si:S.si,q:(q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")});
+      mark(false,{si:S.si,q:QTX(q,q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")});
       stepDone();
       document.querySelectorAll(".opt").forEach(b=>b.disabled=true); document.getElementById("p"+q.ans).classList.add("ok");
       const last=S.qk===st.qs.length-1;
@@ -2522,7 +2719,7 @@ function drawType(st){
   renderType(st,q);
 }
 function renderType(st,q,msg){
-  const clz=q.cloze?`<div class="cloze">${q.cloze.replace("＿＿",'<span class="blank">？</span>')}</div>`:"";
+  const clz=q.cloze&&!q.k?`<div class="cloze">${q.cloze.replace("＿＿",'<span class="blank">？</span>')}</div>`:"";
   const hints=q.hints?`<ul class="hints" id="hintsUL">${q.hints.slice(0,S.hn).map((h,k)=>`<li><span class="hn">ヒント${k+1}</span>${h}</li>`).join("")}</ul>`:"";
   const more=q.hints&&S.hn<q.hints.length?`<button class="btn sub" style="flex:1" onclick="S.hn++;renderType(APP.stages[S.si],APP.stages[S.si].qs[S.qs[S.qk]])">ヒントをもう1つ 💡</button>`:"";
   let body;
@@ -2536,7 +2733,7 @@ function renderType(st,q,msg){
   }
   app.innerHTML=`<div class="card">
     <div class="small">${S.qk+1} / ${st.qs.length}${q.hints?`　（ヒントが少ないほどすごい！）`:""}</div>
-    <div class="q">${q.q||st.q||st.ask||""}</div>${S.tqr||""}
+    <div class="q">${QTX(q,q.q||st.q||st.ask||"")}</div>${S.tqr||""}
     ${pic(q.img,q.cap)}${clz}${hints}${body}
     <div id="fb">${msg||""}</div>
   </div>`;
@@ -2559,7 +2756,7 @@ function tSubmit(){
 }
 function TQ(st,q){ return (q.cloze||q.q||st.q||st.ask||"")+(q.hints&&q.hints[0]?"（ヒント1："+q.hints[0]+"）":""); }
 function tGive(){ const st=APP.stages[S.si]; const q=st.qs[S.qs[S.qk]]; HUB.log({sec:st.name, q:TQ(st,q), step:"記述", ans:"（わからない）", ok:false, correct:q.ans[0], kind:"記述"}); tFail(st,q,""); }
-function tRec(q){ return {si:S.si,q:(q.cloze||q.q||"")+(q.hints?"<br>"+q.hints.join("／"):""),a:q.ans[0]}; }
+function tRec(q){ return {si:S.si,q:QTX(q,q.cloze||q.q||"")+(q.hints?"<br>"+q.hints.join("／"):""),a:q.ans[0]}; }
 function tFail(st,q,v){
   S.tpen=true;
   S.tfb=true; S.to=null;
@@ -2583,7 +2780,7 @@ function tDone(st,q,head){
   setTimeout(()=>{const f=document.getElementById("fb");if(!f)return;const b=f.querySelector(".btn.main")||(f.nextElementSibling&&f.nextElementSibling.matches(".btn")?f.nextElementSibling:null);(b||f).scrollIntoView({behavior:"smooth",block:b?"end":"center"});},60);
 }
 
-if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
+if(NAGARE) header(); else if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 /* 再読み込みしても、とちゅうの問題からつづける（2026-12-20 Museの報告）。
    問題を出すたびに S をこのタブの sessionStorage に入れ、ページを開き直したら同じ問題から。ステージ結果・一覧にもどると消す */
 const SNAPK="hub-snap:"+(location.pathname.split("/").pop()||"index.html")+location.search.replace(/[?&]v=[^&]*/,"");
@@ -2622,6 +2819,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612232154"></script>
+<script src="tf.js?v=202612232207"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>

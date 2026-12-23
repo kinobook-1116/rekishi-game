@@ -10,6 +10,9 @@ c=open(os.path.join(root,'cats.js'),encoding='utf-8').read()
 block='    /* ドリル（drills/register.py が書く） */\n'+''.join('    "%s": %s,\n'%(f,json.dumps(v['cats'],ensure_ascii=False)) for f,v in idx.items())+'    /* ドリルここまで */\n'
 c=re.sub(r'    /\* ドリル（drills/register.py が書く） \*/\n.*?    /\* ドリルここまで \*/\n','',c,flags=re.S)
 c=c.replace('  map: {\n','  map: {\n'+block,1)
+# 話の流れのステージ（drills/nagare/。名前・絵文字・問題数）。ホームのカードが使う
+fl='  flow: '+json.dumps({f:v['flow'] for f,v in idx.items() if v.get('flow')},ensure_ascii=False)+',\n'
+c=re.sub(r'  flow: \{.*\},\n','',c); c=c.replace('  map: {\n',fl+'  map: {\n',1)
 open(os.path.join(root,'cats.js'),'w',encoding='utf-8').write(c)
 # sougou.html SRC & ERAS
 s=open(os.path.join(root,'sougou.html'),encoding='utf-8').read()
@@ -24,6 +27,8 @@ s=re.sub(r'const ERAS=\[\[.*?\]\];','const ERAS='+json.dumps([[e,names[e]] for e
 open(os.path.join(root,'sougou.html'),'w',encoding='utf-8').write(s)
 # index.html DATA & SRC_FILES
 h=open(os.path.join(root,'index.html'),encoding='utf-8').read()
+ids0=[g['id'] for g in json.loads(h[h.find('const DATA=')+11:h.find(';\n',h.find('const DATA='))])['games'] if g['id'].startswith('drill-')]
+if sorted(ids0)==sorted(f[:-5] for f in idx): print('ok',len(idx)); raise SystemExit   # ドリルが増えていなければ index.html はそのまま
 i=h.find('const DATA='); j=h.find(';\n',i); d=json.loads(h[i+11:j])
 have={e['id']:e for e in d['eras']}
 new=[]

@@ -315,8 +315,8 @@ window.ADMIN = (function () {
     w.__admAfter = 1; w.__adm = f.__adm; w.__admPre = f.__admPre; window[n] = w;
   }
   function drillAddon() {
-    var MULTI = { pick: 1, type: 1, tf: 1, flow: 1, map: 1 };
-    var DRAW = { pick: "drawPick", type: "drawType", tf: "drawTf", flow: "drawFlow", map: "drawMap", sort: "drawSort" };
+    var MULTI = { pick: 1, type: 1, tf: 1, flow: 1, map: 1, mix: 1 };
+    var DRAW = { pick: "drawPick", type: "drawType", tf: "drawTf", flow: "drawFlow", map: "drawMap", sort: "drawSort", mix: "drawPick" };
     var ORD = {};
     function stages() { return G("APP").stages; }
     function S() { return G("S"); }

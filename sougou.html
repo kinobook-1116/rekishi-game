@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612232154"></script><script src="admin.js?v=202612232154"></script>
+<head><script src="cloud.js?v=202612232207"></script><script src="admin.js?v=202612232207"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>総合テスト</title>
@@ -183,7 +183,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612232154"></script><script src="hubkit.js?v=202612232154"></script><script src="imgsrc.js?v=202612232154"></script><script src="items.js?v=202612232154"></script><script src="cats.js?v=202612232154"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612232207"></script><script src="hubkit.js?v=202612232207"></script><script src="imgsrc.js?v=202612232207"></script><script src="items.js?v=202612232207"></script><script src="cats.js?v=202612232207"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -870,7 +870,7 @@ function drawPick(st){
   const q=st.qs[S.qs[S.qk]]; S.pmiss=0; S.po=shuffle(q.opts.map((x,i)=>i));
   app.innerHTML=`<div class="card">
     <div class="small">${S.qk+1} / ${st.qs.length}</div>
-    <div class="q">${q.q||st.ask}</div>${QR(st,pickQ(st,q))}
+    <div class="q">${QTX(q,q.q||st.ask)}</div>${QR(st,pickQ(st,q))}
     ${pic(q.img,q.cap)}
     ${S.po.map((i,k)=>`<button class="opt" id="p${i}" onclick="pPick(${i})"><span class="mk">${MK[k]}</span><span>${q.opts[i]}</span></button>`).join("")}
     <div id="fb"></div>
@@ -881,7 +881,7 @@ function pPick(i){
   const el=document.getElementById("p"+i);
   HUB.log({sec:st.name, q:pickQ(st,q), ans:q.opts[i], ok:i===q.ans, correct:q.opts[q.ans], kind:"選択"});
   if(i===q.ans){
-    const prec={si:S.si,q:(q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")};
+    const prec={si:S.si,q:QTX(q,q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")};
     if(!S.pmiss) mark(true); else if(S.pmiss===1) half(prec); else mark(false,prec);
     stepDone();
     document.querySelectorAll(".opt").forEach(b=>b.disabled=true); el.classList.add("ok");
@@ -893,7 +893,7 @@ function pPick(i){
     S.pmiss=(S.pmiss||0)+1;
     el.classList.add("ng","shake"); el.disabled=true;
     if(q.opts.length===2){
-      mark(false,{si:S.si,q:(q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")});
+      mark(false,{si:S.si,q:QTX(q,q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")});
       stepDone();
       document.querySelectorAll(".opt").forEach(b=>b.disabled=true); document.getElementById("p"+q.ans).classList.add("ok");
       const last=S.qk===st.qs.length-1;
@@ -912,7 +912,7 @@ function drawType(st){
   renderType(st,q);
 }
 function renderType(st,q,msg){
-  const clz=q.cloze?`<div class="cloze">${q.cloze.replace("＿＿",'<span class="blank">？</span>')}</div>`:"";
+  const clz=q.cloze&&!q.k?`<div class="cloze">${q.cloze.replace("＿＿",'<span class="blank">？</span>')}</div>`:"";
   const hints=q.hints?`<ul class="hints" id="hintsUL">${q.hints.slice(0,S.hn).map((h,k)=>`<li><span class="hn">ヒント${k+1}</span>${h}</li>`).join("")}</ul>`:"";
   const more=q.hints&&S.hn<q.hints.length?`<button class="btn sub" style="flex:1" onclick="S.hn++;renderType(APP.stages[S.si],APP.stages[S.si].qs[S.qs[S.qk]])">ヒントをもう1つ 💡</button>`:"";
   let body;
@@ -926,7 +926,7 @@ function renderType(st,q,msg){
   }
   app.innerHTML=`<div class="card">
     <div class="small">${S.qk+1} / ${st.qs.length}${q.hints?`　（ヒントが少ないほどすごい！）`:""}</div>
-    <div class="q">${q.q||st.q||st.ask||""}</div>${S.tqr||""}
+    <div class="q">${QTX(q,q.q||st.q||st.ask||"")}</div>${S.tqr||""}
     ${pic(q.img,q.cap)}${clz}${hints}${body}
     <div id="fb">${msg||""}</div>
   </div>`;
@@ -949,7 +949,7 @@ function tSubmit(){
 }
 function TQ(st,q){ return (q.cloze||q.q||st.q||st.ask||"")+(q.hints&&q.hints[0]?"（ヒント1："+q.hints[0]+"）":""); }
 function tGive(){ const st=APP.stages[S.si]; const q=st.qs[S.qs[S.qk]]; HUB.log({sec:st.name, q:TQ(st,q), step:"記述", ans:"（わからない）", ok:false, correct:q.ans[0], kind:"記述"}); tFail(st,q,""); }
-function tRec(q){ return {si:S.si,q:(q.cloze||q.q||"")+(q.hints?"<br>"+q.hints.join("／"):""),a:q.ans[0]}; }
+function tRec(q){ return {si:S.si,q:QTX(q,q.cloze||q.q||"")+(q.hints?"<br>"+q.hints.join("／"):""),a:q.ans[0]}; }
 function tFail(st,q,v){
   S.tpen=true;
   S.tfb=true; S.to=null;
@@ -976,6 +976,6 @@ function tDone(st,q,head){
 goTitle();
 (function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":MODE==="nigate"?"苦手10問":"総合テスト"}); return L(o); }; })();
 </script>
-<script src="glossary.js?v=202612232154"></script><script src="kinds.js?v=202612232154"></script><script src="tf.js?v=202612232154"></script>
+<script src="glossary.js?v=202612232207"></script><script src="kinds.js?v=202612232207"></script><script src="tf.js?v=202612232207"></script>
 </body>
 </html>

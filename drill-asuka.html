@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612232154"></script><script src="admin.js?v=202612232154"></script>
+<head><script src="cloud.js?v=202612232207"></script><script src="admin.js?v=202612232207"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>飛鳥 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612232154"></script><script src="hubkit.js?v=202612232154"></script><script src="imgsrc.js?v=202612232154"></script><script src="items.js?v=202612232154"></script><script src="maps.js?v=202612232154"></script><script src="cats.js?v=202612232154"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612232207"></script><script src="hubkit.js?v=202612232207"></script><script src="imgsrc.js?v=202612232207"></script><script src="items.js?v=202612232207"></script><script src="maps.js?v=202612232207"></script><script src="cats.js?v=202612232207"></script><script src="stinfo.js?v=202612232207"></script><script src="nagare.js?v=202612232207"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -225,7 +225,7 @@ const APP = {
 {
 "type": "pick",
 "name": "政治のことば①（説明→言葉）",
-"intro": "飛鳥の政治の言葉。説明を読んで、あてはまる言葉をえらぼう。",
+"intro": "飛鳥の政治の言葉。説明を読んで、答えをえらぼう。",
 "ask": "あてはまる言葉は？",
 "qs": [
 {
@@ -237,6 +237,7 @@ const APP = {
 "旧石器時代"
 ],
 "ans": 0,
+"k": "この時代の名前は？",
 "exp": "飛鳥時代<br>💡この時代に、日本は豪族の連合から天皇中心の国へと大きく変わった。前半は聖徳太子と蘇我氏、半ばは大化の改新、後半は壬申の乱に勝った天武天皇と持統天皇が、国づくりを進めた。"
 },
 {
@@ -247,6 +248,7 @@ const APP = {
 "中臣氏"
 ],
 "ans": 0,
+"k": "この豪族は何氏？",
 "exp": "蘇我氏<br>💡蘇我氏は娘を天皇のきさきにして、天皇の親せきとして力を強めた。馬子は聖徳太子と協力したが、その孫の入鹿が太子の子（山背大兄王）の一族をほろぼすなど勢いが強すぎたため、中大兄皇子と中臣鎌足にたおされた（大化の改新）。"
 },
 {
@@ -258,6 +260,7 @@ const APP = {
 "天武天皇"
 ],
 "ans": 0,
+"k": "この人物はだれ？",
 "exp": "聖徳太子<br>💡太子が目ざしたのは、豪族がばらばらに力をもつ国から、天皇を中心にまとまった国への切りかえ。そのため、能力で役人を選ぶ（冠位十二階）、役人の心がまえを示す（憲法十七条）、隋から進んだしくみを学ぶ（遣隋使）という3つを組み合わせた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">政策</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">年</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ねらい</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">冠位十二階</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">603年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">家がらより能力で役人を選ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">憲法十七条</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">604年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">豪族に、天皇に仕える役人の心がまえを示す</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣隋使</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">607年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋の制度・文化を学ぶ</td></tr></table></div>"
 },
 {
@@ -269,6 +272,7 @@ const APP = {
 "氏姓制度"
 ],
 "ans": 0,
+"k": "この方針を何という？",
 "exp": "改新の詔：646年に示された、新しい政治の基本方針。土地と人民を国のものとすること、地方を国・郡に分けること、戸籍をつくって田をわりあてること、新しい税のしくみなどをかかげた。<br>💡大化の改新で目ざした国の形を、4つの柱にまとめた方針。公地公民、地方の区分（国・郡）、戸籍と田のわりあて（班田収授）、新しい税。すぐに全部が実現したわけではなく、大宝律令（701年）でようやく形になった。"
 },
 {
@@ -280,6 +284,7 @@ const APP = {
 "冠位十二階"
 ],
 "ans": 0,
+"k": "このできごとを何という？",
 "exp": "大化の改新：645年、中大兄皇子と中臣鎌足らが蘇我蝦夷・入鹿の親子をたおしてはじめた、政治の大改革。年号（元号）を初めて定め、唐をお手本に、天皇を中心とする国づくりをすすめた。豪族がそれぞれ土地と人を支配する政治から、天皇を中心とする律令の国づくりへと進むきっかけになった。<br>💡きっかけは、蘇我入鹿が聖徳太子の子の一族をほろぼすなど、天皇をしのぐほど勢いを強めたこと。中大兄皇子と中臣鎌足は、遣隋使とともに中国で学んで帰った人々から唐のしくみを学び、蘇我氏をたおして、土地と人を国が直接おさめる国づくりを始めた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：天智天皇・天武天皇・持統天皇</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天智天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天武天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">持統天皇</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大化の改新を進めた中大兄皇子が即位</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天智天皇の弟（大海人皇子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇のきさき</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">したこと</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">白村江の戦いで敗れたあと、九州などの守りを固めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">壬申の乱に勝って即位し、天皇中心の国づくりを進めた（富本銭）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇の国づくりを引きつぎ、藤原京に都をうつした</td></tr></table></div></div>"
 },
 {
@@ -290,6 +295,7 @@ const APP = {
 "大津宮"
 ],
 "ans": 0,
+"k": "この都の名前は？",
 "exp": "藤原京：694年に持統天皇が奈良盆地の南部に開いた都。道路を碁盤の目のように区切った、日本で初めての本格的な都で、平城京に移るまで使われた。<br>💡それまでは天皇がかわるたびに宮をうつしていたが、藤原京は、天皇の宮のまわりに役人や人々が住む、長く使うための本格的な都だった。天皇中心の国づくりが進み、役人が都に集まるようになったことを表している。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：天智天皇・天武天皇・持統天皇</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天智天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天武天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">持統天皇</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大化の改新を進めた中大兄皇子が即位</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天智天皇の弟（大海人皇子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇のきさき</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">したこと</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">白村江の戦いで敗れたあと、九州などの守りを固めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">壬申の乱に勝って即位し、天皇中心の国づくりを進めた（富本銭）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇の国づくりを引きつぎ、藤原京に都をうつした</td></tr></table></div></div>"
 },
 {
@@ -301,6 +307,7 @@ const APP = {
 "天智天皇"
 ],
 "ans": 0,
+"k": "この天皇はだれ？",
 "exp": "持統天皇：天武天皇のきさきで、夫の死後に即位した女性の天皇。夫の政治を受けつぎ、694年に藤原京へ都を移した。<br>💡夫の天武天皇が始めた国づくりを完成に近づけた天皇。夫が計画した藤原京を完成させて移り、全国の戸籍づくりも進めた。孫の文武天皇のときに大宝律令が完成する。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">主なできごと</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天智天皇（中大兄皇子）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大化の改新・白村江の戦い・大津宮</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天武天皇（大海人皇子）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">壬申の乱に勝つ・天皇の力を強める</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">持統天皇（天武天皇のきさき）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">藤原京に都を移す</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：天智天皇・天武天皇・持統天皇</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天智天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天武天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">持統天皇</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大化の改新を進めた中大兄皇子が即位</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天智天皇の弟（大海人皇子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇のきさき</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">したこと</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">白村江の戦いで敗れたあと、九州などの守りを固めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">壬申の乱に勝って即位し、天皇中心の国づくりを進めた（富本銭）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇の国づくりを引きつぎ、藤原京に都をうつした</td></tr></table></div></div>"
 },
 {
@@ -312,6 +319,7 @@ const APP = {
 "憲法十七条"
 ],
 "ans": 0,
+"k": "この方針を何という？",
 "exp": "公地公民<br>💡豪族が土地と人を持っていると、豪族ごとに力がばらばらで、国がまとまらない。土地と人をすべて国のものにすれば、国が戸籍をつくって田をわりあて、税を直接取れる。このしくみは、のちの大宝律令で、班田収授の法として整えられた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：公地公民がくずれていく流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">順</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できごと</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？・どうなった？</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">①</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">公地公民・班田収授の法</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">土地と人は国のもの。戸籍をもとに6歳以上に口分田をあたえ、死ぬと返させた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">②</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三世一身の法（723年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人口がふえて口分田が足りなくなったので、新しく開いた田は3代まで持ってよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">③</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">墾田永年私財法（743年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">返す時期が近づくと田があれるので、開いた田はずっと自分のものにしてよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">④</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園が広がる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">貴族や寺社が開墾して私有地（荘園）をふやし、公地公民のしくみがくずれていった</td></tr></table></div></div>"
 },
 {
@@ -323,6 +331,7 @@ const APP = {
 "聖徳太子"
 ],
 "ans": 0,
+"k": "この人物はだれ？",
 "exp": "中臣鎌足<br>💡中大兄皇子と蹴鞠の会で出会い、手を組んだと伝えられる。鎌足が「藤原」の姓をもらったことで、その子孫の藤原氏は、のちに朝廷で大きな力をもつようになる。"
 },
 {
@@ -334,6 +343,7 @@ const APP = {
 "推古天皇"
 ],
 "ans": 0,
+"k": "この天皇はだれ？",
 "exp": "天武天皇<br>💡壬申の乱で多くの豪族が負けた側についていたため、勝った天武天皇は強い力をもつことができた。その力で、律令づくり、歴史書（のちの古事記・日本書紀）の編さん、都づくり（藤原京の計画）などを進め、妻の持統天皇に受けつがれた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：天智天皇・天武天皇・持統天皇</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天智天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天武天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">持統天皇</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大化の改新を進めた中大兄皇子が即位</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天智天皇の弟（大海人皇子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇のきさき</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">したこと</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">白村江の戦いで敗れたあと、九州などの守りを固めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">壬申の乱に勝って即位し、天皇中心の国づくりを進めた（富本銭）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇の国づくりを引きつぎ、藤原京に都をうつした</td></tr></table></div></div>"
 },
 {
@@ -345,6 +355,7 @@ const APP = {
 "持統天皇"
 ],
 "ans": 0,
+"k": "この人物はだれ？",
 "exp": "中大兄皇子<br>💡大化の改新を始めてから天皇になるまで20年以上かかった。その間に、白村江で唐・新羅に敗れたため、九州の守りを固め、都を内陸の大津宮に移した。即位して天智天皇となり、全国で最初の戸籍（庚午年籍）をつくらせた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：天智天皇・天武天皇・持統天皇</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天智天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天武天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">持統天皇</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大化の改新を進めた中大兄皇子が即位</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天智天皇の弟（大海人皇子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇のきさき</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">したこと</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">白村江の戦いで敗れたあと、九州などの守りを固めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">壬申の乱に勝って即位し、天皇中心の国づくりを進めた（富本銭）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇の国づくりを引きつぎ、藤原京に都をうつした</td></tr></table></div></div>"
 },
 {
@@ -356,6 +367,7 @@ const APP = {
 "大王"
 ],
 "ans": 0,
+"k": "このような人々を何という？",
 "exp": "防人<br>💡九州の守りのために、遠い東国から兵士が送られた。任期は3年で、武器や食料は自分で用意しなければならず、農民にとってとても重い負担だった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：農民の負担</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">負担</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこへ</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">租</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">田の収穫の約3%の稲</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司（地方）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">調</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方の特産物（絹・魚・塩など）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">庸</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">都での労働のかわりに布</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">雑徭</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司のもとで年60日以内の労働</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">防人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">北九州の守り（3年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">九州</td></tr></table></div></div>"
 },
 {
@@ -367,6 +379,7 @@ const APP = {
 "推古天皇"
 ],
 "ans": 0,
+"k": "この天皇はだれ？",
 "exp": "天智天皇<br>💡即位する前の中大兄皇子のときに大化の改新と白村江の戦いを経験し、国の守りと国づくりを進めた。天智天皇が亡くなると、あとつぎをめぐって壬申の乱がおきる。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：天智天皇・天武天皇・持統天皇</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天智天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天武天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">持統天皇</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大化の改新を進めた中大兄皇子が即位</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天智天皇の弟（大海人皇子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇のきさき</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">したこと</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">白村江の戦いで敗れたあと、九州などの守りを固めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">壬申の乱に勝って即位し、天皇中心の国づくりを進めた（富本銭）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇の国づくりを引きつぎ、藤原京に都をうつした</td></tr></table></div></div>"
 },
 {
@@ -378,6 +391,7 @@ const APP = {
 "天武天皇"
 ],
 "ans": 0,
+"k": "この天皇はだれ？",
 "exp": "推古天皇：6世紀末に即位した、日本で初めての女性の天皇。593年、おいにあたる聖徳太子（厩戸皇子）を摂政に立て、大臣の蘇我馬子とともに政治を進めさせた。<br>💡推古天皇のころ、朝廷では天皇の親せきどうしや豪族どうしの争いが続いていた。皇族の聖徳太子と、大臣の蘇我馬子という二つの力が協力することで、政治が安定した。天皇・皇族・豪族の三者で国づくりを進めた時代といえる。"
 },
 {
@@ -389,7 +403,20 @@ const APP = {
 "防人"
 ],
 "ans": 0,
+"k": "この役目を何という？",
 "exp": "摂政<br>💡のちの平安時代には、藤原氏がこの地位を独占した。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：摂政と関白</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">摂政</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">関白</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">いつ置く？</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇が幼いとき・女性の天皇のとき</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇が大人になってから</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">役目</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇にかわって政治をする</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇を助けて政治をする</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">聖徳太子（推古天皇の摂政）・藤原良房</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">藤原基経・藤原頼通</td></tr></table></div></div>"
+},
+{
+"q": "この説明にあてはまる言葉は？　聖徳太子らが示した、朝廷の役人が守るべき心がまえ。争わずに仲よくすること、仏教を大切にすること、天皇の命令に必ずしたがうことなどを説いている。今の、国の最高のきまりとは性格がちがう。豪族たちを、天皇に仕える役人としてまとめようとしたものである。",
+"opts": [
+"憲法十七条",
+"改新の詔",
+"冠位十二階",
+"氏姓制度"
+],
+"ans": 0,
+"k": "この決まりの名前は？",
+"exp": "憲法十七条：聖徳太子らが示した、朝廷の役人が守るべき心がまえ（604年）。争わずに仲よくすること、仏教を大切にすること、天皇の命令に必ずしたがうことなどを説いている。今の、国の最高のきまりとは性格がちがう。豪族たちを、天皇に仕える役人としてまとめようとしたものである。<br>💡「和を以て貴しとなす」（争わずに仲よくしなさい）で始まる。豪族たちが争っていたので、まず仲よくすることを求め、天皇の命令にしたがうこと、仏教をうやまうことを説いた。今の日本国憲法のような国のきまりではなく、役人への教えである点に注意。"
 }
 ],
 "chain": [
@@ -465,6 +492,7 @@ const APP = {
 "冠位十二階",
 "氏姓制度"
 ],
+"k": "この決まりの名前は？",
 "exp": "憲法十七条<br>💡「和を以て貴しとなす」（争わずに仲よくしなさい）で始まる。豪族たちが争っていたので、まず仲よくすることを求め、天皇の命令にしたがうこと、仏教をうやまうことを説いた。今の日本国憲法のような国のきまりではなく、役人への教えである点に注意。"
 },
 {
@@ -480,6 +508,7 @@ const APP = {
 "難波宮",
 "大津宮"
 ],
+"k": "この都の名前は？",
 "exp": "藤原京<br>💡それまでは天皇がかわるたびに宮をうつしていたが、藤原京は、天皇の宮のまわりに役人や人々が住む、長く使うための本格的な都だった。天皇中心の国づくりが進み、役人が都に集まるようになったことを表している。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：天智天皇・天武天皇・持統天皇</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天智天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天武天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">持統天皇</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大化の改新を進めた中大兄皇子が即位</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天智天皇の弟（大海人皇子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇のきさき</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">したこと</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">白村江の戦いで敗れたあと、九州などの守りを固めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">壬申の乱に勝って即位し、天皇中心の国づくりを進めた（富本銭）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇の国づくりを引きつぎ、藤原京に都をうつした</td></tr></table></div></div>"
 },
 {
@@ -496,6 +525,7 @@ const APP = {
 "天武天皇",
 "推古天皇"
 ],
+"k": "この天皇はだれ？",
 "exp": "天智天皇<br>💡即位する前の中大兄皇子のときに大化の改新と白村江の戦いを経験し、国の守りと国づくりを進めた。天智天皇が亡くなると、あとつぎをめぐって壬申の乱がおきる。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：天智天皇・天武天皇・持統天皇</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天智天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天武天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">持統天皇</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大化の改新を進めた中大兄皇子が即位</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天智天皇の弟（大海人皇子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇のきさき</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">したこと</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">白村江の戦いで敗れたあと、九州などの守りを固めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">壬申の乱に勝って即位し、天皇中心の国づくりを進めた（富本銭）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇の国づくりを引きつぎ、藤原京に都をうつした</td></tr></table></div></div>"
 },
 {
@@ -512,6 +542,7 @@ const APP = {
 "持統天皇",
 "天武天皇"
 ],
+"k": "この人物はだれ？",
 "exp": "聖徳太子<br>💡太子が目ざしたのは、豪族がばらばらに力をもつ国から、天皇を中心にまとまった国への切りかえ。そのため、能力で役人を選ぶ（冠位十二階）、役人の心がまえを示す（憲法十七条）、隋から進んだしくみを学ぶ（遣隋使）という3つを組み合わせた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">政策</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">年</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ねらい</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">冠位十二階</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">603年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">家がらより能力で役人を選ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">憲法十七条</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">604年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">豪族に、天皇に仕える役人の心がまえを示す</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣隋使</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">607年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋の制度・文化を学ぶ</td></tr></table></div>"
 },
 {
@@ -528,6 +559,7 @@ const APP = {
 "渡来人",
 "大王"
 ],
+"k": "このような人々を何という？",
 "exp": "防人<br>💡九州の守りのために、遠い東国から兵士が送られた。任期は3年で、武器や食料は自分で用意しなければならず、農民にとってとても重い負担だった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：農民の負担</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">負担</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">中身</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこへ</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">租</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">田の収穫の約3%の稲</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司（地方）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">調</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方の特産物（絹・魚・塩など）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">庸</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">都での労働のかわりに布</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">雑徭</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司のもとで年60日以内の労働</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">防人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">北九州の守り（3年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">九州</td></tr></table></div></div>"
 },
 {
@@ -544,6 +576,7 @@ const APP = {
 "推古天皇",
 "天智天皇"
 ],
+"k": "この天皇はだれ？",
 "exp": "持統天皇<br>💡夫の天武天皇が始めた国づくりを完成に近づけた天皇。夫が計画した藤原京を完成させて移り、全国の戸籍づくりも進めた。孫の文武天皇のときに大宝律令が完成する。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">主なできごと</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天智天皇（中大兄皇子）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大化の改新・白村江の戦い・大津宮</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天武天皇（大海人皇子）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">壬申の乱に勝つ・天皇の力を強める</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">持統天皇（天武天皇のきさき）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">藤原京に都を移す</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：天智天皇・天武天皇・持統天皇</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天智天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天武天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">持統天皇</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大化の改新を進めた中大兄皇子が即位</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天智天皇の弟（大海人皇子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇のきさき</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">したこと</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">白村江の戦いで敗れたあと、九州などの守りを固めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">壬申の乱に勝って即位し、天皇中心の国づくりを進めた（富本銭）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇の国づくりを引きつぎ、藤原京に都をうつした</td></tr></table></div></div>"
 },
 {
@@ -560,6 +593,7 @@ const APP = {
 "天智天皇",
 "推古天皇"
 ],
+"k": "この天皇はだれ？",
 "exp": "天武天皇<br>💡壬申の乱で多くの豪族が負けた側についていたため、勝った天武天皇は強い力をもつことができた。その力で、律令づくり、歴史書（のちの古事記・日本書紀）の編さん、都づくり（藤原京の計画）などを進め、妻の持統天皇に受けつがれた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：天智天皇・天武天皇・持統天皇</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天智天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天武天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">持統天皇</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大化の改新を進めた中大兄皇子が即位</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天智天皇の弟（大海人皇子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇のきさき</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">したこと</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">白村江の戦いで敗れたあと、九州などの守りを固めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">壬申の乱に勝って即位し、天皇中心の国づくりを進めた（富本銭）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇の国づくりを引きつぎ、藤原京に都をうつした</td></tr></table></div></div>"
 },
 {
@@ -575,6 +609,7 @@ const APP = {
 "大伴氏",
 "中臣氏"
 ],
+"k": "この豪族は何氏？",
 "exp": "蘇我氏<br>💡蘇我氏は娘を天皇のきさきにして、天皇の親せきとして力を強めた。馬子は聖徳太子と協力したが、その孫の入鹿が太子の子（山背大兄王）の一族をほろぼすなど勢いが強すぎたため、中大兄皇子と中臣鎌足にたおされた（大化の改新）。"
 },
 {
@@ -591,6 +626,7 @@ const APP = {
 "白村江の戦い",
 "冠位十二階"
 ],
+"k": "このできごとを何という？",
 "exp": "大化の改新<br>💡きっかけは、蘇我入鹿が聖徳太子の子の一族をほろぼすなど、天皇をしのぐほど勢いを強めたこと。中大兄皇子と中臣鎌足は、遣隋使とともに中国で学んで帰った人々から唐のしくみを学び、蘇我氏をたおして、土地と人を国が直接おさめる国づくりを始めた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：天智天皇・天武天皇・持統天皇</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天智天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天武天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">持統天皇</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大化の改新を進めた中大兄皇子が即位</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天智天皇の弟（大海人皇子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇のきさき</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">したこと</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">白村江の戦いで敗れたあと、九州などの守りを固めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">壬申の乱に勝って即位し、天皇中心の国づくりを進めた（富本銭）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇の国づくりを引きつぎ、藤原京に都をうつした</td></tr></table></div></div>"
 },
 {
@@ -607,7 +643,110 @@ const APP = {
 "天武天皇",
 "聖徳太子"
 ],
+"k": "この人物はだれ？",
 "exp": "中臣鎌足<br>💡中大兄皇子と蹴鞠の会で出会い、手を組んだと伝えられる。鎌足が「藤原」の姓をもらったことで、その子孫の藤原氏は、のちに朝廷で大きな力をもつようになる。"
+},
+{
+"cloze": "中臣鎌足と手を組んで蘇我氏をほろぼし、政治の改革を進めた皇族。白村江で敗れたあと、都を近江の大津宮にうつして即位し、天智天皇となった。全国で最初の戸籍をつくらせた。<br>👉 答え：＿＿",
+"ans": [
+"中大兄皇子"
+],
+"kana": [
+"なかのおおえのおうじ"
+],
+"choices": [
+"中大兄皇子",
+"推古天皇",
+"聖徳太子",
+"持統天皇"
+],
+"k": "この人物はだれ？",
+"exp": "中大兄皇子<br>💡大化の改新を始めてから天皇になるまで20年以上かかった。その間に、白村江で唐・新羅に敗れたため、九州の守りを固め、都を内陸の大津宮に移した。即位して天智天皇となり、全国で最初の戸籍（庚午年籍）をつくらせた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：天智天皇・天武天皇・持統天皇</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天智天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天武天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">持統天皇</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大化の改新を進めた中大兄皇子が即位</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天智天皇の弟（大海人皇子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇のきさき</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">したこと</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">白村江の戦いで敗れたあと、九州などの守りを固めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">壬申の乱に勝って即位し、天皇中心の国づくりを進めた（富本銭）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇の国づくりを引きつぎ、藤原京に都をうつした</td></tr></table></div></div>"
+},
+{
+"cloze": "それまで皇族や豪族がそれぞれ支配していた土地と人々を、国（天皇）が直接おさめるものとする方針。大化の改新で打ち出された。豪族の力をおさえ、国が直接税を取るためのしくみだったが、のちに墾田永年私財法でくずれていく。<br>👉 答え：＿＿",
+"ans": [
+"公地公民"
+],
+"kana": [
+"こうちこうみん"
+],
+"choices": [
+"公地公民",
+"氏姓制度",
+"冠位十二階",
+"憲法十七条"
+],
+"k": "この方針を何という？",
+"exp": "公地公民<br>💡豪族が土地と人を持っていると、豪族ごとに力がばらばらで、国がまとまらない。土地と人をすべて国のものにすれば、国が戸籍をつくって田をわりあて、税を直接取れる。このしくみは、のちの大宝律令で、班田収授の法として整えられた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：公地公民がくずれていく流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">順</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できごと</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？・どうなった？</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">①</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">公地公民・班田収授の法</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">土地と人は国のもの。戸籍をもとに6歳以上に口分田をあたえ、死ぬと返させた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">②</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三世一身の法（723年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人口がふえて口分田が足りなくなったので、新しく開いた田は3代まで持ってよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">③</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">墾田永年私財法（743年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">返す時期が近づくと田があれるので、開いた田はずっと自分のものにしてよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">④</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園が広がる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">貴族や寺社が開墾して私有地（荘園）をふやし、公地公民のしくみがくずれていった</td></tr></table></div></div>"
+},
+{
+"cloze": "蘇我氏がたおされた翌年に示された、新しい政治の基本方針。土地と人民を国のものとすること、地方の区分、戸籍をつくって田をわりあてること、新しい税のしくみなどをかかげた。<br>👉 答え：＿＿",
+"ans": [
+"改新の詔"
+],
+"kana": [
+"かいしんのみことのり"
+],
+"choices": [
+"改新の詔",
+"憲法十七条",
+"冠位十二階",
+"氏姓制度"
+],
+"k": "この方針を何という？",
+"exp": "改新の詔<br>💡大化の改新で目ざした国の形を、4つの柱にまとめた方針。公地公民、地方の区分（国・郡）、戸籍と田のわりあて（班田収授）、新しい税。すぐに全部が実現したわけではなく、大宝律令（701年）でようやく形になった。"
+},
+{
+"cloze": "天皇がおさないときや女性のときに、天皇にかわって政治を取りしきる役目。<br>👉 答え：＿＿",
+"ans": [
+"摂政"
+],
+"kana": [
+"せっしょう"
+],
+"choices": [
+"摂政",
+"大王",
+"遣隋使",
+"防人"
+],
+"k": "この役目を何という？",
+"exp": "摂政<br>💡のちの平安時代には、藤原氏がこの地位を独占した。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：摂政と関白</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">摂政</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">関白</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">いつ置く？</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇が幼いとき・女性の天皇のとき</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇が大人になってから</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">役目</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇にかわって政治をする</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇を助けて政治をする</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">聖徳太子（推古天皇の摂政）・藤原良房</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">藤原基経・藤原頼通</td></tr></table></div></div>"
+},
+{
+"cloze": "推古天皇のころから平城京に都が移るまでの、およそ100年あまりの時代。都や宮が奈良盆地の南部におかれたことから、この名でよばれる。<br>👉 答え：＿＿",
+"ans": [
+"飛鳥時代"
+],
+"kana": [
+"あすかじだい"
+],
+"choices": [
+"飛鳥時代",
+"弥生時代",
+"古墳時代",
+"旧石器時代"
+],
+"k": "この時代の名前は？",
+"exp": "飛鳥時代<br>💡この時代に、日本は豪族の連合から天皇中心の国へと大きく変わった。前半は聖徳太子と蘇我氏、半ばは大化の改新、後半は壬申の乱に勝った天武天皇と持統天皇が、国づくりを進めた。"
+},
+{
+"cloze": "6世紀末に即位した、日本で初めての女性の天皇。おいにあたる聖徳太子（厩戸皇子）を摂政に立て、大臣の蘇我馬子とともに政治を進めさせた。<br>👉 答え：＿＿",
+"ans": [
+"推古天皇"
+],
+"kana": [
+"すいこてんのう"
+],
+"choices": [
+"推古天皇",
+"中大兄皇子",
+"持統天皇",
+"天武天皇"
+],
+"k": "この天皇はだれ？",
+"exp": "推古天皇<br>💡推古天皇のころ、朝廷では天皇の親せきどうしや豪族どうしの争いが続いていた。皇族の聖徳太子と、大臣の蘇我馬子という二つの力が協力することで、政治が安定した。天皇・皇族・豪族の三者で国づくりを進めた時代といえる。"
 }
 ],
 "chain": [
@@ -982,7 +1121,7 @@ const APP = {
 {
 "type": "pick",
 "name": "文化のことば①（説明→言葉）",
-"intro": "飛鳥の文化の言葉。説明を読んで、あてはまる言葉をえらぼう。",
+"intro": "飛鳥の文化の言葉。説明を読んで、答えをえらぼう。",
 "ask": "あてはまる言葉は？",
 "qs": [
 {
@@ -994,6 +1133,7 @@ const APP = {
 "道教"
 ],
 "ans": 0,
+"k": "この教えを何という？",
 "exp": "仏教：インドのシャカ（釈迦）が紀元前5世紀ごろに開いた教え。中国・朝鮮半島をへて、6世紀に百済の王から日本の朝廷へ正式に伝えられた（538年とする説が有力）。受け入れをめぐって、蘇我氏と物部氏が対立した。<br>💡仏教は、お経や寺・仏像といっしょに、文字や建築・美術の技術も運んできた。受け入れに賛成した蘇我氏は渡来人とつながりが深く、反対した物部氏は古くからの神々のまつりを大切にしていた。蘇我氏が勝ったことで、仏教が朝廷の中心的な信仰になり、飛鳥寺や法隆寺などの寺が建てられた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">蘇我氏</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">物部氏</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">仏教に</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">賛成</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">反対</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">得意なこと</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">財政・外交（渡来人とつながる）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍事・神のまつり</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">結果</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">勝って力をのばす</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ほろぼされる</td></tr></table></div>"
 },
 {
@@ -1004,6 +1144,7 @@ const APP = {
 "飛鳥寺"
 ],
 "ans": 0,
+"k": "この寺の名前は？",
 "exp": "法隆寺：奈良県斑鳩町にある、聖徳太子が建てた寺。今に残る木造建築としては世界で最も古く、日本で初めて世界遺産に登録された建物の一つ（1993年）。<br>💡聖徳太子の住まいがあった斑鳩に建てられた。一度焼けて建て直されたと考えられているが、それでも1300年以上前の建物が今も残っている。金堂の釈迦三尊像など、飛鳥文化を代表する仏像が多い。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：飛鳥・白鳳・天平・国風文化</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">飛鳥文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">白鳳文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国風文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀前半（聖徳太子のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀後半〜8世紀はじめ（天武・持統天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀（聖武天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10〜11世紀（藤原氏のころ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">若々しく明るい仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の影響が強い、国際的な仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">遣唐使の停止後に育った、日本風の貴族の文化</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">法隆寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高松塚古墳の壁画・薬師寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺の大仏・正倉院</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字・源氏物語・平等院鳳凰堂</td></tr></table></div></div>"
 },
 {
@@ -1015,6 +1156,7 @@ const APP = {
 "石舞台古墳"
 ],
 "ans": 0,
+"k": "この古墳の名前は？",
 "exp": "高松塚古墳：奈良県明日香村にある、7世紀末から8世紀はじめごろの古墳。1972年に石室の中から、色あざやかな女性や男性の姿をえがいた壁画が見つかった。<br>💡古墳は古墳時代のものというイメージがあるが、飛鳥時代にもつくられていた。壁画にえがかれた女性の服装は、中国や朝鮮半島の影響を受けていて、当時の国際的な交流がわかる。白鳳文化の代表。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：飛鳥・白鳳・天平・国風文化</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">飛鳥文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">白鳳文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国風文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀前半（聖徳太子のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀後半〜8世紀はじめ（天武・持統天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀（聖武天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10〜11世紀（藤原氏のころ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">若々しく明るい仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の影響が強い、国際的な仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">遣唐使の停止後に育った、日本風の貴族の文化</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">法隆寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高松塚古墳の壁画・薬師寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺の大仏・正倉院</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字・源氏物語・平等院鳳凰堂</td></tr></table></div></div>"
 }
 ],
@@ -1050,6 +1192,7 @@ const APP = {
 "稲荷山古墳",
 "石舞台古墳"
 ],
+"k": "この古墳の名前は？",
 "exp": "高松塚古墳<br>💡古墳は古墳時代のものというイメージがあるが、飛鳥時代にもつくられていた。壁画にえがかれた女性の服装は、中国や朝鮮半島の影響を受けていて、当時の国際的な交流がわかる。白鳳文化の代表。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：飛鳥・白鳳・天平・国風文化</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">飛鳥文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">白鳳文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国風文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀前半（聖徳太子のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀後半〜8世紀はじめ（天武・持統天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀（聖武天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10〜11世紀（藤原氏のころ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">若々しく明るい仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の影響が強い、国際的な仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">遣唐使の停止後に育った、日本風の貴族の文化</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">法隆寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高松塚古墳の壁画・薬師寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺の大仏・正倉院</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字・源氏物語・平等院鳳凰堂</td></tr></table></div></div>"
 },
 {
@@ -1066,6 +1209,7 @@ const APP = {
 "神道",
 "道教"
 ],
+"k": "この教えを何という？",
 "exp": "仏教<br>💡仏教は、お経や寺・仏像といっしょに、文字や建築・美術の技術も運んできた。受け入れに賛成した蘇我氏は渡来人とつながりが深く、反対した物部氏は古くからの神々のまつりを大切にしていた。蘇我氏が勝ったことで、仏教が朝廷の中心的な信仰になり、飛鳥寺や法隆寺などの寺が建てられた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">蘇我氏</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">物部氏</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">仏教に</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">賛成</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">反対</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">得意なこと</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">財政・外交（渡来人とつながる）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍事・神のまつり</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">結果</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">勝って力をのばす</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ほろぼされる</td></tr></table></div>"
 },
 {
@@ -1081,6 +1225,7 @@ const APP = {
 "四天王寺",
 "飛鳥寺"
 ],
+"k": "この寺の名前は？",
 "exp": "法隆寺<br>💡聖徳太子の住まいがあった斑鳩に建てられた。一度焼けて建て直されたと考えられているが、それでも1300年以上前の建物が今も残っている。金堂の釈迦三尊像など、飛鳥文化を代表する仏像が多い。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：飛鳥・白鳳・天平・国風文化</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">飛鳥文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">白鳳文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国風文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀前半（聖徳太子のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀後半〜8世紀はじめ（天武・持統天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀（聖武天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10〜11世紀（藤原氏のころ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">特徴</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">若々しく明るい仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の影響が強い、国際的な仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">遣唐使の停止後に育った、日本風の貴族の文化</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">法隆寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高松塚古墳の壁画・薬師寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺の大仏・正倉院</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字・源氏物語・平等院鳳凰堂</td></tr></table></div></div>"
 }
 ],
@@ -1265,7 +1410,7 @@ const APP = {
 {
 "type": "pick",
 "name": "外交のことば①（説明→言葉）",
-"intro": "飛鳥の外交の言葉。説明を読んで、あてはまる言葉をえらぼう。",
+"intro": "飛鳥の外交の言葉。説明を読んで、答えをえらぼう。",
 "ask": "あてはまる言葉は？",
 "qs": [
 {
@@ -1277,6 +1422,7 @@ const APP = {
 "伽耶諸国"
 ],
 "ans": 0,
+"k": "この国の名前は？",
 "exp": "新羅：朝鮮半島の南東部にあった国。7世紀に唐と結んで百済・高句麗をほろぼし、朝鮮半島を統一した。<br>💡唐と組んで百済・高句麗をほろぼし、朝鮮半島を統一した。日本は、ほろびた百済を立て直そうと軍を送ったが、白村江の戦い（663年）で唐・新羅の軍に敗れたので、その後は守りを固める必要があった。"
 },
 {
@@ -1288,6 +1434,7 @@ const APP = {
 "魏"
 ],
 "ans": 0,
+"k": "この王朝の名前は？",
 "exp": "唐：7世紀はじめに隋にかわって中国を統一した王朝（618年〜907年）。律令による国のしくみを整えて大帝国となり、日本は使節を送ってその制度や文化を学んだ。<br>💡唐は約300年続いた大帝国で、日本はその律令のしくみを手本にして大宝律令をつくり、都（平城京）も唐の都・長安をまねてつくった。白村江の戦いでは日本と戦った相手でもあるが、そのあとも遣唐使を送って学び続けた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：遣隋使と遣唐使</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣隋使</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣唐使</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">相手の国</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">600年ごろ〜（607年に小野妹子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">630年〜（894年に停止）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">目的</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">対等な国のつきあいを求め、進んだ制度や文化を学ぶ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">律令・仏教・文化を学ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">有名な人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小野妹子</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">阿倍仲麻呂（唐で役人に）、鑑真（唐から来日）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋がほろびて唐へ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">菅原道真の意見で停止 → 日本風の国風文化が育つ</td></tr></table></div></div>"
 },
 {
@@ -1299,6 +1446,7 @@ const APP = {
 "天武天皇"
 ],
 "ans": 0,
+"k": "この人物はだれ？",
 "exp": "小野妹子：607年、朝廷の使いとして中国の隋にわたった人物。「日出づる処の天子」で始まる、対等な立場を示そうとした国書を皇帝の煬帝に届け、皇帝を怒らせたと伝えられる。これをきっかけに隋との国交が開かれ、留学生や僧を送って、進んだ制度や文化を学ぶようになった。<br>💡それまで中国の皇帝は、まわりの国の王を「家来」としてあつかっていた（倭の五王も中国の皇帝に位をもらっていた）。妹子が届けた国書は、日本も中国と対等だという姿勢を示したものだった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：遣隋使と遣唐使</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣隋使</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣唐使</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">相手の国</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">600年ごろ〜（607年に小野妹子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">630年〜（894年に停止）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">目的</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">対等な国のつきあいを求め、進んだ制度や文化を学ぶ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">律令・仏教・文化を学ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">有名な人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小野妹子</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">阿倍仲麻呂（唐で役人に）、鑑真（唐から来日）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋がほろびて唐へ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">菅原道真の意見で停止 → 日本風の国風文化が育つ</td></tr></table></div></div>"
 },
 {
@@ -1310,6 +1458,7 @@ const APP = {
 "漢"
 ],
 "ans": 0,
+"k": "この王朝の名前は？",
 "exp": "隋：6世紀の終わりに中国を統一した王朝。聖徳太子が小野妹子を遣隋使として送った。<br>💡約300年ぶりに中国を統一した強い国。太子は隋の進んだ政治や仏教を学ぼうと遣隋使を送った。対等な立場の国書（「日出づる処の天子…」）を送り、皇帝の煬帝を怒らせたと伝えられる。隋は短期間でほろび、唐にかわった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：遣隋使と遣唐使</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣隋使</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣唐使</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">相手の国</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">600年ごろ〜（607年に小野妹子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">630年〜（894年に停止）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">目的</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">対等な国のつきあいを求め、進んだ制度や文化を学ぶ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">律令・仏教・文化を学ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">有名な人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小野妹子</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">阿倍仲麻呂（唐で役人に）、鑑真（唐から来日）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋がほろびて唐へ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">菅原道真の意見で停止 → 日本風の国風文化が育つ</td></tr></table></div></div>"
 },
 {
@@ -1321,6 +1470,7 @@ const APP = {
 "改新の詔"
 ],
 "ans": 0,
+"k": "これを何という？",
 "exp": "国書：607年、遣隋使の小野妹子が隋の皇帝にわたした手紙。「日出づる処の天子…」と、対等な立場で書かれていた。<br>💡隋の皇帝（煬帝）は無礼だと怒ったが、高句麗と戦っていたので日本と争うのはさけ、使いを返した。皇帝の家来として認めてもらおうとした倭の五王とのちがいをおさえよう。"
 }
 ],
@@ -1362,6 +1512,7 @@ const APP = {
 "聖徳太子",
 "天武天皇"
 ],
+"k": "この人物はだれ？",
 "exp": "小野妹子<br>💡それまで中国の皇帝は、まわりの国の王を「家来」としてあつかっていた（倭の五王も中国の皇帝に位をもらっていた）。妹子が届けた国書は、日本も中国と対等だという姿勢を示したものだった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：遣隋使と遣唐使</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣隋使</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣唐使</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">相手の国</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">600年ごろ〜（607年に小野妹子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">630年〜（894年に停止）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">目的</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">対等な国のつきあいを求め、進んだ制度や文化を学ぶ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">律令・仏教・文化を学ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">有名な人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小野妹子</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">阿倍仲麻呂（唐で役人に）、鑑真（唐から来日）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋がほろびて唐へ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">菅原道真の意見で停止 → 日本風の国風文化が育つ</td></tr></table></div></div>"
 },
 {
@@ -1378,6 +1529,7 @@ const APP = {
 "秦",
 "魏"
 ],
+"k": "この王朝の名前は？",
 "exp": "唐<br>💡唐は約300年続いた大帝国で、日本はその律令のしくみを手本にして大宝律令をつくり、都（平城京）も唐の都・長安をまねてつくった。白村江の戦いでは日本と戦った相手でもあるが、そのあとも遣唐使を送って学び続けた。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：遣隋使と遣唐使</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣隋使</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">遣唐使</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">相手の国</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな時期</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">600年ごろ〜（607年に小野妹子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">630年〜（894年に停止）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">目的</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">対等な国のつきあいを求め、進んだ制度や文化を学ぶ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">律令・仏教・文化を学ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">有名な人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小野妹子</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">阿倍仲麻呂（唐で役人に）、鑑真（唐から来日）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">その後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋がほろびて唐へ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">菅原道真の意見で停止 → 日本風の国風文化が育つ</td></tr></table></div></div>"
 }
 ],
@@ -1439,9 +1591,9 @@ const APP = {
 "v": "asuka_0"
 },
 {
-"q": "白村江の戦いのあと、水城を築いて守りを固めた九州の役所は？",
+"q": "白村江の戦いのあと、水城を築いて守りを固めた九州の役所は、どこにあった？",
 "ans": [
-"dazaifu"
+"fukuoka"
 ],
 "exp": "大宰府（福岡県）。九州をおさめ、外国の使いをむかえ、国の西の守りを受けもった役所。白村江で敗れたあと、唐や新羅がせめてくるのにそなえ、大宰府を守る水城（堀と土の堤）が築かれた。",
 "hints": [
@@ -1449,20 +1601,32 @@ const APP = {
 "防人がおかれた北九州",
 "大宰府だよ"
 ],
-"v": "asuka_0"
+"show": [
+"fukuoka",
+"saga",
+"nagasaki",
+"oita"
+],
+"v": "asuka_3"
 },
 {
-"q": "大化の改新のあと、都が移された場所は？",
+"q": "蘇我氏をたおして大化の改新を始めたとき、都が移された場所は？",
 "ans": [
-"naniwa"
+"osaka"
 ],
-"exp": "難波（いまの大阪市、難波宮）。645年の大化の改新のあと、孝徳天皇がここに宮を移した。海に面した難波は、外国の使いをむかえる港の役割もはたした。",
+"exp": "難波（いまの大阪市、難波宮）。645年に蘇我氏をたおしたあと、孝徳天皇が飛鳥からここに宮を移し、大化の改新を進めた。海に面した難波は、外国の使いをむかえる港の役割もはたした。<br>💡大津宮（滋賀県）とのちがい：大津は、それから約20年後、白村江の戦いに敗れたあとの都。中大兄皇子が、せめてこられたときにそなえて海から遠い大津に移し、天智天皇として即位した。",
 "hints": [
-"中大兄皇子と中臣鎌足が改新を進めた",
-"のちの大阪のあたり",
+"外国の使いを船でむかえやすい、海に面した所",
+"のちに「天下の台所」とよばれる町のあたり",
 "難波（難波宮）だよ"
 ],
-"v": "asuka_0"
+"show": [
+"nara",
+"osaka",
+"otsu",
+"kobe"
+],
+"v": "asuka_2"
 },
 {
 "q": "聖徳太子が建てた、現存する世界最古の木造建築の寺は、どこにある？",
@@ -1735,6 +1899,25 @@ const APP = {
 "❌ 庸は布などを納める税。子を残して遠くへ行く役目ではない。",
 "❌ 遣唐使は役人・留学生・僧などで、農民が命じられる役目ではない。",
 "❌ 国司は都から地方へ送られる貴族の役人。"
+]
+},
+{
+"q": "藤原京がつくられたころに栄えた、白鳳文化の説明として正しいものを1つえらぼう",
+"opts": [
+"天皇中心の国づくりが進む中で、唐のはじめごろの影響を受けた",
+"聖徳太子や蘇我氏が寺を建て、日本で最初の仏教文化が生まれた",
+"豪族の大きな墓のまわりに、人や馬の形の埴輪がならべられた",
+"朝鮮半島から移り住んだ人々が、須恵器の焼き方を伝えた"
+],
+"ans": [
+0
+],
+"exp": "白鳳文化は、天武天皇・持統天皇のころの、明るく若々しい文化。前の飛鳥文化は、聖徳太子のころの日本で最初の仏教文化。どちらも仏教の影響が強いので、「だれのころか」で見分けよう。",
+"why": [
+"⭕ 壬申の乱のあと、天武・持統天皇のもとで栄えた。",
+"❌ これは飛鳥文化。白鳳文化より前の、聖徳太子のころ。",
+"❌ これは古墳時代。寺が建てられる前のこと。",
+"❌ これも古墳時代の、渡来人の話。"
 ]
 }
 ],
@@ -2152,12 +2335,417 @@ const APP = {
 ],
 "credits": [
 "地図：地球地図日本（国土地理院）の都道府県境データ（dataofjapan/land）と、Natural Earth の陸地・湖のデータをもとに作成"
+],
+"flow": [
+{
+"name": "仏教と聖徳太子",
+"icon": "🙏",
+"intro": "仏教をめぐる争いから、聖徳太子の国づくりへ。「この後どうなる？」と考えながら進もう！",
+"src": [
+{
+"c": "bunka",
+"w": "仏教",
+"p": [
+4,
+0
+],
+"t": [
+5,
+1
+],
+"n": "この教えが日本に正式に伝わったのは、いつごろ？"
+},
+{
+"c": "bunka",
+"r": [
+12,
+0
+],
+"n": "受け入れをめぐって、豪族が争いはじめる。勝って力をのばしたのは？"
+},
+{
+"c": "seiji",
+"w": "蘇我氏",
+"p": [
+0,
+1
+],
+"t": [
+1,
+7
+],
+"n": "この一族が力をのばしたころ、日本で初めて女性が天皇になった。だれ？"
+},
+{
+"c": "seiji",
+"w": "推古天皇",
+"p": [
+0,
+13
+],
+"t": [
+1,
+15
+],
+"n": "この天皇を助けて政治を動かす役目がおかれた。何という？"
+},
+{
+"c": "seiji",
+"w": "摂政",
+"p": [
+0,
+14
+],
+"t": [
+1,
+13
+],
+"n": "この役目につき、蘇我馬子と力を合わせた皇族は？"
+},
+{
+"c": "seiji",
+"w": "聖徳太子",
+"p": [
+0,
+2
+],
+"t": [
+1,
+3
+],
+"n": "争ってばかりの豪族たちに、太子は何を示した？"
+},
+{
+"c": "seiji",
+"w": "憲法十七条",
+"p": [
+0,
+15
+],
+"t": [
+1,
+0
+],
+"n": "国の中をまとめた太子は、海の向こうに目を向ける。そのころの中国の王朝は？"
+},
+{
+"c": "gaikou",
+"w": "隋",
+"p": [
+7,
+3
+],
+"n": "この強い国へ、海をわたって太子の手紙をとどけたのはだれ？"
+},
+{
+"c": "gaikou",
+"w": "小野妹子",
+"p": [
+7,
+2
+],
+"t": [
+8,
+0
+],
+"n": "皇帝を怒らせた、その手紙を何という？"
+},
+{
+"c": "gaikou",
+"w": "国書",
+"p": [
+7,
+4
+],
+"n": "学んできた仏教が、日本の中でも広まっていく。すると、何が変わった？"
+},
+{
+"c": "bunka",
+"r": [
+10,
+5
+],
+"n": "太子も、斑鳩に寺を建てた。何という寺？"
+},
+{
+"c": "bunka",
+"w": "法隆寺",
+"p": [
+4,
+1
+],
+"t": [
+5,
+2
+],
+"n": "寺や仏像を中心に、新しい文化が花開く。どんな文化だった？"
+},
+{
+"c": "bunka",
+"r": [
+11,
+1
+]
+}
+]
+},
+{
+"name": "大化の改新と白村江の戦い",
+"icon": "⚔️",
+"intro": "豪族の国から、天皇中心の国へ。ところが、海の向こうで大事件がおこる！",
+"src": [
+{
+"c": "keizai",
+"r": [
+10,
+0
+],
+"n": "その豪族の中でも、蘇我氏が天皇をしのぐ勢いに。皇族と組んで立ち向かったのは？"
+},
+{
+"c": "seiji",
+"w": "中臣鎌足",
+"p": [
+0,
+8
+],
+"t": [
+1,
+9
+],
+"n": "蘇我氏をたおした2人は、国のしくみを大きく変えはじめる。この改革の名は？"
+},
+{
+"c": "seiji",
+"w": "大化の改新",
+"p": [
+0,
+4
+],
+"t": [
+1,
+8
+],
+"n": "この改革が始まったのは、いつごろ？"
+},
+{
+"c": "seiji",
+"r": [
+12,
+1
+],
+"n": "次の年、新しい政治の方針が示された。その名は？"
+},
+{
+"c": "seiji",
+"w": "改新の詔",
+"p": [
+0,
+3
+],
+"t": [
+1,
+12
+],
+"n": "豪族がばらばらに力をもつ国を、どう変えようとした？"
+},
+{
+"c": "keizai",
+"r": [
+10,
+1
+],
+"n": "土地も人々も、国が直接おさめる。この考え方を何という？"
+},
+{
+"c": "seiji",
+"w": "公地公民",
+"p": [
+0,
+7
+],
+"t": [
+1,
+11
+],
+"n": "この国づくりのお手本になった、海の向こうの大帝国は？"
+},
+{
+"c": "gaikou",
+"w": "唐",
+"p": [
+7,
+1
+],
+"t": [
+8,
+1
+],
+"n": "この大帝国と手を結んで、朝鮮半島を統一した国は？"
+},
+{
+"c": "gaikou",
+"w": "新羅",
+"p": [
+7,
+0
+],
+"n": "その新羅にほろぼされたのは、昔から日本と仲のよかった国。仏教を伝えてくれたのは？"
+},
+{
+"c": "gaikou",
+"r": [
+11,
+0
+],
+"n": "この国を助けようと大軍を送り、敗れた皇族は？"
+},
+{
+"c": "seiji",
+"w": "中大兄皇子",
+"p": [
+0,
+10
+],
+"t": [
+1,
+10
+],
+"n": "唐や新羅が、海をこえてせめてくるかもしれない。九州を守ったのはだれ？"
+},
+{
+"c": "seiji",
+"w": "防人",
+"p": [
+0,
+11
+],
+"t": [
+1,
+4
+],
+"n": "朝廷は、ほかにどんな手を打った？"
+},
+{
+"c": "gaikou",
+"r": [
+10,
+4
+],
+"n": "守りのために、家族と別れて遠くへ旅立つ人がいた。残された歌を読んでみよう。"
+},
+{
+"c": "bunka",
+"r": [
+11,
+2
+]
+}
+]
+},
+{
+"name": "壬申の乱と藤原京",
+"icon": "👑",
+"intro": "あとつぎをめぐる大きな戦い。勝った天皇は、どんな国をつくった？",
+"src": [
+{
+"c": "seiji",
+"w": "天智天皇",
+"p": [
+0,
+12
+],
+"t": [
+1,
+2
+],
+"n": "この天皇の死後、弟と子があとつぎを争う。勝って天皇になったのは？"
+},
+{
+"c": "seiji",
+"w": "天武天皇",
+"p": [
+0,
+9
+],
+"t": [
+1,
+6
+],
+"n": "強い力をもった天皇のもとで、国は何をつくりはじめた？"
+},
+{
+"c": "keizai",
+"r": [
+10,
+2
+],
+"n": "国づくりのとちゅうで、天皇が亡くなる。あとを受けついだのは？"
+},
+{
+"c": "seiji",
+"w": "持統天皇",
+"p": [
+0,
+6
+],
+"t": [
+1,
+5
+],
+"n": "夫が思いえがいた本格的な都が、ついに完成。その名は？"
+},
+{
+"c": "seiji",
+"w": "藤原京",
+"p": [
+0,
+5
+],
+"t": [
+1,
+1
+],
+"n": "新しい都ができていくころ、どんな文化が栄えた？"
+},
+{
+"c": "bunka",
+"r": [
+11,
+3
+],
+"n": "このころの墓から、色あざやかな壁画が見つかった。何という古墳？"
+},
+{
+"c": "bunka",
+"w": "高松塚古墳",
+"p": [
+4,
+2
+],
+"t": [
+5,
+0
+],
+"n": "さいごに、飛鳥時代の国づくりをふり返ろう。1つだけ、ちがう時代のことがまじっている。"
+},
+{
+"c": "seiji",
+"r": [
+10,
+3
+]
+}
+]
+}
 ]
 };
+/* 話の流れ（APP.flow、nagare.js）がある時代は、話の順のステージ一覧にする */
+const NAGARE=!!(window.NAGARE_SETUP&&NAGARE_SETUP(APP));
 /* 分野ごとに分ける：?cat= の分野のステージだけにする。cat がなければ分野をえらぶ画面 */
 const DRILL_CAT=(function(){
   let c=""; try{c=new URLSearchParams(location.search).get("cat")||"";}catch(e){}
-  if(!window.CATS) return "";
+  if(!window.CATS||NAGARE) return "";
   const f=decodeURIComponent(location.pathname.split("/").pop()||"");
   const keep=APP.stages.filter(s=>CATS.catOf(f,s.name)===c);
   if(!c||!keep.length) return "";
@@ -2179,6 +2767,9 @@ function drillPick(){
 <script>
 const ICON={map:"🗾",sort:"🗂",match:"🔗",order:"⏳",pick:"🔍",type:"✍️",flow:"➡️",tf:"⭕"};
 const KIND={map:"地図でえらぶ",sort:"仕分け",match:"組み合わせ（ペア）",order:"ならべかえ",pick:"選択肢でこたえる",type:"記述（書いてこたえる）",flow:"流れをつなげ（ならべかえ）",tf:"〇×（正誤）"};
+/* リレーは🔗、難問は🔥（2026-12-23 木野さん） */
+function icOf(s){ return s.icon||(s.relay?"🔗":/^🔥/.test(s.name)?"🔥":ICON[s.type]); }
+function nmOf(s){ return s.name.replace(/^🔥/,""); }
 const MK=["ア","イ","ウ","エ","オ"];
 const app=document.getElementById("app"), topEl=document.getElementById("top"), pbar=document.getElementById("pbar"), pfill=document.getElementById("pfill");
 let G={best:{}}, S=null;
@@ -2250,7 +2841,7 @@ function earnBadge(stages,long){ try{ return window.HUBKIT&&HUBKIT.earnBadge?HUB
 function header(){
   if(!S){topEl.innerHTML=`<a class="home" href="index.html" title="時代・分野えらびにもどる" aria-label="時代・分野えらびにもどる" style="text-decoration:none;display:flex;align-items:center;justify-content:center">↩️</a><a class="pill" href="index.html" style="flex:1;text-decoration:none;color:inherit">時代・分野えらびにもどる</a>`;pbar.style.display="none";return;}
   const st=APP.stages[S.si];
-  topEl.innerHTML=`<button class="home" onclick="goTitle()" title="ステージ一覧にもどる" aria-label="ステージ一覧にもどる">↩️</button><span class="pill" style="flex:1">${ICON[st.type]} ${st.name}</span>`;
+  topEl.innerHTML=`<button class="home" onclick="goTitle()" title="ステージ一覧にもどる" aria-label="ステージ一覧にもどる">↩️</button><span class="pill" style="flex:1">${icOf(st)} ${nmOf(st)}</span>`;
   pbar.style.display="block"; pfill.style.width=(S.done/S.count*100)+"%";
 }
 
@@ -2265,7 +2856,7 @@ function goTitle(){
     <button class="btn main" onclick="startRun(APP.stages.map((s,i)=>i))">全ステージに挑戦（${APP.stages.length}ステージ）</button>
     ${earnBadge(APP.stages)?`<div class="small" style="margin-top:6px">${earnBadge(APP.stages)}　<span style="opacity:.8">きょう、1回目で正解するとコインがもらえる問題の数</span></div>`:""}
     <div style="text-align:left;margin-top:16px;font-weight:800">📚 ステージをえらぶ</div>
-    ${APP.stages.map((s,i)=>`<button class="stagebtn" onclick="startRun([${i}])"><span class="ic">${ICON[s.type]}</span><span><span class="small">${KIND[s.type]}</span><br>${PICMAIN(s)?"🖼 ":""}${s.name}</span><span class="st">${G.best[i]!=null?"ベスト "+G.best[i]+"%":""}${earnBadge([s])?"<br>"+earnBadge([s]):""}</span></button>`).join("")}
+    ${APP.stages.map((s,i)=>`<button class="stagebtn" onclick="startRun([${i}])"><span class="ic">${icOf(s)}</span><span><span class="small">${KIND[s.type]}</span><br>${PICMAIN(s)?"🖼 ":""}${nmOf(s)}</span><span class="st">${G.best[i]!=null?"ベスト "+G.best[i]+"%":""}${earnBadge([s])?"<br>"+earnBadge([s]):""}</span></button>`).join("")}
     <p class="small" style="margin-top:14px">1回目で正解した問題の割合が「正答率」だよ。まちがえたところは最後にまとめて復習できるよ。</p>
     ${APP.credits?`<details class="credits"><summary>🖼 画像の出典</summary><ul>${APP.credits.map(c=>`<li>${c}</li>`).join("")}</ul></details>`:""}
   </div>`;
@@ -2350,7 +2941,7 @@ function pTap(ev){
 function playMap(st){
   /* 地図ごとにまとめて、地図の中では順番をまぜる */
   const vs=[]; st.qs.forEach(q=>{ if(!vs.includes(q.v)) vs.push(q.v); });
-  S.mq=(o=>[].concat(...vs.map(v=>o.filter(i=>st.qs[i].v===v))))(chainOrder(st)); S.qk=0; drawMap(st);
+  S.mq=(u=>[].concat(...vs.map(v=>[].concat(...u.filter(g=>st.qs[g[0]].v===v)))))(shuffle(chainUnits(st))); S.qk=0; drawMap(st);
 }
 function drawMap(st){
   const q=st.qs[S.mq[S.qk]], M=MAPS[q.v], B=M.base?MAPS[M.base]:M; S.mmiss=false; S.mdone=false; S.mwrong={}; S.mh=0; S.mqr=QR(st,q.q);
@@ -2643,7 +3234,7 @@ function drawPick(st){
   const q=st.qs[S.qs[S.qk]]; S.pmiss=0; S.po=shuffle(q.opts.map((x,i)=>i));
   app.innerHTML=`<div class="card">
     <div class="small">${S.qk+1} / ${st.qs.length}</div>
-    <div class="q">${q.q||st.ask}</div>${QR(st,pickQ(st,q))}
+    <div class="q">${QTX(q,q.q||st.ask)}</div>${QR(st,pickQ(st,q))}
     ${pic(q.img,q.cap)}
     ${S.po.map((i,k)=>`<button class="opt" id="p${i}" onclick="pPick(${i})"><span class="mk">${MK[k]}</span><span>${q.opts[i]}</span></button>`).join("")}
     <div id="fb"></div>
@@ -2654,7 +3245,7 @@ function pPick(i){
   const el=document.getElementById("p"+i);
   HUB.log({sec:st.name, q:pickQ(st,q), ans:q.opts[i], ok:i===q.ans, correct:q.opts[q.ans], kind:"選択"});
   if(i===q.ans){
-    const prec={si:S.si,q:(q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")};
+    const prec={si:S.si,q:QTX(q,q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")};
     if(!S.pmiss) mark(true); else if(S.pmiss===1) half(prec); else mark(false,prec);
     stepDone();
     document.querySelectorAll(".opt").forEach(b=>b.disabled=true); el.classList.add("ok");
@@ -2666,7 +3257,7 @@ function pPick(i){
     S.pmiss=(S.pmiss||0)+1;
     el.classList.add("ng","shake"); el.disabled=true;
     if(q.opts.length===2){
-      mark(false,{si:S.si,q:(q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")});
+      mark(false,{si:S.si,q:QTX(q,q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")});
       stepDone();
       document.querySelectorAll(".opt").forEach(b=>b.disabled=true); document.getElementById("p"+q.ans).classList.add("ok");
       const last=S.qk===st.qs.length-1;
@@ -2685,7 +3276,7 @@ function drawType(st){
   renderType(st,q);
 }
 function renderType(st,q,msg){
-  const clz=q.cloze?`<div class="cloze">${q.cloze.replace("＿＿",'<span class="blank">？</span>')}</div>`:"";
+  const clz=q.cloze&&!q.k?`<div class="cloze">${q.cloze.replace("＿＿",'<span class="blank">？</span>')}</div>`:"";
   const hints=q.hints?`<ul class="hints" id="hintsUL">${q.hints.slice(0,S.hn).map((h,k)=>`<li><span class="hn">ヒント${k+1}</span>${h}</li>`).join("")}</ul>`:"";
   const more=q.hints&&S.hn<q.hints.length?`<button class="btn sub" style="flex:1" onclick="S.hn++;renderType(APP.stages[S.si],APP.stages[S.si].qs[S.qs[S.qk]])">ヒントをもう1つ 💡</button>`:"";
   let body;
@@ -2699,7 +3290,7 @@ function renderType(st,q,msg){
   }
   app.innerHTML=`<div class="card">
     <div class="small">${S.qk+1} / ${st.qs.length}${q.hints?`　（ヒントが少ないほどすごい！）`:""}</div>
-    <div class="q">${q.q||st.q||st.ask||""}</div>${S.tqr||""}
+    <div class="q">${QTX(q,q.q||st.q||st.ask||"")}</div>${S.tqr||""}
     ${pic(q.img,q.cap)}${clz}${hints}${body}
     <div id="fb">${msg||""}</div>
   </div>`;
@@ -2722,7 +3313,7 @@ function tSubmit(){
 }
 function TQ(st,q){ return (q.cloze||q.q||st.q||st.ask||"")+(q.hints&&q.hints[0]?"（ヒント1："+q.hints[0]+"）":""); }
 function tGive(){ const st=APP.stages[S.si]; const q=st.qs[S.qs[S.qk]]; HUB.log({sec:st.name, q:TQ(st,q), step:"記述", ans:"（わからない）", ok:false, correct:q.ans[0], kind:"記述"}); tFail(st,q,""); }
-function tRec(q){ return {si:S.si,q:(q.cloze||q.q||"")+(q.hints?"<br>"+q.hints.join("／"):""),a:q.ans[0]}; }
+function tRec(q){ return {si:S.si,q:QTX(q,q.cloze||q.q||"")+(q.hints?"<br>"+q.hints.join("／"):""),a:q.ans[0]}; }
 function tFail(st,q,v){
   S.tpen=true;
   S.tfb=true; S.to=null;
@@ -2746,7 +3337,7 @@ function tDone(st,q,head){
   setTimeout(()=>{const f=document.getElementById("fb");if(!f)return;const b=f.querySelector(".btn.main")||(f.nextElementSibling&&f.nextElementSibling.matches(".btn")?f.nextElementSibling:null);(b||f).scrollIntoView({behavior:"smooth",block:b?"end":"center"});},60);
 }
 
-if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
+if(NAGARE) header(); else if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 /* 再読み込みしても、とちゅうの問題からつづける（2026-12-20 Museの報告）。
    問題を出すたびに S をこのタブの sessionStorage に入れ、ページを開き直したら同じ問題から。ステージ結果・一覧にもどると消す */
 const SNAPK="hub-snap:"+(location.pathname.split("/").pop()||"index.html")+location.search.replace(/[?&]v=[^&]*/,"");
@@ -2785,6 +3376,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612232154"></script>
+<script src="tf.js?v=202612232207"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>

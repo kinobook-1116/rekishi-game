@@ -11,7 +11,7 @@ root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASES={  # id: (タイトル, [西,南,東,北], 幅, 使うデータ)
  "jp":   ("🗾 日本", [128.0,30.6,146.2,45.7],900,"jp"),
  "ok":   ("🗾 日本（沖縄もふくむ）", [126.8,25.8,146.8,45.8],900,"jp"),
- "kansai":("🔍 近畿（拡大）", [134.9,33.85,136.5,35.45],900,"jp"),
+ "kansai":("🔍 近畿（拡大）", [134.9,33.85,136.5,35.45],900,"jp0"),   # jp0：府県の境なし（難波宮。2026-12-23 木野さん）
  "kanto":("🔍 関東（拡大）", [138.5,34.45,140.4,36.9],900,"jp"),
  "kyushu":("🔍 九州北部（拡大）", [129.3,31.9,132.2,34.1],900,"jp"),
  "asia": ("🌏 東アジア", [104,20,150,54],900,"world"),
@@ -71,7 +71,8 @@ def base(bid):
         polys,lakes=layer("jp",bb)
         svg+='<g class="lake">'+"".join('<path d="%s" class="lake"/>'%path(g,P,tol) for g in lakes if not g.is_empty and path(g,P,tol))+'</g>'
         return {"w":W,"h":H,"svg":svg,"title":title,"mode":"pref","cx":cx},P
-    polys,lakes=layer(kind,bb)
+    polys,lakes=layer("jp" if kind=="jp0" else kind,bb)
+    if kind=="jp0": polys=[unary_union([g.buffer(0.0008) for g in polys if not g.is_empty]).buffer(-0.0008)]
     svg='<rect width="%d" height="%d" class="sea"/><g class="land">'%(W,H)+"".join('<path d="%s"/>'%path(g,P,tol) for g in polys if not g.is_empty and path(g,P,tol))+'</g>'
     svg+='<g class="lake">'+"".join('<path d="%s" class="lake"/>'%path(g,P,tol) for g in lakes if not g.is_empty and path(g,P,tol))+'</g>'
     return {"w":W,"h":H,"svg":svg,"title":title},P
@@ -101,6 +102,7 @@ def main():
     if '--pts' in sys.argv:   # 地図の形は作り直さず、地点だけ入れなおす（陸地データがなくてもよい）
         old=json.loads(open(os.path.join(root,'maps.js'),encoding='utf-8').read().split('window.MAPS=',1)[1].rsplit(';',1)[0])
         for b in used:
+            if b not in old: MAPS[b],PR[b]=base(b); continue   # 新しい地図だけ形を作る
             MAPS[b]=old[b]; t,bb,W,k=BASES[b]; PR[b]=proj(bb,W)[0]
     else:
         for b in used: MAPS[b],PR[b]=base(b)

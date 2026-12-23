@@ -170,7 +170,7 @@ window.HUBKIT = (function () {
       var gm = /var GAME = "([^"]+)"/.exec(txt), i = txt.indexOf("const APP");
       if (!gm || i < 0) return null;
       var A = (new Function("return (" + cutObj(txt, txt.indexOf("{", i)) + ")"))();
-      return { game: gm[1], stages: A.stages || [] };
+      return { game: gm[1], stages: A.stages || [], flow: A.flow };
     }).catch(function () { return null; });
     return apps[file];
   }
@@ -191,6 +191,15 @@ window.HUBKIT = (function () {
     if (st.type === "tf") return st.qs.map(function (q) { return [K(q.q + "（" + q.opts.slice().sort().join("／").slice(0, 160) + "）")]; });
     return [];
   }
+  /* 話の流れのステージ（A.flow、nagare.js）：いま出る方の問題（えらぶ／書く）の key。「分野：seiji」ならその分野ぜんぶ */
+  function flowKeys(A, name) {
+    var o = loadRev(), c = /^分野：/.test(name) ? name.slice(3) : "", out = [];
+    function k(p) { var st = A.stages[p[0]]; return stageKeys(A.game, Object.assign({}, st, { qs: [st.qs[p[1]]] }))[0]; }
+    A.flow.forEach(function (f) { if (!f.src || (!c && f.name !== name)) return; f.src.forEach(function (d) {
+      if (c && d.c !== c) return; if (d.r) return out.push(k(d.r)); if (!d.p || !d.t) return out.push(k(d.p || d.t));
+      var a = k(d.p), b = k(d.t), x = o[a[0]]; out.push((x && x.fn > x.fmiss) || o[b[0]] ? b : a); }); });
+    return out;
+  }
   /* root の中の [data-earn="ファイル|ステージ名"] に目印を入れる */
   function fillEarn(root) {
     if (!player() || !window.ITEMS || !ITEMS.earn) return;
@@ -199,8 +208,7 @@ window.HUBKIT = (function () {
       loadApp(file).then(function (A) {
         if (!A) return;
         var st = A.stages.filter(function (x) { return x.name === name; })[0];
-        if (!st) return;
-        var ks = stageKeys(A.game, st);
+        var ks = st ? stageKeys(A.game, st) : A.flow ? flowKeys(A, name) : []; if (!ks.length) return;
         el.innerHTML = el.hasAttribute("data-only") ? (earnCount(ks).n ? earnBadge(ks) : "") : earnBadge(ks);
       });
     });
@@ -734,6 +742,8 @@ window.HUBKIT = (function () {
    点は [x, y, 名前, ラベルの向き, 都道府県（海外は空）, 経度, 緯度, 海外の地域]。経度がない古い地図は全部の点を出す */
 window.mapEntries = function (q, M) {
   var P = M.pts, all = Object.keys(P);
+  /* q.show：出す●を問題ごとに決めておく（近畿の奈良・大阪・大津・神戸など。2026-12-23 木野さん） */
+  if (q.show) return q.show.filter(function (id) { return P[id]; }).map(function (id) { return [id, P[id]]; });
   if (!all.length || P[all[0]][5] == null) return all.map(function (id) { return [id, P[id]]; });
   function km(a, b) {
     var x = P[a], y = P[b], r = Math.PI / 180, la = (x[6] + y[6]) / 2 * r;
@@ -764,6 +774,13 @@ window.mapEntries = function (q, M) {
   return pick.map(function (id) { return [id, P[id]]; });
 };
 
+/* 「説明→言葉」「書いてみよう」の画面の問題文：説明のあとに「だれ？」「何という？」と聞く（q.k、drills/kikikata.txt。2026-12-23 木野さん）。
+   記録の key はもとの問題文（q.q・q.cloze）のままなので、正答率は続く */
+window.QTX = function (q, t) {
+  if (!q.k) return t;
+  return (q.cloze ? q.cloze.replace(/<br>👉 答え：＿＿$/, "") : q.q.replace(/^この説明にあてはまる言葉は？　/, "")) + '<span class="ask">' + q.k + "</span>";
+};
+
 /* ===== ホームで選んだ道をそのまま戻る（2026-12-14 木野さん） =====
    ホームのステージカード（?stage= つき）から入ったときは、
    ↩️・「ステージ一覧にもどる」・「タイトルにもどる」でゲーム内の一覧ではなくホームの同じ場所に戻す。
@@ -773,7 +790,10 @@ window.mapEntries = function (q, M) {
   var IS_HUB = /(^|\/)(index\.html)?$/.test(location.pathname);
   function here() { return decodeURIComponent(location.pathname.split("/").pop() || "") + location.search; }
   function setRet() { try { sessionStorage.setItem("hub-ret", here()); } catch (e) {} }
-  function goHome() { setRet(); location.href = "index.html#home"; }
+  function goHome() {
+    var m = /[?&]ret=(drill-[a-z0-9]+\.html)(&|$)/.exec(location.search); /* ドリルの「解き方で選ぶ」から来たときは、ドリルの一覧にもどる */
+    if (m) { location.href = m[1]; return; }
+    setRet(); location.href = "index.html#home"; }
   window.HUBRET = { goHome: goHome, setRet: setRet };
   if (IS_HUB) {
     /* ホーム：戻ってきたら、さっきのカードを画面のまん中に出して光らせる */

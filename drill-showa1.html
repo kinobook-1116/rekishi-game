@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612232154"></script><script src="admin.js?v=202612232154"></script>
+<head><script src="cloud.js?v=202612232207"></script><script src="admin.js?v=202612232207"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>昭和（戦前・戦中） 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612232154"></script><script src="hubkit.js?v=202612232154"></script><script src="imgsrc.js?v=202612232154"></script><script src="items.js?v=202612232154"></script><script src="maps.js?v=202612232154"></script><script src="cats.js?v=202612232154"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612232207"></script><script src="hubkit.js?v=202612232207"></script><script src="imgsrc.js?v=202612232207"></script><script src="items.js?v=202612232207"></script><script src="maps.js?v=202612232207"></script><script src="cats.js?v=202612232207"></script><script src="stinfo.js?v=202612232207"></script><script src="nagare.js?v=202612232207"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -225,7 +225,7 @@ const APP = {
 {
 "type": "pick",
 "name": "政治のことば①（説明→言葉）",
-"intro": "昭和（戦前・戦中）の政治の言葉。説明を読んで、あてはまる言葉をえらぼう。",
+"intro": "昭和（戦前・戦中）の政治の言葉。説明を読んで、答えをえらぼう。",
 "ask": "あてはまる言葉は？",
 "qs": [
 {
@@ -237,6 +237,7 @@ const APP = {
 "犬養毅"
 ],
 "ans": 0,
+"k": "この政治家はだれ？",
 "exp": "東条英機：陸軍大臣から1941年10月に首相となり、太平洋戦争を始めたときの首相。<br>💡陸軍の軍人。1941年10月に首相になり、太平洋戦争を始めた。戦後、極東国際軍事裁判でA級戦犯として死刑になった。"
 },
 {
@@ -248,6 +249,7 @@ const APP = {
 "南京事件"
 ],
 "ans": 0,
+"k": "この事件を何という？",
 "exp": "二・二六事件：1936年2月26日、陸軍の青年将校たちが千数百人の兵をひきいて、軍が中心の政府をつくろうとおこした反乱。東京の中心部を一時占領したが失敗した。これ以後、軍部が政治を動かすようになった。<br>💡1936年2月26日、陸軍の青年将校らが約1400人の兵を率いて大臣らをおそい、東京の中心部を占領した。反乱はしずめられたが、このあと軍部の発言力はいっそう強まった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">五・一五事件（1932年）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">二・二六事件（1936年）</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">だれが</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">海軍の青年将校</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">陸軍の青年将校</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">結果</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">犬養毅首相が殺され、政党内閣が終わる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍部の発言力がさらに強まる</td></tr></table></div>"
 },
 {
@@ -259,6 +261,7 @@ const APP = {
 "全国水平社"
 ],
 "ans": 0,
+"k": "この組織の名前は？",
 "exp": "大政翼賛会：1940年、政党がすべて解散してつくられた、政府の方針に協力するための組織。労働組合も解散させられた。<br>💡1940年、すべての政党が解散してつくられた、戦争に協力するための組織。議会は政府の決めたことを認めるだけになった。隣組などを通じて国民を戦争に協力させた。"
 },
 {
@@ -270,6 +273,7 @@ const APP = {
 "南京事件"
 ],
 "ans": 0,
+"k": "この事件を何という？",
 "exp": "五・一五事件：1932年5月15日、海軍の青年将校たちが首相官邸をおそい、満州国を認めることに反対していた犬養毅首相を殺したできごと。これで8年続いた政党内閣の時代が終わった。<br>💡1932年5月15日、海軍の青年将校らが首相官邸をおそい、犬養毅首相を殺した。犬養は満州国を認めることに慎重だった。これで政党内閣が終わり、軍人などが首相になる時代になった。"
 },
 {
@@ -281,6 +285,7 @@ const APP = {
 "普通選挙法"
 ],
 "ans": 0,
+"k": "この決まりの名前は？",
 "exp": "国家総動員法：1938年、政府が議会の承認を得ずに、戦争に必要な物資や人々を自由に動かせるようにした法律。<br>💡1938年、日中戦争が長引く中で、議会の承認なしに、政府が物資や人を戦争のために自由に使えるようにした法律。国民のくらしのすみずみまで戦争に協力させる体制が始まった。"
 }
 ]
@@ -305,6 +310,7 @@ const APP = {
 "盧溝橋事件",
 "南京事件"
 ],
+"k": "この事件を何という？",
 "exp": "五・一五事件<br>💡1932年5月15日、海軍の青年将校らが首相官邸をおそい、犬養毅首相を殺した。犬養は満州国を認めることに慎重だった。これで政党内閣が終わり、軍人などが首相になる時代になった。"
 },
 {
@@ -321,6 +327,7 @@ const APP = {
 "尾崎行雄",
 "犬養毅"
 ],
+"k": "この政治家はだれ？",
 "exp": "東条英機<br>💡陸軍の軍人。1941年10月に首相になり、太平洋戦争を始めた。戦後、極東国際軍事裁判でA級戦犯として死刑になった。"
 },
 {
@@ -337,6 +344,7 @@ const APP = {
 "立憲政友会",
 "全国水平社"
 ],
+"k": "この組織の名前は？",
 "exp": "大政翼賛会<br>💡1940年、すべての政党が解散してつくられた、戦争に協力するための組織。議会は政府の決めたことを認めるだけになった。隣組などを通じて国民を戦争に協力させた。"
 },
 {
@@ -353,6 +361,7 @@ const APP = {
 "徴兵令",
 "普通選挙法"
 ],
+"k": "この決まりの名前は？",
 "exp": "国家総動員法<br>💡1938年、日中戦争が長引く中で、議会の承認なしに、政府が物資や人を戦争のために自由に使えるようにした法律。国民のくらしのすみずみまで戦争に協力させる体制が始まった。"
 },
 {
@@ -369,6 +378,7 @@ const APP = {
 "盧溝橋事件",
 "南京事件"
 ],
+"k": "この事件を何という？",
 "exp": "二・二六事件<br>💡1936年2月26日、陸軍の青年将校らが約1400人の兵を率いて大臣らをおそい、東京の中心部を占領した。反乱はしずめられたが、このあと軍部の発言力はいっそう強まった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">五・一五事件（1932年）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">二・二六事件（1936年）</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">だれが</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">海軍の青年将校</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">陸軍の青年将校</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">結果</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">犬養毅首相が殺され、政党内閣が終わる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍部の発言力がさらに強まる</td></tr></table></div>"
 }
 ]
@@ -441,7 +451,7 @@ const APP = {
 {
 "type": "pick",
 "name": "社会・経済のことば①（説明→言葉）",
-"intro": "昭和（戦前・戦中）の社会・経済の言葉。説明を読んで、あてはまる言葉をえらぼう。",
+"intro": "昭和（戦前・戦中）の社会・経済の言葉。説明を読んで、答えをえらぼう。",
 "ask": "あてはまる言葉は？",
 "qs": [
 {
@@ -453,6 +463,7 @@ const APP = {
 "学徒出陣"
 ],
 "ans": 0,
+"k": "このしくみを何という？",
 "exp": "配給制<br>💡戦争で物資が足りなくなり、米・砂糖・マッチ・衣料などが切符で決められた量だけ配られた。「ぜいたくは敵だ」というスローガンも広まった。"
 },
 {
@@ -464,6 +475,7 @@ const APP = {
 "全国水平社"
 ],
 "ans": 0,
+"k": "このしくみを何という？",
 "exp": "隣組<br>💡近所の10戸ほどでつくられた組織。物資の配給、防空訓練、国債の購入、おたがいの監視などを行った。江戸時代の五人組に似たしくみ。"
 },
 {
@@ -475,6 +487,7 @@ const APP = {
 "隣組"
 ],
 "ans": 0,
+"k": "これを何という？",
 "exp": "学徒出陣<br>💡兵士が足りなくなり、1943年から大学生などを戦場に送った。それまで学生は兵役を猶予されていた。"
 },
 {
@@ -486,6 +499,7 @@ const APP = {
 "配給制"
 ],
 "ans": 0,
+"k": "これを何という？",
 "exp": "空襲：飛行機から爆弾を落としてせめること。1944年からはアメリカ軍がサイパン島などから大型の爆撃機を飛ばし、日本の都市を焼いた。1945年3月10日の東京大空襲では、約10万人がなくなった。<br>💡1944年末から、アメリカのB29爆撃機による本土空襲がはげしくなった。サイパン島がアメリカに占領され、日本本土が爆撃機のとどくきょりに入ったため。1945年3月10日の東京大空襲では、一夜で約10万人が亡くなった。"
 },
 {
@@ -497,6 +511,7 @@ const APP = {
 "第一次世界大戦"
 ],
 "ans": 0,
+"k": "このできごとを何という？",
 "exp": "世界恐慌：1929年、アメリカで始まり、世界中に広がったひどい不景気。日本でも会社や工場がつぶれて仕事を失う人があふれ、生糸の輸出がへったため農村も苦しんだ。恐慌とは、景気が急に悪くなって経済が大きく混乱することをいう。<br>💡1929年、アメリカのニューヨークで株価が大暴落し、会社や銀行がつぶれ、失業者があふれた。不景気は世界中に広がった。各国の対応のちがいが、のちの第二次世界大戦につながる。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">対応</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">アメリカ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ニューディール政策（公共事業）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">イギリス・フランス</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ブロック経済（植民地と結びつき他国をしめ出す）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ドイツ・イタリア・日本</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">植民地が少なく、領土を広げようとする</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ソ連</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">計画経済で影響が小さい</td></tr></table></div>"
 }
 ]
@@ -521,6 +536,7 @@ const APP = {
 "配給制",
 "隣組"
 ],
+"k": "これを何という？",
 "exp": "学徒出陣<br>💡兵士が足りなくなり、1943年から大学生などを戦場に送った。それまで学生は兵役を猶予されていた。"
 },
 {
@@ -537,6 +553,7 @@ const APP = {
 "大政翼賛会",
 "全国水平社"
 ],
+"k": "このしくみを何という？",
 "exp": "隣組<br>💡近所の10戸ほどでつくられた組織。物資の配給、防空訓練、国債の購入、おたがいの監視などを行った。江戸時代の五人組に似たしくみ。"
 },
 {
@@ -553,6 +570,7 @@ const APP = {
 "学徒出陣",
 "配給制"
 ],
+"k": "これを何という？",
 "exp": "空襲<br>💡1944年末から、アメリカのB29爆撃機による本土空襲がはげしくなった。サイパン島がアメリカに占領され、日本本土が爆撃機のとどくきょりに入ったため。1945年3月10日の東京大空襲では、一夜で約10万人が亡くなった。"
 },
 {
@@ -573,6 +591,7 @@ const APP = {
 "集団疎開",
 "学徒出陣"
 ],
+"k": "このしくみを何という？",
 "exp": "配給制<br>💡戦争で物資が足りなくなり、米・砂糖・マッチ・衣料などが切符で決められた量だけ配られた。「ぜいたくは敵だ」というスローガンも広まった。"
 },
 {
@@ -589,6 +608,7 @@ const APP = {
 "関東大震災",
 "第一次世界大戦"
 ],
+"k": "このできごとを何という？",
 "exp": "世界恐慌<br>💡1929年、アメリカのニューヨークで株価が大暴落し、会社や銀行がつぶれ、失業者があふれた。不景気は世界中に広がった。各国の対応のちがいが、のちの第二次世界大戦につながる。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">対応</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">アメリカ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ニューディール政策（公共事業）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">イギリス・フランス</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ブロック経済（植民地と結びつき他国をしめ出す）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ドイツ・イタリア・日本</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">植民地が少なく、領土を広げようとする</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ソ連</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">計画経済で影響が小さい</td></tr></table></div>"
 }
 ]
@@ -683,7 +703,7 @@ const APP = {
 {
 "type": "pick",
 "name": "外交のことば①（説明→言葉）",
-"intro": "昭和（戦前・戦中）の外交の言葉。説明を読んで、あてはまる言葉をえらぼう。",
+"intro": "昭和（戦前・戦中）の外交の言葉。説明を読んで、答えをえらぼう。",
 "ask": "あてはまる言葉は？",
 "qs": [
 {
@@ -695,6 +715,7 @@ const APP = {
 "大政翼賛会"
 ],
 "ans": 0,
+"k": "この考えを何という？",
 "exp": "大東亜共栄圏：日本が、欧米の植民地支配からアジアを解き放ち、日本を中心にともに栄える地域をつくると言ってかかげたことば。戦争も大東亜戦争とよんだ。しかし実際には、占領した地域の独立を認めず、資源をうばった。<br>💡「アジアの国々を欧米の支配から解放し、日本を中心にともに栄える」というスローガン。実際には東南アジアの資源を手に入れるための戦争で、占領地の人々に日本語の教育や強制労働をおしつけ、反感を買った。"
 },
 {
@@ -706,6 +727,7 @@ const APP = {
 "平塚らいてう"
 ],
 "ans": 0,
+"k": "この人物はだれ？",
 "exp": "杉原千畝<br>💡リトアニアの日本領事館にいた外交官。ナチスの迫害からのがれようとするユダヤ人に、本国の指示に反してビザ（日本を通る許可証）を発給し、約6000人の命を救った。"
 },
 {
@@ -717,6 +739,7 @@ const APP = {
 "スターリン"
 ],
 "ans": 0,
+"k": "この人物はだれ？",
 "exp": "ヒトラー<br>💡ドイツのナチスの指導者。世界恐慌で苦しむドイツで、ベルサイユ条約への不満を利用して政権をにぎった。ユダヤ人を迫害・虐殺した（ホロコースト）。ポーランドに攻めこんで第二次世界大戦を始めた。"
 },
 {
@@ -728,6 +751,7 @@ const APP = {
 "沖縄戦"
 ],
 "ans": 0,
+"k": "この戦いを何という？",
 "exp": "ミッドウェー海戦：1942年、日本の海軍がアメリカ軍に大きく敗れた海戦。これ以後、日本は各地で負けが続いた。<br>💡1942年6月、日本海軍が主力の空母4隻を失った戦い。ここから戦争の流れが変わり、日本は負けつづけた。開戦からわずか半年後だった。"
 },
 {
@@ -739,6 +763,7 @@ const APP = {
 "大政翼賛会"
 ],
 "ans": 0,
+"k": "この組織の名前は？",
 "exp": "関東軍<br>💡満州の日本の権益（南満州鉄道など）を守るために置かれた日本の陸軍。「関東」は中国の遼東半島のあたりの名前で、日本の関東地方ではない。政府の方針を無視して満州事変をおこした。"
 },
 {
@@ -750,6 +775,7 @@ const APP = {
 "第一次世界大戦"
 ],
 "ans": 0,
+"k": "この戦いを何という？",
 "exp": "太平洋戦争：1941年12月8日、日本の陸軍がマレー半島に上陸し、海軍がハワイの真珠湾にあったアメリカ海軍の基地をおそって始まった戦争。アジア・太平洋戦争ともいう。その前にアメリカが日本への石油の輸出を止め、両国の対立が深まっていた。<br>💡日本がフランス領インドシナ南部に進むと、アメリカは日本への石油の輸出を禁止した（ABCD包囲陣）。石油の大部分をアメリカから輸入していた日本は、資源を求めて戦争にふみ切った。1941年12月8日、ハワイの真珠湾攻撃とマレー半島上陸で始まった。はじめは勝ち進んだが、ミッドウェー海戦から負けが続いた。"
 },
 {
@@ -761,6 +787,7 @@ const APP = {
 "二・二六事件"
 ],
 "ans": 0,
+"k": "この事件を何という？",
 "exp": "柳条湖事件：1931年、関東軍が南満州鉄道の線路を自分たちで爆破したできごと。中国軍のしわざとして、満州事変を始める口実にした。<br>💡関東軍が自分たちで線路を爆破しながら、中国軍のしわざだと発表した。戦争を始めるための口実づくり。のちの盧溝橋事件（日中戦争のきっかけ）とまちがえないように。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">事件</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">始まった戦争</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">柳条湖事件（1931年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">満州事変</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">盧溝橋事件（1937年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日中戦争</td></tr></table></div>"
 },
 {
@@ -772,6 +799,7 @@ const APP = {
 "第二次世界大戦"
 ],
 "ans": 0,
+"k": "この戦いを何という？",
 "exp": "日中戦争：1937年7月7日、北京の近くで日本と中国の軍隊がぶつかった盧溝橋事件をきっかけに、両国の間で始まった全面的な戦争。中国の人々の抵抗が強く、戦争は長引いた。<br>💡1937年、北京郊外の盧溝橋で日中両軍が衝突したことから始まった全面戦争。日本は首都の南京を占領したが、中国は首都を奥地の重慶に移して抵抗を続けた。アメリカ・イギリスが中国を支援したので戦争は長引き、日本は物資が足りなくなった。"
 },
 {
@@ -783,6 +811,7 @@ const APP = {
 "ベルサイユ条約"
 ],
 "ans": 0,
+"k": "これを何という？",
 "exp": "ポツダム宣言：1945年7月、アメリカ・イギリス・中国の名前で出された、日本に無条件で降伏するよう求めた宣言。日本の政府は、はじめこれを無視した。<br>💡1945年7月、アメリカ・イギリス・中国の名で日本に無条件降伏を求めた宣言（のちにソ連も加わる）。日本はすぐに受け入れず、原爆の投下とソ連の参戦をまねいた。8月14日に受け入れを決めた。"
 },
 {
@@ -794,6 +823,7 @@ const APP = {
 "毒ガス"
 ],
 "ans": 0,
+"k": "これを何という？",
 "exp": "原子爆弾：広島と長崎に、アメリカが落とした爆弾。1945年8月6日に広島、9日に長崎へ落とされ、その年の終わりまでに、広島で約14万人、長崎で約7万人がなくなった。<br>💡1945年8月6日広島、8月9日長崎に落とされた。一発で町全体が破壊され、その年のうちに広島で約14万人、長崎で約7万人が亡くなった。放射線による被害は今も続く。日本は世界で唯一の戦争被爆国。"
 },
 {
@@ -805,6 +835,7 @@ const APP = {
 "五・一五事件"
 ],
 "ans": 0,
+"k": "この事件を何という？",
 "exp": "盧溝橋事件：1937年7月7日、北京の郊外で日本軍と中国軍がぶつかったできごと。これが日中戦争の始まりとなった。<br>💡北京郊外で日本軍と中国軍が衝突した事件。ここから日中戦争が始まった。満州事変（柳条湖事件）は満州だけの戦いだったが、日中戦争は中国全体との戦争になった点がちがう。"
 },
 {
@@ -816,6 +847,7 @@ const APP = {
 "太平洋戦争"
 ],
 "ans": 0,
+"k": "この戦いを何という？",
 "exp": "第二次世界大戦：1939年、ヒトラーのひきいるドイツがポーランドに攻めこみ、イギリスとフランスがドイツに宣戦して始まった戦争。ドイツ・イタリア・日本が、連合国と戦った。<br>💡1939年、ドイツがポーランドに攻めこみ、イギリス・フランスがドイツに宣戦して始まった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枢軸国</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">連合国</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ドイツ・イタリア・日本</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">イギリス・フランス・アメリカ・ソ連・中国など</td></tr></table></div>日本は1941年の太平洋戦争から本格的に加わった。1945年、ドイツ（5月）、日本（8月）の降伏で終わった。"
 },
 {
@@ -827,6 +859,7 @@ const APP = {
 "ベルサイユ条約"
 ],
 "ans": 0,
+"k": "これを何という？",
 "exp": "日独伊三国同盟：1940年、日本がフランス領インドシナの北部に軍を進めた直後に、ドイツ・イタリアと結んだ同盟。<br>💡1940年。ドイツがヨーロッパで勝ち進んでいたので、日本はドイツと手を組めば有利だと考えた。しかし、ドイツと戦うイギリスを支援するアメリカとの対立が決定的になった。"
 },
 {
@@ -838,6 +871,7 @@ const APP = {
 "国家総動員法"
 ],
 "ans": 0,
+"k": "このできごとを何という？",
 "exp": "皇民化政策：朝鮮や台湾の人々を「天皇の民」にしようとした政策。神社にお参りすることを強制し、朝鮮では名前を日本式に変えさせた（創氏改名）。男性は兵士として戦場に送られた。<br>💡朝鮮や台湾の人々を「天皇の民」にしようとした政策。日本語を使わせ、神社に参拝させ、朝鮮の人々には日本風の名前に変えさせた（創氏改名）。のちに労働者や兵士として動員された。"
 },
 {
@@ -849,7 +883,20 @@ const APP = {
 "太平洋戦争"
 ],
 "ans": 0,
+"k": "この戦いを何という？",
 "exp": "真珠湾攻撃：1941年12月8日、日本の海軍が、ハワイにあったアメリカ海軍の基地を飛行機でおそったこと。<br>💡1941年12月8日、日本海軍がハワイのアメリカ海軍基地を奇襲した。宣戦の通告が攻撃のあとになったため、アメリカは「リメンバー・パールハーバー」を合言葉に団結した。"
+},
+{
+"q": "この説明にあてはまる言葉は？　北の守りを固めるため、日本が結んだ、おたがいにせめないという約束。戦争の終わる直前に相手の国に破られた。",
+"opts": [
+"日ソ中立条約",
+"ポツダム宣言",
+"日独伊三国同盟",
+"二十一か条の要求"
+],
+"ans": 0,
+"k": "これを何という？",
+"exp": "日ソ中立条約：1941年、北の守りを固めるため、日本がソ連と結んだ、おたがいに戦わないという条約。<br>💡1941年4月、日本とソ連がおたがいに攻めないと約束した。北の守りを固め、石油などの資源を求めて南方に進むため。しかし1945年8月、ソ連はこの条約を破って日本に宣戦した。"
 }
 ]
 },
@@ -873,6 +920,7 @@ const APP = {
 "水素爆弾",
 "毒ガス"
 ],
+"k": "これを何という？",
 "exp": "原子爆弾<br>💡1945年8月6日広島、8月9日長崎に落とされた。一発で町全体が破壊され、その年のうちに広島で約14万人、長崎で約7万人が亡くなった。放射線による被害は今も続く。日本は世界で唯一の戦争被爆国。"
 },
 {
@@ -889,6 +937,7 @@ const APP = {
 "柳条湖事件",
 "五・一五事件"
 ],
+"k": "この事件を何という？",
 "exp": "盧溝橋事件<br>💡北京郊外で日本軍と中国軍が衝突した事件。ここから日中戦争が始まった。満州事変（柳条湖事件）は満州だけの戦いだったが、日中戦争は中国全体との戦争になった点がちがう。"
 },
 {
@@ -905,6 +954,7 @@ const APP = {
 "屯田兵",
 "大政翼賛会"
 ],
+"k": "この組織の名前は？",
 "exp": "関東軍<br>💡満州の日本の権益（南満州鉄道など）を守るために置かれた日本の陸軍。「関東」は中国の遼東半島のあたりの名前で、日本の関東地方ではない。政府の方針を無視して満州事変をおこした。"
 },
 {
@@ -921,6 +971,7 @@ const APP = {
 "日独伊三国同盟",
 "二十一か条の要求"
 ],
+"k": "これを何という？",
 "exp": "日ソ中立条約<br>💡1941年4月、日本とソ連がおたがいに攻めないと約束した。北の守りを固め、石油などの資源を求めて南方に進むため。しかし1945年8月、ソ連はこの条約を破って日本に宣戦した。"
 },
 {
@@ -937,6 +988,7 @@ const APP = {
 "日中戦争",
 "太平洋戦争"
 ],
+"k": "この戦いを何という？",
 "exp": "真珠湾攻撃<br>💡1941年12月8日、日本海軍がハワイのアメリカ海軍基地を奇襲した。宣戦の通告が攻撃のあとになったため、アメリカは「リメンバー・パールハーバー」を合言葉に団結した。"
 },
 {
@@ -953,6 +1005,7 @@ const APP = {
 "真珠湾攻撃",
 "沖縄戦"
 ],
+"k": "この戦いを何という？",
 "exp": "ミッドウェー海戦<br>💡1942年6月、日本海軍が主力の空母4隻を失った戦い。ここから戦争の流れが変わり、日本は負けつづけた。開戦からわずか半年後だった。"
 },
 {
@@ -969,6 +1022,7 @@ const APP = {
 "ポツダム宣言",
 "ベルサイユ条約"
 ],
+"k": "これを何という？",
 "exp": "日独伊三国同盟<br>💡1940年。ドイツがヨーロッパで勝ち進んでいたので、日本はドイツと手を組めば有利だと考えた。しかし、ドイツと戦うイギリスを支援するアメリカとの対立が決定的になった。"
 },
 {
@@ -985,6 +1039,7 @@ const APP = {
 "富国強兵",
 "国家総動員法"
 ],
+"k": "このできごとを何という？",
 "exp": "皇民化政策<br>💡朝鮮や台湾の人々を「天皇の民」にしようとした政策。日本語を使わせ、神社に参拝させ、朝鮮の人々には日本風の名前に変えさせた（創氏改名）。のちに労働者や兵士として動員された。"
 },
 {
@@ -1001,6 +1056,7 @@ const APP = {
 "リットン",
 "スターリン"
 ],
+"k": "この人物はだれ？",
 "exp": "ヒトラー<br>💡ドイツのナチスの指導者。世界恐慌で苦しむドイツで、ベルサイユ条約への不満を利用して政権をにぎった。ユダヤ人を迫害・虐殺した（ホロコースト）。ポーランドに攻めこんで第二次世界大戦を始めた。"
 },
 {
@@ -1017,7 +1073,110 @@ const APP = {
 "盧溝橋事件",
 "二・二六事件"
 ],
+"k": "この事件を何という？",
 "exp": "柳条湖事件<br>💡関東軍が自分たちで線路を爆破しながら、中国軍のしわざだと発表した。戦争を始めるための口実づくり。のちの盧溝橋事件（日中戦争のきっかけ）とまちがえないように。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">事件</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">始まった戦争</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">柳条湖事件（1931年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">満州事変</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">盧溝橋事件（1937年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日中戦争</td></tr></table></div>"
+},
+{
+"cloze": "ヒトラーのひきいるドイツがポーランドに攻めこみ、イギリスとフランスがドイツに宣戦して始まった戦争。ドイツ・イタリア・日本が、連合国と戦った。<br>👉 答え：＿＿",
+"ans": [
+"第二次世界大戦"
+],
+"kana": [
+"だいにじせかいたいせん"
+],
+"choices": [
+"第二次世界大戦",
+"第一次世界大戦",
+"日中戦争",
+"太平洋戦争"
+],
+"k": "この戦いを何という？",
+"exp": "第二次世界大戦<br>💡1939年、ドイツがポーランドに攻めこみ、イギリス・フランスがドイツに宣戦して始まった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">枢軸国</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">連合国</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ドイツ・イタリア・日本</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">イギリス・フランス・アメリカ・ソ連・中国など</td></tr></table></div>日本は1941年の太平洋戦争から本格的に加わった。1945年、ドイツ（5月）、日本（8月）の降伏で終わった。"
+},
+{
+"cloze": "盧溝橋事件をきっかけに始まり、相手の首都の南京を占領しても終わらず、長く続いた戦い。<br>👉 答え：＿＿",
+"ans": [
+"日中戦争"
+],
+"kana": [
+"にっちゅうせんそう"
+],
+"choices": [
+"日中戦争",
+"ミッドウェー海戦",
+"太平洋戦争",
+"第二次世界大戦"
+],
+"k": "この戦いを何という？",
+"exp": "日中戦争<br>💡1937年、北京郊外の盧溝橋で日中両軍が衝突したことから始まった全面戦争。日本は首都の南京を占領したが、中国は首都を奥地の重慶に移して抵抗を続けた。アメリカ・イギリスが中国を支援したので戦争は長引き、日本は物資が足りなくなった。"
+},
+{
+"cloze": "日本の陸軍がマレー半島に上陸し、海軍がハワイの真珠湾にあったアメリカ海軍の基地をおそって始まった戦い。その前にアメリカが日本への石油の輸出を止め、両国の対立が深まっていた。<br>👉 答え：＿＿",
+"ans": [
+"太平洋戦争"
+],
+"kana": [
+"たいへいようせんそう"
+],
+"choices": [
+"太平洋戦争",
+"日中戦争",
+"日露戦争",
+"第一次世界大戦"
+],
+"k": "この戦いを何という？",
+"exp": "太平洋戦争<br>💡日本がフランス領インドシナ南部に進むと、アメリカは日本への石油の輸出を禁止した（ABCD包囲陣）。石油の大部分をアメリカから輸入していた日本は、資源を求めて戦争にふみ切った。1941年12月8日、ハワイの真珠湾攻撃とマレー半島上陸で始まった。はじめは勝ち進んだが、ミッドウェー海戦から負けが続いた。"
+},
+{
+"cloze": "アメリカ・イギリス・中国の名前で出された、日本に無条件で降伏するよう求めた文書。日本の政府は、はじめこれを無視した。<br>👉 答え：＿＿",
+"ans": [
+"ポツダム宣言"
+],
+"kana": [
+"ぽつだむせんげん"
+],
+"choices": [
+"ポツダム宣言",
+"日ソ中立条約",
+"日独伊三国同盟",
+"ベルサイユ条約"
+],
+"k": "これを何という？",
+"exp": "ポツダム宣言<br>💡1945年7月、アメリカ・イギリス・中国の名で日本に無条件降伏を求めた宣言（のちにソ連も加わる）。日本はすぐに受け入れず、原爆の投下とソ連の参戦をまねいた。8月14日に受け入れを決めた。"
+},
+{
+"cloze": "日本が、欧米の植民地支配からアジアを解き放ち、日本を中心にともに栄える地域をつくると言ってかかげたことば。しかし実際には、占領した地域の独立を認めず、資源をうばった。<br>👉 答え：＿＿",
+"ans": [
+"大東亜共栄圏"
+],
+"kana": [
+"だいとうあきょうえいけん"
+],
+"choices": [
+"大東亜共栄圏",
+"皇民化政策",
+"富国強兵",
+"大政翼賛会"
+],
+"k": "この考えを何という？",
+"exp": "大東亜共栄圏<br>💡「アジアの国々を欧米の支配から解放し、日本を中心にともに栄える」というスローガン。実際には東南アジアの資源を手に入れるための戦争で、占領地の人々に日本語の教育や強制労働をおしつけ、反感を買った。"
+},
+{
+"cloze": "リトアニアの日本領事館にいたとき、国の指示にそむいてユダヤ人のためにビザを書きつづけ、約6000人の命を救った外交官（命のビザ）。<br>👉 答え：＿＿",
+"ans": [
+"杉原千畝"
+],
+"kana": [
+"すぎはらちうね"
+],
+"choices": [
+"杉原千畝",
+"吉野作造",
+"新渡戸稲造",
+"平塚らいてう"
+],
+"k": "この人物はだれ？",
+"exp": "杉原千畝<br>💡リトアニアの日本領事館にいた外交官。ナチスの迫害からのがれようとするユダヤ人に、本国の指示に反してビザ（日本を通る許可証）を発給し、約6000人の命を救った。"
 }
 ]
 },
@@ -1756,10 +1915,12 @@ const APP = {
 "満州の地図：Natural Earth（パブリックドメイン）の国境・州境データをもとに作成"
 ]
 };
+/* 話の流れ（APP.flow、nagare.js）がある時代は、話の順のステージ一覧にする */
+const NAGARE=!!(window.NAGARE_SETUP&&NAGARE_SETUP(APP));
 /* 分野ごとに分ける：?cat= の分野のステージだけにする。cat がなければ分野をえらぶ画面 */
 const DRILL_CAT=(function(){
   let c=""; try{c=new URLSearchParams(location.search).get("cat")||"";}catch(e){}
-  if(!window.CATS) return "";
+  if(!window.CATS||NAGARE) return "";
   const f=decodeURIComponent(location.pathname.split("/").pop()||"");
   const keep=APP.stages.filter(s=>CATS.catOf(f,s.name)===c);
   if(!c||!keep.length) return "";
@@ -1781,6 +1942,9 @@ function drillPick(){
 <script>
 const ICON={map:"🗾",sort:"🗂",match:"🔗",order:"⏳",pick:"🔍",type:"✍️",flow:"➡️",tf:"⭕"};
 const KIND={map:"地図でえらぶ",sort:"仕分け",match:"組み合わせ（ペア）",order:"ならべかえ",pick:"選択肢でこたえる",type:"記述（書いてこたえる）",flow:"流れをつなげ（ならべかえ）",tf:"〇×（正誤）"};
+/* リレーは🔗、難問は🔥（2026-12-23 木野さん） */
+function icOf(s){ return s.icon||(s.relay?"🔗":/^🔥/.test(s.name)?"🔥":ICON[s.type]); }
+function nmOf(s){ return s.name.replace(/^🔥/,""); }
 const MK=["ア","イ","ウ","エ","オ"];
 const app=document.getElementById("app"), topEl=document.getElementById("top"), pbar=document.getElementById("pbar"), pfill=document.getElementById("pfill");
 let G={best:{}}, S=null;
@@ -1852,7 +2016,7 @@ function earnBadge(stages,long){ try{ return window.HUBKIT&&HUBKIT.earnBadge?HUB
 function header(){
   if(!S){topEl.innerHTML=`<a class="home" href="index.html" title="時代・分野えらびにもどる" aria-label="時代・分野えらびにもどる" style="text-decoration:none;display:flex;align-items:center;justify-content:center">↩️</a><a class="pill" href="index.html" style="flex:1;text-decoration:none;color:inherit">時代・分野えらびにもどる</a>`;pbar.style.display="none";return;}
   const st=APP.stages[S.si];
-  topEl.innerHTML=`<button class="home" onclick="goTitle()" title="ステージ一覧にもどる" aria-label="ステージ一覧にもどる">↩️</button><span class="pill" style="flex:1">${ICON[st.type]} ${st.name}</span>`;
+  topEl.innerHTML=`<button class="home" onclick="goTitle()" title="ステージ一覧にもどる" aria-label="ステージ一覧にもどる">↩️</button><span class="pill" style="flex:1">${icOf(st)} ${nmOf(st)}</span>`;
   pbar.style.display="block"; pfill.style.width=(S.done/S.count*100)+"%";
 }
 
@@ -1867,7 +2031,7 @@ function goTitle(){
     <button class="btn main" onclick="startRun(APP.stages.map((s,i)=>i))">全ステージに挑戦（${APP.stages.length}ステージ）</button>
     ${earnBadge(APP.stages)?`<div class="small" style="margin-top:6px">${earnBadge(APP.stages)}　<span style="opacity:.8">きょう、1回目で正解するとコインがもらえる問題の数</span></div>`:""}
     <div style="text-align:left;margin-top:16px;font-weight:800">📚 ステージをえらぶ</div>
-    ${APP.stages.map((s,i)=>`<button class="stagebtn" onclick="startRun([${i}])"><span class="ic">${ICON[s.type]}</span><span><span class="small">${KIND[s.type]}</span><br>${PICMAIN(s)?"🖼 ":""}${s.name}</span><span class="st">${G.best[i]!=null?"ベスト "+G.best[i]+"%":""}${earnBadge([s])?"<br>"+earnBadge([s]):""}</span></button>`).join("")}
+    ${APP.stages.map((s,i)=>`<button class="stagebtn" onclick="startRun([${i}])"><span class="ic">${icOf(s)}</span><span><span class="small">${KIND[s.type]}</span><br>${PICMAIN(s)?"🖼 ":""}${nmOf(s)}</span><span class="st">${G.best[i]!=null?"ベスト "+G.best[i]+"%":""}${earnBadge([s])?"<br>"+earnBadge([s]):""}</span></button>`).join("")}
     <p class="small" style="margin-top:14px">1回目で正解した問題の割合が「正答率」だよ。まちがえたところは最後にまとめて復習できるよ。</p>
     ${APP.credits?`<details class="credits"><summary>🖼 画像の出典</summary><ul>${APP.credits.map(c=>`<li>${c}</li>`).join("")}</ul></details>`:""}
   </div>`;
@@ -1952,7 +2116,7 @@ function pTap(ev){
 function playMap(st){
   /* 地図ごとにまとめて、地図の中では順番をまぜる */
   const vs=[]; st.qs.forEach(q=>{ if(!vs.includes(q.v)) vs.push(q.v); });
-  S.mq=(o=>[].concat(...vs.map(v=>o.filter(i=>st.qs[i].v===v))))(chainOrder(st)); S.qk=0; drawMap(st);
+  S.mq=(u=>[].concat(...vs.map(v=>[].concat(...u.filter(g=>st.qs[g[0]].v===v)))))(shuffle(chainUnits(st))); S.qk=0; drawMap(st);
 }
 function drawMap(st){
   const q=st.qs[S.mq[S.qk]], M=MAPS[q.v], B=M.base?MAPS[M.base]:M; S.mmiss=false; S.mdone=false; S.mwrong={}; S.mh=0; S.mqr=QR(st,q.q);
@@ -2245,7 +2409,7 @@ function drawPick(st){
   const q=st.qs[S.qs[S.qk]]; S.pmiss=0; S.po=shuffle(q.opts.map((x,i)=>i));
   app.innerHTML=`<div class="card">
     <div class="small">${S.qk+1} / ${st.qs.length}</div>
-    <div class="q">${q.q||st.ask}</div>${QR(st,pickQ(st,q))}
+    <div class="q">${QTX(q,q.q||st.ask)}</div>${QR(st,pickQ(st,q))}
     ${pic(q.img,q.cap)}
     ${S.po.map((i,k)=>`<button class="opt" id="p${i}" onclick="pPick(${i})"><span class="mk">${MK[k]}</span><span>${q.opts[i]}</span></button>`).join("")}
     <div id="fb"></div>
@@ -2256,7 +2420,7 @@ function pPick(i){
   const el=document.getElementById("p"+i);
   HUB.log({sec:st.name, q:pickQ(st,q), ans:q.opts[i], ok:i===q.ans, correct:q.opts[q.ans], kind:"選択"});
   if(i===q.ans){
-    const prec={si:S.si,q:(q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")};
+    const prec={si:S.si,q:QTX(q,q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")};
     if(!S.pmiss) mark(true); else if(S.pmiss===1) half(prec); else mark(false,prec);
     stepDone();
     document.querySelectorAll(".opt").forEach(b=>b.disabled=true); el.classList.add("ok");
@@ -2268,7 +2432,7 @@ function pPick(i){
     S.pmiss=(S.pmiss||0)+1;
     el.classList.add("ng","shake"); el.disabled=true;
     if(q.opts.length===2){
-      mark(false,{si:S.si,q:(q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")});
+      mark(false,{si:S.si,q:QTX(q,q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")});
       stepDone();
       document.querySelectorAll(".opt").forEach(b=>b.disabled=true); document.getElementById("p"+q.ans).classList.add("ok");
       const last=S.qk===st.qs.length-1;
@@ -2287,7 +2451,7 @@ function drawType(st){
   renderType(st,q);
 }
 function renderType(st,q,msg){
-  const clz=q.cloze?`<div class="cloze">${q.cloze.replace("＿＿",'<span class="blank">？</span>')}</div>`:"";
+  const clz=q.cloze&&!q.k?`<div class="cloze">${q.cloze.replace("＿＿",'<span class="blank">？</span>')}</div>`:"";
   const hints=q.hints?`<ul class="hints" id="hintsUL">${q.hints.slice(0,S.hn).map((h,k)=>`<li><span class="hn">ヒント${k+1}</span>${h}</li>`).join("")}</ul>`:"";
   const more=q.hints&&S.hn<q.hints.length?`<button class="btn sub" style="flex:1" onclick="S.hn++;renderType(APP.stages[S.si],APP.stages[S.si].qs[S.qs[S.qk]])">ヒントをもう1つ 💡</button>`:"";
   let body;
@@ -2301,7 +2465,7 @@ function renderType(st,q,msg){
   }
   app.innerHTML=`<div class="card">
     <div class="small">${S.qk+1} / ${st.qs.length}${q.hints?`　（ヒントが少ないほどすごい！）`:""}</div>
-    <div class="q">${q.q||st.q||st.ask||""}</div>${S.tqr||""}
+    <div class="q">${QTX(q,q.q||st.q||st.ask||"")}</div>${S.tqr||""}
     ${pic(q.img,q.cap)}${clz}${hints}${body}
     <div id="fb">${msg||""}</div>
   </div>`;
@@ -2324,7 +2488,7 @@ function tSubmit(){
 }
 function TQ(st,q){ return (q.cloze||q.q||st.q||st.ask||"")+(q.hints&&q.hints[0]?"（ヒント1："+q.hints[0]+"）":""); }
 function tGive(){ const st=APP.stages[S.si]; const q=st.qs[S.qs[S.qk]]; HUB.log({sec:st.name, q:TQ(st,q), step:"記述", ans:"（わからない）", ok:false, correct:q.ans[0], kind:"記述"}); tFail(st,q,""); }
-function tRec(q){ return {si:S.si,q:(q.cloze||q.q||"")+(q.hints?"<br>"+q.hints.join("／"):""),a:q.ans[0]}; }
+function tRec(q){ return {si:S.si,q:QTX(q,q.cloze||q.q||"")+(q.hints?"<br>"+q.hints.join("／"):""),a:q.ans[0]}; }
 function tFail(st,q,v){
   S.tpen=true;
   S.tfb=true; S.to=null;
@@ -2348,7 +2512,7 @@ function tDone(st,q,head){
   setTimeout(()=>{const f=document.getElementById("fb");if(!f)return;const b=f.querySelector(".btn.main")||(f.nextElementSibling&&f.nextElementSibling.matches(".btn")?f.nextElementSibling:null);(b||f).scrollIntoView({behavior:"smooth",block:b?"end":"center"});},60);
 }
 
-if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
+if(NAGARE) header(); else if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 /* 再読み込みしても、とちゅうの問題からつづける（2026-12-20 Museの報告）。
    問題を出すたびに S をこのタブの sessionStorage に入れ、ページを開き直したら同じ問題から。ステージ結果・一覧にもどると消す */
 const SNAPK="hub-snap:"+(location.pathname.split("/").pop()||"index.html")+location.search.replace(/[?&]v=[^&]*/,"");
@@ -2387,6 +2551,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612232154"></script>
+<script src="tf.js?v=202612232207"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>

@@ -444,6 +444,64 @@ def same_kind(g,ws,words,rnd,n):
         i=EORD.index(g['e']) if g['e'] in EORD else 0
         add([x for x in G if x['e'] in EORD and i-EORD.index(x['e'])>2])
     return out[:n]
+def kikikata(w,k,opts):
+    """説明のあとの聞き方（drills/kikikata.txt）。「天皇」「何氏」のように聞いて、当てはまる選択肢が1つだけなら止める"""
+    a=KIKI['w'].get(w) or KIKI['k'].get(k)
+    if not a: KERR.append(f"kikikata.txt：「{w}」（{k}）の聞き方がない"); return ''
+    for n in ('天皇','氏','寺','城','幕府','党','時代','文化','改革','遺跡','古墳','藩','事件','条約','貿易','家','工場','執権'):
+        if ('この'+n in a or '何'+n in a) and opts[0].endswith(n) and sum(o.endswith(n) for o in opts)<2: KERR.append(f"kikikata.txt：「{w}」は「{a}」と聞くと1つにしぼれる：{opts}")
+    return a
+KERR=[]
+KIKI={'k':{},'w':{}}; _s=None
+for _l in open(os.path.join(root,'drills','kikikata.txt'),encoding='utf-8'):
+    _l=_l.strip()
+    if _l.startswith('## '): _s=KIKI['k' if '種類' in _l else 'w']; continue
+    if not _l or _l[0]=='#': continue
+    for _w in ([_l.split('=')[0]] if _s is KIKI['k'] else _l.split('=')[0].split()): _s[_w]=_l.split('=')[1]
+FALLC={"政治":"seiji","社会・経済":"keizai","文化":"bunka","外交":"gaikou"}
+def nagare(eid,stages,cats):
+    """drills/nagare/<時代>.txt（話の流れ）→ APP.flow。もとの問題は動かさず、場所（ステージの番号・問題の番号）だけを書く。
+    ## 名前｜絵文字｜はじめの一言 ／ w 言葉 ／ t 問題文のはじめ（｜ステージ名か選択肢の一部） ／ t[文化] … で分野を決める ／ → 引きの一文 ／ @ ステージ名（そのまま残す） ／ - 外した問題のメモ"""
+    fp=os.path.join(root,'drills','nagare',eid+'.txt')
+    if not os.path.exists(fp): return None
+    cat=dict((a,b) for a,b in cats); P={}; Ty={}; O=[]; used=set()
+    for si,s in enumerate(stages):
+        for qi,q in enumerate(s['qs']):
+            if s['type']=='pick' and '（説明→言葉）' in s['name']: P[q['opts'][q['ans']]]=[si,qi]
+            elif s['type']=='type' and '（書いてみよう）' in s['name']: Ty[q['ans'][0]]=[si,qi]
+            elif not s.get('relay') and not s['name'].startswith('🔥'): O.append((si,qi,q['q'],s['name']+' '+' '.join(q.get('opts',[]))))
+    F=[]; cur=None
+    for l in open(fp,encoding='utf-8'):
+        l=l.strip()
+        if not l or l[0] in '#-' and not l.startswith('## '): continue
+        if l.startswith('## '):
+            a=l[3:].split('｜'); cur={"name":a[0],"icon":a[1],"intro":a[2],"src":[]}; F.append(cur); continue
+        if l.startswith('@ '):
+            if l[2:] not in [s['name'] for s in stages]: raise SystemExit(f"nagare/{eid}：ステージ「{l[2:]}」がない")
+            F.append({"keep":l[2:]}); used|={(si,qi) for si,s in enumerate(stages) if s['name']==l[2:] for qi in range(len(s['qs']))}; continue
+        if l.startswith('→ '): cur['src'][-1]['n']=l[2:]; continue
+        m=re.match(r'([wt])(?:\[(.+?)\])? (.+)$',l)
+        if not m: raise SystemExit(f"nagare/{eid}：読めない行：{l}")
+        c=FALLC.get(m[2]) if m[2] else None
+        if m[1]=='w':
+            w=m[3]; p=P.get(w); t=Ty.get(w)
+            if not (p or t): raise SystemExit(f"nagare/{eid}：言葉「{w}」の問題がない")
+            d={"c":c or cat[stages[(p or t)[0]]['name']],"w":w}
+            if p: d['p']=p; used.add(tuple(p))
+            if t: d['t']=t; used.add(tuple(t))
+        else:
+            a,_,b=m[3].partition('｜'); h=[x for x in O if x[2].startswith(a) and b in x[3]]
+            if len(h)!=1: raise SystemExit(f"nagare/{eid}：「{m[3]}」が{len(h)}問に当てはまる")
+            r=[h[0][0],h[0][1]]; c=c or cat[stages[r[0]]['name']]
+            if c not in FALLC.values(): raise SystemExit(f"nagare/{eid}：「{m[3]}」は分野を [文化] のように書く")
+            d={"c":c,"r":r}
+            if tuple(r) in used: raise SystemExit(f"nagare/{eid}：「{m[3]}」が2回")
+            used.add(tuple(r))
+        cur['src'].append(d)
+    rest=[(stages[si]['name'],(stages[si]['qs'][qi].get('opts') or [''])[0] if '説明→' in stages[si]['name'] else stages[si]['qs'][qi]['ans'][0] if '書いて' in stages[si]['name'] else stages[si]['qs'][qi]['q']) for si,s in enumerate(stages) if s['type']!='map' and not s.get('relay') and not s['name'].startswith('🔥') for qi in range(len(s['qs'])) if (si,qi) not in used]
+    NOKORI[eid]=rest
+    return F
+NOKORI={}
 def tsunagi():
     """drills/tsunagi.txt（つながる組）を {時代:{ステージ名:[[問題,引き,問題,…],…]}} にする"""
     T={}; e=s=None
@@ -472,7 +530,6 @@ def chain(eid,stages):
                 if len(hit)!=1 or hit[0] in seen: raise SystemExit(f"tsunagi.txt：{eid}「{s['name']}」の「{key}」が{len(hit)}問に当てはまる（または2回目）")
                 g.append(hit[0]); seen.add(hit[0])
             if len(grp)%2==0 or len(g)<2: raise SystemExit(f"tsunagi.txt：{eid}「{s['name']}」の組の形がおかしい：{grp[0]}")
-            if s['type']=='map' and len({s['qs'][i]['v'] for i in g})>1: raise SystemExit(f"tsunagi.txt：地図のちがう問題が同じ組：{grp[0]}")
             out.append({"g":g,"n":grp[1::2]})
         if out: s['chain']=out
 out={}
@@ -495,8 +552,9 @@ for eid,ename,esub in ERAS:
             if not cl: continue
             lk=leaks(cl[1],base(g['w']),opts[1:])
             if lk: LEAKS.append(f"{eid} {cname} {base(g['w'])} {lk} 説明：{cl[1][:40]}")
+            kk=kikikata(base(g['w']),g['k'],opts) if cl[0]=='desc' else ""
             qtxt=("この説明にあてはまる言葉は？　"+cl[1]) if cl[0]=='desc' else ("（　　　）にあてはまる言葉は？　"+cl[1])
-            if base(g['w']) not in NOPICK and g['w'] not in NOANS and base(g['w']) not in NOANS: qs.append({"q":qtxt,"opts":opts,"ans":0,"exp":base(g['w'])+("" if (cl[0]=='desc' and cl[1]==g['d'] and g.get('x')) else "："+g['d'])+("<br>💡"+xs(g['x']) if g.get('x') else "")+hk(g['w'])})
+            if base(g['w']) not in NOPICK and g['w'] not in NOANS and base(g['w']) not in NOANS: qs.append({"q":qtxt,"opts":opts,"ans":0,"k":kk,"exp":base(g['w'])+("" if (cl[0]=='desc' and cl[1]==g['d'] and g.get('x')) else "："+g['d'])+("<br>💡"+xs(g['x']) if g.get('x') else "")+hk(g['w'])})
             kana=[g['r'].replace('・','')]
             # 空欄は言葉全体（「＿＿」）、正解も言葉全体。前は「＿＿事件」と出して「足尾鉱毒事件／足尾鉱毒」の両方を正解にしていたが、空欄と正解がずれるのでやめた（2026-12-20 木野さん）
             w0=base(g['w']); ans=[w0]; kn=list(kana)
@@ -504,12 +562,16 @@ for eid,ename,esub in ERAS:
                 ans=ans+[a1]; kn=kn+[k1]
             if cl[0]=='desc': cz=cl[1]+"<br>👉 答え：＿＿"
             else: cz=cl[1].replace('（　　　）','＿＿')
-            if g['w'] not in NOANS and base(g['w']) not in NOANS and base(g['w']) not in NOTYPE: ts.append({"cloze":cz,"ans":ans,"kana":kn,"choices":opts,"exp":w0+("<br>💡"+xs(g['x']) if g.get('x') else "")+hk(g['w'])})
+            if g['w'] not in NOANS and base(g['w']) not in NOANS and base(g['w']) not in NOTYPE: ts.append({"cloze":cz,"ans":ans,"kana":kn,"choices":opts,"k":kk,"exp":w0+("<br>💡"+xs(g['x']) if g.get('x') else "")+hk(g['w'])})
         rnd.shuffle(qs); rnd.shuffle(ts)
+        # えらぶ15問・書く10問まで。どちらかに入った言葉は、もう一方の形も後ろに足す（話の流れで「えらぶ→次からは書く」にするため。前からある問題の番号は変わらない。2026-12-23）
+        _w=lambda q:q["opts"][q["ans"]] if "opts" in q else q["ans"][0]
+        has={_w(q) for q in qs[:15]}|{_w(q) for q in ts[:10]}
+        qs=qs[:15]+[q for q in qs[15:] if _w(q) in has]; ts=ts[:10]+[q for q in ts[10:] if _w(q) in has]
         n1=f"{cname}のことば①（説明→言葉）"; n2=f"{cname}のことば②（書いてみよう）"
         if qs:
-            stages.append({"type":"pick","name":n1,"intro":f"{ename}の{cname}の言葉。説明を読んで、あてはまる言葉をえらぼう。","ask":"あてはまる言葉は？","qs":qs[:15]})
-            stages.append({"type":"type","name":n2,"intro":f"{ename}の{cname}の言葉を漢字で書けるかな？ひらがなで読みが合っていたら教えてくれるよ。","q":"説明を読んで、＿＿に入る言葉を書こう","qs":ts[:10]})
+            stages.append({"type":"pick","name":n1,"intro":f"{ename}の{cname}の言葉。説明を読んで、答えをえらぼう。","ask":"あてはまる言葉は？","qs":qs})
+            stages.append({"type":"type","name":n2,"intro":f"{ename}の{cname}の言葉を漢字で書けるかな？ひらがなで読みが合っていたら教えてくれるよ。","q":"説明を読んで、＿＿に入る言葉を書こう","qs":ts})
             cats+= [[n1,cid],[n2,cid]]
         # 言葉が少ない分野は、同じ時代のほかの分野の言葉もまぜて正誤問題をつくる（分野がすこし重なってもよい）
         TFMIN=6   # 5語だけだと正誤が2問だけになるので、6語未満はほかの分野もまぜる（2026-12-21）
@@ -522,9 +584,9 @@ for eid,ename,esub in ERAS:
     # 地名・地図（drills/maps.json → tools/mkmap.py が maps.js を書く）
     MJ=json.load(open(os.path.join(root,'drills','maps.json'),encoding='utf-8'))
     if eid in MJ:
-        mq=[dict(q,v="%s_%d"%(eid,k)) for k,m in enumerate(MJ[eid]) for q in m['qs']]
+        mq=[dict({a:b for a,b in q.items() if a!='map'},v="%s_%d"%(eid,q.get('map',k))) for k,m in enumerate(MJ[eid]) for q in m['qs']]
         nm="地図でさがせ！"
-        npf=sum(m["base"].endswith("_pf") for m in MJ[eid]); tap="都道府県" if npf==len(MJ[eid]) else "●や都道府県" if npf else "●"
+        npf=sum(1 for q in mq if MJ[eid][int(q["v"].split("_")[1])]["base"].endswith("_pf")); tap="都道府県" if npf==len(mq) else "●や都道府県" if npf else "●"
         stages.append({"type":"map","name":nm,"intro":f"{ename}の地名を、地図の上でさがそう。{tap}をタップして答えてね。","qs":mq})
         cats.append([nm,"chimei"])
     # 手作りの問題（drills/extra/<時代>.json）を、その分野のあとに足す
@@ -541,14 +603,17 @@ for eid,ename,esub in ERAS:
             XCRED+=[q['credit'] for q in X1['qs'] if q.get('credit') and q['credit'] not in XCRED]
     if not stages: continue
     chain(eid,stages)
+    flow=nagare(eid,stages,cats)
     title=f"{ename} 分野別ドリル"
     APP={"id":"drill-"+eid,"icon":"📝","title":title,"sub":(esub or ename)+"<br>政治・社会と経済・文化・外交の言葉を、分野ごとに練習しよう",
          "host":{"face":"🦉","name":"ドリルの先生","say":"分野ごとに言葉を練習するよ。説明を読んで、どの言葉か考えよう！"},
          "ranks":[{"min":95,"name":"ことば博士","face":"🎓","msg":"ほぼ完ぺき！"},{"min":80,"name":"老中級","face":"🎖️","msg":"まちがえたところだけ見直そう。"},{"min":60,"name":"見習い役人","face":"📜","msg":"いい調子。📖の辞書で説明を読み直そう。"},{"min":0,"name":"寺子屋の子","face":"🌱","msg":"ここから！まちがえたステージをもう一度。"}],
          "stages":stages,"credits":["地図：地球地図日本（国土地理院）の都道府県境データ（dataofjapan/land）と、Natural Earth の陸地・湖のデータをもとに作成"]+XCRED}
+    if flow: APP["flow"]=flow
     html=tpl.replace('__TITLE__',title).replace('__ID__','drill-'+eid).replace('__APP__',json.dumps(APP,ensure_ascii=False,indent=0))
     open(os.path.join(root,f'drill-{eid}.html'),'w',encoding='utf-8').write(html)
     out[f'drill-{eid}.html']={"era":eid,"name":ename,"title":title,"cats":cats,"n":sum(len(s['qs']) for s in stages)}
+    if flow: out[f'drill-{eid}.html']["flow"]=[[f.get("keep") or f["name"],f.get("icon",""),len(f["src"]) if "src" in f else 0] for f in flow]
 # 総合テストで「えらんだ時代だけ」から選択肢を作り直すための表
 KD={base(g['w']):g['k'] for g in G if base(g['w']) not in NOTERM}
 REL=[[a,x] for a,v in HIER.items() for x in v.split()]
@@ -558,3 +623,6 @@ for k,v in out.items(): print(k,v['n'],len(v['cats']))
 if LEAKS:
     print("\n⚠ 説明に答えの一部・略称が入っている問題（drills/qtext.txt で書きかえる）:",len(LEAKS))
     for x in LEAKS: print("  ",x)
+for e,L in NOKORI.items():
+    if '-v' in __import__('sys').argv: print("\n["+e+"] 話の流れに入れていない問題",len(L)); [print("  ",a,"／",b) for a,b in L]
+if KERR: raise SystemExit("\n".join(KERR))

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612232154"></script><script src="admin.js?v=202612232154"></script>
+<head><script src="cloud.js?v=202612232207"></script><script src="admin.js?v=202612232207"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>大正 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612232154"></script><script src="hubkit.js?v=202612232154"></script><script src="imgsrc.js?v=202612232154"></script><script src="items.js?v=202612232154"></script><script src="maps.js?v=202612232154"></script><script src="cats.js?v=202612232154"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612232207"></script><script src="hubkit.js?v=202612232207"></script><script src="imgsrc.js?v=202612232207"></script><script src="items.js?v=202612232207"></script><script src="maps.js?v=202612232207"></script><script src="cats.js?v=202612232207"></script><script src="stinfo.js?v=202612232207"></script><script src="nagare.js?v=202612232207"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -225,7 +225,7 @@ const APP = {
 {
 "type": "pick",
 "name": "政治のことば①（説明→言葉）",
-"intro": "大正の政治の言葉。説明を読んで、あてはまる言葉をえらぼう。",
+"intro": "大正の政治の言葉。説明を読んで、答えをえらぼう。",
 "ask": "あてはまる言葉は？",
 "qs": [
 {
@@ -237,6 +237,7 @@ const APP = {
 "小村寿太郎"
 ],
 "ans": 0,
+"k": "この政治家はだれ？",
 "exp": "尾崎行雄<br>💡第一次護憲運動の中心人物。「憲政の神様」とよばれた。犬養毅とともに桂内閣をたおした。"
 },
 {
@@ -248,6 +249,7 @@ const APP = {
 "吉野作造"
 ],
 "ans": 0,
+"k": "この人物はだれ？",
 "exp": "平塚らいてう：1911年、女性だけでつくる雑誌『青鞜』を始め、女性の新しい生き方をうったえた人物。1920年には市川房枝らと、女性も政治に参加できるよう求める運動を始めた。<br>💡雑誌『青鞜』で「元始、女性は実に太陽であった」と書き、女性の解放をよびかけた。市川房枝らと新婦人協会をつくり、女性の政治参加を求めた。"
 },
 {
@@ -259,6 +261,7 @@ const APP = {
 "大日本帝国憲法"
 ],
 "ans": 0,
+"k": "この決まりの名前は？",
 "exp": "普通選挙法：1925年、加藤高明内閣のときにできた、納める税の額に関係なく満25歳以上のすべての男子に選挙権をあたえた法律。選挙権をもつ人は約4倍にふえた。<br>💡1925年、納税額の制限をなくし、25歳以上のすべての男子に選挙権をあたえた。有権者は約4倍にふえた。ただし女性の選挙権はまだなかった。同じ年に治安維持法もつくられた。"
 },
 {
@@ -270,6 +273,7 @@ const APP = {
 "吉野作造"
 ],
 "ans": 0,
+"k": "この人物はだれ？",
 "exp": "市川房枝<br>💡平塚らいてうと新婦人協会をつくり、女性の参政権を求めた。戦後、参議院議員として長く活やくした。女性の選挙権が実現したのは戦後の1945年。"
 },
 {
@@ -281,6 +285,7 @@ const APP = {
 "大日本帝国憲法"
 ],
 "ans": 0,
+"k": "この決まりの名前は？",
 "exp": "治安維持法：1925年、普通選挙法とほとんど同じときにつくられた、社会主義の運動を取りしまるための法律。のちには平和や自由をうったえる人々まで取りしまりの対象になった。<br>💡普通選挙で労働者や農民が政治に参加すると、社会主義の考えが広がるのをおそれ、取りしまるためにつくった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">普通選挙法</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">治安維持法</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">年</th><td colspan=\"2\">1925年（同じ年）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ねらい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">選挙権を広げる（アメ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">社会主義の運動を取りしまる（ムチ）</td></tr></table></div>ソ連と国交を結んだことも背景にある。のちに取りしまりの範囲が広げられ、戦争に反対する人々もとらえられた。"
 },
 {
@@ -292,6 +297,7 @@ const APP = {
 "新婦人協会"
 ],
 "ans": 0,
+"k": "この組織の名前は？",
 "exp": "全国水平社：1922年、身分のしくみがなくなったあとも差別に苦しめられてきた人々が、京都で結成した団体。結成の大会で水平社宣言を出した。<br>💡明治の解放令のあとも差別に苦しんできた人々が、1922年に自分たちの力で差別をなくそうとつくった団体。「人の世に熱あれ、人間に光あれ」という宣言で知られる。"
 },
 {
@@ -303,6 +309,7 @@ const APP = {
 "富国強兵"
 ],
 "ans": 0,
+"k": "この考えを何という？",
 "exp": "民本主義<br>💡「民主主義」と言うと天皇主権の憲法とぶつかるので、「民本主義」という言葉を使った。主権がだれにあるかは問わず、政治の目的と方法を民衆中心にしようという考え。"
 },
 {
@@ -314,6 +321,7 @@ const APP = {
 "小村寿太郎"
 ],
 "ans": 0,
+"k": "この政治家はだれ？",
 "exp": "犬養毅<br>💡のちに首相となったが、五・一五事件で殺された。"
 },
 {
@@ -325,6 +333,7 @@ const APP = {
 "新渡戸稲造"
 ],
 "ans": 0,
+"k": "この人物はだれ？",
 "exp": "吉野作造<br>💡民本主義を説いた政治学者。天皇主権の憲法の下でも、政治は民衆の意向にもとづき、民衆の幸福のために行われるべきだと主張した。普通選挙と政党内閣の実現を求めた。"
 },
 {
@@ -336,6 +345,7 @@ const APP = {
 "岩倉具視"
 ],
 "ans": 0,
+"k": "この政治家はだれ？",
 "exp": "原敬：米騒動のあとの1918年に首相となり、立憲政友会の党員を中心に、初めての本格的な政党内閣をつくった人物。爵位をもたない初めての首相で「平民宰相」とよばれたが、普通選挙には反対した。<br>💡立憲政友会の総裁。爵位をもたない「平民宰相」とよばれた。陸軍・海軍・外務以外の大臣を政友会の党員で固めた、初めての本格的な政党内閣をつくった。ただし普通選挙には慎重で、選挙権の納税額を3円に下げるにとどめた。東京駅で暗殺された。"
 },
 {
@@ -347,6 +357,7 @@ const APP = {
 "五・四運動"
 ],
 "ans": 0,
+"k": "この運動を何という？",
 "exp": "護憲運動：1912年、長州出身の桂太郎が3度目の内閣をつくると、尾崎行雄や犬養毅らが「憲法にもとづく政治を守れ」と始めた運動。翌年、民衆が議会を取りかこみ、桂内閣は総辞職においこまれた。<br>💡「憲法にもとづく政治を守れ（護憲）」「藩閥の政治をやめろ（閥族打破）」と求めた運動。第一次（1912〜13年）では、国民の運動で桂太郎内閣がたおれた。民衆の力で内閣がたおれた初めての例で、大正デモクラシーの始まり。"
 }
 ]
@@ -371,6 +382,7 @@ const APP = {
 "市川房枝",
 "新渡戸稲造"
 ],
+"k": "この人物はだれ？",
 "exp": "吉野作造<br>💡民本主義を説いた政治学者。天皇主権の憲法の下でも、政治は民衆の意向にもとづき、民衆の幸福のために行われるべきだと主張した。普通選挙と政党内閣の実現を求めた。"
 },
 {
@@ -387,6 +399,7 @@ const APP = {
 "五か条の御誓文",
 "大日本帝国憲法"
 ],
+"k": "この決まりの名前は？",
 "exp": "普通選挙法<br>💡1925年、納税額の制限をなくし、25歳以上のすべての男子に選挙権をあたえた。有権者は約4倍にふえた。ただし女性の選挙権はまだなかった。同じ年に治安維持法もつくられた。"
 },
 {
@@ -403,6 +416,7 @@ const APP = {
 "板垣退助",
 "小村寿太郎"
 ],
+"k": "この政治家はだれ？",
 "exp": "尾崎行雄<br>💡第一次護憲運動の中心人物。「憲政の神様」とよばれた。犬養毅とともに桂内閣をたおした。"
 },
 {
@@ -419,6 +433,7 @@ const APP = {
 "帝国主義",
 "富国強兵"
 ],
+"k": "この考えを何という？",
 "exp": "民本主義<br>💡「民主主義」と言うと天皇主権の憲法とぶつかるので、「民本主義」という言葉を使った。主権がだれにあるかは問わず、政治の目的と方法を民衆中心にしようという考え。"
 },
 {
@@ -435,6 +450,7 @@ const APP = {
 "日本農民組合",
 "新婦人協会"
 ],
+"k": "この組織の名前は？",
 "exp": "全国水平社<br>💡明治の解放令のあとも差別に苦しんできた人々が、1922年に自分たちの力で差別をなくそうとつくった団体。「人の世に熱あれ、人間に光あれ」という宣言で知られる。"
 },
 {
@@ -451,6 +467,7 @@ const APP = {
 "津田梅子",
 "吉野作造"
 ],
+"k": "この人物はだれ？",
 "exp": "市川房枝<br>💡平塚らいてうと新婦人協会をつくり、女性の参政権を求めた。戦後、参議院議員として長く活やくした。女性の選挙権が実現したのは戦後の1945年。"
 },
 {
@@ -467,6 +484,7 @@ const APP = {
 "津田梅子",
 "吉野作造"
 ],
+"k": "この人物はだれ？",
 "exp": "平塚らいてう<br>💡雑誌『青鞜』で「元始、女性は実に太陽であった」と書き、女性の解放をよびかけた。市川房枝らと新婦人協会をつくり、女性の政治参加を求めた。"
 },
 {
@@ -483,6 +501,7 @@ const APP = {
 "五か条の御誓文",
 "大日本帝国憲法"
 ],
+"k": "この決まりの名前は？",
 "exp": "治安維持法<br>💡普通選挙で労働者や農民が政治に参加すると、社会主義の考えが広がるのをおそれ、取りしまるためにつくった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">普通選挙法</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">治安維持法</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">年</th><td colspan=\"2\">1925年（同じ年）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">ねらい</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">選挙権を広げる（アメ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">社会主義の運動を取りしまる（ムチ）</td></tr></table></div>ソ連と国交を結んだことも背景にある。のちに取りしまりの範囲が広げられ、戦争に反対する人々もとらえられた。"
 },
 {
@@ -499,6 +518,7 @@ const APP = {
 "小作争議",
 "五・四運動"
 ],
+"k": "この運動を何という？",
 "exp": "護憲運動<br>💡「憲法にもとづく政治を守れ（護憲）」「藩閥の政治をやめろ（閥族打破）」と求めた運動。第一次（1912〜13年）では、国民の運動で桂太郎内閣がたおれた。民衆の力で内閣がたおれた初めての例で、大正デモクラシーの始まり。"
 },
 {
@@ -515,7 +535,25 @@ const APP = {
 "陸奥宗光",
 "小村寿太郎"
 ],
+"k": "この政治家はだれ？",
 "exp": "犬養毅<br>💡のちに首相となったが、五・一五事件で殺された。"
+},
+{
+"cloze": "米騒動のあとの首相となり、立憲政友会の党員を中心に、初めての本格的な政党内閣をつくった人物。爵位をもたない初めての首相で「平民宰相」とよばれたが、普通選挙には反対した。<br>👉 答え：＿＿",
+"ans": [
+"原敬"
+],
+"kana": [
+"はらたかし"
+],
+"choices": [
+"原敬",
+"尾崎行雄",
+"犬養毅",
+"岩倉具視"
+],
+"k": "この政治家はだれ？",
+"exp": "原敬<br>💡立憲政友会の総裁。爵位をもたない「平民宰相」とよばれた。陸軍・海軍・外務以外の大臣を政友会の党員で固めた、初めての本格的な政党内閣をつくった。ただし普通選挙には慎重で、選挙権の納税額を3円に下げるにとどめた。東京駅で暗殺された。"
 }
 ]
 },
@@ -647,7 +685,7 @@ const APP = {
 {
 "type": "pick",
 "name": "社会・経済のことば①（説明→言葉）",
-"intro": "大正の社会・経済の言葉。説明を読んで、あてはまる言葉をえらぼう。",
+"intro": "大正の社会・経済の言葉。説明を読んで、答えをえらぼう。",
 "ask": "あてはまる言葉は？",
 "qs": [
 {
@@ -659,6 +697,7 @@ const APP = {
 "地主"
 ],
 "ans": 0,
+"k": "このような人を何という？",
 "exp": "成金<br>💡将棋の歩が金に成るように、急に大金持ちになった人。大戦景気で船や鉄の商売でもうけた。お札を燃やして明かりにする風刺画が有名。いっぽうで物価が上がり、庶民は苦しんだ。成金と米騒動は同じ時期の表と裏。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：日本の工業の移り変わり</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">工業のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">明治のはじめ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">まだ農業が中心。政府が官営工場で手本を示す</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富岡製糸場（生糸）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日清戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・綿糸などの軽工業の割合が目立ってくる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紡績・製糸の工場がふえる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日露戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鉄鋼や機械などの重工業が芽生える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日清戦争の賠償金で八幡製鉄所（1901年）。日露戦争のあと、生糸の生産・輸出が世界一に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">第一次世界大戦のころ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">工業の生産額が農業をこえる。ただし中心はまだ軽工業</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大戦景気・成金</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">1930年代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍需で重化学工業がのび、工業の中心になっていく</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">満州事変のあと、戦争への準備が進む</td></tr></table></div></div>"
 },
 {
@@ -670,6 +709,7 @@ const APP = {
 "ノルマントン号事件"
 ],
 "ans": 0,
+"k": "このできごとを何という？",
 "exp": "米騒動：1918年、シベリア出兵を当てこんだ米の買いしめで米の値段が急に上がり、富山県の漁村の女性たちが米の安売りを求めたことから全国に広がった騒ぎ。軍隊を出してしずめたが、寺内正毅内閣はたおれた。<br>💡大戦景気で物価が上がっていたところに、シベリア出兵を見こした米の買いしめで米の値段が急に上がった。富山県の漁村の女性たちが米の積み出しに反対したのが始まりで、全国に広がった。軍隊でしずめたが、責任をとって寺内内閣がたおれ、原敬の政党内閣ができた。"
 },
 {
@@ -681,6 +721,7 @@ const APP = {
 "ノルマントン号事件"
 ],
 "ans": 0,
+"k": "このできごとを何という？",
 "exp": "関東大震災：1923年9月1日、関東地方の南部をおそった大地震。死者・行方不明者は10万人をこえ、その多くは火災によるものだった。混乱のなか、根も葉もないうわさが広がり、多くの朝鮮人や中国人が殺された。この地震は不景気をさらに深めた。<br>💡1923年9月1日。東京・横浜を中心に大きな被害が出た。昼食時で火災が広がった。混乱の中で、朝鮮人が暴動をおこすといううわさが流れ、多くの朝鮮人や中国人が殺された。大戦後の不景気に追いうちをかけ、昭和の金融恐慌につながった。"
 },
 {
@@ -692,6 +733,7 @@ const APP = {
 "株仲間"
 ],
 "ans": 0,
+"k": "これを何という？",
 "exp": "財閥<br>💡三井・三菱・住友・安田など、銀行を中心に多くの会社を持つ大きな企業グループ。明治の官営工場の払い下げなどで成長し、大戦景気でさらに大きくなった。政党と結びついて政治にも影響した。戦後、GHQに解体された。"
 }
 ]
@@ -716,6 +758,7 @@ const APP = {
 "士族",
 "地主"
 ],
+"k": "このような人を何という？",
 "exp": "成金<br>💡将棋の歩が金に成るように、急に大金持ちになった人。大戦景気で船や鉄の商売でもうけた。お札を燃やして明かりにする風刺画が有名。いっぽうで物価が上がり、庶民は苦しんだ。成金と米騒動は同じ時期の表と裏。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：日本の工業の移り変わり</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">工業のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">明治のはじめ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">まだ農業が中心。政府が官営工場で手本を示す</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富岡製糸場（生糸）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日清戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・綿糸などの軽工業の割合が目立ってくる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">紡績・製糸の工場がふえる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日露戦争の前後</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鉄鋼や機械などの重工業が芽生える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日清戦争の賠償金で八幡製鉄所（1901年）。日露戦争のあと、生糸の生産・輸出が世界一に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">第一次世界大戦のころ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">工業の生産額が農業をこえる。ただし中心はまだ軽工業</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大戦景気・成金</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">1930年代</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍需で重化学工業がのび、工業の中心になっていく</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">満州事変のあと、戦争への準備が進む</td></tr></table></div></div>"
 },
 {
@@ -732,6 +775,7 @@ const APP = {
 "サラエボ事件",
 "ノルマントン号事件"
 ],
+"k": "このできごとを何という？",
 "exp": "米騒動<br>💡大戦景気で物価が上がっていたところに、シベリア出兵を見こした米の買いしめで米の値段が急に上がった。富山県の漁村の女性たちが米の積み出しに反対したのが始まりで、全国に広がった。軍隊でしずめたが、責任をとって寺内内閣がたおれ、原敬の政党内閣ができた。"
 },
 {
@@ -748,6 +792,7 @@ const APP = {
 "立憲政友会",
 "株仲間"
 ],
+"k": "これを何という？",
 "exp": "財閥<br>💡三井・三菱・住友・安田など、銀行を中心に多くの会社を持つ大きな企業グループ。明治の官営工場の払い下げなどで成長し、大戦景気でさらに大きくなった。政党と結びついて政治にも影響した。戦後、GHQに解体された。"
 },
 {
@@ -764,6 +809,7 @@ const APP = {
 "サラエボ事件",
 "ノルマントン号事件"
 ],
+"k": "このできごとを何という？",
 "exp": "関東大震災<br>💡1923年9月1日。東京・横浜を中心に大きな被害が出た。昼食時で火災が広がった。混乱の中で、朝鮮人が暴動をおこすといううわさが流れ、多くの朝鮮人や中国人が殺された。大戦後の不景気に追いうちをかけ、昭和の金融恐慌につながった。"
 }
 ]
@@ -857,7 +903,7 @@ const APP = {
 {
 "type": "pick",
 "name": "文化のことば①（説明→言葉）",
-"intro": "大正の文化の言葉。説明を読んで、あてはまる言葉をえらぼう。",
+"intro": "大正の文化の言葉。説明を読んで、答えをえらぼう。",
 "ask": "あてはまる言葉は？",
 "qs": [
 {
@@ -869,6 +915,7 @@ const APP = {
 "東山文化"
 ],
 "ans": 0,
+"k": "この文化の名前は？",
 "exp": "大衆文化<br>💡義務教育が広まって字を読める人がふえ、都市に会社員（サラリーマン）がふえたことが土台になった。それまで一部の人のものだった文化が、多くの人のものになった。明治の文明開化（政府が進めた上からの西洋化）とのちがいをおさえよう。"
 },
 {
@@ -880,6 +927,7 @@ const APP = {
 "ラジオ放送"
 ],
 "ans": 0,
+"k": "これを何という？",
 "exp": "映画<br>💡ラジオ・新聞・雑誌とならぶ大衆文化の代表。昭和に入ると、音の出るトーキーになった。"
 },
 {
@@ -891,6 +939,7 @@ const APP = {
 "与謝野晶子"
 ],
 "ans": 0,
+"k": "この作家はだれ？",
 "exp": "芥川龍之介<br>💡夏目漱石にみとめられて世に出た。『蜘蛛の糸』は子ども向けの雑誌『赤い鳥』にのった。明治の文学者（夏目漱石・森鷗外・樋口一葉）と大正の文学者を分けておさえよう。"
 },
 {
@@ -902,6 +951,7 @@ const APP = {
 "ラジオ放送"
 ],
 "ans": 0,
+"k": "これを何という？",
 "exp": "赤い鳥：1918年に鈴木三重吉が始めた、子どものための童話や童謡をのせた雑誌。<br>💡大正デモクラシーの中で、子ども一人一人の心を大切にしようという考えが広まったことの表れ。芥川龍之介や北原白秋なども作品を寄せた。"
 },
 {
@@ -913,6 +963,7 @@ const APP = {
 "円本"
 ],
 "ans": 0,
+"k": "これを何という？",
 "exp": "ラジオ放送：1925年、東京・大阪などで始まった、電波で声や音楽を家庭にとどけるしくみ。<br>💡1925年に始まった。ニュースや音楽、野球中継などが全国の家庭に届き、情報が一度に多くの人に伝わるようになった。のちに戦争中は国民を戦争に協力させる道具にもなった。"
 },
 {
@@ -924,6 +975,7 @@ const APP = {
 "赤い鳥"
 ],
 "ans": 0,
+"k": "これを何という？",
 "exp": "円本<br>💡大衆文化の代表例。たくさん刷って安く売ることで、本が多くの家庭に届いた。新聞・雑誌・ラジオとあわせて、情報や文化が多くの人に広まった時代とおさえよう。"
 }
 ]
@@ -948,6 +1000,7 @@ const APP = {
 "夏目漱石",
 "与謝野晶子"
 ],
+"k": "この作家はだれ？",
 "exp": "芥川龍之介<br>💡夏目漱石にみとめられて世に出た。『蜘蛛の糸』は子ども向けの雑誌『赤い鳥』にのった。明治の文学者（夏目漱石・森鷗外・樋口一葉）と大正の文学者を分けておさえよう。"
 },
 {
@@ -966,6 +1019,7 @@ const APP = {
 "円本",
 "ラジオ放送"
 ],
+"k": "これを何という？",
 "exp": "映画<br>💡ラジオ・新聞・雑誌とならぶ大衆文化の代表。昭和に入ると、音の出るトーキーになった。"
 },
 {
@@ -984,6 +1038,7 @@ const APP = {
 "電信",
 "円本"
 ],
+"k": "これを何という？",
 "exp": "ラジオ放送<br>💡1925年に始まった。ニュースや音楽、野球中継などが全国の家庭に届き、情報が一度に多くの人に伝わるようになった。のちに戦争中は国民を戦争に協力させる道具にもなった。"
 }
 ]
@@ -1056,7 +1111,7 @@ const APP = {
 {
 "type": "pick",
 "name": "外交のことば①（説明→言葉）",
-"intro": "大正の外交の言葉。説明を読んで、あてはまる言葉をえらぼう。",
+"intro": "大正の外交の言葉。説明を読んで、答えをえらぼう。",
 "ask": "あてはまる言葉は？",
 "qs": [
 {
@@ -1068,6 +1123,7 @@ const APP = {
 "日清戦争"
 ],
 "ans": 0,
+"k": "この戦いを何という？",
 "exp": "第一次世界大戦：1914年から1918年まで、ドイツ・オーストリアなどの同盟国側と、イギリス・フランス・ロシアなどの連合国側に分かれて戦った大戦争。戦車・毒ガス・飛行機・潜水艦といった新しい兵器が登場した。<br>💡<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">同盟国側</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">連合国（協商）側</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ドイツ・オーストリアなど</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">イギリス・フランス・ロシア・（のちにアメリカ）・日本</td></tr></table></div>戦車・飛行機・毒ガスなどの新兵器が使われ、国民全体を巻きこむ総力戦になった。ヨーロッパが戦場になったので、日本は品物を輸出して大戦景気になった。1918年、連合国の勝利で終わった。"
 },
 {
@@ -1079,6 +1135,7 @@ const APP = {
 "吉野作造"
 ],
 "ans": 0,
+"k": "この人物はだれ？",
 "exp": "新渡戸稲造<br>💡国際連盟の事務次長として活やくした。「太平洋のかけ橋になりたい」と言い、英語で『武士道』を書いて日本人の考え方を世界に伝えた。旧5千円札の肖像。"
 },
 {
@@ -1090,6 +1147,7 @@ const APP = {
 "小作争議"
 ],
 "ans": 0,
+"k": "この運動を何という？",
 "exp": "三・一独立運動：1919年3月1日、日本の植民地とされていた朝鮮で独立宣言が読みあげられ、各地に広がった独立をめざす運動。日本の軍隊や警察におさえこまれた。柳寛順もこれに加わった。<br>💡1919年3月1日、日本の植民地支配に反対して、朝鮮の人々が「独立万歳」をさけんで立ち上がった。ウィルソンの「民族自決」の考えにはげまされた。日本は軍隊でおさえたが、その後は支配のしかたを少しゆるめた。"
 },
 {
@@ -1101,6 +1159,7 @@ const APP = {
 "名誉革命"
 ],
 "ans": 0,
+"k": "このできごとを何という？",
 "exp": "ロシア革命：1917年、皇帝の政治や戦争の続くことに反対する人々がロシアでおこした革命。世界で初めて社会主義の政府が生まれ、1922年にはソビエト社会主義共和国連邦（ソ連）ができた。<br>💡大戦で苦しくなったロシアで皇帝がたおされ、レーニンの指導で世界初の社会主義の国（のちのソビエト連邦）ができた。社会主義の考えが広まるのをおそれた国々は、シベリアに軍を送った。"
 },
 {
@@ -1112,6 +1171,7 @@ const APP = {
 "小作争議"
 ],
 "ans": 0,
+"k": "この運動を何という？",
 "exp": "五・四運動：1919年5月4日、二十一か条の要求やパリ講和会議の決定に反対して中国の北京で始まり、全国に広がった運動。<br>💡1919年5月4日、パリ講和会議で山東省の権利が日本に認められたことに反対し、北京の学生から始まった運動。二十一か条の要求の取り消しを求め、全国に広がった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">運動</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこで</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">何に反対</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三・一独立運動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">朝鮮</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本の植民地支配</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・四運動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">中国</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">二十一か条・山東省の権利</td></tr></table></div>どちらも1919年。"
 },
 {
@@ -1123,6 +1183,7 @@ const APP = {
 "三国同盟"
 ],
 "ans": 0,
+"k": "この組織の名前は？",
 "exp": "国際連盟：1920年、アメリカのウィルソン大統領のよびかけでつくられた、世界の平和を守るための国際組織。本部はスイスのジュネーブ。言い出したアメリカが加わらなかったこともあり、力の弱い組織だった。新渡戸稲造が事務次長をつとめた。<br>💡アメリカのウィルソン大統領のよびかけでつくられたが、言い出したアメリカは議会の反対で加盟しなかった。日本は常任理事国になった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国際連盟（1920年）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国際連合（1945年）</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">本部</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">スイス・ジュネーブ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">アメリカ・ニューヨーク</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">アメリカ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">加盟しない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">加盟（中心）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">決め方</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">全会一致</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">多数決（安全保障理事会）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">制裁</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">経済制裁だけ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍事的な制裁もできる</td></tr></table></div>大国が入らず、強い力もなかったので、第二次世界大戦を防げなかった。"
 },
 {
@@ -1134,6 +1195,7 @@ const APP = {
 "ポーツマス条約"
 ],
 "ans": 0,
+"k": "この条約の名前は？",
 "exp": "ベルサイユ条約：1919年、パリ講和会議で結ばれた、第一次世界大戦を終わらせる条約。ドイツは巨額の賠償金を負わされた。日本は中国でドイツが持っていた権利を受けつぎ、南洋諸島を治めることになった。日本からは西園寺公望が出席した。<br>💡大戦の講和条約。ドイツは植民地を失い、巨額の賠償金を課された。日本は山東省の権利と、赤道より北の太平洋の島々（南洋諸島）の委任統治を認められた。ドイツへのきびしい条件が、のちにナチスが力をのばす一因になった。"
 },
 {
@@ -1145,6 +1207,7 @@ const APP = {
 "日朝修好条規"
 ],
 "ans": 0,
+"k": "これを何という？",
 "exp": "二十一か条の要求：1915年、日本が中華民国にのませた要求。山東省にあったドイツの権利を日本がゆずり受けることなどをせまり、その大部分を認めさせた。<br>💡ヨーロッパの国々が大戦でアジアに手が回らないすきに、日本が中国に勢力をのばそうとした。中国の人々は要求を受け入れた日（5月9日）を「国恥記念日」とよび、日本への反感を強めた。のちの五・四運動につながる。"
 }
 ]
@@ -1169,6 +1232,7 @@ const APP = {
 "三国協商",
 "三国同盟"
 ],
+"k": "この組織の名前は？",
 "exp": "国際連盟<br>💡アメリカのウィルソン大統領のよびかけでつくられたが、言い出したアメリカは議会の反対で加盟しなかった。日本は常任理事国になった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国際連盟（1920年）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国際連合（1945年）</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">本部</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">スイス・ジュネーブ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">アメリカ・ニューヨーク</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">アメリカ</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">加盟しない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">加盟（中心）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">決め方</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">全会一致</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">多数決（安全保障理事会）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">制裁</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">経済制裁だけ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">軍事的な制裁もできる</td></tr></table></div>大国が入らず、強い力もなかったので、第二次世界大戦を防げなかった。"
 },
 {
@@ -1185,6 +1249,7 @@ const APP = {
 "辛亥革命",
 "名誉革命"
 ],
+"k": "このできごとを何という？",
 "exp": "ロシア革命<br>💡大戦で苦しくなったロシアで皇帝がたおされ、レーニンの指導で世界初の社会主義の国（のちのソビエト連邦）ができた。社会主義の考えが広まるのをおそれた国々は、シベリアに軍を送った。"
 },
 {
@@ -1203,6 +1268,7 @@ const APP = {
 "ポーツマス条約",
 "日朝修好条規"
 ],
+"k": "これを何という？",
 "exp": "二十一か条の要求<br>💡ヨーロッパの国々が大戦でアジアに手が回らないすきに、日本が中国に勢力をのばそうとした。中国の人々は要求を受け入れた日（5月9日）を「国恥記念日」とよび、日本への反感を強めた。のちの五・四運動につながる。"
 },
 {
@@ -1219,6 +1285,7 @@ const APP = {
 "大正デモクラシー",
 "小作争議"
 ],
+"k": "この運動を何という？",
 "exp": "三・一独立運動<br>💡1919年3月1日、日本の植民地支配に反対して、朝鮮の人々が「独立万歳」をさけんで立ち上がった。ウィルソンの「民族自決」の考えにはげまされた。日本は軍隊でおさえたが、その後は支配のしかたを少しゆるめた。"
 },
 {
@@ -1235,6 +1302,7 @@ const APP = {
 "大正デモクラシー",
 "小作争議"
 ],
+"k": "この運動を何という？",
 "exp": "五・四運動<br>💡1919年5月4日、パリ講和会議で山東省の権利が日本に認められたことに反対し、北京の学生から始まった運動。二十一か条の要求の取り消しを求め、全国に広がった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">運動</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どこで</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">何に反対</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三・一独立運動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">朝鮮</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本の植民地支配</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・四運動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">中国</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">二十一か条・山東省の権利</td></tr></table></div>どちらも1919年。"
 },
 {
@@ -1251,6 +1319,7 @@ const APP = {
 "西南戦争",
 "日清戦争"
 ],
+"k": "この戦いを何という？",
 "exp": "第一次世界大戦<br>💡<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">同盟国側</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">連合国（協商）側</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ドイツ・オーストリアなど</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">イギリス・フランス・ロシア・（のちにアメリカ）・日本</td></tr></table></div>戦車・飛行機・毒ガスなどの新兵器が使われ、国民全体を巻きこむ総力戦になった。ヨーロッパが戦場になったので、日本は品物を輸出して大戦景気になった。1918年、連合国の勝利で終わった。"
 },
 {
@@ -1267,6 +1336,7 @@ const APP = {
 "日朝修好条規",
 "ポーツマス条約"
 ],
+"k": "この条約の名前は？",
 "exp": "ベルサイユ条約<br>💡大戦の講和条約。ドイツは植民地を失い、巨額の賠償金を課された。日本は山東省の権利と、赤道より北の太平洋の島々（南洋諸島）の委任統治を認められた。ドイツへのきびしい条件が、のちにナチスが力をのばす一因になった。"
 },
 {
@@ -1283,6 +1353,7 @@ const APP = {
 "市川房枝",
 "吉野作造"
 ],
+"k": "この人物はだれ？",
 "exp": "新渡戸稲造<br>💡国際連盟の事務次長として活やくした。「太平洋のかけ橋になりたい」と言い、英語で『武士道』を書いて日本人の考え方を世界に伝えた。旧5千円札の肖像。"
 }
 ]
@@ -1415,7 +1486,7 @@ const APP = {
 {
 "type": "map",
 "name": "地図でさがせ！",
-"intro": "大正の地名を、地図の上でさがそう。●をタップして答えてね。",
+"intro": "大正の地名を、地図の上でさがそう。●や都道府県をタップして答えてね。",
 "qs": [
 {
 "q": "第一次世界大戦で、日本がドイツから攻めとった半島は？",
@@ -1467,10 +1538,16 @@ const APP = {
 "漁村の主婦たちが米の安売りを求めた、日本海側の県",
 "富山だよ"
 ],
-"v": "taisho_0"
+"show": [
+"toyama",
+"niigata",
+"fukui",
+"shizuoka"
+],
+"v": "taisho_1"
 },
 {
-"q": "関東大震災で大きな被害を受けた首都は？",
+"q": "関東大震災で大きな被害を受けた首都は、どこにある？",
 "ans": [
 "tokyo"
 ],
@@ -1480,7 +1557,8 @@ const APP = {
 "日本の首都",
 "東京だよ"
 ],
-"v": "taisho_0"
+"pref": "東京都",
+"v": "taisho_2"
 }
 ]
 },
@@ -1866,10 +1944,12 @@ const APP = {
 "地図：地球地図日本（国土地理院）の都道府県境データ（dataofjapan/land）と、Natural Earth の陸地・湖のデータをもとに作成"
 ]
 };
+/* 話の流れ（APP.flow、nagare.js）がある時代は、話の順のステージ一覧にする */
+const NAGARE=!!(window.NAGARE_SETUP&&NAGARE_SETUP(APP));
 /* 分野ごとに分ける：?cat= の分野のステージだけにする。cat がなければ分野をえらぶ画面 */
 const DRILL_CAT=(function(){
   let c=""; try{c=new URLSearchParams(location.search).get("cat")||"";}catch(e){}
-  if(!window.CATS) return "";
+  if(!window.CATS||NAGARE) return "";
   const f=decodeURIComponent(location.pathname.split("/").pop()||"");
   const keep=APP.stages.filter(s=>CATS.catOf(f,s.name)===c);
   if(!c||!keep.length) return "";
@@ -1891,6 +1971,9 @@ function drillPick(){
 <script>
 const ICON={map:"🗾",sort:"🗂",match:"🔗",order:"⏳",pick:"🔍",type:"✍️",flow:"➡️",tf:"⭕"};
 const KIND={map:"地図でえらぶ",sort:"仕分け",match:"組み合わせ（ペア）",order:"ならべかえ",pick:"選択肢でこたえる",type:"記述（書いてこたえる）",flow:"流れをつなげ（ならべかえ）",tf:"〇×（正誤）"};
+/* リレーは🔗、難問は🔥（2026-12-23 木野さん） */
+function icOf(s){ return s.icon||(s.relay?"🔗":/^🔥/.test(s.name)?"🔥":ICON[s.type]); }
+function nmOf(s){ return s.name.replace(/^🔥/,""); }
 const MK=["ア","イ","ウ","エ","オ"];
 const app=document.getElementById("app"), topEl=document.getElementById("top"), pbar=document.getElementById("pbar"), pfill=document.getElementById("pfill");
 let G={best:{}}, S=null;
@@ -1962,7 +2045,7 @@ function earnBadge(stages,long){ try{ return window.HUBKIT&&HUBKIT.earnBadge?HUB
 function header(){
   if(!S){topEl.innerHTML=`<a class="home" href="index.html" title="時代・分野えらびにもどる" aria-label="時代・分野えらびにもどる" style="text-decoration:none;display:flex;align-items:center;justify-content:center">↩️</a><a class="pill" href="index.html" style="flex:1;text-decoration:none;color:inherit">時代・分野えらびにもどる</a>`;pbar.style.display="none";return;}
   const st=APP.stages[S.si];
-  topEl.innerHTML=`<button class="home" onclick="goTitle()" title="ステージ一覧にもどる" aria-label="ステージ一覧にもどる">↩️</button><span class="pill" style="flex:1">${ICON[st.type]} ${st.name}</span>`;
+  topEl.innerHTML=`<button class="home" onclick="goTitle()" title="ステージ一覧にもどる" aria-label="ステージ一覧にもどる">↩️</button><span class="pill" style="flex:1">${icOf(st)} ${nmOf(st)}</span>`;
   pbar.style.display="block"; pfill.style.width=(S.done/S.count*100)+"%";
 }
 
@@ -1977,7 +2060,7 @@ function goTitle(){
     <button class="btn main" onclick="startRun(APP.stages.map((s,i)=>i))">全ステージに挑戦（${APP.stages.length}ステージ）</button>
     ${earnBadge(APP.stages)?`<div class="small" style="margin-top:6px">${earnBadge(APP.stages)}　<span style="opacity:.8">きょう、1回目で正解するとコインがもらえる問題の数</span></div>`:""}
     <div style="text-align:left;margin-top:16px;font-weight:800">📚 ステージをえらぶ</div>
-    ${APP.stages.map((s,i)=>`<button class="stagebtn" onclick="startRun([${i}])"><span class="ic">${ICON[s.type]}</span><span><span class="small">${KIND[s.type]}</span><br>${PICMAIN(s)?"🖼 ":""}${s.name}</span><span class="st">${G.best[i]!=null?"ベスト "+G.best[i]+"%":""}${earnBadge([s])?"<br>"+earnBadge([s]):""}</span></button>`).join("")}
+    ${APP.stages.map((s,i)=>`<button class="stagebtn" onclick="startRun([${i}])"><span class="ic">${icOf(s)}</span><span><span class="small">${KIND[s.type]}</span><br>${PICMAIN(s)?"🖼 ":""}${nmOf(s)}</span><span class="st">${G.best[i]!=null?"ベスト "+G.best[i]+"%":""}${earnBadge([s])?"<br>"+earnBadge([s]):""}</span></button>`).join("")}
     <p class="small" style="margin-top:14px">1回目で正解した問題の割合が「正答率」だよ。まちがえたところは最後にまとめて復習できるよ。</p>
     ${APP.credits?`<details class="credits"><summary>🖼 画像の出典</summary><ul>${APP.credits.map(c=>`<li>${c}</li>`).join("")}</ul></details>`:""}
   </div>`;
@@ -2062,7 +2145,7 @@ function pTap(ev){
 function playMap(st){
   /* 地図ごとにまとめて、地図の中では順番をまぜる */
   const vs=[]; st.qs.forEach(q=>{ if(!vs.includes(q.v)) vs.push(q.v); });
-  S.mq=(o=>[].concat(...vs.map(v=>o.filter(i=>st.qs[i].v===v))))(chainOrder(st)); S.qk=0; drawMap(st);
+  S.mq=(u=>[].concat(...vs.map(v=>[].concat(...u.filter(g=>st.qs[g[0]].v===v)))))(shuffle(chainUnits(st))); S.qk=0; drawMap(st);
 }
 function drawMap(st){
   const q=st.qs[S.mq[S.qk]], M=MAPS[q.v], B=M.base?MAPS[M.base]:M; S.mmiss=false; S.mdone=false; S.mwrong={}; S.mh=0; S.mqr=QR(st,q.q);
@@ -2355,7 +2438,7 @@ function drawPick(st){
   const q=st.qs[S.qs[S.qk]]; S.pmiss=0; S.po=shuffle(q.opts.map((x,i)=>i));
   app.innerHTML=`<div class="card">
     <div class="small">${S.qk+1} / ${st.qs.length}</div>
-    <div class="q">${q.q||st.ask}</div>${QR(st,pickQ(st,q))}
+    <div class="q">${QTX(q,q.q||st.ask)}</div>${QR(st,pickQ(st,q))}
     ${pic(q.img,q.cap)}
     ${S.po.map((i,k)=>`<button class="opt" id="p${i}" onclick="pPick(${i})"><span class="mk">${MK[k]}</span><span>${q.opts[i]}</span></button>`).join("")}
     <div id="fb"></div>
@@ -2366,7 +2449,7 @@ function pPick(i){
   const el=document.getElementById("p"+i);
   HUB.log({sec:st.name, q:pickQ(st,q), ans:q.opts[i], ok:i===q.ans, correct:q.opts[q.ans], kind:"選択"});
   if(i===q.ans){
-    const prec={si:S.si,q:(q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")};
+    const prec={si:S.si,q:QTX(q,q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")};
     if(!S.pmiss) mark(true); else if(S.pmiss===1) half(prec); else mark(false,prec);
     stepDone();
     document.querySelectorAll(".opt").forEach(b=>b.disabled=true); el.classList.add("ok");
@@ -2378,7 +2461,7 @@ function pPick(i){
     S.pmiss=(S.pmiss||0)+1;
     el.classList.add("ng","shake"); el.disabled=true;
     if(q.opts.length===2){
-      mark(false,{si:S.si,q:(q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")});
+      mark(false,{si:S.si,q:QTX(q,q.q||st.ask)+"<br><span class='small'>"+q.opts.join("／")+"</span>",a:q.opts[q.ans]+(q.exp?"<br><span class='small'>"+q.exp+"</span>":"")});
       stepDone();
       document.querySelectorAll(".opt").forEach(b=>b.disabled=true); document.getElementById("p"+q.ans).classList.add("ok");
       const last=S.qk===st.qs.length-1;
@@ -2397,7 +2480,7 @@ function drawType(st){
   renderType(st,q);
 }
 function renderType(st,q,msg){
-  const clz=q.cloze?`<div class="cloze">${q.cloze.replace("＿＿",'<span class="blank">？</span>')}</div>`:"";
+  const clz=q.cloze&&!q.k?`<div class="cloze">${q.cloze.replace("＿＿",'<span class="blank">？</span>')}</div>`:"";
   const hints=q.hints?`<ul class="hints" id="hintsUL">${q.hints.slice(0,S.hn).map((h,k)=>`<li><span class="hn">ヒント${k+1}</span>${h}</li>`).join("")}</ul>`:"";
   const more=q.hints&&S.hn<q.hints.length?`<button class="btn sub" style="flex:1" onclick="S.hn++;renderType(APP.stages[S.si],APP.stages[S.si].qs[S.qs[S.qk]])">ヒントをもう1つ 💡</button>`:"";
   let body;
@@ -2411,7 +2494,7 @@ function renderType(st,q,msg){
   }
   app.innerHTML=`<div class="card">
     <div class="small">${S.qk+1} / ${st.qs.length}${q.hints?`　（ヒントが少ないほどすごい！）`:""}</div>
-    <div class="q">${q.q||st.q||st.ask||""}</div>${S.tqr||""}
+    <div class="q">${QTX(q,q.q||st.q||st.ask||"")}</div>${S.tqr||""}
     ${pic(q.img,q.cap)}${clz}${hints}${body}
     <div id="fb">${msg||""}</div>
   </div>`;
@@ -2434,7 +2517,7 @@ function tSubmit(){
 }
 function TQ(st,q){ return (q.cloze||q.q||st.q||st.ask||"")+(q.hints&&q.hints[0]?"（ヒント1："+q.hints[0]+"）":""); }
 function tGive(){ const st=APP.stages[S.si]; const q=st.qs[S.qs[S.qk]]; HUB.log({sec:st.name, q:TQ(st,q), step:"記述", ans:"（わからない）", ok:false, correct:q.ans[0], kind:"記述"}); tFail(st,q,""); }
-function tRec(q){ return {si:S.si,q:(q.cloze||q.q||"")+(q.hints?"<br>"+q.hints.join("／"):""),a:q.ans[0]}; }
+function tRec(q){ return {si:S.si,q:QTX(q,q.cloze||q.q||"")+(q.hints?"<br>"+q.hints.join("／"):""),a:q.ans[0]}; }
 function tFail(st,q,v){
   S.tpen=true;
   S.tfb=true; S.to=null;
@@ -2458,7 +2541,7 @@ function tDone(st,q,head){
   setTimeout(()=>{const f=document.getElementById("fb");if(!f)return;const b=f.querySelector(".btn.main")||(f.nextElementSibling&&f.nextElementSibling.matches(".btn")?f.nextElementSibling:null);(b||f).scrollIntoView({behavior:"smooth",block:b?"end":"center"});},60);
 }
 
-if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
+if(NAGARE) header(); else if(window.CATS&&!DRILL_CAT) drillPick(); else goTitle();
 /* 再読み込みしても、とちゅうの問題からつづける（2026-12-20 Museの報告）。
    問題を出すたびに S をこのタブの sessionStorage に入れ、ページを開き直したら同じ問題から。ステージ結果・一覧にもどると消す */
 const SNAPK="hub-snap:"+(location.pathname.split("/").pop()||"index.html")+location.search.replace(/[?&]v=[^&]*/,"");
@@ -2497,6 +2580,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612232154"></script>
+<script src="tf.js?v=202612232207"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>

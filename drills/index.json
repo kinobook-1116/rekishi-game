@@ -69,7 +69,7 @@
     "nanmon"
    ]
   ],
-  "n": 118
+  "n": 125
  },
  "drill-asuka.html": {
   "era": "asuka",
@@ -137,7 +137,24 @@
     "sougou"
    ]
   ],
-  "n": 97
+  "n": 105,
+  "flow": [
+   [
+    "仏教と聖徳太子",
+    "🙏",
+    13
+   ],
+   [
+    "大化の改新と白村江の戦い",
+    "⚔️",
+    14
+   ],
+   [
+    "壬申の乱と藤原京",
+    "👑",
+    8
+   ]
+  ]
  },
  "drill-nara.html": {
   "era": "nara",
@@ -209,7 +226,7 @@
     "nanmon"
    ]
   ],
-  "n": 111
+  "n": 117
  },
  "drill-heian.html": {
   "era": "heian",
@@ -293,7 +310,7 @@
     "nanmon"
    ]
   ],
-  "n": 121
+  "n": 143
  },
  "drill-kamakura.html": {
   "era": "kamakura",
@@ -365,7 +382,7 @@
     "nanmon"
    ]
   ],
-  "n": 112
+  "n": 122
  },
  "drill-muromachi.html": {
   "era": "muromachi",
@@ -437,7 +454,7 @@
     "nanmon"
    ]
   ],
-  "n": 126
+  "n": 135
  },
  "drill-azuchi.html": {
   "era": "azuchi",
@@ -513,7 +530,7 @@
     "nanmon"
    ]
   ],
-  "n": 112
+  "n": 115
  },
  "drill-edo1.html": {
   "era": "edo1",
@@ -589,7 +606,7 @@
     "nanmon"
    ]
   ],
-  "n": 152
+  "n": 175
  },
  "drill-edo2.html": {
   "era": "edo2",
@@ -669,7 +686,7 @@
     "nanmon"
    ]
   ],
-  "n": 121
+  "n": 128
  },
  "drill-bakumatsu.html": {
   "era": "bakumatsu",
@@ -745,7 +762,7 @@
     "nanmon"
    ]
   ],
-  "n": 135
+  "n": 145
  },
  "drill-meiji.html": {
   "era": "meiji",
@@ -817,7 +834,7 @@
     "nanmon"
    ]
   ],
-  "n": 163
+  "n": 195
  },
  "drill-taisho.html": {
   "era": "taisho",
@@ -893,7 +910,7 @@
     "nanmon"
    ]
   ],
-  "n": 96
+  "n": 97
  },
  "drill-showa1.html": {
   "era": "showa1",
@@ -957,7 +974,7 @@
     "nanmon"
    ]
   ],
-  "n": 90
+  "n": 97
  },
  "drill-showa2.html": {
   "era": "showa2",
@@ -1029,6 +1046,6 @@
     "nanmon"
    ]
   ],
-  "n": 114
+  "n": 118
  }
 }
