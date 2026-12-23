@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612232210"></script><script src="admin.js?v=202612232210"></script>
+<head><script src="cloud.js?v=202612232216"></script><script src="admin.js?v=202612232216"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸中期 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612232210"></script><script src="hubkit.js?v=202612232210"></script><script src="imgsrc.js?v=202612232210"></script><script src="items.js?v=202612232210"></script><script src="maps.js?v=202612232210"></script><script src="cats.js?v=202612232210"></script><script src="stinfo.js?v=202612232210"></script><script src="nagare.js?v=202612232210"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612232216"></script><script src="hubkit.js?v=202612232216"></script><script src="imgsrc.js?v=202612232216"></script><script src="items.js?v=202612232216"></script><script src="maps.js?v=202612232216"></script><script src="cats.js?v=202612232216"></script><script src="stinfo.js?v=202612232216"></script><script src="nagare.js?v=202612232216"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1048,6 +1048,41 @@ const APP = {
 "ans": 0,
 "k": "この人物はだれ？",
 "exp": "東洲斎写楽<br>💡人気役者の絵は、ファンが買い集める今のブロマイドのようなもの。美人をえがいた喜多川歌麿と対にして覚えよう（歌麿＝美人、写楽＝役者）。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：化政文化のころの浮世絵師</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">絵師</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">えがいたもの</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表作・手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">鈴木春信</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">多色刷りの錦絵を始めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">化政より少し前の、田沼のころ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">喜多川歌麿</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">美人画（美しい女性）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『ポッピンを吹く女』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">東洲斎写楽</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">役者絵（人気の歌舞伎役者）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10か月ほどで姿を消した、なぞの絵師</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">葛飾北斎</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富士山の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『富嶽三十六景』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">歌川広重</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東海道の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『東海道五十三次』</td></tr></table></div></div>"
+},
+{
+"q": "この説明にあてはまる言葉は？　19世紀のはじめ、文化・文政のころに江戸を中心に栄えた町人の文化。皮肉やこっけいを好み、浮世絵や川柳・狂歌、こっけいな読み物が人気を集めた。",
+"opts": [
+"化政文化",
+"元禄文化",
+"桃山文化",
+"白鳳文化"
+],
+"ans": 0,
+"k": "この文化の名前は？",
+"exp": "化政文化<br>💡流れ：田沼のころ、商業がさかんになり、町人の文化や蘭学が花開く（与謝蕪村、『解体新書』）→ 寛政の改革（松平定信）で、ぜいたくや出版がきびしく取りしまられ、町人の文化はいったん冷えこむ → 定信がしりぞいたあと、文化・文政のころに江戸で再び花開く。田沼のころのもの（蕪村・『解体新書』）が化政文化といっしょに習われることが多いのは、この流れのため。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：江戸時代の文化の流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">元禄のころ（綱吉、17世紀末〜18世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大阪・京都など上方の町人の文化が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">井原西鶴・近松門左衛門・松尾芭蕉</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">吉宗のころ（享保の改革）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">漢訳洋書の輸入を許し、青木昆陽らにオランダ語を学ばせる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">蘭学の下地ができる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">田沼のころ（18世紀後半）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">商業がさかんになり、町人の文化や蘭学が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『解体新書』（1774年）、与謝蕪村</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寛政の改革（松平定信）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ぜいたくや出版をきびしく取りしまり、町人の文化はいったん冷えこむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「白河の清きに魚のすみかねて…」の狂歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化・文政のころ（19世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸を中心に、町人の文化が再び花開く（化政文化）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">浮世絵・川柳・こっけいな読み物、『蘭学事始』（1815年）</td></tr></table></div></div>"
+},
+{
+"q": "この説明にあてはまる言葉は？　富士山をさまざまな場所から見た風景画『富嶽三十六景』をえがいた浮世絵師。ゴッホなどヨーロッパの画家にも影響をあたえた。",
+"opts": [
+"葛飾北斎",
+"喜多川歌麿",
+"東洲斎写楽",
+"歌川広重"
+],
+"ans": 0,
+"k": "この人物はだれ？",
+"exp": "葛飾北斎<br>💡浮世絵は版画なので同じ絵を何枚もすれて安く売れ、町人が気軽に買えた。北斎や広重の風景画が流行したのは、旅をする人がふえ、名所への関心が高まったから。浮世絵は開国後にヨーロッパへ渡り、ゴッホなどの画家に影響をあたえた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">浮世絵師</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表作</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">えがいたもの</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">葛飾北斎</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『富嶽三十六景』</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富士山の風景</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">歌川広重</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『東海道五十三次』</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東海道の宿場の風景</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">喜多川歌麿</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">美人画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">女性の姿</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：化政文化のころの浮世絵師</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">絵師</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">えがいたもの</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表作・手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">鈴木春信</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">多色刷りの錦絵を始めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">化政より少し前の、田沼のころ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">喜多川歌麿</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">美人画（美しい女性）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『ポッピンを吹く女』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">東洲斎写楽</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">役者絵（人気の歌舞伎役者）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10か月ほどで姿を消した、なぞの絵師</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">葛飾北斎</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富士山の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『富嶽三十六景』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">歌川広重</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東海道の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『東海道五十三次』</td></tr></table></div></div>"
+},
+{
+"q": "この説明にあてはまる言葉は？　オランダ語の書物を通じて、西洋の医学や天文学などを学んだ学問。8代将軍吉宗が、キリスト教に関係しない洋書の輸入をゆるめたことで広まった。",
+"opts": [
+"蘭学",
+"国学",
+"儒学"
+],
+"ans": 0,
+"k": "この学問を何という？",
+"exp": "蘭学<br>💡流れ：吉宗が漢訳洋書（中国語に訳された西洋の本）のうち、キリスト教に関係のないものの輸入を許し、青木昆陽らにオランダ語を学ばせる → 西洋の学問を学ぶ下地ができる → 田沼のころ、昆陽にオランダ語を学んだ前野良沢と杉田玄白らが『解体新書』を出す（1774年）→ 蘭学がいっきに広まる。吉宗の政策が、田沼のころの蘭学の花ざかりにつながった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：江戸時代の文化の流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">元禄のころ（綱吉、17世紀末〜18世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大阪・京都など上方の町人の文化が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">井原西鶴・近松門左衛門・松尾芭蕉</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">吉宗のころ（享保の改革）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">漢訳洋書の輸入を許し、青木昆陽らにオランダ語を学ばせる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">蘭学の下地ができる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">田沼のころ（18世紀後半）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">商業がさかんになり、町人の文化や蘭学が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『解体新書』（1774年）、与謝蕪村</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寛政の改革（松平定信）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ぜいたくや出版をきびしく取りしまり、町人の文化はいったん冷えこむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「白河の清きに魚のすみかねて…」の狂歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化・文政のころ（19世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸を中心に、町人の文化が再び花開く（化政文化）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">浮世絵・川柳・こっけいな読み物、『蘭学事始』（1815年）</td></tr></table></div></div>"
 }
 ]
 },
@@ -1227,6 +1262,23 @@ const APP = {
 "exp": "東洲斎写楽<br>💡人気役者の絵は、ファンが買い集める今のブロマイドのようなもの。美人をえがいた喜多川歌麿と対にして覚えよう（歌麿＝美人、写楽＝役者）。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：化政文化のころの浮世絵師</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">絵師</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">えがいたもの</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表作・手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">鈴木春信</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">多色刷りの錦絵を始めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">化政より少し前の、田沼のころ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">喜多川歌麿</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">美人画（美しい女性）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『ポッピンを吹く女』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">東洲斎写楽</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">役者絵（人気の歌舞伎役者）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10か月ほどで姿を消した、なぞの絵師</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">葛飾北斎</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富士山の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『富嶽三十六景』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">歌川広重</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東海道の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『東海道五十三次』</td></tr></table></div></div>"
 },
 {
+"cloze": "富士山をさまざまな場所から見た風景画『富嶽三十六景』をえがいた浮世絵師。ゴッホなどヨーロッパの画家にも影響をあたえた。<br>👉 答え：＿＿",
+"ans": [
+"葛飾北斎"
+],
+"kana": [
+"かつしかほくさい"
+],
+"choices": [
+"葛飾北斎",
+"喜多川歌麿",
+"東洲斎写楽",
+"歌川広重"
+],
+"k": "この人物はだれ？",
+"exp": "葛飾北斎<br>💡浮世絵は版画なので同じ絵を何枚もすれて安く売れ、町人が気軽に買えた。北斎や広重の風景画が流行したのは、旅をする人がふえ、名所への関心が高まったから。浮世絵は開国後にヨーロッパへ渡り、ゴッホなどの画家に影響をあたえた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">浮世絵師</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表作</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">えがいたもの</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">葛飾北斎</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『富嶽三十六景』</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富士山の風景</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">歌川広重</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『東海道五十三次』</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東海道の宿場の風景</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">喜多川歌麿</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">美人画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">女性の姿</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：化政文化のころの浮世絵師</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">絵師</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">えがいたもの</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表作・手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">鈴木春信</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">多色刷りの錦絵を始めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">化政より少し前の、田沼のころ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">喜多川歌麿</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">美人画（美しい女性）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『ポッピンを吹く女』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">東洲斎写楽</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">役者絵（人気の歌舞伎役者）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10か月ほどで姿を消した、なぞの絵師</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">葛飾北斎</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富士山の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『富嶽三十六景』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">歌川広重</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東海道の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『東海道五十三次』</td></tr></table></div></div>"
+},
+{
 "cloze": "8代将軍吉宗に用いられた学者。ききんにそなえてさつまいもの栽培を広め、「甘藷先生」とよばれた。<br>👉 答え：＿＿",
 "ans": [
 "青木昆陽"
@@ -1242,6 +1294,23 @@ const APP = {
 ],
 "k": "この学者はだれ？",
 "exp": "青木昆陽<br>💡吉宗は漢訳洋書の輸入を許し、昆陽らにオランダ語を学ばせた。昆陽にオランダ語を学んだ前野良沢が、のちに杉田玄白らと『解体新書』を訳す（1774年、田沼のころ）。吉宗の政策が、蘭学の広がりのもとになった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：江戸時代の文化の流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">元禄のころ（綱吉、17世紀末〜18世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大阪・京都など上方の町人の文化が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">井原西鶴・近松門左衛門・松尾芭蕉</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">吉宗のころ（享保の改革）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">漢訳洋書の輸入を許し、青木昆陽らにオランダ語を学ばせる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">蘭学の下地ができる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">田沼のころ（18世紀後半）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">商業がさかんになり、町人の文化や蘭学が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『解体新書』（1774年）、与謝蕪村</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寛政の改革（松平定信）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ぜいたくや出版をきびしく取りしまり、町人の文化はいったん冷えこむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「白河の清きに魚のすみかねて…」の狂歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化・文政のころ（19世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸を中心に、町人の文化が再び花開く（化政文化）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">浮世絵・川柳・こっけいな読み物、『蘭学事始』（1815年）</td></tr></table></div></div>"
+},
+{
+"cloze": "19世紀のはじめ、文化・文政のころに江戸を中心に栄えた町人の文化。皮肉やこっけいを好み、浮世絵や川柳・狂歌、こっけいな読み物が人気を集めた。<br>👉 答え：＿＿",
+"ans": [
+"化政文化"
+],
+"kana": [
+"かせいぶんか"
+],
+"choices": [
+"化政文化",
+"元禄文化",
+"桃山文化",
+"白鳳文化"
+],
+"k": "この文化の名前は？",
+"exp": "化政文化<br>💡流れ：田沼のころ、商業がさかんになり、町人の文化や蘭学が花開く（与謝蕪村、『解体新書』）→ 寛政の改革（松平定信）で、ぜいたくや出版がきびしく取りしまられ、町人の文化はいったん冷えこむ → 定信がしりぞいたあと、文化・文政のころに江戸で再び花開く。田沼のころのもの（蕪村・『解体新書』）が化政文化といっしょに習われることが多いのは、この流れのため。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：江戸時代の文化の流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">元禄のころ（綱吉、17世紀末〜18世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大阪・京都など上方の町人の文化が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">井原西鶴・近松門左衛門・松尾芭蕉</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">吉宗のころ（享保の改革）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">漢訳洋書の輸入を許し、青木昆陽らにオランダ語を学ばせる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">蘭学の下地ができる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">田沼のころ（18世紀後半）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">商業がさかんになり、町人の文化や蘭学が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『解体新書』（1774年）、与謝蕪村</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寛政の改革（松平定信）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ぜいたくや出版をきびしく取りしまり、町人の文化はいったん冷えこむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「白河の清きに魚のすみかねて…」の狂歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化・文政のころ（19世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸を中心に、町人の文化が再び花開く（化政文化）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">浮世絵・川柳・こっけいな読み物、『蘭学事始』（1815年）</td></tr></table></div></div>"
 },
 {
 "cloze": "藩が、家来の子どもたちに儒学や武術を学ばせるために開いた学校。<br>👉 答え：＿＿",
@@ -1276,6 +1345,22 @@ const APP = {
 ],
 "k": "これを何という？",
 "exp": "狂歌<br>💡例：「白河の清きに魚のすみかねて　もとの濁りの田沼恋しき」。白河藩主だった松平定信の寛政の改革がきびしすぎて息がつまり、わいろが多くてもゆるやかだった田沼意次のころがなつかしい、と皮肉った歌。和歌の形なので、川柳（五・七・五）より長い。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：和歌から生まれた歌のなかま</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">名前</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">形</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな歌？</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代・例</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">和歌（短歌）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五・七・七</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自然や心の動きをよむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良時代の『万葉集』、平安時代の『古今和歌集』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">連歌</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">上の句（五・七・五）と下の句（七・七）を何人かでつなげる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">みんなでよみ合う</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">室町時代にさかん</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">俳諧（俳句）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">連歌の最初の五・七・五が独立。自然や季節をよむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">元禄のころ松尾芭蕉、のちに与謝蕪村・小林一茶</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">狂歌</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五・七・七（和歌の形）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">世の中を皮肉る・ことば遊び</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「白河の清きに魚のすみかねて…」</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">川柳</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五（俳句の形）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人や世の中をおもしろおかしく皮肉る</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「役人の子はにぎにぎをよく覚え」</td></tr></table></div></div>"
+},
+{
+"cloze": "オランダ語の書物を通じて、西洋の医学や天文学などを学んだ学問。8代将軍吉宗が、キリスト教に関係しない洋書の輸入をゆるめたことで広まった。<br>👉 答え：＿＿",
+"ans": [
+"蘭学"
+],
+"kana": [
+"らんがく"
+],
+"choices": [
+"蘭学",
+"国学",
+"儒学"
+],
+"k": "この学問を何という？",
+"exp": "蘭学<br>💡流れ：吉宗が漢訳洋書（中国語に訳された西洋の本）のうち、キリスト教に関係のないものの輸入を許し、青木昆陽らにオランダ語を学ばせる → 西洋の学問を学ぶ下地ができる → 田沼のころ、昆陽にオランダ語を学んだ前野良沢と杉田玄白らが『解体新書』を出す（1774年）→ 蘭学がいっきに広まる。吉宗の政策が、田沼のころの蘭学の花ざかりにつながった。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：江戸時代の文化の流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時期</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">元禄のころ（綱吉、17世紀末〜18世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大阪・京都など上方の町人の文化が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">井原西鶴・近松門左衛門・松尾芭蕉</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">吉宗のころ（享保の改革）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">漢訳洋書の輸入を許し、青木昆陽らにオランダ語を学ばせる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">蘭学の下地ができる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">田沼のころ（18世紀後半）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">商業がさかんになり、町人の文化や蘭学が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『解体新書』（1774年）、与謝蕪村</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">寛政の改革（松平定信）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ぜいたくや出版をきびしく取りしまり、町人の文化はいったん冷えこむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「白河の清きに魚のすみかねて…」の狂歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化・文政のころ（19世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸を中心に、町人の文化が再び花開く（化政文化）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">浮世絵・川柳・こっけいな読み物、『蘭学事始』（1815年）</td></tr></table></div></div>"
 },
 {
 "cloze": "下総の佐原（千葉県）の商人だったが、50歳をすぎてから天文学と測量を学び、全国の海岸線を歩いて測量した人物。その成果をもとに、とても正確な日本地図がつくられた。<br>👉 答え：＿＿",
@@ -2441,6 +2526,645 @@ const APP = {
 ],
 "credits": [
 "地図：地球地図日本（国土地理院）の都道府県境データ（dataofjapan/land）と、Natural Earth の陸地・湖のデータをもとに作成"
+],
+"flow": [
+{
+"name": "米将軍の改革",
+"icon": "🍚",
+"intro": "幕府のお金が足りない！　紀伊から来た将軍は、どうやって立て直した？",
+"src": [
+{
+"c": "seiji",
+"w": "徳川吉宗",
+"p": [
+0,
+6
+],
+"t": [
+1,
+3
+],
+"n": "まず、足りない米を大名に出させた。かわりに、江戸にいる期間を短くした。"
+},
+{
+"c": "seiji",
+"w": "上げ米の制",
+"p": [
+0,
+3
+],
+"t": [
+1,
+2
+],
+"n": "人々の意見も聞きたい。江戸に、投書を入れる箱をおいた。"
+},
+{
+"c": "seiji",
+"w": "目安箱",
+"t": [
+1,
+6
+],
+"n": "その箱に入った町医者の意見から、つくられたものは？"
+},
+{
+"c": "keizai",
+"r": [
+15,
+2
+],
+"n": "裁判を公平にするための法律もつくった。"
+},
+{
+"c": "seiji",
+"w": "公事方御定書",
+"p": [
+0,
+2
+],
+"t": [
+1,
+4
+],
+"n": "ききんでも食べられる作物を、広めさせた学者がいる。"
+},
+{
+"c": "bunka",
+"w": "青木昆陽",
+"p": [
+6,
+0
+],
+"t": [
+7,
+11
+],
+"n": "吉宗が行ったこの改革を、まとめて何という？"
+},
+{
+"c": "seiji",
+"w": "享保の改革",
+"p": [
+0,
+4
+],
+"t": [
+1,
+5
+]
+}
+]
+},
+{
+"name": "田沼意次と松平定信",
+"icon": "🐟",
+"intro": "商人の力をかりるか、ぜいたくを禁じるか。「白河の清きに魚のすみかねて」の意味は？",
+"src": [
+{
+"c": "keizai",
+"w": "株仲間",
+"p": [
+3,
+1
+],
+"t": [
+4,
+4
+],
+"n": "商人の組合を広く認めて、税をとろうと考えた老中は？"
+},
+{
+"c": "seiji",
+"w": "田沼意次",
+"p": [
+0,
+0
+],
+"t": [
+1,
+9
+],
+"n": "組合を認めると、幕府にどんな得があった？"
+},
+{
+"c": "keizai",
+"r": [
+15,
+0
+],
+"n": "ところが、天明の大ききんがおこる。村の人々は団結して、年貢を軽くするよう求めた。"
+},
+{
+"c": "keizai",
+"w": "百姓一揆",
+"p": [
+3,
+4
+],
+"t": [
+4,
+3
+],
+"n": "だれが中心か、わからないようにする工夫もした。"
+},
+{
+"c": "keizai",
+"w": "からかさ連判状",
+"p": [
+3,
+2
+],
+"t": [
+4,
+2
+],
+"n": "田沼は老中をやめさせられた。次に政治をまかされたのは？"
+},
+{
+"c": "seiji",
+"w": "松平定信",
+"p": [
+0,
+1
+],
+"t": [
+1,
+0
+],
+"n": "この老中は、幕府の学問所での勉強にも決まりをつくった。"
+},
+{
+"c": "bunka",
+"r": [
+15,
+3
+],
+"n": "海の守りが大切だと本に書いた人は、罰せられた。"
+},
+{
+"c": "gaikou",
+"r": [
+15,
+4
+],
+"n": "ところが同じころ、本当に外国の船がやってきた。ロシアの使節だ。"
+},
+{
+"c": "gaikou",
+"w": "ラクスマン",
+"p": [
+9,
+2
+],
+"t": [
+10,
+1
+],
+"n": "定信の、この改革を何という？"
+},
+{
+"c": "seiji",
+"w": "寛政の改革",
+"p": [
+0,
+5
+],
+"t": [
+1,
+8
+],
+"n": "きびしい改革に、人々はうんざり。狂歌で皮肉った。"
+},
+{
+"c": "seiji",
+"r": [
+14,
+0
+]
+}
+]
+},
+{
+"keep": "グラフを読もう（百姓一揆と打ちこわし）"
+},
+{
+"name": "近づく外国船と天保の改革",
+"icon": "🚢",
+"intro": "外国の船が次々にやってくる。国の中でも、ききんで人々が苦しんでいた。",
+"src": [
+{
+"c": "gaikou",
+"w": "産業革命",
+"p": [
+9,
+1
+],
+"t": [
+10,
+0
+],
+"n": "ロシアも北から近づいていた。幕府は、樺太を調べさせる。"
+},
+{
+"c": "gaikou",
+"w": "間宮林蔵",
+"p": [
+9,
+5
+],
+"t": [
+10,
+5
+],
+"n": "外国船がふえると、幕府はきびしい命令を出した。"
+},
+{
+"c": "gaikou",
+"w": "異国船打払令",
+"p": [
+9,
+0
+],
+"t": [
+10,
+2
+],
+"n": "この命令が出たのは、いつごろ？"
+},
+{
+"c": "gaikou",
+"r": [
+16,
+0
+],
+"n": "日本人を送り届けに来た船まで、砲撃してしまった。"
+},
+{
+"c": "gaikou",
+"w": "モリソン号事件",
+"p": [
+9,
+3
+],
+"t": [
+10,
+3
+],
+"n": "このやり方を批判した学者たちは、どうなった？"
+},
+{
+"c": "gaikou",
+"w": "蛮社の獄",
+"p": [
+9,
+4
+],
+"t": [
+10,
+4
+],
+"n": "ききんや反乱も続き、新しい老中が立て直しを始める。"
+},
+{
+"c": "seiji",
+"w": "水野忠邦",
+"p": [
+0,
+8
+],
+"t": [
+1,
+7
+],
+"n": "どんなことをした？"
+},
+{
+"c": "seiji",
+"r": [
+14,
+2
+],
+"n": "となりの国の清が、イギリスに負けたという知らせがとどく。外国船への方針は？"
+},
+{
+"c": "gaikou",
+"r": [
+15,
+6
+],
+"n": "この老中の改革を何という？　2年あまりで失敗に終わった。"
+},
+{
+"c": "seiji",
+"w": "天保の改革",
+"p": [
+0,
+7
+],
+"t": [
+1,
+1
+],
+"n": "3つの改革と、進めた人をたしかめよう。"
+},
+{
+"c": "seiji",
+"r": [
+14,
+1
+],
+"n": "狂歌に出てくる地名は、どの老中のこと？"
+},
+{
+"c": "seiji",
+"r": [
+15,
+5
+],
+"n": "そのころ、物のつくり方も変わりはじめた。商人が、農民の家で品物をつくらせる。"
+},
+{
+"c": "keizai",
+"w": "問屋制家内工業",
+"p": [
+3,
+0
+],
+"t": [
+4,
+0
+],
+"n": "さらに進んで、人々を1か所に集めて、仕事を分担させた。"
+},
+{
+"c": "keizai",
+"w": "工場制手工業",
+"p": [
+3,
+3
+],
+"t": [
+4,
+1
+]
+}
+]
+},
+{
+"name": "新しい学問",
+"icon": "🔬",
+"intro": "オランダ語の本から西洋を知り、古い書物から日本を知る。学問が世の中を動かしはじめた。",
+"src": [
+{
+"c": "bunka",
+"w": "蘭学",
+"p": [
+6,
+18
+],
+"t": [
+7,
+15
+],
+"n": "オランダ語の解剖書を、苦労して日本語にした本は？"
+},
+{
+"c": "bunka",
+"w": "解体新書",
+"p": [
+6,
+12
+],
+"t": [
+7,
+18
+],
+"n": "西洋の天文学や測量も広まった。50歳をすぎてから学び、日本じゅうを歩いた人は？"
+},
+{
+"c": "bunka",
+"w": "伊能忠敬",
+"p": [
+6,
+4
+],
+"t": [
+7,
+16
+],
+"n": "長崎には、西洋の医学を教えるドイツ人の医者が来た。"
+},
+{
+"c": "bunka",
+"w": "シーボルト",
+"p": [
+6,
+1
+],
+"t": [
+7,
+5
+],
+"n": "ところで、あの解剖書を訳した江戸の医者は？"
+},
+{
+"c": "bunka",
+"w": "杉田玄白",
+"p": [
+6,
+2
+],
+"t": [
+7,
+1
+],
+"n": "一方、日本の古い書物を研究する学問もさかんになった。"
+},
+{
+"c": "bunka",
+"w": "国学",
+"p": [
+6,
+14
+],
+"t": [
+7,
+2
+],
+"n": "『古事記』の研究に35年をかけて、この学問を大成したのは？"
+},
+{
+"c": "bunka",
+"w": "本居宣長",
+"p": [
+6,
+10
+],
+"t": [
+7,
+6
+],
+"n": "藩も、家来の子どもの教育に力を入れた。"
+},
+{
+"c": "bunka",
+"w": "藩校",
+"p": [
+6,
+6
+],
+"t": [
+7,
+13
+],
+"n": "学問と書物の組み合わせを、たしかめよう。"
+},
+{
+"c": "bunka",
+"r": [
+15,
+7
+]
+}
+]
+},
+{
+"name": "江戸の町人の文化",
+"icon": "🌊",
+"intro": "文化の中心は上方から江戸へ。皮肉と笑いと、色あざやかな絵が大人気！",
+"src": [
+{
+"c": "bunka",
+"w": "化政文化",
+"p": [
+6,
+16
+],
+"t": [
+7,
+12
+],
+"n": "俳句と同じ五・七・五で、くらしや世の中を笑ったものは？"
+},
+{
+"c": "bunka",
+"w": "川柳",
+"p": [
+6,
+11
+],
+"t": [
+7,
+17
+],
+"n": "和歌の形で、世の中を皮肉ったものもある。"
+},
+{
+"c": "bunka",
+"w": "狂歌",
+"p": [
+6,
+7
+],
+"t": [
+7,
+14
+],
+"n": "本では、弥次さん喜多さんのこっけいな旅が大人気。"
+},
+{
+"c": "bunka",
+"w": "十返舎一九",
+"p": [
+6,
+3
+],
+"t": [
+7,
+7
+],
+"n": "まじめな俳句も受けつがれた。絵のように風景をよんだのは？"
+},
+{
+"c": "bunka",
+"w": "与謝蕪村",
+"p": [
+6,
+9
+],
+"t": [
+7,
+4
+],
+"n": "小さな生き物や子どもへの、やさしい句で知られるのは？"
+},
+{
+"c": "bunka",
+"w": "小林一茶",
+"p": [
+6,
+13
+],
+"t": [
+7,
+3
+],
+"n": "版画の技術が進み、色あざやかな絵が売り出された。美しい女性をえがいたのは？"
+},
+{
+"c": "bunka",
+"w": "喜多川歌麿",
+"p": [
+6,
+8
+],
+"t": [
+7,
+8
+],
+"n": "歌舞伎役者の顔を、大胆にえがいたのは？"
+},
+{
+"c": "bunka",
+"w": "東洲斎写楽",
+"p": [
+6,
+15
+],
+"t": [
+7,
+9
+],
+"n": "やがて、風景の絵も人気に。富士山をいろいろな場所からえがいたのは？"
+},
+{
+"c": "bunka",
+"w": "葛飾北斎",
+"p": [
+6,
+17
+],
+"t": [
+7,
+10
+],
+"n": "江戸から京都まで、宿場の風景をえがいたのは？"
+},
+{
+"c": "bunka",
+"w": "歌川広重",
+"p": [
+6,
+5
+],
+"t": [
+7,
+0
+]
+}
+]
+}
 ]
 };
 /* 話の流れ（APP.flow、nagare.js）がある時代は、話の順のステージ一覧にする */
@@ -3079,6 +3803,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612232210"></script><script>if(NAGARE) NAGARE_START();</script>
+<script src="tf.js?v=202612232216"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>

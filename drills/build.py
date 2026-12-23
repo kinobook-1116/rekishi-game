@@ -490,7 +490,7 @@ def nagare(eid,stages,cats):
             if p: d['p']=p; used.add(tuple(p))
             if t: d['t']=t; used.add(tuple(t))
         else:
-            a,_,b=m[3].partition('｜'); h=[x for x in O if x[2].startswith(a) and b in x[3]]
+            a,_,b=m[3].partition('｜'); h=[x for x in O if x[2].startswith(a) and b in x[2]+x[3]]
             if len(h)!=1: raise SystemExit(f"nagare/{eid}：「{m[3]}」が{len(h)}問に当てはまる")
             r=[h[0][0],h[0][1]]; c=c or cat[stages[r[0]]['name']]
             if c not in FALLC.values(): raise SystemExit(f"nagare/{eid}：「{m[3]}」は分野を [文化] のように書く")

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612232210"></script><script src="admin.js?v=202612232210"></script>
+<head><script src="cloud.js?v=202612232216"></script><script src="admin.js?v=202612232216"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>昭和（戦前・戦中） 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612232210"></script><script src="hubkit.js?v=202612232210"></script><script src="imgsrc.js?v=202612232210"></script><script src="items.js?v=202612232210"></script><script src="maps.js?v=202612232210"></script><script src="cats.js?v=202612232210"></script><script src="stinfo.js?v=202612232210"></script><script src="nagare.js?v=202612232210"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612232216"></script><script src="hubkit.js?v=202612232216"></script><script src="imgsrc.js?v=202612232216"></script><script src="items.js?v=202612232216"></script><script src="maps.js?v=202612232216"></script><script src="cats.js?v=202612232216"></script><script src="stinfo.js?v=202612232216"></script><script src="nagare.js?v=202612232216"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1913,6 +1913,445 @@ const APP = {
 "credits": [
 "地図：地球地図日本（国土地理院）の都道府県境データ（dataofjapan/land）と、Natural Earth の陸地・湖のデータをもとに作成",
 "満州の地図：Natural Earth（パブリックドメイン）の国境・州境データをもとに作成"
+],
+"flow": [
+{
+"name": "不景気から満州へ",
+"icon": "📉",
+"intro": "ひどい不景気がおそう。「満州を手に入れれば」という考えが、軍の中で強まった。",
+"src": [
+{
+"c": "keizai",
+"w": "世界恐慌",
+"p": [
+3,
+4
+],
+"t": [
+4,
+4
+],
+"n": "この不景気がアメリカで始まったのは、いつごろ？"
+},
+{
+"c": "keizai",
+"r": [
+12,
+0
+],
+"n": "不景気に苦しむ日本で、満州に目を向ける人々がいた。そこにおかれていた日本の軍隊は？"
+},
+{
+"c": "gaikou",
+"w": "関東軍",
+"p": [
+6,
+4
+],
+"t": [
+7,
+2
+],
+"n": "この軍隊が、自分たちで鉄道の線路を爆破した。"
+},
+{
+"c": "gaikou",
+"w": "柳条湖事件",
+"p": [
+6,
+6
+],
+"t": [
+7,
+9
+],
+"n": "これを口実に、日本の軍は満州を占領していく。始まったのは、いつごろ？"
+},
+{
+"c": "gaikou",
+"r": [
+12,
+1
+],
+"n": "中国のうったえで、国際連盟が調査団を送った。連盟はどう決めた？"
+},
+{
+"c": "gaikou",
+"r": [
+11,
+2
+],
+"n": "日本はこの決定を受け入れなかった。このあと、どうなった？"
+},
+{
+"c": "gaikou",
+"r": [
+11,
+1
+],
+"n": "国の中でも、軍人が力で政治を変えようとする。首相がおそわれた。"
+},
+{
+"c": "seiji",
+"w": "五・一五事件",
+"p": [
+0,
+3
+],
+"t": [
+1,
+0
+],
+"n": "4年後、もっと大きな反乱がおきた。東京の中心が占領される。"
+},
+{
+"c": "seiji",
+"w": "二・二六事件",
+"p": [
+0,
+1
+],
+"t": [
+1,
+4
+]
+}
+]
+},
+{
+"name": "日中戦争と国民のくらし",
+"icon": "🍚",
+"intro": "すぐ終わると言われた戦争が、終わらない。くらしのすべてが、戦争のために変わっていく。",
+"src": [
+{
+"c": "gaikou",
+"w": "盧溝橋事件",
+"p": [
+6,
+10
+],
+"t": [
+7,
+1
+],
+"n": "ここから始まった戦争は、いつごろのこと？"
+},
+{
+"c": "gaikou",
+"r": [
+12,
+2
+],
+"n": "戦争に必要な物や人を、政府が自由に動かせるようにした。"
+},
+{
+"c": "seiji",
+"w": "国家総動員法",
+"p": [
+0,
+4
+],
+"t": [
+1,
+3
+],
+"n": "戦争に物が使われて、食料や衣類が足りなくなる。"
+},
+{
+"c": "keizai",
+"w": "配給制",
+"p": [
+3,
+0
+],
+"t": [
+4,
+3
+],
+"n": "近所どうしで助け合い、見はり合うまとまりもつくられた。"
+},
+{
+"c": "keizai",
+"w": "隣組",
+"p": [
+3,
+1
+],
+"t": [
+4,
+1
+],
+"n": "政党もすべて解散して、1つの組織にまとまった。"
+},
+{
+"c": "seiji",
+"w": "大政翼賛会",
+"p": [
+0,
+2
+],
+"t": [
+1,
+2
+],
+"n": "植民地の人々にも、「天皇の民」になるよう強制した。"
+},
+{
+"c": "gaikou",
+"w": "皇民化政策",
+"p": [
+6,
+13
+],
+"t": [
+7,
+7
+],
+"n": "首都の南京を占領しても、相手は降伏しない。この長い戦争の名は？"
+},
+{
+"c": "gaikou",
+"w": "日中戦争",
+"p": [
+6,
+7
+],
+"t": [
+7,
+11
+]
+}
+]
+},
+{
+"keep": "文化④（戦争中のくらし・時代をまたぐ正誤問題）"
+},
+{
+"name": "第二次世界大戦と日本",
+"icon": "🌐",
+"intro": "ヨーロッパでも、また大きな戦争が始まる。日本はどの国と手を結んだ？",
+"src": [
+{
+"c": "gaikou",
+"w": "ヒトラー",
+"p": [
+6,
+2
+],
+"t": [
+7,
+8
+],
+"n": "この人がひきいるドイツが、ポーランドにせめこむ。"
+},
+{
+"c": "gaikou",
+"w": "第二次世界大戦",
+"p": [
+6,
+11
+],
+"t": [
+7,
+10
+],
+"n": "始まったのは、いつごろ？"
+},
+{
+"c": "gaikou",
+"r": [
+12,
+3
+],
+"n": "追われるユダヤ人を助けるため、ビザを書きつづけた日本人がいた。"
+},
+{
+"c": "gaikou",
+"w": "杉原千畝",
+"p": [
+6,
+1
+],
+"t": [
+7,
+15
+],
+"n": "日本の政府は、ヨーロッパで勢いのある2つの国と手を結んだ。"
+},
+{
+"c": "gaikou",
+"w": "日独伊三国同盟",
+"p": [
+6,
+12
+],
+"t": [
+7,
+6
+],
+"n": "南へ軍を進めるには、北の守りが心配だ。"
+},
+{
+"c": "gaikou",
+"w": "日ソ中立条約",
+"p": [
+6,
+15
+],
+"t": [
+7,
+3
+],
+"n": "南へ進むとき、日本がかかげたことばは？"
+},
+{
+"c": "gaikou",
+"w": "大東亜共栄圏",
+"p": [
+6,
+0
+],
+"t": [
+7,
+14
+]
+}
+]
+},
+{
+"name": "太平洋戦争と終戦",
+"icon": "🕊️",
+"intro": "アメリカとの戦争へ。はじめは勝ち進んだが、やがて日本の町が焼かれていく。",
+"src": [
+{
+"c": "seiji",
+"w": "東条英機",
+"p": [
+0,
+0
+],
+"t": [
+1,
+1
+],
+"n": "この首相のとき、日本の海軍がハワイをおそった。"
+},
+{
+"c": "gaikou",
+"w": "真珠湾攻撃",
+"p": [
+6,
+14
+],
+"t": [
+7,
+4
+],
+"n": "こうして始まった戦争を何という？"
+},
+{
+"c": "gaikou",
+"w": "太平洋戦争",
+"p": [
+6,
+5
+],
+"t": [
+7,
+12
+],
+"n": "始まったのは、いつごろ？"
+},
+{
+"c": "gaikou",
+"r": [
+12,
+4
+],
+"n": "半年後、日本の海軍が大きく敗れて、流れが変わる。"
+},
+{
+"c": "gaikou",
+"w": "ミッドウェー海戦",
+"p": [
+6,
+3
+],
+"t": [
+7,
+5
+],
+"n": "兵士が足りなくなり、学生まで戦場へ送られた。"
+},
+{
+"c": "keizai",
+"w": "学徒出陣",
+"p": [
+3,
+2
+],
+"t": [
+4,
+0
+],
+"n": "日本の近くの島をとったアメリカ軍が、飛行機で日本の町を焼く。"
+},
+{
+"c": "keizai",
+"w": "空襲",
+"p": [
+3,
+3
+],
+"t": [
+4,
+2
+],
+"n": "アメリカなどは、日本に降伏を求める文書を出した。"
+},
+{
+"c": "gaikou",
+"w": "ポツダム宣言",
+"p": [
+6,
+8
+],
+"t": [
+7,
+13
+],
+"n": "日本の政府は、これを無視した。そして、広島と長崎に何が落とされた？"
+},
+{
+"c": "gaikou",
+"w": "原子爆弾",
+"p": [
+6,
+9
+],
+"t": [
+7,
+0
+],
+"n": "日本はついに降伏を決める。受け入れた文書の中身を、読んでみよう。"
+},
+{
+"c": "gaikou",
+"r": [
+11,
+0
+],
+"n": "天皇がラジオで、国民に降伏を伝えた。何月何日？"
+},
+{
+"c": "seiji",
+"r": [
+12,
+5
+]
+}
+]
+}
 ]
 };
 /* 話の流れ（APP.flow、nagare.js）がある時代は、話の順のステージ一覧にする */
@@ -2551,6 +2990,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612232210"></script><script>if(NAGARE) NAGARE_START();</script>
+<script src="tf.js?v=202612232216"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>
