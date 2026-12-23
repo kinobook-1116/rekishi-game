@@ -11,7 +11,7 @@
   /* 1つの形・1つの分野だけを集めた練習。link はゲームのステージへ */
   var HOWS=[["pick","🔍","言葉をえらぶ",function(d){return d.pick;}],["type","✍️","言葉を書く",function(d){return d.type;}],["tf","⭕","正しい文をえらぶ",function(d){return d.one&&d.one._t==="tf";}],["map","🗾","地図"],
     ["sort","🗂","仕分け"],["match","🧩","組み合わせ（ペア）"],["order","⏳","ならべかえ"],["photo","🖼","写真を見て答える"]];
-  var RAW=null, OLD=null;
+  var RAW=null, OLD=null, ALL=[];
   /* template.html が const APP のすぐあとで呼ぶ。話の流れの一覧を使うときは true */
   window.NAGARE_SETUP=function(APP){
     if(!APP.flow||PRM.mae) return false;
@@ -23,15 +23,19 @@
       var src=f.src.map(function(d,b){ var o={f:FTAG[d.c],c:d.c,nx:d.n||"",id:a*1000+b,w:d.w};
         if(d.p) o.pick=pick(d.p); if(d.t) o.type=pick(d.t); if(d.r) o.one=pick(d.r); return o; });
       return {type:"mix",name:f.name,icon:f.icon,intro:f.intro,q:"",src:src,chain:[],qs:src.map(function(d){return d.one||d.pick||d.type;})}; });
-    var one=function(re){ return old.filter(re); }, k=0;
-    var mid=APP.flow.map(function(f){ return f.keep?old.filter(function(s){return s.name===f.keep;})[0]:RAW[k++]; });
+    var one=function(re){ return old.filter(re); }, k=0; ALL=[];
+    var mid=APP.flow.map(function(f,a){ if(!f.keep){ ALL=ALL.concat(RAW[k].src); return RAW[k++]; }
+      var st=old.filter(function(s){return s.name===f.keep;})[0], si=old.indexOf(st);
+      /* そのまま残したステージの問題も、分野・解き方の練習には入れる */
+      if(FTAG[f.c]) ALL=ALL.concat(st.qs.map(function(q,b){ return {f:FTAG[f.c],c:f.c,nx:"",id:1e6+a*1000+b,one:pick([si,b])}; }));
+      return st; });
     APP.stages=one(function(s){return s.relay;}).concat(mid,one(function(s){return s.type==="map";}),one(function(s){return /^🔥/.test(s.name);}));
     APP.stages.forEach(function(s){ if(s.relay) s.icon="🔗"; else if(/^🔥/.test(s.name)) s.icon="🔥"; });
     APP.id+="-nagare"; APP.title=APP.title.replace(" 分野別ドリル","ドリル"); document.title=APP.title;
     var c=/^(分野|解き方)：/.exec(PRM.stage||"")&&PRM.stage; if(c) APP.stages.push(setStage(c));
     return true;
   };
-  function all(){ return [].concat.apply([],RAW.map(function(s){return s.src;})); }
+  function all(){ return ALL; }
   function setStage(name){ var f=FALL.filter(function(x){return name==="分野："+x[2];})[0], h=HOWS.filter(function(x){return name==="解き方："+x[2];})[0], src, force="", intro;
     if(f){ src=all().filter(function(d){return d.c===f[0];}); intro=f[2]+"の問題を、時代の順に集めたよ。"; }
     else { src=all().filter(h[3]); intro=INTRO[h[0]]; force=h[0]==="tf"?"":h[0]; }

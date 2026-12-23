@@ -478,7 +478,7 @@ def nagare(eid,stages,cats):
             a=l[3:].split('｜'); cur={"name":a[0],"icon":a[1],"intro":a[2],"src":[]}; F.append(cur); continue
         if l.startswith('@ '):
             if l[2:] not in [s['name'] for s in stages]: raise SystemExit(f"nagare/{eid}：ステージ「{l[2:]}」がない")
-            F.append({"keep":l[2:]}); used|={(si,qi) for si,s in enumerate(stages) if s['name']==l[2:] for qi in range(len(s['qs']))}; continue
+            F.append({"keep":l[2:],"c":cat.get(l[2:],"")}); used|={(si,qi) for si,s in enumerate(stages) if s['name']==l[2:] for qi in range(len(s['qs']))}; continue
         if l.startswith('→ '): cur['src'][-1]['n']=l[2:]; continue
         m=re.match(r'([wt])(?:\[(.+?)\])? (.+)$',l)
         if not m: raise SystemExit(f"nagare/{eid}：読めない行：{l}")
