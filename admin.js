@@ -340,7 +340,7 @@ window.ADMIN = (function () {
          4択・書く・正誤・仕分けは問題データの順（1番から）、地図はそのステージで最初に出た順をおぼえておく */
       var key = st.type === "sort" ? "sq" : st.type === "map" ? "mq" : MULTI[st.type] ? "qs" : "";
       if (key) {
-        var ord = key === "mq" ? (ORD[si] || (ORD[si] = s.mq.slice())) : (key === "sq" ? st.items : st.qs).map(function (x, i) { return i; });
+        var ord = key === "mq" ? (ORD[si] || (ORD[si] = s.mq.slice())) : st.chain && window.chainUnits ? [].concat.apply([], window.chainUnits(st)) : (key === "sq" ? st.items : st.qs).map(function (x, i) { return i; });
         s[key] = ord.slice();
       }
       if (k === "last") k = cnt(st) - 1;

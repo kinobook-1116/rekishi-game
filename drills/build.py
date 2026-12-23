@@ -444,6 +444,37 @@ def same_kind(g,ws,words,rnd,n):
         i=EORD.index(g['e']) if g['e'] in EORD else 0
         add([x for x in G if x['e'] in EORD and i-EORD.index(x['e'])>2])
     return out[:n]
+def tsunagi():
+    """drills/tsunagi.txt（つながる組）を {時代:{ステージ名:[[問題,引き,問題,…],…]}} にする"""
+    T={}; e=s=None
+    for l in open(os.path.join(root,'drills','tsunagi.txt'),encoding='utf-8'):
+        l=l.strip()
+        if l.startswith('# '): continue
+        if l.startswith('== '): e=T.setdefault(l[3:],{}); continue
+        if l.startswith('## '): s=e.setdefault(l[3:],[[]]); continue
+        if not l:
+            if s and s[-1]: s.append([])
+            continue
+        s[-1].append(l[2:] if l.startswith('→ ') else l)
+    return T
+TSUNAGI=tsunagi()
+def chain(eid,stages):
+    """ステージに chain:[{"g":[問題の番号…],"n":[引きの一文…]}…] をつける"""
+    T=TSUNAGI.get(eid,{}); names=[s['name'] for s in stages]
+    for nm in T:
+        if nm not in names: raise SystemExit(f"tsunagi.txt：{eid} に「{nm}」がない")
+    for s in stages:
+        out=[]; seen=set()
+        for grp in [g for g in T.get(s['name'],[]) if g]:
+            g=[]
+            for key in grp[::2]:
+                hit=[i for i,q in enumerate(s['qs']) if (q['opts'][q['ans']]==key if s['type']=='pick' else q['ans'][0]==key if s['type']=='type' else q['q'].startswith(key))]
+                if len(hit)!=1 or hit[0] in seen: raise SystemExit(f"tsunagi.txt：{eid}「{s['name']}」の「{key}」が{len(hit)}問に当てはまる（または2回目）")
+                g.append(hit[0]); seen.add(hit[0])
+            if len(grp)%2==0 or len(g)<2: raise SystemExit(f"tsunagi.txt：{eid}「{s['name']}」の組の形がおかしい：{grp[0]}")
+            if s['type']=='map' and len({s['qs'][i]['v'] for i in g})>1: raise SystemExit(f"tsunagi.txt：地図のちがう問題が同じ組：{grp[0]}")
+            out.append({"g":g,"n":grp[1::2]})
+        if out: s['chain']=out
 out={}
 for eid,ename,esub in ERAS:
     rnd=random.Random(eid)
@@ -509,6 +540,7 @@ for eid,ename,esub in ERAS:
             cats.append([X1['name'],X1['cat']])
             XCRED+=[q['credit'] for q in X1['qs'] if q.get('credit') and q['credit'] not in XCRED]
     if not stages: continue
+    chain(eid,stages)
     title=f"{ename} 分野別ドリル"
     APP={"id":"drill-"+eid,"icon":"📝","title":title,"sub":(esub or ename)+"<br>政治・社会と経済・文化・外交の言葉を、分野ごとに練習しよう",
          "host":{"face":"🦉","name":"ドリルの先生","say":"分野ごとに言葉を練習するよ。説明を読んで、どの言葉か考えよう！"},

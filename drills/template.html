@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612232057"></script><script src="admin.js?v=202612232057"></script>
+<head><script src="cloud.js?v=202612232104"></script><script src="admin.js?v=202612232104"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612232057"></script><script src="hubkit.js?v=202612232057"></script><script src="imgsrc.js?v=202612232057"></script><script src="items.js?v=202612232057"></script><script src="maps.js?v=202612232057"></script><script src="cats.js?v=202612232057"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612232104"></script><script src="hubkit.js?v=202612232104"></script><script src="imgsrc.js?v=202612232104"></script><script src="items.js?v=202612232104"></script><script src="maps.js?v=202612232104"></script><script src="cats.js?v=202612232104"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -216,6 +216,10 @@ const app=document.getElementById("app"), topEl=document.getElementById("top"), 
 let G={best:{}}, S=null;
 try{const b=JSON.parse(localStorage.getItem("best_"+APP.id)||"{}");G.best=b;}catch(e){}
 function saveBest(){try{localStorage.setItem("best_"+APP.id,JSON.stringify(G.best));}catch(e){}}
+/* つながる組（st.chain、drills/tsunagi.txt）：組の中は決まった順に続けて出し、あいだに引きの一文を出す。組の順番と、組に入らない問題はまぜる */
+function chainUnits(st){ const C=(st.chain||[]).map(c=>c.g), used=new Set([].concat(...C)); return C.concat(st.qs.map((x,i)=>i).filter(i=>!used.has(i)).map(i=>[i])); }
+function chainOrder(st){ return [].concat(...shuffle(chainUnits(st))); }
+function chainNext(st,order){ const a=order[S.qk], b=order[S.qk+1], c=(st.chain||[]).find(c=>c.g.includes(a)), k=c?c.g.indexOf(a):-1; return c&&b!==undefined&&c.g[k+1]===b?`<div class="rnext"><b>🔗 ${c.n[k]}</b></div>`:""; }
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function toTop(){window.scrollTo({top:0,behavior:"smooth"});}
 /* 表記ゆれをそろえる（別の漢字・旧字・送りがな・「式」「の」・数字。2026-12-18 木野さん） */
@@ -368,7 +372,7 @@ function pTap(ev){
     p.classList.add("ok"); pLab(B,n,"ok");
     const last=S.qk===st.qs.length-1;
     document.getElementById("fb").innerHTML=`<div class="fb good">⭕ 正解！「${n}」<div class="n">${q.exp||""}</div></div>
-      <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawMap(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
+      ${chainNext(st,S.mq)}<button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawMap(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
     setTimeout(()=>{const f=document.getElementById("fb");if(!f)return;const b=f.querySelector(".btn.main")||(f.nextElementSibling&&f.nextElementSibling.matches(".btn")?f.nextElementSibling:null);(b||f).scrollIntoView({behavior:"smooth",block:b?"end":"center"});},60);
   }else{
     S.mwrong[n]=1; S.mmiss=(S.mmiss||0)+1; p.classList.add("ng"); pLab(B,n,"ng");
@@ -378,7 +382,7 @@ function pTap(ev){
 function playMap(st){
   /* 地図ごとにまとめて、地図の中では順番をまぜる */
   const vs=[]; st.qs.forEach(q=>{ if(!vs.includes(q.v)) vs.push(q.v); });
-  S.mq=[].concat(...vs.map(v=>shuffle(st.qs.map((x,i)=>i).filter(i=>st.qs[i].v===v)))); S.qk=0; drawMap(st);
+  S.mq=(o=>[].concat(...vs.map(v=>o.filter(i=>st.qs[i].v===v))))(chainOrder(st)); S.qk=0; drawMap(st);
 }
 function drawMap(st){
   const q=st.qs[S.mq[S.qk]], M=MAPS[q.v], B=M.base?MAPS[M.base]:M; S.mmiss=false; S.mdone=false; S.mwrong={}; S.mh=0; S.mqr=QR(st,q.q);
@@ -408,7 +412,7 @@ function mTap(id){
     g.classList.add("ok"); document.getElementById("ml_"+id).classList.add("ok","show");
     const last=S.qk===st.qs.length-1;
     document.getElementById("fb").innerHTML=`<div class="fb good">⭕ 正解！「${name}」<div class="n">${q.exp||""}</div></div>
-      <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawMap(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
+      ${chainNext(st,S.mq)}<button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawMap(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
     setTimeout(()=>{const f=document.getElementById("fb");if(!f)return;const b=f.querySelector(".btn.main")||(f.nextElementSibling&&f.nextElementSibling.matches(".btn")?f.nextElementSibling:null);(b||f).scrollIntoView({behavior:"smooth",block:b?"end":"center"});},60);
   }else{
     S.mwrong[id]=1;
@@ -666,7 +670,7 @@ function fPick(i){
 
 /* ---------- さがせ（まちがいさがし・なかまはずれ・4択） ---------- */
 function pickQ(st,q){ return (q.q||st.ask)+(st.qs.filter(x=>(x.q||st.ask)===(q.q||st.ask)).length>1?"（"+q.opts.join("／")+"）":"")+(q.img?"［画像："+q.img+"］":""); }
-function playPick(st){ S.qs=shuffle(st.qs.map((x,i)=>i)); S.qk=0; drawPick(st); }
+function playPick(st){ S.qs=chainOrder(st); S.qk=0; drawPick(st); }
 function drawPick(st){
   const q=st.qs[S.qs[S.qk]]; S.pmiss=0; S.po=shuffle(q.opts.map((x,i)=>i));
   app.innerHTML=`<div class="card">
@@ -688,7 +692,7 @@ function pPick(i){
     document.querySelectorAll(".opt").forEach(b=>b.disabled=true); el.classList.add("ok");
     const last=S.qk===st.qs.length-1;
     document.getElementById("fb").innerHTML=`<div class="fb good">${!S.pmiss?"⭕ 正解！":S.pmiss===1?"⭕ 2回目で正解！":"⭕ 正解！"}<div class="n">${q.exp||""}</div></div>
-      <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawPick(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
+      ${chainNext(st,S.qs)}<button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawPick(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
     setTimeout(()=>{const f=document.getElementById("fb");if(!f)return;const b=f.querySelector(".btn.main")||(f.nextElementSibling&&f.nextElementSibling.matches(".btn")?f.nextElementSibling:null);(b||f).scrollIntoView({behavior:"smooth",block:b?"end":"center"});},60);
   }else{
     S.pmiss=(S.pmiss||0)+1;
@@ -699,7 +703,7 @@ function pPick(i){
       document.querySelectorAll(".opt").forEach(b=>b.disabled=true); document.getElementById("p"+q.ans).classList.add("ok");
       const last=S.qk===st.qs.length-1;
       document.getElementById("fb").innerHTML=`<div class="fb bad">❌ 先なのは「${q.opts[q.ans]}」<div class="n">${q.exp||""}</div></div>
-        <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawPick(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
+        ${chainNext(st,S.qs)}<button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawPick(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
       return;
     }
     document.getElementById("fb").innerHTML=`<div class="fb bad">❌ ちがうよ。${q.why&&q.why[i]?`<div class="n">${q.why[i]}</div>`:"もう一度！"}</div>`;
@@ -707,7 +711,7 @@ function pPick(i){
 }
 
 /* ---------- 書いてこたえる（ヒント・穴うめ） ---------- */
-function playType(st){ S.qs=shuffle(st.qs.map((x,i)=>i)); S.qk=0; drawType(st); }
+function playType(st){ S.qs=chainOrder(st); S.qk=0; drawType(st); }
 function drawType(st){
   const q=st.qs[S.qs[S.qk]]; S.hn=1; S.tmiss=false; S.tfb=false; S.tpen=false; S.t4=0; S.tqr=QR(st,TQ(st,q),"記述");
   renderType(st,q);
@@ -770,7 +774,7 @@ function tDone(st,q,head){
   const inp=document.getElementById("ansIn"); if(inp) inp.disabled=true;
   document.querySelectorAll(".card .row2, .card .btn.main").forEach(b=>{ if(!b.closest("#fb")) b.style.display="none"; });
   document.getElementById("fb").innerHTML=`<div class="fb good">${head}<div class="n">${q.exp||""}</div></div>
-    <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawType(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
+    ${chainNext(st,S.qs)}<button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawType(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
   setTimeout(()=>{const f=document.getElementById("fb");if(!f)return;const b=f.querySelector(".btn.main")||(f.nextElementSibling&&f.nextElementSibling.matches(".btn")?f.nextElementSibling:null);(b||f).scrollIntoView({behavior:"smooth",block:b?"end":"center"});},60);
 }
 
@@ -813,6 +817,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612232057"></script>
+<script src="tf.js?v=202612232104"></script>
 </body>
 </html>
