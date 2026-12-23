@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612240829"></script><script src="admin.js?v=202612240829"></script>
+<head><script src="cloud.js?v=202612240833"></script><script src="admin.js?v=202612240833"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>総合テスト</title>
@@ -183,7 +183,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612240829"></script><script src="hubkit.js?v=202612240829"></script><script src="imgsrc.js?v=202612240829"></script><script src="items.js?v=202612240829"></script><script src="cats.js?v=202612240829"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612240833"></script><script src="hubkit.js?v=202612240833"></script><script src="imgsrc.js?v=202612240833"></script><script src="items.js?v=202612240833"></script><script src="cats.js?v=202612240833"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -514,7 +514,7 @@ function reviewTitle(){
   app.innerHTML=`<div class="card center">
     <div class="big">🔁</div>
     <h1>まちがえた問題の復習</h1>
-    <p class="lead">前にまちがえた問題だけを集めたよ。すぐやり直してOK。<br>まちがえた問題のコインは、ここ（復習）で1回目に正解するともらえるよ（1問1日1回）。<br>きのうより前にまちがえた問題に正解すると「思い出せた！」で 🪙+10 のおまけ。<br>ペア合わせは、組をまるごと出し直すよ。全部1回で合わせたら（完答）正解。<br>2回続けてまちがえた問題は、1時間ひと休みしてからね。</p>
+    <p class="lead">${RV==="wrong"?"<b>間違えっぱなしの問題を、正解して消していこう。</b>すぐやり直してOK。":"まちがえやすい問題だけを集めたよ。"}<br>まちがえた問題のコインは、ここ（復習）で1回目に正解するともらえるよ（1問1日1回）。<br>きのうより前にまちがえた問題に正解すると「思い出せた！」で 🪙+10 のおまけ。<br>ペア合わせは、組をまるごと出し直すよ。全部1回で合わせたら（完答）正解。<br>2回続けてまちがえた問題は、1時間ひと休みしてからね。</p>
     <div class="chips"><button type="button" class="chip ${RV==="wrong"?"on":""}" onclick="RV='wrong';goTitle()">まちがえた問題（${L.wrong.length}）</button><button type="button" class="chip ${RV==="hard"?"on":""}" onclick="RV='hard';goTitle()">まちがえやすい問題（${L.hard.length}）</button></div>
     ${R.stages.length?`<button class="btn main" onclick="startReview()">${R.found}問を復習する</button>${revEarn()}`:`<p style="margin-top:16px">${sims&&RV==="wrong"&&left<=0?"相談役の問題は、下からえらんでね。":R.total?"ここで復習できる問題はないよ。":L[RV].some(x=>x.rest)?"いまは全部ひと休み中。ほかのゲームで遊んでから、また来てね。":"まだないよ。ゲームで遊ぶと、まちがえた問題がここにたまるよ。"}</p>`}
     ${left>0?`<p class="small" style="margin-top:12px">ほかに${left}問あるよ（物語のゲームや年表クイズの問題、直す前の問題など）。それはもとのゲームでやり直そう。</p>`:""}
@@ -1026,6 +1026,6 @@ function tDone(st,q,head){
 goTitle();
 (function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":MODE==="nigate"&&!st._fill?"苦手10問":"総合テスト"}); return L(o); }; })();
 </script>
-<script src="glossary.js?v=202612240829"></script><script src="kinds.js?v=202612240829"></script><script src="tf.js?v=202612240829"></script>
+<script src="glossary.js?v=202612240833"></script><script src="kinds.js?v=202612240833"></script><script src="tf.js?v=202612240833"></script>
 </body>
 </html>
