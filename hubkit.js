@@ -733,7 +733,7 @@ window.HUBKIT = (function () {
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadFuri); else setTimeout(loadFuri, 0);
-  return { qrate: qrate, qstat: qstat, earnCount: earnCount, earnBadge: earnBadge, stageKeys: stageKeys, fillEarn: fillEarn, earnFor: earnFor, rikaUnits: rikaUnits, hinshiUnits: hinshiUnits, pageEarn: pageEarn, addCss: addCss, revCount: revCount, onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key, barActive: barActive };
+  return { loadApp: loadApp, qrate: qrate, qstat: qstat, earnCount: earnCount, earnBadge: earnBadge, stageKeys: stageKeys, fillEarn: fillEarn, earnFor: earnFor, rikaUnits: rikaUnits, hinshiUnits: hinshiUnits, pageEarn: pageEarn, addCss: addCss, revCount: revCount, onAnswer: onAnswer, lists: lists, open: open, loadBm: loadBm, badge: badge, key: key, barActive: barActive };
 })();
 
 /* 地図でさがせ：1問ごとに出す●をえらぶ（2026-12-07 木野さんの指摘から）
@@ -785,28 +785,12 @@ window.QTX = function (q, t) {
   return (q.cloze ? q.cloze.replace(/<br>👉 答え：＿＿$/, "") : q.q.replace(/^この説明にあてはまる言葉は？　/, "")) + '<span class="ask">' + q.k + "</span>";
 };
 
-/* ===== 見本：時代をおすとすぐ一覧に入る形（2026-12-23 木野さん。確認待ち） =====
-   index.html?shin=1 で開くと、このタブのあいだだけ新しい形になる（?shin=0 でもどす）。ふつうに開いたときは今までどおり。
-   window.SHIN を index.html・nagare.js・sougou.html が見る。
-   ?ret=drill-○○.html つきで開いたページ（ゲーム・相談役・まぜて出題）の「もどる」は、その時代の一覧へ */
+/* ===== 見本：ホームをカラムの形にする（2026-12-23 木野さん「Finderのカラムみたいに」。確認待ち） =====
+   index.html?shin=1 で開くと、このタブのあいだだけ新しい形になる（?shin=0 でもどす）。ふつうに開いたときは今までどおり。index.html が window.SHIN を見る */
 (function () {
-  var q = new URLSearchParams(location.search), on = false;
+  var q = new URLSearchParams(location.search);
   try { if (q.has("shin")) { if (q.get("shin") === "1") sessionStorage.setItem("hub-shin", "1"); else sessionStorage.removeItem("hub-shin"); }
-    on = sessionStorage.getItem("hub-shin") === "1"; } catch (e) {}
-  window.SHIN = on;
-  if (!on || /(^|\/)(index\.html)?$/.test(location.pathname)) return;
-  var ret = q.get("ret") || ""; if (!/^drill-[a-z0-9]+\.html$/.test(ret)) ret = "";
-  window.SHINRET = ret;
-  function fix() {
-    document.querySelectorAll('a[href="index.html"]').forEach(function (a) {
-      var pill = a.classList.contains("pill"), back = a.id === "hub-back";
-      if (ret) { a.setAttribute("href", ret); a.title = "時代の一覧にもどる"; if (a.hasAttribute("aria-label")) a.setAttribute("aria-label", "時代の一覧にもどる");
-        if (pill) a.textContent = "時代の一覧にもどる"; if (back && a.firstChild) a.firstChild.nodeValue = "← 時代の一覧にもどる"; }
-      else if (pill && a.textContent !== "時代えらびにもどる") a.textContent = "時代えらびにもどる";
-    });
-  }
-  function go() { fix(); new MutationObserver(fix).observe(document.body, { childList: true, subtree: true }); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+    window.SHIN = sessionStorage.getItem("hub-shin") === "1"; } catch (e) { window.SHIN = false; }
 })();
 
 /* ===== ホームで選んだ道をそのまま戻る（2026-12-14 木野さん） =====
@@ -834,13 +818,13 @@ window.QTX = function (q, t) {
     };
     var want = norm(ret);
     var find = function () {
-      var cs = document.querySelectorAll("a.card[href]");
+      var cs = document.querySelectorAll("a.card[href],a.crow[href]");
       for (var i = 0; i < cs.length; i++) if (norm(cs[i].getAttribute("href")) === want) return cs[i];
       return null;
     };
-    var show = function () {
+    var tries = 0, show = function () {
       if ((location.hash || "#home") !== "#home") return;
-      var el = find(); if (!el) return;
+      var el = find(); if (!el) { if (window.SHIN && tries++ < 25) setTimeout(show, 120); return; } /* カラムの中身はあとから出る */
       el.scrollIntoView({ block: "center" });
       el.style.transition = "box-shadow .3s";
       el.style.boxShadow = "0 0 0 4px #e9b949";

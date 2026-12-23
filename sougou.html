@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612232252"></script><script src="admin.js?v=202612232252"></script>
+<head><script src="cloud.js?v=202612232257"></script><script src="admin.js?v=202612232257"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>総合テスト</title>
@@ -183,7 +183,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612232252"></script><script src="hubkit.js?v=202612232252"></script><script src="imgsrc.js?v=202612232252"></script><script src="items.js?v=202612232252"></script><script src="cats.js?v=202612232252"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612232257"></script><script src="hubkit.js?v=202612232257"></script><script src="imgsrc.js?v=202612232257"></script><script src="items.js?v=202612232257"></script><script src="cats.js?v=202612232257"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -437,7 +437,7 @@ function buildMix(eras,n){
   return shuffle(out);
 }
 let GONE=false, GOKIND=MODE;
-function goLeave(){ if(window.HUBRET) HUBRET.setRet(); location.href=window.SHINRET||"index.html"; }
+function goLeave(){ if(window.HUBRET) HUBRET.setRet(); location.href="index.html"; }
 function goStart(kind){
   GOKIND=kind;
   APP.stages=kind==="mix"?buildMix(PICK.eras,QN):shuffle(nigateCands(PICK.eras)).slice(0,QN).map(c=>miniStage(c.P,c.items));
@@ -747,7 +747,7 @@ function finalScreen(){
     ${S.miss.map(m=>`<div class="miss"><span class="small">${APP.stages[m.si].name}</span><br>${m.q}<br>→ <b>${m.a}</b></div>`).join("")}
     </div>`:S.total?`<div class="card center" style="margin-top:16px"><h2>🎉 ノーミス！</h2></div>`:""}
   ${missStages.length?`<button class="btn main" onclick="startRun(${JSON.stringify(missStages)})">まちがえたステージだけもう一度</button>`:""}
-  ${GO?`<button class="btn ${missStages.length?"sub":"main"}" onclick="goStart(GOKIND)">${GOKIND==="mix"?"🎲 ちがう問題でもう一回":"💪 苦手だけでもう一回"}</button>`:""}<button class="btn ${missStages.length||GO?"sub":"main"}" onclick="goTitle()">${GO?(window.SHINRET?"↩️ 時代の一覧にもどる":"↩️ 時代えらびにもどる"):"タイトルにもどる"}</button>`;
+  ${GO?`<button class="btn ${missStages.length?"sub":"main"}" onclick="goStart(GOKIND)">${GOKIND==="mix"?"🎲 ちがう問題でもう一回":"💪 苦手だけでもう一回"}</button>`:""}<button class="btn ${missStages.length||GO?"sub":"main"}" onclick="goTitle()">${GO?"↩️ 時代えらびにもどる":"タイトルにもどる"}</button>`;
   if(GO) document.querySelectorAll("#app .btn").forEach(b=>{ if(b.textContent==="まちがえたステージだけもう一度") b.textContent="まちがえた問題だけもう一度"; });
   toTop();
 }
@@ -1017,6 +1017,6 @@ function tDone(st,q,head){
 goTitle();
 (function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":MODE==="nigate"?"苦手10問":"総合テスト"}); return L(o); }; })();
 </script>
-<script src="glossary.js?v=202612232252"></script><script src="kinds.js?v=202612232252"></script><script src="tf.js?v=202612232252"></script>
+<script src="glossary.js?v=202612232257"></script><script src="kinds.js?v=202612232257"></script><script src="tf.js?v=202612232257"></script>
 </body>
 </html>

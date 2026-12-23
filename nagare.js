@@ -42,6 +42,23 @@
     if(f){ src=all().filter(function(d){return d.c===f[0];}); intro=f[2]+"の問題を、時代の順に集めたよ。"; }
     else { src=all().filter(h[3]); intro=INTRO[h[0]]; force=h[0]==="tf"?"":h[0]; }
     return {type:"mix",field:1,name:name,icon:(f||h)[1],intro:intro,q:"",chain:[],src:src,force:force,qs:src.map(function(d){return d.one||d.pick||d.type;})}; }
+  /* 仕分け・ペア・ならべかえ・写真は、その時代のゲームのステージへ（記録はゲームのまま続く） */
+  function gameLinks(k,era){ var out=[]; if(!window.CATS||!window.STINFO) return out;
+    Object.keys(CATS.map).forEach(function(f){ if(/^drill-/.test(f)||!STINFO[f]) return; CATS.map[f].forEach(function(x){ var si=STINFO[f][x[0]]; if(!si||(x[2]||NAGARE_ERA[f])!==era) return;
+      if(k==="photo"?si[1]&&!/sort|match|order|flow/.test(si[0]):k==="order"?si[0]==="order"||si[0]==="flow":si[0]===k) out.push([f+"?cat="+x[1]+"&stage="+encodeURIComponent(x[0]),x[0],(CATS.info(x[1])||{}).icon||"📖"]); }); });
+    return out; }
+  /* ホームのカラム（index.html の見本）用：その時代の一覧の中身。A は HUBKIT.loadApp の返り値 */
+  window.NAGARE_LIST=function(A,era){
+    var t=document.title, APP={id:A.game,title:"",stages:A.stages.slice(),flow:A.flow};
+    if(!NAGARE_SETUP(APP)) return null; document.title=t;
+    var n=function(s){ return s.type==="sort"||(s.type==="order"&&s.items)?s.items.length:s.type==="match"?s.pairs.length:s.qs.filter(function(q){return !q.off;}).length; };
+    var mp=APP.stages.filter(function(s){return s.type==="map";})[0];
+    return {name:ERANAME[era],
+      flow:APP.stages.map(function(s){ return {name:s.name,label:s.name.replace(/^🔥/,""),icon:s.icon||(s.type==="map"?"🗾":"📖"),n:n(s),tags:s.src?FALL.filter(function(f){return s.src.some(function(d){return d.c===f[0];});}).map(function(f){return f[1]+" "+f[2];}):[]}; }),
+      how:HOWS.map(function(h){ if(h[3]) return {id:h[0],icon:h[1],name:h[2],n:ALL.filter(h[3]).length,stage:"解き方："+h[2]};
+        if(h[0]==="map") return {id:h[0],icon:h[1],name:h[2],n:mp?n(mp):0,stage:mp&&mp.name}; var l=gameLinks(h[0],era); return {id:h[0],icon:h[1],name:h[2],n:l.length,links:l}; }).filter(function(h){return h.n;}),
+      field:FALL.map(function(f){ return {id:f[0],icon:f[1],name:f[2],n:ALL.filter(function(d){return d.c===f[0];}).length,stage:"分野："+f[2]}; }).filter(function(f){return f.n;})};
+  };
   /* template.html・tf.js の関数がそろったあとに1回だけ動かす */
   window.NAGARE_START=function(){
     ICON.mix="📖"; KIND.mix="話の順に（えらぶ → 次からは書く）"; HOW.mix="話の順に問題が出るよ。言葉の問題は、1回目で正解したら、次に遊ぶときは書く問題になるよ。";
@@ -74,12 +91,8 @@
     window.stageEnd=function(){ END(); var n=APP.stages[S.si+1], c=APP.stages[S.si];
       if(n&&(n.field||c.field)) document.querySelectorAll('#app button[onclick^="S.plan.push"]').forEach(function(b){b.remove();}); };
     window.playSet=function(name){ var i=APP.stages.findIndex(function(s){return s.field;}), st=setStage(name); if(i<0) i=APP.stages.push(st)-1; else APP.stages[i]=st; startRun([i]); };
-    /* 仕分け・ペア・ならべかえ・写真は、この時代のゲームのステージへ（記録はゲームのまま続く） */
     var ERA=GAME_ID.replace("drill-","");
-    function links(k){ var out=[]; if(!window.CATS||!window.STINFO) return out;
-      Object.keys(CATS.map).forEach(function(f){ if(/^drill-/.test(f)||!STINFO[f]) return; CATS.map[f].forEach(function(x){ var si=STINFO[f][x[0]]; if(!si||(x[2]||NAGARE_ERA[f])!==ERA) return;
-        if(k==="photo"?si[1]&&!/sort|match|order|flow/.test(si[0]):k==="order"?si[0]==="order"||si[0]==="flow":si[0]===k) out.push([f+"?cat="+x[1]+"&stage="+encodeURIComponent(x[0])+"&ret="+GAME_ID+".html",x[0],(CATS.info(x[1])||{}).icon||"📖"]); }); });
-      return out; }
+    function links(k){ return gameLinks(k,ERA).map(function(x){ return [x[0]+"&ret="+GAME_ID+".html",x[1],x[2]]; }); }
     window.playHow=function(k){ var h=HOWS.filter(function(x){return x[0]===k;})[0]; if(k==="map") return startRun([APP.stages.findIndex(function(s){return s.type==="map";})]); if(h[3]) return playSet("解き方："+h[2]);
       S=null; header(); app.innerHTML='<div class="card"><h1>'+h[1]+" "+h[2]+'</h1><p class="small">やりたいステージをえらぼう</p>'+links(k).map(function(x){ return '<a class="stagebtn" style="text-decoration:none;color:inherit" href="'+x[0].replace(/&/g,"&amp;")+'"><span class="ic">'+x[2]+"</span><span>"+x[1]+"</span></a>"; }).join("")+'<button class="btn sub" onclick="goTitle()">↩️ ステージ一覧にもどる</button></div>'; toTop(); };
     window.goTitle=function(){ S=null; var i=APP.stages.findIndex(function(s){return s.field;}); if(i>=0) APP.stages.splice(i,1); header();
@@ -89,25 +102,9 @@
       var A=all(), hasMap=APP.stages.some(function(s){return s.type==="map";});
       app.innerHTML='<div class="card"><h1>'+APP.title+"</h1>"+(earnBadge(APP.stages)?'<div class="small">'+earnBadge(APP.stages)+"　きょう、1回目で正解するとコインがもらえる問題の数</div>":"")+
         head("📚 話の流れで選ぶ")+APP.stages.map(function(s,i){ var b=earnBadge([s]); return '<button class="stagebtn" onclick="startRun(['+i+'])"><span class="ic">'+icOf(s)+'</span><span><span class="small">'+countOf(s)+"問</span><br>"+nmOf(s)+"<br>"+chips(s)+'</span><span class="st">'+(G.best[i]!=null?"ベスト "+G.best[i]+"%":"")+(b?"<br>"+b:"")+"</span></button>"; }).join("")+
-        (window.SHIN?'<div id="shinG"></div>'+head("🔀 この時代をまぜて出題")+mixRow("🎲 ランダム","mix")+mixRow("💪 苦手だけ","nigate"):"")+
         head("✏️ 解き方で選ぶ")+grid(HOWS.map(function(h){ var n=h[3]?A.filter(h[3]).length:h[0]==="map"?(hasMap?countOf(APP.stages.filter(function(s){return s.type==="map";})[0]):0):links(h[0]).length; return n?["playHow('"+h[0]+"')",h[1],h[2],n+(h[3]||h[0]==="map"?"問":"ステージ")]:null; }).filter(Boolean))+
         head("🏷 分野で選ぶ")+grid(FALL.map(function(f){ var n=A.filter(function(d){return d.c===f[0];}).length; return n?["playSet('分野："+f[2]+"')",f[1],f[2],n+"問"]:null; }).filter(Boolean))+
-        '<p class="small" style="margin-top:14px">1回目で正解した問題の割合が「正答率」だよ。まちがえたところは最後にまとめて復習できるよ。</p>'+(APP.credits?'<details class="credits"><summary>🖼 画像の出典</summary><ul>'+APP.credits.map(function(c){return "<li>"+c+"</li>";}).join("")+"</ul></details>":"")+"</div>"; if(window.SHIN) shinGames(); };
-    /* 見本（hubkit.js の SHIN）：分野えらびをはさまないので、その時代の相談役・ゲームと、まぜて出題もこの一覧に出す */
-    function mixRow(t,mode){ return '<div style="display:flex;align-items:center;gap:8px;margin-top:8px"><b style="flex:0 0 6.6em;font-size:15px">'+t+"</b>"+[5,10,15].map(function(n){
-      return '<a class="stagebtn" style="margin:0;padding:10px 4px;flex:1;justify-content:center;text-decoration:none;color:inherit;font-weight:800" href="sougou.html?mode='+mode+"&amp;era="+ERA+"&amp;n="+n+"&amp;go=1&amp;ret="+GAME_ID+'.html">'+n+"問</a>"; }).join("")+"</div>"; }
-    var HUBD=null;
-    function shinGames(){ if(HUBD) return shinPut();
-      fetch("index.html",{cache:"no-cache"}).then(function(r){return r.text();}).then(function(t){
-        HUBD={g:JSON.parse(/const DATA=(\{[\s\S]*?\});\s*\n/.exec(t)[1]).games,s:JSON.parse(/const SIMERA=(\{[\s\S]*?\});/.exec(t)[1])}; shinPut(); }).catch(function(){}); }
-    function shinPut(){ var el=document.getElementById("shinG"); if(!el) return; var M=(window.CATS&&CATS.map)||{};
-      var row=function(href,ic,t,d){ return '<a class="stagebtn" style="text-decoration:none;color:inherit" href="'+(href+(href.indexOf("?")<0?"?":"&")+"ret="+GAME_ID+".html").replace(/&/g,"&amp;")+'"><span class="ic">'+ic+"</span><span>"+t+'<br><span class="small">'+d+"</span></span></a>"; };
-      var sims=HUBD.g.filter(function(g){return (HUBD.s[g.id]||[]).indexOf(ERA)>=0;}).sort(function(a,b){return (a.o||0)-(b.o||0);}).map(function(g){ return row(g.file,'<img src="img/soudanyaku.svg" alt="" style="width:30px;height:30px;display:block">',g.t.replace(/ ?～.*$/,""),g.d); });
-      var games=[]; HUBD.g.forEach(function(g){ if(/^drill-/.test(g.id)||g.era==="sim"||g.era==="all") return; var f=g.file.split("?")[0];
-        if(g.era===ERA) return games.push(row(g.file,"🎮",g.t,g.d));
-        (M[f]||[]).forEach(function(x){ if(x[2]===ERA) games.push(row(f+"?cat="+x[1]+"&stage="+encodeURIComponent(x[0]),"🎮",x[0],"ゲーム「"+g.t+"」の中の1ステージ")); }); });
-      el.innerHTML=(sims.length?head("👴 相談役になって進む")+sims.join(""):"")+(games.length?head("🎮 ゲームで遊ぶ")+games.join(""):""); }
-    var head=function(t){ return '<div style="font-weight:800;margin-top:18px">'+t+"</div>"; };
+        '<p class="small" style="margin-top:14px">1回目で正解した問題の割合が「正答率」だよ。まちがえたところは最後にまとめて復習できるよ。</p>'+(APP.credits?'<details class="credits"><summary>🖼 画像の出典</summary><ul>'+APP.credits.map(function(c){return "<li>"+c+"</li>";}).join("")+"</ul></details>":"")+"</div>"; };
     var SIG=snapSig; window.snapSig=function(si){ var st=APP.stages[si]; return st&&st.type==="mix"?st.name+"|"+st.src.map(function(d){return JSON.stringify(d.one||d.pick||d.type).length;}).join():SIG(si); };
     var snap=null; try{ snap=JSON.parse(sessionStorage.getItem(SNAPK)||"null"); }catch(e){}
     if(snap&&snap.S&&snap.S.fld&&!APP.stages.some(function(s){return s.field;})) APP.stages.push(setStage(snap.S.fld));
