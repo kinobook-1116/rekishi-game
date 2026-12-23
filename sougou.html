@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612230412"></script><script src="admin.js?v=202612230412"></script>
+<head><script src="cloud.js?v=202612231432"></script><script src="admin.js?v=202612231432"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>総合テスト</title>
@@ -183,7 +183,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612230412"></script><script src="hubkit.js?v=202612230412"></script><script src="imgsrc.js?v=202612230412"></script><script src="items.js?v=202612230412"></script><script src="cats.js?v=202612230412"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612231432"></script><script src="hubkit.js?v=202612231432"></script><script src="imgsrc.js?v=202612231432"></script><script src="items.js?v=202612231432"></script><script src="cats.js?v=202612231432"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -457,19 +457,27 @@ function startTest(){
   startRun(APP.stages.map((s,i)=>i));
 }
 let RV="wrong";
+/* 相談役でまちがえた問題は、場面ごと解き直すので相談役の画面（?review=1）で開く（2026-12-23 木野さん） */
+const isSim=g=>/^(sim-[a-z0-9]+|[a-z0-9]+-soudan)$/.test(g||"");
+function simReview(L){
+  const by={}; L.wrong.forEach(x=>{ if(!isSim(x.g)) return; const o=by[x.g]=by[x.g]||{t:"",n:0,rest:0}; if(x.t) o.t=x.t; if(x.rest) o.rest++; else o.n++; });
+  const ids=Object.keys(by); if(!ids.length||RV!=="wrong") return "";
+  return `<div class="card" id="simrv" style="margin-top:16px"><h2 style="margin-top:0">相談役の復習</h2>${ids.map(id=>{ const o=by[id];
+    return `<a class="stagebtn" style="text-decoration:none${o.n?"":";opacity:.6"}"${o.n?` href="${id}.html?review=1"`:""}><span class="ic"><img src="img/soudanyaku.svg" alt="" style="width:30px;height:30px;display:block"></span><span>${(o.t||"相談役").replace(/</g,"&lt;").replace(/ ?～.*$/,"")}</span><span class="st">${o.n?o.n+"問":""}${o.rest?`${o.n?"　":""}⏳ ひと休み中 ${o.rest}問`:""}</span></a>`; }).join("")}</div>`;
+}
 function reviewTitle(){
   APP.title="復習"; APP.icon="🔁";
   const L=HUBKIT.lists(), R=buildReview(RV);
-  const left=R.total-R.cov;
+  const sims=L[RV].filter(x=>!x.rest&&isSim(x.g)).length, left=R.total-R.cov-(RV==="wrong"?sims:0);
   app.innerHTML=`<div class="card center">
     <div class="big">🔁</div>
     <h1>まちがえた問題の復習</h1>
     <p class="lead">前にまちがえた問題だけを集めたよ。すぐやり直してOK。<br>まちがえた問題のコインは、ここ（復習）で1回目に正解するともらえるよ（1問1日1回）。<br>きのうより前にまちがえた問題に正解すると「思い出せた！」で 🪙+10 のおまけ。<br>ペア合わせは、組をまるごと出し直すよ。全部1回で合わせたら（完答）正解。<br>2回続けてまちがえた問題は、1時間ひと休みしてからね。</p>
     <div class="chips"><button type="button" class="chip ${RV==="wrong"?"on":""}" onclick="RV='wrong';goTitle()">まちがえた問題（${L.wrong.length}）</button><button type="button" class="chip ${RV==="hard"?"on":""}" onclick="RV='hard';goTitle()">まちがえやすい問題（${L.hard.length}）</button></div>
-    ${R.stages.length?`<button class="btn main" onclick="startReview()">${R.found}問を復習する</button>${revEarn()}`:`<p style="margin-top:16px">${R.total?"ここで復習できる問題はないよ。":L[RV].some(x=>x.rest)?"いまは全部ひと休み中。ほかのゲームで遊んでから、また来てね。":"まだないよ。ゲームで遊ぶと、まちがえた問題がここにたまるよ。"}</p>`}
+    ${R.stages.length?`<button class="btn main" onclick="startReview()">${R.found}問を復習する</button>${revEarn()}`:`<p style="margin-top:16px">${sims&&RV==="wrong"&&left<=0?"相談役の問題は、下からえらんでね。":R.total?"ここで復習できる問題はないよ。":L[RV].some(x=>x.rest)?"いまは全部ひと休み中。ほかのゲームで遊んでから、また来てね。":"まだないよ。ゲームで遊ぶと、まちがえた問題がここにたまるよ。"}</p>`}
     ${left>0?`<p class="small" style="margin-top:12px">ほかに${left}問あるよ（物語のゲームや年表クイズの問題、直す前の問題など）。それはもとのゲームでやり直そう。</p>`:""}
     ${restList()}
-  </div>`;
+  </div>${simReview(L)}`;
 }
 /* 稼げる問題の目印：復習の問題のうち、きょう1回目で正解するとコインがもらえる数（hubkit.js の earnBadge） */
 function revEarn(){
@@ -968,6 +976,6 @@ function tDone(st,q,head){
 goTitle();
 (function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":MODE==="nigate"?"苦手10問":"総合テスト"}); return L(o); }; })();
 </script>
-<script src="glossary.js?v=202612230412"></script><script src="kinds.js?v=202612230412"></script><script src="tf.js?v=202612230412"></script>
+<script src="glossary.js?v=202612231432"></script><script src="kinds.js?v=202612231432"></script><script src="tf.js?v=202612231432"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612230412"></script><script src="admin.js?v=202612230412"></script>
+<head><script src="cloud.js?v=202612231432"></script><script src="admin.js?v=202612231432"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
@@ -188,7 +188,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612230412"></script><script src="hubkit.js?v=202612230412"></script><script src="items.js?v=202612230412"></script><script src="cats.js?v=202612230412"></script><script src="maps.js?v=202612230412"></script><script src="simmaps/__ID__.js?v=__MAPV__"></script>
+</script><script src="buddy.js?v=202612231432"></script><script src="hubkit.js?v=202612231432"></script><script src="items.js?v=202612231432"></script><script src="cats.js?v=202612231432"></script><script src="maps.js?v=202612231432"></script><script src="simmaps/__ID__.js?v=__MAPV__"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -735,7 +735,7 @@ function snapSig(ci){ const t=JSON.stringify(CHAPTERS[ci]||null); let h=0; for(l
       n.innerHTML='⏯ 前のつづきから再開したよ <button class="btn sub" style="display:inline-block;width:auto;margin:0 0 0 6px;padding:4px 10px;font-size:13px" onclick="titleScreen()">タイトルにもどる</button>'; top.insertBefore(n,top.firstChild); } return; }
     catch(e){ snapClear(); titleScreen(); }
   }
-  if(RVPAGE) return startReviewTab();
+  if(RVPAGE){ const h=document.getElementById("hub-back"); if(h){ h.href=RVTAB; h.textContent="← 復習にもどる"; } return startReviewTab(); }
   if(window.CATS) CATS.auto(CHAPTERS.map(c=>c.title), startGame);
 })();
 </script>
