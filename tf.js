@@ -40,7 +40,7 @@
     S.tfDone=true;
     var ok=S.sel.length===q.ans.length&&S.sel.every(function(i){return q.ans.indexOf(i)>=0;});
     var key=tfKey(q);
-    HUB.log({sec:st.name,q:key,ans:S.sel.map(function(i){return q.opts[i];}).join(" ／ "),ok:ok,correct:q.ans.map(function(i){return q.opts[i];}).join(" ／ "),kind:"正誤"});
+    HUB.log({sec:st._sec||st.name,q:key,ans:S.sel.map(function(i){return q.opts[i];}).join(" ／ "),ok:ok,correct:q.ans.map(function(i){return q.opts[i];}).join(" ／ "),kind:"正誤"});
     var rec={si:S.si,q:q.q+"<br><span class='small'>"+q.opts.join("<br>")+"</span>",a:q.ans.map(function(i){return q.opts[i];}).join("<br>")};
     if(!ok&&!S.tfMiss){
       /* 1回目のまちがい：えらんだ中でちがうものだけ赤くして、もう1回えらばせる（正解はまだ見せない） */

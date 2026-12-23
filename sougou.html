@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612232104"></script><script src="admin.js?v=202612232104"></script>
+<head><script src="cloud.js?v=202612232154"></script><script src="admin.js?v=202612232154"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>総合テスト</title>
@@ -183,7 +183,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612232104"></script><script src="hubkit.js?v=202612232104"></script><script src="imgsrc.js?v=202612232104"></script><script src="items.js?v=202612232104"></script><script src="cats.js?v=202612232104"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612232154"></script><script src="hubkit.js?v=202612232154"></script><script src="imgsrc.js?v=202612232154"></script><script src="items.js?v=202612232154"></script><script src="cats.js?v=202612232154"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -248,7 +248,7 @@ async function loadPool(){
 function unitsOf(P){
   /* 記録係（HUB.log）と同じく、タグを外して空白（全角も）を1つにそろえてから比べる */
   const hs=t=>{const d=document.createElement("div");d.innerHTML=String(t==null?"":t);return (d.textContent||"").replace(/\s+/g," ").trim().slice(0,400);};
-  const st=P.st, K=(q,step)=>[P.game,hs(st.name),hs(q),step||""].join("|");
+  const st=P.st, K=(q,step)=>[P.game,hs(st._sec||st.name),hs(q),step||""].join("|");
   if(st.type==="sort") return st.items.map(it=>({it,keys:[K((st.ask||"どのグループ？")+"："+(it[0]||it[4]))]}));
   if(st.type==="match") return st.pairs.map(it=>({it,keys:[K(it[0])]}));
   if(st.type==="pick") return st.qs.map(q=>{ const t=q.q||st.ask; const dup=st.qs.filter(x=>(x.q||st.ask)===t).length>1; return {it:q,keys:[K(t+(dup?"（"+q.opts.join("／")+"）":""))]}; });
@@ -260,7 +260,7 @@ function unitsOf(P){
 function miniStage(P,items,label){
   const st=JSON.parse(JSON.stringify(P.st));
   if(st.type==="sort") st.items=items; else if(st.type==="match") st.pairs=items; else { st._all=st.qs; st.qs=items; }
-  st._sec=P.st.name; st._game=P.game; st._title=P.title;
+  st._sec=P.st._sec||P.st.name; /* 名前を変えたステージは、記録を前の名前のまま続ける（_sec） */ st._game=P.game; st._title=P.title;
   const c=window.CATS&&CATS.info(P.cat);
   st.name=`【${eraName(P.era)}${c&&P.cat!=="sougou"?"・"+c.name:""}】${P.st.name}`+(label||"");
   return st;
@@ -976,6 +976,6 @@ function tDone(st,q,head){
 goTitle();
 (function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":MODE==="nigate"?"苦手10問":"総合テスト"}); return L(o); }; })();
 </script>
-<script src="glossary.js?v=202612232104"></script><script src="kinds.js?v=202612232104"></script><script src="tf.js?v=202612232104"></script>
+<script src="glossary.js?v=202612232154"></script><script src="kinds.js?v=202612232154"></script><script src="tf.js?v=202612232154"></script>
 </body>
 </html>

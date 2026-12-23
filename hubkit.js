@@ -175,7 +175,7 @@ window.HUBKIT = (function () {
     return apps[file];
   }
   function stageKeys(game, st) {
-    var K = function (q, step) { return [game, hstrip(st.name), hstrip(q), step || ""].join("|"); };
+    var K = function (q, step) { return [game, hstrip(st._sec || st.name), hstrip(q), step || ""].join("|"); };
     var ask = st.ask || "";
     if (st.type === "sort") return st.items.map(function (it) { return [K((st.ask || "どのグループ？") + "：" + (it[0] || it[4]))]; });
     if (st.type === "match") return st.pairs.map(function (it) { return [K(it[0])]; });
