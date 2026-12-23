@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612240315"></script><script src="admin.js?v=202612240315"></script>
+<head><script src="cloud.js?v=202612240316"></script><script src="admin.js?v=202612240316"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>飛鳥の相談役 ～聖徳太子から持統天皇へ～</title>
@@ -188,7 +188,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612240315"></script><script src="hubkit.js?v=202612240315"></script><script src="items.js?v=202612240315"></script><script src="cats.js?v=202612240315"></script><script src="maps.js?v=202612240315"></script><script src="simmaps/sim-asuka.js?v=64e9b0f1"></script>
+</script><script src="buddy.js?v=202612240316"></script><script src="hubkit.js?v=202612240316"></script><script src="items.js?v=202612240316"></script><script src="cats.js?v=202612240316"></script><script src="maps.js?v=202612240316"></script><script src="simmaps/sim-asuka.js?v=64e9b0f1"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -201,6 +201,7 @@ function SC(o){
   const wy=(o.w||[]).map(a=>a.length===1?{t:a[0],ok:true}:{t:a[0],back:a[1],note:a[2],later:a[3]});
   const s={year:o.y,text:o.t,q:o.q||"どう助言する？",choices:ch,why:o.w?{q:o.wq,choices:wy}:null,exp:o.e,key:o.k};
   if(o.who) s.who={face:o.who[0],name:o.who[1]};
+  if(o.ad) s.ad=o.ad;
   if(o.h) s.hint1=o.h;
   if(o.wh) s.hint2=o.wh;
   if(o.g) s.words=o.g;
@@ -484,7 +485,7 @@ function sceneHTML(){
     top = `<div class="q">${s.q}${selN(s,1)>1&&!useInput?` <span class="tag">${selN(s,1)}つえらぶ</span>`:""}${useInput?' <span class="tag">✍️ 書いてこたえる</span>':''}</div>`;
   }else{
     const okc = s.choices.find(x=>x.ok);
-    top = `<div class="adopted">${s.cq?`✅ 正解は「${okc.t}」！`:`✅ あなたのこたえ「${okc.t}」が採用された！`}</div>
+    top = `<div class="adopted">${s.cq?`✅ 正解は「${okc.t}」！`:`✅ あなたのこたえ「${okc.t}」が${adp(s)}た！`}</div>
       <div class="who" style="margin-top:12px"><div class="face">${w.face}</div><div class="name">${w.name}</div></div>
       <div class="bubble why">${stripName(s.why.q)}</div>
       <div class="q">${useInput?'書いてこたえよう <span class="tag">✍️</span>':(selN(s,2)>1?`<b>${selN(s,2)}つ</b>えらんで、こたえよう`:(stepMap(s,2)?'地図でこたえよう':'こたえて、説明しよう'))}</div>`;
@@ -662,7 +663,7 @@ function pick(idx){
   }else{
     lockChoices(idx,"picked");
     renderTop();
-    showRes(`<div class="ifbox"><div class="head">📜 あなたのこたえが採用された…</div><div>${ch.then}</div></div>
+    showRes(`<div class="ifbox"><div class="head">📜 あなたのこたえが${adp(cur().s)}た…</div><div>${ch.then}</div></div>
       <button class="btn main" onclick="reveal(${idx})">それで…どうなった？ ▶</button>`);
   }
 }
@@ -733,9 +734,11 @@ function pickWhy(idx){
   }
 }
 /* 正解のあと、ほかの答えをえらんでいたら出た説明をタップで見られる（2026-12-18 木野さん） */
+/* 正解・失敗のときの言い方。場面の ad に「記事になっ」のように『た』の前まで書くと、相手に合わせて変わる（2026-12-24 木野さん。書かなければ「採用され」） */
+function adp(s){ return s.ad||"採用され"; }
 function peekOne(ch){
   let h="";
-  if(ch.then){ const end=String(ch.end||"").split("｜"); h+=`<div>📜 採用されていたら… ${ch.then}</div><div style="margin-top:6px"><b>💥 失敗！${ch.end?"「"+end[0]+"」":""}</b> ${end[1]||""}</div>`; }
+  if(ch.then){ const end=String(ch.end||"").split("｜"); h+=`<div>📜 ${adp(cur().s)}ていたら… ${ch.then}</div><div style="margin-top:6px"><b>💥 失敗！${ch.end?"「"+end[0]+"」":""}</b> ${end[1]||""}</div>`; }
   else if(ch.back) h+=`<div>🤔 ${ch.back}</div>`;
   if(ch.later) h+=`<div class="later">📜 のちの話：${ch.later}</div>`;
   if(ch.note) h+=`<div class="small" style="margin-top:6px">📝 ${ch.note}</div>`;

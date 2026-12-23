@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612240315"></script><script src="admin.js?v=202612240315"></script>
+<head><script src="cloud.js?v=202612240316"></script><script src="admin.js?v=202612240316"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>大正の相談役 ～第一次世界大戦から普通選挙まで～</title>
@@ -188,7 +188,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612240315"></script><script src="hubkit.js?v=202612240315"></script><script src="items.js?v=202612240315"></script><script src="cats.js?v=202612240315"></script><script src="maps.js?v=202612240315"></script><script src="simmaps/sim-taisen.js?v=930bbc1b"></script>
+</script><script src="buddy.js?v=202612240316"></script><script src="hubkit.js?v=202612240316"></script><script src="items.js?v=202612240316"></script><script src="cats.js?v=202612240316"></script><script src="maps.js?v=202612240316"></script><script src="simmaps/sim-taisen.js?v=930bbc1b"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -201,6 +201,7 @@ function SC(o){
   const wy=(o.w||[]).map(a=>a.length===1?{t:a[0],ok:true}:{t:a[0],back:a[1],note:a[2],later:a[3]});
   const s={year:o.y,text:o.t,q:o.q||"どう助言する？",choices:ch,why:o.w?{q:o.wq,choices:wy}:null,exp:o.e,key:o.k};
   if(o.who) s.who={face:o.who[0],name:o.who[1]};
+  if(o.ad) s.ad=o.ad;
   if(o.h) s.hint1=o.h;
   if(o.wh) s.hint2=o.wh;
   if(o.g) s.words=o.g;
@@ -238,7 +239,8 @@ const CHAPTERS=[
     g:[["宣戦","戦争を始めると、相手に知らせること。"],["同盟","国と国が、たがいに助け合う約束。"]],
     wmap:{b:"sim_qingdao",p:{"青島": [120.38, 36.07], "旅順": [121.25, 38.81], "台湾": [121.0, 23.7]}},
     e:"1914年、第一次世界大戦が始まると、日本は<mark class='km'>日英同盟を理由にドイツに宣戦し</mark>、<mark class='km'>中国の山東半島</mark>にあったドイツの根拠地（青島）や、太平洋の赤道より北のドイツ領の島々を占領した。",k:"第一次世界大戦への参戦（1914年）"}),
-   SC({y:"1915年",who:["📰","北京の新聞記者"],t:"日本が中国政府に、山東省のドイツの権益を日本が引きつぐことなどを求める要求をつきつけた。中国の町は大さわぎだ。",
+   SC({y:"1915年",who:["📰","北京の新聞記者"],t:"日本が中国政府に、山東省のドイツの権益を日本が引きつぐことなどを求める要求をつきつけた。中国の町は大さわぎだ。明日の記事に書きたい。相談にのってくれ。",
+    ad:"記事になっ",
     q:"中国の人々のようすを、どう伝える？",
     c:[["国をうばわれると、強く反発している"],
        ["日本の要求を、喜んで受け入れている","『中国の人々は大よろこび』と書いた。町では日本の品物を買わない運動が広がっているのに…","中国の人々は強く反発した。","読者に見はなされた新聞｜記事のうそはすぐにばれ、新聞は売れなくなった。"],
@@ -281,6 +283,7 @@ const CHAPTERS=[
   keywords:["民本主義・吉野作造","シベリア出兵（1918年）","米騒動（1918年）","原敬の政党内閣・平民宰相","平塚らいてう『青鞜』","新婦人協会（1920年）"],
   scenes:[
    SC({y:"1916年",who:["📚","吉野作造"],t:"わしは政治学者の吉野作造。天皇に主権のある憲法のもとでも、国民のための政治はできるはずじゃ。どう説けばよいか？",
+    ad:"吉野の論文になっ",
     c:[["政治は国民の意見にもとづき、国民の幸福のために行うべきだと説く"],
        ["天皇をやめさせ、国民が主権者になるべきだと説く","そう説いたとたん、政府ににらまれ、本は発売を禁じられ…","吉野は、天皇主権の憲法のもとで、政治の目的を国民の幸福におくことを説いた。","消えた声｜吉野の説は禁じられ、国民のための政治を求める声もしぼんでしまった。"],
        ["政治は、身分の高い者にまかせるのがよいと説く","人々は『それでは江戸時代と同じだ』とそっぽを向いた…","吉野は、国民の意見にもとづく政治を説いた。","変わらぬ政治｜一部の者が政治を動かすしくみは、いつまでも変わらなかった。"]],
@@ -296,6 +299,7 @@ const CHAPTERS=[
     wk:["みんぽんしゅぎ"],
     e:"1916年、政治学者の<mark class='km'>吉野作造は民本主義を説いた</mark>。大日本帝国憲法では主権は天皇にある。そこで吉野は「国民が主権者」という意味の「民主主義」という言葉をさけ、<mark class='km'>主権がだれにあるかは問わない</mark>ことにした。そのうえで、①政治の目的は民衆の幸福、②政治の決め方は民衆の意向にもとづく、と説いた。そのためには、普通選挙と、議会で多数をしめる政党が内閣をつくる政党内閣が欠かせないとした。この考えが<mark class='km'>大正デモクラシーを支え</mark>、原敬の政党内閣（1918年）や普通選挙法（1925年）につながっていく。<table><tr><th>言葉</th><th>何の考え？</th><th>中身</th></tr><tr><td>民本主義</td><td>政治</td><td>主権のありかは問わず、民衆のための政治を、民衆の意向で行う（吉野作造）</td></tr><tr><td>民主主義</td><td>政治</td><td>国民が主権者で、国民が政治を決める</td></tr><tr><td>資本主義</td><td>経済</td><td>会社や個人が資本を元手に、自由に競争して利益をあげる</td></tr><tr><td>社会主義</td><td>経済</td><td>国が生産を管理して、貧富の差をなくそうとする</td></tr></table>",k:"民本主義（吉野作造）"}),
    SC({y:"1918年",who:["🎖️","首相・寺内正毅"],t:"米の値段が、前の年の2倍以上になった。ロシアの革命に干渉するため、シベリアへ兵を送ると決めたのだが…。",
+    ad:"国民に伝えられ",
     q:"米の値段が上がったのは、なぜじゃろう？",
     c:[["出兵を見こした商人が、米を買い占めたから"],
        ["大豊作で、米があまったから","首相は『米はあまっておる。心配ない』と発表した。町の人々はあきれ、怒りは政府へ…","出兵を見こした米の買い占めが原因だった。","火に油｜各地で米屋がおそわれ、軍隊が出動する大さわぎになった。"],
@@ -325,6 +329,7 @@ const CHAPTERS=[
     wk:["へいみんさいしょう"],
     e:"1918年、米騒動で寺内内閣がたおれると、立憲政友会の総裁<mark class='km'>原敬</mark>が首相となり、大臣の大部分を政友会の党員でしめる、<mark class='km'>初めての本格的な政党内閣</mark>をつくった。原は華族でも藩閥でもなかったので<mark class='km'>『平民宰相』</mark>とよばれた。",k:"原敬の政党内閣（1918年）"}),
    SC({y:"1920年",who:["☀️","平塚らいてう"],t:"女性には選挙権がなく、政治の集会に参加することさえ法律で禁じられておる。どうすればよいかしら？",
+    ad:"実行され",
     c:[["仲間と会をつくり、女性の地位を高める運動をする"],
        ["あきらめて、何もしない","あきらめた。女性の声は、だれにも届かない…","らいてうは市川房枝らと新婦人協会をつくった。","変わらぬきまり｜女性の声は政治にとどかず、きまりはそのままになった。"],
        ["男性の名前を借りて、こっそり集会を開く","こっそり集会を開いた。だがすぐに見つかり、会は解散させられ…","らいてうは、堂々と会をつくって運動した。","とがめられた集会｜仲間はちりぢりになり、運動は始まる前に終わった。"]],
@@ -495,7 +500,7 @@ function sceneHTML(){
     top = `<div class="q">${s.q}${selN(s,1)>1&&!useInput?` <span class="tag">${selN(s,1)}つえらぶ</span>`:""}${useInput?' <span class="tag">✍️ 書いてこたえる</span>':''}</div>`;
   }else{
     const okc = s.choices.find(x=>x.ok);
-    top = `<div class="adopted">${s.cq?`✅ 正解は「${okc.t}」！`:`✅ あなたのこたえ「${okc.t}」が採用された！`}</div>
+    top = `<div class="adopted">${s.cq?`✅ 正解は「${okc.t}」！`:`✅ あなたのこたえ「${okc.t}」が${adp(s)}た！`}</div>
       <div class="who" style="margin-top:12px"><div class="face">${w.face}</div><div class="name">${w.name}</div></div>
       <div class="bubble why">${stripName(s.why.q)}</div>
       <div class="q">${useInput?'書いてこたえよう <span class="tag">✍️</span>':(selN(s,2)>1?`<b>${selN(s,2)}つ</b>えらんで、こたえよう`:(stepMap(s,2)?'地図でこたえよう':'こたえて、説明しよう'))}</div>`;
@@ -673,7 +678,7 @@ function pick(idx){
   }else{
     lockChoices(idx,"picked");
     renderTop();
-    showRes(`<div class="ifbox"><div class="head">📜 あなたのこたえが採用された…</div><div>${ch.then}</div></div>
+    showRes(`<div class="ifbox"><div class="head">📜 あなたのこたえが${adp(cur().s)}た…</div><div>${ch.then}</div></div>
       <button class="btn main" onclick="reveal(${idx})">それで…どうなった？ ▶</button>`);
   }
 }
@@ -744,9 +749,11 @@ function pickWhy(idx){
   }
 }
 /* 正解のあと、ほかの答えをえらんでいたら出た説明をタップで見られる（2026-12-18 木野さん） */
+/* 正解・失敗のときの言い方。場面の ad に「記事になっ」のように『た』の前まで書くと、相手に合わせて変わる（2026-12-24 木野さん。書かなければ「採用され」） */
+function adp(s){ return s.ad||"採用され"; }
 function peekOne(ch){
   let h="";
-  if(ch.then){ const end=String(ch.end||"").split("｜"); h+=`<div>📜 採用されていたら… ${ch.then}</div><div style="margin-top:6px"><b>💥 失敗！${ch.end?"「"+end[0]+"」":""}</b> ${end[1]||""}</div>`; }
+  if(ch.then){ const end=String(ch.end||"").split("｜"); h+=`<div>📜 ${adp(cur().s)}ていたら… ${ch.then}</div><div style="margin-top:6px"><b>💥 失敗！${ch.end?"「"+end[0]+"」":""}</b> ${end[1]||""}</div>`; }
   else if(ch.back) h+=`<div>🤔 ${ch.back}</div>`;
   if(ch.later) h+=`<div class="later">📜 のちの話：${ch.later}</div>`;
   if(ch.note) h+=`<div class="small" style="margin-top:6px">📝 ${ch.note}</div>`;

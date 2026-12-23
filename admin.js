@@ -478,7 +478,7 @@ window.ADMIN = (function () {
       var h = "";
       if (ch.then) {
         var end = String(ch.end || "").split("｜");
-        h += '<div>📜 あなたのこたえが採用された… ' + ch.then + '</div><div style="margin-top:6px"><b>💥 失敗！' + (ch.end ? "「" + end[0] + "」" : "") + '</b> ' + (end[1] || "") + '</div>';
+        h += '<div>📜 あなたのこたえが' + (sc.ad || "採用され") + 'た… ' + ch.then + '</div><div style="margin-top:6px"><b>💥 失敗！' + (ch.end ? "「" + end[0] + "」" : "") + '</b> ' + (end[1] || "") + '</div>';
       } else if (ch.back) h += '<div>🤔 ' + ch.back + '</div>';
       if (ch.later) h += '<div class="later">📜 のちの話：' + ch.later + '</div>';
       return h;
