@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612232236"></script><script src="admin.js?v=202612232236"></script>
+<head><script src="cloud.js?v=202612232240"></script><script src="admin.js?v=202612232240"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>総合テスト</title>
@@ -183,7 +183,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612232236"></script><script src="hubkit.js?v=202612232236"></script><script src="imgsrc.js?v=202612232236"></script><script src="items.js?v=202612232236"></script><script src="cats.js?v=202612232236"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612232240"></script><script src="hubkit.js?v=202612232240"></script><script src="imgsrc.js?v=202612232240"></script><script src="items.js?v=202612232240"></script><script src="cats.js?v=202612232240"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -208,7 +208,9 @@ const SRC=[["kamakura-bunka.html", "kamakura"], ["muromachi-shiwake.html", "muro
 const ERAS=[["genshi", "原始・古墳"], ["asuka", "飛鳥"], ["nara", "奈良"], ["heian", "平安"], ["kamakura", "鎌倉"], ["muromachi", "室町"], ["azuchi", "安土・桃山"], ["edo1", "江戸前期"], ["edo2", "江戸中期"], ["bakumatsu", "江戸後期（幕末）"], ["meiji", "明治"], ["taisho", "大正"], ["showa1", "昭和（戦前・戦中）"], ["showa2", "昭和（戦後）"]];
 const eraName=id=>(ERAS.find(e=>e[0]===id)||[,""])[1];
 const PRM=new URLSearchParams(location.search);
-const MODE=PRM.get("mode")==="review"?"review":PRM.get("mode")==="word"?"word":PRM.get("mode")==="nigate"?"nigate":"test";
+const MODE=PRM.get("mode")==="review"?"review":PRM.get("mode")==="word"?"word":PRM.get("mode")==="nigate"?"nigate":PRM.get("mode")==="mix"?"mix":"test";
+/* まぜて出題（2026-12-23 木野さん・見本）：?mode=mix（ランダム）か nigate（苦手だけ）に n=5|10|15 と go=1 をつけると、設定画面なしで1問ずつ始まる */
+const QN=[5,10,15].includes(+PRM.get("n"))?+PRM.get("n"):0, GO=PRM.get("go")==="1"&&QN>0;
 const WORD=(PRM.get("w")||"").replace(/（[^）]*）$/,"").trim();
 let POOL=null;
 
@@ -383,7 +385,7 @@ function buildReview(which){
    えらんだ時代の、どのゲーム・ドリルの問題からでも、1回目の正答率が低い問題だけをランダムに10問出す。
    「正答率が低い」＝ 問題の上に出る 📊正答率 が80%未満（赤・黄の札）。ペア合わせは組で1問（復習と同じ）。
    コインと経験値は復習と同じきまり（items.js・buddy.js が mode「苦手10問」を復習と同じにあつかう） */
-const NIGATE_N=10, NIGATE_LINE=0.8;
+const NIGATE_N=QN||10, NIGATE_LINE=0.8;
 function unitRate(u,all){ let r=null; u.keys.forEach(k=>{ const x=all[k]; if(x&&x.fn){ const v=Math.max(0,x.fn-(x.fmiss||0))/x.fn; if(r===null||v<r) r=v; } }); return r; }
 function nigateCands(eras){
   const all=HUBKIT.lists().all, out=[];
@@ -413,13 +415,46 @@ function nigateTitle(){
     <p class="small" style="margin-top:12px">正解して正答率が80%以上になった問題は、ここから外れるよ。<br>コインは「復習」と同じきまり（まちがえたことのある問題も、ここで1回目に正解するともらえる。1問1日1回）。<br>ペア合わせは組をまるごと出すよ（1組で1問）。「流れをつなげ」は、1つの流れで1問だよ。地図・順番のならべかえ・写真の問題と物語のゲームは出ないよ。</p>
   </div>`;
 }
+/* まぜて出題：1問ずつばらばらに。時代をかたよりなく回し、時代の中では分野→問題の順にくじを引く。同じ答えは1回だけ */
+function buildMix(eras,n){
+  const by={}, out=[], USED=new Set();
+  POOL.forEach(P=>{ if(eras.includes(P.era)) ((by[P.era]=by[P.era]||{})[P.cat]=by[P.era][P.cat]||[]).push(P); });
+  const bag={}; Object.keys(by).forEach(e=>{ bag[e]={}; Object.keys(by[e]).forEach(c=>{ bag[e][c]=shuffle([].concat(...by[e][c].map(P=>P.st.type==="match"?[{P,items:P.st.pairs}]:unitsOf(P).map(u=>({P,items:[u.it]}))))); }); });
+  let es=[];
+  while(out.length<n){
+    if(!es.length) es=shuffle(Object.keys(bag).filter(e=>Object.values(bag[e]).some(a=>a.length)));
+    if(!es.length) break;
+    const e=es.pop();
+    for(;;){
+      const cs=Object.keys(bag[e]).filter(c=>bag[e][c].length); if(!cs.length) break;
+      const x=bag[e][shuffle(cs)[0]].pop(), as=x.items.map(it=>ansOf(x.P.st,it)).filter(Boolean);
+      if(as.some(a=>USED.has(a))) continue;
+      const ms=miniStage(x.P,x.items), rs=/^drill-/.test(x.P.game)&&eras.length>1?reopt(ms,eras):ms;
+      if(!rs) continue;
+      as.forEach(a=>USED.add(a)); out.push(rs); break;
+    }
+  }
+  return shuffle(out);
+}
+let GONE=false, GOKIND=MODE;
+function goLeave(){ if(window.HUBRET) HUBRET.setRet(); location.href=window.SHINRET||"index.html"; }
+function goStart(kind){
+  GOKIND=kind;
+  APP.stages=kind==="mix"?buildMix(PICK.eras,QN):shuffle(nigateCands(PICK.eras)).slice(0,QN).map(c=>miniStage(c.P,c.items));
+  if(APP.stages.length){ GONE=true; startRun(APP.stages.map((s,i)=>i)); return; }
+  GONE=true;
+  app.innerHTML=`<div class="card center"><div class="big">💪</div><h1>苦手な問題は、いまは0問！</h1>
+    <p class="lead">えらんだ時代で、正答率が80%に届いていない問題はないよ。まちがえた問題があると、ここに出るよ。</p>
+    <button class="btn main" onclick="goStart('mix')">🎲 ランダムで${QN}問やる</button>
+    <button class="btn sub" onclick="goLeave()">↩️ もどる</button></div>`;
+}
 function startNigate(){
   APP.stages=buildNigate(PICK.eras);
   if(!APP.stages.length) return;
   startRun(APP.stages.map((s,i)=>i));
 }
 /* 苦手10問は小さいステージを続けて1つのステージのように出すので、とちゅうのボタンは「次へ」にする */
-if(MODE==="nigate") new MutationObserver(()=>{ if(!S||S.pi>=S.plan.length-1) return; document.querySelectorAll("#app .btn.main").forEach(b=>{ if(b.textContent==="ステージ結果へ ▶") b.textContent="次へ ▶"; }); }).observe(document.getElementById("app"),{childList:true,subtree:true});
+if(MODE==="nigate"||GO) new MutationObserver(()=>{ if(GO&&S) document.querySelectorAll("#app .card .small").forEach(e=>{ const n=e.firstChild; if(n&&n.nodeType===3&&/^\s*1 \/ 1(?!\d)/.test(n.nodeValue)) n.nodeValue=n.nodeValue.replace(/^\s*1 \/ 1\s*/,""); }); if(!S||S.pi>=S.plan.length-1){ if(S&&GO) document.querySelectorAll("#app .btn.main").forEach(b=>{ if(b.textContent==="ステージ結果へ ▶") b.textContent="結果発表へ ▶"; }); return; } document.querySelectorAll("#app .btn.main").forEach(b=>{ if(b.textContent==="ステージ結果へ ▶") b.textContent="次へ ▶"; }); }).observe(document.getElementById("app"),{childList:true,subtree:true});
 
 /* ---------- タイトル（範囲をえらぶ） ---------- */
 let PICK={eras:ERAS.map(e=>e[0]),cat:PRM.get("cat")||"",n:8};
@@ -427,6 +462,7 @@ if(PRM.get("era")&&PRM.get("era")!=="all"){ const es=PRM.get("era").split(",").f
 async function goTitle(){
   S=null; header();
   if(!POOL){ app.innerHTML=`<div class="card center"><div class="big">⏳</div><p>問題を集めています…</p></div>`; await loadPool(); }
+  if(GO&&(MODE==="mix"||MODE==="nigate")) return GONE?goLeave():goStart(MODE);
   if(MODE==="review") return reviewTitle();
   if(MODE==="word") return wordTitle();
   if(MODE==="nigate") return nigateTitle();
@@ -552,6 +588,9 @@ function header(){
   const st=APP.stages[S.si];
   topEl.innerHTML=`<button class="home" onclick="goTitle()" title="ステージ一覧にもどる" aria-label="ステージ一覧にもどる">↩️</button><span class="pill" style="flex:1">${ICON[st.type]} ${st.name}</span>`;
   pbar.style.display="block"; pfill.style.width=(S.done/S.count*100)+"%";
+  if(GO){ /* 1問ずつなので、ぜんぶで何問めかを出す */
+    pfill.style.width=((S.pi+S.done/S.count)/S.plan.length*100)+"%";
+    const p=topEl.querySelector(".pill"), h=topEl.querySelector(".home"); p.textContent=`${GOKIND==="mix"?"🎲":"💪"} ${S.pi+1} / ${S.plan.length}問め　${st.name.replace(/】.*$/,"】")}`; h.title="やめてもどる"; h.setAttribute("aria-label","やめてもどる"); }
 }
 
 /* ---------- タイトル ---------- */
@@ -652,6 +691,7 @@ function skipIntro(){
   const top=app.querySelector(".card"); if(!top) return;
   const d=document.createElement("div"); d.className="stnote";
   d.innerHTML=(h?`<div class="host">${h.innerHTML}</div>`:"")+(sm.length?`<details class="small" style="margin:0 0 8px"><summary style="cursor:pointer">あそびかた・正解の数え方</summary>${sm.map(x=>`<p class="small">${x}</p>`).join("")}</details>`:"");
+  if(GO){ if(S.pi>0) return; const few=GOKIND==="nigate"&&S.plan.length<QN; d.innerHTML=few?`<p class="small" style="font-weight:800;margin:0 0 8px">💪 苦手な問題は、いまは全部で${S.plan.length}問。全部出すよ。</p>`:""; if(!few) return; }
   top.insertBefore(d,top.firstChild);
 }
 const STARRULE={map:"ヒントを見ても、1回目で当てれば正解に数えるよ。最後のヒント（答えの名前）を見たときは数えないよ。",type:"1回目に漢字で書けたら正解に数えるよ。ひらがなだけ・ヒント追加・4択で当てたときは数えないよ。",_:"1回目で正解した問題の割合が正答率になるよ。まちがえても、えらび直してたしかめよう。"};
@@ -677,7 +717,7 @@ function stageEnd(){
   if(G.best[S.si]==null||pct>G.best[S.si]){G.best[S.si]=pct;saveBest();}
   const last=S.pi===S.plan.length-1;
   /* 苦手10問：とちゅうの結果は出さずに次の問題へ、さいごに10問まとめて結果発表 */
-  if(MODE==="nigate"){ if(last) finalScreen(); else { S.pi++; S.si=S.plan[S.pi]; stageIntro(); } return; }
+  if(MODE==="nigate"||GO){ if(last) finalScreen(); else { S.pi++; S.si=S.plan[S.pi]; stageIntro(); } return; }
   app.innerHTML=`<div class="card center">
     <div class="band" style="text-align:left"><div class="k">ステージクリア！</div><div class="t">${PICMAIN(st)?"🖼 ":""}${st.name}</div></div>
     <div class="small" style="font-weight:800">正答率</div><div class="score">${pct}<span style="font-size:22px">%</span></div><div class="small">1回目で正解 ${got} / ${tot}問</div>
@@ -707,7 +747,8 @@ function finalScreen(){
     ${S.miss.map(m=>`<div class="miss"><span class="small">${APP.stages[m.si].name}</span><br>${m.q}<br>→ <b>${m.a}</b></div>`).join("")}
     </div>`:S.total?`<div class="card center" style="margin-top:16px"><h2>🎉 ノーミス！</h2></div>`:""}
   ${missStages.length?`<button class="btn main" onclick="startRun(${JSON.stringify(missStages)})">まちがえたステージだけもう一度</button>`:""}
-  <button class="btn ${missStages.length?"sub":"main"}" onclick="goTitle()">タイトルにもどる</button>`;
+  ${GO?`<button class="btn ${missStages.length?"sub":"main"}" onclick="goStart(GOKIND)">${GOKIND==="mix"?"🎲 ちがう問題でもう一回":"💪 苦手だけでもう一回"}</button>`:""}<button class="btn ${missStages.length||GO?"sub":"main"}" onclick="goTitle()">${GO?(window.SHINRET?"↩️ 時代の一覧にもどる":"↩️ 時代えらびにもどる"):"タイトルにもどる"}</button>`;
+  if(GO) document.querySelectorAll("#app .btn").forEach(b=>{ if(b.textContent==="まちがえたステージだけもう一度") b.textContent="まちがえた問題だけもう一度"; });
   toTop();
 }
 function play(){ const st=APP.stages[S.si]; ({map:playMap,sort:playSort,match:playMatch,order:playOrder,pick:playPick,type:playType,flow:playFlow,tf:window.playTf})[st.type](st); toTop(); }
@@ -976,6 +1017,6 @@ function tDone(st,q,head){
 goTitle();
 (function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":MODE==="nigate"?"苦手10問":"総合テスト"}); return L(o); }; })();
 </script>
-<script src="glossary.js?v=202612232236"></script><script src="kinds.js?v=202612232236"></script><script src="tf.js?v=202612232236"></script>
+<script src="glossary.js?v=202612232240"></script><script src="kinds.js?v=202612232240"></script><script src="tf.js?v=202612232240"></script>
 </body>
 </html>

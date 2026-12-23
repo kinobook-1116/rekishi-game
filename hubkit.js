@@ -781,6 +781,30 @@ window.QTX = function (q, t) {
   return (q.cloze ? q.cloze.replace(/<br>👉 答え：＿＿$/, "") : q.q.replace(/^この説明にあてはまる言葉は？　/, "")) + '<span class="ask">' + q.k + "</span>";
 };
 
+/* ===== 見本：時代をおすとすぐ一覧に入る形（2026-12-23 木野さん。確認待ち） =====
+   index.html?shin=1 で開くと、このタブのあいだだけ新しい形になる（?shin=0 でもどす）。ふつうに開いたときは今までどおり。
+   window.SHIN を index.html・nagare.js・sougou.html が見る。
+   ?ret=drill-○○.html つきで開いたページ（ゲーム・相談役・まぜて出題）の「もどる」は、その時代の一覧へ */
+(function () {
+  var q = new URLSearchParams(location.search), on = false;
+  try { if (q.has("shin")) { if (q.get("shin") === "1") sessionStorage.setItem("hub-shin", "1"); else sessionStorage.removeItem("hub-shin"); }
+    on = sessionStorage.getItem("hub-shin") === "1"; } catch (e) {}
+  window.SHIN = on;
+  if (!on || /(^|\/)(index\.html)?$/.test(location.pathname)) return;
+  var ret = q.get("ret") || ""; if (!/^drill-[a-z0-9]+\.html$/.test(ret)) ret = "";
+  window.SHINRET = ret;
+  function fix() {
+    document.querySelectorAll('a[href="index.html"]').forEach(function (a) {
+      var pill = a.classList.contains("pill"), back = a.id === "hub-back";
+      if (ret) { a.setAttribute("href", ret); a.title = "時代の一覧にもどる"; if (a.hasAttribute("aria-label")) a.setAttribute("aria-label", "時代の一覧にもどる");
+        if (pill) a.textContent = "時代の一覧にもどる"; if (back && a.firstChild) a.firstChild.nodeValue = "← 時代の一覧にもどる"; }
+      else if (pill && a.textContent !== "時代えらびにもどる") a.textContent = "時代えらびにもどる";
+    });
+  }
+  function go() { fix(); new MutationObserver(fix).observe(document.body, { childList: true, subtree: true }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+
 /* ===== ホームで選んだ道をそのまま戻る（2026-12-14 木野さん） =====
    ホームのステージカード（?stage= つき）から入ったときは、
    ↩️・「ステージ一覧にもどる」・「タイトルにもどる」でゲーム内の一覧ではなくホームの同じ場所に戻す。

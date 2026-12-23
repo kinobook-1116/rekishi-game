@@ -89,9 +89,25 @@
       var A=all(), hasMap=APP.stages.some(function(s){return s.type==="map";});
       app.innerHTML='<div class="card"><h1>'+APP.title+"</h1>"+(earnBadge(APP.stages)?'<div class="small">'+earnBadge(APP.stages)+"　きょう、1回目で正解するとコインがもらえる問題の数</div>":"")+
         head("📚 話の流れで選ぶ")+APP.stages.map(function(s,i){ var b=earnBadge([s]); return '<button class="stagebtn" onclick="startRun(['+i+'])"><span class="ic">'+icOf(s)+'</span><span><span class="small">'+countOf(s)+"問</span><br>"+nmOf(s)+"<br>"+chips(s)+'</span><span class="st">'+(G.best[i]!=null?"ベスト "+G.best[i]+"%":"")+(b?"<br>"+b:"")+"</span></button>"; }).join("")+
+        (window.SHIN?'<div id="shinG"></div>'+head("🔀 この時代をまぜて出題")+mixRow("🎲 ランダム","mix")+mixRow("💪 苦手だけ","nigate"):"")+
         head("✏️ 解き方で選ぶ")+grid(HOWS.map(function(h){ var n=h[3]?A.filter(h[3]).length:h[0]==="map"?(hasMap?countOf(APP.stages.filter(function(s){return s.type==="map";})[0]):0):links(h[0]).length; return n?["playHow('"+h[0]+"')",h[1],h[2],n+(h[3]||h[0]==="map"?"問":"ステージ")]:null; }).filter(Boolean))+
         head("🏷 分野で選ぶ")+grid(FALL.map(function(f){ var n=A.filter(function(d){return d.c===f[0];}).length; return n?["playSet('分野："+f[2]+"')",f[1],f[2],n+"問"]:null; }).filter(Boolean))+
-        '<p class="small" style="margin-top:14px">1回目で正解した問題の割合が「正答率」だよ。まちがえたところは最後にまとめて復習できるよ。</p>'+(APP.credits?'<details class="credits"><summary>🖼 画像の出典</summary><ul>'+APP.credits.map(function(c){return "<li>"+c+"</li>";}).join("")+"</ul></details>":"")+"</div>"; };
+        '<p class="small" style="margin-top:14px">1回目で正解した問題の割合が「正答率」だよ。まちがえたところは最後にまとめて復習できるよ。</p>'+(APP.credits?'<details class="credits"><summary>🖼 画像の出典</summary><ul>'+APP.credits.map(function(c){return "<li>"+c+"</li>";}).join("")+"</ul></details>":"")+"</div>"; if(window.SHIN) shinGames(); };
+    /* 見本（hubkit.js の SHIN）：分野えらびをはさまないので、その時代の相談役・ゲームと、まぜて出題もこの一覧に出す */
+    function mixRow(t,mode){ return '<div style="display:flex;align-items:center;gap:8px;margin-top:8px"><b style="flex:0 0 6.6em;font-size:15px">'+t+"</b>"+[5,10,15].map(function(n){
+      return '<a class="stagebtn" style="margin:0;padding:10px 4px;flex:1;justify-content:center;text-decoration:none;color:inherit;font-weight:800" href="sougou.html?mode='+mode+"&amp;era="+ERA+"&amp;n="+n+"&amp;go=1&amp;ret="+GAME_ID+'.html">'+n+"問</a>"; }).join("")+"</div>"; }
+    var HUBD=null;
+    function shinGames(){ if(HUBD) return shinPut();
+      fetch("index.html",{cache:"no-cache"}).then(function(r){return r.text();}).then(function(t){
+        HUBD={g:JSON.parse(/const DATA=(\{[\s\S]*?\});\s*\n/.exec(t)[1]).games,s:JSON.parse(/const SIMERA=(\{[\s\S]*?\});/.exec(t)[1])}; shinPut(); }).catch(function(){}); }
+    function shinPut(){ var el=document.getElementById("shinG"); if(!el) return; var M=(window.CATS&&CATS.map)||{};
+      var row=function(href,ic,t,d){ return '<a class="stagebtn" style="text-decoration:none;color:inherit" href="'+(href+(href.indexOf("?")<0?"?":"&")+"ret="+GAME_ID+".html").replace(/&/g,"&amp;")+'"><span class="ic">'+ic+"</span><span>"+t+'<br><span class="small">'+d+"</span></span></a>"; };
+      var sims=HUBD.g.filter(function(g){return (HUBD.s[g.id]||[]).indexOf(ERA)>=0;}).sort(function(a,b){return (a.o||0)-(b.o||0);}).map(function(g){ return row(g.file,'<img src="img/soudanyaku.svg" alt="" style="width:30px;height:30px;display:block">',g.t.replace(/ ?～.*$/,""),g.d); });
+      var games=[]; HUBD.g.forEach(function(g){ if(/^drill-/.test(g.id)||g.era==="sim"||g.era==="all") return; var f=g.file.split("?")[0];
+        if(g.era===ERA) return games.push(row(g.file,"🎮",g.t,g.d));
+        (M[f]||[]).forEach(function(x){ if(x[2]===ERA) games.push(row(f+"?cat="+x[1]+"&stage="+encodeURIComponent(x[0]),"🎮",x[0],"ゲーム「"+g.t+"」の中の1ステージ")); }); });
+      el.innerHTML=(sims.length?head("👴 相談役になって進む")+sims.join(""):"")+(games.length?head("🎮 ゲームで遊ぶ")+games.join(""):""); }
+    var head=function(t){ return '<div style="font-weight:800;margin-top:18px">'+t+"</div>"; };
     var SIG=snapSig; window.snapSig=function(si){ var st=APP.stages[si]; return st&&st.type==="mix"?st.name+"|"+st.src.map(function(d){return JSON.stringify(d.one||d.pick||d.type).length;}).join():SIG(si); };
     var snap=null; try{ snap=JSON.parse(sessionStorage.getItem(SNAPK)||"null"); }catch(e){}
     if(snap&&snap.S&&snap.S.fld&&!APP.stages.some(function(s){return s.field;})) APP.stages.push(setStage(snap.S.fld));
