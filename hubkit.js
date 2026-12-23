@@ -397,7 +397,7 @@ window.HUBKIT = (function () {
 
   /* ---------- 📖 ボタンと辞書パネル ---------- */
   var css = ".hk-qline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px}.hk-qline .hk-qrate{margin:0}.hk-earn{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:800;border:1.5px solid}.hk-earn.on{background:#fff6d6;color:#6b4e00;border-color:#e2bf55}.hk-earn.rc{background:#fff0c2;border-color:#d9a521}.hk-earn.rv{background:#eef3fa;color:#35557f;border-color:#b9cbe3}.hk-earn.off{background:#f1efeb;color:#8a8175;border-color:#dcd6cc;font-weight:700}.hk-earn.sm{font-size:12px;padding:1px 8px;white-space:nowrap}.hk-qrate{display:inline-block;margin:6px 0 2px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#fdecea;color:#a23b2a;border:1.5px solid #f0b8ad}.hk-qrate b{font-size:15px;margin:0 2px}.hk-qrate span{font-weight:600;font-size:12px;opacity:.85}.hk-qrate.mini{margin:0 0 0 4px;padding:0 6px;font-size:11px;vertical-align:middle;white-space:nowrap}.hk-qrate.mid{background:#fff4dc;color:#8a5a00;border-color:#efd28f}.hk-qrate.hi{background:#e6f4ea;color:#2d6a3e;border-color:#aed8b9}.hk-qrate .hk-hist{font-style:normal;font-weight:700;margin-left:8px;white-space:nowrap}.hk-qrate .hk-qn{display:none}.hk-qrate.open .hk-qn{display:inline}.hk-qrate[role=button]{cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;-webkit-user-select:none;user-select:none}.hk-qrate[role=button].open{white-space:normal;overflow:visible}.hk-qrate.mini .hk-hist{font-size:10px;margin-left:3px;padding-left:3px;letter-spacing:0}" +
-    "ruby{display:inline-block;position:relative;padding-top:.5em;line-height:1;vertical-align:baseline;text-indent:0;white-space:nowrap}rt{position:absolute;top:0;left:50%;transform:translateX(-50%);display:block;font-size:.42em;line-height:1.2;font-weight:700;color:inherit;opacity:.8;letter-spacing:0;text-align:center;white-space:nowrap}.hk-bar,.hk-bar *{box-sizing:border-box}.hk-bar{position:fixed;left:0;right:0;bottom:0;z-index:9100;display:flex;justify-content:space-around;background:#fffdf7;border-top:2px solid #e6d9bf;padding:6px 4px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.08)}" +
+    "ruby{display:inline-block;position:relative;padding-top:.5em;line-height:1;vertical-align:baseline;text-indent:0;white-space:nowrap}rt{position:absolute;top:0;left:50%;transform:translateX(-50%) scale(.42);transform-origin:50% 0;display:block;font-size:1em;line-height:1.2;font-weight:700;color:inherit;opacity:.8;letter-spacing:0;text-align:center;white-space:nowrap}.hk-bar,.hk-bar *{box-sizing:border-box}.hk-bar{position:fixed;left:0;right:0;bottom:0;z-index:9100;display:flex;justify-content:space-around;background:#fffdf7;border-top:2px solid #e6d9bf;padding:6px 4px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.08)}" +
     ".hk-bar button{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;border-radius:12px;padding:4px 2px;font:800 12px/1.2 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;color:#6f6151;cursor:pointer}" +
     ".hk-bar button .i{position:relative;font-size:24px;line-height:28px;height:28px;display:block}" +
     ".hk-bar button .i.pet img{height:30px;width:auto;margin-top:-2px}" +
@@ -707,22 +707,26 @@ window.HUBKIT = (function () {
     t.parentNode.replaceChild(frag, t);
     if (!fuRaf && fuNew.length) fuRaf = requestAnimationFrame(fuFit);
   }
+  /* よみは本文と同じ字の大きさで置き、CSS の scale(.42) で小さく見せる。font-size:.42em だと、ブラウザの「最小フォントサイズ」で
+     大きいままになり、とじた「詳しく」の中などで漢字に重なった（2026-12-23 木野さん「ふりがなは小さいフォントサイズに統一して」） */
   /* よみの実際の幅を測って、漢字より広いぶんだけ左右をあける（文字数での見つもりでは、ブラウザの最小フォントサイズなどで
      よみが大きくなったときに、となりのよみや字と重なった。2026-12-22 木野さん「白村江と朝鮮のふりがながぶつかる」） */
   var fuNew = [], fuRaf = 0;
+  var fuRO = window.ResizeObserver && new ResizeObserver(function (es) {
+    es.forEach(function (e) { if (e.target.getBoundingClientRect().width) { fuRO.unobserve(e.target); fuNew.push(e.target); } });
+    if (!fuRaf && fuNew.length) fuRaf = requestAnimationFrame(fuFit);
+  });
   function fuFit() {
     fuRaf = 0; var list = fuNew; fuNew = [];
     list.forEach(function (rb) {
       var rt = rb.querySelector("rt"); if (!rt || !rb.isConnected) return;
       rb.style.paddingLeft = rb.style.paddingRight = "0px"; rt.style.transform = "";
       var bw = rb.getBoundingClientRect().width;
-      if (!bw) { rb.style.paddingLeft = rb.style.paddingRight = ""; return; }
-      /* ブラウザの「最小フォントサイズ」で、よみが本文の .42 倍より大きくなることがある → 縮めてもとの大きさに */
-      var fs = parseFloat(getComputedStyle(rb).fontSize) || 16, rfs = parseFloat(getComputedStyle(rt).fontSize) || fs * .42;
-      var s = Math.min(1, fs * .42 / rfs), w = rt.getBoundingClientRect().width * s, sx = 1;
-      /* よみが漢字より長いときは、まず少し横に詰める（7割まで）。それでもはみ出すぶんだけ左右をあける */
-      if (w > bw) { sx = Math.max(.7, bw / w); w *= sx; }
-      if (s < 1 || sx < 1) { rt.style.transformOrigin = "50% 0"; rt.style.transform = "translateX(-50%) scale(" + (s * sx).toFixed(3) + "," + s.toFixed(3) + ")"; }
+      /* まだ見えていない（とじた中など）ときは、大きさがついたときに測り直す */
+      if (!bw) { rb.style.paddingLeft = rb.style.paddingRight = ""; if (fuRO) fuRO.observe(rb); return; }
+      /* よみが漢字より長いときは、少し横に詰める（7割まで）。それでもはみ出すぶんだけ左右をあける */
+      var w = rt.getBoundingClientRect().width;
+      if (w > bw) { var sx = Math.max(.7, bw / w); w *= sx; rt.style.transform = "translateX(-50%) scale(" + (.42 * sx).toFixed(3) + ",.42)"; }
       var pad = w > bw ? (w - bw) / 2 + .5 : 0;
       rb.style.paddingLeft = rb.style.paddingRight = pad.toFixed(1) + "px";
     });
