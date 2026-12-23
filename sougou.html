@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612232305"></script><script src="admin.js?v=202612232305"></script>
+<head><script src="cloud.js?v=202612232307"></script><script src="admin.js?v=202612232307"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>総合テスト</title>
@@ -183,7 +183,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612232305"></script><script src="hubkit.js?v=202612232305"></script><script src="imgsrc.js?v=202612232305"></script><script src="items.js?v=202612232305"></script><script src="cats.js?v=202612232305"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612232307"></script><script src="hubkit.js?v=202612232307"></script><script src="imgsrc.js?v=202612232307"></script><script src="items.js?v=202612232307"></script><script src="cats.js?v=202612232307"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -209,7 +209,7 @@ const ERAS=[["genshi", "原始・古墳"], ["asuka", "飛鳥"], ["nara", "奈良
 const eraName=id=>(ERAS.find(e=>e[0]===id)||[,""])[1];
 const PRM=new URLSearchParams(location.search);
 const MODE=PRM.get("mode")==="review"?"review":PRM.get("mode")==="word"?"word":PRM.get("mode")==="nigate"?"nigate":PRM.get("mode")==="mix"?"mix":"test";
-/* まぜて出題（2026-12-23 木野さん・見本）：?mode=mix（ランダム）か nigate（苦手だけ）に n=5|10|15 と go=1 をつけると、設定画面なしで1問ずつ始まる */
+/* まぜて出題（2026-12-23 木野さん）：?mode=mix（ランダム）か nigate（苦手だけ）に n=5|10|15 と go=1 をつけると、設定画面なしで1問ずつ始まる */
 const QN=[5,10,15].includes(+PRM.get("n"))?+PRM.get("n"):0, GO=PRM.get("go")==="1"&&QN>0;
 const WORD=(PRM.get("w")||"").replace(/（[^）]*）$/,"").trim();
 let POOL=null;
@@ -584,7 +584,7 @@ function hit(list,nv){return (list||[]).some(a=>{const na=norm(a);if(na!==nv&&wi
 /* 一度でもまちがえた問題に、その問題の正答率を出す（hubkit.js）。HUB.log と同じ sec・q・step をわたす */
 function QR(st,q,step,mini){ try{ return window.HUBKIT&&HUBKIT.qrate?HUBKIT.qrate({game:st._game,sec:st._sec||st.name,q:q,step:step,mini:mini}):""; }catch(e){ return ""; } }
 function header(){
-  if(!S){topEl.innerHTML=`<a class="home" href="index.html" title="時代・分野えらびにもどる" aria-label="時代・分野えらびにもどる" style="text-decoration:none;display:flex;align-items:center;justify-content:center">↩️</a><a class="pill" href="index.html" style="flex:1;text-decoration:none;color:inherit">時代・分野えらびにもどる</a>`;pbar.style.display="none";return;}
+  if(!S){topEl.innerHTML=`<a class="home" href="index.html" title="時代えらびにもどる" aria-label="時代えらびにもどる" style="text-decoration:none;display:flex;align-items:center;justify-content:center">↩️</a><a class="pill" href="index.html" style="flex:1;text-decoration:none;color:inherit">時代えらびにもどる</a>`;pbar.style.display="none";return;}
   const st=APP.stages[S.si];
   topEl.innerHTML=`<button class="home" onclick="goTitle()" title="ステージ一覧にもどる" aria-label="ステージ一覧にもどる">↩️</button><span class="pill" style="flex:1">${ICON[st.type]} ${st.name}</span>`;
   pbar.style.display="block"; pfill.style.width=(S.done/S.count*100)+"%";
@@ -1017,6 +1017,6 @@ function tDone(st,q,head){
 goTitle();
 (function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":MODE==="nigate"?"苦手10問":"総合テスト"}); return L(o); }; })();
 </script>
-<script src="glossary.js?v=202612232305"></script><script src="kinds.js?v=202612232305"></script><script src="tf.js?v=202612232305"></script>
+<script src="glossary.js?v=202612232307"></script><script src="kinds.js?v=202612232307"></script><script src="tf.js?v=202612232307"></script>
 </body>
 </html>

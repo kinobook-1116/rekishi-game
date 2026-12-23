@@ -785,12 +785,12 @@ window.QTX = function (q, t) {
   return (q.cloze ? q.cloze.replace(/<br>👉 答え：＿＿$/, "") : q.q.replace(/^この説明にあてはまる言葉は？　/, "")) + '<span class="ask">' + q.k + "</span>";
 };
 
-/* ===== 見本：ホームをカラムの形にする（2026-12-23 木野さん「Finderのカラムみたいに」。確認待ち） =====
-   index.html?shin=1 で開くと、このタブのあいだだけ新しい形になる（?shin=0 でもどす）。ふつうに開いたときは今までどおり。index.html が window.SHIN を見る */
+/* ===== ホームはカラムの形（2026-12-23 木野さん「Finderのカラムみたいに」） =====
+   index.html?shin=0 で開くと、このタブのあいだだけ前の形（時代と分野のタイル）になる（?shin=1 でもどす）。index.html が window.SHIN を見る */
 (function () {
-  var q = new URLSearchParams(location.search);
-  try { if (q.has("shin")) { if (q.get("shin") === "1") sessionStorage.setItem("hub-shin", "1"); else sessionStorage.removeItem("hub-shin"); }
-    window.SHIN = sessionStorage.getItem("hub-shin") === "1"; } catch (e) { window.SHIN = false; }
+  var q = new URLSearchParams(location.search); window.SHIN = true;
+  try { if (q.has("shin")) sessionStorage.setItem("hub-shin", q.get("shin") === "0" ? "0" : "1");
+    window.SHIN = sessionStorage.getItem("hub-shin") !== "0"; } catch (e) {}
 })();
 
 /* ===== ホームで選んだ道をそのまま戻る（2026-12-14 木野さん） =====
