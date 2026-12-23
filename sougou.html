@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612232311"></script><script src="admin.js?v=202612232311"></script>
+<head><script src="cloud.js?v=202612240005"></script><script src="admin.js?v=202612240005"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>総合テスト</title>
@@ -183,7 +183,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612232311"></script><script src="hubkit.js?v=202612232311"></script><script src="imgsrc.js?v=202612232311"></script><script src="items.js?v=202612232311"></script><script src="cats.js?v=202612232311"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612240005"></script><script src="hubkit.js?v=202612240005"></script><script src="imgsrc.js?v=202612240005"></script><script src="items.js?v=202612240005"></script><script src="cats.js?v=202612240005"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -387,13 +387,13 @@ function buildReview(which){
    コインと経験値は復習と同じきまり（items.js・buddy.js が mode「苦手10問」を復習と同じにあつかう） */
 const NIGATE_N=QN||10, NIGATE_LINE=0.8;
 function unitRate(u,all){ let r=null; u.keys.forEach(k=>{ const x=all[k]; if(x&&x.fn){ const v=Math.max(0,x.fn-(x.fmiss||0))/x.fn; if(r===null||v<r) r=v; } }); return r; }
-function nigateCands(eras){
+function nigateCands(eras,line=NIGATE_LINE){
   const all=HUBKIT.lists().all, out=[];
   POOL.forEach(P=>{
     if(!eras.includes(P.era)) return;
     const us=unitsOf(P);
-    if(P.st.type==="match"){ const rs=us.map(u=>unitRate(u,all)).filter(r=>r!==null); if(rs.length&&Math.min(...rs)<NIGATE_LINE) out.push({P,items:us.map(u=>u.it)}); return; }
-    us.forEach(u=>{ const r=unitRate(u,all); if(r!==null&&r<NIGATE_LINE) out.push({P,items:[u.it]}); });
+    if(P.st.type==="match"){ const rs=us.map(u=>unitRate(u,all)).filter(r=>r!==null); if(rs.length&&Math.min(...rs)<line) out.push({P,items:us.map(u=>u.it),r:Math.min(...rs)}); return; }
+    us.forEach(u=>{ const r=unitRate(u,all); if(r!==null&&r<line) out.push({P,items:[u.it],r}); });
   });
   return out;
 }
@@ -416,8 +416,8 @@ function nigateTitle(){
   </div>`;
 }
 /* まぜて出題：1問ずつばらばらに。時代をかたよりなく回し、時代の中では分野→問題の順にくじを引く。同じ答えは1回だけ */
-function buildMix(eras,n){
-  const by={}, out=[], USED=new Set();
+function buildMix(eras,n,USED=new Set(),skip=new Set()){
+  const by={}, out=[];
   POOL.forEach(P=>{ if(eras.includes(P.era)) ((by[P.era]=by[P.era]||{})[P.cat]=by[P.era][P.cat]||[]).push(P); });
   const bag={}; Object.keys(by).forEach(e=>{ bag[e]={}; Object.keys(by[e]).forEach(c=>{ bag[e][c]=shuffle([].concat(...by[e][c].map(P=>P.st.type==="match"?[{P,items:P.st.pairs}]:unitsOf(P).map(u=>({P,items:[u.it]}))))); }); });
   let es=[];
@@ -427,7 +427,8 @@ function buildMix(eras,n){
     const e=es.pop();
     for(;;){
       const cs=Object.keys(bag[e]).filter(c=>bag[e][c].length); if(!cs.length) break;
-      const x=bag[e][shuffle(cs)[0]].pop(), as=x.items.map(it=>ansOf(x.P.st,it)).filter(Boolean);
+      const x=bag[e][shuffle(cs)[0]].pop(); if(x.items.some(it=>skip.has(it))) continue;
+      const as=x.items.map(it=>ansOf(x.P.st,it)).filter(Boolean);
       if(as.some(a=>USED.has(a))) continue;
       const ms=miniStage(x.P,x.items), rs=/^drill-/.test(x.P.game)&&eras.length>1?reopt(ms,eras):ms;
       if(!rs) continue;
@@ -436,17 +437,22 @@ function buildMix(eras,n){
   }
   return shuffle(out);
 }
+/* 苦手だけ（2026-12-23 木野さん「苦手は正答率のワーストをその数だけ。解答データが少ない場合はなんでもランダムで入れて、挑戦させてあげたい」）：
+   1回でもまちがえたことのある問題を、正答率の低い順に n 問（同じ正答率ならくじ、同じ答えは1回だけ）。足りない分はランダム（_fill。コインと記録は、ふつうの「まぜて出題」と同じ） */
+function buildWorst(eras,n){
+  const USED=new Set(), skip=new Set(), out=[];
+  shuffle(nigateCands(eras,1)).sort((a,b)=>a.r-b.r).forEach(c=>{
+    const as=c.items.map(it=>ansOf(c.P.st,it)).filter(Boolean); if(out.length>=n||as.some(a=>USED.has(a))) return;
+    as.forEach(a=>USED.add(a)); c.items.forEach(it=>skip.add(it)); out.push(miniStage(c.P,c.items)); });
+  const fill=out.length<n?buildMix(eras,n-out.length,USED,skip):[]; fill.forEach(s=>{ s._fill=1; });
+  return shuffle(out.concat(fill));
+}
 let GONE=false, GOKIND=MODE;
 function goLeave(){ if(window.HUBRET) HUBRET.setRet(); location.href="index.html"; }
 function goStart(kind){
   GOKIND=kind;
-  APP.stages=kind==="mix"?buildMix(PICK.eras,QN):shuffle(nigateCands(PICK.eras)).slice(0,QN).map(c=>miniStage(c.P,c.items));
-  if(APP.stages.length){ GONE=true; startRun(APP.stages.map((s,i)=>i)); return; }
-  GONE=true;
-  app.innerHTML=`<div class="card center"><div class="big">💪</div><h1>苦手な問題は、いまは0問！</h1>
-    <p class="lead">えらんだ時代で、正答率が80%に届いていない問題はないよ。まちがえた問題があると、ここに出るよ。</p>
-    <button class="btn main" onclick="goStart('mix')">🎲 ランダムで${QN}問やる</button>
-    <button class="btn sub" onclick="goLeave()">↩️ もどる</button></div>`;
+  APP.stages=kind==="mix"?buildMix(PICK.eras,QN):buildWorst(PICK.eras,QN);
+  GONE=true; startRun(APP.stages.map((s,i)=>i));
 }
 function startNigate(){
   APP.stages=buildNigate(PICK.eras);
@@ -691,7 +697,8 @@ function skipIntro(){
   const top=app.querySelector(".card"); if(!top) return;
   const d=document.createElement("div"); d.className="stnote";
   d.innerHTML=(h?`<div class="host">${h.innerHTML}</div>`:"")+(sm.length?`<details class="small" style="margin:0 0 8px"><summary style="cursor:pointer">あそびかた・正解の数え方</summary>${sm.map(x=>`<p class="small">${x}</p>`).join("")}</details>`:"");
-  if(GO){ if(S.pi>0) return; const few=GOKIND==="nigate"&&S.plan.length<QN; d.innerHTML=few?`<p class="small" style="font-weight:800;margin:0 0 8px">💪 苦手な問題は、いまは全部で${S.plan.length}問。全部出すよ。</p>`:""; if(!few) return; }
+  if(GO){ const f=GOKIND==="nigate"&&S.pi===0?APP.stages.filter(x=>x._fill).length:0, w=APP.stages.length-f; if(!f) return;
+    d.innerHTML=`<p class="small" style="font-weight:800;margin:0 0 8px">💪 ${w?`苦手な問題が${w}問。あとの${f}問は、ほかの問題からランダムで出すよ。`:"まだ苦手な問題がないので、ランダムで出すよ。"}</p>`; }
   top.insertBefore(d,top.firstChild);
 }
 const STARRULE={map:"ヒントを見ても、1回目で当てれば正解に数えるよ。最後のヒント（答えの名前）を見たときは数えないよ。",type:"1回目に漢字で書けたら正解に数えるよ。ひらがなだけ・ヒント追加・4択で当てたときは数えないよ。",_:"1回目で正解した問題の割合が正答率になるよ。まちがえても、えらび直してたしかめよう。"};
@@ -1015,8 +1022,8 @@ function tDone(st,q,head){
 }
 
 goTitle();
-(function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":MODE==="nigate"?"苦手10問":"総合テスト"}); return L(o); }; })();
+(function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":MODE==="nigate"&&!st._fill?"苦手10問":"総合テスト"}); return L(o); }; })();
 </script>
-<script src="glossary.js?v=202612232311"></script><script src="kinds.js?v=202612232311"></script><script src="tf.js?v=202612232311"></script>
+<script src="glossary.js?v=202612240005"></script><script src="kinds.js?v=202612240005"></script><script src="tf.js?v=202612240005"></script>
 </body>
 </html>
