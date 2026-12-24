@@ -83,9 +83,10 @@ def kao(mayu="futsu",mc=BK,kuchi="niko",toshi=False,mimi=True,beni=False,hoho=Tr
     if hoho: g+=mir(e(34,59.5,4.4,3,"#f3a08c",'opacity=".6"'))
     g+=p("M49 56.5Q51.5 58 50 59.5",s=f'stroke="#c98f72" stroke-width="1.7" stroke-linecap="round"')
     if toshi: g+=mir(p("M41 62.5Q38 65 38 68",s='stroke="#d9a98a" stroke-width="1.5" stroke-linecap="round"'))
-    g+={"niko":p("M45 64.5Q50 68.5 55 64.5"),"he":p("M45.5 67.5Q50 64 54.5 67.5"),"kiri":p("M45.5 66Q50 67.5 54.5 66"),"beni":p("M46.5 64.5Q50 68 53.5 64.5Q50 63 46.5 64.5Z","#d9604c",'stroke="#c4503f" stroke-width="1.2" stroke-linejoin="round"')}[kuchi]
+    g+={"niko":p("M45 64.5Q50 68.5 55 64.5"),"hikume":p("M45.5 67.2Q50 70 54.5 67.2"),"he":p("M45.5 67.5Q50 64 54.5 67.5"),"kiri":p("M45.5 66Q50 67.5 54.5 66"),"beni":p("M46.5 64.5Q50 68 53.5 64.5Q50 63 46.5 64.5Z","#d9604c",'stroke="#c4503f" stroke-width="1.2" stroke-linejoin="round"')}[kuchi]
     return g
 def kuchihige(c): return mir(p("M49.5 61.5C45 60 41 62.5 38.5 65.5C43 66 47 65 49.5 63.5Z",c,S.replace('"2"','"1.3"')))
+def mijika_kuchihige(c): return p("M50 60.8C46.5 60.4 43.5 61.8 42 64.6C45 65.4 48 65 50 64.2C52 65 55 65.4 58 64.6C56.5 61.8 53.5 60.4 50 60.8Z",c,S.replace('"2"','"1.2"'))
 def hoso_hige(c): return mir(p("M48 62Q43 62 40.5 65.5",s=f'stroke="{c}" stroke-width="2.2" stroke-linecap="round"'))
 def ago(c): return p("M46.5 71C47 77 48.5 81 50 84C51.5 81 53 77 53.5 71Q50 73 46.5 71Z",c,S.replace('"2"','"1.3"'))
 def nagahige(c): return p("M35 66C35 78 41 90 50 95C59 90 65 78 65 66C61 70 56 71 50 71S39 70 35 66Z",c)+p("M45 77Q46 84 48.5 88M55 77Q54 84 51.5 88",s='stroke="#b9b1ab" stroke-width="1.4" stroke-linecap="round"')
@@ -328,7 +329,7 @@ H("kato","加藤高明",youfuku("#3f4350","nekutai","#a5483a"),K(mc=NEZU,toshi=T
 H("tokyo_yakunin","東京の役人",gunpuku("#3f4350",False),K(),kh(BK),seibou("#3f4350","#6a6f7c"),SC=1.0)
 # ==== 昭和 ====
 H("shusho","吉田茂",youfuku("#6b7280","nekutai","#b5483a"),K(mc="#6f6763",toshi=True),usuge(NEZU),megane(),sx=1.04)
-H("shusho2","首相・鳩山一郎",youfuku("#5a4f48","nekutai","#4f6a8c"),K(mc=HAI,toshi=True),tate(SHIRO),megane())
+H("shusho2","首相・鳩山一郎",youfuku("#5a4f48","nekutai","#4f6a8c"),K(kuchi="hikume",mc=HAI,toshi=True),mijika_kuchihige("#bdb5ae"),tate(SHIRO),megane())
 H("shusho3","佐藤栄作",youfuku("#4a5468","nekutai","#5f7a5a"),K(),usui(BK))
 H("norin","農林省の役人",youfuku("#8a7f6a","nekutai","#5a6a4a"),K(),tate(BK),megane())
 H("kojo","大阪の工場の社長",sagyou("#8fa3a8"),K("futo",toshi=True),tate(NEZU),sx=1.05)
