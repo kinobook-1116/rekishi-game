@@ -741,6 +741,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 奥州道中,奥州道中,○,edo-shonin sim-edomachi
 奥州道中,奥州街道,○,edo-shonin sim-edomachi
 奥州道中,五街道,×,edo-shonin sim-edomachi
+奥州道中,日光道中,×,edo-shonin sim-edomachi
+奥州道中,日光街道,×,edo-shonin sim-edomachi
 奴国,奴国,○,drill-genshi
 奴国,奴の国,○,drill-genshi
 奴国,倭の奴国,○,drill-genshi
@@ -1785,7 +1787,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 西廻り航路,西回り航路,○,drill-edo1 edo-shonin
 西廻り航路,西廻航路,○,drill-edo1 edo-shonin
 西廻り航路,西まわり航路,漢字で,drill-edo1 edo-shonin
-西郷隆盛,西郷隆盛,○,drill-bakumatsu kurofune meiji-kindai
+西郷隆盛,西郷隆盛,○,drill-bakumatsu meiji-kindai kurofune
 親藩,親藩,○,drill-edo1
 親藩,親藩大名,○,drill-edo1
 親鸞,親鸞,○,drill-kamakura kamakura-bunka

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612242205"></script><script src="admin.js?v=202612242205"></script>
+<head><script src="cloud.js?v=202612242208"></script><script src="admin.js?v=202612242208"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸の町と産業の相談役 ～三都・街道・村のくらし～</title>
@@ -207,7 +207,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612242205"></script><script src="hubkit.js?v=202612242205"></script><script src="items.js?v=202612242205"></script><script src="cats.js?v=202612242205"></script><script src="maps.js?v=202612242205"></script><script src="kao.js?v=202612242205"></script><script src="simmaps/sim-edomachi.js?v=bfca9571"></script>
+</script><script src="buddy.js?v=202612242208"></script><script src="hubkit.js?v=202612242208"></script><script src="items.js?v=202612242208"></script><script src="cats.js?v=202612242208"></script><script src="maps.js?v=202612242208"></script><script src="kao.js?v=202612242208"></script><script src="simmaps/sim-edomachi.js?v=bfca9571"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -326,11 +326,11 @@ const CHAPTERS=[
     ci:["東海道"],
     ck:["とうかいどう"],
     e:"<mark class='km'>江戸の日本橋を起点</mark>に、東海道・中山道・奥州道中・日光道中・甲州道中の<mark class='km'>五街道</mark>が整備され、宿場や関所が設けられた。東海道五十三次は約500km、約15日間の旅だったよ。",k:"五街道・日本橋"}),
-   SC({y:"18世紀",t:"こんどは江戸から、白河（今の福島県）まで商いに行きたいんです。",q:"どの街道を使えばいい？",na:true,
+   SC({y:"18世紀",t:"こんどは江戸から、白河（今の福島県）まで商いに行きたいんです。江戸から出る五街道は、行き先がそれぞれちがうそうですね。",q:"江戸時代の五街道のうち、白河が終点なのはどれ？",na:true,
     c:[["奥州道中"],
        ["甲州道中","甲州道中で出発！…ところが進んだ先は甲府、そして下諏訪。白河とは方角がちがう…。","甲州道中は江戸から西へ、甲府・下諏訪へ向かう道。","方角ちがい｜白河とは反対の方へ…。商いの約束の日に間に合わなかった。"],
-       ["日光道中","日光道中で出発！…たどり着いたのは日光の東照宮。白河はまだ先だ…。","日光道中は江戸から日光へ向かう道。","日光で足止め｜白河の取り引き先は待ちきれず、ほかの店と取り引きしてしまった。"]],
-    h:"白河は、江戸から北の方角、今の福島県じゃ。北へ向かう道は2本あるが、1本は家康公をまつる所で終わる…。",
+       ["日光道中","日光道中で出発！ 宇都宮までは、白河へ行く道と同じ道だった。でもその先で道は2つに分かれ、着いたのは東照宮のある日光。日光道中は、ここで終わりだ…。","日光道中は、宇都宮で白河への道と分かれて、日光の東照宮へ向かう。終点は日光。","日光で足止め｜白河の取り引き先は待ちきれず、ほかの店と取り引きしてしまった。"]],
+    h:"白河は、江戸から北の方角、今の福島県じゃ。北へ向かう道は2本。宇都宮までは同じ道じゃが、そこで分かれて、1本は家康公をまつる所で終わる…。",
     wq:"播磨屋「名前が似ていてまぎらわしいなあ。では甲州道中は、江戸から甲府を通ってどこへ向かう道ですか？ 地図の●からえらぼう」",
     w:[["下諏訪"],
        ["白河","播磨屋「それは奥州道中のほうでは？」","白河へ向かうのは奥州道中。"],
@@ -340,7 +340,7 @@ const CHAPTERS=[
     ci:["奥州道中", "奥州街道"],
     ck:["おうしゅうどうちゅう", "おうしゅうかいどう"],
     wmap:{b:"sim_e_koshu",p:{"下諏訪": [138.08, 36.08], "白河": [140.21, 37.13], "日光": [139.6, 36.76]}},
-    e:"奥州道中＝江戸から白河へ（北）、日光道中＝江戸から日光へ（北）、甲州道中＝江戸から甲府・下諏訪へ（西）。<mark class='km'>中山道は内陸を通って京都へ</mark>、<mark class='km'>東海道は太平洋沿いに京都へ</mark>。地図で場所を確認しておこう！",k:"奥州道中・甲州道中・日光道中"}),
+    e:"<mark class='km'>日光道中と奥州道中は、江戸から宇都宮までは同じ道</mark>。宇都宮で分かれて、日光道中は日光へ、奥州道中は白河へ向かう。<svg viewBox='0 0 320 190' style='display:block;width:100%;max-width:340px;margin:8px auto' xmlns='http://www.w3.org/2000/svg'><g fill='none' stroke-width='7' stroke-linecap='round'><path d='M150,165L150,92' stroke='#7a6a50'/><path d='M150,92L80,28' stroke='#c8463a'/><path d='M150,92L225,28' stroke='#3f7fbd'/></g><g fill='#fff' stroke='#2b2622' stroke-width='3'><circle cx='150' cy='165' r='7'/><circle cx='150' cy='92' r='7'/><circle cx='80' cy='28' r='7'/><circle cx='225' cy='28' r='7'/></g><g font-size='15' font-weight='700' fill='#2b2622'><text x='164' y='171'>江戸（日本橋）</text><text x='164' y='100'>宇都宮</text><text x='68' y='33' text-anchor='end'>日光</text><text x='237' y='33'>白河</text></g><g font-size='13' font-weight='700'><text x='100' y='68' text-anchor='end' fill='#c8463a'>日光道中</text><text x='202' y='68' fill='#2f6ba6'>奥州道中</text><text x='140' y='134' text-anchor='end' fill='#7a6a50'>2つとも同じ道</text></g></svg>今の国道4号線は、東京や埼玉で「日光街道」とよばれているが、宇都宮から先は日光ではなく白河のほうへ続く。だから、まぎらわしいね。<br>「道中」は江戸幕府が決めたよび名。海ぞいの東海道とちがって、海のそばを通らない道なので「海道」とは書かないことにした。今は日光街道・奥州街道・甲州街道とよぶことが多い。<br>甲州道中は江戸から西へ、甲府を通って下諏訪へ。<mark class='km'>中山道は内陸を通って京都へ</mark>、<mark class='km'>東海道は太平洋沿いに京都へ</mark>。",k:"奥州道中・甲州道中・日光道中"}),
    SC({y:"18世紀",t:"大阪から江戸へ向かうとちゅう、東海道の箱根に、役人が旅人をきびしく取り調べるところがあるそうですね。荷物に護身用の鉄砲を入れていこうと思うんですが…。",q:"播磨屋にどう助言する？",
     c:[["鉄砲は持っていかないほうがいい"],
        ["そのまま持っていって大丈夫","箱根で荷物を開けられ、鉄砲が見つかった！役人「江戸へ鉄砲を持ちこむとは何ごとだ！」と、きびしい取り調べに…。","江戸へ入る鉄砲は、特にきびしく取りしまられたよ。","とらわれの播磨屋｜鉄砲を江戸へ持ちこもうとした疑いで、きびしく罰せられた。"],
