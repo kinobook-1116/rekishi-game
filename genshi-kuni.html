@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612250402"></script><script src="admin.js?v=202612250402"></script>
+<head><script src="cloud.js?v=202612250419"></script><script src="admin.js?v=202612250419"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ムラからクニへ！原始・古墳</title>
@@ -169,7 +169,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612250402"></script><script src="hubkit.js?v=202612250402"></script><script src="imgsrc.js?v=202612250402"></script><script src="items.js?v=202612250402"></script><script src="cats.js?v=202612250402"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612250419"></script><script src="hubkit.js?v=202612250419"></script><script src="imgsrc.js?v=202612250419"></script><script src="items.js?v=202612250419"></script><script src="cats.js?v=202612250419"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -330,7 +330,7 @@ const APP = {
       {hints:["3世紀に魏に使いを送った女王","「親魏倭王」の称号をおくられた","邪馬台国をおさめた"],ans:["卑弥呼"],kana:["ひみこ"],choices:["卑弥呼","推古天皇","持統天皇","ワカタケル大王"],exp:"卑弥呼。"},
       {hints:["明治時代、汽車の窓から貝塚を見つけた","アメリカ人の動物学者","大森貝塚を発掘した"],ans:["モース"],kana:["もーす"],choices:["モース","相沢忠洋","卑弥呼","ワカタケル"],exp:"モース。日本で初めての科学的な発掘とされる。"},
       {hints:["上から見ると、四角と円をつなげた形の古墳","日本最大のものは、大阪府堺市の大仙古墳","ヤマト政権の大王や有力な豪族の墓に多い"],ans:["前方後円墳"],kana:["ぜんぽうこうえんふん"],choices:["前方後円墳","円墳","方墳","環濠集落"],exp:"前方後円墳。日本独自の形で、近畿地方から各地に広がった。各地に前方後円墳があることが、ヤマト政権に従った豪族が広い範囲にいた証拠になる。大仙古墳（大仙陵古墳）は全長約486mで、仁徳天皇の墓と伝えられる。"},
-      {hints:["5世紀後半に九州から関東までの豪族を従えた大王","埼玉県の稲荷山古墳の鉄剣に名がきざまれている","倭の五王の武と考えられている"],ans:["ワカタケル大王","ワカタケル","雄略天皇"],kana:["わかたけるおおきみ","わかたける","ゆうりゃくてんのう"],choices:["ワカタケル大王","卑弥呼","好太王","天武天皇"],exp:"ワカタケル大王（雄略天皇）。"},
+      {hints:["5世紀後半に九州から関東までの豪族を従えた大王","埼玉県の稲荷山古墳の鉄剣に名がきざまれている","倭の五王の武と考えられている"],ans:["ワカタケル大王","ワカタケル","雄略天皇"],kana:["わかたけるおおきみ","わかたけるだいおう","わかたける","ゆうりゃくてんのう"],choices:["ワカタケル大王","卑弥呼","好太王","天武天皇"],exp:"ワカタケル大王（雄略天皇）。"},
       {hints:["4〜7世紀ごろ、朝鮮半島や中国から日本列島に移り住んだ人々","ため池・用水路の土木技術や鉄の加工を伝えた","漢字や儒教・仏教も伝えた"],ans:["渡来人"],kana:["とらいじん"],choices:["渡来人","豪族","大王","倭の五王"],exp:"渡来人。ヤマト政権の記録や外交の仕事もした。"},
       {hints:["黒くガラスのようなつやのある石","割るとかみそりのように鋭い刃になり、矢じりに使われた","産地から遠い遺跡で見つかると、交易があった証拠になる"],ans:["黒曜石"],kana:["こくようせき"],choices:["黒曜石","ひすい","石包丁","打製石器"],exp:"黒曜石。北海道や長野県などでとれた。"}
      ]},
@@ -768,7 +768,7 @@ function tSubmit(){
   const cp=hit(q.ans,nv)&&window.HUBCOPY?HUBCOPY(q.ans,v,(q.cloze||q.q||"")+(q.hints||[]).slice(0,S.hn).join("／")):""; if(cp){ document.getElementById("fb").innerHTML=`<div class="fb" style="background:#fff6dc;border:2px solid var(--gold)">${cp}</div>`; return; }
   if(!hit(q.ans,nv)&&!hit(q.kana,nv)&&window.HUBNEAR&&HUBNEAR(q.ans,nv,norm,q.kana)){ document.getElementById("fb").innerHTML=`<div class="fb" style="background:#fff6dc;border:2px solid var(--gold)">${HUBNEARMSG}</div>`; return; }
   HUB.log({sec:st.name, q:TQ(st,q), step:"記述", ans:v, ok:hit(q.ans,nv), correct:q.ans[0], kind:"記述", note:((!hit(q.ans,nv)&&(hit(q.kana,nv)||mixOK(q.ans,q.kana,nv)))?"読みは合っている（漢字で書けず）　":"")+(q.hints?"ヒント"+S.hn+"個目まで見た":"")});
-  if(hit(q.ans,nv)){ if(!S.tpen){ mark(true); tDone(st,q,`⭕ 正解！「${q.ans[0]}」${q.hints&&S.hn===1?" ヒント1つで当てた！すごい！":""}`); } else { half(tRec(q)); tDone(st,q,`⭕ 正解！「${q.ans[0]}」（2回目）`); } return; }
+  if(hit(q.ans,nv)){ const alt=window.HUBALT?HUBALT(q.ans,v,norm):""; if(!S.tpen){ mark(true); tDone(st,q,`⭕ 正解！「${q.ans[0]}」${q.hints&&S.hn===1?" ヒント1つで当てた！すごい！":""}${alt}`); } else { half(tRec(q)); tDone(st,q,`⭕ 正解！「${q.ans[0]}」（2回目）${alt}`); } return; }
   const kj=window.HUBKANJI?HUBKANJI(q.ans,v):""; if(kj){ S.tpen=true; document.getElementById("fb").innerHTML=`<div class="fb bad">${kj}<div class="n">上の欄に書き直して、もう一度こたえよう</div></div>`; return; }
   if((hit(q.kana,nv)||mixOK(q.ans,q.kana,nv))){ S.tpen=true; document.getElementById("fb").innerHTML=`<div class="fb" style="background:#fff6dc;border:2px solid var(--gold)">👀 読みはOK！${/[ぁ-んァ-ヶ]/.test((q.ans[0]||"").replace(/の/g,""))?"こんどは<b>漢字もまぜて</b>書いてみよう":"こんどは<b>漢字</b>で書いてみよう"}</div>`; return; }
   if(q.hints&&S.hn<q.hints.length){
