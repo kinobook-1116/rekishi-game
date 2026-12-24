@@ -1,6 +1,6 @@
 # 全員の一覧（木野さんに見せる画像）: python3 ichiran.py <sims> <out.html>
 import sys,kao
-T={"sim-genshi":"原始・古墳","sim-asuka":"飛鳥","sim-nara":"奈良","sim-heian":"平安","sim-genpei":"鎌倉（源平〜執権）","sim-mongol":"鎌倉（元寇〜滅亡）","sim-nanboku":"南北朝","muromachi-soudan":"室町","sim-tenka":"天下統一","sim-sakoku":"江戸のはじめ","sim-yoshimune":"徳川吉宗","sim-tanuma":"田沼・松平","edo2-soudan":"江戸の後半","bakumatsu-soudan":"幕末","sim-ito":"明治（国づくり）","sim-nisshin":"明治（日清・日露）","sim-taisen":"大正","sim-war2":"戦争の時代","sim-sengo":"戦後"}
+T={"sim-genshi":"原始・古墳","sim-asuka":"飛鳥","sim-nara":"奈良","sim-heian":"平安","sim-genpei":"鎌倉（源平〜執権）","sim-mongol":"鎌倉（元寇〜滅亡）","sim-nanboku":"南北朝","muromachi-soudan":"室町","sim-tenka":"天下統一","sim-ieyasu":"徳川家康","sim-sakoku":"江戸のはじめ","sim-yoshimune":"徳川吉宗","sim-tanuma":"田沼・松平","edo2-soudan":"江戸の後半","bakumatsu-soudan":"幕末","sim-ito":"明治（国づくり）","sim-nisshin":"明治（日清・日露）","sim-taisen":"大正","sim-war2":"戦争の時代","sim-sengo":"戦後"}
 D={}
 for i,n in kao.names_in(sys.argv[1]): D.setdefault(i,[]).append(n)
 shown=set(); h=""
