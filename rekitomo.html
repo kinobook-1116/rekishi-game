@@ -473,7 +473,7 @@ function lock(){
  if(!WHO)show(`<h2>だれがあそぶ？</h2><p>先にホームで、あそぶ人をえらんでね。</p><div class="foot">${home}</div>`);
  else if(!REKITOMO.ready)show(`<h2>じゅんび中</h2><p>歴トモは、もうすぐ開きます。</p><div class="foot">${home}</div>`);
  else if(!REKITOMO.pass())passForm();
- else{const c=ITEMS.state().coins,ok=c>=PRICE;show(`<div class="trio">${['nobunaga','murasaki','ryoma'].map(i=>stamp(i,ok?'笑':'寝',{nobunaga:'開けい',murasaki:'お待ちして',ryoma:'はよう'}[i])).join('')}</div><h2>🔑 歴トモを開ける</h2><p>🪙 ${PRICE} コインで、今日いっぱい話せるよ。1日に送れるのは40回まで。あしたになると、また鍵がかかるよ。</p><p><b>いま 🪙 ${c}${ok?` → ${c-PRICE}`:`（あと ${PRICE-c} コイン）`}</b></p><p class="bad" id="lockmsg" role="status"></p><div class="foot"><button class="main" data-do="unlock"${ok?'':' disabled'}>開ける</button>${home}</div>`)}
+ else{const c=ITEMS.state().coins,ok=c>=PRICE;show(`<div class="trio">${['nobunaga','murasaki','ryoma'].map(i=>stamp(i,ok?'笑':'寝',{nobunaga:'開けい',murasaki:'お待ちしてます',ryoma:'はよう来い'}[i])).join('')}</div><h2>🔑 歴トモを開ける</h2><p>🪙 ${PRICE} コインで、今日いっぱい話せるよ。1日に送れるのは40回まで。あしたになると、また鍵がかかるよ。</p><p><b>いま 🪙 ${c}${ok?` → ${c-PRICE}`:`（あと ${PRICE-c} コイン）`}</b></p><p class="bad" id="lockmsg" role="status"></p><div class="foot"><button class="main" data-do="unlock"${ok?'':' disabled'}>開ける</button>${home}</div>`)}
  sheet.dataset.lock=1;
 }
 /* コインを払う前に、返事係が動いていて回数が残っているかを確かめる */
