@@ -339,7 +339,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 五稜郭,五稜郭,○,drill-bakumatsu kurofune
 五街道,五街道,○,drill-edo1
 五街道,5街道,○,drill-edo1
-井伊直弼,井伊直弼,○,drill-bakumatsu roju-junban kurofune
+井伊直弼,井伊直弼,○,drill-bakumatsu kurofune roju-junban
 井原西鶴,井原西鶴,○,drill-edo1
 享保の改革,享保の改革,○,drill-edo2 sim-yoshimune
 享保の改革,享保改革,○,drill-edo2 sim-yoshimune
@@ -1519,7 +1519,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 水墨画,秋冬山水図,×,drill-muromachi muromachi-soudan
 水墨画,四季山水図,×,drill-muromachi muromachi-soudan
 水墨画,天橋立図,×,drill-muromachi muromachi-soudan
-水野忠邦,水野忠邦,○,drill-edo2 edo-roju roju-junban kurofune
+水野忠邦,水野忠邦,○,drill-edo2 edo-roju kurofune roju-junban
 江戸幕府,江戸幕府,○,drill-edo1
 江戸幕府,徳川幕府,○,drill-edo1
 池田勇人,池田勇人,○,showa2-sengo
