@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612240844"></script><script src="admin.js?v=202612240844"></script>
+<head><script src="cloud.js?v=202612241707"></script><script src="admin.js?v=202612241707"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>奈良 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612240844"></script><script src="hubkit.js?v=202612240844"></script><script src="imgsrc.js?v=202612240844"></script><script src="items.js?v=202612240844"></script><script src="maps.js?v=202612240844"></script><script src="cats.js?v=202612240844"></script><script src="stinfo.js?v=202612240844"></script><script src="nagare.js?v=202612240844"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612241707"></script><script src="hubkit.js?v=202612241707"></script><script src="imgsrc.js?v=202612241707"></script><script src="items.js?v=202612241707"></script><script src="maps.js?v=202612241707"></script><script src="cats.js?v=202612241707"></script><script src="stinfo.js?v=202612241707"></script><script src="nagare.js?v=202612241707"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -2215,6 +2215,28 @@ const APP = {
 "❌ 「百済」は、4世紀から7世紀まで朝鮮半島の南西部にあった国。",
 "❌ 高句麗は7世紀にほろんでいた。"
 ]
+},
+{
+"q": "701年に完成した大宝律令をつくる中心になった人物を、2人えらぼう",
+"opts": [
+"刑部親王",
+"藤原不比等",
+"吉備真備",
+"阿倍仲麻呂",
+"舎人親王"
+],
+"ans": [
+0,
+1
+],
+"exp": "大宝律令は、天武天皇の子の刑部親王と、中臣鎌足（藤原鎌足）の子の藤原不比等らが中心になってつくった。律令によって、天皇を中心に役所が国をおさめるしくみ（律令国家）が整い、710年には平城京にうつった。<br>💡藤原氏の力のつながり：中臣鎌足（中大兄皇子と蘇我氏をたおす）→ 子の藤原不比等（大宝律令づくりの中心）→ 不比等の娘の光明子（聖武天皇のきさき＝光明皇后）。ここから藤原氏は天皇家との結びつきを強め、平安時代の摂関政治へとつながっていく。<br>📋 まぎらわしい人物：舎人親王＝『日本書紀』の編さんの中心／吉備真備＝遣唐使として唐で学び、帰国後に聖武天皇の政治を助けた／阿倍仲麻呂＝遣唐使として唐にわたり、唐の役人になって日本に帰れなかった（「天の原 ふりさけ見れば…」の歌）。",
+"why": [
+"⭕ 天武天皇の子。藤原不比等らと大宝律令をつくった。",
+"⭕ 中臣鎌足の子。大宝律令づくりの中心になった。",
+"❌ 吉備真備は遣唐使として唐で学び、帰国後に聖武天皇の政治を助けた人物。",
+"❌ 阿倍仲麻呂は遣唐使として唐にわたり、唐の役人になって日本に帰れなかった人物。",
+"❌ 舎人親王は『日本書紀』の編さんの中心になった人物。"
+]
 }
 ]
 }
@@ -3453,6 +3475,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612240844"></script><script>if(NAGARE) NAGARE_START();</script>
+<script src="tf.js?v=202612241707"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>
