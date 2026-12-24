@@ -66,6 +66,10 @@ window.HUBKIT = (function () {
     ["muromachi-soudan|第6章 室町の文化|[場面3]", "muromachi-soudan|第5章 東山文化|[場面1]"],
     ["muromachi-soudan|第6章 室町の文化|[場面4]", "muromachi-soudan|第5章 東山文化|[場面2]"],
     ["muromachi-soudan|第6章 室町の文化|[場面5]", "muromachi-soudan|第5章 東山文化|[場面3]"],
+    ["muromachi-soudan|第3章 立ち上がる民衆|[場面2] 1400年ごろ「用水の分け方や、山の木の切り方…。村には決めなければならないことがたくさんある。どうやって…」", "muromachi-soudan|第3章 立ち上がる民衆|[場面2] 1400年ごろ「作物がふえて、わしら農民も力をつけてきた。荘園の持ち主や地頭の言いなりはもういやじゃ。用水…」"],
+    ["muromachi-soudan|第3章 立ち上がる民衆|[場面3] 1428年「土倉や酒屋に借りたお金が返せん…。高い利子で、くらしはもう限界じゃ。どうする？」", "muromachi-soudan|第3章 立ち上がる民衆|[場面3] 1428年「市で銭を使うくらしが広まり、年貢やくらしのために、土倉や酒屋からお金を借りる者がふえた。じ…」"],
+    ["muromachi-soudan|第3章 立ち上がる民衆|[場面6] 1400年代「商売をしていると、ほかの者に勝手に同じ商売をされたり、関所で通行料をとられたりしてこまる。…」", "muromachi-soudan|第3章 立ち上がる民衆|[場面6] 1400年代「村で余った作物や特産物が市に出回り、商売をする者がふえた。じゃが、勝手に同じ商売をされたり…」"],
+    ["muromachi-soudan|第4章 応仁の乱と戦国時代|[場面3] 1526年「家来や農民をしっかりまとめて、強い国をつくりたい。何をすればよいかのう？」", "muromachi-soudan|第4章 応仁の乱と戦国時代|[場面3] 1526年「応仁の乱のあと、幕府の命令はもうあてにならぬ。となりの大名に負けぬよう、家来や農民をしっか…」"],
     /* 元寇の相談役のはじめに「北条時宗」の問題を足した（2026-12-24）。年まで書いて、くり返し付けかえないようにする */
     ["sim-mongol|第2章 ゆらぐ幕府|[場面3] 1333年「幕府をたおそうとして失敗し、隠岐に流されてしまった。だが、御家人たちの不満は高まっている。…」", "sim-mongol|第2章 ゆらぐ幕府|[場面4] 1333年「徳政令からというもの、御家人たちの幕府への不満は、いっそうつのっておる。わしは幕府をたおそ…」"],
     ["sim-mongol|第2章 ゆらぐ幕府|[場面4] 1333年「幕府をたおそうとして失敗し、隠岐に流されてしまった。だが、御家人たちの不満は高まっている。…」", "sim-mongol|第2章 ゆらぐ幕府|[場面4] 1333年「徳政令からというもの、御家人たちの幕府への不満は、いっそうつのっておる。わしは幕府をたおそ…」"],
@@ -79,12 +83,13 @@ window.HUBKIT = (function () {
     var o = jget(revKey(), {}), hit = false;
     Object.keys(o).forEach(function (k) {
       if (k.slice(0, 4) !== "sim-" && k.slice(0, 17) !== "muromachi-soudan|") return;
-      for (var i = 0; i < MOVED.length; i++) if (k.indexOf(MOVED[i][0]) === 0) {
-        var nk = MOVED[i][1] + k.slice(MOVED[i][0].length), x = o[k], p = nk.split("|");
+      /* 上から順に全部あてはめる（2回移した問題も、1回で今の場所へ） */
+      var nk = k; MOVED.forEach(function (m) { if (nk.indexOf(m[0]) === 0) nk = m[1] + nk.slice(m[0].length); });
+      if (nk !== k) {
+        var x = o[k], p = nk.split("|");
         delete o[k]; hit = true;
         if (x && typeof x === "object") { x.g = p[0]; x.sec = p[1]; x.q = p[2]; if (p[0] === "sim-heian") x.t = "平安の相談役 ～桓武天皇から平清盛へ～"; else if (p[0] === "sim-genpei") x.t = "鎌倉幕府の相談役 ～源頼朝から北条泰時へ～"; }
         if (!o[nk] || (o[nk].at || 0) < ((x || {}).at || 0)) o[nk] = x;
-        return;
       }
     });
     if (hit) saveRev(o);

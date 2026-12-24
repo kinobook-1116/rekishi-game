@@ -143,6 +143,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 三国干渉,三国干渉,○,drill-meiji meiji-kindai sim-nisshin
 三国干渉,三国の干渉,○,drill-meiji meiji-kindai sim-nisshin
 三毛作,三毛作,○,drill-muromachi
+三毛作,3毛作,○,drill-muromachi
 三都,三都,○,drill-edo1
 三都,江戸・大阪・京都,×,drill-edo1
 上げ米,上げ米,○,edo-roju
@@ -214,7 +215,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 二条河原落書,二条河原落書,○,drill-muromachi
 二条河原落書,二条河原の落書,○,drill-muromachi
 二条河原落書,二条河原の落書き,○,drill-muromachi
-二毛作,二毛作,○,kamakura-bunka kamakura-bushi
+二毛作,二毛作,○,kamakura-bunka kamakura-bushi muromachi-soudan
+二毛作,2毛作,○,kamakura-bunka kamakura-bushi muromachi-soudan
 五か条の御誓文,五か条の御誓文,○,drill-meiji meiji-kindai sim-ito
 五か条の御誓文,五箇条の御誓文,○,drill-meiji meiji-kindai sim-ito
 五か条の御誓文,五ヶ条の御誓文,○,drill-meiji meiji-kindai sim-ito
@@ -242,7 +244,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 五稜郭,五稜郭,○,drill-bakumatsu kurofune
 五街道,五街道,○,drill-edo1
 五街道,5街道,○,drill-edo1
-井伊直弼,井伊直弼,○,drill-bakumatsu roju-junban kurofune
+井伊直弼,井伊直弼,○,drill-bakumatsu kurofune roju-junban
 井原西鶴,井原西鶴,○,drill-edo1
 享保の改革,享保の改革,○,drill-edo2 sim-yoshimune
 享保の改革,享保改革,○,drill-edo2 sim-yoshimune
@@ -312,8 +314,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 公地公民,公地公民制,○,drill-asuka asuka-kuni sim-asuka
 公地公民,公地・公民,○,drill-asuka asuka-kuni sim-asuka
 公地公民,公地公民の制,○,drill-asuka asuka-kuni sim-asuka
-六波羅探題,六波羅探題,○,drill-kamakura sim-genpei kamakura-bushi
-六波羅探題,六波羅,書き直し,drill-kamakura sim-genpei kamakura-bushi
+六波羅探題,六波羅探題,○,drill-kamakura kamakura-bushi sim-genpei
+六波羅探題,六波羅,書き直し,drill-kamakura kamakura-bushi sim-genpei
 兵農分離,兵農分離,○,azuchi drill-azuchi
 兵農分離,兵農の分離,○,azuchi drill-azuchi
 兵農分離,兵農分離政策,○,azuchi drill-azuchi
@@ -631,9 +633,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 奈良,奈良,○,edo-shonin
 奈良,奈良市,○,edo-shonin
 奈良時代,奈良時代,○,drill-nara
-奉公,奉公,○,sim-genpei kamakura-bushi
-奉公,ご奉公,○,sim-genpei kamakura-bushi
-奉公,御奉公,○,sim-genpei kamakura-bushi
+奉公,奉公,○,kamakura-bushi sim-genpei
+奉公,ご奉公,○,kamakura-bushi sim-genpei
+奉公,御奉公,○,kamakura-bushi sim-genpei
 奥の細道,奥の細道,○,edo-bunka edo2-soudan
 奥の細道,おくのほそ道,○,edo-bunka edo2-soudan
 奥の細道,奥のほそ道,○,edo-bunka edo2-soudan
@@ -874,9 +876,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 御恩,御恩,○,sim-genpei
 御恩,ご恩,○,sim-genpei
 御恩,恩,○,sim-genpei
-御成敗式目,御成敗式目,○,drill-kamakura sim-genpei kamakura-bushi
-御成敗式目,貞永式目,○,drill-kamakura sim-genpei kamakura-bushi
-御成敗式目,関東御成敗式目,○,drill-kamakura sim-genpei kamakura-bushi
+御成敗式目,御成敗式目,○,drill-kamakura kamakura-bushi sim-genpei
+御成敗式目,貞永式目,○,drill-kamakura kamakura-bushi sim-genpei
+御成敗式目,関東御成敗式目,○,drill-kamakura kamakura-bushi sim-genpei
 徳川吉宗,徳川吉宗,○,drill-edo2 edo-roju roju-junban
 徳川家光,徳川家光,○,drill-edo1
 徳川家康,徳川家康,○,azuchi drill-edo1
@@ -1197,7 +1199,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 民選議院設立建白書,民選議院設立建白,書き直し,drill-meiji
 水墨画,水墨画,○,drill-muromachi muromachi-soudan
 水墨画,墨絵,○,drill-muromachi muromachi-soudan
-水野忠邦,水野忠邦,○,drill-edo2 edo-roju roju-junban kurofune
+水野忠邦,水野忠邦,○,drill-edo2 edo-roju kurofune roju-junban
 江戸幕府,江戸幕府,○,drill-edo1
 江戸幕府,徳川幕府,○,drill-edo1
 池田勇人,池田勇人,○,showa2-sengo
