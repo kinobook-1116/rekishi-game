@@ -1,7 +1,7 @@
 /* 記述の答えの「別の言い方」（iikata.txt）を、実際のゲームの判定に通す。
    つかい方：リポジトリの一番上で  node tools/kotoba/check.js  （サーバーは自分で立てる。--write で hubkit.js の表も作り直す）
    ・全ゲームの記述の答えを集める → 表にない答えを「未記入」に出す
-   ・言い方を1つずつ判定に通す → しるし（なし＝正解・~＝書き直し・!＝不正解）どおりにならないものを出す
+   ・言い方を1つずつ判定に通す → しるし（なし＝正解・~＝書き直し・!＝不正解・?＝不正解＋ひとこと）どおりにならないものを出す
    ・穴うめは、空欄の前後の言葉まで書いた形（桶狭間＋の戦い）も通す
    ・ちがう答えどうしが同じと判定されないか（衝突）も見る
    結果は tools/kotoba/kekka.csv（答え,言い方,結果,ゲーム） */
@@ -28,7 +28,7 @@ function page([HYO, raw]) {
     out.push([w, "", HYO[w] ? "" : "表なし", a.q, ""]);
     const T = [w].concat(HYO[w] || []);
     const m = /^(.*?)＿+(.*)$/.exec(Q); if (m) { const t = /^(の?[一-龠ァ-ヶー]{1,4})/.exec(m[2]); if (t && !raw) T.push(w + t[1]); }
-    T.forEach(x => { const mk = /^[~!]/.test(x) ? x[0] : "", s = mk ? x.slice(1).split("=")[0] : x, r = judge(s); out.push([w, s, r, a.q, (mk === "~" ? r !== "×" : mk === "!" ? r !== "○" : r === "○" || r === "漢字で" || r === "問題文の言葉") ? "" : "★", mk]); });
+    T.forEach(x => { const mk = /^[~!?]/.test(x) ? x[0] : "", s = mk ? x.slice(1).split("=")[0] : x, r = judge(s); out.push([w, s, r, a.q, (mk === "~" ? r !== "×" : mk === "!" || mk === "?" ? r === "×" || (mk === "!" && r !== "○") : r === "○" || r === "漢字で" || r === "問題文の言葉") ? "" : "★", mk]); });
   });
   return { out, n: Object.fromEntries([...new Set(A.map(a => a.ans[0]))].map(w => [w, norm(w)])) };
 }
@@ -45,9 +45,9 @@ async function run(b, U, fl, raw) {
   if (arg.includes("--write")) {  /* もとの判定で足りない言い方だけを hubkit.js の表に入れる */
     const f = D + "/hubkit.js", h = fs.readFileSync(f, "utf8"), put = t => fs.writeFileSync(f, h.replace(/\/\*IIKATA\*\/[\s\S]*?\/\*IIKATA-END\*\//, () => "/*IIKATA*/\n" + t + "    /*IIKATA-END*/"));
     put("");  /* 前の表を空にして、もとの判定だけで調べる */
-    const S = {}; (await run(b, U, fl, true)).rows.forEach(([w, v, r, , , mk]) => { if (!v || (HYO[w] || []).every(x => x.replace(/^[~!]/, "").split("=")[0] !== v) || mk === "!") return;
-      const x = HYO[w].find(x => x.replace(/^[~!]/, "").split("=")[0] === v), msg = x.split("=")[1];
-      if (mk === "~" ? (r === "×" || msg) : r !== "○" && r !== "漢字で") (S[w] = S[w] || new Set()).add(x); });
+    const S = {}; (await run(b, U, fl, true)).rows.forEach(([w, v, r, , , mk]) => { if (!v || (HYO[w] || []).every(x => x.replace(/^[~!?]/, "").split("=")[0] !== v) || mk === "!") return;
+      const x = HYO[w].find(x => x.replace(/^[~!?]/, "").split("=")[0] === v), msg = x.split("=")[1];
+      if (mk === "?" ? true : mk === "~" ? (r === "×" || msg) : r !== "○" && r !== "漢字で") (S[w] = S[w] || new Set()).add(x); });
     const K = Object.keys(S).sort();
     put(K.map(w => "    " + JSON.stringify(w) + ": " + JSON.stringify([...S[w]].sort().join("|"))).join(",\n") + "\n"); console.log("hubkit.js の表：", K.length, "語");
   }

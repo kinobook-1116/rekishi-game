@@ -215,7 +215,7 @@ H("hakata","博多の商人",kimono("#8a7a4f"),K(),hh(BK),zukin("#7a5a80"),SC=1.
 H("shohashi","尚巴志",hane(),maru("#4f8f96","#f0c95e"),K("futo"),kh(BK),ago(BK),shabo(),SC=.95)
 H("ainu","蝦夷地のアイヌの人",sagegami(),attus(),K("futo"),mijikahige(BK),wake(),nuno("#4f5d78"),SC=1.03)
 H("choro","村の長老",kimono("#9a8a78"),K("futo",mc=HAI,toshi=True),nagahige(SHIRO),p("M45 67.5Q50 71 55 67.5"),kh(SHIRO),mage(HAI),SC=1.0)
-H("omi","近江の農民",kimono("#7d9bb5","#e9f0f4"),K(),MOMI,tenugui())
+H("bashaku","近江の馬借",kimono("#6f7f5a","#e9e0c8"),K("futo",kuchi="kiri"),mijikahige(BK),MOMI,tenugui())
 ori("kokujin","山城の国人",hitatare("#6a7f4f"),mijikahige(BK),f=K("futo",kuchi="kiri"))
 H("monto","加賀の門徒",kimono("#8f8272"),K("futo"),juzu(),MOMI,tate(BK))
 H("abura","京都の油売り",kimono("#d9a45a"),K(),hh(BK),MOMI,tenugui())

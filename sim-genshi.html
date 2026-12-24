@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612242051"></script><script src="admin.js?v=202612242051"></script>
+<head><script src="cloud.js?v=202612242056"></script><script src="admin.js?v=202612242056"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>原始・古墳の相談役 ～旧石器時代からヤマト政権へ～</title>
@@ -197,7 +197,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612242051"></script><script src="hubkit.js?v=202612242051"></script><script src="items.js?v=202612242051"></script><script src="cats.js?v=202612242051"></script><script src="maps.js?v=202612242051"></script><script src="kao.js?v=202612242051"></script><script src="simmaps/sim-genshi.js?v=e2bd5f5e"></script>
+</script><script src="buddy.js?v=202612242056"></script><script src="hubkit.js?v=202612242056"></script><script src="items.js?v=202612242056"></script><script src="cats.js?v=202612242056"></script><script src="maps.js?v=202612242056"></script><script src="kao.js?v=202612242056"></script><script src="simmaps/sim-genshi.js?v=e2bd5f5e"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -858,8 +858,17 @@ function wrongInput(v){
   if(!v){ state.answered=false; render(); return; }  /* わからない：すぐ選択肢を出す（2026-12-18 木野さん） */
   /* まちがえても、入力欄はそのまま使える（書き直して「こたえる」を押せば判定する。2026-12-20 Museの報告） */
   const el=document.getElementById("ansIn"); if(el){ el.select(); }
-  showRes(`<div class="result bad"><div class="head">${(window.HUBKANJI&&HUBKANJI(inpAns(s,step),v))||`💦 「${esc(v)}」はちがうみたい…`}</div><div>上の欄に書き直してもう一度こたえるか、選択肢から選んで再チャレンジ！</div></div>
+  const say=whyWrong(s,step,v);
+  showRes(`<div class="result bad"><div class="head">${(window.HUBKANJI&&HUBKANJI(inpAns(s,step),v))||`💦 「${esc(v)}」はちがうみたい…`}</div>${say?`<div style="margin:4px 0 8px;font-weight:700">${say}</div>`:""}<div>上の欄に書き直してもう一度こたえるか、選択肢から選んで再チャレンジ！</div></div>
     <button class="btn main" onclick="rewind()">🔁 選択肢から再チャレンジ</button>`);
+}
+/* 記述でまちがえたときのひとこと：①惜しい答え（iikata.txt の「?」）②選択肢にある誤答なら、その説明のせりふ ③何を答える問題か */
+function whyWrong(s,step,v){
+  const m=window.HUBWHY&&HUBWHY(inpAns(s,step),v,norm); if(m) return m;
+  const c=((step===1?s.choices:s.why.choices)||[]).find(o=>!o.ok&&o.back&&norm(o.t)===norm(v)); if(c) return c.back;
+  const q=String(step===1?s.q:s.why.q).replace(/<[^>]*>/g,""), a=inpAns(s,step)[0]||"";
+  const k=/だれ|誰|人物/.test(q)?"人の名前":(/(文化|法律|法令|条約|役所|役職|地位|制度|しくみ|一揆|戦い|争い|戦乱|反乱|乱|事件|貿易|建物|寺|神社|都|組合|村|道具|土器|住まい|学問|宗派|教え|絵|物語|劇|芸能|権利|税|政治|改革|作品|書物|本|国|役人|船|景気|肥料|証明書|札)を[、]?(?:一般的に|漢字で)?何という/.exec(q)||[])[1];
+  return k&&!a.includes(k)?`ここで聞いているのは、<b>${k==="人の名前"?k:k+"のよび名"}</b>だよ。`:"";
 }
 function esc(t){ return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 
