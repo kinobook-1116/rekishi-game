@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612242313"></script><script src="admin.js?v=202612242313"></script>
+<head><script src="cloud.js?v=202612242326"></script><script src="admin.js?v=202612242326"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>天皇中心の国づくり！飛鳥時代</title>
@@ -169,7 +169,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612242313"></script><script src="hubkit.js?v=202612242313"></script><script src="imgsrc.js?v=202612242313"></script><script src="items.js?v=202612242313"></script><script src="cats.js?v=202612242313"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612242326"></script><script src="hubkit.js?v=202612242326"></script><script src="imgsrc.js?v=202612242326"></script><script src="items.js?v=202612242326"></script><script src="cats.js?v=202612242326"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -294,7 +294,7 @@ const APP = {
       {hints:["渡来人と結びついて力をのばした豪族の長","物部氏をほろぼした","聖徳太子と力を合わせて政治を進めた大臣"],ans:["蘇我馬子"],kana:["そがのうまこ"],choices:["蘇我馬子","蘇我入鹿","蘇我蝦夷","中臣鎌足"],exp:"蘇我馬子。子が蝦夷、孫が入鹿。"}
      ]},
 
-    {type:"type", name:"書いて覚えよう", intro:"用語を漢字で書けるかチャレンジ！ひらがなで読みが合っていたら教えてくれるよ。", q:"＿＿に入る言葉は？",
+    {type:"type", name:"書いて覚えよう", intro:"用語を書けるかチャレンジ！ひらがなで読みが合っていたら教えてくれるよ。", q:"＿＿に入る言葉は？",
      qs:[
       {cloze:"天皇にかわって政治を取りしきる役目＝＿＿",ans:["摂政"],kana:["せっしょう"],choices:["摂政","大臣","大王","防人"],exp:"摂政。平安時代には藤原氏が独占した。"},
       {cloze:"能力で役人に位をあたえるしくみ＝＿＿",ans:["冠位十二階"],kana:["かんいじゅうにかい"],choices:["冠位十二階","憲法十七条","公地公民","改新の詔"],exp:"冠位十二階（603年）。位は冠の色で見分けた。"},
@@ -728,7 +728,7 @@ function tSubmit(){
   HUB.log({sec:st.name, q:TQ(st,q), step:"記述", ans:v, ok:hit(q.ans,nv), correct:q.ans[0], kind:"記述", note:((!hit(q.ans,nv)&&(hit(q.kana,nv)||mixOK(q.ans,q.kana,nv)))?"読みは合っている（漢字で書けず）　":"")+(q.hints?"ヒント"+S.hn+"個目まで見た":"")});
   if(hit(q.ans,nv)){ if(!S.tpen){ mark(true); tDone(st,q,`⭕ 正解！「${q.ans[0]}」${q.hints&&S.hn===1?" ヒント1つで当てた！すごい！":""}`); } else { half(tRec(q)); tDone(st,q,`⭕ 正解！「${q.ans[0]}」（2回目）`); } return; }
   const kj=window.HUBKANJI?HUBKANJI(q.ans,v):""; if(kj){ S.tpen=true; document.getElementById("fb").innerHTML=`<div class="fb bad">${kj}<div class="n">上の欄に書き直して、もう一度こたえよう</div></div>`; return; }
-  if((hit(q.kana,nv)||mixOK(q.ans,q.kana,nv))){ S.tpen=true; document.getElementById("fb").innerHTML=`<div class="fb" style="background:#fff6dc;border:2px solid var(--gold)">👀 読みはOK！こんどは<b>漢字</b>で書いてみよう</div>`; return; }
+  if((hit(q.kana,nv)||mixOK(q.ans,q.kana,nv))){ S.tpen=true; document.getElementById("fb").innerHTML=`<div class="fb" style="background:#fff6dc;border:2px solid var(--gold)">👀 読みはOK！${/[ぁ-んァ-ヶ]/.test((q.ans[0]||"").replace(/の/g,""))?"こんどは<b>漢字もまぜて</b>書いてみよう":"こんどは<b>漢字</b>で書いてみよう"}</div>`; return; }
   if(q.hints&&S.hn<q.hints.length){
     if(!S.tmiss){ S.tmiss=true; } S.tpen=true;
     S.hn++; renderType(st,q,`<div class="fb bad">❌ 「${escV(v)}」ではないよ。ヒントを1つ追加！</div>`); return;

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612242313"></script><script src="admin.js?v=202612242313"></script>
+<head><script src="cloud.js?v=202612242326"></script><script src="admin.js?v=202612242326"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>昭和（戦後） 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612242313"></script><script src="hubkit.js?v=202612242313"></script><script src="imgsrc.js?v=202612242313"></script><script src="items.js?v=202612242313"></script><script src="maps.js?v=202612242313"></script><script src="cats.js?v=202612242313"></script><script src="stinfo.js?v=202612242313"></script><script src="nagare.js?v=202612242313"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612242326"></script><script src="hubkit.js?v=202612242326"></script><script src="imgsrc.js?v=202612242326"></script><script src="items.js?v=202612242326"></script><script src="maps.js?v=202612242326"></script><script src="cats.js?v=202612242326"></script><script src="stinfo.js?v=202612242326"></script><script src="nagare.js?v=202612242326"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -3421,7 +3421,7 @@ function tSubmit(){
   HUB.log({sec:st.name, q:TQ(st,q), step:"記述", ans:v, ok:hit(q.ans,nv), correct:q.ans[0], kind:"記述", note:((!hit(q.ans,nv)&&(hit(q.kana,nv)||mixOK(q.ans,q.kana,nv)))?"読みは合っている（漢字で書けず）　":"")+(q.hints?"ヒント"+S.hn+"個目まで見た":"")});
   if(hit(q.ans,nv)){ if(!S.tpen){ mark(true); tDone(st,q,`⭕ 正解！「${q.ans[0]}」${q.hints&&S.hn===1?" ヒント1つで当てた！すごい！":""}`); } else { half(tRec(q)); tDone(st,q,`⭕ 正解！「${q.ans[0]}」（2回目）`); } return; }
   const kj=window.HUBKANJI?HUBKANJI(q.ans,v):""; if(kj){ S.tpen=true; document.getElementById("fb").innerHTML=`<div class="fb bad">${kj}<div class="n">上の欄に書き直して、もう一度こたえよう</div></div>`; return; }
-  if((hit(q.kana,nv)||mixOK(q.ans,q.kana,nv))){ S.tpen=true; document.getElementById("fb").innerHTML=`<div class="fb" style="background:#fff6dc;border:2px solid var(--gold)">👀 読みはOK！こんどは<b>漢字</b>で書いてみよう</div>`; return; }
+  if((hit(q.kana,nv)||mixOK(q.ans,q.kana,nv))){ S.tpen=true; document.getElementById("fb").innerHTML=`<div class="fb" style="background:#fff6dc;border:2px solid var(--gold)">👀 読みはOK！${/[ぁ-んァ-ヶ]/.test((q.ans[0]||"").replace(/の/g,""))?"こんどは<b>漢字もまぜて</b>書いてみよう":"こんどは<b>漢字</b>で書いてみよう"}</div>`; return; }
   if(q.hints&&S.hn<q.hints.length){
     if(!S.tmiss){ S.tmiss=true; } S.tpen=true;
     S.hn++; renderType(st,q,`<div class="fb bad">❌ 「${escV(v)}」ではないよ。ヒントを1つ追加！</div>`); return;
@@ -3494,6 +3494,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612242313"></script><script>if(NAGARE) NAGARE_START();</script>
+<script src="tf.js?v=202612242326"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>

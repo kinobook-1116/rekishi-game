@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612242313"></script><script src="admin.js?v=202612242313"></script>
+<head><script src="cloud.js?v=202612242326"></script><script src="admin.js?v=202612242326"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
@@ -207,7 +207,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612242313"></script><script src="hubkit.js?v=202612242313"></script><script src="items.js?v=202612242313"></script><script src="cats.js?v=202612242313"></script><script src="maps.js?v=202612242313"></script><script src="kao.js?v=202612242313"></script><script src="simmaps/__ID__.js?v=__MAPV__"></script>
+</script><script src="buddy.js?v=202612242326"></script><script src="hubkit.js?v=202612242326"></script><script src="items.js?v=202612242326"></script><script src="cats.js?v=202612242326"></script><script src="maps.js?v=202612242326"></script><script src="kao.js?v=202612242326"></script><script src="simmaps/__ID__.js?v=__MAPV__"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -517,7 +517,7 @@ function submitInput(){
     return;
   }
   if((inp.kana.some(k=>norm(k)===nv)||mixOK(inp.ans,inp.kana,nv))){
-    document.getElementById("hint").innerHTML='<div class="hintbox">👀 読みはOK！こんどは<b>漢字</b>で書いてみよう</div>';
+    document.getElementById("hint").innerHTML='<div class="hintbox">👀 読みはOK！'+(/[ぁ-んァ-ヶ]/.test((inp.ans[0]||"").replace(/の/g,""))?'こんどは<b>漢字もまぜて</b>書いてみよう':'こんどは<b>漢字</b>で書いてみよう')+'</div>';
     return;
   }
   wrongInput(v);
@@ -543,6 +543,9 @@ function whyWrong(s,step,v){
   const q=String(step===1?s.q:s.why.q).replace(/<[^>]*>/g,""), a=inpAns(s,step)[0]||"";
   const K="文化|法律|法令|条約|役所|役職|地位|制度|しくみ|一揆|戦い|争い|戦争|震災|大震災|事件|出来事|できごと|貿易|建物|お堂|倉|寺|神社|都|組合|村|むら|道具|武器|石器|器|人形|住まい|学問|宗派|教え|考え|絵|物語|劇|芸能|権利|税|改革|政治|政策|方針|制度|運動|宣言|要求|命令|組織|使節|書物|本|国|証明書|好景気|ききん|称号|古墳|街道";
   const k=/だれ|誰|人物/.test(q)?"人の名前":(new RegExp("("+K+")(?:(?:のこと)?(?:を|は)[、]?(?:今の教科書では|日本では|一般的に|漢字で)?何と|の名(?:前)?は)").exec(q)||[])[1];
+  const g=w=>Object.keys(KINDS).find(x=>KINDS[x].split("|").some(y=>norm(y)===norm(w)));
+  const gv=g(v), ga=g(a);
+  if(!gv||!ga||gv===ga) return "";  /* 同じ種類（本に本）や、種類がわからない言葉では出さない */
   return k&&!a.includes(k)?`ここで聞いているのは、<b>${k==="人の名前"?k:k+"のよび名"}</b>だよ。`:"";
 }
 function esc(t){ return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }

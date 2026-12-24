@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612242313"></script><script src="admin.js?v=202612242313"></script>
+<head><script src="cloud.js?v=202612242326"></script><script src="admin.js?v=202612242326"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ムラからクニへ！原始・古墳</title>
@@ -169,7 +169,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612242313"></script><script src="hubkit.js?v=202612242313"></script><script src="imgsrc.js?v=202612242313"></script><script src="items.js?v=202612242313"></script><script src="cats.js?v=202612242313"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612242326"></script><script src="hubkit.js?v=202612242326"></script><script src="imgsrc.js?v=202612242326"></script><script src="items.js?v=202612242326"></script><script src="cats.js?v=202612242326"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -321,7 +321,7 @@ const APP = {
       {q:"ヤマト政権が朝鮮半島の伽耶（加羅）と深く結びついた一番の理由は？",opts:["鉄がよくとれたから","米がよくとれたから","金や銀がよくとれたから","中国への近道だったから"],ans:0,exp:"鉄や進んだ技術を手に入れようとした。伽耶は6世紀に新羅に併合された。"}
      ]},
 
-    {type:"type", name:"これはなに？だれ？", intro:"ヒントを読んで、答えを打ちこもう。日本の言葉は漢字で、外国人はカタカナで！", q:"これはなに？だれ？",
+    {type:"type", name:"これはなに？だれ？", intro:"ヒントを読んで、答えを打ちこもう。外国人はカタカナで！", q:"これはなに？だれ？",
      qs:[
       {hints:["古墳の上やまわりにならべられた素焼きの焼き物","人・馬・家・船などの形のものもある","当時の服装やくらしがわかる"],ans:["埴輪"],kana:["はにわ"],choices:["埴輪","土偶","銅鐸","須恵器"],exp:"埴輪。土偶（縄文）とまちがえやすいので注意。"},
       {hints:["縄文時代につくられた、土の人形","女性の姿をしたものが多い","子どもが無事に生まれることなどをいのった"],ans:["土偶"],kana:["どぐう"],choices:["土偶","埴輪","銅鐸","石包丁"],exp:"土偶。"},
@@ -335,7 +335,7 @@ const APP = {
       {hints:["黒くガラスのようなつやのある石","割るとかみそりのように鋭い刃になり、矢じりに使われた","産地から遠い遺跡で見つかると、交易があった証拠になる"],ans:["黒曜石"],kana:["こくようせき"],choices:["黒曜石","ひすい","石包丁","打製石器"],exp:"黒曜石。北海道や長野県などでとれた。"}
      ]},
 
-    {type:"type", name:"書いて覚えよう", intro:"用語を漢字で書けるかチャレンジ！ひらがなで読みが合っていたら教えてくれるよ。", q:"＿＿に入る言葉は？",
+    {type:"type", name:"書いて覚えよう", intro:"用語を書けるかチャレンジ！ひらがなで読みが合っていたら教えてくれるよ。", q:"＿＿に入る言葉は？",
      qs:[
       {cloze:"石を打ちわってつくった石器＝＿＿",ans:["打製石器"],kana:["だせいせっき"],choices:["打製石器","磨製石器","骨角器","青銅器"],exp:"打製石器。旧石器時代の主な道具。みがいてつくったものは磨製石器。"},
       {cloze:"石をみがいてつくった石器＝＿＿",ans:["磨製石器"],kana:["ませいせっき"],choices:["磨製石器","打製石器","骨角器","鉄器"],exp:"磨製石器。縄文時代から使われた。"},
@@ -770,7 +770,7 @@ function tSubmit(){
   HUB.log({sec:st.name, q:TQ(st,q), step:"記述", ans:v, ok:hit(q.ans,nv), correct:q.ans[0], kind:"記述", note:((!hit(q.ans,nv)&&(hit(q.kana,nv)||mixOK(q.ans,q.kana,nv)))?"読みは合っている（漢字で書けず）　":"")+(q.hints?"ヒント"+S.hn+"個目まで見た":"")});
   if(hit(q.ans,nv)){ if(!S.tpen){ mark(true); tDone(st,q,`⭕ 正解！「${q.ans[0]}」${q.hints&&S.hn===1?" ヒント1つで当てた！すごい！":""}`); } else { half(tRec(q)); tDone(st,q,`⭕ 正解！「${q.ans[0]}」（2回目）`); } return; }
   const kj=window.HUBKANJI?HUBKANJI(q.ans,v):""; if(kj){ S.tpen=true; document.getElementById("fb").innerHTML=`<div class="fb bad">${kj}<div class="n">上の欄に書き直して、もう一度こたえよう</div></div>`; return; }
-  if((hit(q.kana,nv)||mixOK(q.ans,q.kana,nv))){ S.tpen=true; document.getElementById("fb").innerHTML=`<div class="fb" style="background:#fff6dc;border:2px solid var(--gold)">👀 読みはOK！こんどは<b>漢字</b>で書いてみよう</div>`; return; }
+  if((hit(q.kana,nv)||mixOK(q.ans,q.kana,nv))){ S.tpen=true; document.getElementById("fb").innerHTML=`<div class="fb" style="background:#fff6dc;border:2px solid var(--gold)">👀 読みはOK！${/[ぁ-んァ-ヶ]/.test((q.ans[0]||"").replace(/の/g,""))?"こんどは<b>漢字もまぜて</b>書いてみよう":"こんどは<b>漢字</b>で書いてみよう"}</div>`; return; }
   if(q.hints&&S.hn<q.hints.length){
     if(!S.tmiss){ S.tmiss=true; } S.tpen=true;
     S.hn++; renderType(st,q,`<div class="fb bad">❌ 「${escV(v)}」ではないよ。ヒントを1つ追加！</div>`); return;

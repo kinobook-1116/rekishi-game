@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612242313"></script><script src="admin.js?v=202612242313"></script>
+<head><script src="cloud.js?v=202612242326"></script><script src="admin.js?v=202612242326"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸の老中への道（政治史）</title>
@@ -169,7 +169,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612242313"></script><script src="hubkit.js?v=202612242313"></script><script src="imgsrc.js?v=202612242313"></script><script src="items.js?v=202612242313"></script><script src="cats.js?v=202612242313"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612242326"></script><script src="hubkit.js?v=202612242326"></script><script src="imgsrc.js?v=202612242326"></script><script src="items.js?v=202612242326"></script><script src="cats.js?v=202612242326"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -258,7 +258,7 @@ const APP = {
       {q:"百姓一揆と打ちこわしについて、<b>正しい</b>文は？",opts:["百姓一揆は、都市の人々が米屋をおそうこと","打ちこわしは、農民が領主に年貢軽減を求めること","百姓一揆は、農民が集団で領主に反抗すること","打ちこわしと百姓一揆は、同じものの別のよび名"],ans:2,exp:"百姓一揆＝農村で領主に、打ちこわし＝都市で米屋や高利貸しを集団でおそう。"}
      ]},
 
-    {type:"type", name:"穴うめ・ワークに挑戦", intro:"ワークのような穴うめじゃ。漢字で書けるかな？", q:"＿＿に入る言葉は？",
+    {type:"type", name:"穴うめ・ワークに挑戦", intro:"ワークのような穴うめじゃ。書けるかな？", q:"＿＿に入る言葉は？",
      qs:[
       {cloze:"大名から1万石につき100石を取り立て、参勤交代の江戸在府期間を半減させた＿＿の制",ans:["上げ米","上米"],kana:["あげまい"],choices:["上げ米","目安","株仲間","公事方"],exp:"上げ米の制（享保の改革）。"},
       {cloze:"裁判の基準として1742年に完成した＿＿",ans:["公事方御定書"],kana:["くじかたおさだめがき"],choices:["公事方御定書","御成敗式目","武家諸法度","禁中並公家諸法度"],exp:"公事方御定書は8代将軍徳川吉宗のとき（享保の改革）。『公事』は裁判のこと。御成敗式目は鎌倉幕府、武家諸法度は大名、禁中並公家諸法度は天皇・公家を取りしまる法。"},
@@ -741,7 +741,7 @@ function tSubmit(){
   HUB.log({sec:st.name, q:TQ(st,q), step:"記述", ans:v, ok:hit(q.ans,nv), correct:q.ans[0], kind:"記述", note:((!hit(q.ans,nv)&&(hit(q.kana,nv)||mixOK(q.ans,q.kana,nv)))?"読みは合っている（漢字で書けず）　":"")+(q.hints?"ヒント"+S.hn+"個目まで見た":"")});
   if(hit(q.ans,nv)){ if(!S.tpen){ mark(true); tDone(st,q,`⭕ 正解！「${q.ans[0]}」${q.hints&&S.hn===1?" ヒント1つで当てた！すごい！":""}`); } else { half(tRec(q)); tDone(st,q,`⭕ 正解！「${q.ans[0]}」（2回目）`); } return; }
   const kj=window.HUBKANJI?HUBKANJI(q.ans,v):""; if(kj){ S.tpen=true; document.getElementById("fb").innerHTML=`<div class="fb bad">${kj}<div class="n">上の欄に書き直して、もう一度こたえよう</div></div>`; return; }
-  if((hit(q.kana,nv)||mixOK(q.ans,q.kana,nv))){ S.tpen=true; document.getElementById("fb").innerHTML=`<div class="fb" style="background:#fff6dc;border:2px solid var(--gold)">👀 読みはOK！こんどは<b>漢字</b>で書いてみよう</div>`; return; }
+  if((hit(q.kana,nv)||mixOK(q.ans,q.kana,nv))){ S.tpen=true; document.getElementById("fb").innerHTML=`<div class="fb" style="background:#fff6dc;border:2px solid var(--gold)">👀 読みはOK！${/[ぁ-んァ-ヶ]/.test((q.ans[0]||"").replace(/の/g,""))?"こんどは<b>漢字もまぜて</b>書いてみよう":"こんどは<b>漢字</b>で書いてみよう"}</div>`; return; }
   if(q.hints&&S.hn<q.hints.length){
     if(!S.tmiss){ S.tmiss=true; } S.tpen=true;
     S.hn++; renderType(st,q,`<div class="fb bad">❌ 「${escV(v)}」ではないよ。ヒントを1つ追加！</div>`); return;

@@ -56,11 +56,11 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 シャクシャイン,シャクシャイン,○,drill-edo1
 シャクシャイン,シャクシャインの戦い,○,drill-edo1
 シャクシャイン,シャクシャン,書き直し,drill-edo1
-シーボルト,シーボルト,○,drill-edo2 edo-bunka
-シーボルト,フィリップ・シーボルト,○,drill-edo2 edo-bunka
-シーボルト,ジーボルト,○,drill-edo2 edo-bunka
-シーボルト,シーボルド,○,drill-edo2 edo-bunka
-シーボルト,シボルト,○,drill-edo2 edo-bunka
+シーボルト,シーボルト,○,drill-edo2 edo-bunka sim-edobunka
+シーボルト,フィリップ・シーボルト,○,drill-edo2 edo-bunka sim-edobunka
+シーボルト,ジーボルト,○,drill-edo2 edo-bunka sim-edobunka
+シーボルト,シーボルド,○,drill-edo2 edo-bunka sim-edobunka
+シーボルト,シボルト,○,drill-edo2 edo-bunka sim-edobunka
 ターヘル,ターヘル,○,edo-bunka
 ターヘル,ターヘル・アナトミア,○,edo-bunka
 ターヘル,ターヘルアナトミア,○,edo-bunka
@@ -163,9 +163,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 モリソン,モリソン,○,kurofune
 モリソン,モリソン号,○,kurofune
 モリソン,モリスン,○,kurofune
-モリソン号事件,モリソン号事件,○,drill-edo2 drill-bakumatsu
-モリソン号事件,モリソン号,書き直し,drill-edo2 drill-bakumatsu
-モリソン号事件,モリスン号事件,○,drill-edo2 drill-bakumatsu
+モリソン号事件,モリソン号事件,○,drill-bakumatsu drill-edo2
+モリソン号事件,モリソン号,書き直し,drill-bakumatsu drill-edo2
+モリソン号事件,モリスン号事件,○,drill-bakumatsu drill-edo2
 モース,モース,○,genshi-kuni
 モース,エドワード・モース,○,genshi-kuni
 モース,モース博士,○,genshi-kuni
@@ -176,10 +176,10 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 ヤマト政権,大和王権,○,genshi-kuni
 ヤマト政権,やまと政権,○,genshi-kuni
 ヤマト政権,やまと王権,○,genshi-kuni
-ラクスマン,ラクスマン,○,drill-edo2 drill-bakumatsu kurofune
-ラクスマン,アダム・ラクスマン,○,drill-edo2 drill-bakumatsu kurofune
-ラクスマン,ラックスマン,○,drill-edo2 drill-bakumatsu kurofune
-ラクスマン,ラスクマン,書き直し,drill-edo2 drill-bakumatsu kurofune
+ラクスマン,ラクスマン,○,drill-bakumatsu drill-edo2 kurofune
+ラクスマン,アダム・ラクスマン,○,drill-bakumatsu drill-edo2 kurofune
+ラクスマン,ラックスマン,○,drill-bakumatsu drill-edo2 kurofune
+ラクスマン,ラスクマン,書き直し,drill-bakumatsu drill-edo2 kurofune
 ラジオ放送,ラジオ放送,○,drill-taisho
 ラジオ放送,ラジオ,○,drill-taisho
 ラジオ放送,ラヂオ放送,○,drill-taisho
@@ -239,6 +239,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 上げ米の制,上米,○,drill-edo2 sim-yoshimune
 上げ米の制,上げ米制,○,drill-edo2 sim-yoshimune
 上げ米の制,上げ米の制度,○,drill-edo2 sim-yoshimune
+上げ米の制,参勤交代,×,drill-edo2 sim-yoshimune
 上方,上方,○,drill-edo1
 下剋上,下剋上,○,muromachi-soudan
 下剋上,下克上,○,muromachi-soudan
@@ -285,6 +286,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 中臣鎌足,中臣鎌足,○,drill-asuka asuka-kuni sim-asuka
 中臣鎌足,藤原鎌足,○,drill-asuka asuka-kuni sim-asuka
 中臣鎌足,鎌足,書き直し,drill-asuka asuka-kuni
+中臣鎌足,蘇我倉山田石川麻呂,×,drill-asuka asuka-kuni sim-asuka
+中臣鎌足,蘇我石川麻呂,×,drill-asuka asuka-kuni sim-asuka
 中臣鎌足,鎌足,○,sim-asuka
 中華人民共和国,中華人民共和国,○,drill-showa2
 中華人民共和国,中国,書き直し,drill-showa2
@@ -554,6 +557,15 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 古事記伝,古事記伝,○,edo-bunka sim-edobunka
 古事記伝,古事記でん,漢字で,edo-bunka sim-edobunka
 古事記伝,古事記,×,edo-bunka sim-edobunka
+古事記伝,玉くしげ,×,edo-bunka sim-edobunka
+古事記伝,玉櫛笥,×,edo-bunka sim-edobunka
+古事記伝,たまくしげ,×,edo-bunka sim-edobunka
+古事記伝,秘本玉くしげ,×,edo-bunka sim-edobunka
+古事記伝,玉勝間,×,edo-bunka sim-edobunka
+古事記伝,玉かつま,×,edo-bunka sim-edobunka
+古事記伝,たまかつま,×,edo-bunka sim-edobunka
+古事記伝,源氏物語玉の小櫛,×,edo-bunka sim-edobunka
+古事記伝,玉の小櫛,×,edo-bunka sim-edobunka
 古今和歌集,古今和歌集,○,drill-heian
 古今和歌集,古今集,○,drill-heian
 古墳,古墳,○,drill-genshi
@@ -643,6 +655,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 坂上田村麻呂,坂上田村麿,○,drill-heian heian-emaki sim-heian
 坂上田村麻呂,田村麻呂,書き直し,drill-heian heian-emaki
 坂上田村麻呂,征夷大将軍,×,drill-heian heian-emaki sim-heian
+坂上田村麻呂,大伴弟麻呂,×,drill-heian heian-emaki sim-heian
+坂上田村麻呂,紀古佐美,×,drill-heian heian-emaki sim-heian
 坂上田村麻呂,田村麻呂,○,sim-heian
 坂本龍馬,坂本龍馬,○,drill-bakumatsu kurofune
 坂本龍馬,坂本竜馬,○,drill-bakumatsu kurofune
@@ -802,6 +816,10 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 奥の細道,奥のほそ道,○,edo-bunka sim-edobunka
 奥の細道,おくの細道,漢字で,edo-bunka sim-edobunka
 奥の細道,松尾芭蕉,×,edo-bunka sim-edobunka
+奥の細道,野ざらし紀行,×,edo-bunka sim-edobunka
+奥の細道,のざらし紀行,×,edo-bunka sim-edobunka
+奥の細道,笈の小文,×,edo-bunka sim-edobunka
+奥の細道,更科紀行,×,edo-bunka sim-edobunka
 奥州藤原氏,奥州藤原氏,○,drill-heian
 奥州藤原氏,奥州藤原,書き直し,drill-heian
 奥州藤原氏,奥州の藤原氏,○,drill-heian
@@ -1210,6 +1228,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 日光東照宮,日光東照宮,○,edo-bunka sim-edobunka
 日光東照宮,東照宮,○,edo-bunka sim-edobunka
 日光東照宮,日光の東照宮,○,edo-bunka sim-edobunka
+日光東照宮,久能山東照宮,×,edo-bunka sim-edobunka
 日光道中,日光道中,○,edo-shonin
 日光道中,日光街道,○,edo-shonin
 日朝修好条規,日朝修好条規,○,drill-meiji
@@ -1348,6 +1367,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 本居宣長,本居宣長,○,drill-edo2 edo-bunka
 本能寺,本能寺,○,sim-tenka
 本能寺,本能寺の変,書き直し,sim-tenka
+本能寺,安土城,×,sim-tenka
+本能寺,京都,×,sim-tenka
 本能寺の変,本能寺の変,○,azuchi
 本能寺の変,本能寺,書き直し,azuchi
 朱印状,朱印状,○,sim-sakoku
@@ -1508,6 +1529,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 法然,法然上人,○,drill-kamakura kamakura-bunka
 法隆寺,法隆寺,○,drill-asuka asuka-kuni sim-asuka
 法隆寺,斑鳩寺,○,drill-asuka asuka-kuni sim-asuka
+法隆寺,四天王寺,×,drill-asuka asuka-kuni sim-asuka
 津田梅子,津田梅子,○,drill-meiji
 浄土,浄土,○,heian-emaki
 浄土,浄土教,○,heian-emaki
@@ -1595,7 +1617,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 生類憐みの令,生類憐令,○,drill-edo1
 生麦,生麦,○,kurofune
 生麦,生麦事件,○,kurofune
-産業革命,産業革命,○,drill-edo2 drill-bakumatsu
+産業革命,産業革命,○,drill-bakumatsu drill-edo2
 田げた,田げた,○,drill-genshi
 田げた,田下駄,○,drill-genshi
 田中正造,田中正造,○,drill-meiji meiji-kindai
@@ -1611,11 +1633,11 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 町人,町人,○,drill-edo1
 町衆,町衆,○,drill-muromachi
 町衆,町人,書き直し,drill-muromachi
-異国船打払令,異国船打払令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
-異国船打払令,外国船打払令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
-異国船打払令,異国船打ち払い令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
-異国船打払令,無二念打払令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
-異国船打払令,外国船打ち払い令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
+異国船打払令,異国船打払令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
+異国船打払令,外国船打払令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
+異国船打払令,異国船打ち払い令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
+異国船打払令,無二念打払令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
+異国船打払令,外国船打ち払い令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
 登呂遺跡,登呂遺跡,○,drill-genshi
 登呂遺跡,登呂,書き直し,drill-genshi
 白村江の戦い,白村江の戦い,○,asuka-kuni sim-asuka
@@ -1849,8 +1871,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 蘭学,蘭学,○,drill-edo2 sim-yoshimune
 蘭学,解体新書,×,drill-edo2 sim-yoshimune
 蘭学事始,蘭学事始,○,edo-bunka
-蛮社の獄,蛮社の獄,○,drill-edo2 drill-bakumatsu edo-bunka kurofune sim-tenpo
-蛮社の獄,蛮社の獄事件,○,drill-edo2 drill-bakumatsu edo-bunka kurofune
+蛮社の獄,蛮社の獄,○,drill-bakumatsu drill-edo2 edo-bunka kurofune sim-tenpo
+蛮社の獄,蛮社の獄事件,○,drill-bakumatsu drill-edo2 edo-bunka kurofune
 蛮社の獄,蛮社の獄事件,書き直し,sim-tenpo
 蝦夷,蝦夷,○,drill-heian
 蝦夷,エミシ,漢字で,drill-heian
@@ -1863,7 +1885,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 西廻り航路,西回り航路,○,drill-edo1 edo-shonin
 西廻り航路,西廻航路,○,drill-edo1 edo-shonin
 西廻り航路,西まわり航路,漢字で,drill-edo1 edo-shonin
-西郷隆盛,西郷隆盛,○,drill-bakumatsu meiji-kindai kurofune
+西郷隆盛,西郷隆盛,○,drill-bakumatsu kurofune meiji-kindai
 親藩,親藩,○,drill-edo1
 親藩,親藩大名,○,drill-edo1
 親鸞,親鸞,○,drill-kamakura kamakura-bunka
@@ -1877,6 +1899,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 解体新書,ターヘル・アナトミア,×,drill-edo2 edo-bunka sim-edobunka
 解体新書,ターヘルアナトミア,×,drill-edo2 edo-bunka sim-edobunka
 解体新書,蘭学事始,×,drill-edo2 edo-bunka sim-edobunka
+解体新書,ターヘル,×,drill-edo2 edo-bunka sim-edobunka
 解放令,解放令,○,drill-meiji
 解放令,身分解放令,○,drill-meiji
 解放令,えた・ひにん等の称廃止令,○,drill-meiji
@@ -1982,6 +2005,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 金閣,金閣寺,○,drill-muromachi sim-nanboku
 金閣,鹿苑寺,問題文の言葉,drill-muromachi
 金閣,鹿苑寺金閣,○,drill-muromachi sim-nanboku
+金閣,花の御所,×,drill-muromachi sim-nanboku
+金閣,室町第,×,drill-muromachi sim-nanboku
 金閣,鹿苑寺,○,sim-nanboku
 鉄器,鉄器,○,drill-genshi
 銀閣,銀閣,○,drill-muromachi
@@ -2021,7 +2046,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 門前町,長野,×,sim-edomachi
 門前町,善光寺,×,sim-edomachi
 門前町,日光,×,sim-edomachi
-間宮林蔵,間宮林蔵,○,drill-edo2 drill-bakumatsu kurofune
+間宮林蔵,間宮林蔵,○,drill-bakumatsu drill-edo2 kurofune
 関ヶ原の戦い,関ヶ原の戦い,○,drill-edo1
 関ヶ原の戦い,関ヶ原の合戦,○,drill-edo1
 関ヶ原の戦い,関ケ原の戦い,○,drill-edo1
@@ -2113,6 +2138,12 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 魏志倭人伝,三国志魏書東夷伝倭人条,○,drill-genshi
 鳩山一郎,鳩山一郎,○,showa2-sengo
 鳴滝塾,鳴滝塾,○,sim-edobunka
+鳴滝塾,シーボルトの鳴滝塾,○,sim-edobunka
+鳴滝塾,鳴滝,書き直し,sim-edobunka
+鳴滝塾,長崎,×,sim-edobunka
+鳴滝塾,出島,×,sim-edobunka
+鳴滝塾,適塾,×,sim-edobunka
+鳴滝塾,芝蘭堂,×,sim-edobunka
 黒曜石,黒曜石,○,drill-genshi genshi-kuni
 黒田清輝,黒田清輝,○,drill-meiji
 黒田清輝,黒田清輝（くろだせいき）,○,drill-meiji

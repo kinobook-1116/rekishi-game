@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612242313"></script><script src="admin.js?v=202612242313"></script>
+<head><script src="cloud.js?v=202612242326"></script><script src="admin.js?v=202612242326"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>不景気から戦争へ 昭和（戦前・戦中）</title>
@@ -169,7 +169,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612242313"></script><script src="hubkit.js?v=202612242313"></script><script src="imgsrc.js?v=202612242313"></script><script src="items.js?v=202612242313"></script><script src="cats.js?v=202612242313"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612242326"></script><script src="hubkit.js?v=202612242326"></script><script src="imgsrc.js?v=202612242326"></script><script src="items.js?v=202612242326"></script><script src="cats.js?v=202612242326"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -291,7 +291,7 @@ const APP = {
       {q:"なかまはずれは？（ほかの3つは戦争中に日本の国内でおこなわれたこと）",opts:["韓国併合","配給制","集団疎開","学徒出陣"],ans:0,exp:"韓国併合は明治時代の1910年。"}
      ]},
 
-    {type:"type", name:"わたしはだれ？", intro:"ヒントを読んで、人物の名前を打ちこもう。外国人はカタカナ、日本人は漢字で！", q:"わたしはだれ？",
+    {type:"type", name:"わたしはだれ？", intro:"ヒントを読んで、人物の名前を打ちこもう。外国人はカタカナで！", q:"わたしはだれ？",
      qs:[
       {hints:["満州国を認めることに反対していた首相","大正時代には護憲運動を進めた","1932年、海軍の青年将校に殺された"],ans:["犬養毅"],kana:["いぬかいつよし"],choices:["犬養毅","原敬","東条英機","加藤高明"],exp:"犬養毅。"},
       {hints:["陸軍大臣から1941年10月に首相になった","この首相のときに太平洋戦争が始まった","陸軍の軍人出身の首相"],ans:["東条英機"],kana:["とうじょうひでき"],choices:["東条英機","犬養毅","加藤高明","原敬"],exp:"東条英機。"},
@@ -300,7 +300,7 @@ const APP = {
       {hints:["リトアニアの日本領事館にいた","国の指示にそむいてビザを書きつづけた","約6000人のユダヤ人の命を救った"],ans:["杉原千畝"],kana:["すぎはらちうね"],choices:["杉原千畝","新渡戸稲造","東条英機","野口英世"],exp:"杉原千畝。"}
      ]},
 
-    {type:"type", name:"書いて覚えよう", intro:"用語を漢字で書けるかチャレンジ！ひらがなで読みが合っていたら教えてくれるよ。", q:"＿＿に入る言葉は？",
+    {type:"type", name:"書いて覚えよう", intro:"用語を書けるかチャレンジ！ひらがなで読みが合っていたら教えてくれるよ。", q:"＿＿に入る言葉は？",
      qs:[
       {cloze:"1929年、アメリカで始まり、多くの国々に広がったひどい不景気＝＿＿",ans:["世界恐慌"],kana:["せかいきょうこう"],choices:["世界恐慌","昭和恐慌","大戦景気","戦後恐慌"],exp:"世界恐慌。"},
       {cloze:"満州におかれていた日本の陸軍＝＿＿",ans:["関東軍"],kana:["かんとうぐん"],choices:["関東軍","海軍","連合国軍","青年将校"],exp:"関東軍。満州事変をひきおこした。"},
@@ -734,7 +734,7 @@ function tSubmit(){
   HUB.log({sec:st.name, q:TQ(st,q), step:"記述", ans:v, ok:hit(q.ans,nv), correct:q.ans[0], kind:"記述", note:((!hit(q.ans,nv)&&(hit(q.kana,nv)||mixOK(q.ans,q.kana,nv)))?"読みは合っている（漢字で書けず）　":"")+(q.hints?"ヒント"+S.hn+"個目まで見た":"")});
   if(hit(q.ans,nv)){ if(!S.tpen){ mark(true); tDone(st,q,`⭕ 正解！「${q.ans[0]}」${q.hints&&S.hn===1?" ヒント1つで当てた！すごい！":""}`); } else { half(tRec(q)); tDone(st,q,`⭕ 正解！「${q.ans[0]}」（2回目）`); } return; }
   const kj=window.HUBKANJI?HUBKANJI(q.ans,v):""; if(kj){ S.tpen=true; document.getElementById("fb").innerHTML=`<div class="fb bad">${kj}<div class="n">上の欄に書き直して、もう一度こたえよう</div></div>`; return; }
-  if((hit(q.kana,nv)||mixOK(q.ans,q.kana,nv))){ S.tpen=true; document.getElementById("fb").innerHTML=`<div class="fb" style="background:#fff6dc;border:2px solid var(--gold)">👀 読みはOK！こんどは<b>漢字</b>で書いてみよう</div>`; return; }
+  if((hit(q.kana,nv)||mixOK(q.ans,q.kana,nv))){ S.tpen=true; document.getElementById("fb").innerHTML=`<div class="fb" style="background:#fff6dc;border:2px solid var(--gold)">👀 読みはOK！${/[ぁ-んァ-ヶ]/.test((q.ans[0]||"").replace(/の/g,""))?"こんどは<b>漢字もまぜて</b>書いてみよう":"こんどは<b>漢字</b>で書いてみよう"}</div>`; return; }
   if(q.hints&&S.hn<q.hints.length){
     if(!S.tmiss){ S.tmiss=true; } S.tpen=true;
     S.hn++; renderType(st,q,`<div class="fb bad">❌ 「${escV(v)}」ではないよ。ヒントを1つ追加！</div>`); return;

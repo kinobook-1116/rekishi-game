@@ -1,5 +1,5 @@
 """sims/<id>.js（META・SUMMARY・CHAPTERS）から <id>.html を作る。使い方: python3 sims/build.py [id ...]"""
-import sys,os,re,glob
+import sys,os,re,glob,json
 here=os.path.dirname(os.path.abspath(__file__)); root=os.path.dirname(here)
 tpl=open(os.path.join(here,'template.html'),encoding='utf-8').read()
 SC='''function SC(o){
@@ -29,6 +29,24 @@ SC='''function SC(o){
   return s;
 }
 '''
+# 記述で不正解のときの「ここで聞いているのは〇〇のよび名だよ」用：言葉→大きな種類（kinds.js の DKIND をまとめたもの）。
+# 書いた言葉と正解の種類が、どちらもわかっていて、ちがうときだけ出す（同じ種類・わからない言葉では出さない。2026-12-24 木野さん「玉くしげ」）
+GROUP={
+ "人":"人々・身分 天皇・王 僧 近代の政治家 作家・歌人 武士・武将 将軍 思想家・社会運動家 画家・仏師 貴族 幕末の人物 幕府の政治家 学者・医学者 近代の文学者 執権 開国前後に来た欧米人 近代の医学者 一族 アジアの人物 日本と関わった欧米人 商人・実業家 一揆・反乱の指導者 世界の指導者 軍人 近代の実業家 近代の画家",
+ "作品":"作品・芸能 文字・記録 芸能・茶道 詩歌 仏像",
+ "場所":"地名 寺社 施設 城・屋敷 遺跡・古墳 中国の王朝 藩・領地 町 近代の国 朝鮮半島の国 町の種類 遺跡の種類 都 古代日本の小国 国 古墳 周辺の国 道・航路",
+ "できごと":"戦い・乱 事件 運動 政策 改革 経済のできごと 外交のできごと 政治のできごと 世界のできごと できごと 戦後の大きな行事",
+ "しくみ":"法令 組織・団体 役職・役所 条約・外交 税・土地 国のしくみ 政治のかたち 経済のしくみ 身分のしくみ 貿易 幕府のしくみ 明治の新しい制度 条約の内容 使節",
+ "考え":"考え・主義 宗教 学問 宗派 仏教の系統 時代の仏教 儒学の学派",
+ "時代・文化":"文化 時代",
+ "もの":"道具・器 もの 土器・焼き物 お金 産物 肥料 船 楽器"}
+KG={k:g for g,ks in GROUP.items() for k in ks.split()}
+_kj=open(os.path.join(root,'kinds.js'),encoding='utf-8').read()
+_dk=json.loads(re.search(r'window\.DKIND=(\{.*?\});',_kj,re.S).group(1))
+KINDS={}
+for w,k in _dk.items():
+    if k in KG: KINDS.setdefault(KG[k],[]).append(w)
+SC+='const KINDS='+json.dumps({g:'|'.join(ws) for g,ws in KINDS.items()},ensure_ascii=False)+';\n'
 ids=sys.argv[1:] or [os.path.basename(f)[:-3] for f in glob.glob(os.path.join(here,'*.js'))]
 for i in ids:
     d=open(os.path.join(here,i+'.js'),encoding='utf-8').read()
