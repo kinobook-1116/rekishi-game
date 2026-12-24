@@ -21,6 +21,7 @@ window.IMGSRC = {
   "art_fumie.jpg": "ColBase（東京国立博物館）CC BY 4.0",
   "art_tsushinshi.jpg": "PHGCOM／CC BY-SA 3.0／Wikimedia Commons",
   "art_senba.jpg": "katorisi／CC BY-SA 3.0／Wikimedia Commons",
+  "art_nogu4.jpg": "木野さん提供のイラスト",
   "art_bicchu.jpg": "katorisi／CC BY 2.5／Wikimedia Commons",
   "art_perry.jpg": "Wikimedia Commons（パブリックドメイン）",
   "art_goryokaku.jpg": "京浜にけ／CC BY-SA 3.0／Wikimedia Commons",
