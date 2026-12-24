@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612242132"></script><script src="admin.js?v=202612242132"></script>
+<head><script src="cloud.js?v=202612242138"></script><script src="admin.js?v=202612242138"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>戦後の相談役 ～占領から沖縄返還まで～</title>
@@ -203,7 +203,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612242132"></script><script src="hubkit.js?v=202612242132"></script><script src="items.js?v=202612242132"></script><script src="cats.js?v=202612242132"></script><script src="maps.js?v=202612242132"></script><script src="kao.js?v=202612242132"></script><script src="simmaps/sim-sengo.js?v=961a98a4"></script>
+</script><script src="buddy.js?v=202612242138"></script><script src="hubkit.js?v=202612242138"></script><script src="items.js?v=202612242138"></script><script src="cats.js?v=202612242138"></script><script src="maps.js?v=202612242138"></script><script src="kao.js?v=202612242138"></script><script src="simmaps/sim-sengo.js?v=961a98a4"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -318,7 +318,7 @@ const CHAPTERS=[
     wk:["さんふらんしすこ"],
     e:"1951年、<mark class='km'>吉田茂</mark>内閣はサンフランシスコで48か国と平和条約を結び、翌1952年に日本は<mark class='km'>独立を回復した</mark>。同時に<mark class='km'>日米安全保障条約</mark>を結び、アメリカ軍が日本にとどまることになった。ソ連などとは条約を結ばなかった。",k:"サンフランシスコ平和条約（1951年）"}),
    SC({y:"1956年",who:["🎩","首相・鳩山一郎"],t:"独立はしたが、日本はまだ国際連合に入れておらん。安全保障理事会で、ソ連が反対しておるからじゃ。そこで、ソ連と国交を回復する宣言を結ぶことにした。",q:"この宣言を何という？",cq:true,ci:["日ソ共同宣言"],ck:["にっそきょうどうせんげん"],
-    c:[["日ソ共同宣言"], ["日ソ中立条約", "鳩山「日ソ中立条約は、戦争中に結び、ソ連にやぶられた条約じゃ。こんどは国交を回復する宣言じゃ」", "日ソ中立条約は1941年。1945年8月、ソ連は条約をやぶって日本に宣戦した。"], ["日中共同声明", "鳩山「日中？ いまはソ連との話じゃ」", "日中共同声明は1972年、中国との国交正常化。"], ["ポツダム宣言", "鳩山「ポツダム宣言は、日本が受け入れて戦争が終わった宣言じゃ」", "ポツダム宣言は1945年。"]],
+    c:[["日ソ共同宣言"], ["日ソ中立条約", "鳩山「日ソ中立条約は、戦争中に結び、ソ連にやぶられた条約じゃ。こんどは国交を回復する宣言じゃ」", "日ソ中立条約は1941年。1945年8月、ソ連は条約をやぶって日本に宣戦した。"], ["サンフランシスコ平和条約", "鳩山「それは1951年、アメリカなど48か国と結んだ条約じゃ。ソ連とは結べなかったから、こんどの宣言が要るのじゃ」", "サンフランシスコ平和条約（1951年）に、ソ連は調印しなかった。"], ["ポツダム宣言", "鳩山「ポツダム宣言は、日本が受け入れて戦争が終わった宣言じゃ」", "ポツダム宣言は1945年。"]],
     h:"日本とソ連が、いっしょ（共同）に出した宣言じゃ。",
     wq:"鳩山「宣言を結んでも、領土の問題は解決しなかった。日本の領土だとして、ソ連に返すよう求めている島々はどこじゃ？ 地図の、線で囲んだ島からえらぼう」",
     w:[["北方領土"],
@@ -637,8 +637,9 @@ function mixOK(ans,kana,nv){
 function submitInput(){
   if(state.answered) return;
   const el = document.getElementById("ansIn"); if(!el) return;
-  const v = el.value; const inp0 = stepInput(cur().s, state.step); const nv = window.HUBSAME ? HUBSAME(inp0.ans, norm(v), norm) : norm(v);
+  const v = el.value; const inp0 = stepInput(cur().s, state.step); const two = window.HUBTWO ? HUBTWO(inp0.ans, v, norm, inp0.kana) : ""; const nv = two || (window.HUBSAME ? HUBSAME(inp0.ans, norm(v), norm) : norm(v));
   if(!nv){ document.getElementById("hint").innerHTML='<div class="hintbox">答えを入力してね</div>'; return; }
+  if(two===false){ document.getElementById("hint").innerHTML=`<div class="hintbox">${HUBNEARMSG}</div>`; return; }
   const {s} = cur(); const step=state.step; const inp = stepInput(s, step);
   const cp=inp.ans.some(a=>norm(a)===nv)&&window.HUBCOPY?HUBCOPY(inp.ans,v,(s.text||"")+(step===1?s.q:s.why.q)):""; if(cp){ document.getElementById("hint").innerHTML=`<div class="hintbox">${cp}</div>`; return; }
   if(!inp.ans.concat(inp.kana).some(a=>norm(a)===nv)&&window.HUBNEAR&&HUBNEAR(inp.ans,nv,norm,inp.kana)){ document.getElementById("hint").innerHTML=`<div class="hintbox">${HUBNEARMSG}</div>`; return; }

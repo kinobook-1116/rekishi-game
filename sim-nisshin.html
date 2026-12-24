@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612242132"></script><script src="admin.js?v=202612242132"></script>
+<head><script src="cloud.js?v=202612242138"></script><script src="admin.js?v=202612242138"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>日清・日露の相談役 ～条約改正から関税自主権の回復まで～</title>
@@ -203,7 +203,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612242132"></script><script src="hubkit.js?v=202612242132"></script><script src="items.js?v=202612242132"></script><script src="cats.js?v=202612242132"></script><script src="maps.js?v=202612242132"></script><script src="kao.js?v=202612242132"></script><script src="simmaps/sim-nisshin.js?v=db5b3f55"></script>
+</script><script src="buddy.js?v=202612242138"></script><script src="hubkit.js?v=202612242138"></script><script src="items.js?v=202612242138"></script><script src="cats.js?v=202612242138"></script><script src="maps.js?v=202612242138"></script><script src="kao.js?v=202612242138"></script><script src="simmaps/sim-nisshin.js?v=db5b3f55"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -246,8 +246,8 @@ const CHAPTERS=[
   intro:"幕末に結んだ条約は、日本に不利なままじゃ。欧米と対等な国になるには、どうすればよいか…。",
   keywords:["鹿鳴館","ノルマントン号事件（1886年）","領事裁判権の撤廃（1894年）","日清戦争（1894〜95年）","下関条約（1895年）","三国干渉","八幡製鉄所（1901年）"],
   scenes:[
-   SC({y:"1886年",who:["👨🏻‍💼","外務省の役人"],t:"紀州沖でイギリスの貨物船ノルマントン号がしずんだ。イギリス人の船員は助かったが、日本人の乗客は全員なくなった。だが船長は、日本の法律では裁けず、軽い罪ですんだ…。国民は怒っておる。",q:"外国人を日本の法律で裁けない、この不平等な権利を何という？",cq:true,ci:["領事裁判権", "治外法権"],ck:["りょうじさいばんけん", "ちがいほうけん"],
-    q:"このことから、何を改めるべきだと説く？",
+   SC({y:"1886年",who:["👨🏻‍💼","外務省の役人"],t:"紀州沖でイギリスの貨物船ノルマントン号がしずんだ。イギリス人の船員は助かったが、日本人の乗客は全員なくなった。だが船長は、日本の法律では裁けず、軽い罪ですんだ…。国民は怒っておる。",cq:true,ci:["領事裁判権", "治外法権"],ck:["りょうじさいばんけん", "ちがいほうけん"],
+    q:"このことから、どんな権利をなくすべきだと説く？",
     c:[["領事裁判権"], ["関税自主権", "役人「関税自主権は、輸入品にかける税を自分で決める権利じゃ。日本には『ない』ほうの権利で、裁判の話ではない」", "関税自主権の回復は1911年。"], ["最恵国待遇", "役人「最恵国待遇は、ほかの国にあたえた有利な条件を、その国にもあたえるという約束じゃ。裁判の話ではない」", "最恵国待遇も、幕末の条約で日本が一方的に認めたもの。"], ["租借権", "役人「租借は、よその国の土地を期限つきで借りることじゃ。裁判の話ではない」", "のちに日本は日露戦争で、旅順・大連の租借権を得る。"]],
     h:"外国人の罪は、その国の『領事』が『裁判』する、という権利じゃ。",
     wq:"役人「その権利をなくしてもらうには、まず日本が何をととのえる必要がある？」",
@@ -270,7 +270,7 @@ const CHAPTERS=[
     g:[["外務大臣","外国とのつきあいを受けもつ大臣。"],["交渉","相手と話し合って、取り決めること。"]],
     e:"1894年、外務大臣<mark class='km'>陸奥宗光</mark>はイギリスとの間で日英通商航海条約を結び、<mark class='km'>領事裁判権（治外法権）の撤廃に成功した</mark>。イギリスは、<mark class='km'>南下するロシアに対抗するため</mark>日本に好意的だった。",k:"領事裁判権の撤廃（1894年）"}),
    SC({y:"1895年",t:"朝鮮をめぐっておこった清との戦争（日清戦争）は、日本が勝った。本州の西のはしの港町で、清の代表・李鴻章と講和の条約を結んだ。清は朝鮮の独立を認め、日本は領土と賠償金を得た。",q:"この条約を何という？",cq:true,ci:["下関条約"],ck:["しものせきじょうやく"],
-    c:[["下関条約"], ["ポーツマス条約", "陸奥「ポーツマスは、アメリカの町じゃ。わしらが条約を結んだのは、日本の港町じゃぞ」", "ポーツマス条約は1905年、日露戦争の講和条約。"], ["日米修好通商条約", "陸奥「それは幕末に、アメリカと結んだ不平等な条約じゃ。いまは清との講和じゃ」", "日米修好通商条約は1858年。"], ["日英通商航海条約", "陸奥「それは、わしがイギリスと結んで、領事裁判権をなくした条約じゃ。いまは清との講和じゃ」", "日英通商航海条約は1894年。"]],
+    c:[["下関条約"], ["ポーツマス条約", "陸奥「ポーツマスは、アメリカの町じゃ。わしらが条約を結んだのは、日本の港町じゃぞ」", "ポーツマス条約は1905年、日露戦争の講和条約。"], ["日清修好条規", "陸奥「日清修好条規は、1871年に清と対等な立場で結んだ、戦争の前の条約じゃ。いまは、戦争を終わらせる講和の条約じゃぞ」", "日清修好条規は1871年、日本と清が対等な立場で結んだ条約。"], ["南京条約", "陸奥「南京条約は、アヘン戦争に負けた清が、イギリスと結んだ条約じゃ。わしらが清と話し合ったのは、日本の港町じゃぞ」", "南京条約は1842年、アヘン戦争の講和条約。清はイギリスに香港をゆずった。"]],
     h:"本州の西のはし、山口県の港町の名がついた条約じゃ。",
     wq:"陸奥「では、日本がゆずり受けた土地は？ 澎湖諸島のほかに、2つえらぼう」",
     w:[["台湾"], ["遼東半島"], ["樺太の南半分", "陸奥「樺太の南半分？ そこは、ロシアとの約束で日本のものではなくなった島じゃ。いまは清との講和じゃぞ」", "樺太の南半分は1905年のポーツマス条約で得た。"], ["山東半島", "陸奥「山東半島は、海をはさんで遼東半島の南にある所じゃ。下関条約では得ておらん」", "1915年、二十一か条の要求で山東省のドイツ権益を求めた。"], ["千島列島", "陸奥「千島列島は、1875年の樺太・千島交換条約で、もう日本の領土になっておる」", "樺太・千島交換条約でロシアと国境を決めた。"], ["朝鮮半島", "陸奥「朝鮮は、この条約で清から独立を認めさせた国じゃ。日本の領土にしたのではない」", "1910年、日本は韓国を併合する。"]],
@@ -656,8 +656,9 @@ function mixOK(ans,kana,nv){
 function submitInput(){
   if(state.answered) return;
   const el = document.getElementById("ansIn"); if(!el) return;
-  const v = el.value; const inp0 = stepInput(cur().s, state.step); const nv = window.HUBSAME ? HUBSAME(inp0.ans, norm(v), norm) : norm(v);
+  const v = el.value; const inp0 = stepInput(cur().s, state.step); const two = window.HUBTWO ? HUBTWO(inp0.ans, v, norm, inp0.kana) : ""; const nv = two || (window.HUBSAME ? HUBSAME(inp0.ans, norm(v), norm) : norm(v));
   if(!nv){ document.getElementById("hint").innerHTML='<div class="hintbox">答えを入力してね</div>'; return; }
+  if(two===false){ document.getElementById("hint").innerHTML=`<div class="hintbox">${HUBNEARMSG}</div>`; return; }
   const {s} = cur(); const step=state.step; const inp = stepInput(s, step);
   const cp=inp.ans.some(a=>norm(a)===nv)&&window.HUBCOPY?HUBCOPY(inp.ans,v,(s.text||"")+(step===1?s.q:s.why.q)):""; if(cp){ document.getElementById("hint").innerHTML=`<div class="hintbox">${cp}</div>`; return; }
   if(!inp.ans.concat(inp.kana).some(a=>norm(a)===nv)&&window.HUBNEAR&&HUBNEAR(inp.ans,nv,norm,inp.kana)){ document.getElementById("hint").innerHTML=`<div class="hintbox">${HUBNEARMSG}</div>`; return; }

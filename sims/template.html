@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612242132"></script><script src="admin.js?v=202612242132"></script>
+<head><script src="cloud.js?v=202612242138"></script><script src="admin.js?v=202612242138"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
@@ -203,7 +203,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612242132"></script><script src="hubkit.js?v=202612242132"></script><script src="items.js?v=202612242132"></script><script src="cats.js?v=202612242132"></script><script src="maps.js?v=202612242132"></script><script src="kao.js?v=202612242132"></script><script src="simmaps/__ID__.js?v=__MAPV__"></script>
+</script><script src="buddy.js?v=202612242138"></script><script src="hubkit.js?v=202612242138"></script><script src="items.js?v=202612242138"></script><script src="cats.js?v=202612242138"></script><script src="maps.js?v=202612242138"></script><script src="kao.js?v=202612242138"></script><script src="simmaps/__ID__.js?v=__MAPV__"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -480,8 +480,9 @@ function mixOK(ans,kana,nv){
 function submitInput(){
   if(state.answered) return;
   const el = document.getElementById("ansIn"); if(!el) return;
-  const v = el.value; const inp0 = stepInput(cur().s, state.step); const nv = window.HUBSAME ? HUBSAME(inp0.ans, norm(v), norm) : norm(v);
+  const v = el.value; const inp0 = stepInput(cur().s, state.step); const two = window.HUBTWO ? HUBTWO(inp0.ans, v, norm, inp0.kana) : ""; const nv = two || (window.HUBSAME ? HUBSAME(inp0.ans, norm(v), norm) : norm(v));
   if(!nv){ document.getElementById("hint").innerHTML='<div class="hintbox">答えを入力してね</div>'; return; }
+  if(two===false){ document.getElementById("hint").innerHTML=`<div class="hintbox">${HUBNEARMSG}</div>`; return; }
   const {s} = cur(); const step=state.step; const inp = stepInput(s, step);
   const cp=inp.ans.some(a=>norm(a)===nv)&&window.HUBCOPY?HUBCOPY(inp.ans,v,(s.text||"")+(step===1?s.q:s.why.q)):""; if(cp){ document.getElementById("hint").innerHTML=`<div class="hintbox">${cp}</div>`; return; }
   if(!inp.ans.concat(inp.kana).some(a=>norm(a)===nv)&&window.HUBNEAR&&HUBNEAR(inp.ans,nv,norm,inp.kana)){ document.getElementById("hint").innerHTML=`<div class="hintbox">${HUBNEARMSG}</div>`; return; }
