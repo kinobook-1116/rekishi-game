@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612241904"></script><script src="admin.js?v=202612241904"></script>
+<head><script src="cloud.js?v=202612242043"></script><script src="admin.js?v=202612242043"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>幕末の相談役 ～江戸時代（3）～</title>
@@ -113,6 +113,7 @@ th{background:#f6ecda;font-weight:800}
 .mapbox svg{display:block;width:100%;height:auto;max-height:max(300px,calc(100vh - 260px));overflow:visible}
 .mapbox .sea{fill:#cfe6f2}.mapbox .land path{fill:#f6efdf;stroke:#b9ad95;stroke-width:1.2}.mapbox .lake{fill:#cfe6f2;stroke:#9cc3d8;stroke-width:1.2}.mapbox .pf path,.mapbox path.pf{fill:#f6efdf;stroke:#b9ad95;stroke-width:1.2}
 .mdot{cursor:pointer}.mdot .hit{fill:transparent}.mdot .dot{fill:#e3a72f;stroke:#fff;stroke-width:5}
+.marea .ahit{fill:transparent;stroke:transparent;stroke-width:44;pointer-events:all}.marea .aline{fill:rgba(227,167,47,.18);stroke:#d18f14;stroke-width:6;stroke-dasharray:14 9;pointer-events:none}.marea.ok .aline{fill:rgba(47,143,91,.25);stroke:#2f8f5b}.marea.ng .aline{fill:rgba(200,70,58,.2);stroke:#c8463a}
 .mdot:hover .dot{fill:#c98a14}.mlab{font:800 26px "M PLUS 1p",sans-serif;fill:#2b2622;paint-order:stroke;stroke:#fff;stroke-width:7;display:none;pointer-events:none}
 .mdot.ok .dot{fill:#2f8f5b}.mdot.ng .dot{fill:#c8463a}.mdot.ng{cursor:default}.mdot.ok .mlab,.mdot.ng .mlab{display:block}.mdot.ok .mlab{fill:#2f8f5b}.mdot.ng .mlab{fill:#c8463a}
 .hintbtn{display:inline-block;margin:6px 0 2px;background:#fff;border:2px solid var(--gold);color:#7a5a12;border-radius:999px;padding:5px 14px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
@@ -196,7 +197,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612241904"></script><script src="hubkit.js?v=202612241904"></script><script src="items.js?v=202612241904"></script><script src="cats.js?v=202612241904"></script><script src="maps.js?v=202612241904"></script><script src="kao.js?v=202612241904"></script><script src="simmaps/bakumatsu-soudan.js?v=89f20818"></script>
+</script><script src="buddy.js?v=202612242043"></script><script src="hubkit.js?v=202612242043"></script><script src="items.js?v=202612242043"></script><script src="cats.js?v=202612242043"></script><script src="maps.js?v=202612242043"></script><script src="kao.js?v=202612242043"></script><script src="simmaps/bakumatsu-soudan.js?v=8480e3f0"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -559,19 +560,14 @@ const CHAPTERS=[
     wh:"100万人がくらす町が、戦場になったら…。",
     g:[["幕臣","幕府に仕える家来。"],["総攻撃","全部の兵で、いっせいに攻めること。"]],
     e:"1868年、<mark class='km'>鳥羽・伏見の戦い</mark>で戊辰戦争が始まった。旧幕府側の<mark class='km'>勝海舟</mark>（1860年に咸臨丸で太平洋を横断）と新政府軍の西郷隆盛が話し合い、江戸城は<mark class='km'>戦わずに明けわたされた（無血開城）</mark>。",k:"戊辰戦争・江戸城の無血開城"}),
-   SC({y:"1868年",who:["🧔🏻","新政府の大久保利通"],t:"江戸城は戦わずに明けわたされた。新しい政府の中心を、どこに置くべきか…。千年以上、天皇は京都におられたが…。",q:"新しい政府の中心をどこに置こう？ 地図の●からえらぼう",
-    c:[["江戸"],
-       ["京都","政府は京都にとどまった。東の将軍の町では、主をなくした武士や商人が『この町はもう見すてられた』と、ちりぢりに…","1868年、江戸は東京と改められ、翌年、天皇も東京にうつった。","さびれた将軍の町｜100万人の町はさびれ、東日本の人々の心は、新政府からはなれていった。"],
-       ["大阪","大阪に都をうつす準備が始まった。だが、東日本では旧幕府側の藩がまだ新政府に従っていない…","大久保利通も、はじめは大阪に都をうつす案を出していた。だが、えらばれたのは江戸だった。","東は旧幕府のもの｜東日本では『新政府は西の政府じゃ』と反発が強まり、戦はいつまでも終わらなかった。"]],
-    h:"大きな城、大名屋敷、100万人の町…。250年以上、日本の政治の中心だったのはどこじゃ？",
-    wq:"大久保「なるほど。なぜ、そこがよいのじゃ？」",
-    w:[["大きな城があり、東日本をまとめる中心になるから"],
-       ["天皇の御所が、もともとそこに置かれていたから","大久保「御所？ 天皇は平安京ができてから、ずっと京都におられたぞ」","天皇が京都から東京にうつるのは、翌年の1869年。"],
-       ["港がなく、外国の軍に攻められる心配がないから","大久保「その町の海には、黒船が来たではないか。すぐ近くには、外国との貿易の港もあるぞ」","江戸湾には浦賀があり、近くの横浜は開港地。"]],
-    wh:"旧幕府側の藩が多く残っておるのは、東と西のどちらじゃ？ それに、城や屋敷はそのまま役所に使える…。",
-    g:[["新政府","天皇を中心にした、新しい政府。"]],
-    cmap:{b:"sim_b_tokyo",p:{"江戸":[139.77,35.68],"京都":[135.76,35.01],"大阪":[135.50,34.69]}},
-    e:"1868年、新政府は<mark class='km'>江戸を東京と改め</mark>、翌1869年には天皇も京都から東京にうつった。江戸城は天皇の住まい（のちの皇居）になり、<mark class='km'>東京が日本の政治の中心になった</mark>。",k:"江戸→東京（1868年）"}),
+   SC({y:"1868年",who:["🧔🏻","新政府の大久保利通"],t:"江戸城は戦わずに明けわたされた。千年以上、天皇は京都におられたが、新しい政府の中心は江戸に置くことにしたい。みなを納得させる理由がほしいのじゃ。",q:"江戸に置くのがよい、いちばんの理由は何じゃ？",cq:true,
+    c:[["城や屋敷を役所に使え、東日本もまとめやすいから"],
+       ["天皇の御所が、もともと江戸に置かれていたから","大久保「御所？ 天皇は平安京ができてから、ずっと京都におられたぞ」","天皇が京都から東京にうつるのは、翌年の1869年。"],
+       ["海から遠く、外国の軍に攻められる心配がないから","大久保「江戸の海には、黒船が来たではないか。すぐ近くには、外国との貿易の港もあるぞ」","江戸湾の入り口に浦賀があり、近くの横浜は開港地。"],
+       ["旧幕府に味方する藩が、東日本には一つもないから","大久保「それは逆じゃ。東北の藩の多くは、まだ新政府に従っておらぬ。だからこそ…」","東北の藩は同盟を結び、新政府軍と戦った（戊辰戦争）。"]],
+    h:"旧幕府側の藩が多く残っておるのは、東と西のどちらじゃ？ それに、将軍や大名のいなくなった大きな建物は…。",
+    g:[["新政府","天皇を中心にした、新しい政府。"],["御所","天皇の住まい。"]],
+    e:"1868年、新政府は<mark class='km'>江戸を東京と改め</mark>、翌1869年には天皇も京都から東京にうつった。江戸城は天皇の住まい（のちの皇居）になり、<mark class='km'>東京が日本の政治の中心になった</mark>。大久保ははじめ大阪に都をうつす案を出したが、江戸には役所に使える城や大名屋敷があり、旧幕府側の藩が多い東日本をまとめるのにも都合がよかった。",k:"江戸→東京（1868年）"}),
    SC({y:"1869年",who:["⚓","旧幕府軍の隊長"],t:"会津（福島県）でもはげしい戦いがあったが、新政府軍に敗れた。わしらは北へのがれ、函館の五稜郭にたてこもったが、もう囲まれた…。",
     c:[["戦いをやめて、新政府軍に降伏する"],
        ["船で外国へにげて、また攻めてくる","船で外国へのがれた。だが外国は、新政府を日本の正式な政府と認めていた。どこの国も手を貸してくれず…","旧幕府軍は1869年に降伏した。","帰れぬ旧幕府軍｜仲間たちは異国で散りぢりに。二度と日本の土をふむことはなかった。"],
@@ -679,7 +675,15 @@ function mapHTML(list, mp, tried, handler){
   const hitR=i=>XY.reduce((r,q,j)=>(j===i||!q)?r:Math.min(r,Math.hypot(q[0]-XY[i][0],q[1]-XY[i][1])/2),36);
   const dots=list.map((x,i)=>{ const p=mp.p[x.t]; if(!p) return ""; const [X,Y]=XY[i]; const t=tried.includes(i);
     return `<g class="mdot${t?" ng":""}" data-idx="${i}" onclick="${handler}(${i})"><circle cx="${X}" cy="${Y}" r="${Math.max(16,hitR(i))}" class="hit"/><circle cx="${X}" cy="${Y}" r="16" class="dot"/><text class="mlab" x="${X+(X>620?-24:24)}" y="${Y+9}" text-anchor="${X>620?"end":"start"}">${x.t}</text></g>`; }).join("");
-  return `<div class="mapbox"><svg viewBox="0 0 ${B.w} ${B.h}" xmlns="http://www.w3.org/2000/svg">${B.svg}${dots}</svg></div><div class="small" style="text-align:center">●をタップしてこたえよう</div>`;
+  /* 線で囲んだ島のまとまりを押す地図（SIMMAPS の area。2026-12-24 木野さん） */
+  const areas=!B.area?"":list.map((x,i)=>{ const pts=B.area[x.t], p=mp.p[x.t]; if(!pts||!p) return ""; const [X,Y]=XY[i], d=areaPath(mp.b,pts), R=X>620;
+    return `<g class="mdot marea${tried.includes(i)?" ng":""}" data-idx="${i}" onclick="${handler}(${i})"><path d="${d}" class="ahit"/><path d="${d}" class="aline"/><text class="mlab" x="${X}" y="${Y+9}" text-anchor="${R?"end":X<200?"start":"middle"}">${x.t}</text></g>`; }).join("");
+  return `<div class="mapbox"><svg viewBox="0 0 ${B.w} ${B.h}" xmlns="http://www.w3.org/2000/svg">${B.svg}${B.area?areas:dots}</svg></div><div class="small" style="text-align:center">${B.area?"線で囲んだ島":"●"}をタップしてこたえよう</div>`;
+}
+/* 点をなめらかにつないだ、閉じた線 */
+function areaPath(b,pts){
+  const P=pts.map(p=>mapXY(b,p[0],p[1])), n=P.length, at=i=>P[(i+n)%n], f=v=>Math.round(v);
+  return "M"+f(P[0][0])+","+f(P[0][1])+P.map((p,i)=>{ const a=at(i-1),c=at(i+1),d=at(i+2); return "C"+f(p[0]+(c[0]-a[0])/6)+","+f(p[1]+(c[1]-a[1])/6)+" "+f(c[0]-(d[0]-p[0])/6)+","+f(c[1]-(d[1]-p[1])/6)+" "+f(c[0])+","+f(c[1]); }).join("")+"Z";
 }
 /* 見せるだけの地図（SC の smap） */
 function showMap(mp){

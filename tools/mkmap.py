@@ -25,9 +25,12 @@ def layer(kind,bb):
     key=(kind,tuple(bb))
     if key in _cache: return _cache[key]
     clip=box(bb[0]-1,bb[1]-1,bb[2]+1,bb[3]+1)
-    if kind=="jp":
+    if kind in ("jp","jpw"):   # jpw＝せまい地図でも大陸・サハリンをかく（北方領土の地図）
         polys=[shape(f['geometry']).buffer(0).intersection(clip) for f in load('japan.geojson')['features']]
-        if (bb[2]-bb[0])>12:   # 広い地図は大陸も少し
+        if kind=="jpw":
+            kita=box(145.2,43.0,149.4,45.9)   # 北方領土は日本のデータでかく
+            polys+= [shape(f['geometry']).buffer(0).intersection(clip).difference(kita) for f in load('countries.geojson')['features'] if f['properties'].get('ADM0_A3')!='JPN']
+        elif (bb[2]-bb[0])>12:   # 広い地図は大陸も少し
             polys+= [shape(f['geometry']).buffer(0).intersection(clip) for f in load('countries.geojson')['features'] if f['properties'].get('ADM0_A3')!='JPN']
     else:
         polys=[shape(f['geometry']).buffer(0).intersection(clip) for f in load('countries.geojson')['features']]

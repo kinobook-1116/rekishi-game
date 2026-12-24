@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612241904"></script><script src="admin.js?v=202612241904"></script>
+<head><script src="cloud.js?v=202612242043"></script><script src="admin.js?v=202612242043"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>鎖国への道の相談役 ～朱印船貿易から鎖国へ～</title>
@@ -113,6 +113,7 @@ th{background:#f6ecda;font-weight:800}
 .mapbox svg{display:block;width:100%;height:auto;max-height:max(300px,calc(100vh - 260px));overflow:visible}
 .mapbox .sea{fill:#cfe6f2}.mapbox .land path{fill:#f6efdf;stroke:#b9ad95;stroke-width:1.2}.mapbox .lake{fill:#cfe6f2;stroke:#9cc3d8;stroke-width:1.2}.mapbox .pf path,.mapbox path.pf{fill:#f6efdf;stroke:#b9ad95;stroke-width:1.2}
 .mdot{cursor:pointer}.mdot .hit{fill:transparent}.mdot .dot{fill:#e3a72f;stroke:#fff;stroke-width:5}
+.marea .ahit{fill:transparent;stroke:transparent;stroke-width:44;pointer-events:all}.marea .aline{fill:rgba(227,167,47,.18);stroke:#d18f14;stroke-width:6;stroke-dasharray:14 9;pointer-events:none}.marea.ok .aline{fill:rgba(47,143,91,.25);stroke:#2f8f5b}.marea.ng .aline{fill:rgba(200,70,58,.2);stroke:#c8463a}
 .mdot:hover .dot{fill:#c98a14}.mlab{font:800 26px "M PLUS 1p",sans-serif;fill:#2b2622;paint-order:stroke;stroke:#fff;stroke-width:7;display:none;pointer-events:none}
 .mdot.ok .dot{fill:#2f8f5b}.mdot.ng .dot{fill:#c8463a}.mdot.ng{cursor:default}.mdot.ok .mlab,.mdot.ng .mlab{display:block}.mdot.ok .mlab{fill:#2f8f5b}.mdot.ng .mlab{fill:#c8463a}
 .hintbtn{display:inline-block;margin:6px 0 2px;background:#fff;border:2px solid var(--gold);color:#7a5a12;border-radius:999px;padding:5px 14px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
@@ -196,7 +197,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612241904"></script><script src="hubkit.js?v=202612241904"></script><script src="items.js?v=202612241904"></script><script src="cats.js?v=202612241904"></script><script src="maps.js?v=202612241904"></script><script src="kao.js?v=202612241904"></script><script src="simmaps/sim-sakoku.js?v=9b672c61"></script>
+</script><script src="buddy.js?v=202612242043"></script><script src="hubkit.js?v=202612242043"></script><script src="items.js?v=202612242043"></script><script src="cats.js?v=202612242043"></script><script src="maps.js?v=202612242043"></script><script src="kao.js?v=202612242043"></script><script src="simmaps/sim-sakoku.js?v=9b672c61"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -411,7 +412,15 @@ function mapHTML(list, mp, tried, handler){
   const hitR=i=>XY.reduce((r,q,j)=>(j===i||!q)?r:Math.min(r,Math.hypot(q[0]-XY[i][0],q[1]-XY[i][1])/2),36);
   const dots=list.map((x,i)=>{ const p=mp.p[x.t]; if(!p) return ""; const [X,Y]=XY[i]; const t=tried.includes(i);
     return `<g class="mdot${t?" ng":""}" data-idx="${i}" onclick="${handler}(${i})"><circle cx="${X}" cy="${Y}" r="${Math.max(16,hitR(i))}" class="hit"/><circle cx="${X}" cy="${Y}" r="16" class="dot"/><text class="mlab" x="${X+(X>620?-24:24)}" y="${Y+9}" text-anchor="${X>620?"end":"start"}">${x.t}</text></g>`; }).join("");
-  return `<div class="mapbox"><svg viewBox="0 0 ${B.w} ${B.h}" xmlns="http://www.w3.org/2000/svg">${B.svg}${dots}</svg></div><div class="small" style="text-align:center">●をタップしてこたえよう</div>`;
+  /* 線で囲んだ島のまとまりを押す地図（SIMMAPS の area。2026-12-24 木野さん） */
+  const areas=!B.area?"":list.map((x,i)=>{ const pts=B.area[x.t], p=mp.p[x.t]; if(!pts||!p) return ""; const [X,Y]=XY[i], d=areaPath(mp.b,pts), R=X>620;
+    return `<g class="mdot marea${tried.includes(i)?" ng":""}" data-idx="${i}" onclick="${handler}(${i})"><path d="${d}" class="ahit"/><path d="${d}" class="aline"/><text class="mlab" x="${X}" y="${Y+9}" text-anchor="${R?"end":X<200?"start":"middle"}">${x.t}</text></g>`; }).join("");
+  return `<div class="mapbox"><svg viewBox="0 0 ${B.w} ${B.h}" xmlns="http://www.w3.org/2000/svg">${B.svg}${B.area?areas:dots}</svg></div><div class="small" style="text-align:center">${B.area?"線で囲んだ島":"●"}をタップしてこたえよう</div>`;
+}
+/* 点をなめらかにつないだ、閉じた線 */
+function areaPath(b,pts){
+  const P=pts.map(p=>mapXY(b,p[0],p[1])), n=P.length, at=i=>P[(i+n)%n], f=v=>Math.round(v);
+  return "M"+f(P[0][0])+","+f(P[0][1])+P.map((p,i)=>{ const a=at(i-1),c=at(i+1),d=at(i+2); return "C"+f(p[0]+(c[0]-a[0])/6)+","+f(p[1]+(c[1]-a[1])/6)+" "+f(c[0]-(d[0]-p[0])/6)+","+f(c[1]-(d[1]-p[1])/6)+" "+f(c[0])+","+f(c[1]); }).join("")+"Z";
 }
 /* 見せるだけの地図（SC の smap） */
 function showMap(mp){
