@@ -238,7 +238,7 @@ const now=Date.now(),NEWDAYS=3;
 const playedAny=id=>!!played[id];
 const isNew=at=>now-new Date(at+"T00:00:00+09:00").getTime()<NEWDAYS*864e5;
 /* ゲームへのリンクに版番号をつけて、ブラウザに残った古いページを開かないようにする（tools/bump.sh が GV を書きかえる） */
-const GV="202612241711";
+const GV="202612241715";
 const GVU=u=>/^[\w-]+\.html/.test(u)?u+(u.indexOf("?")<0?"?":"&")+"v="+GV:u;
 const hs=t=>{const d=document.createElement("div");d.innerHTML=String(t);return (d.textContent||"").replace(/\s+/g," ").trim().slice(0,400);}; /* 記録の章・ステージ名と同じ形に */
 const card=(g,href,extra,stg,earn)=>`
