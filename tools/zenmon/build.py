@@ -103,6 +103,9 @@ for key, era in ERAS:
                     ans = '・'.join(MARU[i] + ' ' + q['opts'][i] for i in a)
                 else:
                     ans = '\n'.join(MARU[i] + ' ' + q['opts'][i] for i in a)
+                if q.get('m'):   # 組み合わせ：左の言葉 m[k] に合うのが opts[ans[k]]
+                    qtext += '（' + '・'.join(q['m']) + '）'
+                    ans = '\n'.join(x + '＝' + q['opts'][i] for x, i in zip(q['m'], a))
                 if q.get('why'):
                     extra = '選択肢ごとの説明：\n' + '\n'.join(MARU[i] + ' ' + clean(w) for i, w in enumerate(q['why']))
             if q.get('fig'):
