@@ -201,6 +201,7 @@ function SC(o){
   const wy=(o.w||[]).map(a=>a.length===1?{t:a[0],ok:true}:{t:a[0],back:a[1],note:a[2],later:a[3]});
   const s={year:o.y,text:o.t,q:o.q||"どう助言する？",choices:ch,why:o.w?{q:o.wq,choices:wy}:null,exp:o.e,key:o.k};
   if(o.who) s.who={face:o.who[0],name:o.who[1]};
+  if(o.who2) s.who2={face:o.who2[0],name:o.who2[1]};  /* 2問目だけ話し手が変わる場面 */
   if(o.ad) s.ad=o.ad;
   if(o.h) s.hint1=o.h;
   if(o.wh) s.hint2=o.wh;
@@ -284,7 +285,7 @@ const CHAPTERS=[
    SC({y:"1404年",who:["🐉","明の使い"],t:"明の皇帝の使いである。国交を開きたければ、明の海岸をあらす日本の海賊を取りしまれ。",q:"海をあらす日本の海賊を、明では何とよんでいる？",cq:true,ci:["倭寇"],ck:["わこう"],
     c:[["倭寇"], ["元寇", "使い「元寇は、昔、元が日本に攻めこんだ戦いのことであろう。いま明を困らせておるのは、日本の海賊じゃ」", "元寇は1274年・1281年。"], ["水軍", "使い「水軍は、船で戦う軍のことじゃな。明では、日本の海賊を別の名でよんでおる」", "瀬戸内海などの水軍の中には、倭寇として海をあらした者もいた。"], ["悪党", "使い「悪党とは、日本で幕府や荘園領主にさからった武士のことであろう。明では、日本の海賊を別の名でよんでおる」", "悪党は鎌倉時代の終わりに各地で暴れた武士たち。"]],
     h:"『倭（日本）』の『寇（あだをなす者）』という意味の名じゃ。",
-    wq:"義満「正式な貿易船と倭寇を区別するのに使う合い札は？」",
+    who2:["🏯","足利義満"],wq:"義満「正式な貿易船と倭寇を区別するのに使う合い札は？」",
     w:[["勘合"],
        ["朱印状", "義満「朱印状？ 赤い印をおした許可状のことか？ 明の皇帝からさずかるのは、二つに割って合わせる札じゃ」", "朱印状は、江戸時代の初めに将軍が出した海外渡航の許可状。", "江戸時代の初め、徳川家康が朱印状を出して朱印船貿易がさかんになる。"],
        ["地券", "義満「地券？ 土地の…証明書か？ 貿易の船とは関係なさそうじゃな」", "地券は明治時代の土地の証明書。", "1873年の地租改正のとき、土地の持ち主に地券がわたされる。"],
@@ -421,7 +422,7 @@ function inputHTML(){
 
 function sceneHTML(){
   const {c,s} = cur();
-  const w = whoOf(c,s);
+  const w = whoOf(c,s), w2 = s.who2 || w;
   const sub = state.review ? `${c.no} ${c.title}` : `場面 ${state.si+1} / ${c.scenes.length}`;
   const step = state.step;
   const tried = step===1 ? state.tried1 : state.tried2;
@@ -437,7 +438,7 @@ function sceneHTML(){
   }else{
     const oks = s.choices.filter(x=>x.ok).map(x=>x.t), okc = {t:oks.join(oks.every(t=>t.length<7)?"と":"」と「")};   /* 複数えらぶ場面は「広島と長崎」のように全部出す（2026-12-24 木野さん） */
     top = `<div class="adopted">${s.cq?`✅ 正解は「${okc.t}」！`:`✅ あなたのこたえ「${okc.t}」が${adp(s)}た！`}</div>
-      <div class="who" style="margin-top:12px"><div class="face">${w.face}</div><div class="name">${w.name}</div></div>
+      <div class="who" style="margin-top:12px"><div class="face">${w2.face}</div><div class="name">${w2.name}</div></div>
       <div class="bubble why">${stripName(s.why.q)}</div>
       <div class="q">${useInput?'書いてこたえよう <span class="tag">✍️</span>':(selN(s,2)>1?`<b>${selN(s,2)}つ</b>えらんで、こたえよう`:(stepMap(s,2)?'地図でこたえよう':'こたえて、説明しよう'))}</div>`;
   }
