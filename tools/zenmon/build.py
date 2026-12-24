@@ -162,8 +162,8 @@ for sid in SIM_SORT:
             speaker = (s['who']['name'] + '：') if s.get('who') else ''
             oks, wrong = choice_lines(s['choices'])
             simrows.append([f'{sid}-{sc:02d}-1', era, title, f'{ch["no"]} {ch["title"]}', s['year'],
-                            speaker + clean(s['text']), clean(s['q']), '・'.join(oks), clean(wrong),
-                            howto(s.get('map1'), s.get('in1'), s.get('n1'), bool(s.get('cq'))),
+                            speaker + clean(s['text']), clean(s['q']), '・'.join(f'{m[0]}＝{m[1]}' for m in s['match1']) if s.get('match1') else '・'.join(oks), clean(wrong),
+                            '組み合わせ（右の人物は余る）' if s.get('match1') else howto(s.get('map1'), s.get('in1'), s.get('n1'), bool(s.get('cq'))),
                             clean(s.get('hint1', '')), words if last else '',
                             clean(s['exp']) if last else '（2段目の行）', s.get('key', '')])
             if s.get('why'):

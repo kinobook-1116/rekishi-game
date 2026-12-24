@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612241743"></script><script src="admin.js?v=202612241743"></script>
+<head><script src="cloud.js?v=202612241746"></script><script src="admin.js?v=202612241746"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>平安の相談役 ～桓武天皇から藤原道長へ～</title>
@@ -98,6 +98,13 @@ th{background:#f6ecda;font-weight:800}
 .chap-btn{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #eadfcb;text-align:left}
 .chap-btn:active{transform:translateY(2px)}
 .inbox{margin-top:12px}
+.mpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;align-items:start}
+.mpair>div{display:grid;gap:8px}
+.mpb{width:100%;min-height:52px;padding:8px 10px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:12px;cursor:pointer}
+.mpb.sel{border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,53,87,.18)}
+.mpb.p0{background:#e3ecfa;border-color:#5b83c4}.mpb.p1{background:#fbecd2;border-color:#d19a3a}.mpb.p2{background:#f5e1ee;border-color:#b9689a}
+.mpb.good{border-color:var(--green)}.mpb.ng{border-color:var(--red)}
+.mpb .ans{display:block;font-size:14px;margin-top:2px}
 .inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink)}
 .inbox input:focus{outline:none;border-color:var(--red)}
 .hintbox{margin-top:10px;background:#fff6dc;border:2px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:700}
@@ -188,7 +195,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612241743"></script><script src="hubkit.js?v=202612241743"></script><script src="items.js?v=202612241743"></script><script src="cats.js?v=202612241743"></script><script src="maps.js?v=202612241743"></script><script src="simmaps/sim-heian.js?v=4db3d9d6"></script>
+</script><script src="buddy.js?v=202612241746"></script><script src="hubkit.js?v=202612241746"></script><script src="items.js?v=202612241746"></script><script src="cats.js?v=202612241746"></script><script src="maps.js?v=202612241746"></script><script src="simmaps/sim-heian.js?v=73229296"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -209,6 +216,7 @@ function SC(o){
   if(o.wn&&s.why) s.why.n=o.wn;
   if(o.cq) s.cq=true;
   if(o.cn) s.n1=o.cn;
+  if(o.m1){ s.match1=o.m1; s.n1=o.m1.length; }  /* 組み合わせ：m1:[[左の言葉, 正解の名前, 左右を入れちがえたときの一言], …]。右は c の全部（余りが誤答） */
   if(o.ci) s.in1={ans:o.ci,kana:o.ck||[]};
   if(o.wi&&s.why) s.why.input={ans:o.wi,kana:o.wk||[]};
   if(o.cmap) s.map1=o.cmap;
@@ -217,7 +225,7 @@ function SC(o){
 }
 const META={title:"平安の相談役",sub:"桓武天皇から藤原道長へ",icon:"🌸",
  lead:"あなたは時をかける『相談役』。<br>平安京をつくった桓武天皇から、栄華をきわめた藤原道長まで。貴族の世の移り変わりを見届けよう。<br><span style=\"font-size:.9em\">こまったら <b>💡ヒント</b> で、むずかしい言葉の意味も見られるよ。</span>",
- flow:["平安京","蝦夷との戦い","最澄・空海","遣唐使の停止","摂関政治","国風文化","末法の世","平将門の乱","奥州藤原氏"],
+ flow:["平安京","蝦夷との戦い","最澄・空海","遣唐使の停止","摂関政治","国風文化","末法の世","東と西の反乱","奥州藤原氏"],
  ranks:[["🌸","摂関家の名相談役"],["🎖️","関白級"],["📜","受領（国司）"],["🌱","相談役見習い"]]};
 function SUMMARY(){return `<div class="card" style="margin-top:18px"><h2>🧭 時代の流れ</h2><p style="font-weight:700;line-height:2">平安京（794年）→ 坂上田村麻呂が征夷大将軍に → 最澄・空海の新しい仏教 → 遣唐使の停止（894年・菅原道真）<br>→ 藤原氏の摂関政治 → 道長・頼通の全盛期（11世紀前半）→ 国風文化（かな文字・源氏物語・枕草子）→ 末法の世・平等院鳳凰堂（1053年）<br>地方では：平将門・藤原純友の乱（10世紀中ごろ）→ 武士の力が強まる → 奥州藤原氏が平泉で栄える（中尊寺金色堂・1124年）</p></div>`;}
 /* 書き方のきまりは sim-tenka.js の先頭を見る（まちがえた直後に正解を書かない・バッドエンド・のちの話・ヒント） */
@@ -327,20 +335,15 @@ const CHAPTERS=[
   intro:"都の貴族がはなやかにくらすころ、地方では土地を守るため、弓や馬の腕をみがく一族があらわれた。武士のおこりである。",
   keywords:["平将門の乱","藤原純友の乱","奥州藤原氏","中尊寺金色堂"],
   scenes:[
-   SC({y:"939年",who:["📜","朝廷の貴族"],t:"東国で平将門が『新皇』を名のって反乱をおこし、瀬戸内海では藤原純友が海賊をひきいて暴れておる！ どうしずめよう？",
-    c:[["地方の武士の力を借りて、反乱をしずめる"],
-       ["貴族が自ら弓を取って、戦いに出る","貴族たちは慣れない弓を手に、東国へ向かった。だが、馬にもろくに乗れぬ者ばかり…。","このころの貴族は、自分で戦うことはなかった。","都へせまる反乱軍｜貴族の軍はあっけなくやぶれ、反乱軍は勢いをまして都へ近づいた。"],
-       ["遠い地方のことじゃ、放っておく","朝廷は何もしなかった。将門は東国の国々の役所を、つぎつぎにおさえていく…。","放っておけば、反乱は広がるばかり。","二つの朝廷｜東国には将門の国ができ、朝廷の命令はとどかなくなった。"]],
-    h:"地方には、自分の土地を守るため、弓や馬の腕をみがいた一族がおる。",
-    wq:"貴族「では、将門をうつ兵を、どこへ向かわせようか？ 地図の●からえらぼう」",
-    w:[["坂東"],
-       ["瀬戸内海","貴族「瀬戸内海で暴れておるのは、海賊をひきいる純友のほうじゃ。将門は、常陸国や下総国（今の茨城県・千葉県）の役所をおそったと聞くぞ」","瀬戸内海は藤原純友の乱の舞台。","941年、純友は九州の大宰府を攻めて焼いたが、討ちとられた。"],
-       ["平泉","貴族「平泉？ 陸奥国のはるか奥の地じゃな。将門がおそったのは、常陸国や下総国（今の茨城県・千葉県）の役所じゃぞ」","平泉は、のちに奥州藤原氏が栄えた地。","1124年、奥州藤原氏の藤原清衡が中尊寺金色堂を建てる。"],
-       ["大宰府","貴族「大宰府は九州を治める役所じゃ。将門は、それとは正反対の東の国々で暴れておるのじゃぞ」","大宰府は九州を治める役所。","941年、藤原純友が大宰府を攻めて焼く。"]],
-    wh:"将門の本拠地は下総国（今の千葉県・茨城県のあたり）。東国の広い平野じゃ。",
-    g:[["反乱","国や支配者にそむいて争いをおこすこと。"],["海賊","海で船をおそって、ものをうばう者。"],["新皇","新しい天皇。将門が自分でこう名のった。"],["坂東","今の関東地方の古いよび名。"]],
-    wmap:{b:"sim_masakado",p:{"坂東": [139.9, 36.1], "瀬戸内海": [133.0, 34.25], "平泉": [141.1, 38.99], "大宰府": [130.52, 33.51]}},
-    e:"10世紀の中ごろ、関東で<mark class='km'>平将門</mark>が、瀬戸内海で<mark class='km'>藤原純友</mark>が反乱をおこした。朝廷はこれを地方の武士の力でしずめた。<mark class='km'>武士の力が認められるきっかけ</mark>となった。",k:"平将門の乱・藤原純友の乱"}),
+   SC({y:"939年",who:["📜","朝廷の貴族"],t:"大変じゃ！ 関東では『新皇』を名のって国々の役所をおそう者が、瀬戸内海では海賊をひきいて暴れる者があらわれた。東と西で、朝廷への反乱がおきたのじゃ！",q:"反乱をおこしたのは、それぞれ誰じゃ？ 場所と人物を組み合わせよう",cq:true,
+    m1:[["関東","平将門","貴族「関東で『新皇』を名のっておるのは、別の者じゃ」"],["瀬戸内海","藤原純友","貴族「瀬戸内海で海賊をひきいておるのは、別の者じゃ」"]],
+    c:[["平将門"],["藤原純友"],
+       ["平清盛","貴族「平清盛？ 聞いたことのない名じゃ。いま反乱をおこしておる者の名を言うてくれ」","平清盛は平安時代の終わりごろの武士。","1167年、武士として初めて太政大臣になる。"],
+       ["源頼朝","貴族「源頼朝？ 聞いたことのない名じゃ。いま反乱をおこしておる者の名を言うてくれ」","源頼朝は平安時代の終わりから鎌倉時代の武士。","平氏をほろぼし、鎌倉に武士の政権を開く。"],
+       ["菅原道真","貴族「道真どのは、大宰府へ追いやられて亡くなった学者じゃ。もう30年以上も前のことじゃぞ」","菅原道真は903年に大宰府で亡くなった。"]],
+    h:"関東の者は、桓武天皇の血をひく『平』の一族じゃ。瀬戸内海の者は、もとは伊予国（今の愛媛県）の役人で、『藤原』の一族じゃよ。",
+    g:[["反乱","国や支配者にそむいて争いをおこすこと。"],["海賊","海で船をおそって、ものをうばう者。"],["新皇","新しい天皇。反乱をおこした者が、自分でこう名のった。"]],
+    e:"都の貴族が地方の政治を国司にまかせきりにしたため、地方の政治は乱れ、土地を守るために武装した<mark class='km'>武士</mark>があらわれた。そのなかで、10世紀の中ごろ、東と西で反乱がおきた。<table style='width:100%;border-collapse:collapse;margin:8px 0;font-size:.92em'><tr><th></th><th>平将門の乱</th><th>藤原純友の乱</th></tr><tr><th>場所</th><td><mark class='km'>関東</mark>（東）</td><td><mark class='km'>瀬戸内海</mark>（西）</td></tr><tr><th>したこと</th><td>国々の役所をおそい『新皇』を名のった</td><td>海賊をひきいて暴れ、大宰府も焼いた</td></tr></table>朝廷は、自分たちの力だけではしずめられず、<mark class='km'>地方の武士の力を借りて</mark>しずめた。これが、武士の力が認められ、のちに武士が政治の中心に進んでいくきっかけになった。",k:"平将門の乱・藤原純友の乱"}),
    SC({y:"1124年",who:["✨","藤原清衡"],t:"わしは奥州（今の東北地方）を治めておる。前九年・後三年の戦で、敵も味方も多くの者が命を落とした。その人々を弔い、仏の教えで平和な国をつくるため、この地でとれる金でおおった、きらびやかなお堂を建てた。",q:"このお堂を何という？",cq:true,ci:["中尊寺金色堂", "金色堂"],ck:["ちゅうそんじこんじきどう", "こんじきどう"],
     c:[["中尊寺金色堂"], ["平等院鳳凰堂", "清衡「平等院鳳凰堂は、宇治に関白の藤原頼通どのが建てた阿弥陀堂じゃ。わしのお堂は、奥州にある」", "平等院鳳凰堂は1053年。"], ["金閣", "清衡「金閣？ 聞いたことがない名じゃ。わしのお堂の名を言うてくれ」", "金閣は室町時代に足利義満が京都に建てた。"], ["東大寺大仏殿", "清衡「東大寺は、奈良の聖武天皇の寺じゃ。わしのお堂は、奥州にある」", "東大寺は奈良時代に建てられた。"]],
     h:"『<ruby>金色<rt>こんじき</rt></ruby>』にかがやくお堂じゃ。寺の名は『中』の字で始まる。",
@@ -477,13 +480,13 @@ function sceneHTML(){
   const rewound = tried.length ? `<div class="rewind">⏪ 時をまきもどした！ もう一度、こたえなおそう</div>` : "";
   const fbNote = state.fb[step] && !tried.length ? `<div class="rewind" style="background:var(--gold);color:#3b2a05">🔁 選択肢から再チャレンジ！</div>` : "";
   const mp = stepMap(s, step);
-  const body = useInput ? inputHTML() : (mp ? mapHTML(list, mp, tried, step===1?"pick":"pickWhy") : `<div>${choicesHTML(list, order, tried, step===1?"pick":"pickWhy")}</div>`);
+  const body = step===1&&s.match1 ? `<div id="mpArea">${matchHTML(s)}</div>` : useInput ? inputHTML() : (mp ? mapHTML(list, mp, tried, step===1?"pick":"pickWhy") : `<div>${choicesHTML(list, order, tried, step===1?"pick":"pickWhy")}</div>`);
   let top;
   if(step===1){
-    top = `<div class="q">${s.q}${selN(s,1)>1&&!useInput?` <span class="tag">${selN(s,1)}つえらぶ</span>`:""}${useInput?' <span class="tag">✍️ 書いてこたえる</span>':''}</div>`;
+    top = `<div class="q">${s.q}${selN(s,1)>1&&!useInput&&!s.match1?` <span class="tag">${selN(s,1)}つえらぶ</span>`:""}${useInput?' <span class="tag">✍️ 書いてこたえる</span>':''}</div>`;
   }else{
     const oks = s.choices.filter(x=>x.ok).map(x=>x.t), okc = {t:oks.join(oks.every(t=>t.length<7)?"と":"」と「")};   /* 複数えらぶ場面は「広島と長崎」のように全部出す（2026-12-24 木野さん） */
-    top = `<div class="adopted">${s.cq?`✅ 正解は「${okc.t}」！`:`✅ あなたのこたえ「${okc.t}」が${adp(s)}た！`}</div>
+    top = `<div class="adopted">${s.match1?`✅ 正解は「${okMatch(s)}」！`:s.cq?`✅ 正解は「${okc.t}」！`:`✅ あなたのこたえ「${okc.t}」が${adp(s)}た！`}</div>
       <div class="who" style="margin-top:12px"><div class="face">${w2.face}</div><div class="name">${w2.name}</div></div>
       <div class="bubble why">${stripName(s.why.q)}</div>
       <div class="q">${useInput?'書いてこたえよう <span class="tag">✍️</span>':(selN(s,2)>1?`<b>${selN(s,2)}つ</b>えらんで、こたえよう`:(stepMap(s,2)?'地図でこたえよう':'こたえて、説明しよう'))}</div>`;
@@ -525,7 +528,7 @@ function render(){ app.innerHTML = sceneHTML(); renderTop(); toTop(); }
 
 function scene(){
   state.mode="scene"; state.answered=false; state.step=1; state.tried1=[]; state.tried2=[];
-  state.fb={1:false,2:false}; state.tallied={1:false,2:false}; state.hint={1:false,2:false};
+  state.mt=null; state.fb={1:false,2:false}; state.tallied={1:false,2:false}; state.hint={1:false,2:false};
   const {s,c} = cur();
   /* 一度でもまちがえた問題に、その問題の正答率を出す（hubkit.js）。HUB.log と同じ sec・q・step */
   state.qr={1:"",2:""};
@@ -676,6 +679,58 @@ function reveal(idx){
   showRes(`<div class="result bad">${head}</div>
       <button class="btn main" onclick="rewind()">⏪ 時をまきもどして、こたえなおす</button>`);
 }
+/* 組み合わせ（SC の m1）：左をえらんで右の名前をタップすると結ばれる。右は余る（2026-12-24 木野さん、将門と純友） */
+function okMatch(s){ return s.match1.map(m=>m[0]+"＝"+m[1]).join("・"); }
+function matchHTML(s){
+  if(!state.mt||state.mt.k!==cur().ci+"-"+cur().si) state.mt={k:cur().ci+"-"+cur().si,a:s.match1.map(()=>-1),on:0};
+  const M=state.mt;
+  return `<div class="small" style="margin-top:12px;font-weight:700">左をえらんで、右の人物をタップしよう（右は余るよ）</div>
+    <div class="mpair"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
+    <div>${state.order1.map(i=>{ const k=M.a.indexOf(i); return `<button class="mpb mpr ${k>=0?"p"+k:""}" aria-pressed="${k>=0}" data-i="${i}" onclick="mpRight(${i})">${s.choices[i].t}</button>`; }).join("")}</div></div>
+    <button class="btn main" id="mpGo" style="${M.a.every(x=>x>=0)?"":"display:none"}" onclick="submitMatch()">この組み合わせでこたえる ▶</button>`;
+}
+/* ボタンは作り直さず、色と「＝名前」だけ変える（続けてタップしても取りこぼさない） */
+function mpDraw(){
+  const s=cur().s, M=state.mt;
+  document.querySelectorAll(".mpl").forEach(b=>{ const k=+b.dataset.k, a=M.a[k]; b.classList.toggle("p"+k,a>=0); b.classList.toggle("sel",M.on===k); b.setAttribute("aria-pressed",M.on===k);
+    const v=b.querySelector(".ans"); v.textContent=a>=0?"＝ "+s.choices[a].t:""; });
+  document.querySelectorAll(".mpr").forEach(b=>{ const k=M.a.indexOf(+b.dataset.i); s.match1.forEach((m,j)=>b.classList.toggle("p"+j,j===k)); b.setAttribute("aria-pressed",k>=0); });
+  document.getElementById("mpGo").style.display=M.a.every(x=>x>=0)?"":"none";
+}
+function mpLeft(k){ if(state.answered) return; state.mt.on=k; mpDraw(); }
+function mpRight(i){
+  if(state.answered) return;
+  const M=state.mt, was=M.a.indexOf(i);
+  if(M.on<0){ if(was>=0){ M.a[was]=-1; M.on=was; mpDraw(); } return; }
+  if(was>=0) M.a[was]=-1;
+  M.a[M.on]=i; M.on=M.a.indexOf(-1); mpDraw();
+}
+function submitMatch(){
+  const {s,c}=cur(), M=state.mt; if(state.answered||M.a.some(x=>x<0)) return;
+  state.answered=true;
+  const good=s.match1.map((m,k)=>s.choices[M.a[k]].t===m[1]), ok=good.every(x=>x);
+  const ans=s.match1.map((m,k)=>m[0]+"＝"+s.choices[M.a[k]].t).join("・");
+  HUB.log({sec:c.no+" "+c.title, q:SCQ(1), step:"判断", ans:ans, ok:ok, correct:okMatch(s), kind:"組み合わせ", mode:state.review?"復習":"本番", note:hintNote(1)});
+  const first=!state.tallied[1];
+  tally(ok,1,ans,"");
+  renderTop();
+  document.querySelectorAll(".mpb").forEach(b=>b.disabled=true);
+  document.querySelectorAll(".mpl").forEach(b=>b.classList.add(good[+b.dataset.k]?"good":"ng"));
+  const go=document.getElementById("mpGo"); if(go) go.remove();
+  if(ok){
+    const head=first?"⭐ 正解！":"✅ こんどは正解！<span class='small'>（正答率に数えるのは1回目で当てたときだけ）</span>";
+    if(s.why) showRes(`<div class="result good"><div class="head">${head}</div><div>…でも、まだ終わりじゃない。つぎの質問が来るぞ！</div></div><button class="btn main" onclick="toWhy()">つぎへ ▶</button>`);
+    else finishScene(first, head);
+    return;
+  }
+  const nOk=good.filter(x=>x).length;
+  showRes(`<div class="result bad">${s.match1.map((m,k)=>{ if(good[k]) return ""; const ch=s.choices[M.a[k]];
+      return `<div class="head">🤔 ${m[0]}＝${ch.t}？<br>${ch.back||m[2]||""}</div>${ch.later?`<div class="later">📜 のちの話：${ch.later}</div>`:""}`; }).join("")}
+    ${nOk?`<div style="margin-top:8px;font-weight:700">もう一方は合っているぞ。</div>`:""}</div>
+    <button class="btn main" onclick="mpRetry()">⏪ こたえなおす</button>`);
+}
+/* 合っていた組はのこして、まちがえた組だけやり直す */
+function mpRetry(){ const {s}=cur(), M=state.mt; M.a=M.a.map((x,k)=>s.choices[x].t===s.match1[k][1]?x:-1); M.on=M.a.indexOf(-1); rewind(); }
 function toWhy(){ state.step=2; state.answered=false; state.sel=[]; render(); }
 function rewind2(){ state.sel=[]; rewind(); }
 
@@ -828,7 +883,7 @@ function missHTML(){
   const g=[]; state.missed.forEach(m=>{ const x=g.find(y=>y.ci===m.ci&&y.si===m.si); if(x) x.ms.push(m); else g.push({ci:m.ci,si:m.si,ms:[m]}); });
   return g.map(x=>{ const c=CHAPTERS[x.ci], s=c.scenes[x.si];
     return `<div class="miss"><div class="t">${c.no} ${c.title}・${s.year}</div>${x.ms.map(m=>{
-      const ok=stepList(s,m.step).filter(y=>y.ok).map(y=>y.t).join("・");
+      const ok=m.step===1&&s.match1?okMatch(s):stepList(s,m.step).filter(y=>y.ok).map(y=>y.t).join("・");
       return `<div style="margin-top:6px"><div style="font-weight:700">${m.step===1?s.text+"<br>→ "+s.q:stripName(s.why.q)}</div><div class="small">あなたの答え：${esc(plain(m.wrong))}</div><div class="ans">正解：${ok}</div>${m.note?`<div class="small" style="color:#5a3a33">${m.note}</div>`:""}</div>`; }).join("")}
       <div style="margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--green-l);font-weight:500"><b>📖 解説</b><br>${s.exp}</div><span class="key">🔑 ${s.key}</span></div>`; }).join("");
 }
