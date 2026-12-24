@@ -14,7 +14,9 @@ for f in sorted(glob.glob(os.path.join(root,"sims","*.js"))):
     for m in re.finditer(r'map:\{b:"(sim_[a-z0-9_]+)",p:(\{[^}]*\})\}',open(f,encoding="utf-8").read()):
         SPEC.setdefault(m.group(1),[]).extend(v for v in json.loads(m.group(2)).values() if v not in SPEC.get(m.group(1),[])); USE[sid].append(m.group(1))  # 同じ地図を2つの問い（wmap と smap）で使うときは、●を合わせて範囲を決める
 # 範囲を手で決めた地図（関東の拡大。答えの鎌倉が真ん中にこないようにする。2026-12-24 木野さん）
-FIXBB={'sim_kamakura':[138.5,34.55,140.1,35.9]}
+FIXBB={'sim_kamakura':[138.5,34.55,140.1,35.9],
+       # 中国地方から岐阜くらいまで（吉野。2026-12-24 木野さん）
+       'sim_yoshino':[130.8,33.35,137.7,36.65]}
 W=900
 out={}
 for k,pts in SPEC.items():
