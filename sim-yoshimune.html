@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612250336"></script><script src="admin.js?v=202612250336"></script>
+<head><script src="cloud.js?v=202612250340"></script><script src="admin.js?v=202612250340"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>徳川吉宗の相談役 ～米将軍の改革～</title>
@@ -106,13 +106,17 @@ th{background:#f6ecda;font-weight:800}
 .chap-btn:active{transform:translateY(2px)}
 .inbox{margin-top:12px}
 .mdot.show{pointer-events:none}.mdot.show .dot{fill:var(--red)}
-.mpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;align-items:start}
+.mpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px;align-items:start}
 .mpair>div{display:grid;gap:8px}
 .mpb{width:100%;min-height:52px;padding:8px 10px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:12px;cursor:pointer}
 .mpb.sel{border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,53,87,.18)}
 .mpb.p0{background:#e3ecfa;border-color:#5b83c4}.mpb.p1{background:#fbecd2;border-color:#d19a3a}.mpb.p2{background:#f5e1ee;border-color:#b9689a}.mpb.p3{background:#dff0e4;border-color:#5a9a70}
 .mpb.good{border-color:var(--green)}.mpb.ng{border-color:var(--red)}
+.mpb{overflow-wrap:anywhere}
 .mpb .ans{display:block;font-size:14px;margin-top:2px}
+.mpair.many{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}
+.mpair.many .mpr{padding:8px 4px;font-size:16px}
+.mpair.many .mpl{text-align:left;font-size:16px;line-height:1.55;word-break:normal;text-wrap:wrap}
 .inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink)}
 .inbox input:focus{outline:none;border-color:var(--red)}
 .hintbox{margin-top:10px;background:#fff6dc;border:2px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:700}
@@ -208,7 +212,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612250336"></script><script src="hubkit.js?v=202612250336"></script><script src="items.js?v=202612250336"></script><script src="cats.js?v=202612250336"></script><script src="maps.js?v=202612250336"></script><script src="kao.js?v=202612250336"></script><script src="simmaps/sim-yoshimune.js?v=9596c440"></script>
+</script><script src="buddy.js?v=202612250340"></script><script src="hubkit.js?v=202612250340"></script><script src="items.js?v=202612250340"></script><script src="cats.js?v=202612250340"></script><script src="maps.js?v=202612250340"></script><script src="kao.js?v=202612250340"></script><script src="simmaps/sim-yoshimune.js?v=9596c440"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -356,7 +360,12 @@ const CHAPTERS=[
     g:[["奉行","幕府の役職。裁判や町の政治を受け持った。"],["判決","裁判の結論。"],["刑罰","罪をおかした人にあたえる罰。"]],
     wi:["公事方御定書"],
     wk:["くじかたおさだめがき"],
-    e:"吉宗は<mark class='km'>裁判の基準</mark>として<mark class='km'>公事方御定書</mark>をまとめさせた。",k:"公事方御定書"})
+    e:"吉宗は<mark class='km'>裁判の基準</mark>として<mark class='km'>公事方御定書</mark>をまとめさせた。",k:"公事方御定書"}),
+   SC({y:"徳川吉宗のまとめ",who:["📜","寺子屋の先生"],t:"吉宗のころのできごとを、古い順にならべたよ。",q:"①〜④にあてはまるできごとを組み合わせよう",cq:true,m1w:"できごと",
+    m1:[["① 町人の声も聞こうと、役所の前に箱を置く", "目安箱", "先生「①の声から、小石川養生所ができたよ」"], ["② お金の足りない幕府が、大名に米を出させる", "上げ米の制", "先生「②は、1万石につき100石を納めさせたしくみだよ」"], ["③ 西日本で虫が大発生し、米がとれなくなる", "享保の大ききん", "先生「③のあと、青木昆陽がさつまいもを研究したよ」"], ["④ ふえる裁判を、同じ基準でさばけるようにする", "公事方御定書", "先生「④は、裁判や刑罰の基準になる法律だよ」"]],
+    c:[["目安箱"], ["上げ米の制"], ["享保の大ききん"], ["公事方御定書"], ["武家諸法度", "先生「武家諸法度は、①よりもずっと前からある、大名を取りしまるきまりだよ」", "1615年、2代将軍秀忠の名で出された。"]],
+    h:"吉宗の改革には、「お金を立て直す」ものと、「人々のくらしや裁判をよくする」ものがあるよ。",
+    e:"<b>お金の立て直し</b>：幕府のお金が足りない → <mark class='km'>上げ米の制</mark>や新田開発で、米による収入をふやす。<br><b>人々のために</b>：<mark class='km'>目安箱</mark>で意見を聞く → 小石川養生所ができる。<mark class='km'>享保の大ききん</mark>がおきる → 青木昆陽にさつまいもを研究させる。裁判がふえる → <mark class='km'>公事方御定書</mark>で基準を定める。<br>①〜④は古い順だけれど、①が②の原因、というつながりではないよ。それぞれ、別の困りごとにこたえた政治なんだ。",k:"享保の改革のまとめ"})
   ]}
 ];
 
@@ -738,7 +747,7 @@ function matchHTML(s){
   if(!state.mt||state.mt.k!==cur().ci+"-"+cur().si) state.mt={k:cur().ci+"-"+cur().si,a:s.match1.map(()=>-1),on:0};
   const M=state.mt;
   return `<div class="small" style="margin-top:12px;font-weight:700">左をえらんで、右の${s.match1w||"人物"}をタップしよう（右は余るよ）</div>
-    <div class="mpair"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
+    <div class="mpair${s.match1.length>2?" many":""}"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
     <div>${state.order1.map(i=>{ const k=M.a.indexOf(i); return `<button class="mpb mpr ${k>=0?"p"+k:""}" aria-pressed="${k>=0}" data-i="${i}" onclick="mpRight(${i})">${s.choices[i].t}</button>`; }).join("")}</div></div>
     <button class="btn main" id="mpGo" style="${M.a.every(x=>x>=0)?"":"display:none"}" onclick="submitMatch()">この組み合わせでこたえる ▶</button>`;
 }
@@ -779,7 +788,7 @@ function submitMatch(){
   const nOk=good.filter(x=>x).length;
   showRes(`<div class="result bad">${s.match1.map((m,k)=>{ if(good[k]) return ""; const ch=s.choices[M.a[k]];
       return `<div class="head">🤔 ${m[0]}＝${ch.t}？<br>${ch.back||m[2]||""}</div>${ch.later?`<div class="later">📜 のちの話：${ch.later}</div>`:""}`; }).join("")}
-    ${nOk?`<div style="margin-top:8px;font-weight:700">もう一方は合っているぞ。</div>`:""}</div>
+    ${nOk?`<div style="margin-top:8px;font-weight:700">${s.match1.length>2?`あとの${nOk}つは、合っているぞ。`:"もう一方は合っているぞ。"}</div>`:""}</div>
     <button class="btn main" onclick="mpRetry()">⏪ こたえなおす</button>`);
 }
 /* 合っていた組はのこして、まちがえた組だけやり直す */

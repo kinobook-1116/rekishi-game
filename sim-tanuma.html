@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612250336"></script><script src="admin.js?v=202612250336"></script>
+<head><script src="cloud.js?v=202612250340"></script><script src="admin.js?v=202612250340"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>田沼と定信の相談役 ～商業の力か、引きしめか～</title>
@@ -106,13 +106,17 @@ th{background:#f6ecda;font-weight:800}
 .chap-btn:active{transform:translateY(2px)}
 .inbox{margin-top:12px}
 .mdot.show{pointer-events:none}.mdot.show .dot{fill:var(--red)}
-.mpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;align-items:start}
+.mpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px;align-items:start}
 .mpair>div{display:grid;gap:8px}
 .mpb{width:100%;min-height:52px;padding:8px 10px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:12px;cursor:pointer}
 .mpb.sel{border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,53,87,.18)}
 .mpb.p0{background:#e3ecfa;border-color:#5b83c4}.mpb.p1{background:#fbecd2;border-color:#d19a3a}.mpb.p2{background:#f5e1ee;border-color:#b9689a}.mpb.p3{background:#dff0e4;border-color:#5a9a70}
 .mpb.good{border-color:var(--green)}.mpb.ng{border-color:var(--red)}
+.mpb{overflow-wrap:anywhere}
 .mpb .ans{display:block;font-size:14px;margin-top:2px}
+.mpair.many{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}
+.mpair.many .mpr{padding:8px 4px;font-size:16px}
+.mpair.many .mpl{text-align:left;font-size:16px;line-height:1.55;word-break:normal;text-wrap:wrap}
 .inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink)}
 .inbox input:focus{outline:none;border-color:var(--red)}
 .hintbox{margin-top:10px;background:#fff6dc;border:2px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:700}
@@ -208,7 +212,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612250336"></script><script src="hubkit.js?v=202612250336"></script><script src="items.js?v=202612250336"></script><script src="cats.js?v=202612250336"></script><script src="maps.js?v=202612250336"></script><script src="kao.js?v=202612250336"></script><script src="simmaps/sim-tanuma.js?v=1dd9cb2f"></script>
+</script><script src="buddy.js?v=202612250340"></script><script src="hubkit.js?v=202612250340"></script><script src="items.js?v=202612250340"></script><script src="cats.js?v=202612250340"></script><script src="maps.js?v=202612250340"></script><script src="kao.js?v=202612250340"></script><script src="simmaps/sim-tanuma.js?v=1dd9cb2f"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -370,7 +374,12 @@ const CHAPTERS=[
        ["大砲をうって、ロシアの船を追い返す","大砲の音が北の海にひびいた。ラクスマンは怒って帰り、やがてロシアの軍艦が…。","定信は使節を攻撃しなかった。","北の海の戦｜ロシアとの戦いがはじまり、蝦夷地の村々がおそわれた。"]],
     h:"外国とのやりとりは、幕府が決めた港でしか行わないきまりじゃ。",
     g:[["使節","国の代表として送られる人。"],["漂流民","船が難破して、外国に流れついた人。"],["通商","外国と品物を売り買いすること。"]],
-    e:"1792年、ロシアの<mark class='km'>ラクスマン</mark>が漂流民の大黒屋光太夫をつれて<mark class='km'>根室に来航し</mark>、通商を求めた。定信は長崎に入港する許可証をわたして帰した。これをきっかけに、幕府は<mark class='km'>蝦夷地や海岸の守りを考える</mark>ようになった。",k:"ラクスマンの来航（1792年）"})
+    e:"1792年、ロシアの<mark class='km'>ラクスマン</mark>が漂流民の大黒屋光太夫をつれて<mark class='km'>根室に来航し</mark>、通商を求めた。定信は長崎に入港する許可証をわたして帰した。これをきっかけに、幕府は<mark class='km'>蝦夷地や海岸の守りを考える</mark>ようになった。",k:"ラクスマンの来航（1792年）"}),
+   SC({y:"田沼と定信のまとめ",who:["📜","寺子屋の先生"],t:"田沼意次から松平定信までを、古い順にならべたよ。",q:"①〜④にあてはまるできごとを組み合わせよう",cq:true,m1w:"できごと",
+    m1:[["① 商人の組合をみとめ、かわりに税をとる", "株仲間", "先生「①は、田沼意次がすすめた、同業者の組合だよ」"], ["② 不作の続くところへ、浅間山が大噴火する", "天明の大ききん", "先生「②は、東北で特に被害が大きかったできごとだよ」"], ["③ 米の値上がりに苦しむ町の人が、米屋をおそう", "打ちこわし", "先生「③は、都市の貧しい人々がおこした行動だよ」"], ["④ 田沼が老中をやめ、政治が引きしめられる", "寛政の改革", "先生「④は、松平定信が進めたことだよ」"]],
+    c:[["株仲間"], ["天明の大ききん"], ["打ちこわし"], ["寛政の改革"], ["享保の改革", "先生「享保の改革は、①よりも前。定信の祖父、8代将軍吉宗の改革だよ」", "定信は、吉宗の政治を手本にした。"]],
+    h:"②と③と④は、「だから次がおきた」とつながっているよ。",
+    e:"田沼意次が<mark class='km'>株仲間</mark>をすすめ、商業の力で幕府のお金をふやそうとする → わいろが広まって批判される → <mark class='km'>天明の大ききん</mark>で米が足りず、値段が上がる → 百姓一揆や<mark class='km'>打ちこわし</mark>がふえ、田沼は老中をやめさせられる → 松平定信が<mark class='km'>寛政の改革</mark>を始め、ききんへのそなえと倹約を進める。",k:"田沼の政治から寛政の改革への流れ"})
   ]}
 ];
 
@@ -752,7 +761,7 @@ function matchHTML(s){
   if(!state.mt||state.mt.k!==cur().ci+"-"+cur().si) state.mt={k:cur().ci+"-"+cur().si,a:s.match1.map(()=>-1),on:0};
   const M=state.mt;
   return `<div class="small" style="margin-top:12px;font-weight:700">左をえらんで、右の${s.match1w||"人物"}をタップしよう（右は余るよ）</div>
-    <div class="mpair"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
+    <div class="mpair${s.match1.length>2?" many":""}"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
     <div>${state.order1.map(i=>{ const k=M.a.indexOf(i); return `<button class="mpb mpr ${k>=0?"p"+k:""}" aria-pressed="${k>=0}" data-i="${i}" onclick="mpRight(${i})">${s.choices[i].t}</button>`; }).join("")}</div></div>
     <button class="btn main" id="mpGo" style="${M.a.every(x=>x>=0)?"":"display:none"}" onclick="submitMatch()">この組み合わせでこたえる ▶</button>`;
 }
@@ -793,7 +802,7 @@ function submitMatch(){
   const nOk=good.filter(x=>x).length;
   showRes(`<div class="result bad">${s.match1.map((m,k)=>{ if(good[k]) return ""; const ch=s.choices[M.a[k]];
       return `<div class="head">🤔 ${m[0]}＝${ch.t}？<br>${ch.back||m[2]||""}</div>${ch.later?`<div class="later">📜 のちの話：${ch.later}</div>`:""}`; }).join("")}
-    ${nOk?`<div style="margin-top:8px;font-weight:700">もう一方は合っているぞ。</div>`:""}</div>
+    ${nOk?`<div style="margin-top:8px;font-weight:700">${s.match1.length>2?`あとの${nOk}つは、合っているぞ。`:"もう一方は合っているぞ。"}</div>`:""}</div>
     <button class="btn main" onclick="mpRetry()">⏪ こたえなおす</button>`);
 }
 /* 合っていた組はのこして、まちがえた組だけやり直す */

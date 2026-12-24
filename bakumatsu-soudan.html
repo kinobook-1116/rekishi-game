@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612250336"></script><script src="admin.js?v=202612250336"></script>
+<head><script src="cloud.js?v=202612250340"></script><script src="admin.js?v=202612250340"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>幕末の相談役 ～江戸時代（3）～</title>
@@ -106,13 +106,17 @@ th{background:#f6ecda;font-weight:800}
 .chap-btn:active{transform:translateY(2px)}
 .inbox{margin-top:12px}
 .mdot.show{pointer-events:none}.mdot.show .dot{fill:var(--red)}
-.mpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;align-items:start}
+.mpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px;align-items:start}
 .mpair>div{display:grid;gap:8px}
 .mpb{width:100%;min-height:52px;padding:8px 10px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:12px;cursor:pointer}
 .mpb.sel{border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,53,87,.18)}
 .mpb.p0{background:#e3ecfa;border-color:#5b83c4}.mpb.p1{background:#fbecd2;border-color:#d19a3a}.mpb.p2{background:#f5e1ee;border-color:#b9689a}.mpb.p3{background:#dff0e4;border-color:#5a9a70}
 .mpb.good{border-color:var(--green)}.mpb.ng{border-color:var(--red)}
+.mpb{overflow-wrap:anywhere}
 .mpb .ans{display:block;font-size:14px;margin-top:2px}
+.mpair.many{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}
+.mpair.many .mpr{padding:8px 4px;font-size:16px}
+.mpair.many .mpl{text-align:left;font-size:16px;line-height:1.55;word-break:normal;text-wrap:wrap}
 .inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink)}
 .inbox input:focus{outline:none;border-color:var(--red)}
 .hintbox{margin-top:10px;background:#fff6dc;border:2px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:700}
@@ -208,7 +212,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612250336"></script><script src="hubkit.js?v=202612250336"></script><script src="items.js?v=202612250336"></script><script src="cats.js?v=202612250336"></script><script src="maps.js?v=202612250336"></script><script src="kao.js?v=202612250336"></script><script src="simmaps/bakumatsu-soudan.js?v=8806e606"></script>
+</script><script src="buddy.js?v=202612250340"></script><script src="hubkit.js?v=202612250340"></script><script src="items.js?v=202612250340"></script><script src="cats.js?v=202612250340"></script><script src="maps.js?v=202612250340"></script><script src="kao.js?v=202612250340"></script><script src="simmaps/bakumatsu-soudan.js?v=8806e606"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -549,7 +553,13 @@ const CHAPTERS=[
     g:[["五稜郭","函館にある、星の形をした西洋式の城。"],["降伏","戦いに負けたと認めて、敵に従うこと。"]],
     wi:["戊辰戦争"],
     wk:["ぼしんせんそう"],
-    e:"戊辰戦争は、<mark class='km'>鳥羽・伏見の戦い（京都）</mark>→江戸城の無血開城→会津の戦い（白虎隊）→<mark class='km'>五稜郭の戦い（函館）</mark>と北へ進み、1869年5月、<mark class='km'>旧幕府軍の降伏</mark>で終わった。",k:"戊辰戦争の終わり（五稜郭・函館）"})
+    e:"戊辰戦争は、<mark class='km'>鳥羽・伏見の戦い（京都）</mark>→江戸城の無血開城→会津の戦い（白虎隊）→<mark class='km'>五稜郭の戦い（函館）</mark>と北へ進み、1869年5月、<mark class='km'>旧幕府軍の降伏</mark>で終わった。",k:"戊辰戦争の終わり（五稜郭・函館）"}),
+   SC({y:"幕末のまとめ",who:["📜","寺子屋の先生"],t:"黒船から幕府の終わりまでを、古い順にならべたよ。",q:"①〜④にあてはまるできごとを組み合わせよう",cq:true,m1w:"できごと",
+    m1:[["① 黒船の力におされ、二つの港を開く", "日米和親条約", "先生「①で、下田と函館を開いたよ」"], ["② 天皇の許可を待たず、貿易を始める約束をする", "日米修好通商条約", "先生「②は、日本に不利な点のある条約だよ」"], ["③ 外国にかなわないと知った二つの藩が、手を組む", "薩長同盟", "先生「③は、坂本龍馬たちの仲立ちで結ばれたよ」"], ["④ 武力でたおされる前に、将軍が政権を手ばなす", "大政奉還", "先生「④は、15代将軍徳川慶喜が決めたことだよ」"]],
+    c:[["日米和親条約"], ["日米修好通商条約"], ["薩長同盟"], ["大政奉還"], ["安政の大獄", "先生「安政の大獄は、②のあと、井伊直弼が反対する人々を処罰したできごとだよ」", "吉田松陰らが処罰された。"]],
+    h:"②で物価が上がり、幕府への不満が高まった。攘夷をさけんだ藩も、外国と戦って…。",
+    g:[["攘夷", "外国人を追いはらおうとする考え。"]],
+    e:"ペリーが来航 → <mark class='km'>日米和親条約</mark>で開国 → <mark class='km'>日米修好通商条約</mark>で貿易が始まる → 物価が上がり、幕府への不満と攘夷の声が高まる → 薩摩と長州が外国と戦い、攘夷は無理だと知る → <mark class='km'>薩長同盟</mark>を結び、幕府をたおそうとする → 慶喜が<mark class='km'>大政奉還</mark>をして、政権を朝廷に返す → 王政復古の大号令で、新政府ができる。",k:"開国から江戸幕府の終わりへの流れ"})
   ]}
 ];
 
@@ -932,7 +942,7 @@ function matchHTML(s){
   if(!state.mt||state.mt.k!==cur().ci+"-"+cur().si) state.mt={k:cur().ci+"-"+cur().si,a:s.match1.map(()=>-1),on:0};
   const M=state.mt;
   return `<div class="small" style="margin-top:12px;font-weight:700">左をえらんで、右の${s.match1w||"人物"}をタップしよう（右は余るよ）</div>
-    <div class="mpair"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
+    <div class="mpair${s.match1.length>2?" many":""}"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
     <div>${state.order1.map(i=>{ const k=M.a.indexOf(i); return `<button class="mpb mpr ${k>=0?"p"+k:""}" aria-pressed="${k>=0}" data-i="${i}" onclick="mpRight(${i})">${s.choices[i].t}</button>`; }).join("")}</div></div>
     <button class="btn main" id="mpGo" style="${M.a.every(x=>x>=0)?"":"display:none"}" onclick="submitMatch()">この組み合わせでこたえる ▶</button>`;
 }
@@ -973,7 +983,7 @@ function submitMatch(){
   const nOk=good.filter(x=>x).length;
   showRes(`<div class="result bad">${s.match1.map((m,k)=>{ if(good[k]) return ""; const ch=s.choices[M.a[k]];
       return `<div class="head">🤔 ${m[0]}＝${ch.t}？<br>${ch.back||m[2]||""}</div>${ch.later?`<div class="later">📜 のちの話：${ch.later}</div>`:""}`; }).join("")}
-    ${nOk?`<div style="margin-top:8px;font-weight:700">もう一方は合っているぞ。</div>`:""}</div>
+    ${nOk?`<div style="margin-top:8px;font-weight:700">${s.match1.length>2?`あとの${nOk}つは、合っているぞ。`:"もう一方は合っているぞ。"}</div>`:""}</div>
     <button class="btn main" onclick="mpRetry()">⏪ こたえなおす</button>`);
 }
 /* 合っていた組はのこして、まちがえた組だけやり直す */

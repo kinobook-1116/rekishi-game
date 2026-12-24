@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612250336"></script><script src="admin.js?v=202612250336"></script>
+<head><script src="cloud.js?v=202612250340"></script><script src="admin.js?v=202612250340"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>徳川家康の相談役 ～関ヶ原から大阪の陣へ～</title>
@@ -106,13 +106,17 @@ th{background:#f6ecda;font-weight:800}
 .chap-btn:active{transform:translateY(2px)}
 .inbox{margin-top:12px}
 .mdot.show{pointer-events:none}.mdot.show .dot{fill:var(--red)}
-.mpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;align-items:start}
+.mpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px;align-items:start}
 .mpair>div{display:grid;gap:8px}
 .mpb{width:100%;min-height:52px;padding:8px 10px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:12px;cursor:pointer}
 .mpb.sel{border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,53,87,.18)}
 .mpb.p0{background:#e3ecfa;border-color:#5b83c4}.mpb.p1{background:#fbecd2;border-color:#d19a3a}.mpb.p2{background:#f5e1ee;border-color:#b9689a}.mpb.p3{background:#dff0e4;border-color:#5a9a70}
 .mpb.good{border-color:var(--green)}.mpb.ng{border-color:var(--red)}
+.mpb{overflow-wrap:anywhere}
 .mpb .ans{display:block;font-size:14px;margin-top:2px}
+.mpair.many{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}
+.mpair.many .mpr{padding:8px 4px;font-size:16px}
+.mpair.many .mpl{text-align:left;font-size:16px;line-height:1.55;word-break:normal;text-wrap:wrap}
 .inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink)}
 .inbox input:focus{outline:none;border-color:var(--red)}
 .hintbox{margin-top:10px;background:#fff6dc;border:2px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:700}
@@ -208,7 +212,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612250336"></script><script src="hubkit.js?v=202612250336"></script><script src="items.js?v=202612250336"></script><script src="cats.js?v=202612250336"></script><script src="maps.js?v=202612250336"></script><script src="kao.js?v=202612250336"></script><script src="simmaps/sim-ieyasu.js?v=d15e9e15"></script>
+</script><script src="buddy.js?v=202612250340"></script><script src="hubkit.js?v=202612250340"></script><script src="items.js?v=202612250340"></script><script src="cats.js?v=202612250340"></script><script src="maps.js?v=202612250340"></script><script src="kao.js?v=202612250340"></script><script src="simmaps/sim-ieyasu.js?v=d15e9e15"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -296,7 +300,12 @@ const CHAPTERS=[
        ["長篠の戦い","家康「長篠は、信長どのとわしが武田勝頼を破った戦いじゃ」","長篠の戦いは1575年。"]],
     wh:"冬と夏の2度にわたって、豊臣家の城をせめた戦いじゃ。",
     g:[["秀頼","豊臣秀吉の子。大阪城にいた。"]],
-    e:"家康は、1614年の大阪冬の陣、1615年の大阪夏の陣で大阪城をせめ、<mark class='km'>豊臣氏をほろぼした</mark>（<mark class='km'>大阪の陣</mark>）。同じ1615年、幕府は<mark class='km'>武家諸法度</mark>を定めて大名を取りしまった。家康は翌1616年に亡くなった。",k:"大阪の陣（1614〜1615年）・豊臣氏の滅亡"})
+    e:"家康は、1614年の大阪冬の陣、1615年の大阪夏の陣で大阪城をせめ、<mark class='km'>豊臣氏をほろぼした</mark>（<mark class='km'>大阪の陣</mark>）。同じ1615年、幕府は<mark class='km'>武家諸法度</mark>を定めて大名を取りしまった。家康は翌1616年に亡くなった。",k:"大阪の陣（1614〜1615年）・豊臣氏の滅亡"}),
+   SC({y:"徳川家康のまとめ",who:["📜","寺子屋の先生"],t:"関ヶ原から大阪までを、古い順にならべたよ。",q:"①〜③にあてはまるできごとを組み合わせよう",cq:true,m1w:"できごと",
+    m1:[["① 秀吉の死後、家康と石田三成が対立する", "関ヶ原の戦い", "先生「①は、「天下分け目」とよばれる戦いだよ」"], ["② 勝った家康が、征夷大将軍に任じられる", "江戸幕府", "先生「②は、約260年続くことになる武士の政府だよ」"], ["③ 豊臣氏をのこしては、天下が落ち着かない", "大阪の陣", "先生「③は、冬と夏の2度の戦いだよ」"]],
+    c:[["関ヶ原の戦い"], ["江戸幕府"], ["大阪の陣"], ["長篠の戦い", "先生「長篠の戦いは、①よりも前。信長と家康が、武田勝頼をやぶった戦いだよ」", "1575年。鉄砲がたくさん使われた。"]],
+    h:"家康は、①で勝ち、②でしくみをつくり、③で最後の相手をのぞいたんだ。",
+    e:"秀吉がなくなり、豊臣氏の家来どうしが対立 → <mark class='km'>関ヶ原の戦い</mark>に勝った家康が、全国の大名をしたがえる → 1603年、征夷大将軍になって<mark class='km'>江戸幕府</mark>を開く → 大阪城にのこる豊臣氏を、<mark class='km'>大阪の陣</mark>でほろぼす → 大きな戦いのない世の中が、長く続いていく。",k:"家康が天下をかためる流れ"})
   ]}
 ];
 
@@ -678,7 +687,7 @@ function matchHTML(s){
   if(!state.mt||state.mt.k!==cur().ci+"-"+cur().si) state.mt={k:cur().ci+"-"+cur().si,a:s.match1.map(()=>-1),on:0};
   const M=state.mt;
   return `<div class="small" style="margin-top:12px;font-weight:700">左をえらんで、右の${s.match1w||"人物"}をタップしよう（右は余るよ）</div>
-    <div class="mpair"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
+    <div class="mpair${s.match1.length>2?" many":""}"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
     <div>${state.order1.map(i=>{ const k=M.a.indexOf(i); return `<button class="mpb mpr ${k>=0?"p"+k:""}" aria-pressed="${k>=0}" data-i="${i}" onclick="mpRight(${i})">${s.choices[i].t}</button>`; }).join("")}</div></div>
     <button class="btn main" id="mpGo" style="${M.a.every(x=>x>=0)?"":"display:none"}" onclick="submitMatch()">この組み合わせでこたえる ▶</button>`;
 }
@@ -719,7 +728,7 @@ function submitMatch(){
   const nOk=good.filter(x=>x).length;
   showRes(`<div class="result bad">${s.match1.map((m,k)=>{ if(good[k]) return ""; const ch=s.choices[M.a[k]];
       return `<div class="head">🤔 ${m[0]}＝${ch.t}？<br>${ch.back||m[2]||""}</div>${ch.later?`<div class="later">📜 のちの話：${ch.later}</div>`:""}`; }).join("")}
-    ${nOk?`<div style="margin-top:8px;font-weight:700">もう一方は合っているぞ。</div>`:""}</div>
+    ${nOk?`<div style="margin-top:8px;font-weight:700">${s.match1.length>2?`あとの${nOk}つは、合っているぞ。`:"もう一方は合っているぞ。"}</div>`:""}</div>
     <button class="btn main" onclick="mpRetry()">⏪ こたえなおす</button>`);
 }
 /* 合っていた組はのこして、まちがえた組だけやり直す */

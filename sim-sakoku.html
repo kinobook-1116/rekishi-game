@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612250336"></script><script src="admin.js?v=202612250336"></script>
+<head><script src="cloud.js?v=202612250340"></script><script src="admin.js?v=202612250340"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>鎖国への道の相談役 ～朱印船貿易から鎖国へ～</title>
@@ -106,13 +106,17 @@ th{background:#f6ecda;font-weight:800}
 .chap-btn:active{transform:translateY(2px)}
 .inbox{margin-top:12px}
 .mdot.show{pointer-events:none}.mdot.show .dot{fill:var(--red)}
-.mpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;align-items:start}
+.mpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px;align-items:start}
 .mpair>div{display:grid;gap:8px}
 .mpb{width:100%;min-height:52px;padding:8px 10px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:12px;cursor:pointer}
 .mpb.sel{border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,53,87,.18)}
 .mpb.p0{background:#e3ecfa;border-color:#5b83c4}.mpb.p1{background:#fbecd2;border-color:#d19a3a}.mpb.p2{background:#f5e1ee;border-color:#b9689a}.mpb.p3{background:#dff0e4;border-color:#5a9a70}
 .mpb.good{border-color:var(--green)}.mpb.ng{border-color:var(--red)}
+.mpb{overflow-wrap:anywhere}
 .mpb .ans{display:block;font-size:14px;margin-top:2px}
+.mpair.many{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}
+.mpair.many .mpr{padding:8px 4px;font-size:16px}
+.mpair.many .mpl{text-align:left;font-size:16px;line-height:1.55;word-break:normal;text-wrap:wrap}
 .inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink)}
 .inbox input:focus{outline:none;border-color:var(--red)}
 .hintbox{margin-top:10px;background:#fff6dc;border:2px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:700}
@@ -208,7 +212,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612250336"></script><script src="hubkit.js?v=202612250336"></script><script src="items.js?v=202612250336"></script><script src="cats.js?v=202612250336"></script><script src="maps.js?v=202612250336"></script><script src="kao.js?v=202612250336"></script><script src="simmaps/sim-sakoku.js?v=9b672c61"></script>
+</script><script src="buddy.js?v=202612250340"></script><script src="hubkit.js?v=202612250340"></script><script src="items.js?v=202612250340"></script><script src="cats.js?v=202612250340"></script><script src="maps.js?v=202612250340"></script><script src="kao.js?v=202612250340"></script><script src="simmaps/sim-sakoku.js?v=9b672c61"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -335,7 +339,12 @@ const CHAPTERS=[
     wh:"ポルトガル人を住まわせるためにつくった、長崎の港にうかぶ扇の形の人工の島じゃ。",
     g:[["布教","宗教を人々に広めること。"],["商館","外国の商人が貿易のために置いた事務所。"]],
     wmap:{b:"sim_dejima",p:{"出島": [129.87, 32.74], "平戸": [129.55, 33.37], "博多": [130.4, 33.6], "鹿児島": [130.56, 31.6]}},
-    e:"1639年に<mark class='km'>ポルトガル船の来航を禁止し</mark>、1641年に平戸のオランダ商館を長崎の<mark class='km'>出島</mark>に移した。<mark class='km'>幕府が貿易と情報を独占する</mark>この体制は、のちに鎖国とよばれた。",k:"鎖国の完成（1641年）"})
+    e:"1639年に<mark class='km'>ポルトガル船の来航を禁止し</mark>、1641年に平戸のオランダ商館を長崎の<mark class='km'>出島</mark>に移した。<mark class='km'>幕府が貿易と情報を独占する</mark>この体制は、のちに鎖国とよばれた。",k:"鎖国の完成（1641年）"}),
+   SC({y:"鎖国への道のまとめ",who:["📜","寺子屋の先生"],t:"家康から家光までを、古い順にならべたよ。",q:"①〜④にあてはまるできごとを組み合わせよう",cq:true,m1w:"できごと",
+    m1:[["① 幕府の許可を得た船が、東南アジアへ向かう", "朱印船貿易", "先生「①は、許可証をもらった船の貿易だよ」"], ["② キリスト教が入るのをおそれ、国を出るのも禁じる", "海外渡航の禁止", "先生「②は、日本人の行き来をやめさせた命令だよ」"], ["③ 重い年貢と信者への取りしまりに、立ち上がる", "島原・天草一揆", "先生「③は、天草四郎を中心とした一揆だよ」"], ["④ 一揆におどろき、ポルトガル船をしめ出す", "鎖国の完成", "先生「④で、長崎で貿易するのはオランダと中国だけになるよ」"]],
+    c:[["朱印船貿易"], ["海外渡航の禁止"], ["島原・天草一揆"], ["鎖国の完成"], ["朝鮮通信使", "先生「朝鮮通信使は、将軍がかわったときなどに、朝鮮から来た使いだよ」", "対馬藩が仲立ちをした。鎖国のあとも続いた。"]],
+    h:"貿易はしたい。でも、キリスト教は広まってほしくない。どちらを重く見るようになったかな？",
+    e:"家康は<mark class='km'>朱印船貿易</mark>をすすめ、東南アジアに日本町ができた → 貿易とともにキリスト教が広まるのを、幕府がおそれる → <mark class='km'>海外渡航の禁止</mark>（帰国も禁止） → 重い年貢とキリスト教徒への取りしまりに苦しむ人々が、<mark class='km'>島原・天草一揆</mark>をおこす → 幕府はポルトガル船の来航を禁じ、オランダ商館を出島にうつす＝<mark class='km'>鎖国の完成</mark>。",k:"貿易から鎖国への流れ"})
   ]}
 ];
 
@@ -718,7 +727,7 @@ function matchHTML(s){
   if(!state.mt||state.mt.k!==cur().ci+"-"+cur().si) state.mt={k:cur().ci+"-"+cur().si,a:s.match1.map(()=>-1),on:0};
   const M=state.mt;
   return `<div class="small" style="margin-top:12px;font-weight:700">左をえらんで、右の${s.match1w||"人物"}をタップしよう（右は余るよ）</div>
-    <div class="mpair"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
+    <div class="mpair${s.match1.length>2?" many":""}"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
     <div>${state.order1.map(i=>{ const k=M.a.indexOf(i); return `<button class="mpb mpr ${k>=0?"p"+k:""}" aria-pressed="${k>=0}" data-i="${i}" onclick="mpRight(${i})">${s.choices[i].t}</button>`; }).join("")}</div></div>
     <button class="btn main" id="mpGo" style="${M.a.every(x=>x>=0)?"":"display:none"}" onclick="submitMatch()">この組み合わせでこたえる ▶</button>`;
 }
@@ -759,7 +768,7 @@ function submitMatch(){
   const nOk=good.filter(x=>x).length;
   showRes(`<div class="result bad">${s.match1.map((m,k)=>{ if(good[k]) return ""; const ch=s.choices[M.a[k]];
       return `<div class="head">🤔 ${m[0]}＝${ch.t}？<br>${ch.back||m[2]||""}</div>${ch.later?`<div class="later">📜 のちの話：${ch.later}</div>`:""}`; }).join("")}
-    ${nOk?`<div style="margin-top:8px;font-weight:700">もう一方は合っているぞ。</div>`:""}</div>
+    ${nOk?`<div style="margin-top:8px;font-weight:700">${s.match1.length>2?`あとの${nOk}つは、合っているぞ。`:"もう一方は合っているぞ。"}</div>`:""}</div>
     <button class="btn main" onclick="mpRetry()">⏪ こたえなおす</button>`);
 }
 /* 合っていた組はのこして、まちがえた組だけやり直す */

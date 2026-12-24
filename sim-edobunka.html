@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612250336"></script><script src="admin.js?v=202612250336"></script>
+<head><script src="cloud.js?v=202612250340"></script><script src="admin.js?v=202612250340"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸の文化と学問の相談役 ～町人の楽しみと、新しい学び～</title>
@@ -106,13 +106,17 @@ th{background:#f6ecda;font-weight:800}
 .chap-btn:active{transform:translateY(2px)}
 .inbox{margin-top:12px}
 .mdot.show{pointer-events:none}.mdot.show .dot{fill:var(--red)}
-.mpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;align-items:start}
+.mpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px;align-items:start}
 .mpair>div{display:grid;gap:8px}
 .mpb{width:100%;min-height:52px;padding:8px 10px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:12px;cursor:pointer}
 .mpb.sel{border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,53,87,.18)}
 .mpb.p0{background:#e3ecfa;border-color:#5b83c4}.mpb.p1{background:#fbecd2;border-color:#d19a3a}.mpb.p2{background:#f5e1ee;border-color:#b9689a}.mpb.p3{background:#dff0e4;border-color:#5a9a70}
 .mpb.good{border-color:var(--green)}.mpb.ng{border-color:var(--red)}
+.mpb{overflow-wrap:anywhere}
 .mpb .ans{display:block;font-size:14px;margin-top:2px}
+.mpair.many{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}
+.mpair.many .mpr{padding:8px 4px;font-size:16px}
+.mpair.many .mpl{text-align:left;font-size:16px;line-height:1.55;word-break:normal;text-wrap:wrap}
 .inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink)}
 .inbox input:focus{outline:none;border-color:var(--red)}
 .hintbox{margin-top:10px;background:#fff6dc;border:2px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:700}
@@ -208,7 +212,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612250336"></script><script src="hubkit.js?v=202612250336"></script><script src="items.js?v=202612250336"></script><script src="cats.js?v=202612250336"></script><script src="maps.js?v=202612250336"></script><script src="kao.js?v=202612250336"></script><script src="simmaps/sim-edobunka.js?v=1dd9cb2f"></script>
+</script><script src="buddy.js?v=202612250340"></script><script src="hubkit.js?v=202612250340"></script><script src="items.js?v=202612250340"></script><script src="cats.js?v=202612250340"></script><script src="maps.js?v=202612250340"></script><script src="kao.js?v=202612250340"></script><script src="simmaps/sim-edobunka.js?v=1dd9cb2f"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -392,7 +396,12 @@ const CHAPTERS=[
        ["松下村塾","新之助「松下村塾？ 聞いたことのない名前です。西洋の医学を学べる塾ですよ」","松下村塾は、幕末に吉田松陰が長州藩の萩で教えた塾。"]],
     wh:"塾のあった土地の名前が、そのまま塾の名前になっておる。",
     g:[["出島","長崎にあった、オランダ人が住む人工の島。"]],
-    e:"オランダ商館の医者として来日した<mark class='km'>シーボルト</mark>は、長崎の町の外に<mark class='km'>鳴滝塾</mark>を開き、医学や蘭学を教えた。オランダ商館の医者だけれど、オランダ人ではなく<mark class='km'>ドイツ人</mark>だよ。鳴滝塾からは高野長英らが育ち、蘭学がさらにさかんになった。<table><tr><th>蘭学の塾</th><th>開いた人・場所</th><th>学んだ人</th></tr><tr><th>芝蘭堂</th><td>大槻玄沢<br>江戸</td><td>全国から来た蘭学者たち</td></tr><tr><th>鳴滝塾</th><td>シーボルト<br>長崎</td><td>高野長英ら</td></tr><tr><th>適塾</th><td>緒方洪庵<br>大阪</td><td>福沢諭吉・大村益次郎ら</td></tr></table>",k:"シーボルト・鳴滝塾"})
+    e:"オランダ商館の医者として来日した<mark class='km'>シーボルト</mark>は、長崎の町の外に<mark class='km'>鳴滝塾</mark>を開き、医学や蘭学を教えた。オランダ商館の医者だけれど、オランダ人ではなく<mark class='km'>ドイツ人</mark>だよ。鳴滝塾からは高野長英らが育ち、蘭学がさらにさかんになった。<table><tr><th>蘭学の塾</th><th>開いた人・場所</th><th>学んだ人</th></tr><tr><th>芝蘭堂</th><td>大槻玄沢<br>江戸</td><td>全国から来た蘭学者たち</td></tr><tr><th>鳴滝塾</th><td>シーボルト<br>長崎</td><td>高野長英ら</td></tr><tr><th>適塾</th><td>緒方洪庵<br>大阪</td><td>福沢諭吉・大村益次郎ら</td></tr></table>",k:"シーボルト・鳴滝塾"}),
+   SC({y:"江戸の文化と学問のまとめ",who:["📜","寺子屋の先生"],t:"綱吉のころから19世紀はじめまでを、古い順にならべたよ。",q:"①〜④にあてはまる言葉を組み合わせよう",cq:true,m1w:"言葉",
+    m1:[["① 商業が栄え、上方の町人が文化の中心になる", "元禄文化", "先生「①は、5代将軍綱吉のころの文化だよ」"], ["② 洋書の輸入がゆるみ、西洋の医学書を訳す", "解体新書", "先生「②は、杉田玄白や前野良沢たちが訳した本だよ」"], ["③ 外国の教えが入る前の、日本人の心をさぐる", "古事記伝", "先生「③は、本居宣長が35年かけて書いた本だよ」"], ["④ 西洋の学問が広まり、長崎で医者が教える", "鳴滝塾", "先生「④は、シーボルトが開いた塾だよ」"]],
+    c:[["元禄文化"], ["解体新書"], ["古事記伝"], ["鳴滝塾"], ["日光東照宮", "先生「日光東照宮は、①よりも前。徳川家康をまつる建物だよ」", "3代将軍家光のころ、いまのような豪華な姿になった。"]],
+    h:"②と④は蘭学、③は国学の話だよ。",
+    e:"商業が発達して町人が豊かになる → <mark class='km'>元禄文化</mark>が上方で栄える。<br><b>蘭学</b>：吉宗が洋書の輸入をゆるめる → <mark class='km'>解体新書</mark>が出る → 蘭学が広まり、<mark class='km'>鳴滝塾</mark>に各地から若者が集まる。<br><b>国学</b>：日本の古典を研究し、本居宣長が<mark class='km'>古事記伝</mark>を書く。<br>蘭学と国学は、同じころに広まった別々の学問で、一方がもう一方の原因になったわけではないよ。",k:"江戸の文化と学問の流れ"})
   ]}
 ];
 
@@ -774,7 +783,7 @@ function matchHTML(s){
   if(!state.mt||state.mt.k!==cur().ci+"-"+cur().si) state.mt={k:cur().ci+"-"+cur().si,a:s.match1.map(()=>-1),on:0};
   const M=state.mt;
   return `<div class="small" style="margin-top:12px;font-weight:700">左をえらんで、右の${s.match1w||"人物"}をタップしよう（右は余るよ）</div>
-    <div class="mpair"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
+    <div class="mpair${s.match1.length>2?" many":""}"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
     <div>${state.order1.map(i=>{ const k=M.a.indexOf(i); return `<button class="mpb mpr ${k>=0?"p"+k:""}" aria-pressed="${k>=0}" data-i="${i}" onclick="mpRight(${i})">${s.choices[i].t}</button>`; }).join("")}</div></div>
     <button class="btn main" id="mpGo" style="${M.a.every(x=>x>=0)?"":"display:none"}" onclick="submitMatch()">この組み合わせでこたえる ▶</button>`;
 }
@@ -815,7 +824,7 @@ function submitMatch(){
   const nOk=good.filter(x=>x).length;
   showRes(`<div class="result bad">${s.match1.map((m,k)=>{ if(good[k]) return ""; const ch=s.choices[M.a[k]];
       return `<div class="head">🤔 ${m[0]}＝${ch.t}？<br>${ch.back||m[2]||""}</div>${ch.later?`<div class="later">📜 のちの話：${ch.later}</div>`:""}`; }).join("")}
-    ${nOk?`<div style="margin-top:8px;font-weight:700">もう一方は合っているぞ。</div>`:""}</div>
+    ${nOk?`<div style="margin-top:8px;font-weight:700">${s.match1.length>2?`あとの${nOk}つは、合っているぞ。`:"もう一方は合っているぞ。"}</div>`:""}</div>
     <button class="btn main" onclick="mpRetry()">⏪ こたえなおす</button>`);
 }
 /* 合っていた組はのこして、まちがえた組だけやり直す */

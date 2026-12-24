@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612250336"></script><script src="admin.js?v=202612250336"></script>
+<head><script src="cloud.js?v=202612250340"></script><script src="admin.js?v=202612250340"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸の町と産業の相談役 ～三都・街道・村のくらし～</title>
@@ -106,13 +106,17 @@ th{background:#f6ecda;font-weight:800}
 .chap-btn:active{transform:translateY(2px)}
 .inbox{margin-top:12px}
 .mdot.show{pointer-events:none}.mdot.show .dot{fill:var(--red)}
-.mpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;align-items:start}
+.mpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px;align-items:start}
 .mpair>div{display:grid;gap:8px}
 .mpb{width:100%;min-height:52px;padding:8px 10px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:12px;cursor:pointer}
 .mpb.sel{border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,53,87,.18)}
 .mpb.p0{background:#e3ecfa;border-color:#5b83c4}.mpb.p1{background:#fbecd2;border-color:#d19a3a}.mpb.p2{background:#f5e1ee;border-color:#b9689a}.mpb.p3{background:#dff0e4;border-color:#5a9a70}
 .mpb.good{border-color:var(--green)}.mpb.ng{border-color:var(--red)}
+.mpb{overflow-wrap:anywhere}
 .mpb .ans{display:block;font-size:14px;margin-top:2px}
+.mpair.many{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}
+.mpair.many .mpr{padding:8px 4px;font-size:16px}
+.mpair.many .mpl{text-align:left;font-size:16px;line-height:1.55;word-break:normal;text-wrap:wrap}
 .inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink)}
 .inbox input:focus{outline:none;border-color:var(--red)}
 .hintbox{margin-top:10px;background:#fff6dc;border:2px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:700}
@@ -208,7 +212,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612250336"></script><script src="hubkit.js?v=202612250336"></script><script src="items.js?v=202612250336"></script><script src="cats.js?v=202612250336"></script><script src="maps.js?v=202612250336"></script><script src="kao.js?v=202612250336"></script><script src="simmaps/sim-edomachi.js?v=bfca9571"></script>
+</script><script src="buddy.js?v=202612250340"></script><script src="hubkit.js?v=202612250340"></script><script src="items.js?v=202612250340"></script><script src="cats.js?v=202612250340"></script><script src="maps.js?v=202612250340"></script><script src="kao.js?v=202612250340"></script><script src="simmaps/sim-edomachi.js?v=bfca9571"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -529,7 +533,12 @@ const CHAPTERS=[
        ["株仲間","伊兵衛「株仲間は、商人の組合のことじゃろう？」","工場に集めて分業するのが工場制手工業。"]],
     wh:"機械はまだない。作業場（工場）で、手作業で…。",
     g:[["分業","仕事をいくつかに分けて、受けもつこと。"]],
-    e:"18世紀には問屋が<mark class='km'>農民に材料や道具を貸して製品をつくらせ買い取る問屋制家内工業</mark>が広まった。19世紀になると、尾張や大阪周辺の綿織物、桐生・足利の絹織物などで、<mark class='km'>作業場に人を集め、分業</mark>で製品をつくる<mark class='km'>工場制手工業（マニュファクチュア）</mark>も広がった。<br>大きな蔵や道具がいる<mark class='km'>酒づくり</mark>では、もっと早く、江戸時代の前半から、伊丹・池田（今の兵庫県・大阪府）などで、人を集めて分業でつくっていたよ。",k:"問屋制家内工業 → 工場制手工業"})
+    e:"18世紀には問屋が<mark class='km'>農民に材料や道具を貸して製品をつくらせ買い取る問屋制家内工業</mark>が広まった。19世紀になると、尾張や大阪周辺の綿織物、桐生・足利の絹織物などで、<mark class='km'>作業場に人を集め、分業</mark>で製品をつくる<mark class='km'>工場制手工業（マニュファクチュア）</mark>も広がった。<br>大きな蔵や道具がいる<mark class='km'>酒づくり</mark>では、もっと早く、江戸時代の前半から、伊丹・池田（今の兵庫県・大阪府）などで、人を集めて分業でつくっていたよ。",k:"問屋制家内工業 → 工場制手工業"}),
+   SC({y:"江戸の産業のまとめ",who:["📜","寺子屋の先生"],t:"村の仕事のうつりかわりを、古い順にならべたよ。",q:"①〜④にあてはまる言葉を組み合わせよう",cq:true,m1w:"言葉",
+    m1:[["① 田畑を深く耕せるようになり、米がふえる", "備中ぐわ", "先生「①は、先が分かれた鉄の農具だよ」"], ["② ゆとりができ、売るための綿花や紅花を育てる", "商品作物", "先生「②は、お金にかえるために育てる作物のことだよ」"], ["③ 商人が道具や材料を貸し、農家で品物をつくらせる", "問屋制家内工業", "先生「③は、農家が「家の内」でつくるやり方だよ」"], ["④ 働く人を一か所に集め、分業でつくらせる", "工場制手工業", "先生「④は、作業場で、手分けして手でつくるやり方だよ」"]],
+    c:[["備中ぐわ"], ["商品作物"], ["問屋制家内工業"], ["工場制手工業"], ["北前船", "先生「北前船は、つくるしくみではなく、品物を運ぶ船だよ」", "日本海から下関・瀬戸内海を通って、大阪へ品物を運んだ。"]],
+    h:"「自分で食べるため」から「売るため」へ、村の仕事が変わっていくよ。",
+    e:"<mark class='km'>備中ぐわ</mark>などの農具や肥料で、とれる量がふえる → ゆとりができ、売るための<mark class='km'>商品作物</mark>を育てる → 商品作物を材料に、商人が農家で品物をつくらせる（<mark class='km'>問屋制家内工業</mark>） → もっとたくさんつくるため、作業場に人を集める（<mark class='km'>工場制手工業</mark>）。<br>酒づくりのように、早くから人を集めてつくっていた産業もあるよ。",k:"農業の発達から工業への流れ"})
   ]}
 ];
 
@@ -911,7 +920,7 @@ function matchHTML(s){
   if(!state.mt||state.mt.k!==cur().ci+"-"+cur().si) state.mt={k:cur().ci+"-"+cur().si,a:s.match1.map(()=>-1),on:0};
   const M=state.mt;
   return `<div class="small" style="margin-top:12px;font-weight:700">左をえらんで、右の${s.match1w||"人物"}をタップしよう（右は余るよ）</div>
-    <div class="mpair"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
+    <div class="mpair${s.match1.length>2?" many":""}"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
     <div>${state.order1.map(i=>{ const k=M.a.indexOf(i); return `<button class="mpb mpr ${k>=0?"p"+k:""}" aria-pressed="${k>=0}" data-i="${i}" onclick="mpRight(${i})">${s.choices[i].t}</button>`; }).join("")}</div></div>
     <button class="btn main" id="mpGo" style="${M.a.every(x=>x>=0)?"":"display:none"}" onclick="submitMatch()">この組み合わせでこたえる ▶</button>`;
 }
@@ -952,7 +961,7 @@ function submitMatch(){
   const nOk=good.filter(x=>x).length;
   showRes(`<div class="result bad">${s.match1.map((m,k)=>{ if(good[k]) return ""; const ch=s.choices[M.a[k]];
       return `<div class="head">🤔 ${m[0]}＝${ch.t}？<br>${ch.back||m[2]||""}</div>${ch.later?`<div class="later">📜 のちの話：${ch.later}</div>`:""}`; }).join("")}
-    ${nOk?`<div style="margin-top:8px;font-weight:700">もう一方は合っているぞ。</div>`:""}</div>
+    ${nOk?`<div style="margin-top:8px;font-weight:700">${s.match1.length>2?`あとの${nOk}つは、合っているぞ。`:"もう一方は合っているぞ。"}</div>`:""}</div>
     <button class="btn main" onclick="mpRetry()">⏪ こたえなおす</button>`);
 }
 /* 合っていた組はのこして、まちがえた組だけやり直す */

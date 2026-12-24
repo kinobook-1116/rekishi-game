@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612250336"></script><script src="admin.js?v=202612250336"></script>
+<head><script src="cloud.js?v=202612250340"></script><script src="admin.js?v=202612250340"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>明治維新の相談役 ～新しい政府から帝国議会へ～</title>
@@ -106,13 +106,17 @@ th{background:#f6ecda;font-weight:800}
 .chap-btn:active{transform:translateY(2px)}
 .inbox{margin-top:12px}
 .mdot.show{pointer-events:none}.mdot.show .dot{fill:var(--red)}
-.mpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;align-items:start}
+.mpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px;align-items:start}
 .mpair>div{display:grid;gap:8px}
 .mpb{width:100%;min-height:52px;padding:8px 10px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:12px;cursor:pointer}
 .mpb.sel{border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,53,87,.18)}
 .mpb.p0{background:#e3ecfa;border-color:#5b83c4}.mpb.p1{background:#fbecd2;border-color:#d19a3a}.mpb.p2{background:#f5e1ee;border-color:#b9689a}.mpb.p3{background:#dff0e4;border-color:#5a9a70}
 .mpb.good{border-color:var(--green)}.mpb.ng{border-color:var(--red)}
+.mpb{overflow-wrap:anywhere}
 .mpb .ans{display:block;font-size:14px;margin-top:2px}
+.mpair.many{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}
+.mpair.many .mpr{padding:8px 4px;font-size:16px}
+.mpair.many .mpl{text-align:left;font-size:16px;line-height:1.55;word-break:normal;text-wrap:wrap}
 .inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink)}
 .inbox input:focus{outline:none;border-color:var(--red)}
 .hintbox{margin-top:10px;background:#fff6dc;border:2px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:700}
@@ -208,7 +212,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612250336"></script><script src="hubkit.js?v=202612250336"></script><script src="items.js?v=202612250336"></script><script src="cats.js?v=202612250336"></script><script src="maps.js?v=202612250336"></script><script src="kao.js?v=202612250336"></script><script src="simmaps/sim-ito.js?v=dcfeb287"></script>
+</script><script src="buddy.js?v=202612250340"></script><script src="hubkit.js?v=202612250340"></script><script src="items.js?v=202612250340"></script><script src="cats.js?v=202612250340"></script><script src="maps.js?v=202612250340"></script><script src="kao.js?v=202612250340"></script><script src="simmaps/sim-ito.js?v=dcfeb287"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -354,10 +358,10 @@ const CHAPTERS=[
    SC({y:"1873年",t:"わしらが欧米に行っている間に、西郷隆盛どのたちが『朝鮮に開国をせまり、聞かなければ兵を送るべきだ』と言いだした。わしは、国の力をたくわえるのが先だと反対した。",q:"西郷どのたちがとなえた、この考えを何という？",cq:true,ci:["征韓論"],ck:["せいかんろん"],
     c:[["征韓論"], ["尊王攘夷", "大久保「尊王攘夷は、幕末に天皇をうやまい外国を追いはらえ、と言った考えじゃ。いまは、朝鮮の話じゃ」", "尊王攘夷は幕末の考え方。"], ["朝鮮出兵", "大久保「朝鮮出兵は、豊臣秀吉が明を征服しようとして、朝鮮に大軍を送った戦い（文禄・慶長の役）じゃ。いまは実際に兵を送ったことではなく、武力で朝鮮に国交を開かせよう、という考えの名を聞いておる」", "朝鮮出兵は豊臣秀吉の戦い（文禄の役・慶長の役）。征韓論は明治のはじめ、西郷隆盛・板垣退助らが唱えた考えで、大久保らが反対し、実行されなかった。"], ["脱亜論", "大久保「脱亜論？ 聞いたことのない言葉じゃ。朝鮮に兵を送るべきだ、という考えの名じゃ」", "脱亜論は1885年、福沢諭吉の文章とされる。"]],
     h:"朝鮮のことを『韓』と書く。それを『<ruby>征<rt>う</rt></ruby>つ』べし、という論じゃ。",
-    wq:"大久保「意見が通らなかった西郷どのたちは、政府を去った。このあと、どうなると思う？」",
-    w:[["不満をもつ士族が、西郷どのを中心に反乱をおこす"],
-       ["西郷どのは外国へわたり、二度ともどらない","大久保「西郷どのは、ふるさとに帰って、若い士族のために学校を開いたそうじゃ」","鹿児島に帰った西郷は、士族の反乱の中心にかつがれた。",""],
-       ["西郷どのが、東京に新しい幕府を開く","大久保「幕府？ 西郷どのは幕府をたおした側じゃぞ」","鹿児島に帰った西郷は、士族の反乱の中心にかつがれた。",""]],
+    wq:"大久保「意見が通らなかった西郷どのたちは、政府を去った。その結果、どうなった？」",
+    w:[["不満をもつ士族が、西郷どのを中心に反乱をおこした"],
+       ["西郷どのは外国へわたり、二度ともどらなかった","大久保「西郷どのは、ふるさとに帰って、若い士族のために学校を開いたそうじゃ」","鹿児島に帰った西郷は、士族の反乱の中心にかつがれた。",""],
+       ["西郷どのが、東京に新しい幕府を開いた","大久保「幕府？ 西郷どのは幕府をたおした側じゃぞ」","鹿児島に帰った西郷は、士族の反乱の中心にかつがれた。",""]],
     wh:"政府を去った人々のふるさとには、刀や給料などの特権をうばわれた士族が大勢おる…。",
     g:[["開国","外国との行き来や貿易を始めること。"],["士族","もと武士の身分。"],["特権","特別にゆるされた権利。"]],
     e:"1873年、西郷隆盛・板垣退助らは武力で朝鮮に開国をせまる<mark class='km'>征韓論</mark>をとなえたが、欧米から帰国した大久保利通らが<mark class='km'>国内の改革を優先すべき</mark>だと反対し、<mark class='km'>西郷・板垣らは政府を去った</mark>。",k:"征韓論（1873年）"}),
@@ -422,7 +426,12 @@ const CHAPTERS=[
        ["約50％","伊藤「半分？ 女性には選挙権がないし、税をたくさん納める男子だけじゃぞ」","約1.1％にすぎなかった。","1945年、20歳以上のすべての男女に選挙権があたえられ、約50％になる。"]],
     h:"100人のうち、投票できたのは1人ほど…。",
     g:[["華族","もと大名や公家などにあたえられた身分。"],["貴族院","選挙ではなく、皇族・華族や天皇が任命した議員でつくる議院。"]],
-    e:"1890年、第1回の衆議院議員選挙が行われた。有権者は約45万人で、<mark class='km'>全人口の約1.1％</mark>にすぎなかった。同じ年、衆議院と貴族院からなる<mark class='km'>第1回帝国議会</mark>が開かれた。有権者の割合は、普通選挙法（1925年）で約20％、20歳以上の男女になって（1945年）約50％へと広がっていく。",k:"第1回帝国議会（1890年）"})
+    e:"1890年、第1回の衆議院議員選挙が行われた。有権者は約45万人で、<mark class='km'>全人口の約1.1％</mark>にすぎなかった。同じ年、衆議院と貴族院からなる<mark class='km'>第1回帝国議会</mark>が開かれた。有権者の割合は、普通選挙法（1925年）で約20％、20歳以上の男女になって（1945年）約50％へと広がっていく。",k:"第1回帝国議会（1890年）"}),
+   SC({y:"明治維新のまとめ",who:["📜","寺子屋の先生"],t:"新しい政府の出発から憲法までを、古い順にならべたよ。",q:"①〜④にあてはまるできごとを組み合わせよう",cq:true,m1w:"できごと",
+    m1:[["① 藩をなくし、政府の役人に地方を治めさせる", "廃藩置県", "先生「①で、政府が全国を直接治められるようになったよ」"], ["② 収入を安定させるため、土地の値段で税をとる", "地租改正", "先生「②は、税を米でなくお金で納めさせた改革だよ」"], ["③ 特権を失った士族が、西郷をおし立てて戦う", "西南戦争", "先生「③は、士族の最後の大きな反乱だよ」"], ["④ 国会を開く前に、国の大もとのきまりを定める", "大日本帝国憲法", "先生「④は、伊藤博文がドイツなどを手本につくったよ」"]],
+    c:[["廃藩置県"], ["地租改正"], ["西南戦争"], ["大日本帝国憲法"], ["徴兵令", "先生「徴兵令は、20歳以上の男子に、兵役の義務を負わせたきまりだよ」", "1873年。③では、徴兵令で集めた兵が士族をやぶった。"]],
+    h:"③のあと、政府への不満は、武力でなく言論でうったえるようになる。すると、国会が必要になって…。",
+    e:"<mark class='km'>廃藩置県</mark>で全国を直接治める → <mark class='km'>地租改正</mark>でお金を、徴兵令で兵を集め、富国強兵を進める → 特権を失った士族が<mark class='km'>西南戦争</mark>をおこして敗れる → 武力でなく言論でうったえる自由民権運動が、さらに広まる → 政府は国会を開く約束をし、<mark class='km'>大日本帝国憲法</mark>を定める。",k:"新しい政府から憲法への流れ"})
   ]}
 ];
 
@@ -804,7 +813,7 @@ function matchHTML(s){
   if(!state.mt||state.mt.k!==cur().ci+"-"+cur().si) state.mt={k:cur().ci+"-"+cur().si,a:s.match1.map(()=>-1),on:0};
   const M=state.mt;
   return `<div class="small" style="margin-top:12px;font-weight:700">左をえらんで、右の${s.match1w||"人物"}をタップしよう（右は余るよ）</div>
-    <div class="mpair"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
+    <div class="mpair${s.match1.length>2?" many":""}"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
     <div>${state.order1.map(i=>{ const k=M.a.indexOf(i); return `<button class="mpb mpr ${k>=0?"p"+k:""}" aria-pressed="${k>=0}" data-i="${i}" onclick="mpRight(${i})">${s.choices[i].t}</button>`; }).join("")}</div></div>
     <button class="btn main" id="mpGo" style="${M.a.every(x=>x>=0)?"":"display:none"}" onclick="submitMatch()">この組み合わせでこたえる ▶</button>`;
 }
@@ -845,7 +854,7 @@ function submitMatch(){
   const nOk=good.filter(x=>x).length;
   showRes(`<div class="result bad">${s.match1.map((m,k)=>{ if(good[k]) return ""; const ch=s.choices[M.a[k]];
       return `<div class="head">🤔 ${m[0]}＝${ch.t}？<br>${ch.back||m[2]||""}</div>${ch.later?`<div class="later">📜 のちの話：${ch.later}</div>`:""}`; }).join("")}
-    ${nOk?`<div style="margin-top:8px;font-weight:700">もう一方は合っているぞ。</div>`:""}</div>
+    ${nOk?`<div style="margin-top:8px;font-weight:700">${s.match1.length>2?`あとの${nOk}つは、合っているぞ。`:"もう一方は合っているぞ。"}</div>`:""}</div>
     <button class="btn main" onclick="mpRetry()">⏪ こたえなおす</button>`);
 }
 /* 合っていた組はのこして、まちがえた組だけやり直す */

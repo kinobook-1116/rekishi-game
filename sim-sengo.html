@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612250336"></script><script src="admin.js?v=202612250336"></script>
+<head><script src="cloud.js?v=202612250340"></script><script src="admin.js?v=202612250340"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>戦後の相談役 ～占領から沖縄返還まで～</title>
@@ -106,13 +106,17 @@ th{background:#f6ecda;font-weight:800}
 .chap-btn:active{transform:translateY(2px)}
 .inbox{margin-top:12px}
 .mdot.show{pointer-events:none}.mdot.show .dot{fill:var(--red)}
-.mpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;align-items:start}
+.mpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px;align-items:start}
 .mpair>div{display:grid;gap:8px}
 .mpb{width:100%;min-height:52px;padding:8px 10px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:12px;cursor:pointer}
 .mpb.sel{border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,53,87,.18)}
 .mpb.p0{background:#e3ecfa;border-color:#5b83c4}.mpb.p1{background:#fbecd2;border-color:#d19a3a}.mpb.p2{background:#f5e1ee;border-color:#b9689a}.mpb.p3{background:#dff0e4;border-color:#5a9a70}
 .mpb.good{border-color:var(--green)}.mpb.ng{border-color:var(--red)}
+.mpb{overflow-wrap:anywhere}
 .mpb .ans{display:block;font-size:14px;margin-top:2px}
+.mpair.many{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}
+.mpair.many .mpr{padding:8px 4px;font-size:16px}
+.mpair.many .mpl{text-align:left;font-size:16px;line-height:1.55;word-break:normal;text-wrap:wrap}
 .inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink)}
 .inbox input:focus{outline:none;border-color:var(--red)}
 .hintbox{margin-top:10px;background:#fff6dc;border:2px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:700}
@@ -208,7 +212,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612250336"></script><script src="hubkit.js?v=202612250336"></script><script src="items.js?v=202612250336"></script><script src="cats.js?v=202612250336"></script><script src="maps.js?v=202612250336"></script><script src="kao.js?v=202612250336"></script><script src="simmaps/sim-sengo.js?v=f79b1546"></script>
+</script><script src="buddy.js?v=202612250340"></script><script src="hubkit.js?v=202612250340"></script><script src="items.js?v=202612250340"></script><script src="cats.js?v=202612250340"></script><script src="maps.js?v=202612250340"></script><script src="kao.js?v=202612250340"></script><script src="simmaps/sim-sengo.js?v=f79b1546"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -374,7 +378,12 @@ const CHAPTERS=[
     c:[["非核三原則"], ["三国同盟", "佐藤「三国同盟は、戦争前にドイツ・イタリアと結んだ同盟じゃ。核兵器の方針ではない」", "日独伊三国同盟は1940年。"], ["平和五原則", "佐藤「平和五原則は、中国とインドが確認した外交の原則じゃ。わしの方針は、核兵器についての3つの原則じゃ」", "平和五原則は1954年。"], ["五か条の御誓文", "佐藤「それは、明治のはじめの政府の方針じゃ」", "五か条の御誓文は1868年。"]],
     h:"核兵器に『<ruby>非<rt>あら</rt></ruby>ず（ノー）』という、3つの原則じゃ。",
     g:[["核兵器","原子爆弾など、核の力を使った兵器。"],["返還","返すこと。"]],
-    e:"1972年、佐藤栄作内閣のとき<mark class='km'>沖縄が日本に返還された</mark>。佐藤は1967年に、核兵器を『もたず、つくらず、もちこませず』という<mark class='km'>非核三原則</mark>を示し、のちにノーベル平和賞を受けた。同じ1972年、田中角栄内閣は<mark class='km'>日中共同声明</mark>で中国との国交を正常化した。沖縄には、いまも多くのアメリカ軍基地が残っている。",k:"沖縄返還（1972年）"})
+    e:"1972年、佐藤栄作内閣のとき<mark class='km'>沖縄が日本に返還された</mark>。佐藤は1967年に、核兵器を『もたず、つくらず、もちこませず』という<mark class='km'>非核三原則</mark>を示し、のちにノーベル平和賞を受けた。同じ1972年、田中角栄内閣は<mark class='km'>日中共同声明</mark>で中国との国交を正常化した。沖縄には、いまも多くのアメリカ軍基地が残っている。",k:"沖縄返還（1972年）"}),
+   SC({y:"戦後のまとめ",who:["📜","寺子屋の先生"],t:"占領から国際社会への復帰までを、古い順にならべたよ。",q:"①〜④にあてはまるできごとを組み合わせよう",cq:true,m1w:"できごと",
+    m1:[["① 占領のもとで、国の主人公を国民にあらためる", "日本国憲法", "先生「①は、1946年に公布されたよ」"], ["② となりの国の戦争で、物資の注文がふえる", "特需景気", "先生「②で、日本の産業は立ち直り始めたよ」"], ["③ 48か国と講和を結び、独立を取りもどす", "サンフランシスコ平和条約", "先生「③は、1951年に吉田茂首相が結んだよ」"], ["④ ソ連と国交をひらき、世界の国々の仲間に入る", "国際連合への加盟", "先生「④は、1956年のできごとだよ」"]],
+    c:[["日本国憲法"], ["特需景気"], ["サンフランシスコ平和条約"], ["国際連合への加盟"], ["沖縄返還", "先生「沖縄返還は、④よりもあと。③のあとも、沖縄はアメリカに治められていたんだ」", "1972年、佐藤栄作首相のときに日本に返された。"]],
+    h:"④の前、日本の仲間入りに反対していたのは、どこの国だったかな？",
+    e:"占領のもとで民主化が進み、<mark class='km'>日本国憲法</mark>ができる → 朝鮮戦争がおきて<mark class='km'>特需景気</mark>になり、産業が立ち直る → アメリカは日本を味方にしようと独立を急ぎ、<mark class='km'>サンフランシスコ平和条約</mark>が結ばれる → ソ連とは結べず、日ソ共同宣言で国交を回復 → ソ連の反対がなくなり、<mark class='km'>国際連合への加盟</mark>が実現する。",k:"占領から国際社会への復帰の流れ"})
   ]}
 ];
 
@@ -756,7 +765,7 @@ function matchHTML(s){
   if(!state.mt||state.mt.k!==cur().ci+"-"+cur().si) state.mt={k:cur().ci+"-"+cur().si,a:s.match1.map(()=>-1),on:0};
   const M=state.mt;
   return `<div class="small" style="margin-top:12px;font-weight:700">左をえらんで、右の${s.match1w||"人物"}をタップしよう（右は余るよ）</div>
-    <div class="mpair"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
+    <div class="mpair${s.match1.length>2?" many":""}"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
     <div>${state.order1.map(i=>{ const k=M.a.indexOf(i); return `<button class="mpb mpr ${k>=0?"p"+k:""}" aria-pressed="${k>=0}" data-i="${i}" onclick="mpRight(${i})">${s.choices[i].t}</button>`; }).join("")}</div></div>
     <button class="btn main" id="mpGo" style="${M.a.every(x=>x>=0)?"":"display:none"}" onclick="submitMatch()">この組み合わせでこたえる ▶</button>`;
 }
@@ -797,7 +806,7 @@ function submitMatch(){
   const nOk=good.filter(x=>x).length;
   showRes(`<div class="result bad">${s.match1.map((m,k)=>{ if(good[k]) return ""; const ch=s.choices[M.a[k]];
       return `<div class="head">🤔 ${m[0]}＝${ch.t}？<br>${ch.back||m[2]||""}</div>${ch.later?`<div class="later">📜 のちの話：${ch.later}</div>`:""}`; }).join("")}
-    ${nOk?`<div style="margin-top:8px;font-weight:700">もう一方は合っているぞ。</div>`:""}</div>
+    ${nOk?`<div style="margin-top:8px;font-weight:700">${s.match1.length>2?`あとの${nOk}つは、合っているぞ。`:"もう一方は合っているぞ。"}</div>`:""}</div>
     <button class="btn main" onclick="mpRetry()">⏪ こたえなおす</button>`);
 }
 /* 合っていた組はのこして、まちがえた組だけやり直す */

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612250336"></script><script src="admin.js?v=202612250336"></script>
+<head><script src="cloud.js?v=202612250340"></script><script src="admin.js?v=202612250340"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>飛鳥の相談役 ～聖徳太子から持統天皇へ～</title>
@@ -106,13 +106,17 @@ th{background:#f6ecda;font-weight:800}
 .chap-btn:active{transform:translateY(2px)}
 .inbox{margin-top:12px}
 .mdot.show{pointer-events:none}.mdot.show .dot{fill:var(--red)}
-.mpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;align-items:start}
+.mpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px;align-items:start}
 .mpair>div{display:grid;gap:8px}
 .mpb{width:100%;min-height:52px;padding:8px 10px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:12px;cursor:pointer}
 .mpb.sel{border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,53,87,.18)}
 .mpb.p0{background:#e3ecfa;border-color:#5b83c4}.mpb.p1{background:#fbecd2;border-color:#d19a3a}.mpb.p2{background:#f5e1ee;border-color:#b9689a}.mpb.p3{background:#dff0e4;border-color:#5a9a70}
 .mpb.good{border-color:var(--green)}.mpb.ng{border-color:var(--red)}
+.mpb{overflow-wrap:anywhere}
 .mpb .ans{display:block;font-size:14px;margin-top:2px}
+.mpair.many{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}
+.mpair.many .mpr{padding:8px 4px;font-size:16px}
+.mpair.many .mpl{text-align:left;font-size:16px;line-height:1.55;word-break:normal;text-wrap:wrap}
 .inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink)}
 .inbox input:focus{outline:none;border-color:var(--red)}
 .hintbox{margin-top:10px;background:#fff6dc;border:2px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:700}
@@ -208,7 +212,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612250336"></script><script src="hubkit.js?v=202612250336"></script><script src="items.js?v=202612250336"></script><script src="cats.js?v=202612250336"></script><script src="maps.js?v=202612250336"></script><script src="kao.js?v=202612250336"></script><script src="simmaps/sim-asuka.js?v=64e9b0f1"></script>
+</script><script src="buddy.js?v=202612250340"></script><script src="hubkit.js?v=202612250340"></script><script src="items.js?v=202612250340"></script><script src="cats.js?v=202612250340"></script><script src="maps.js?v=202612250340"></script><script src="kao.js?v=202612250340"></script><script src="simmaps/sim-asuka.js?v=64e9b0f1"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -421,7 +425,12 @@ const CHAPTERS=[
        ["都づくりがかんたんになり、人々の負担がとても軽くなる", "天皇「いや、これほど大きな都じゃ。道をつくり、役所を建てるのに、多くの人々にはたらいてもらわねばならぬ」", "藤原京は、道路を碁盤の目のように区切った大きな都だった。"]],
     wh:"都には、天皇の住まいのほかに、政治の仕事をするところもつくるのじゃ。そこではたらくのは、だれかのう？",
     g:[["本格的","正式で、しっかりしたものであること。"],["碁盤の目","たてと横の道がまっすぐ交わっているようす。"]],
-    e:"694年、<mark class='km'>持統天皇</mark>は飛鳥の北に、<mark class='km'>日本で最初の本格的な都・藤原京</mark>を築いた。三代の天皇の都となった。<br><br>👑 <b>豪族の力は？</b> 豪族は都の役所ではたらく<mark class='km'>役人</mark>になっていった。いなくなったのではなく、役割が変わったのである。このあと701年の大宝律令で、中央集権のしくみが整う。",k:"藤原京（694年）"})
+    e:"694年、<mark class='km'>持統天皇</mark>は飛鳥の北に、<mark class='km'>日本で最初の本格的な都・藤原京</mark>を築いた。三代の天皇の都となった。<br><br>👑 <b>豪族の力は？</b> 豪族は都の役所ではたらく<mark class='km'>役人</mark>になっていった。いなくなったのではなく、役割が変わったのである。このあと701年の大宝律令で、中央集権のしくみが整う。",k:"藤原京（694年）"}),
+   SC({y:"飛鳥時代のまとめ",who:["📜","寺子屋の先生"],t:"聖徳太子から天武天皇までを、古い順にならべたよ。",q:"①〜④にあてはまるできごとを組み合わせよう",cq:true,m1w:"できごと",
+    m1:[["① 家柄でなく、才能や手がらで役人をえらぶ", "冠位十二階", "先生「①は、かんむりの色で位をしめすしくみだよ」"], ["② 力を強めすぎた蘇我氏をたおし、国を立て直す", "大化の改新", "先生「②は、中大兄皇子と中臣鎌足が始めた改革だよ」"], ["③ ほろぼされた百済を助けようと、海をわたる", "白村江の戦い", "先生「③は、唐と新羅の連合軍に負けた戦いだよ」"], ["④ 天智天皇のなくなったあと、身内が争う", "壬申の乱", "先生「④は、大海人皇子が勝った戦いだよ」"]],
+    c:[["冠位十二階"], ["大化の改新"], ["白村江の戦い"], ["壬申の乱"], ["遣隋使", "先生「遣隋使は、①のあと、進んだ制度を学ぶために送った使いだよ」", "607年、小野妹子が遣隋使として隋へわたった。"]],
+    h:"豪族の力をおさえ、天皇を中心にまとまった国をつくりたい。その目標が、ずっと続いているよ。",
+    e:"豪族の力が強い → <mark class='km'>冠位十二階</mark>で、天皇のもとではたらく役人を育てる → 蘇我氏が力を強めすぎる → <mark class='km'>大化の改新</mark>で、天皇中心の国をめざす → <mark class='km'>白村江の戦い</mark>に負け、守りを固めて国のまとまりを急ぐ → <mark class='km'>壬申の乱</mark>に勝った天武天皇のもとで、天皇の力が強まる。<br>どれも、<mark class='km'>天皇を中心にまとまった国づくり</mark>につながっているよ。",k:"天皇中心の国づくりの流れ"})
   ]}
 ];
 
@@ -803,7 +812,7 @@ function matchHTML(s){
   if(!state.mt||state.mt.k!==cur().ci+"-"+cur().si) state.mt={k:cur().ci+"-"+cur().si,a:s.match1.map(()=>-1),on:0};
   const M=state.mt;
   return `<div class="small" style="margin-top:12px;font-weight:700">左をえらんで、右の${s.match1w||"人物"}をタップしよう（右は余るよ）</div>
-    <div class="mpair"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
+    <div class="mpair${s.match1.length>2?" many":""}"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
     <div>${state.order1.map(i=>{ const k=M.a.indexOf(i); return `<button class="mpb mpr ${k>=0?"p"+k:""}" aria-pressed="${k>=0}" data-i="${i}" onclick="mpRight(${i})">${s.choices[i].t}</button>`; }).join("")}</div></div>
     <button class="btn main" id="mpGo" style="${M.a.every(x=>x>=0)?"":"display:none"}" onclick="submitMatch()">この組み合わせでこたえる ▶</button>`;
 }
@@ -844,7 +853,7 @@ function submitMatch(){
   const nOk=good.filter(x=>x).length;
   showRes(`<div class="result bad">${s.match1.map((m,k)=>{ if(good[k]) return ""; const ch=s.choices[M.a[k]];
       return `<div class="head">🤔 ${m[0]}＝${ch.t}？<br>${ch.back||m[2]||""}</div>${ch.later?`<div class="later">📜 のちの話：${ch.later}</div>`:""}`; }).join("")}
-    ${nOk?`<div style="margin-top:8px;font-weight:700">もう一方は合っているぞ。</div>`:""}</div>
+    ${nOk?`<div style="margin-top:8px;font-weight:700">${s.match1.length>2?`あとの${nOk}つは、合っているぞ。`:"もう一方は合っているぞ。"}</div>`:""}</div>
     <button class="btn main" onclick="mpRetry()">⏪ こたえなおす</button>`);
 }
 /* 合っていた組はのこして、まちがえた組だけやり直す */
