@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612241847"></script><script src="admin.js?v=202612241847"></script>
+<head><script src="cloud.js?v=202612241854"></script><script src="admin.js?v=202612241854"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>室町の相談役 ～室町時代～</title>
@@ -196,7 +196,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612241847"></script><script src="hubkit.js?v=202612241847"></script><script src="items.js?v=202612241847"></script><script src="cats.js?v=202612241847"></script><script src="maps.js?v=202612241847"></script><script src="kao.js?v=202612241847"></script><script src="simmaps/muromachi-soudan.js?v=5ddf5c0c"></script>
+</script><script src="buddy.js?v=202612241854"></script><script src="hubkit.js?v=202612241854"></script><script src="items.js?v=202612241854"></script><script src="cats.js?v=202612241854"></script><script src="maps.js?v=202612241854"></script><script src="kao.js?v=202612241854"></script><script src="simmaps/muromachi-soudan.js?v=5ddf5c0c"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -700,7 +700,7 @@ const CHAPTERS=[
        ["神社の本殿","義政「神社は神をまつる所じゃ。書院造は、人がくらす部屋のつくりじゃぞ。いまのみなの家にも…」","書院造は、今の日本の住まい（和室）のもと。"]],
     wh:"たたみ・障子・ふすま・床の間…。あなたの家にもあるかな？",
     g:[["書院造","たたみ・障子・ふすま・床の間などがある部屋のつくり。"],["山荘","山の中の別荘。"]],
-    e:"足利義政は書院造と禅寺風の<mark class='km'>銀閣（慈照寺）</mark>を建てた。書院造は、たたみがしきつめられ、障子や違いだななどがあり、<mark class='km'>今日の日本の住まいのもと</mark>になっている。このころの文化を<mark class='km'>東山文化</mark>という。",k:"東山文化・銀閣・書院造"}),
+    e:"足利義政は書院造と禅寺風の<mark class='km'>銀閣（慈照寺）</mark>を建てた。書院造は、たたみがしきつめられ、障子や違いだななどがあり、<mark class='km'>今日の日本の住まいのもと</mark>になっている。このころの文化を<mark class='km'>東山文化</mark>という。「銀閣寺」は通称で、寺の正式な名前は慈照寺。",k:"東山文化・銀閣・書院造"}),
    SC({y:"1400年代後半",who:["🖌️","画僧・雪舟"],t:"わたしは中国（明）にわたって絵を学んできた。墨のこい・うすいだけで山や川をえがく絵を、日本で大成させたい。この絵を何という？",
     c:[["水墨画"],
        ["浮世絵","雪舟は版木をほって、色をぬり分ける絵を刷りはじめた。だが、墨のこい・うすいだけの美しさは…","雪舟が大成させたのは水墨画。","消えた墨の色｜雪舟の絵は生まれず、墨だけでえがく名人は日本にあらわれなかった。"],
@@ -989,7 +989,7 @@ function mixOK(ans,kana,nv){
 function submitInput(){
   if(state.answered) return;
   const el = document.getElementById("ansIn"); if(!el) return;
-  const v = el.value; const nv = norm(v);
+  const v = el.value; const inp0 = stepInput(cur().s, state.step); const nv = window.HUBSAME ? HUBSAME(inp0.ans, norm(v), norm) : norm(v);
   if(!nv){ document.getElementById("hint").innerHTML='<div class="hintbox">答えを入力してね</div>'; return; }
   const {s} = cur(); const step=state.step; const inp = stepInput(s, step);
   if(!inp.ans.concat(inp.kana).some(a=>norm(a)===nv)&&window.HUBNEAR&&HUBNEAR(inp.ans,nv,norm,inp.kana)){ document.getElementById("hint").innerHTML=`<div class="hintbox">${HUBNEARMSG}</div>`; return; }
