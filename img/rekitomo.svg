@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 吹き出し -->
+  <path d="M14 4h36a11 11 0 0 1 11 11v28a11 11 0 0 1-11 11H29L16 62.500V54h-2A11 11 0 0 1 3 43V15A11 11 0 0 1 14 4z" fill="#d8452f"/>
+  <!-- 着物 -->
+  <path d="M13 54q1-10 13-12h12q12 2 13 12z" fill="#1d3557"/>
+  <path d="M25.500 42L32 51l6.500-9z" fill="#fffdf8"/>
+  <!-- まげ -->
+  <path d="M28.500 15.500q-1-8 3.500-8t3.500 8z" fill="#2a2224"/>
+  <path d="M28 13.200h8" stroke="#f5d77a" stroke-width="2" stroke-linecap="round"/>
+  <!-- 耳・髪・顔 -->
+  <circle cx="18.500" cy="31" r="3.200" fill="#f0c9ae"/><circle cx="45.500" cy="31" r="3.200" fill="#f0c9ae"/>
+  <path d="M18 29q-1-15 14-15t14 15z" fill="#2a2224"/>
+  <path d="M20 29q0-4 4-7.500q8-3 16 0q4 3.500 4 7.500v3q-1 12-12 12T20 32z" fill="#fbe3d0"/>
+  <!-- まゆ・目・ほお・口 -->
+  <path d="M23.500 26q2.500-2 5 0M35.500 26q2.500-2 5 0" fill="none" stroke="#2a2224" stroke-width="1.800" stroke-linecap="round"/>
+  <circle cx="26.200" cy="31" r="2" fill="#2a2224"/><circle cx="37.800" cy="31" r="2" fill="#2a2224"/>
+  <circle cx="23" cy="35.500" r="2.200" fill="#f4a896" opacity=".8"/><circle cx="41" cy="35.500" r="2.200" fill="#f4a896" opacity=".8"/>
+  <path d="M28 36.500q4 5 8 0z" fill="#b8402f"/>
+</svg>
