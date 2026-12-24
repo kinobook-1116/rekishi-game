@@ -2,7 +2,7 @@
 使い方: python3 tools/kao/kao.py   （顔のない人物がいれば名前を出す。その人はゲームでは絵文字のまま）
 部品（服・髪・かぶり物・ひげ）を組み合わせ、H("ファイル名","人物の名前|別の書き方",部品…) で1人。
 同じ名前で時代がちがう人は "sim-war2:記録係" のように、相談役のidを前に付ける。
-絵は自作（いらすとや風の雰囲気だけ。写し・なぞりはしない）。昭和の首相は本人に似せない。"""
+絵は自作（いらすとや風の雰囲気だけ。写し・なぞりはしない）。"""
 import os
 L="#5b4035"; SKIN="#fbe0c8"; SK2="#f3cdb0"; BK="#4a403f"; W="#fffdf8"
 S=f'stroke="{L}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"'
@@ -121,6 +121,8 @@ def bowler(): return p("M29 30C27 6 38 3 50 3S73 6 71 30Z","#6a5a50")+p("M19 29C
 def nakaore(c): return p("M28 30C29 10 34 4 42 6Q50 11 58 6C66 4 71 10 72 30Z",c)+p("M28 24C40 29 60 29 72 24V31H28Z",BK)+p("M12 31C28 40 72 40 88 31C80 26 74 28 72 29C58 34 42 34 28 29C26 28 20 26 12 31Z",c)
 def seibou(c,obi="#eabf4f",mon=None): # 制帽
     return MOMI+p("M20 21C24 8 38 6 50 6S76 8 80 21L74 31H26Z",c)+p("M26 25C40 20 60 20 74 25V34C62 29 38 29 26 34Z",obi)+p("M27 33C38 28 62 28 73 33C68 41 32 41 27 33Z","#3f3a3d")+e(50,17,3.6,3.6,mon or "#eabf4f")
+def usuge(c):           # 頭の上がうすい髪（横に少しと、上に数本）
+    return mir(p("M25 54C20 50 19 40 25 36C29 34 31 37 30 41C29 46 27 50 25 54Z",c))+p("M37 27Q46 20 62 25M40 30Q50 24 64 29",s=f'stroke="{c}" stroke-width="2" stroke-linecap="round"')
 def herumetto(): return MOMI+p("M23 34C21 14 35 7 50 7S79 14 77 34Z","#f2d25c")+p("M18 34C36 28 64 28 82 34C80 39 72 37 50 36S20 39 18 34Z","#f2d25c")+p("M50 7V29",s=S.replace('"2"','"1.4"'))
 def megane(): return mir(e(40.5,52,7.2,6.6,"none",'stroke="#5b4035" stroke-width="1.7"')+p("M33.3 51L26 49",s='stroke="#5b4035" stroke-width="1.7"'))+p("M47.7 51Q50 49.5 52.3 51",s='stroke="#5b4035" stroke-width="1.7"')
 # 服
@@ -293,9 +295,9 @@ H("terauchi","首相・寺内正毅",gunpuku("#8a7f5a"),K("futo",kuchi="kiri",mc
 H("raicho","平塚らいてう",kimono("#8a6aa0","#f0dfe8"),K("hoso",kuchi="beni",beni=True,mimi=False),sokuhatsu(),SC=1.03)
 H("kato","加藤高明",youfuku("#3f4350","nekutai","#a5483a"),K(mc=NEZU,toshi=True),kh(NEZU),yokowake(NEZU))
 H("tokyo_yakunin","東京の役人",gunpuku("#3f4350",False),K(),kh(BK),seibou("#3f4350","#6a6f7c"),SC=1.0)
-# ==== 昭和 ==== （首相は本人に似せない）
-H("shusho","吉田茂",youfuku("#6b7280","nekutai","#b5483a"),K(mc="#6f6763",toshi=True),yokowake(NEZU))
-H("shusho2","首相・鳩山一郎",youfuku("#5a4f48","nekutai","#4f6a8c"),K(mc=HAI,toshi=True),tate(SHIRO))
+# ==== 昭和 ====
+H("shusho","吉田茂",youfuku("#6b7280","nekutai","#b5483a"),K(mc="#6f6763",toshi=True),usuge(NEZU),megane(),sx=1.04)
+H("shusho2","首相・鳩山一郎",youfuku("#5a4f48","nekutai","#4f6a8c"),K(mc=HAI,toshi=True),tate(SHIRO),megane())
 H("shusho3","佐藤栄作",youfuku("#4a5468","nekutai","#5f7a5a"),K(),usui(BK))
 H("norin","農林省の役人",youfuku("#8a7f6a","nekutai","#5a6a4a"),K(),tate(BK),megane())
 H("kojo","大阪の工場の社長",sagyou("#8fa3a8"),K("futo",toshi=True),tate(NEZU),sx=1.05)
