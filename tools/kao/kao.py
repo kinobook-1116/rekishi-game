@@ -250,7 +250,7 @@ H("rinzo","探検家・間宮林蔵",kimono("#5a7a6a"),K("futo"),MOMI,kasa(),SC=
 H("uraga","浦賀奉行所の役人",haori("#4f5d78"),K("komari"),MOMI,jingasa(),SC=.95)
 H("hakone","箱根の関所の役人",haori("#7a5a3c"),K("futo",kuchi="kiri"),MOMI,jingasa("#7a4038"),SC=.95)
 cho("harimaya","大阪の商人・播磨屋",haori("#3f6a7a","#d9c08a"))
-cho("tenmaya","上方の大商人・天満屋",haori("#8a4f6a","#e8d5a0"),f=K(toshi=True),sx=1.07)
+cho("tenmaya","大商人・天満屋",haori("#8a4f6a","#e8d5a0"),f=K(toshi=True),sx=1.07)
 cho("ihei","村の名主・伊兵衛",haori("#6a6a4a","#b8a880"),f=K("futo",toshi=True))
 H("wakai_isha","江戸の若い医者",haori("#5a7f73"),K(),mage(),SC=1.0)
 cho("machibugyo","江戸の町奉行",kamishimo("#3f4a5e"),f=K("futo",kuchi="kiri"))

@@ -23,6 +23,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 ウィルソン,ウィルソン,○,taisho-demo
 ウィルソン,ウイルソン,○,taisho-demo
 ウィルソン,ウッドロー・ウィルソン,○,taisho-demo
+ウィルソン,ウィルスン,○,taisho-demo
+ウィルソン,ウイルスン,○,taisho-demo
+ウィルソン,ウィルソン大統領,○,taisho-demo
 キリシタン,キリシタン,○,azuchi
 キリシタン,キリスト教徒,×,azuchi
 キリシタン,キリシタン大名,○,azuchi
@@ -35,10 +38,14 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 サラエボ,サラエボ,○,taisho-demo
 サラエボ,サラエボ事件,○,taisho-demo
 サラエボ,サラエヴォ,○,taisho-demo
+サラエボ,サラエヴォ事件,○,taisho-demo
+サラエボ,サライェヴォ,○,taisho-demo
+サラエボ,サライエボ,○,taisho-demo
 サンフランシスコ,サンフランシスコ,○,sim-sengo
 サンフランシスコ,サンフランシスコ平和条約,×,sim-sengo
 サンフランシスコ,サンフランシスコ講和条約,×,sim-sengo
 サンフランシスコ,サンフランシスコ講和会議,×,sim-sengo
+サンフランシスコ,サンフランシスコ市,○,sim-sengo
 サンフランシスコ平和条約,サンフランシスコ平和条約,○,drill-showa2
 サンフランシスコ平和条約,サンフランシスコ講和条約,○,drill-showa2
 サンフランシスコ平和条約,対日平和条約,○,drill-showa2
@@ -47,90 +54,150 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 サンフランシスコ平和条約,対日講和条約,○,drill-showa2
 サンフランシスコ平和条約,連合国との平和条約,○,drill-showa2
 シャクシャイン,シャクシャイン,○,drill-edo1
+シャクシャイン,シャクシャインの戦い,○,drill-edo1
+シャクシャイン,シャクシャン,書き直し,drill-edo1
 シーボルト,シーボルト,○,drill-edo2 edo-bunka
 シーボルト,フィリップ・シーボルト,○,drill-edo2 edo-bunka
+シーボルト,ジーボルト,○,drill-edo2 edo-bunka
+シーボルト,シーボルド,○,drill-edo2 edo-bunka
+シーボルト,シボルト,○,drill-edo2 edo-bunka
 ターヘル,ターヘル,○,edo-bunka
 ターヘル,ターヘル・アナトミア,○,edo-bunka
+ターヘル,ターヘルアナトミア,○,edo-bunka
 デモクラシー,デモクラシー,○,taisho-demo
 デモクラシー,大正デモクラシー,○,taisho-demo
+デモクラシー,デモクラシ,○,taisho-demo
+デモクラシー,大正デモクラシ,○,taisho-demo
 ドイツ,ドイツ,○,sim-ito
 ドイツ,プロイセン,○,sim-ito
 ドイツ,プロシア,○,sim-ito
 ドイツ,ドイツ帝国,○,sim-ito
+ドイツ,ドイツ国,○,sim-ito
 ハリス,ハリス,○,drill-bakumatsu kurofune
 ハリス,タウンゼント・ハリス,○,drill-bakumatsu kurofune
+ハリス,ハリース,○,drill-bakumatsu kurofune
 ヒトラー,ヒトラー,○,drill-showa1 showa1-sensou
 ヒトラー,ヒットラー,○,drill-showa1 showa1-sensou
 ヒトラー,アドルフ・ヒトラー,○,drill-showa1 showa1-sensou
+ヒトラー,ヒトラ,○,drill-showa1 showa1-sensou
+ヒトラー,ヒットラ,○,drill-showa1 showa1-sensou
 フビライ=ハン,フビライ=ハン,○,drill-kamakura kamakura-bushi sim-mongol
 フビライ=ハン,フビライ,○,drill-kamakura kamakura-bushi sim-mongol
 フビライ=ハン,クビライ,○,drill-kamakura kamakura-bushi sim-mongol
 フビライ=ハン,フビライ・ハーン,○,drill-kamakura kamakura-bushi sim-mongol
 フビライ=ハン,クビライ・カアン,○,drill-kamakura kamakura-bushi sim-mongol
+フビライ=ハン,フビライ・カン,○,drill-kamakura kamakura-bushi sim-mongol
+フビライ=ハン,フビライ・カアン,○,drill-kamakura kamakura-bushi sim-mongol
+フビライ=ハン,フビライハーン,○,drill-kamakura kamakura-bushi sim-mongol
+フビライ=ハン,クビライハン,○,drill-kamakura kamakura-bushi sim-mongol
 フランシスコ=ザビエル,フランシスコ=ザビエル,○,drill-azuchi
+フランシスコ=ザビエル,ザビエル,○,drill-azuchi
+フランシスコ=ザビエル,ザヴィエル,○,drill-azuchi
+フランシスコ=ザビエル,ザビエール,○,drill-azuchi
+フランシスコ=ザビエル,フランシスコ・ザヴィエル,○,drill-azuchi
+フランシスコ=ザビエル,フランシス・ザビエル,○,drill-azuchi
 フランシスコ・ザビエル,フランシスコ・ザビエル,○,azuchi
 フランシスコ・ザビエル,ザビエル,○,azuchi
 フランシスコ・ザビエル,フランシスコ・デ・ザビエル,○,azuchi
 フランシスコ・ザビエル,フランシスコザビエル,○,azuchi
+フランシスコ・ザビエル,ザヴィエル,○,azuchi
+フランシスコ・ザビエル,ザビエール,○,azuchi
+フランシスコ・ザビエル,シャビエル,○,azuchi
+フランシスコ・ザビエル,ハビエル,○,azuchi
+フランシスコ・ザビエル,フランシスコ・ザヴィエル,○,azuchi
+フランシスコ・ザビエル,フランシス・ザビエル,○,azuchi
+フランシスコ・ザビエル,ザビル,書き直し,azuchi
 ベルサイユ,ベルサイユ,○,taisho-demo
 ベルサイユ,ベルサイユ条約,○,taisho-demo
+ベルサイユ,ヴェルサイユ,○,taisho-demo
+ベルサイユ,ヴェルサイユ条約,○,taisho-demo
 ベルサイユ条約,ベルサイユ条約,○,drill-taisho
 ベルサイユ条約,ヴェルサイユ条約,○,drill-taisho
 ベルサイユ条約,ベルサイユ講和条約,○,drill-taisho
 ベルサイユ条約,ベルサイユ平和条約,○,drill-taisho
 ベルサイユ条約,ヴェルサイユ講和条約,○,drill-taisho
+ベルサイユ条約,ヴェルサイユ平和条約,○,drill-taisho
+ベルサイユ条約,ベルサイユの条約,○,drill-taisho
 ペリー,ペリー,○,drill-bakumatsu kurofune
 ペリー,マシュー・ペリー,○,drill-bakumatsu kurofune
 ペリー,ペリー提督,○,drill-bakumatsu kurofune
 ペリー,ペルリ,○,drill-bakumatsu kurofune
+ペリー,ペリイ,○,drill-bakumatsu kurofune
+ペリー,ペリ,書き直し,drill-bakumatsu kurofune
 ポツダム,ポツダム,○,showa1-sensou
 ポツダム,ポツダム宣言,○,showa1-sensou
+ポツダム,ポツタム,○,showa1-sensou
 ポツダム宣言,ポツダム宣言,○,drill-showa1 sim-war2
 ポツダム宣言,ポツダムの宣言,○,drill-showa1 sim-war2
 ポツダム宣言,玉音放送,×,drill-showa1 sim-war2
 ポツダム宣言,カイロ宣言,×,drill-showa1 sim-war2
 ポツダム宣言,ポツダム共同宣言,○,drill-showa1 sim-war2
+ポツダム宣言,ポツタム宣言,○,drill-showa1 sim-war2
 ポーツマス条約,ポーツマス条約,○,drill-meiji
 ポーツマス条約,日露講和条約,○,drill-meiji
 ポーツマス条約,ポーツマス講和条約,○,drill-meiji
 ポーツマス条約,ポーツマス平和条約,○,drill-meiji
 ポーツマス条約,日露平和条約,○,drill-meiji
+ポーツマス条約,ポーツマス講和,○,drill-meiji
+ポーツマス条約,ポツマス条約,書き直し,drill-meiji
+ポーツマス条約,ポーツマツ条約,書き直し,drill-meiji
 マッカーサー,マッカーサー,○,drill-showa2 showa2-sengo sim-sengo
 マッカーサー,ダグラス・マッカーサー,○,drill-showa2 showa2-sengo sim-sengo
 マッカーサー,マッカーサー元帥,○,drill-showa2 showa2-sengo sim-sengo
+マッカーサー,マッカーサ,○,drill-showa2 showa2-sengo sim-sengo
+マッカーサー,マックアーサー,○,drill-showa2 showa2-sengo sim-sengo
+マッカーサー,マッカサー,○,drill-showa2 showa2-sengo sim-sengo
+マッカーサー,マッカーサー司令官,○,drill-showa2 showa2-sengo sim-sengo
 マルコ=ポーロ,マルコ=ポーロ,○,drill-kamakura kamakura-bushi
 マルコ=ポーロ,マルコポーロ,○,drill-kamakura kamakura-bushi
 マルコ=ポーロ,マルコ・ポーロ,○,drill-kamakura kamakura-bushi
 マルコ=ポーロ,マルコ,書き直し,drill-kamakura kamakura-bushi
+マルコ=ポーロ,マルコ・ポロ,○,drill-kamakura kamakura-bushi
+マルコ=ポーロ,マルコポロ,○,drill-kamakura kamakura-bushi
 ミッドウェー海戦,ミッドウェー海戦,○,drill-showa1 showa1-sensou
 ミッドウェー海戦,ミッドウェイ海戦,○,drill-showa1 showa1-sensou
 ミッドウェー海戦,ミッドウェーの戦い,○,drill-showa1 showa1-sensou
+ミッドウェー海戦,ミッドウェ海戦,○,drill-showa1 showa1-sensou
+ミッドウェー海戦,ミッドウェーの海戦,○,drill-showa1 showa1-sensou
+ミッドウェー海戦,ミドウェー海戦,書き直し,drill-showa1 showa1-sensou
 モリソン,モリソン,○,kurofune
 モリソン,モリソン号,○,kurofune
-モリソン号事件,モリソン号事件,○,drill-edo2 drill-bakumatsu
-モリソン号事件,モリソン号,書き直し,drill-edo2 drill-bakumatsu
+モリソン,モリスン,○,kurofune
+モリソン号事件,モリソン号事件,○,drill-bakumatsu drill-edo2
+モリソン号事件,モリソン号,書き直し,drill-bakumatsu drill-edo2
+モリソン号事件,モリスン号事件,○,drill-bakumatsu drill-edo2
 モース,モース,○,genshi-kuni
 モース,エドワード・モース,○,genshi-kuni
+モース,モース博士,○,genshi-kuni
 ヤマト政権,ヤマト政権,○,genshi-kuni
 ヤマト政権,大和政権,○,genshi-kuni
 ヤマト政権,ヤマト王権,○,genshi-kuni
 ヤマト政権,大和朝廷,○,genshi-kuni
 ヤマト政権,大和王権,○,genshi-kuni
 ヤマト政権,やまと政権,○,genshi-kuni
-ラクスマン,ラクスマン,○,drill-edo2 drill-bakumatsu kurofune
-ラクスマン,アダム・ラクスマン,○,drill-edo2 drill-bakumatsu kurofune
-ラクスマン,ラックスマン,○,drill-edo2 drill-bakumatsu kurofune
+ヤマト政権,やまと王権,○,genshi-kuni
+ラクスマン,ラクスマン,○,drill-bakumatsu drill-edo2 kurofune
+ラクスマン,アダム・ラクスマン,○,drill-bakumatsu drill-edo2 kurofune
+ラクスマン,ラックスマン,○,drill-bakumatsu drill-edo2 kurofune
+ラクスマン,ラスクマン,書き直し,drill-bakumatsu drill-edo2 kurofune
 ラジオ放送,ラジオ放送,○,drill-taisho
 ラジオ放送,ラジオ,○,drill-taisho
+ラジオ放送,ラヂオ放送,○,drill-taisho
 リットン,リットン,○,showa1-sensou sim-war2
 リットン,リットン調査団,○,showa1-sensou sim-war2
+リットン,リトン,○,showa1-sensou sim-war2
+リットン,リットン卿,○,showa1-sensou sim-war2
 レザノフ,レザノフ,○,kurofune
 レザノフ,ニコライ・レザノフ,○,kurofune
+レザノフ,レザーノフ,○,kurofune
+レザノフ,レザノヴ,○,kurofune
 ロシア,ロシア,○,taisho-demo
 ロシア,ロシア帝国,○,taisho-demo
 ロシア,ロシア革命,○,taisho-demo
+ロシア,ロシヤ,○,taisho-demo
 ロシア革命,ロシア革命,○,drill-taisho
 ロシア革命,ロシアの革命,○,drill-taisho
+ロシア革命,ロシヤ革命,○,drill-taisho
 ワカタケル大王,ワカタケル大王,○,genshi-kuni sim-genshi
 ワカタケル大王,ワカタケル,○,genshi-kuni sim-genshi
 ワカタケル大王,雄略天皇,○,genshi-kuni sim-genshi
@@ -321,8 +388,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 元寇,元の襲来,○,drill-kamakura kamakura-bushi
 元明天皇,元明天皇,○,nara-miyako
 元明天皇,元明女帝,○,nara-miyako
-元禄文化,元禄文化,○,drill-edo1
-元禄文化,元禄の文化,○,drill-edo1
+元禄文化,元禄文化,○,drill-edo1 sim-edobunka
+元禄文化,元禄の文化,○,drill-edo1 sim-edobunka
 光明皇后,光明皇后,○,drill-nara nara-miyako
 光明皇后,光明子,○,drill-nara nara-miyako
 入鉄砲に出女,入鉄砲に出女,○,edo-shonin sim-edomachi
@@ -878,6 +945,15 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 工場制手工業,工場制手工業,○,drill-edo2 edo-shonin sim-edomachi
 工場制手工業,マニュファクチュア,問題文の言葉,drill-edo2 edo-shonin
 工場制手工業,工場制手工業（マニュファクチュア）,○,drill-edo2 edo-shonin sim-edomachi
+工場制手工業,マニファクチュア,○,drill-edo2 edo-shonin sim-edomachi
+工場制手工業,マニュファクチャー,○,drill-edo2 edo-shonin sim-edomachi
+工場制手工業,マニュファクチャ,○,drill-edo2 edo-shonin sim-edomachi
+工場制手工業,マニファクチャー,○,drill-edo2 edo-shonin sim-edomachi
+工場制手工業,マニファクチャ,○,drill-edo2 edo-shonin sim-edomachi
+工場制手工業,マニュファクチュアー,○,drill-edo2 edo-shonin sim-edomachi
+工場制手工業,マニュファクチュワ,○,drill-edo2 edo-shonin sim-edomachi
+工場制手工業,マニュファクチァ,○,drill-edo2 edo-shonin sim-edomachi
+工場制手工業,工場制手工業（マニファクチュア）,○,drill-edo2 edo-shonin sim-edomachi
 工場制手工業,マニュファクチュア,○,sim-edomachi
 工女,工女,○,drill-meiji
 市川房枝,市川房枝,○,drill-taisho
@@ -1519,7 +1595,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 生類憐みの令,生類憐令,○,drill-edo1
 生麦,生麦,○,kurofune
 生麦,生麦事件,○,kurofune
-産業革命,産業革命,○,drill-edo2 drill-bakumatsu
+産業革命,産業革命,○,drill-bakumatsu drill-edo2
 田げた,田げた,○,drill-genshi
 田げた,田下駄,○,drill-genshi
 田中正造,田中正造,○,drill-meiji meiji-kindai
@@ -1535,11 +1611,11 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 町人,町人,○,drill-edo1
 町衆,町衆,○,drill-muromachi
 町衆,町人,書き直し,drill-muromachi
-異国船打払令,異国船打払令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
-異国船打払令,外国船打払令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
-異国船打払令,異国船打ち払い令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
-異国船打払令,無二念打払令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
-異国船打払令,外国船打ち払い令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
+異国船打払令,異国船打払令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
+異国船打払令,外国船打払令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
+異国船打払令,異国船打ち払い令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
+異国船打払令,無二念打払令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
+異国船打払令,外国船打ち払い令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
 登呂遺跡,登呂遺跡,○,drill-genshi
 登呂遺跡,登呂,書き直し,drill-genshi
 白村江の戦い,白村江の戦い,○,asuka-kuni sim-asuka
@@ -1773,8 +1849,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 蘭学,蘭学,○,drill-edo2 sim-yoshimune
 蘭学,解体新書,×,drill-edo2 sim-yoshimune
 蘭学事始,蘭学事始,○,edo-bunka
-蛮社の獄,蛮社の獄,○,drill-edo2 drill-bakumatsu edo-bunka kurofune sim-tenpo
-蛮社の獄,蛮社の獄事件,○,drill-edo2 drill-bakumatsu edo-bunka kurofune
+蛮社の獄,蛮社の獄,○,drill-bakumatsu drill-edo2 edo-bunka kurofune sim-tenpo
+蛮社の獄,蛮社の獄事件,○,drill-bakumatsu drill-edo2 edo-bunka kurofune
 蛮社の獄,蛮社の獄事件,書き直し,sim-tenpo
 蝦夷,蝦夷,○,drill-heian
 蝦夷,エミシ,漢字で,drill-heian
@@ -1787,7 +1863,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 西廻り航路,西回り航路,○,drill-edo1 edo-shonin
 西廻り航路,西廻航路,○,drill-edo1 edo-shonin
 西廻り航路,西まわり航路,漢字で,drill-edo1 edo-shonin
-西郷隆盛,西郷隆盛,○,drill-bakumatsu kurofune meiji-kindai
+西郷隆盛,西郷隆盛,○,drill-bakumatsu meiji-kindai kurofune
 親藩,親藩,○,drill-edo1
 親藩,親藩大名,○,drill-edo1
 親鸞,親鸞,○,drill-kamakura kamakura-bunka
@@ -1944,7 +2020,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 門前町,長野,×,sim-edomachi
 門前町,善光寺,×,sim-edomachi
 門前町,日光,×,sim-edomachi
-間宮林蔵,間宮林蔵,○,drill-edo2 drill-bakumatsu kurofune
+間宮林蔵,間宮林蔵,○,drill-bakumatsu drill-edo2 kurofune
 関ヶ原の戦い,関ヶ原の戦い,○,drill-edo1
 関ヶ原の戦い,関ヶ原の合戦,○,drill-edo1
 関ヶ原の戦い,関ケ原の戦い,○,drill-edo1
