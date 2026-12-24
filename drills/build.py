@@ -2,6 +2,7 @@
 import json,os,random,re,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from kind import kind,parent
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'tools')); from hyo import nw
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 G=json.loads(open(os.path.join(root,'glossary.js'),encoding='utf-8').read().split('=',1)[1].rsplit(';',1)[0])
 GALL=G
@@ -659,7 +660,7 @@ for eid,ename,esub in ERAS:
          "stages":stages,"credits":["地図：地球地図日本（国土地理院）の都道府県境データ（dataofjapan/land）と、Natural Earth の陸地・湖のデータをもとに作成"]+XCRED}
     if flow: APP["flow"]=flow
     html=tpl.replace('__TITLE__',title).replace('__ID__','drill-'+eid).replace('__APP__',json.dumps(APP,ensure_ascii=False,indent=0))
-    open(os.path.join(root,f'drill-{eid}.html'),'w',encoding='utf-8').write(html)
+    open(os.path.join(root,f'drill-{eid}.html'),'w',encoding='utf-8').write(nw(html))
     out[f'drill-{eid}.html']={"era":eid,"name":ename,"title":title,"cats":cats,"n":sum(len(s['qs']) for s in stages)}
     if flow: out[f'drill-{eid}.html']["flow"]=[[f.get("keep") or f["name"],f.get("icon",""),len(f["src"]) if "src" in f else 0] for f in flow]
 # 総合テストで「えらんだ時代だけ」から選択肢を作り直すための表

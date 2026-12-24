@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612250340"></script><script src="admin.js?v=202612250340"></script>
+<head><script src="cloud.js?v=202612250344"></script><script src="admin.js?v=202612250344"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸の町と産業の相談役 ～三都・街道・村のくらし～</title>
@@ -212,7 +212,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612250340"></script><script src="hubkit.js?v=202612250340"></script><script src="items.js?v=202612250340"></script><script src="cats.js?v=202612250340"></script><script src="maps.js?v=202612250340"></script><script src="kao.js?v=202612250340"></script><script src="simmaps/sim-edomachi.js?v=bfca9571"></script>
+</script><script src="buddy.js?v=202612250344"></script><script src="hubkit.js?v=202612250344"></script><script src="items.js?v=202612250344"></script><script src="cats.js?v=202612250344"></script><script src="maps.js?v=202612250344"></script><script src="kao.js?v=202612250344"></script><script src="simmaps/sim-edomachi.js?v=bfca9571"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -311,7 +311,7 @@ const CHAPTERS=[
        ["宿場町","播磨屋「宿場町は、品川や箱根みたいに、街道を行く旅人が泊まる町では？ 聞きたいのは、お参りの人でにぎわう町のほうです」","宿場町は品川・箱根など。"]],
     wh:"寺や神社の『門』の『前』に、宿や店がならんだ町じゃ。",
     g:[["善光寺","長野にある、古くから多くの人がお参りしてきた寺。"],["お参り","寺や神社へ行って、仏や神をおがむこと。"]],
-    e:"長野の<mark class='km'>善光寺</mark>には、全国からお参りの人が集まった。その人たちを相手にする<mark class='km'>宿や店が寺のまわりにでき、町に発達した</mark>。これが<mark class='km'>門前町</mark>。伊勢神宮の宇治山田、東照宮の日光、東大寺や興福寺の奈良も同じだよ。<table><tr><th>町</th><th>中心にあるもの</th><th>例</th></tr><tr><td>門前町</td><td>寺や神社</td><td>長野・宇治山田・日光・奈良</td></tr><tr><td>城下町</td><td>城</td><td>江戸・名古屋・姫路</td></tr><tr><td>港町</td><td>港</td><td>長崎・博多・新潟・酒田</td></tr><tr><td>宿場町</td><td>街道の宿場</td><td>品川・箱根</td></tr></table>",k:"門前町（長野の善光寺）"})
+    e:"長野の<mark class='km'>善光寺</mark>には、全国からお参りの人が集まった。その人たちを相手にする<mark class='km'>宿や店が寺のまわりにでき、町に発達した</mark>。これが<mark class='km'>門前町</mark>。伊勢神宮の宇治山田、東照宮の日光、東大寺や興福寺の奈良も同じだよ。<table><tr><th>町</th><th>中心にあるもの</th><th>例</th></tr><tr><td><span style='white-space:nowrap'>門前町</span></td><td>寺や神社</td><td>長野・宇治山田・日光・奈良</td></tr><tr><td><span style='white-space:nowrap'>城下町</span></td><td>城</td><td>江戸・名古屋・姫路</td></tr><tr><td><span style='white-space:nowrap'>港町</span></td><td>港</td><td>長崎・博多・新潟・酒田</td></tr><tr><td><span style='white-space:nowrap'>宿場町</span></td><td>街道の宿場</td><td>品川・箱根</td></tr></table>",k:"門前町（長野の善光寺）"})
   ]},
  {no:"第2章",title:"街道と航路",years:"17〜18世紀",color:"var(--c7)",
   leader:{face:"🧑🏻‍💼",name:"大阪の商人・播磨屋",role:"荷物と手紙を運びたい"},
@@ -484,7 +484,7 @@ const CHAPTERS=[
        ["たい肥","伊兵衛「たい肥は、わらや草をくさらせてつくるものじゃろう？」","いわしを干したものは干鰯。"]],
     wh:"油かすは、菜種の油をしぼったかす。では、いわし（鰯）を干したものは…？",
     g:[["肥料","作物がよく育つように、田畑に入れる栄養。"],["菜種","油をとる菜の花の種。"],["木綿","綿花という植物からとれる、わたや布のこと。"]],
-    e:"いわしを干した<mark class='km'>干鰯</mark>と、菜種などの油をしぼった残りの<mark class='km'>油かす</mark>は、お金を出して買う肥料（<mark class='km'>金肥</mark>）だった。<br>木綿は肥料がたくさんいるけれど、売ればお金になる。だから、干鰯を買っても見合ったんだ。木綿づくりがさかんな<mark class='km'>大阪の周辺</mark>などで干鰯がたくさん使われ、そのために<mark class='km'>九十九里浜（千葉県）のいわし漁</mark>もさかんになった。<table><tr><th>自分たちで用意する肥料</th><th>お金で買う肥料（金肥）</th></tr><tr><td><b>刈敷</b><br>山や野でかった草や木の若葉を、土にまぜたもの</td><td><b>干鰯</b><br>いわしを干したもの</td></tr><tr><td><b>草木灰</b><br>草や木を焼いてできた灰</td><td><b>油かす</b><br>菜種などの油をしぼった、残りのかす</td></tr></table>金肥を買うには、お金がいる。だから、<mark class='km'>村にもお金を使うくらし（貨幣経済）が広がっていった</mark>よ。",k:"干鰯・油かす（金肥）"}),
+    e:"いわしを干した<mark class='km'>干鰯</mark>と、菜種などの油をしぼった残りの<mark class='km'>油かす</mark>は、お金を出して買う肥料（<mark class='km'>金肥</mark>）だった。<br>木綿は肥料がたくさんいるけれど、売ればお金になる。だから、干鰯を買っても見合ったんだ。木綿づくりがさかんな<mark class='km'>大阪の周辺</mark>などで干鰯がたくさん使われ、そのために<mark class='km'>九十九里浜（千葉県）のいわし漁</mark>もさかんになった。<table><tr><th>自分たちで用意する肥料</th><th>お金で買う肥料（金肥）</th></tr><tr><td><span style='white-space:nowrap'><b>刈敷</b></span><br>山や野でかった草や木の若葉を、土にまぜたもの</td><td><b>干鰯</b><br>いわしを干したもの</td></tr><tr><td><span style='white-space:nowrap'><b>草木灰</b></span><br>草や木を焼いてできた灰</td><td><b>油かす</b><br>菜種などの油をしぼった、残りのかす</td></tr></table>金肥を買うには、お金がいる。だから、<mark class='km'>村にもお金を使うくらし（貨幣経済）が広がっていった</mark>よ。",k:"干鰯・油かす（金肥）"}),
    SC({y:"18世紀",t:"米のほかにも、売ってお金になる作物を育てたい。どんな作物がよいかのう？",q:"伊兵衛にどう助言する？",
     c:[["綿花・茶・菜種・紅花などを育てる"],
        ["米をもっとたくさん植えて、全部年貢にする","米ばかり植えた！…でも年貢で持っていかれて、手もとにお金はちっとも残らない…。","売ることを目的とした商品作物が各地で育てられたよ。","手もとに何も残らず｜年貢を納めると、くらしのためのお金はゼロ。村はまずしいまま。"],

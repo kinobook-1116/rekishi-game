@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612250340"></script><script src="admin.js?v=202612250340"></script>
+<head><script src="cloud.js?v=202612250344"></script><script src="admin.js?v=202612250344"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>飛鳥の相談役 ～聖徳太子から持統天皇へ～</title>
@@ -212,7 +212,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612250340"></script><script src="hubkit.js?v=202612250340"></script><script src="items.js?v=202612250340"></script><script src="cats.js?v=202612250340"></script><script src="maps.js?v=202612250340"></script><script src="kao.js?v=202612250340"></script><script src="simmaps/sim-asuka.js?v=64e9b0f1"></script>
+</script><script src="buddy.js?v=202612250344"></script><script src="hubkit.js?v=202612250344"></script><script src="items.js?v=202612250344"></script><script src="cats.js?v=202612250344"></script><script src="maps.js?v=202612250344"></script><script src="kao.js?v=202612250344"></script><script src="simmaps/sim-asuka.js?v=64e9b0f1"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -252,13 +252,13 @@ const META={title:"飛鳥の相談役",sub:"聖徳太子から持統天皇へ",i
  flow:["冠位十二階","憲法十七条","遣隋使","法隆寺","大化の改新","白村江の戦い","大津へ遷都","壬申の乱","藤原京"],
  ranks:[["👑","大王の右腕"],["🎖️","大臣級"],["📜","渡来人の書記"],["🌱","相談役見習い"]]};
 function SUMMARY(){return `<div class="card" style="margin-top:18px"><h2>👑 危機の中で、豪族の力はどう変わった？</h2><div style="overflow-x:auto"><table>
-<tr><th style="min-width:84px">できごと</th><th style="min-width:110px">背景（なぜこのとき？）</th><th style="min-width:120px">豪族とどう向き合ったか</th></tr>
+<tr><th style="min-width:84px"><span style='white-space:nowrap'>できごと</span></th><th style="min-width:110px">背景（なぜこのとき？）</th><th style="min-width:120px">豪族とどう向き合ったか</th></tr>
 <tr><td><b>氏姓制度<br>（それまで）</b></td><td>—</td><td>豪族が土地と人々をもち、家柄で役職が決まる</td></tr>
 <tr><td><b>冠位十二階・十七条の憲法</b></td><td>強大な隋が中国を統一し、高句麗を攻める</td><td>能力で役人をえらび、天皇に仕える心がまえを示す</td></tr>
 <tr><td><b>大化の改新・公地公民</b></td><td>外：唐が高句麗にせまる<br>内：蘇我氏が天皇をしのぐ</td><td>蘇我氏をたおし、土地と人々を国のものとする方針を示す</td></tr>
 <tr><td><b>水城・防人・全国の戸籍</b></td><td>白村江で敗れ、唐・新羅が攻めてくるおそれ</td><td>国がまとまって守りを固め、人々を国が直接つかむ</td></tr>
-<tr><td><b>壬申の乱</b></td><td>あとつぎの問題と、豪族の不満</td><td>勝った天武天皇が、豪族をおさえる強い力をもつ</td></tr>
-<tr><td><b>藤原京</b></td><td>天皇中心の国を形にする</td><td>豪族が、都ではたらく役人になっていく</td></tr>
+<tr><td><span style='white-space:nowrap'><b>壬申の乱</b></span></td><td>あとつぎの問題と、豪族の不満</td><td>勝った天武天皇が、豪族をおさえる強い力をもつ</td></tr>
+<tr><td><span style='white-space:nowrap'><b>藤原京</b></span></td><td>天皇中心の国を形にする</td><td>豪族が、都ではたらく役人になっていく</td></tr>
 </table></div><p style="font-weight:700">外の危機と内の危機があったから、国を一つにまとめる政治や争いがおきた。豪族は、いなくなったのではなく「国の役人」に変わっていった。こうして天皇を中心とする中央集権の国が形づくられ、701年の大宝律令へつながっていく。</p></div>
 <div class="card" style="margin-top:18px"><h2>🧭 時代の流れ</h2><p style="font-weight:700;line-height:2">蘇我氏が力をもつ → 聖徳太子が摂政（593年）→ 冠位十二階（603年）・憲法十七条（604年）→ 遣隋使（607年）・法隆寺<br>→ 大化の改新（645年）→ 白村江の戦い（663年）→ 大津へ遷都・天智天皇・全国の戸籍 → 壬申の乱（672年）→ 天武天皇 → 持統天皇・藤原京（694年）</p></div>`;}
 /* 書き方のきまりは sim-tenka.js の先頭を見る（まちがえた直後に正解を書かない・バッドエンド・のちの話・ヒント） */
@@ -282,7 +282,7 @@ const CHAPTERS=[
        ["大宝律令", "太子「大宝律令？ 聞いたことのない名じゃ。わたしが決めたいのは、冠の色で分ける役人の地位のことじゃ」", "大宝律令は701年に定められた、国のしくみ全体の法律。"]],
     wh:"冠の『位』を、12の『階』に分けたのじゃ。",
     g:[["氏姓制度","豪族を一族ごとの『氏』にまとめ、大王が『姓』をあたえて仕えさせたしくみ。"],["家柄","先祖から続く家の地位や格。"],["豪族","土地や人々を支配していた、地方の有力な一族。"],["役職","仕事のうえでの地位や役目。"],["登用","人をえらんで、役目につけること。"],["冠","頭にかぶるもの。色で位を分けた。"]],
-    e:"🌏 <b>なぜこのとき？</b> 589年に中国を統一した隋が、高句麗にも大軍を送り、まわりの国々をおびやかしていた。日本も、<mark class='km'>国を一つにまとめる必要</mark>にせまられていた。<br><br>氏姓制度では、<mark class='km'>家柄で役職が決まり</mark>、代々受けつがれた。これでは、<mark class='km'>必ずしも優秀な人が大事な役職に就くとは限らない</mark>。しかも、蘇我氏のような<mark class='km'>有力な豪族の力がどんどん強くなり</mark>、天皇中心の政治ができない。そこで603年、聖徳太子は<mark class='km'>冠位十二階</mark>を定め、<mark class='km'>家柄ではなく能力や手がらのある人を役人に</mark>取り立てようとした。のちに遣隋使となる小野妹子も、この制度で高い位に上がった。豪族を天皇に仕える役人に変え、<mark class='km'>天皇を中心とする国づくり</mark>への第一歩となった。<br><br>👑 <b>豪族の力は？</b> 家柄だけでは高い役職に就けないしくみができ、豪族の特別な立場が少しゆらぎはじめた。<table class='hk'><tr><th></th><th>氏姓制度</th><th>冠位十二階</th></tr><tr><td>何で決まる？</td><td>家柄</td><td>能力や手がら</td></tr><tr><td>だれにあたえる？</td><td>一族（氏）</td><td>一人ひとり</td></tr><tr><td>子に受けつぐ？</td><td>代々受けつぐ</td><td>受けつがない</td></tr><tr><td>目印は？</td><td>臣・連などの姓</td><td>冠の色</td></tr></table>",k:"冠位十二階（603年）"}),
+    e:"🌏 <b>なぜこのとき？</b> 589年に中国を統一した隋が、高句麗にも大軍を送り、まわりの国々をおびやかしていた。日本も、<mark class='km'>国を一つにまとめる必要</mark>にせまられていた。<br><br>氏姓制度では、<mark class='km'>家柄で役職が決まり</mark>、代々受けつがれた。これでは、<mark class='km'>必ずしも優秀な人が大事な役職に就くとは限らない</mark>。しかも、蘇我氏のような<mark class='km'>有力な豪族の力がどんどん強くなり</mark>、天皇中心の政治ができない。そこで603年、聖徳太子は<mark class='km'>冠位十二階</mark>を定め、<mark class='km'>家柄ではなく能力や手がらのある人を役人に</mark>取り立てようとした。のちに遣隋使となる小野妹子も、この制度で高い位に上がった。豪族を天皇に仕える役人に変え、<mark class='km'>天皇を中心とする国づくり</mark>への第一歩となった。<br><br>👑 <b>豪族の力は？</b> 家柄だけでは高い役職に就けないしくみができ、豪族の特別な立場が少しゆらぎはじめた。<table class='hk'><tr><th></th><th>氏姓制度</th><th>冠位十二階</th></tr><tr><td><span style='white-space:nowrap'>何で決まる？</span></td><td><span style='white-space:nowrap'>家柄</span></td><td>能力や手がら</td></tr><tr><td>だれにあたえる？</td><td>一族（氏）</td><td>一人ひとり</td></tr><tr><td>子に受けつぐ？</td><td>代々受けつぐ</td><td>受けつがない</td></tr><tr><td><span style='white-space:nowrap'>目印は？</span></td><td>臣・連などの姓</td><td><span style='white-space:nowrap'>冠の色</span></td></tr></table>",k:"冠位十二階（603年）"}),
    SC({y:"604年",t:"能力のある者を取り立てても、豪族どうしが争い、天皇の命令を聞かぬようでは、国はまとまらぬ。豪族たちに、天皇に仕える役人としての心がまえを示したい。「和をもって貴しとなす」で始まる17の条文にまとめた。",q:"この役人の心がまえを何とよぶ？",cq:true,ci:["十七条の憲法", "憲法十七条", "十七条憲法"],ck:["じゅうしちじょうのけんぽう", "けんぽうじゅうしちじょう"],
     c:[["十七条の憲法"],
        ["大宝律令", "太子「大宝律令？ 聞いたことのない名じゃ。わしが書いたのは、役人の心がまえじゃ」", "大宝律令は701年。"],

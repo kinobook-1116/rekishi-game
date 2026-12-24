@@ -1,6 +1,7 @@
 """sims/<id>.js（META・SUMMARY・CHAPTERS）から <id>.html を作る。使い方: python3 sims/build.py [id ...]"""
 import sys,os,re,glob,json
 here=os.path.dirname(os.path.abspath(__file__)); root=os.path.dirname(here)
+sys.path.insert(0,os.path.join(root,'tools')); from hyo import nw
 tpl=open(os.path.join(here,'template.html'),encoding='utf-8').read()
 SC='''function SC(o){
   const ch=o.c.map(a=>a.length===1?{t:a[0],ok:true}:(o.cq?{t:a[0],back:a[1],note:a[2],later:a[3]}:{t:a[0],then:a[1],note:a[2],end:a[3]}));
@@ -54,5 +55,5 @@ for i in ids:
     title=m.group(1)+' ～'+m.group(2)+'～'
     mp=os.path.join(root,'simmaps',i+'.js')
     mv=__import__('hashlib').md5(open(mp,'rb').read()).hexdigest()[:8] if os.path.exists(mp) else '0'
-    out=tpl.replace('__MAPV__',mv).replace('__TITLE__',title).replace('__ID__',i).replace('__DATA__',SC+d)
+    out=tpl.replace('__MAPV__',mv).replace('__TITLE__',title).replace('__ID__',i).replace('__DATA__',SC+nw(d))
     open(os.path.join(root,i+'.html'),'w',encoding='utf-8').write(out); print('built',i+'.html')

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612250340"></script><script src="admin.js?v=202612250340"></script>
+<head><script src="cloud.js?v=202612250344"></script><script src="admin.js?v=202612250344"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>室町の相談役 ～室町のくらしと戦国時代～</title>
@@ -212,7 +212,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612250340"></script><script src="hubkit.js?v=202612250340"></script><script src="items.js?v=202612250340"></script><script src="cats.js?v=202612250340"></script><script src="maps.js?v=202612250340"></script><script src="kao.js?v=202612250340"></script><script src="simmaps/muromachi-soudan.js?v=660fce56"></script>
+</script><script src="buddy.js?v=202612250344"></script><script src="hubkit.js?v=202612250344"></script><script src="items.js?v=202612250344"></script><script src="cats.js?v=202612250344"></script><script src="maps.js?v=202612250344"></script><script src="kao.js?v=202612250344"></script><script src="simmaps/muromachi-soudan.js?v=660fce56"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -257,10 +257,10 @@ function SUMMARY(){return `
     <div style="overflow-x:auto">
     <table>
       <tr><th></th><th style="min-width:130px">北山文化</th><th style="min-width:130px">東山文化</th></tr>
-      <tr><td><b>将軍</b></td><td>3代・足利義満</td><td>8代・足利義政</td></tr>
-      <tr><td><b>建築</b></td><td>金閣（鹿苑寺）＝寝殿造＋禅宗様</td><td>銀閣（慈照寺）＝書院造＋禅寺風</td></tr>
-      <tr><td><b>絵・庭</b></td><td>水墨画が禅寺で広まる（如拙ら）</td><td>秋冬山水図（雪舟）・竜安寺の石庭（枯山水）</td></tr>
-      <tr><td><b>芸能・文学</b></td><td>能楽（観阿弥・世阿弥）・狂言</td><td>御伽草子（一寸法師・浦島太郎）・連歌</td></tr>
+      <tr><td><span style='white-space:nowrap'><b>将軍</b></span></td><td>3代・足利義満</td><td>8代・足利義政</td></tr>
+      <tr><td><span style='white-space:nowrap'><b>建築</b></span></td><td>金閣（鹿苑寺）＝寝殿造＋禅宗様</td><td>銀閣（慈照寺）＝書院造＋禅寺風</td></tr>
+      <tr><td><span style='white-space:nowrap'><b>絵・庭</b></span></td><td>水墨画が禅寺で広まる（如拙ら）</td><td>秋冬山水図（雪舟）・竜安寺の石庭（枯山水）</td></tr>
+      <tr><td><span style='white-space:nowrap'><b>芸能・文学</b></span></td><td>能楽（観阿弥・世阿弥）・狂言</td><td>御伽草子（一寸法師・浦島太郎）・連歌</td></tr>
     </table>
     </div>
   </div>
@@ -268,7 +268,7 @@ function SUMMARY(){return `
     <h2>📋 3つの一揆をくらべよう</h2>
     <div style="overflow-x:auto">
     <table>
-      <tr><th style="min-width:110px"></th><th>年</th><th>だれが</th><th>どうなった</th></tr>
+      <tr><th style="min-width:110px"></th><th>年</th><th><span style='white-space:nowrap'>だれが</span></th><th>どうなった</th></tr>
       <tr><td><b>正長の土一揆</b></td><td>1428年</td><td>農民（土倉などをおそう）</td><td>日本で最初の大規模な農民の一揆。借金の取り消し（徳政）を求めた</td></tr>
       <tr><td><b>山城の国一揆</b>（京都府）</td><td>1485年</td><td>国人が農民をひきいる</td><td>守護大名（畠山氏）に反抗し、8年間の自治</td></tr>
       <tr><td><b>加賀の一向一揆</b>（石川県）</td><td>1488年</td><td>浄土真宗（一向宗）の信者</td><td>守護をたおし、約100年間の自治</td></tr>
@@ -408,7 +408,7 @@ const CHAPTERS=[
     g:[["土地がやせる","土の中の養分がへって、作物が育ちにくくなること。"],["農具","田畑で使う道具。くわ・すきなど。"]],
     wi:["二毛作"],
     wk:["にもうさく"],
-    e:"続けてつくると土地がやせるので、昔は田を続けて使うのがむずかしかった。<mark class='km'>草や木の灰の肥料</mark>で土の力をおぎない、<mark class='km'>牛や馬に鉄の農具を引かせて</mark>深く耕し、水車などで用水を引けるようになって、はじめて<mark class='km'>二毛作</mark>ができるようになった。鎌倉時代に西日本で広まり、室町時代には関東まで広まった。<b>収穫がふえて余りが出る → 市で売る → 商業や手工業がさかんになる</b>。農民も力をつけ、村の自治や一揆につながっていく。<table><tr><th>つくり方</th><th>同じ田畑で…</th></tr><tr><td><b>二毛作</b></td><td>1年に、ちがう2種類の作物（米→麦）</td></tr><tr><td><b>二期作</b></td><td>1年に、同じ作物を2回（米→米）</td></tr><tr><td><b>輪作</b></td><td>年ごとに、作物をかえる</td></tr></table>",k:"二毛作・肥料・牛馬耕"}),
+    e:"続けてつくると土地がやせるので、昔は田を続けて使うのがむずかしかった。<mark class='km'>草や木の灰の肥料</mark>で土の力をおぎない、<mark class='km'>牛や馬に鉄の農具を引かせて</mark>深く耕し、水車などで用水を引けるようになって、はじめて<mark class='km'>二毛作</mark>ができるようになった。鎌倉時代に西日本で広まり、室町時代には関東まで広まった。<b>収穫がふえて余りが出る → 市で売る → 商業や手工業がさかんになる</b>。農民も力をつけ、村の自治や一揆につながっていく。<table><tr><th><span style='white-space:nowrap'>つくり方</span></th><th>同じ田畑で…</th></tr><tr><td><span style='white-space:nowrap'><b>二毛作</b></span></td><td>1年に、ちがう2種類の作物（米→麦）</td></tr><tr><td><span style='white-space:nowrap'><b>二期作</b></span></td><td>1年に、同じ作物を2回（米→米）</td></tr><tr><td><span style='white-space:nowrap'><b>輪作</b></span></td><td>年ごとに、作物をかえる</td></tr></table>",k:"二毛作・肥料・牛馬耕"}),
    SC({y:"1400年ごろ",t:"作物がふえて、わしら農民も力をつけてきた。荘園の持ち主や地頭の言いなりはもういやじゃ。用水の分け方や山の木の切り方を、村で決めたい。どうやって決めようか？",
     c:[["神社や寺で寄合を開き、村掟を決める"],
        ["村でいちばん田の多い家が、ひとりで決める","田の多い家が、何でも決めることになった。すると、用水はその家の田にばかり流れていく…","農民たちは寄合を開いて相談し、村掟を決めた。","ひとりじめの村｜水をもらえない家の不満がつのり、村はまとまりを失った。"],
@@ -559,7 +559,7 @@ const CHAPTERS=[
        ["城をなくして、領地の村を順にまわって治める","大名「城がなければ、敵が攻めてきたときに守れぬぞ。戦国の世は、まだ終わってはおらぬのじゃ」","国を治めるのに便利な、平地の城へうつっていった。"]],
     wh:"人や物が集まりやすいのはどこじゃ？ 山のけわしさの代わりに、城のまわりを何で守る？",
     g:[["交通の便","人や物が行き来しやすいこと。"],["堀","敵が近づけないように、城のまわりを深くほった所。"],["石垣","石を積み上げてつくった、城の土台やかべ。"]],
-    e:"戦国時代の城は、はじめは守りを第一に考えて、けわしい山の上に築く<mark class='km'>山城（やまじろ）</mark>が中心だった。やがて領地が広がると、<b>戦に勝つためだけでなく、国を治めて豊かにするための城</b>が必要になり、1500年代の後半から、交通の便のよい平地の<mark class='km'>平城（ひらじろ）</mark>や、低い丘に築く平山城（ひらやまじろ）がふえていった。山のけわしさの代わりに、<mark class='km'>堀や石垣</mark>で守りを固めた。<table><tr><th></th><th>山城</th><th>平城</th></tr><tr><th>場所</th><td>けわしい山の上</td><td>交通の便のよい平地</td></tr><tr><th>よい点</th><td>攻められにくい</td><td>人や物が集まる</td></tr><tr><th>守り</th><td>山のけわしさ</td><td>堀や石垣</td></tr></table>",k:"山城から平城へ"}),
+    e:"戦国時代の城は、はじめは守りを第一に考えて、けわしい山の上に築く<mark class='km'>山城（やまじろ）</mark>が中心だった。やがて領地が広がると、<b>戦に勝つためだけでなく、国を治めて豊かにするための城</b>が必要になり、1500年代の後半から、交通の便のよい平地の<mark class='km'>平城（ひらじろ）</mark>や、低い丘に築く平山城（ひらやまじろ）がふえていった。山のけわしさの代わりに、<mark class='km'>堀や石垣</mark>で守りを固めた。<table><tr><th></th><th><span style='white-space:nowrap'>山城</span></th><th><span style='white-space:nowrap'>平城</span></th></tr><tr><th><span style='white-space:nowrap'>場所</span></th><td>けわしい山の上</td><td>交通の便のよい平地</td></tr><tr><th><span style='white-space:nowrap'>よい点</span></th><td>攻められにくい</td><td>人や物が集まる</td></tr><tr><th><span style='white-space:nowrap'>守り</span></th><td>山のけわしさ</td><td>堀や石垣</td></tr></table>",k:"山城から平城へ"}),
    SC({y:"1500年代",who:["🐎","ある戦国大名"],t:"家臣たちは、それぞれ自分の領地に住んで、そこの農民を従えておる。これでは戦のときにすぐ集まれぬし、力をつけてわしにそむく者も出かねん。どうする？",
     c:[["領地から切りはなし、城の近くに集めて住まわせる"],
        ["領地をふやしてやり、今の土地に住まわせておく","家臣たちは大喜び。だが、領地も従える農民もふえ、ますます力をつけていき…","戦国大名は、家臣を城の近くに集めようとした。","下剋上のまと｜いちばん力をつけた家臣が兵をあげ、大名は国をうばわれた。"],
@@ -602,7 +602,7 @@ const CHAPTERS=[
        ["物見やぐら","義政「物見やぐらは、弥生時代のむらで、敵が来ないか見はった建物じゃ。わたしは、静かにくらしたいのじゃ」","物見やぐらは、吉野ヶ里遺跡のような弥生時代の環濠集落にあった見はり台。"]],
     wh:"書院造は、今の和室のもとになったつくりじゃ。和室に入ると、床や、部屋の仕切りはどうなっておる？",
     g:[["山荘","山の中の別荘。"],["違い棚","2枚の板を、段ちがいに取りつけたかざりだな。"],["明障子","木のわくにうすい紙をはった、光を通す戸。今の障子のこと。"],["渡り廊下","建物と建物をつなぐ、屋根のついた廊下。"],["物見やぐら","遠くを見はるための、高い建物。"]],
-    e:"足利義政は書院造と禅寺風の<mark class='km'>銀閣（慈照寺）</mark>を建てた。<mark class='km'>書院造</mark>は、<mark class='km'>畳</mark>をしきつめ、<mark class='km'>違い棚</mark>や床の間をもうけ、ふすまや<mark class='km'>明障子</mark>で部屋を仕切った建て方で、<mark class='km'>今の和室のもと</mark>になった。銀閣と同じ敷地にある東求堂の、同仁斎という部屋が代表。<table><tr><th></th><th>寝殿造</th><th>書院造</th></tr><tr><th>時代</th><td>平安（貴族）</td><td>室町（武士）</td></tr><tr><th>つくり</th><td>渡り廊下で建物をつなぐ</td><td>違い棚や床の間がある</td></tr><tr><th>床</th><td>板の間</td><td>畳をしきつめる</td></tr><tr><th>仕切り</th><td>すだれ・屏風</td><td>ふすま・明障子</td></tr></table>このころの文化を<mark class='km'>東山文化</mark>という。「銀閣寺」は通称で、寺の正式な名前は慈照寺。<div style='margin:8px 0;text-align:center'><img src='img/art_ginkaku.jpg' alt='銀閣の写真' style='max-width:100%;max-height:260px;border-radius:10px'><div style='font:10px/1.4 sans-serif;color:#777'>銀閣（慈照寺）　写真 木野さん撮影</div></div><table><tr><th></th><th>金閣（鹿苑寺）</th><th>銀閣（慈照寺）</th></tr><tr><th>建てた人</th><td>足利義満</td><td>足利義政</td></tr><tr><th>階の数</th><td>3階建て</td><td>2階建て</td></tr><tr><th>つくり</th><td>1階が寝殿造、3階が禅宗様</td><td>1階が書院造、2階が禅宗様</td></tr><tr><th>文化</th><td>はなやかな北山文化</td><td>落ち着いた東山文化</td></tr></table>",k:"東山文化・銀閣・書院造"}),
+    e:"足利義政は書院造と禅寺風の<mark class='km'>銀閣（慈照寺）</mark>を建てた。<mark class='km'>書院造</mark>は、<mark class='km'>畳</mark>をしきつめ、<mark class='km'>違い棚</mark>や床の間をもうけ、ふすまや<mark class='km'>明障子</mark>で部屋を仕切った建て方で、<mark class='km'>今の和室のもと</mark>になった。銀閣と同じ敷地にある東求堂の、同仁斎という部屋が代表。<table><tr><th></th><th><span style='white-space:nowrap'>寝殿造</span></th><th><span style='white-space:nowrap'>書院造</span></th></tr><tr><th><span style='white-space:nowrap'>時代</span></th><td>平安（貴族）</td><td>室町（武士）</td></tr><tr><th><span style='white-space:nowrap'>つくり</span></th><td>渡り廊下で建物をつなぐ</td><td>違い棚や床の間がある</td></tr><tr><th>床</th><td><span style='white-space:nowrap'>板の間</span></td><td>畳をしきつめる</td></tr><tr><th><span style='white-space:nowrap'>仕切り</span></th><td>すだれ・屏風</td><td>ふすま・明障子</td></tr></table>このころの文化を<mark class='km'>東山文化</mark>という。「銀閣寺」は通称で、寺の正式な名前は慈照寺。<div style='margin:8px 0;text-align:center'><img src='img/art_ginkaku.jpg' alt='銀閣の写真' style='max-width:100%;max-height:260px;border-radius:10px'><div style='font:10px/1.4 sans-serif;color:#777'>銀閣（慈照寺）　写真 木野さん撮影</div></div><table><tr><th></th><th>金閣（鹿苑寺）</th><th>銀閣（慈照寺）</th></tr><tr><th><span style='white-space:nowrap'>建てた人</span></th><td>足利義満</td><td>足利義政</td></tr><tr><th><span style='white-space:nowrap'>階の数</span></th><td>3階建て</td><td>2階建て</td></tr><tr><th><span style='white-space:nowrap'>つくり</span></th><td>1階が寝殿造、3階が禅宗様</td><td>1階が書院造、2階が禅宗様</td></tr><tr><th><span style='white-space:nowrap'>文化</span></th><td>はなやかな北山文化</td><td>落ち着いた東山文化</td></tr></table>",k:"東山文化・銀閣・書院造"}),
    SC({y:"1400年代後半",who:["🖌️","画僧・雪舟"],t:"わたしは明にわたって絵を学び、日本にもどって、自分の画風を大成させた。",q:"わたしのかいた絵は、どれじゃ？",cq:true,
     c:[["山と水の景色の絵"],
        ["貴族のくらしの絵","雪舟「それは、平安時代の貴族のくらしを、美しい色でえがいた『源氏物語絵巻』じゃ。わたしの絵には、色はほとんどないぞ」","『源氏物語絵巻』は、平安時代の大和絵の絵巻物。"],
@@ -618,7 +618,7 @@ const CHAPTERS=[
     wh:"使う道具の「墨」という字が入る名前じゃ。",
     wi:["水墨画"],
     wk:["すいぼくが"],
-    e:"墨のこい・うすいだけで自然の景色などをえがく<mark class='km'>水墨画</mark>は、中国から伝わり、禅寺を中心に広まった。明にわたって学んだ<mark class='km'>雪舟</mark>が、日本の水墨画を大成させた。この絵は、代表作の『秋冬山水図』（国宝）。<table><tr><th></th><th>大和絵</th><th>水墨画</th></tr><tr><th>栄えた時代</th><td>平安（国風文化）</td><td>室町（東山文化）</td></tr><tr><th>えがき方</th><td>色を使う</td><td>墨のこい・うすいだけ</td></tr><tr><th>えがくもの</th><td>日本の景色・貴族のくらし</td><td>山や川の景色など</td></tr></table><div style='font:10px/1.5 sans-serif;color:#777;margin-top:6px'>秋冬山水図　ColBase（東京国立博物館）CC BY 4.0（えらぶ絵は一部を切り取って表示）<br>源氏物語絵巻・蒙古襲来絵詞・高松塚古墳の壁画　Wikimedia Commons（パブリックドメイン）</div>",k:"水墨画・雪舟"}),
+    e:"墨のこい・うすいだけで自然の景色などをえがく<mark class='km'>水墨画</mark>は、中国から伝わり、禅寺を中心に広まった。明にわたって学んだ<mark class='km'>雪舟</mark>が、日本の水墨画を大成させた。この絵は、代表作の『秋冬山水図』（国宝）。<table><tr><th></th><th><span style='white-space:nowrap'>大和絵</span></th><th><span style='white-space:nowrap'>水墨画</span></th></tr><tr><th><span style='white-space:nowrap'>栄えた時代</span></th><td>平安（国風文化）</td><td>室町（東山文化）</td></tr><tr><th><span style='white-space:nowrap'>えがき方</span></th><td>色を使う</td><td>墨のこい・うすいだけ</td></tr><tr><th><span style='white-space:nowrap'>えがくもの</span></th><td>日本の景色・貴族のくらし</td><td>山や川の景色など</td></tr></table><div style='font:10px/1.5 sans-serif;color:#777;margin-top:6px'>秋冬山水図　ColBase（東京国立博物館）CC BY 4.0（えらぶ絵は一部を切り取って表示）<br>源氏物語絵巻・蒙古襲来絵詞・高松塚古墳の壁画　Wikimedia Commons（パブリックドメイン）</div>",k:"水墨画・雪舟"}),
    SC({y:"1400年代後半",who:["📖","町の物語好き"],t:"『一寸法師』や『浦島太郎』など、絵の入った楽しい物語が、町の人々に人気じゃ。",q:"このような物語を何という？",cq:true,
     c:[["御伽草子"],
        ["浮世草子","物語好き「浮世草子？ 聞いたことがないのう。わしが読んでおるのは、一寸法師や浦島太郎の話じゃ」","絵入りの物語＝御伽草子。","江戸時代の元禄文化のころ、井原西鶴が町人のくらしを浮世草子にえがく。"],
