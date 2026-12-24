@@ -13,6 +13,8 @@ for f in sorted(glob.glob(os.path.join(root,"sims","*.js"))):
     sid=os.path.basename(f)[:-3]; USE[sid]=[]
     for m in re.finditer(r'map:\{b:"(sim_[a-z0-9_]+)",p:(\{[^}]*\})\}',open(f,encoding="utf-8").read()):
         SPEC.setdefault(m.group(1),[]).extend(v for v in json.loads(m.group(2)).values() if v not in SPEC.get(m.group(1),[])); USE[sid].append(m.group(1))  # 同じ地図を2つの問い（wmap と smap）で使うときは、●を合わせて範囲を決める
+# 範囲を手で決めた地図（関東の拡大。答えの鎌倉が真ん中にこないようにする。2026-12-24 木野さん）
+FIXBB={'sim_kamakura':[138.5,34.55,140.1,35.9]}
 W=900
 out={}
 for k,pts in SPEC.items():
@@ -22,7 +24,7 @@ for k,pts in SPEC.items():
     r=max(max(abs(p[0]-cx) for p in pts), max(abs(p[1]-cy) for p in pts)/c)*1.6
     r=max(r,0.9)
     hw=r; hh=r*c*0.9
-    bb=[round(cx-hw,3),round(cy-hh,3),round(cx+hw,3),round(cy+hh,3)]
+    bb=FIXBB[k] if k in FIXBB else [round(cx-hw,3),round(cy-hh,3),round(cx+hw,3),round(cy+hh,3)]
     mkmap.BASES[k]=("🗾 地図",bb,W,"jp")
     m,P=mkmap.base(k)
     m["bb"]=bb; del m["title"]
