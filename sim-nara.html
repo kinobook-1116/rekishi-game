@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612242122"></script><script src="admin.js?v=202612242122"></script>
+<head><script src="cloud.js?v=202612242128"></script><script src="admin.js?v=202612242128"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>奈良の相談役 ～聖武天皇と鑑真～</title>
@@ -109,7 +109,7 @@ th{background:#f6ecda;font-weight:800}
 .mpair>div{display:grid;gap:8px}
 .mpb{width:100%;min-height:52px;padding:8px 10px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:12px;cursor:pointer}
 .mpb.sel{border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,53,87,.18)}
-.mpb.p0{background:#e3ecfa;border-color:#5b83c4}.mpb.p1{background:#fbecd2;border-color:#d19a3a}.mpb.p2{background:#f5e1ee;border-color:#b9689a}
+.mpb.p0{background:#e3ecfa;border-color:#5b83c4}.mpb.p1{background:#fbecd2;border-color:#d19a3a}.mpb.p2{background:#f5e1ee;border-color:#b9689a}.mpb.p3{background:#dff0e4;border-color:#5a9a70}
 .mpb.good{border-color:var(--green)}.mpb.ng{border-color:var(--red)}
 .mpb .ans{display:block;font-size:14px;margin-top:2px}
 .inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink)}
@@ -203,7 +203,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612242122"></script><script src="hubkit.js?v=202612242122"></script><script src="items.js?v=202612242122"></script><script src="cats.js?v=202612242122"></script><script src="maps.js?v=202612242122"></script><script src="kao.js?v=202612242122"></script><script src="simmaps/sim-nara.js?v=88426fa2"></script>
+</script><script src="buddy.js?v=202612242128"></script><script src="hubkit.js?v=202612242128"></script><script src="items.js?v=202612242128"></script><script src="cats.js?v=202612242128"></script><script src="maps.js?v=202612242128"></script><script src="kao.js?v=202612242128"></script><script src="simmaps/sim-nara.js?v=88426fa2"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -222,9 +222,9 @@ function SC(o){
   if(o.wh) s.hint2=o.wh;
   if(o.g) s.words=o.g;
   if(o.wn&&s.why) s.why.n=o.wn;
-  if(o.cq) s.cq=true;
+  if(o.cq||o.na) s.cq=true;  /* na：名前や先のことを聞く1段目。まちがいは「もしもの話」のまま、正解の見出しだけ「正解は「〇〇」！」にする */
   if(o.cn) s.n1=o.cn;
-  if(o.m1){ s.match1=o.m1; s.n1=o.m1.length; }  /* 組み合わせ：m1:[[左の言葉, 正解の名前, 左右を入れちがえたときの一言], …]。右は c の全部（余りが誤答） */
+  if(o.m1){ s.match1=o.m1; s.n1=o.m1.length; if(o.m1w) s.match1w=o.m1w; }  /* 組み合わせ：m1:[[左の言葉, 正解の名前, 左右を入れちがえたときの一言], …]。右は c の全部（余りが誤答） */
   if(o.ci) s.in1={ans:o.ci,kana:o.ck||[]};
   if(o.wi&&s.why) s.why.input={ans:o.wi,kana:o.wk||[]};
   if(o.cmap) s.map1=o.cmap;
@@ -710,7 +710,7 @@ function okMatch(s){ return s.match1.map(m=>m[0]+"＝"+m[1]).join("・"); }
 function matchHTML(s){
   if(!state.mt||state.mt.k!==cur().ci+"-"+cur().si) state.mt={k:cur().ci+"-"+cur().si,a:s.match1.map(()=>-1),on:0};
   const M=state.mt;
-  return `<div class="small" style="margin-top:12px;font-weight:700">左をえらんで、右の人物をタップしよう（右は余るよ）</div>
+  return `<div class="small" style="margin-top:12px;font-weight:700">左をえらんで、右の${s.match1w||"人物"}をタップしよう（右は余るよ）</div>
     <div class="mpair"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
     <div>${state.order1.map(i=>{ const k=M.a.indexOf(i); return `<button class="mpb mpr ${k>=0?"p"+k:""}" aria-pressed="${k>=0}" data-i="${i}" onclick="mpRight(${i})">${s.choices[i].t}</button>`; }).join("")}</div></div>
     <button class="btn main" id="mpGo" style="${M.a.every(x=>x>=0)?"":"display:none"}" onclick="submitMatch()">この組み合わせでこたえる ▶</button>`;

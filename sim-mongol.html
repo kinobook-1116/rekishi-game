@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612242122"></script><script src="admin.js?v=202612242122"></script>
+<head><script src="cloud.js?v=202612242128"></script><script src="admin.js?v=202612242128"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>元寇の相談役 ～モンゴルの襲来から鎌倉幕府の滅亡へ～</title>
@@ -109,7 +109,7 @@ th{background:#f6ecda;font-weight:800}
 .mpair>div{display:grid;gap:8px}
 .mpb{width:100%;min-height:52px;padding:8px 10px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:12px;cursor:pointer}
 .mpb.sel{border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,53,87,.18)}
-.mpb.p0{background:#e3ecfa;border-color:#5b83c4}.mpb.p1{background:#fbecd2;border-color:#d19a3a}.mpb.p2{background:#f5e1ee;border-color:#b9689a}
+.mpb.p0{background:#e3ecfa;border-color:#5b83c4}.mpb.p1{background:#fbecd2;border-color:#d19a3a}.mpb.p2{background:#f5e1ee;border-color:#b9689a}.mpb.p3{background:#dff0e4;border-color:#5a9a70}
 .mpb.good{border-color:var(--green)}.mpb.ng{border-color:var(--red)}
 .mpb .ans{display:block;font-size:14px;margin-top:2px}
 .inbox input{width:100%;font-family:inherit;font-size:22px;font-weight:700;padding:12px 14px;border:3px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink)}
@@ -203,7 +203,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612242122"></script><script src="hubkit.js?v=202612242122"></script><script src="items.js?v=202612242122"></script><script src="cats.js?v=202612242122"></script><script src="maps.js?v=202612242122"></script><script src="kao.js?v=202612242122"></script><script src="simmaps/sim-mongol.js?v=2146f496"></script>
+</script><script src="buddy.js?v=202612242128"></script><script src="hubkit.js?v=202612242128"></script><script src="items.js?v=202612242128"></script><script src="cats.js?v=202612242128"></script><script src="maps.js?v=202612242128"></script><script src="kao.js?v=202612242128"></script><script src="simmaps/sim-mongol.js?v=2146f496"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -222,9 +222,9 @@ function SC(o){
   if(o.wh) s.hint2=o.wh;
   if(o.g) s.words=o.g;
   if(o.wn&&s.why) s.why.n=o.wn;
-  if(o.cq) s.cq=true;
+  if(o.cq||o.na) s.cq=true;  /* na：名前や先のことを聞く1段目。まちがいは「もしもの話」のまま、正解の見出しだけ「正解は「〇〇」！」にする */
   if(o.cn) s.n1=o.cn;
-  if(o.m1){ s.match1=o.m1; s.n1=o.m1.length; }  /* 組み合わせ：m1:[[左の言葉, 正解の名前, 左右を入れちがえたときの一言], …]。右は c の全部（余りが誤答） */
+  if(o.m1){ s.match1=o.m1; s.n1=o.m1.length; if(o.m1w) s.match1w=o.m1w; }  /* 組み合わせ：m1:[[左の言葉, 正解の名前, 左右を入れちがえたときの一言], …]。右は c の全部（余りが誤答） */
   if(o.ci) s.in1={ans:o.ci,kana:o.ck||[]};
   if(o.wi&&s.why) s.why.input={ans:o.wi,kana:o.wk||[]};
   if(o.cmap) s.map1=o.cmap;
@@ -273,9 +273,9 @@ const CHAPTERS=[
     wq:"御家人「この最初の戦いを、何とよびますか？」",
     w:[["文永の役"],
        ["弘安の役","御家人「弘安…？ それは、まだ先の元号です。元軍は一度引きあげましたが、また来るかもしれませんね…」","弘安の役は1281年、2度目の襲来。"],
-       ["文禄の役","御家人「文禄？ 聞いたことのない年号です。元軍との戦いの名でお願いします」","文禄の役（1592年）は、約300年のちに、豊臣秀吉が朝鮮へ兵を送った戦い（1度目）。"],
-       ["慶長の役","御家人「慶長？ そのような年号は、まだありません。元軍との戦いの名でお願いします」","慶長の役（1597年）は、約300年のちに、豊臣秀吉が朝鮮へ兵を送った戦い（2度目）。"]],
-    wh:"1274年の年号がついた名です。外国との戦いには『役』とつけます。",
+       ["文禄の役","御家人「文禄？ 聞いたことのない元号です。元軍との戦いの名でお願いします」","文禄の役（1592年）は、約300年のちに、豊臣秀吉が朝鮮へ兵を送った戦い（1度目）。"],
+       ["慶長の役","御家人「慶長？ そのような元号は、まだありません。元軍との戦いの名でお願いします」","慶長の役（1597年）は、約300年のちに、豊臣秀吉が朝鮮へ兵を送った戦い（2度目）。"]],
+    wh:"1274年の元号がついた名です。外国との戦いには『役』とつけます。",
     g:[["上陸","船から陸に上がること。"],["集団戦法","大勢がまとまって、いっせいに戦うやり方。"],["一騎打ち","武士が一人どうしで戦うこと。"],["てつはう","元軍が使った、火薬を入れて爆発させる武器。"]],
     wi:["文永の役"],
     wk:["ぶんえいのえき"],
@@ -295,8 +295,8 @@ const CHAPTERS=[
     wmap:{b:"sim_sekirui",p:{"博多湾": [130.38, 33.62], "由比ヶ浜": [139.54, 35.31], "京都": [135.76, 35.01], "大輪田泊": [135.18, 34.67]}},
     e:"幕府は<mark class='km'>博多湾の海岸</mark>に約20kmにわたって<mark class='km'>石塁（防塁）</mark>を築き、九州の御家人に守らせた。",k:"石塁（防塁）"}),
    SC({y:"1281年",who:["🏇","九州の御家人"],t:"元軍が、こんどは約14万の大軍で来ました！ 石塁のおかげで上陸はふせぎ、夜には小舟で敵の船をおそっています。",q:"この2度目の戦いを何とよびますか？",cq:true,ci:["弘安の役"],ck:["こうあんのえき"],
-    c:[["弘安の役"], ["文永の役", "御家人「文永の役は、7年前の1度目の戦いです。こんどの戦いは、年号が変わっていますよ」", "文永の役は1274年。"], ["文禄の役","御家人「文禄？ 聞いたことのない年号です。元軍との戦いの名でお願いします」","文禄の役（1592年）は、約300年のちに、豊臣秀吉が朝鮮へ兵を送った戦い（1度目）。"], ["慶長の役","御家人「慶長？ そのような年号は、まだありません。元軍との戦いの名でお願いします」","慶長の役（1597年）は、約300年のちに、豊臣秀吉が朝鮮へ兵を送った戦い（2度目）。"]],
-    h:"1281年の年号がついた名です。1度目の戦いとは、年号が変わっていますよ。",
+    c:[["弘安の役"], ["文永の役", "御家人「文永の役は、7年前の1度目の戦いです。こんどの戦いは、元号が変わっていますよ」", "文永の役は1274年。"], ["文禄の役","御家人「文禄？ 聞いたことのない元号です。元軍との戦いの名でお願いします」","文禄の役（1592年）は、約300年のちに、豊臣秀吉が朝鮮へ兵を送った戦い（1度目）。"], ["慶長の役","御家人「慶長？ そのような元号は、まだありません。元軍との戦いの名でお願いします」","慶長の役（1597年）は、約300年のちに、豊臣秀吉が朝鮮へ兵を送った戦い（2度目）。"]],
+    h:"1281年の元号がついた名です。1度目の戦いとは、元号が変わっていますよ。",
     who2:["🛡️","北条時宗"],wq:"時宗「上陸できない元軍は、そのあとどうなった？」",
     w:[["暴風雨にあい、引きあげた"],
        ["京都まで進み、せめこんだ","時宗「京都まで？ 元軍は、九州の湾から先へは一歩も進めておらぬぞ」","元軍は九州より先へは進めなかった。"],
@@ -725,7 +725,7 @@ function okMatch(s){ return s.match1.map(m=>m[0]+"＝"+m[1]).join("・"); }
 function matchHTML(s){
   if(!state.mt||state.mt.k!==cur().ci+"-"+cur().si) state.mt={k:cur().ci+"-"+cur().si,a:s.match1.map(()=>-1),on:0};
   const M=state.mt;
-  return `<div class="small" style="margin-top:12px;font-weight:700">左をえらんで、右の人物をタップしよう（右は余るよ）</div>
+  return `<div class="small" style="margin-top:12px;font-weight:700">左をえらんで、右の${s.match1w||"人物"}をタップしよう（右は余るよ）</div>
     <div class="mpair"><div>${s.match1.map((m,k)=>`<button class="mpb mpl ${M.a[k]>=0?"p"+k:""} ${M.on===k?"sel":""}" aria-pressed="${M.on===k}" data-k="${k}" onclick="mpLeft(${k})">${m[0]}<span class="ans">${M.a[k]>=0?"＝ "+s.choices[M.a[k]].t:""}</span></button>`).join("")}</div>
     <div>${state.order1.map(i=>{ const k=M.a.indexOf(i); return `<button class="mpb mpr ${k>=0?"p"+k:""}" aria-pressed="${k>=0}" data-i="${i}" onclick="mpRight(${i})">${s.choices[i].t}</button>`; }).join("")}</div></div>
     <button class="btn main" id="mpGo" style="${M.a.every(x=>x>=0)?"":"display:none"}" onclick="submitMatch()">この組み合わせでこたえる ▶</button>`;

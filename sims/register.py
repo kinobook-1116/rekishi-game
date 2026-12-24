@@ -2,10 +2,11 @@
 import json,os,re,glob
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P={"sim-genshi":("原始・古墳",100),"sim-asuka":("古墳・飛鳥",600),"sim-nara":("奈良",720),"sim-heian":("平安",790),"sim-genpei":("鎌倉",1180),"sim-mongol":("鎌倉",1270),"sim-nanboku":("南北朝〜室町",1333),
- "sim-tenka":("安土・桃山",1560),"sim-ieyasu":("江戸初め",1600),"sim-sakoku":("江戸初め",1604),"sim-yoshimune":("江戸（享保）",1716),"sim-tanuma":("江戸（田沼〜寛政）",1772),"sim-ogosho":("江戸（化政〜天保）",1793),
+ "sim-tenka":("安土・桃山",1560),"sim-ieyasu":("江戸初め",1600),"sim-sakoku":("江戸初め",1604),"sim-edomachi":("江戸中期",1700),"sim-edobunka":("江戸中期",1701),"sim-yoshimune":("江戸（享保）",1716),"sim-tanuma":("江戸（田沼〜寛政）",1772),"sim-tenpo":("江戸（化政〜天保）",1793),
  "sim-gaikou":("幕末",1853),"sim-ito":("明治",1868),"sim-nisshin":("明治",1894),"sim-taisen":("大正",1914),"sim-shakai":("大正",1918),"sim-war2":("昭和（戦前・戦中）",1929),"sim-sengo":("昭和（戦後）",1945)}
 h=open(os.path.join(root,'index.html'),encoding='utf-8').read()
 i=h.find('const DATA='); j=h.find(';\n',i); d=json.loads(h[i+11:j])
+d['games']=[g for g in d['games'] if g['id']!='edo2-soudan']  # 5つに分けた（2026-12-24）
 ids={g['id'] for g in d['games']}
 for f in sorted(glob.glob(os.path.join(root,'sims','sim-*.js'))):
     sid=os.path.basename(f)[:-3]

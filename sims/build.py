@@ -13,9 +13,9 @@ SC='''function SC(o){
   if(o.wh) s.hint2=o.wh;
   if(o.g) s.words=o.g;
   if(o.wn&&s.why) s.why.n=o.wn;
-  if(o.cq) s.cq=true;
+  if(o.cq||o.na) s.cq=true;  /* na：名前や先のことを聞く1段目。まちがいは「もしもの話」のまま、正解の見出しだけ「正解は「〇〇」！」にする */
   if(o.cn) s.n1=o.cn;
-  if(o.m1){ s.match1=o.m1; s.n1=o.m1.length; }  /* 組み合わせ：m1:[[左の言葉, 正解の名前, 左右を入れちがえたときの一言], …]。右は c の全部（余りが誤答） */
+  if(o.m1){ s.match1=o.m1; s.n1=o.m1.length; if(o.m1w) s.match1w=o.m1w; }  /* 組み合わせ：m1:[[左の言葉, 正解の名前, 左右を入れちがえたときの一言], …]。右は c の全部（余りが誤答） */
   if(o.ci) s.in1={ans:o.ci,kana:o.ck||[]};
   if(o.wi&&s.why) s.why.input={ans:o.wi,kana:o.wk||[]};
   if(o.cmap) s.map1=o.cmap;

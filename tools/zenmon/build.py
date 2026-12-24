@@ -38,11 +38,11 @@ ORDER = {k: i for i, (k, _) in enumerate(ERAS)}
 LABEL = dict(ERAS)
 SIM_ERA = {'sim-genshi': 'genshi', 'sim-asuka': 'asuka', 'sim-nara': 'nara', 'sim-heian': 'heian', 'sim-genpei': 'kamakura',
            'sim-mongol': 'kamakura', 'sim-nanboku': 'muromachi', 'muromachi-soudan': 'muromachi',
-           'sim-tenka': 'azuchi', 'sim-ieyasu': 'edo1', 'sim-sakoku': 'edo1', 'edo2-soudan': 'edo2', 'sim-yoshimune': 'edo2',
+           'sim-tenka': 'azuchi', 'sim-ieyasu': 'edo1', 'sim-sakoku': 'edo1', 'sim-edomachi': 'edo2', 'sim-edobunka': 'edo2', 'sim-tenpo': 'edo2', 'sim-yoshimune': 'edo2',
            'sim-tanuma': 'edo2', 'bakumatsu-soudan': 'bakumatsu', 'sim-ito': 'meiji', 'sim-nisshin': 'meiji',
            'sim-taisen': 'taisho', 'sim-war2': 'showa1', 'sim-sengo': 'showa2'}
 SIM_SORT = ['sim-genshi', 'sim-asuka', 'sim-nara', 'sim-heian', 'sim-genpei', 'sim-mongol', 'sim-nanboku', 'muromachi-soudan',
-            'sim-tenka', 'sim-ieyasu', 'sim-sakoku', 'sim-yoshimune', 'sim-tanuma', 'edo2-soudan', 'bakumatsu-soudan',
+            'sim-tenka', 'sim-ieyasu', 'sim-sakoku', 'sim-edomachi', 'sim-edobunka', 'sim-yoshimune', 'sim-tanuma', 'sim-tenpo', 'bakumatsu-soudan',
             'sim-ito', 'sim-nisshin', 'sim-taisen', 'sim-war2', 'sim-sengo']
 APP_ERA = {'genshi-kuni': 'genshi', 'asuka-kuni': 'asuka', 'nara-miyako': 'nara', 'heian-emaki': 'heian',
            'kamakura-bushi': 'kamakura', 'kamakura-bunka': 'kamakura', 'muromachi-shiwake': 'muromachi',
