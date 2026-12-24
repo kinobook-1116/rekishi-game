@@ -118,6 +118,7 @@ header .who.need{border-color:#f5d77a;box-shadow:0 0 0 3px #d8452f}
 .cre{width:100%;min-height:40px;margin-top:8px;border:2px solid var(--line);border-radius:10px;background:transparent;padding:4px 10px}
 #cols .cre{text-align:center;font-size:14px}#cols .cre:disabled{opacity:.4;cursor:default}
 .crow{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin-top:8px;padding:9px 12px;border:2px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 2px 0 var(--line)}
+#rekitomoL{margin:0 0 14px;color:var(--ink);text-decoration:none;font-weight:800}
 .crow:hover{border-color:var(--ai)}
 .crow .ic{flex:none;width:30px;font-size:23px;line-height:1.2;text-align:center}.crow .ic img{width:28px;height:28px;display:block}
 .crow .m{flex:1}.crow small{display:block;font-size:13px;font-weight:700;color:var(--sub)}
@@ -190,6 +191,8 @@ header .who.need{border-color:#f5d77a;box-shadow:0 0 0 3px #d8452f}
   <div id="unitT"></div>
   <div id="paneOther"></div>
   <div id="paneRekishi">
+  <!-- 歴トモ（ゲーム館だけ。販売版には入れない。2026-12-24 木野さん） -->
+  <a class="crow" id="rekitomoL" href="rekitomo.html"><span class="ic">💬</span><span class="m">歴トモ<small>歴史上の人物と、友だちみたいに話そう</small></span><span class="ar">›</span></a>
   <h2 class="sh" id="eraH">📜 時代をえらぶ <small>いくつでもえらべるよ</small></h2>
   <div id="eraT" class="tiles"></div>
   <h2 class="sh" id="catH">🧭 分野をえらぶ</h2>
@@ -357,7 +360,7 @@ function shinDraw(){
  const R=document.getElementById("paneRekishi");
  if(!document.getElementById("cols")){
   ["eraH","eraT","catH","catT","list"].forEach(id=>document.getElementById(id).remove());
-  R.insertAdjacentHTML("afterbegin",'<div id="cols"><div class="c1"></div><div class="c2" aria-live="polite"></div><div class="c3"></div></div>');
+  R.insertAdjacentHTML("beforeend",'<div id="cols"><div class="c1"></div><div class="c2" aria-live="polite"></div><div class="c3"></div></div>');
   R.querySelector("#cols").addEventListener("click",shinClick);
   const bar=document.querySelector(".hk-bar"); if(bar) R.style.setProperty("--barh",bar.offsetHeight+"px");
  }
