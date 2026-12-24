@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612242348"></script><script src="admin.js?v=202612242348"></script>
+<head><script src="cloud.js?v=202612242352"></script><script src="admin.js?v=202612242352"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>家斉から忠邦の相談役 ～町人文化と、ゆれる幕府～</title>
@@ -93,6 +93,7 @@ h3{font-size:19px;margin:18px 0 8px;font-weight:800}
 .scorebig{font-size:52px;font-weight:800;color:var(--red);line-height:1.2}
 .rank{display:inline-block;background:var(--navy);color:#fff;padding:6px 18px;border-radius:999px;font-weight:800;font-size:20px;margin-top:6px}
 table{width:100%;overflow-wrap:anywhere;border-collapse:collapse;margin-top:8px;font-size:15px;background:#fff;border-radius:12px;overflow:hidden}
+  table th:first-child{min-width:4.6em}  /* 左の見出しが1文字ずつ縦にならないように */
 th,td{border:2px solid var(--line);padding:8px;vertical-align:top;text-align:left}
 th{background:#f6ecda;font-weight:800}
 .miss{background:#fff;border:2px solid var(--line);border-left:6px solid var(--red);border-radius:12px;padding:10px 12px;margin-top:10px}
@@ -207,7 +208,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612242348"></script><script src="hubkit.js?v=202612242348"></script><script src="items.js?v=202612242348"></script><script src="cats.js?v=202612242348"></script><script src="maps.js?v=202612242348"></script><script src="kao.js?v=202612242348"></script><script src="simmaps/sim-tenpo.js?v=1dd9cb2f"></script>
+</script><script src="buddy.js?v=202612242352"></script><script src="hubkit.js?v=202612242352"></script><script src="items.js?v=202612242352"></script><script src="cats.js?v=202612242352"></script><script src="maps.js?v=202612242352"></script><script src="kao.js?v=202612242352"></script><script src="simmaps/sim-tenpo.js?v=1dd9cb2f"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -461,7 +462,7 @@ const CHAPTERS=[
     h:"食べる米がなく、だれも助けてくれない。村の人は領主に、町の人は米屋に…。",
     wq:"町人「1833年ごろからのこのききんを、何というんです？」",
     w:[["天保の大ききん"],
-       ["天明の大ききん","町人「それは、浅間山が噴火したころの、50年も前のききんですよ」","天明の大ききんは1782年ごろから。田沼意次のころ。"],
+       ["天明の大ききん","町人「それは、田沼意次さまのころ、浅間山が噴火したときのききんですよ」","天明の大ききんは1782年ごろから。田沼意次のころ。"],
        ["享保の大ききん","町人「それは、8代将軍吉宗さまのころ、虫の害でおきたききんですよ」","享保の大ききんは1732年。吉宗のころ。"]],
     wh:"そのときの元号がつく。江戸の三大改革の、いちばん最後の改革と同じ元号じゃ。",
     wi:["天保の大ききん","天保のききん","天保の飢饉","天保の大飢饉"],
