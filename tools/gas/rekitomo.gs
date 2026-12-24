@@ -7,8 +7,8 @@
    - デプロイ：ウェブアプリ／次のユーザーとして実行：自分／アクセスできるユーザー：全員
    - 会話の中身はここには残さない（数だけ数える） */
 var MODEL = "claude-opus-5-6";   // 半額にするなら "claude-sonnet-5-6"
-var PER_DAY = 40;                // 1日に返事する回数（全員の合計）
-var PER_MONTH = 800;             // 1か月に返事する回数（全員の合計）
+var PER_DAY = 40;                // 1日に返事する回数（全員の合計。裏取りと人物の追加もふくむ。2026-12-24 木野さん）
+var PER_MONTH = 1240;            // 1か月に返事する回数（全員の合計。40回×31日）
 var MAX_CHARS = 80000;           // 1回に送れる文字数
 
 /* 子どもが使うときの決まり。ページ側の頼み方より、いつもこちらが先 */
@@ -30,12 +30,15 @@ function doPost(e) {
   try {
     var req = JSON.parse(e.postData.contents), g = gate(req.pass);
     if (g) return out({ ok: false, err: g });
-    if (req.op === "hello") return out({ ok: true });
+    if (req.op === "hello") return out({ ok: true, left: count(0) });
     if (req.op !== "ask") return out({ ok: false, err: "op" });
     var msgs = clean(req.messages);
     if (!msgs) return out({ ok: false, err: "bad" });
-    if (!count()) return out({ ok: false, err: "limit" });
-    return out(ask(msgs, req.web === true));
+    if (count(0) < 1) return out({ ok: false, err: "limit", left: 0 });
+    var left = count(1), r;
+    try { r = ask(msgs, req.web === true); } catch (x) { console.error(String(x)); r = { ok: false, err: "error" }; }
+    r.left = r.ok ? left : count(-1);   // 返事ができなかったときは数えない
+    return out(r);
   } catch (x) {
     console.error(String(x));   // 会話の中身は書かない
     return out({ ok: false, err: "error" });
@@ -55,8 +58,8 @@ function gate(pass) {
   return "pass";
 }
 
-/* 回数を数える。上限なら false */
-function count() {
+/* 使った回数に add を足して、今日の残りを返す（0なら見るだけ） */
+function count(add) {
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     var p = PropertiesService.getScriptProperties(), now = new Date();
@@ -64,10 +67,11 @@ function count() {
     var u = JSON.parse(p.getProperty("USED") || "{}");
     if (u.m !== m) { u.m = m; u.mn = 0; }
     if (u.d !== d) { u.d = d; u.dn = 0; }
-    if (u.dn >= PER_DAY || u.mn >= PER_MONTH) return false;
-    u.dn++; u.mn++;
-    p.setProperty("USED", JSON.stringify(u));
-    return true;
+    if (add) {
+      u.dn = Math.max(0, u.dn + add); u.mn = Math.max(0, u.mn + add);
+      p.setProperty("USED", JSON.stringify(u));
+    }
+    return Math.max(0, Math.min(PER_DAY - u.dn, PER_MONTH - u.mn));
   } finally { lock.releaseLock(); }
 }
 

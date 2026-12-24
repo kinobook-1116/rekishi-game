@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><script src="cloud.js?v=202612240844"></script><script src="admin.js?v=0"></script><meta charset="utf-8">
+<html lang="ja"><head><script src="cloud.js?v=202612241637"></script><script src="admin.js?v=202612241637"></script><script src="items.js?v=202612241637"></script><meta charset="utf-8">
 <title>歴トモ</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -28,6 +28,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 #side header{background:var(--aka);color:#fff;padding:14px 16px 12px}
 #side .top{display:flex;align-items:center;gap:8px}
 h1{margin:0 auto 0 0;font-size:32px;font-weight:800;line-height:1.05}
+.it-boost,.it-kzcard{display:none!important}
 #hub-back{display:inline-block;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:4px 0 8px}
 body{display:flex;flex-direction:column}#app{flex:1;min-height:0}
 #q{width:100%;margin-top:12px;min-height:44px;border:0;border-radius:12px;padding:8px 14px;background:#fff;color:#231a1b}
@@ -140,6 +141,7 @@ window.REKITOMO=(()=>{
   let r;
   try{r=await(await fetch(EXEC,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),signal})).json()}
   catch(e){throw bad(signal?.aborted?"cancelled":"net")}
+  if(typeof r.left==="number")window.REKITOMO.left=r.left;
   if(!r.ok)throw bad(r.err||"error");
   return r;
  }
@@ -152,7 +154,7 @@ window.REKITOMO=(()=>{
  sample.json=async(input,o)=>{const t=(await sample(input,o)).text;return JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1))};
  sample.limits=async()=>({webSearch:true});
  window.claude={use:async n=>n==="sample"&&EXEC?sample:null};
- return{hello:async p=>{await call({op:"hello",pass:p});try{localStorage.setItem(K,p)}catch{}}};
+ return{ready:!!EXEC,left:null,pass:get,hello:async p=>{const r=await call({op:"hello",pass:p});try{localStorage.setItem(K,p)}catch{}return r}};
 })();
 </script>
 <script>
@@ -160,6 +162,9 @@ window.REKITOMO=(()=>{
 const APP='歴トモ';
 /* 保存はあそぶ人ごと（hub-player）。「:管理人」で終わるキーは cloud.js が送らない */
 const WHO=(()=>{try{return localStorage.getItem('hub-player')||''}catch{return''}})(),key=id=>'rekitomo:'+id+':'+WHO;
+/* 鍵：🪙1000で、その日いっぱい開く。日付（日本時間）が変わるとまた閉まる（2026-12-24 木野さん「毎日や」） */
+const PRICE=1000,KEY='rekitomo-key:'+WHO,today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'});
+const opened=()=>{try{return localStorage.getItem(KEY)===today()}catch{return false}};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const col=(c,d)=>/^#[0-9a-f]{6}$/i.test(c)?c:d;
@@ -414,6 +419,7 @@ function parse(t,c){
 }
 const ERR={pass:'合言葉がちがうか、まだ入っていません。',limit:'今日はここまで！ 決まった回数を使いきりました。また明日話しましょう。',locked:'合言葉を何度もまちがえたので、しばらく使えません。1時間ほど待ってください。',setup:'まだ準備ができていません。おうちの人に伝えてください。',busy:'いまは混み合っています。少し待ってから送ってください。',refused:'この内容には返信できませんでした。言い方を変えてみてください。'};
 async function ask(id,cont){
+ if(!opened())return hello();
  if(S.busy[id])return;
  const c=conv(id),h=chat(id);
  delete S.err[id];
@@ -434,15 +440,16 @@ async function ask(id,cont){
   if(e?.code==='pass')passForm();
   if(e?.code!=='cancelled')S.err[id]=ERR[e?.code]||'返信が途切れました。もう一度送ってみてください。';
  }
- delete S.busy[id];delete S.live[id];
+ delete S.busy[id];delete S.live[id];left();
  const now=Date.now(),k=chat(id);if([k.hid,k.fgt].join()!==was)got=[];got.forEach((m,i)=>k.msgs.push({id:uid(),w:m.w,x:m.x,t:now+i}));
  k.msgs=k.msgs.slice(-150);const seen=S.cur===id&&(innerWidth>679||$('app').classList.contains('open'));
  if(seen)k.seen=now+got.length;
  if(got.length)save(k);if(S.cur===id)log();list();
 }
-function say(x,p){x=x.trim();const id=S.cur;if(!x||!id||S.busy[id])return;const h=chat(id);h.msgs.push({id:uid(),w:'me',x:x.slice(0,4000),t:Date.now(),...(p?{p}:{})});h.seen=Date.now();save(h);if(!p){$('msg').value='';S.drafts[id]='';grow()}$('stamps').hidden=true;ask(id);list()}
+function say(x,p){if(!opened())return hello();x=x.trim();const id=S.cur;if(!x||!id||S.busy[id])return;const h=chat(id);h.msgs.push({id:uid(),w:'me',x:x.slice(0,4000),t:Date.now(),...(p?{p}:{})});h.seen=Date.now();save(h);if(!p){$('msg').value='';S.drafts[id]='';grow()}$('stamps').hidden=true;ask(id);list()}
 const chk={};
 async function check(mid){
+ if(!opened())return hello();
  const id=S.cur,m=S.chats[id]?.msgs.find(z=>z.id===mid);if(!m||chk[mid]==='調べています…')return;
  const draw=x=>{if(x)chk[mid]=x;else delete chk[mid];if(S.cur!==id)return;const y=$('log').scrollTop;log();$('log').scrollTop=y;document.querySelector(`[data-res="${mid}"]`)?.scrollIntoView({block:'nearest'})};
  if(m.chk){m.off=!m.off;save(S.chats[id]);return draw()}
@@ -460,10 +467,29 @@ async function check(mid){
 /* ---------- 小窓 ---------- */
 const sheet=$('sheet'),box=sheet.firstElementChild;
 const unlock=()=>{delete sheet.dataset.lock;sheet.close()};
-function hello(){if(!S.me&&!sheet.open){nameForm();sheet.dataset.lock=1}}
-function passForm(){show(`<h2>合言葉を入れてください</h2><p>おうちの人に聞いてください。この端末では、次から入れなくて大丈夫です。</p><input type="text" id="pass" maxlength="60" aria-label="合言葉" autocomplete="off" autocapitalize="off"><p class="bad" id="passmsg" role="status"></p><div class="foot"><button class="main" data-do="setpass">決定</button>${close}</div>`);$('pass').focus()}
+function hello(){if(sheet.open)return;if(!opened())return lock();if(!S.me){nameForm();sheet.dataset.lock=1}}
+const home='<a class="plain" href="index.html" style="flex:1 1 120px;display:grid;place-items:center;color:inherit;text-decoration:none">ホームにもどる</a>';
+function lock(){
+ if(!WHO)show(`<h2>だれがあそぶ？</h2><p>先にホームで、あそぶ人をえらんでね。</p><div class="foot">${home}</div>`);
+ else if(!REKITOMO.ready)show(`<h2>じゅんび中</h2><p>歴トモは、もうすぐ開きます。</p><div class="foot">${home}</div>`);
+ else if(!REKITOMO.pass())passForm();
+ else{const c=ITEMS.state().coins,ok=c>=PRICE;show(`<div class="trio">${['nobunaga','murasaki','ryoma'].map(i=>stamp(i,ok?'笑':'寝',{nobunaga:'開けい',murasaki:'お待ちして',ryoma:'はよう'}[i])).join('')}</div><h2>🔑 歴トモを開ける</h2><p>🪙 ${PRICE} コインで、今日いっぱい話せるよ。1日に送れるのは40回まで。あしたになると、また鍵がかかるよ。</p><p><b>いま 🪙 ${c}${ok?` → ${c-PRICE}`:`（あと ${PRICE-c} コイン）`}</b></p><p class="bad" id="lockmsg" role="status"></p><div class="foot"><button class="main" data-do="unlock"${ok?'':' disabled'}>開ける</button>${home}</div>`)}
+ sheet.dataset.lock=1;
+}
+/* コインを払う前に、返事係が動いていて回数が残っているかを確かめる */
+async function buyKey(b){
+ const msg=x=>{if($('lockmsg'))$('lockmsg').textContent=x};b.disabled=true;msg('確かめています…');
+ try{const r=await REKITOMO.hello(REKITOMO.pass());
+  if(opened())return unlock();
+  if(!(r.left>0))return msg('今日の回数は、もう残っていないよ。コインは使っていないから、またあした来てね。');
+  if(ITEMS.state().coins<PRICE)return msg('コインが足りないよ。');
+  localStorage.setItem(KEY,today());ITEMS.addCoins(-PRICE,'歴トモの鍵','今日1日');unlock();left();
+ }catch(e){if(e?.code==='pass'){sheet.close();return passForm()}b.disabled=false;msg((ERR[e?.code]||'つながりませんでした。もう一度お試しください。')+' コインは使っていないよ。')}
+}
+function left(){if(REKITOMO.left!==null)$('note').textContent=`今日はあと${REKITOMO.left}回送れるよ。AIが演じるギャグです。気になる史実は📕で検索。`}
+function passForm(){show(`<h2>合言葉を入れてください</h2><p>おうちの人に聞いてください。この端末では、次から入れなくて大丈夫です。</p><input type="text" id="pass" maxlength="60" aria-label="合言葉" autocomplete="off" autocapitalize="off"><p class="bad" id="passmsg" role="status"></p><div class="foot"><button class="main" data-do="setpass">決定</button>${opened()?close:home}</div>`);if(!opened())sheet.dataset.lock=1;$('pass').focus()}
 async function setPass(b){const v=$('pass').value.trim(),msg=x=>{if($('passmsg'))$('passmsg').textContent=x};if(!v)return msg('合言葉を入れてください。');b.disabled=true;msg('確かめています…');
- try{await REKITOMO.hello(v);sheet.close();if(S.cur&&S.err[S.cur])ask(S.cur)}catch(e){b.disabled=false;msg(e?.code==='pass'?'合言葉がちがいます。':ERR[e?.code]||'つながりませんでした。もう一度お試しください。')}}
+ try{await REKITOMO.hello(v);sheet.close();if(opened()&&S.cur&&S.err[S.cur])ask(S.cur)}catch(e){b.disabled=false;msg(e?.code==='pass'?'合言葉がちがいます。':ERR[e?.code]||'つながりませんでした。もう一度お試しください。')}}
 function nameForm(){show(`<div class="trio">${['nobunaga','murasaki','ryoma'].map(i=>stamp(i,'笑',{nobunaga:'来たか',murasaki:'ようこそ',ryoma:'待ちゆうぜよ'}[i])).join('')}</div><h2>${S.me?'名前を変える':'歴トモへようこそ！'}</h2><p>${S.me?'これからは、この名前で呼ばれます。':'歴史上の人物と友達になる前に、名前を教えてください。みんなから、この名前で呼ばれます。'}</p><input type="text" id="myname" maxlength="16" placeholder="例：さくら" aria-label="自分の名前" autocomplete="off" value="${esc(S.me?.n)}"><p class="sub">本名ではなく、ニックネームにしましょう。あとから変えられます。</p><p class="bad" id="namemsg" role="status"></p><div class="foot"><button class="main" data-do="setname">${S.me?'変える':'はじめる'}</button>${S.me?close:''}</div>`);$('myname').focus()}
 function setName(){const n=$('myname').value.replace(/[【】\[\]\n「」]/g,'').trim();if(!n)return void($('namemsg').textContent='名前を入れてください。');S.me={id:'me',kind:'me',n,...(ready?{}:{fresh:1})};save(S.me);unlock();list()}
 const show=h=>{box.innerHTML=h;if(!sheet.open)sheet.showModal()};
@@ -471,6 +497,7 @@ const close='<button class="plain" data-do="close">閉じる</button>';
 function prof(id){const p=per(id);show(`${av(id,'big')}<h2 style="text-align:center">${esc(p.n)}</h2><p class="sub" style="text-align:center">${esc(p.y)}<br>「${esc(p.w)}」</p><p>${esc(p.d)}</p><p class="sub">ひとことと似顔絵は創作です。</p><div class="foot"><button class="main" data-open="${esc(id)}">トークする</button>${p.r==='追加'?`<button class="plain" data-sure="unfriend" data-id="${esc(id)}">友だちから外す</button>`:''}${close}</div>`)}
 function addForm(v=''){show(`<h2>人物を追加</h2><p>名前を入れると、AIが生涯や口調を調べて友だちにします。</p><input type="text" id="newname" maxlength="40" placeholder="例：紀貫之、正岡子規、チンギス・ハン" aria-label="人物の名前" value="${esc(v)}"><p class="sub">亡くなって50年ほど経った、実在の人物を呼べます。</p><p class="bad" id="addmsg" role="status"></p><div class="foot"><button class="main" data-do="doadd">友だちにする</button>${close}</div>`)}
 async function doAdd(b){
+ if(!opened()){sheet.close();return hello()}
  const n=$('newname').value.trim(),msg=x=>{if($('addmsg'))$('addmsg').textContent=x};if(!n)return msg('名前を入れてください。');
  const ex=people().find(p=>p.n===n);if(ex)return prof(ex.id);
  if(!sample)return msg('まだ準備ができていません。');
@@ -488,7 +515,7 @@ async function doAdd(b){
  }catch(e){if(e?.code==='pass')return passForm();b.disabled=false;msg(ERR[e?.code]||'うまく探せませんでした。もう一度お試しください。')}
 }
 function groupForm(){show(`<h2>グループを作る</h2><input type="text" id="gname" maxlength="30" placeholder="グループ名（空欄でも作れます）" aria-label="グループ名"><div class="pick">${people().map(p=>`<label>${av(p.id)}<span>${esc(p.n)}</span><input type="checkbox" value="${esc(p.id)}"></label>`).join('')}</div><p class="sub">2〜6人を選んでください。</p><p class="bad" id="gmsg" role="status"></p><div class="foot"><button class="main" data-do="mk">作る</button>${close}</div>`)}
-function help(){show(`<h2>はじめての方へ</h2><p>友だちを選んで、メッセージやスタンプを送るだけです。歴史の質問も、こまっていることの相談もどうぞ。グループでは人物同士も話します。</p><p><b>必要なもの</b><br>おうちの人が決めた合言葉。1日に送れる回数は決まっています。</p><p><b>知っておいてほしいこと</b><br>返信はAIが演じる創作で、本人の発言ではありません。まちがえることもあるので、史実が気になったら、発言の横の📕を押すとウェブで裏取りします。その発言の内容が検索に使われることがあります。大事なことは、教科書やテキストでも確かめましょう。</p><p><b>トークの保存</b><br>1つのトークにつき新しい150件まで残り、相手はその内容を覚えています。残したくないときは「消す・忘れる」から選べます。「履歴だけ消す」は画面から消えるだけで、相手が覚えておくための記録は残ります。「忘れさせる」は、履歴も相手の記憶もすべて消します。トークはこの端末に保存されます。返事を作るために、書いた内容はAI（Claude）に送られます。本名、住所、学校名は書かないでください。</p><div class="foot">${close}</div>`)}
+function help(){show(`<h2>はじめての方へ</h2><p>友だちを選んで、メッセージやスタンプを送るだけです。歴史の質問も、こまっていることの相談もどうぞ。グループでは人物同士も話します。</p><p><b>必要なもの</b><br>🪙1000コインの鍵（その日いっぱい使えます）と、おうちの人が決めた合言葉。1日に送れるのは40回まで。📕の裏取りと人物の追加も1回に数えます。</p><p><b>知っておいてほしいこと</b><br>返信はAIが演じる創作で、本人の発言ではありません。まちがえることもあるので、史実が気になったら、発言の横の📕を押すとウェブで裏取りします。その発言の内容が検索に使われることがあります。大事なことは、教科書やテキストでも確かめましょう。</p><p><b>トークの保存</b><br>1つのトークにつき新しい150件まで残り、相手はその内容を覚えています。残したくないときは「消す・忘れる」から選べます。「履歴だけ消す」は画面から消えるだけで、相手が覚えておくための記録は残ります。「忘れさせる」は、履歴も相手の記憶もすべて消します。トークはこの端末に保存されます。返事を作るために、書いた内容はAI（Claude）に送られます。本名、住所、学校名は書かないでください。</p><div class="foot">${close}</div>`)}
 function menu(){const c=conv(S.cur);show(`<h2>${esc(c.n)}</h2>${c.group?`<p class="sub">メンバー</p>${c.m.map(i=>`<button class="row" data-prof="${esc(i)}">${av(i)}<span><b>${esc(per(i).n)}</b><small>${esc(per(i).y)}</small></span></button>`).join('')}`:''}<div class="foot"><button class="plain" data-do="wipe">消す・忘れる</button>${c.group?'<button class="plain" data-sure="leave">グループを削除</button>':''}${close}</div>`)}
 function wipeAsk(all){
  const o=(m,t,x)=>`<button class="plain opt" data-wipe="${m}"${all?' data-all="1"':''}><b>${t}</b><span class="sub">${x}</span></button>`,seen=all||vis(S.cur).length;
@@ -530,6 +557,7 @@ document.addEventListener('click',e=>{
  else if(d.do==='me')nameForm();
  else if(d.do==='setname')setName();
  else if(d.do==='setpass')setPass(b);
+ else if(d.do==='unlock')buyKey(b);
  else if(b.id==='stb'){const z=$('stamps');z.hidden=!z.hidden;if(!z.innerHTML)z.innerHTML=ST.map(([i,k,x],j)=>`<button data-st="${j}">${stamp(i,k,x)}</button>`).join('')}
  else if(d.st){const[i,k,x]=ST[d.st];say(`[スタンプ:${k}:${x}]`,i)}
  else if(d.do==='wipe')wipeAsk(false);
@@ -540,7 +568,7 @@ document.addEventListener('click',e=>{
  else if(d.do==='go')ask(S.cur,true);
 });
 sheet.addEventListener('cancel',e=>{if(sheet.dataset.lock)e.preventDefault()});
-sheet.addEventListener('close',()=>{delete sheet.dataset.lock;if(!S.me&&(ready||late))hello()});
+sheet.addEventListener('close',()=>{delete sheet.dataset.lock;if((!S.me||!opened())&&(ready||late))hello()});
 let late=false;setTimeout(()=>{late=true;hello()},3000);
 sheet.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){if(e.target.id==='myname'){e.preventDefault();setName()}else if(e.target.id==='pass'){e.preventDefault();setPass(box.querySelector('[data-do=setpass]'))}}});
 $('t-friends').onclick=()=>{S.tab='friends';list()};$('t-talks').onclick=()=>{S.tab='talks';list()};
