@@ -1,6 +1,7 @@
 /* 作品・史料の画像の出典（写真の右下に小さく出す）。画像名 → 短い出典。
    くわしいライセンスは各ゲームのメニュー「🖼 画像の出典」(APP.credits) に書く。 */
 window.IMGSRC = {
+  "art_isawa_map.jpg": "地球地図日本（国土地理院）をもとに作成",
   "art_manshu_map.jpg": "Natural Earth（パブリックドメイン）をもとに作成",
   "art_kamakura_daibutsu.jpg": "江戸村のとくぞう／CC BY-SA 4.0／Wikimedia Commons",
   "art_nisenen.jpg": "木野さん撮影（見本）",
