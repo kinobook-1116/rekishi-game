@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612242101"></script><script src="admin.js?v=202612242101"></script>
+<head><script src="cloud.js?v=202612242105"></script><script src="admin.js?v=202612242105"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>南北朝の相談役 ～後醍醐天皇から足利義満へ～</title>
@@ -197,7 +197,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612242101"></script><script src="hubkit.js?v=202612242101"></script><script src="items.js?v=202612242101"></script><script src="cats.js?v=202612242101"></script><script src="maps.js?v=202612242101"></script><script src="kao.js?v=202612242101"></script><script src="simmaps/sim-nanboku.js?v=e2472b92"></script>
+</script><script src="buddy.js?v=202612242105"></script><script src="hubkit.js?v=202612242105"></script><script src="items.js?v=202612242105"></script><script src="cats.js?v=202612242105"></script><script src="maps.js?v=202612242105"></script><script src="kao.js?v=202612242105"></script><script src="simmaps/sim-nanboku.js?v=e2472b92"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -676,9 +676,10 @@ function wrongInput(v){
 /* 記述でまちがえたときのひとこと：①惜しい答え（iikata.txt の「?」）②選択肢にある誤答なら、その説明のせりふ ③何を答える問題か */
 function whyWrong(s,step,v){
   const m=window.HUBWHY&&HUBWHY(inpAns(s,step),v,norm); if(m) return m;
-  const c=((step===1?s.choices:s.why.choices)||[]).find(o=>!o.ok&&o.back&&norm(o.t)===norm(v)); if(c) return c.back;
+  const c=((step===1?s.choices:s.why.choices)||[]).find(o=>!o.ok&&(o.back||o.then)&&norm(o.t)===norm(v)); if(c) return c.back||`📜 ${adp(s)}ていたら… ${c.then}`;
   const q=String(step===1?s.q:s.why.q).replace(/<[^>]*>/g,""), a=inpAns(s,step)[0]||"";
-  const k=/だれ|誰|人物/.test(q)?"人の名前":(/(文化|法律|法令|条約|役所|役職|地位|制度|しくみ|一揆|戦い|争い|戦乱|反乱|乱|事件|貿易|建物|寺|神社|都|組合|村|道具|土器|住まい|学問|宗派|教え|絵|物語|劇|芸能|権利|税|政治|改革|作品|書物|本|国|役人|船|景気|肥料|証明書|札)を[、]?(?:一般的に|漢字で)?何という/.exec(q)||[])[1];
+  const K="文化|法律|法令|条約|役所|役職|地位|制度|しくみ|一揆|戦い|争い|戦争|震災|大震災|事件|出来事|できごと|貿易|建物|お堂|倉|寺|神社|都|組合|村|むら|道具|武器|石器|器|人形|住まい|学問|宗派|教え|考え|絵|物語|劇|芸能|権利|税|改革|政治|政策|方針|制度|運動|宣言|要求|命令|組織|使節|書物|本|国|証明書|好景気|ききん|称号|古墳|街道";
+  const k=/だれ|誰|人物/.test(q)?"人の名前":(new RegExp("("+K+")(?:(?:のこと)?(?:を|は)[、]?(?:今の教科書では|日本では|一般的に|漢字で)?何と|の名(?:前)?は)").exec(q)||[])[1];
   return k&&!a.includes(k)?`ここで聞いているのは、<b>${k==="人の名前"?k:k+"のよび名"}</b>だよ。`:"";
 }
 function esc(t){ return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
