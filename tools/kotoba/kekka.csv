@@ -42,6 +42,10 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 サンフランシスコ平和条約,サンフランシスコ平和条約,○,drill-showa2
 サンフランシスコ平和条約,サンフランシスコ講和条約,○,drill-showa2
 サンフランシスコ平和条約,対日平和条約,○,drill-showa2
+サンフランシスコ平和条約,日本国との平和条約,○,drill-showa2
+サンフランシスコ平和条約,サンフランシスコ条約,○,drill-showa2
+サンフランシスコ平和条約,対日講和条約,○,drill-showa2
+サンフランシスコ平和条約,連合国との平和条約,○,drill-showa2
 シャクシャイン,シャクシャイン,○,drill-edo1
 シーボルト,シーボルト,○,drill-edo2 edo-bunka
 シーボルト,フィリップ・シーボルト,○,drill-edo2 edo-bunka
@@ -73,6 +77,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 ベルサイユ条約,ベルサイユ条約,○,drill-taisho
 ベルサイユ条約,ヴェルサイユ条約,○,drill-taisho
 ベルサイユ条約,ベルサイユ講和条約,○,drill-taisho
+ベルサイユ条約,ベルサイユ平和条約,○,drill-taisho
+ベルサイユ条約,ヴェルサイユ講和条約,○,drill-taisho
 ペリー,ペリー,○,drill-bakumatsu kurofune
 ペリー,マシュー・ペリー,○,drill-bakumatsu kurofune
 ペリー,ペリー提督,○,drill-bakumatsu kurofune
@@ -83,9 +89,12 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 ポツダム宣言,ポツダムの宣言,○,drill-showa1 sim-war2
 ポツダム宣言,玉音放送,×,drill-showa1 sim-war2
 ポツダム宣言,カイロ宣言,×,drill-showa1 sim-war2
+ポツダム宣言,ポツダム共同宣言,○,drill-showa1 sim-war2
 ポーツマス条約,ポーツマス条約,○,drill-meiji
 ポーツマス条約,日露講和条約,○,drill-meiji
 ポーツマス条約,ポーツマス講和条約,○,drill-meiji
+ポーツマス条約,ポーツマス平和条約,○,drill-meiji
+ポーツマス条約,日露平和条約,○,drill-meiji
 マッカーサー,マッカーサー,○,drill-showa2 showa2-sengo sim-sengo
 マッカーサー,ダグラス・マッカーサー,○,drill-showa2 showa2-sengo sim-sengo
 マッカーサー,マッカーサー元帥,○,drill-showa2 showa2-sengo sim-sengo
@@ -98,8 +107,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 ミッドウェー海戦,ミッドウェーの戦い,○,drill-showa1 showa1-sensou
 モリソン,モリソン,○,kurofune
 モリソン,モリソン号,○,kurofune
-モリソン号事件,モリソン号事件,○,drill-edo2 drill-bakumatsu
-モリソン号事件,モリソン号,書き直し,drill-edo2 drill-bakumatsu
+モリソン号事件,モリソン号事件,○,drill-bakumatsu drill-edo2
+モリソン号事件,モリソン号,書き直し,drill-bakumatsu drill-edo2
 モース,モース,○,genshi-kuni
 モース,エドワード・モース,○,genshi-kuni
 ヤマト政権,ヤマト政権,○,genshi-kuni
@@ -108,9 +117,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 ヤマト政権,大和朝廷,○,genshi-kuni
 ヤマト政権,大和王権,○,genshi-kuni
 ヤマト政権,やまと政権,○,genshi-kuni
-ラクスマン,ラクスマン,○,drill-edo2 drill-bakumatsu kurofune
-ラクスマン,アダム・ラクスマン,○,drill-edo2 drill-bakumatsu kurofune
-ラクスマン,ラックスマン,○,drill-edo2 drill-bakumatsu kurofune
+ラクスマン,ラクスマン,○,drill-bakumatsu drill-edo2 kurofune
+ラクスマン,アダム・ラクスマン,○,drill-bakumatsu drill-edo2 kurofune
+ラクスマン,ラックスマン,○,drill-bakumatsu drill-edo2 kurofune
 ラジオ放送,ラジオ放送,○,drill-taisho
 ラジオ放送,ラジオ,○,drill-taisho
 リットン,リットン,○,showa1-sensou sim-war2
@@ -148,6 +157,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 三味線,三味線,○,drill-azuchi
 三国干渉,三国干渉,○,drill-meiji meiji-kindai sim-nisshin
 三国干渉,三国の干渉,○,drill-meiji meiji-kindai sim-nisshin
+三国干渉,露仏独三国干渉,○,drill-meiji meiji-kindai sim-nisshin
+三国干渉,独仏露三国干渉,○,drill-meiji meiji-kindai sim-nisshin
+三国干渉,ロシア・フランス・ドイツの三国干渉,○,drill-meiji meiji-kindai sim-nisshin
 三毛作,三毛作,○,drill-muromachi
 三都,三都,○,drill-edo1
 三都,江戸・大阪・京都,×,drill-edo1
@@ -171,6 +183,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 下関条約,日清講和条約,○,drill-meiji sim-nisshin
 下関条約,下関講和条約,○,drill-meiji sim-nisshin
 下関条約,日清戦争,×,drill-meiji sim-nisshin
+下関条約,馬関条約,○,drill-meiji sim-nisshin
+下関条約,下関平和条約,○,drill-meiji sim-nisshin
+下関条約,日清平和条約,○,drill-meiji sim-nisshin
 不入の権,不入の権,○,drill-heian heian-emaki
 不入の権,不入権,○,drill-heian heian-emaki
 不入の権,不入,書き直し,drill-heian heian-emaki
@@ -254,7 +269,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 五稜郭,五稜郭,○,drill-bakumatsu kurofune
 五街道,五街道,○,drill-edo1
 五街道,5街道,○,drill-edo1
-井伊直弼,井伊直弼,○,drill-bakumatsu roju-junban kurofune
+井伊直弼,井伊直弼,○,drill-bakumatsu kurofune roju-junban
 井原西鶴,井原西鶴,○,drill-edo1
 享保の改革,享保の改革,○,drill-edo2 sim-yoshimune
 享保の改革,享保改革,○,drill-edo2 sim-yoshimune
@@ -866,6 +881,12 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 市川房枝,市川房枝,○,drill-taisho
 帝国議会,帝国議会,○,meiji-kindai
 帝国議会,国会,書き直し,meiji-kindai
+帝国議会,第一回帝国議会,○,meiji-kindai
+帝国議会,第一次帝国議会,○,meiji-kindai
+帝国議会,第一議会,○,meiji-kindai
+帝国議会,第一帝国議会,○,meiji-kindai
+帝国議会,大日本帝国議会,○,meiji-kindai
+帝国議会,第二回帝国議会,×,meiji-kindai
 幕領,幕領,○,drill-edo1
 幕領,天領,○,drill-edo1
 幕領,幕府領,○,drill-edo1
@@ -1013,6 +1034,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 慶長,慶長の役,○,azuchi
 慶長の役,慶長の役,○,drill-azuchi
 慶長の役,慶長の戦い,○,drill-azuchi
+慶長の役,第二次朝鮮出兵,書き直し,drill-azuchi
 憲法十七条,憲法十七条,○,drill-asuka asuka-kuni
 憲法十七条,十七条の憲法,○,drill-asuka asuka-kuni
 憲法十七条,十七条憲法,○,drill-asuka asuka-kuni
@@ -1077,6 +1099,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 文禄,文禄の役,○,azuchi
 文禄の役,文禄の役,○,drill-azuchi
 文禄の役,文禄,書き直し,drill-azuchi
+文禄の役,第一次朝鮮出兵,書き直し,drill-azuchi
 新井白石,新井白石,○,drill-edo1 roju-junban
 新古今和歌集,新古今和歌集,○,drill-kamakura kamakura-bunka
 新古今和歌集,新古今集,○,drill-kamakura kamakura-bunka
@@ -1089,13 +1112,19 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 旗本,旗本・御家人,○,drill-edo1
 日ソ中立条約,日ソ中立条約,○,drill-showa1 showa1-sensou
 日ソ中立条約,日ソ不可侵条約,書き直し,drill-showa1 showa1-sensou
+日ソ中立条約,日本国及ソヴィエト連邦間中立条約,○,drill-showa1 showa1-sensou
+日ソ中立条約,日ソ中立協定,○,drill-showa1 showa1-sensou
 日ソ共同宣言,日ソ共同宣言,○,drill-showa2 sim-sengo
 日ソ共同宣言,日ソ共同声明,書き直し,drill-showa2 sim-sengo
 日ソ共同宣言,日ソ不可侵条約,×,drill-showa2 sim-sengo
+日ソ共同宣言,日本国とソヴィエト社会主義共和国連邦との共同宣言,○,drill-showa2 sim-sengo
 日中共同声明,日中共同声明,○,drill-showa2
 日中共同声明,日中の共同声明,○,drill-showa2
+日中共同声明,日本国政府と中華人民共和国政府の共同声明,○,drill-showa2
+日中共同声明,日中共同宣言,書き直し,drill-showa2
 日中平和友好条約,日中平和友好条約,○,drill-showa2
 日中平和友好条約,日中友好条約,書き直し,drill-showa2
+日中平和友好条約,日本国と中華人民共和国との間の平和友好条約,○,drill-showa2
 日中戦争,日中戦争,○,drill-showa1 sim-war2
 日中戦争,支那事変,書き直し,drill-showa1 sim-war2
 日中戦争,盧溝橋事件,×,drill-showa1 sim-war2
@@ -1108,6 +1137,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 日朝修好条規,日朝修好条規,○,drill-meiji
 日朝修好条規,江華島条約,○,drill-meiji
 日朝修好条規,日朝修好条約,書き直し,drill-meiji
+日朝修好条規,江華条約,○,drill-meiji
+日朝修好条規,日鮮修好条規,○,drill-meiji
 日本国憲法,日本国憲法,○,drill-showa2
 日本国憲法,新憲法,書き直し,drill-showa2
 日本書紀,日本書紀,○,drill-nara
@@ -1126,23 +1157,69 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 日独伊三国同盟,日独伊三国同盟,○,drill-showa1
 日独伊三国同盟,三国同盟,書き直し,drill-showa1
 日独伊三国同盟,日独伊三国軍事同盟,○,drill-showa1
+日独伊三国同盟,日独伊三国同盟条約,○,drill-showa1
+日独伊三国同盟,日独伊同盟,○,drill-showa1
+日独伊三国同盟,日独伊軍事同盟,○,drill-showa1
+日独伊三国同盟,日独伊三国条約,○,drill-showa1
+日独伊三国同盟,日本国、独逸国及伊太利国間三国条約,○,drill-showa1
 日米修好通商,日米修好通商,○,kurofune
 日米修好通商,日米修好通商条約,○,kurofune
 日米修好通商条約,日米修好通商条約,○,drill-bakumatsu
 日米修好通商条約,修好通商条約,書き直し,drill-bakumatsu
 日米修好通商条約,日米通商条約,書き直し,drill-bakumatsu
+日米修好通商条約,日本国米利堅合衆国修好通商条約,○,drill-bakumatsu
+日米修好通商条約,日米修好通商協定,○,drill-bakumatsu
 日米和親,日米和親,○,kurofune
 日米和親,日米和親条約,○,kurofune
 日米和親,神奈川条約,○,kurofune
 日米和親条約,日米和親条約,○,drill-bakumatsu
 日米和親条約,神奈川条約,○,drill-bakumatsu
 日米和親条約,和親条約,書き直し,drill-bakumatsu
+日米和親条約,日米和親協定,○,drill-bakumatsu
+日米和親条約,日本国米利堅合衆国和親条約,○,drill-bakumatsu
 日米安全保障条約,日米安全保障条約,○,drill-showa2
 日米安全保障条約,日米安保条約,○,drill-showa2
 日米安全保障条約,安保条約,○,drill-showa2
 日米安全保障条約,日米安保,書き直し,drill-showa2
+日米安全保障条約,旧安保条約,○,drill-showa2
+日米安全保障条約,旧日米安全保障条約,○,drill-showa2
+日米安全保障条約,日本国とアメリカ合衆国との間の安全保障条約,○,drill-showa2
+日米安全保障条約,日米安全保障協定,○,drill-showa2
+日米安全保障条約,日米新安全保障条約,○,drill-showa2
+日米安全保障条約,新安保条約,書き直し,drill-showa2
 日英同盟,日英同盟,○,drill-meiji meiji-kindai sim-nisshin
 日英同盟,日英の同盟,○,drill-meiji meiji-kindai sim-nisshin
+日英同盟,日英同盟条約,○,drill-meiji meiji-kindai sim-nisshin
+日英同盟,日英同盟協約,○,drill-meiji meiji-kindai sim-nisshin
+日英同盟,日英協約,○,drill-meiji meiji-kindai sim-nisshin
+日英同盟,日英同盟協定,○,drill-meiji meiji-kindai sim-nisshin
+日英同盟,日英軍事同盟,○,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第一次日英同盟,○,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第一次日英同盟条約,○,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第一次日英同盟協約,○,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第一次日英協約,○,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第一次日英同盟協定,○,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第一回日英同盟,○,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第一回日英同盟条約,○,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第一回日英同盟協約,○,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第一回日英協約,○,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第一回日英同盟協定,○,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第二次日英同盟,×,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第二次日英同盟条約,×,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第二次日英同盟協約,×,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第二次日英協約,×,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第三次日英同盟,×,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第三次日英同盟条約,×,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第三次日英同盟協約,×,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第三次日英協約,×,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第二回日英同盟,×,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第二回日英同盟条約,×,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第二回日英同盟協約,×,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第二回日英協約,×,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第三回日英同盟,×,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第三回日英同盟条約,×,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第三回日英同盟協約,×,drill-meiji meiji-kindai sim-nisshin
+日英同盟,第三回日英協約,×,drill-meiji meiji-kindai sim-nisshin
 日蓮,日蓮,○,drill-kamakura kamakura-bunka
 日蓮,日蓮上人,○,drill-kamakura kamakura-bunka
 日蓮,日蓮聖人,○,drill-kamakura kamakura-bunka
@@ -1151,6 +1228,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 日露戦争,日露の戦争,○,drill-meiji
 日韓基本条約,日韓基本条約,○,drill-showa2
 日韓基本条約,日韓条約,○,drill-showa2
+日韓基本条約,日本国と大韓民国との間の基本関係に関する条約,○,drill-showa2
+日韓基本条約,日韓基本関係条約,○,drill-showa2
 旧石器時代,旧石器時代,○,drill-genshi
 明,明,○,drill-muromachi
 明,明国,○,drill-muromachi
@@ -1342,7 +1421,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 水墨画,秋冬山水図,×,drill-muromachi muromachi-soudan
 水墨画,四季山水図,×,drill-muromachi muromachi-soudan
 水墨画,天橋立図,×,drill-muromachi muromachi-soudan
-水野忠邦,水野忠邦,○,drill-edo2 edo-roju roju-junban kurofune
+水野忠邦,水野忠邦,○,drill-edo2 edo-roju kurofune roju-junban
 江戸幕府,江戸幕府,○,drill-edo1
 江戸幕府,徳川幕府,○,drill-edo1
 池田勇人,池田勇人,○,showa2-sengo
@@ -1442,7 +1521,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 生類憐みの令,生類憐令,○,drill-edo1
 生麦,生麦,○,kurofune
 生麦,生麦事件,○,kurofune
-産業革命,産業革命,○,drill-edo2 drill-bakumatsu
+産業革命,産業革命,○,drill-bakumatsu drill-edo2
 田げた,田げた,○,drill-genshi
 田げた,田下駄,○,drill-genshi
 田中正造,田中正造,○,drill-meiji meiji-kindai
@@ -1458,11 +1537,11 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 町人,町人,○,drill-edo1
 町衆,町衆,○,drill-muromachi
 町衆,町人,書き直し,drill-muromachi
-異国船打払令,異国船打払令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
-異国船打払令,外国船打払令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
-異国船打払令,異国船打ち払い令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
-異国船打払令,無二念打払令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
-異国船打払令,外国船打ち払い令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
+異国船打払令,異国船打払令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
+異国船打払令,外国船打払令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
+異国船打払令,異国船打ち払い令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
+異国船打払令,無二念打払令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
+異国船打払令,外国船打ち払い令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
 登呂遺跡,登呂遺跡,○,drill-genshi
 登呂遺跡,登呂,書き直し,drill-genshi
 白村江の戦い,白村江の戦い,○,asuka-kuni sim-asuka
@@ -1514,6 +1593,18 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 石油危機,オイルショック,○,showa2-sengo
 石油危機,石油ショック,○,showa2-sengo
 石油危機,オイル・ショック,○,showa2-sengo
+石油危機,第一次石油危機,○,showa2-sengo
+石油危機,第一次オイルショック,○,showa2-sengo
+石油危機,第一次石油ショック,○,showa2-sengo
+石油危機,第一回石油危機,○,showa2-sengo
+石油危機,第一回オイルショック,○,showa2-sengo
+石油危機,第一回石油ショック,○,showa2-sengo
+石油危機,第二次石油危機,×,showa2-sengo
+石油危機,第二次オイルショック,×,showa2-sengo
+石油危機,第二次石油ショック,×,showa2-sengo
+石油危機,第二回石油危機,×,showa2-sengo
+石油危機,第二回オイルショック,×,showa2-sengo
+石油危機,第二回石油ショック,×,showa2-sengo
 石田三成,石田三成,○,drill-edo1
 石見銀山,石見銀山,○,drill-edo1
 石見銀山,石見の銀山,○,drill-edo1
@@ -1549,8 +1640,15 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 竹取物語,かぐや姫の物語,書き直し,drill-heian
 第一次世界大戦,第一次世界大戦,○,drill-taisho
 第一次世界大戦,第1次世界大戦,○,drill-taisho
+第一次世界大戦,第一回世界大戦,○,drill-taisho
+第一次世界大戦,第一次大戦,○,drill-taisho
+第一次世界大戦,世界大戦,書き直し,drill-taisho
+第一次世界大戦,欧州大戦,書き直し,drill-taisho
 第二次世界大戦,第二次世界大戦,○,drill-showa1
 第二次世界大戦,第2次世界大戦,○,drill-showa1
+第二次世界大戦,第二回世界大戦,○,drill-showa1
+第二次世界大戦,第二次大戦,○,drill-showa1
+第二次世界大戦,世界大戦,書き直し,drill-showa1
 管領,管領,○,drill-muromachi sim-nanboku
 管領,細川氏,×,drill-muromachi sim-nanboku
 管領,斯波氏,×,drill-muromachi sim-nanboku
@@ -1648,6 +1746,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 薩長同盟,薩長連合,○,drill-bakumatsu kurofune
 薩長同盟,薩長の同盟,○,drill-bakumatsu kurofune
 薩長同盟,薩長盟約,○,drill-bakumatsu kurofune
+薩長同盟,薩長軍事同盟,○,drill-bakumatsu kurofune
 藤原,藤原,○,asuka-kuni
 藤原,藤原京,○,asuka-kuni
 藤原,藤原氏,×,asuka-kuni
@@ -1676,8 +1775,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 蘭学,蘭学,○,drill-edo2 sim-yoshimune
 蘭学,解体新書,×,drill-edo2 sim-yoshimune
 蘭学事始,蘭学事始,○,edo-bunka
-蛮社の獄,蛮社の獄,○,drill-edo2 drill-bakumatsu edo-bunka kurofune sim-tenpo
-蛮社の獄,蛮社の獄事件,○,drill-edo2 drill-bakumatsu edo-bunka kurofune
+蛮社の獄,蛮社の獄,○,drill-bakumatsu drill-edo2 edo-bunka kurofune sim-tenpo
+蛮社の獄,蛮社の獄事件,○,drill-bakumatsu drill-edo2 edo-bunka kurofune
 蛮社の獄,蛮社の獄事件,書き直し,sim-tenpo
 蝦夷,蝦夷,○,drill-heian
 蝦夷,エミシ,漢字で,drill-heian
@@ -1713,6 +1812,14 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 警察予備隊,予備隊,書き直し,drill-showa2
 護憲運動,護憲運動,○,drill-taisho
 護憲運動,憲政擁護運動,○,drill-taisho
+護憲運動,第一次護憲運動,○,drill-taisho
+護憲運動,第一次憲政擁護運動,○,drill-taisho
+護憲運動,第一回護憲運動,○,drill-taisho
+護憲運動,第一回憲政擁護運動,○,drill-taisho
+護憲運動,第二次護憲運動,×,drill-taisho
+護憲運動,第二次憲政擁護運動,×,drill-taisho
+護憲運動,第二回護憲運動,×,drill-taisho
+護憲運動,第二回憲政擁護運動,×,drill-taisho
 豊臣秀吉,豊臣秀吉,○,azuchi drill-azuchi
 豊臣秀吉,羽柴秀吉,○,azuchi drill-azuchi
 豊臣秀吉,秀吉,書き直し,azuchi drill-azuchi
@@ -1829,7 +1936,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 長篠の戦い,長篠,書き直し,drill-azuchi
 長野,長野,○,edo-shonin
 長野,長野市,○,edo-shonin
-間宮林蔵,間宮林蔵,○,drill-edo2 drill-bakumatsu kurofune
+間宮林蔵,間宮林蔵,○,drill-bakumatsu drill-edo2 kurofune
 関ヶ原の戦い,関ヶ原の戦い,○,drill-edo1
 関ヶ原の戦い,関ヶ原の合戦,○,drill-edo1
 関ヶ原の戦い,関ケ原の戦い,○,drill-edo1
