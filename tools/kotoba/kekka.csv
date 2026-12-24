@@ -1,6 +1,6 @@
 ﻿答え,言い方,結果,ゲーム
 GHQ,GHQ,○,drill-showa2 showa2-sengo
-GHQ,連合国軍総司令部,○,drill-showa2 showa2-sengo
+GHQ,連合国軍総司令部,問題文の言葉,drill-showa2 showa2-sengo
 GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 いわゆる人間宣言,いわゆる人間宣言,○,drill-showa2
 いわゆる人間宣言,人間宣言,○,drill-showa2
@@ -258,7 +258,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 似絵,似せ絵,○,kamakura-bunka
 伽耶諸国,伽耶諸国,○,drill-genshi
 伽耶諸国,伽耶,○,drill-genshi
-伽耶諸国,加羅,○,drill-genshi
+伽耶諸国,加羅,問題文の言葉,drill-genshi
 伽耶諸国,任那,○,drill-genshi
 伽耶諸国,伽耶国,○,drill-genshi
 佐藤栄作,佐藤栄作,○,showa2-sengo
@@ -654,7 +654,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 姫路,姫路,○,edo-shonin
 姫路,姫路市,○,edo-shonin
 姫路城,姫路城,○,drill-azuchi
-姫路城,白鷺城,○,drill-azuchi
+姫路城,白鷺城,問題文の言葉,drill-azuchi
 学制,学制,○,drill-meiji
 学制,学制令,○,drill-meiji
 学問のすゝめ,学問のすゝめ,○,drill-meiji
@@ -769,8 +769,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 川柳,川柳（せんりゅう）,漢字で,drill-edo2
 川端康成,川端康成,○,drill-showa2
 工場制手工業,工場制手工業,○,drill-edo2 edo-shonin edo2-soudan
-工場制手工業,マニュファクチュア,○,drill-edo2 edo-shonin edo2-soudan
+工場制手工業,マニュファクチュア,問題文の言葉,drill-edo2 edo-shonin
 工場制手工業,工場制手工業（マニュファクチュア）,○,drill-edo2 edo-shonin edo2-soudan
+工場制手工業,マニュファクチュア,○,edo2-soudan
 工女,工女,○,drill-meiji
 市川房枝,市川房枝,○,drill-taisho
 帝国議会,帝国議会,○,meiji-kindai
@@ -1042,7 +1043,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 書院造,書院造,○,drill-muromachi
 書院造,書院造り,○,drill-muromachi
 最澄,最澄,○,drill-heian heian-emaki
-最澄,伝教大師,○,drill-heian heian-emaki
+最澄,伝教大師,問題文の言葉,drill-heian
+最澄,伝教大師,○,heian-emaki
 有機水銀,有機水銀,○,sim-sengo
 有機水銀,メチル水銀,○,sim-sengo
 有機水銀,水銀,○,sim-sengo
@@ -1378,7 +1380,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 空也,空也,○,drill-heian heian-emaki
 空也,空也上人,○,drill-heian heian-emaki
 空海,空海,○,drill-heian heian-emaki
-空海,弘法大師,○,drill-heian heian-emaki
+空海,弘法大師,問題文の言葉,drill-heian
+空海,弘法大師,○,heian-emaki
 空襲,空襲,○,drill-showa1
 立憲改進党,立憲改進党,○,drill-meiji
 立憲改進党,改進党,書き直し,drill-meiji
@@ -1414,9 +1417,10 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 老中,老中,○,drill-edo1
 老中,大老,書き直し,drill-edo1
 聖徳太子,聖徳太子,○,drill-asuka asuka-kuni
-聖徳太子,厩戸皇子,○,drill-asuka asuka-kuni
+聖徳太子,厩戸皇子,問題文の言葉,drill-asuka
 聖徳太子,厩戸王,○,drill-asuka asuka-kuni
 聖徳太子,厩戸王（聖徳太子）,○,drill-asuka asuka-kuni
+聖徳太子,厩戸皇子,○,asuka-kuni
 聖武天皇,聖武天皇,○,drill-nara nara-miyako
 聖武天皇,聖武上皇,書き直し,drill-nara nara-miyako
 能,能,○,sim-nanboku
@@ -1606,12 +1610,13 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 金沢文庫,かなざわ文庫,○,kamakura-bunka
 金閣,金閣,○,drill-muromachi sim-nanboku
 金閣,金閣寺,○,drill-muromachi sim-nanboku
-金閣,鹿苑寺,○,drill-muromachi sim-nanboku
+金閣,鹿苑寺,問題文の言葉,drill-muromachi
 金閣,鹿苑寺金閣,○,drill-muromachi sim-nanboku
+金閣,鹿苑寺,○,sim-nanboku
 鉄器,鉄器,○,drill-genshi
 銀閣,銀閣,○,drill-muromachi
 銀閣,銀閣寺,○,drill-muromachi
-銀閣,慈照寺,○,drill-muromachi
+銀閣,慈照寺,問題文の言葉,drill-muromachi
 銀閣,慈照寺銀閣,○,drill-muromachi
 銅鐸,銅鐸,○,drill-genshi genshi-kuni
 錦絵,錦絵,○,edo-bunka

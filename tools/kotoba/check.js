@@ -15,7 +15,7 @@ fs.readFileSync(__dirname + "/iikata.txt", "utf8").split("\n").forEach(l => { if
 function page([HYO, raw]) {
   const A = [], seen = new Set();
   const add = (ans, kana, q, c) => A.push({ ans, kana: kana || [], c: String(c || "").replace(/<[^>]*>/g, ""), q: String(q || "").replace(/<[^>]*>/g, "") });
-  try { CHAPTERS.forEach(c => c.scenes.forEach(s => [1, 2].forEach(st => { try { const i = stepInput(s, st); if (i && i.ans) add(i.ans, i.kana, st === 1 ? s.q : s.why.q); } catch (e) {} }))); } catch (e) {}
+  try { CHAPTERS.forEach(c => c.scenes.forEach(s => [1, 2].forEach(st => { try { const i = stepInput(s, st); if (i && i.ans) add(i.ans, i.kana, (s.text || "") + (st === 1 ? s.q : s.why.q)); } catch (e) {} }))); } catch (e) {}
   const walk = x => { if (!x || typeof x !== "object" || seen.has(x)) return; seen.add(x); if (Array.isArray(x.ans) && typeof x.ans[0] === "string" && Array.isArray(x.kana)) add(x.ans, x.kana, x.cloze || x.q, x.cloze); (Array.isArray(x) ? x : Object.values(x)).forEach(walk); };
   try { walk(APP); } catch (e) {}
   const out = [], done = new Set();
@@ -23,12 +23,12 @@ function page([HYO, raw]) {
     const w = a.ans[0], k = a.ans.join("|") + a.kana.join("|") + a.q; if (done.has(k)) return; done.add(k);
     const Q = a.c, sim = typeof hit !== "function", HH = (L, nv) => sim ? L.some(x => norm(x) === nv) : hit(L, nv);
     const judge = v => { let nv = norm(v); if (!raw && window.HUBSAME) nv = HUBSAME(a.ans, nv, norm, Q);
-      if (HH(a.ans, nv)) return "○"; if (window.HUBNEAR && !HH(a.kana, nv) && HUBNEAR(a.ans, nv, norm, a.kana)) return "書き直し";
+      if (HH(a.ans, nv)) return !raw && window.HUBCOPY && HUBCOPY(a.ans, v, a.q) ? "問題文の言葉" : "○"; if (window.HUBNEAR && !HH(a.kana, nv) && HUBNEAR(a.ans, nv, norm, a.kana)) return "書き直し";
       return HH(a.kana, nv) || mixOK(a.ans, a.kana, nv) ? "漢字で" : "×"; };
     out.push([w, "", HYO[w] ? "" : "表なし", a.q, ""]);
     const T = [w].concat(HYO[w] || []);
     const m = /^(.*?)＿+(.*)$/.exec(Q); if (m) { const t = /^(の?[一-龠ァ-ヶー]{1,4})/.exec(m[2]); if (t && !raw) T.push(w + t[1]); }
-    T.forEach(x => { const mk = /^[~!]/.test(x) ? x[0] : "", s = mk ? x.slice(1).split("=")[0] : x, r = judge(s); out.push([w, s, r, a.q, (mk === "~" ? r !== "×" : mk === "!" ? r !== "○" : r === "○" || r === "漢字で") ? "" : "★", mk]); });
+    T.forEach(x => { const mk = /^[~!]/.test(x) ? x[0] : "", s = mk ? x.slice(1).split("=")[0] : x, r = judge(s); out.push([w, s, r, a.q, (mk === "~" ? r !== "×" : mk === "!" ? r !== "○" : r === "○" || r === "漢字で" || r === "問題文の言葉") ? "" : "★", mk]); });
   });
   return { out, n: Object.fromEntries([...new Set(A.map(a => a.ans[0]))].map(w => [w, norm(w)])) };
 }
@@ -57,8 +57,9 @@ async function run(b, U, fl, raw) {
   const e = s => /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   fs.writeFileSync(__dirname + "/kekka.csv", "\ufeff答え,言い方,結果,ゲーム\n" + L.filter(x => x[1]).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0).map(x => [x[0], x[1], x[2], x[4]].map(e).join(",")).join("\n") + "\n");
   const bad = L.filter(x => x[3] === "★"), c = r => L.filter(x => x[1] && x[2] === r).length;
-  console.log("ページ", fl.length, "／答え", new Set(L.map(x => x[0])).size, "／言い方", L.filter(x => x[1]).length, "（○", c("○"), "漢字で", c("漢字で"), "書き直し", c("書き直し"), "×", c("×") + "）／しるしどおりでない", bad.length);
+  console.log("ページ", fl.length, "／答え", new Set(L.map(x => x[0])).size, "／言い方", L.filter(x => x[1]).length, "（○", c("○"), "漢字で", c("漢字で"), "書き直し", c("書き直し"), "問題文の言葉", c("問題文の言葉"), "×", c("×") + "）／しるしどおりでない", bad.length);
   bad.forEach(x => console.log(x[2], x[0], "←", x[1], "［" + x[4].slice(0, 40) + "］", x[5].slice(0, 60)));
+  L.filter(x => x[2] === "問題文の言葉").forEach(x => console.log("問題文の言葉：", x[0], "←", x[1], "［" + x[4] + "］"));
   if (arg.includes("-v")) console.log("表にない答え：", [...new Set(L.filter(x => x[2] === "表なし").map(x => x[0]))].join("・"));
   console.log("同じと判定される答えの組：", [...col].join("／"));
 })().catch(e => { console.error(e); process.exit(1); });
