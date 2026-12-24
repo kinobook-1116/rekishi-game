@@ -163,9 +163,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 モリソン,モリソン,○,kurofune
 モリソン,モリソン号,○,kurofune
 モリソン,モリスン,○,kurofune
-モリソン号事件,モリソン号事件,○,drill-edo2 drill-bakumatsu
-モリソン号事件,モリソン号,書き直し,drill-edo2 drill-bakumatsu
-モリソン号事件,モリスン号事件,○,drill-edo2 drill-bakumatsu
+モリソン号事件,モリソン号事件,○,drill-bakumatsu drill-edo2
+モリソン号事件,モリソン号,書き直し,drill-bakumatsu drill-edo2
+モリソン号事件,モリスン号事件,○,drill-bakumatsu drill-edo2
 モース,モース,○,genshi-kuni
 モース,エドワード・モース,○,genshi-kuni
 モース,モース博士,○,genshi-kuni
@@ -176,10 +176,10 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 ヤマト政権,大和王権,○,genshi-kuni
 ヤマト政権,やまと政権,○,genshi-kuni
 ヤマト政権,やまと王権,○,genshi-kuni
-ラクスマン,ラクスマン,○,drill-edo2 drill-bakumatsu kurofune
-ラクスマン,アダム・ラクスマン,○,drill-edo2 drill-bakumatsu kurofune
-ラクスマン,ラックスマン,○,drill-edo2 drill-bakumatsu kurofune
-ラクスマン,ラスクマン,書き直し,drill-edo2 drill-bakumatsu kurofune
+ラクスマン,ラクスマン,○,drill-bakumatsu drill-edo2 kurofune
+ラクスマン,アダム・ラクスマン,○,drill-bakumatsu drill-edo2 kurofune
+ラクスマン,ラックスマン,○,drill-bakumatsu drill-edo2 kurofune
+ラクスマン,ラスクマン,書き直し,drill-bakumatsu drill-edo2 kurofune
 ラジオ放送,ラジオ放送,○,drill-taisho
 ラジオ放送,ラジオ,○,drill-taisho
 ラジオ放送,ラヂオ放送,○,drill-taisho
@@ -339,7 +339,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 五稜郭,五稜郭,○,drill-bakumatsu kurofune
 五街道,五街道,○,drill-edo1
 五街道,5街道,○,drill-edo1
-井伊直弼,井伊直弼,○,drill-bakumatsu kurofune roju-junban
+井伊直弼,井伊直弼,○,drill-bakumatsu roju-junban kurofune
 井原西鶴,井原西鶴,○,drill-edo1
 享保の改革,享保の改革,○,drill-edo2 sim-yoshimune
 享保の改革,享保改革,○,drill-edo2 sim-yoshimune
@@ -1038,6 +1038,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 平賀源内,平賀源内,○,edo-bunka
 幸徳秋水,幸徳秋水,○,drill-meiji
 座,座,○,drill-kamakura muromachi-soudan
+座,株仲間,×,drill-kamakura muromachi-soudan
 座,同業組合,書き直し,drill-kamakura muromachi-soudan
 座,座（同業組合）,○,drill-kamakura muromachi-soudan
 座,油座,×,drill-kamakura muromachi-soudan
@@ -1155,6 +1156,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 打ちこわし,打ち壊し,○,sim-tanuma
 打ちこわし,打壊し,○,sim-tanuma
 打ちこわし,うち壊し,漢字で,sim-tanuma
+打ちこわし,百姓一揆,×,sim-tanuma
 打製石器,打製石器,○,drill-genshi genshi-kuni sim-genshi
 打製石器,打製の石器,○,drill-genshi genshi-kuni sim-genshi
 打製石器,ナイフ形石器,×,drill-genshi genshi-kuni sim-genshi
@@ -1438,6 +1440,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 校倉造,正倉院,×,drill-nara sim-nara
 株仲間,株仲間,○,drill-edo2 edo-roju sim-tanuma
 株仲間,株なかま,漢字で,drill-edo2 edo-roju sim-tanuma
+株仲間,座,×,drill-edo2 edo-roju sim-tanuma
 桃山文化,桃山文化,○,drill-azuchi
 桃山文化,安土桃山文化,○,drill-azuchi
 桃山文化,安土・桃山文化,○,drill-azuchi
@@ -1516,7 +1519,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 水墨画,秋冬山水図,×,drill-muromachi muromachi-soudan
 水墨画,四季山水図,×,drill-muromachi muromachi-soudan
 水墨画,天橋立図,×,drill-muromachi muromachi-soudan
-水野忠邦,水野忠邦,○,drill-edo2 edo-roju kurofune roju-junban
+水野忠邦,水野忠邦,○,drill-edo2 edo-roju roju-junban kurofune
 江戸幕府,江戸幕府,○,drill-edo1
 江戸幕府,徳川幕府,○,drill-edo1
 池田勇人,池田勇人,○,showa2-sengo
@@ -1617,7 +1620,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 生類憐みの令,生類憐令,○,drill-edo1
 生麦,生麦,○,kurofune
 生麦,生麦事件,○,kurofune
-産業革命,産業革命,○,drill-edo2 drill-bakumatsu
+産業革命,産業革命,○,drill-bakumatsu drill-edo2
 田げた,田げた,○,drill-genshi
 田げた,田下駄,○,drill-genshi
 田中正造,田中正造,○,drill-meiji meiji-kindai
@@ -1633,11 +1636,11 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 町人,町人,○,drill-edo1
 町衆,町衆,○,drill-muromachi
 町衆,町人,書き直し,drill-muromachi
-異国船打払令,異国船打払令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
-異国船打払令,外国船打払令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
-異国船打払令,異国船打ち払い令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
-異国船打払令,無二念打払令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
-異国船打払令,外国船打ち払い令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
+異国船打払令,異国船打払令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
+異国船打払令,外国船打払令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
+異国船打払令,異国船打ち払い令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
+異国船打払令,無二念打払令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
+異国船打払令,外国船打ち払い令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
 登呂遺跡,登呂遺跡,○,drill-genshi
 登呂遺跡,登呂,書き直し,drill-genshi
 白村江の戦い,白村江の戦い,○,asuka-kuni sim-asuka
@@ -1655,6 +1658,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 百姓,百姓,○,drill-edo1
 百姓一揆,百姓一揆,○,drill-edo2 sim-tanuma
 百姓一揆,農民一揆,書き直し,drill-edo2 sim-tanuma
+百姓一揆,一揆,書き直し,drill-edo2 sim-tanuma
+百姓一揆,打ちこわし,×,drill-edo2 sim-tanuma
 百済,百済,○,sim-genshi
 皇民化政策,皇民化政策,○,drill-showa1
 皇民化政策,皇民化,書き直し,drill-showa1
@@ -1872,8 +1877,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 蘭学,洋学,書き直し,drill-edo2 sim-yoshimune
 蘭学,解体新書,×,drill-edo2 sim-yoshimune
 蘭学事始,蘭学事始,○,edo-bunka
-蛮社の獄,蛮社の獄,○,drill-edo2 drill-bakumatsu edo-bunka kurofune sim-tenpo
-蛮社の獄,蛮社の獄事件,○,drill-edo2 drill-bakumatsu edo-bunka kurofune
+蛮社の獄,蛮社の獄,○,drill-bakumatsu drill-edo2 edo-bunka kurofune sim-tenpo
+蛮社の獄,蛮社の獄事件,○,drill-bakumatsu drill-edo2 edo-bunka kurofune
 蛮社の獄,蛮社の獄事件,書き直し,sim-tenpo
 蝦夷,蝦夷,○,drill-heian
 蝦夷,エミシ,漢字で,drill-heian
@@ -1886,7 +1891,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 西廻り航路,西回り航路,○,drill-edo1 edo-shonin
 西廻り航路,西廻航路,○,drill-edo1 edo-shonin
 西廻り航路,西まわり航路,漢字で,drill-edo1 edo-shonin
-西郷隆盛,西郷隆盛,○,drill-bakumatsu kurofune meiji-kindai
+西郷隆盛,西郷隆盛,○,drill-bakumatsu meiji-kindai kurofune
 親藩,親藩,○,drill-edo1
 親藩,親藩大名,○,drill-edo1
 親鸞,親鸞,○,drill-kamakura kamakura-bunka
@@ -2047,7 +2052,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 門前町,長野,×,sim-edomachi
 門前町,善光寺,×,sim-edomachi
 門前町,日光,×,sim-edomachi
-間宮林蔵,間宮林蔵,○,drill-edo2 drill-bakumatsu kurofune
+間宮林蔵,間宮林蔵,○,drill-bakumatsu drill-edo2 kurofune
 関ヶ原の戦い,関ヶ原の戦い,○,drill-edo1
 関ヶ原の戦い,関ヶ原の合戦,○,drill-edo1
 関ヶ原の戦い,関ケ原の戦い,○,drill-edo1
