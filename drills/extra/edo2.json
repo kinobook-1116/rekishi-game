@@ -573,6 +573,23 @@
      "❌ 岩手県の平泉。奥州藤原氏が建てた。"
     ],
     "mn": "＊金刀比羅宮は、「こんぴらさん」の愛称で親しまれている。"
+   },
+   {
+    "q": "江戸時代に広まった、干鰯や油かすのように、お金を出して買う肥料をまとめて何という？",
+    "ans": [
+     "金肥"
+    ],
+    "kana": [
+     "きんぴ",
+     "かねごえ"
+    ],
+    "choices": [
+     "金肥",
+     "下肥",
+     "草木灰",
+     "たい肥"
+    ],
+    "exp": "干鰯はいわしを干した肥料、油かすは菜種などの油をしぼった残りのかす。どちらも、お金を出して買う<mark class='km'>金肥</mark>。<table style='border-collapse:collapse;font-size:13px;line-height:1.5;margin:8px 0;width:100%'><tr><th style='border:1px solid #cbbf9f;padding:5px 7px;background:#f5ecd9'>自分たちで用意する肥料</th><th style='border:1px solid #cbbf9f;padding:5px 7px;background:#f5ecd9'>お金で買う肥料（金肥）</th></tr><tr><td style='border:1px solid #cbbf9f;padding:5px 7px;background:#fff;vertical-align:top'><b>刈敷</b><br>山や野でかった草や木の若葉を、土にまぜたもの</td><td style='border:1px solid #cbbf9f;padding:5px 7px;background:#fff;vertical-align:top'><b>干鰯</b><br>いわしを干したもの</td></tr><tr><td style='border:1px solid #cbbf9f;padding:5px 7px;background:#fff;vertical-align:top'><b>草木灰</b><br>草や木を焼いてできた灰</td><td style='border:1px solid #cbbf9f;padding:5px 7px;background:#fff;vertical-align:top'><b>油かす</b><br>菜種などの油をしぼった、残りのかす</td></tr></table>それまでの肥料は、自分たちで用意できるものが中心だった。木綿など、売ってお金になる作物をつくるようになると、よく効く肥料がたくさんいるので、金肥を買うようになった。金肥を買うにはお金がいるので、<mark class='km'>村にもお金を使うくらし（貨幣経済）が広がった</mark>。"
    }
   ]
  }

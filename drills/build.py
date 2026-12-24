@@ -643,7 +643,8 @@ for eid,ename,esub in ERAS:
         for X1 in (X if isinstance(X,list) else [X]):
             T=X1.get('type','tf')   # 🔥難問の記述は type（2026-12-21）
             if T=='tf':
-                for q in X1['qs']: xwhy(q)
+                for q in X1['qs']:
+                    if 'opts' in q: xwhy(q)
             stages.append(dict({"type":T,"name":X1['name'],"intro":X1['intro'],"qs":X1['qs']},**({"q":X1['q']} if X1.get('q') else {}),**({"relay":True} if X1.get('relay') else {}),**({"_sec":X1["rec"]} if X1.get("rec") else {})))
             cats.append([X1['name'],X1['cat']])
             XCRED+=[q['credit'] for q in X1['qs'] if q.get('credit') and q['credit'] not in XCRED]

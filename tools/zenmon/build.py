@@ -95,6 +95,10 @@ for key, era in ERAS:
                 qtext = q['q']
                 opts = q['opts']
                 ans = MARU[q['ans']] + ' ' + q['opts'][q['ans']]
+            elif t == 'tf' and 'opts' not in q:   # 正誤のステージにまざった記述
+                qtext = q.get('cloze') or q['q']
+                opts = q['choices']
+                ans = '／'.join(q['ans'])
             elif t == 'tf':
                 qtext = (q['f'] + '｜' if q.get('f') else '') + q['q']
                 opts = q['opts']
