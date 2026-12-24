@@ -82,9 +82,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 ポーツマス条約,ポーツマス条約,○,drill-meiji
 ポーツマス条約,日露講和条約,○,drill-meiji
 ポーツマス条約,ポーツマス講和条約,○,drill-meiji
-マッカーサー,マッカーサー,○,drill-showa2 sim-sengo showa2-sengo
-マッカーサー,ダグラス・マッカーサー,○,drill-showa2 sim-sengo showa2-sengo
-マッカーサー,マッカーサー元帥,○,drill-showa2 sim-sengo showa2-sengo
+マッカーサー,マッカーサー,○,drill-showa2 showa2-sengo sim-sengo
+マッカーサー,ダグラス・マッカーサー,○,drill-showa2 showa2-sengo sim-sengo
+マッカーサー,マッカーサー元帥,○,drill-showa2 showa2-sengo sim-sengo
 マルコ=ポーロ,マルコ=ポーロ,○,drill-kamakura kamakura-bushi
 マルコ=ポーロ,マルコポーロ,○,drill-kamakura kamakura-bushi
 マルコ=ポーロ,マルコ・ポーロ,○,drill-kamakura kamakura-bushi
@@ -189,8 +189,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 中尊寺金色堂,中尊寺の金色堂,○,drill-heian sim-heian
 中山道,中山道,○,edo-shonin
 中山道,中仙道,○,edo-shonin
-中継貿易,中継貿易,○,drill-muromachi
-中継貿易,中継ぎ貿易,○,drill-muromachi
+中継貿易,中継貿易,○,drill-muromachi muromachi-soudan
+中継貿易,中継ぎ貿易,○,drill-muromachi muromachi-soudan
 中臣鎌足,中臣鎌足,○,drill-asuka asuka-kuni sim-asuka
 中臣鎌足,藤原鎌足,○,drill-asuka asuka-kuni sim-asuka
 中臣鎌足,鎌足,書き直し,drill-asuka asuka-kuni
@@ -312,8 +312,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 公地公民,公地公民制,○,drill-asuka asuka-kuni sim-asuka
 公地公民,公地・公民,○,drill-asuka asuka-kuni sim-asuka
 公地公民,公地公民の制,○,drill-asuka asuka-kuni sim-asuka
-六波羅探題,六波羅探題,○,drill-kamakura kamakura-bushi sim-genpei
-六波羅探題,六波羅,書き直し,drill-kamakura kamakura-bushi sim-genpei
+六波羅探題,六波羅探題,○,drill-kamakura sim-genpei kamakura-bushi
+六波羅探題,六波羅,書き直し,drill-kamakura sim-genpei kamakura-bushi
 兵農分離,兵農分離,○,azuchi drill-azuchi
 兵農分離,兵農の分離,○,azuchi drill-azuchi
 兵農分離,兵農分離政策,○,azuchi drill-azuchi
@@ -353,9 +353,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 労働基準法,労働基準法,○,drill-showa2 showa2-sengo
 労働基準法,労基法,○,drill-showa2 showa2-sengo
 労働組合,労働組合,○,drill-meiji
-勘合,勘合,○,drill-muromachi muromachi-soudan sim-nanboku
-勘合,勘合符,○,drill-muromachi muromachi-soudan sim-nanboku
-勘合,勘合札,○,drill-muromachi muromachi-soudan sim-nanboku
+勘合,勘合,○,drill-muromachi sim-nanboku
+勘合,勘合符,○,drill-muromachi sim-nanboku
+勘合,勘合札,○,drill-muromachi sim-nanboku
 勘合貿易,勘合貿易,○,drill-muromachi
 勘合貿易,日明貿易,書き直し,drill-muromachi
 勝海舟,勝海舟,○,drill-bakumatsu kurofune
@@ -365,8 +365,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 化政文化,化政の文化,○,drill-edo2
 化政文化,文化・文政文化,○,drill-edo2
 北前船,北前船,○,drill-edo1 edo2-soudan
-北山文化,北山文化,○,drill-muromachi muromachi-soudan
-北山文化,北山の文化,○,drill-muromachi muromachi-soudan
+北山文化,北山文化,○,drill-muromachi sim-nanboku
+北山文化,北山の文化,○,drill-muromachi sim-nanboku
 北方領土,北方領土,○,drill-showa2 showa2-sengo
 北条実時,北条実時,○,kamakura-bunka
 北条実時,金沢実時,○,kamakura-bunka
@@ -631,9 +631,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 奈良,奈良,○,edo-shonin
 奈良,奈良市,○,edo-shonin
 奈良時代,奈良時代,○,drill-nara
-奉公,奉公,○,kamakura-bushi sim-genpei
-奉公,ご奉公,○,kamakura-bushi sim-genpei
-奉公,御奉公,○,kamakura-bushi sim-genpei
+奉公,奉公,○,sim-genpei kamakura-bushi
+奉公,ご奉公,○,sim-genpei kamakura-bushi
+奉公,御奉公,○,sim-genpei kamakura-bushi
 奥の細道,奥の細道,○,edo-bunka edo2-soudan
 奥の細道,おくのほそ道,○,edo-bunka edo2-soudan
 奥の細道,奥のほそ道,○,edo-bunka edo2-soudan
@@ -834,8 +834,6 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 延暦寺,延暦寺,○,drill-heian
 延暦寺,比叡山延暦寺,○,drill-heian
 延暦寺,比叡山,書き直し,drill-heian
-建武,建武,○,muromachi-soudan
-建武,建武の新政,書き直し,muromachi-soudan
 建武の新政,建武の新政,○,drill-muromachi sim-nanboku
 建武の新政,建武の中興,○,drill-muromachi sim-nanboku
 建武の新政,建武の親政,○,drill-muromachi sim-nanboku
@@ -875,9 +873,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 御恩,御恩,○,sim-genpei
 御恩,ご恩,○,sim-genpei
 御恩,恩,○,sim-genpei
-御成敗式目,御成敗式目,○,drill-kamakura kamakura-bushi sim-genpei
-御成敗式目,貞永式目,○,drill-kamakura kamakura-bushi sim-genpei
-御成敗式目,関東御成敗式目,○,drill-kamakura kamakura-bushi sim-genpei
+御成敗式目,御成敗式目,○,drill-kamakura sim-genpei kamakura-bushi
+御成敗式目,貞永式目,○,drill-kamakura sim-genpei kamakura-bushi
+御成敗式目,関東御成敗式目,○,drill-kamakura sim-genpei kamakura-bushi
 徳川吉宗,徳川吉宗,○,drill-edo2 edo-roju roju-junban
 徳川家光,徳川家光,○,drill-edo1
 徳川家康,徳川家康,○,azuchi drill-edo1
@@ -1246,15 +1244,15 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 漢書地理志,「漢書」地理志,○,drill-genshi
 版籍奉還,版籍奉還,○,drill-meiji
 版籍奉還,版籍の奉還,○,drill-meiji
-特需景気,特需景気,○,sim-sengo showa2-sengo
-特需景気,朝鮮特需,○,sim-sengo showa2-sengo
-特需景気,特需,○,sim-sengo showa2-sengo
-特需景気,朝鮮戦争特需,○,sim-sengo showa2-sengo
+特需景気,特需景気,○,showa2-sengo sim-sengo
+特需景気,朝鮮特需,○,showa2-sengo sim-sengo
+特需景気,特需,○,showa2-sengo sim-sengo
+特需景気,朝鮮戦争特需,○,showa2-sengo sim-sengo
 犬養毅,犬養毅,○,drill-taisho showa1-sensou taisho-demo
 狂歌,狂歌,○,drill-edo2
 狂歌,狂歌（きょうか）,漢字で,drill-edo2
-狂言,狂言,○,drill-muromachi muromachi-soudan
-狂言,能狂言,書き直し,drill-muromachi muromachi-soudan
+狂言,狂言,○,drill-muromachi sim-nanboku
+狂言,能狂言,書き直し,drill-muromachi sim-nanboku
 狩野永徳,狩野永徳,○,azuchi drill-azuchi
 独占禁止法,独占禁止法,○,drill-showa2
 独占禁止法,独禁法,○,drill-showa2
@@ -1394,7 +1392,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 第一次世界大戦,第1次世界大戦,○,drill-taisho
 第二次世界大戦,第二次世界大戦,○,drill-showa1
 第二次世界大戦,第2次世界大戦,○,drill-showa1
-管領,管領,○,drill-muromachi muromachi-soudan sim-nanboku
+管領,管領,○,drill-muromachi sim-nanboku
 箱根,箱根,○,edo-shonin
 箱根,箱根の関所,○,edo-shonin
 米騒動,米騒動,○,drill-taisho taisho-demo
@@ -1424,9 +1422,6 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 能,能,○,sim-nanboku
 能,能楽,○,sim-nanboku
 能,猿楽,○,sim-nanboku
-能楽,能楽,○,muromachi-soudan
-能楽,能,○,muromachi-soudan
-能楽,猿楽,○,muromachi-soudan
 自作農,自作農,○,drill-showa2 showa2-sengo
 自由党,自由党,○,drill-meiji
 自由党,自由民権党,○,drill-meiji
@@ -1440,9 +1435,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 舎利殿,円覚寺舎利殿,○,kamakura-bunka
 舎利殿,円覚寺の舎利殿,○,kamakura-bunka
 芥川龍之介,芥川龍之介,○,drill-taisho
-花の御所,花の御所,○,drill-muromachi
-花の御所,室町殿,○,drill-muromachi
-花の御所,室町御所,○,drill-muromachi
+花の御所,花の御所,○,drill-muromachi sim-nanboku
+花の御所,室町殿,○,drill-muromachi sim-nanboku
+花の御所,室町御所,○,drill-muromachi sim-nanboku
 茶の湯,茶の湯,○,drill-muromachi
 茶の湯,茶道,○,drill-muromachi
 茶の湯,わび茶,○,drill-muromachi
@@ -1460,6 +1455,11 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 菱垣廻船,ひがき廻船,漢字で,drill-edo1
 菱垣廻船,菱垣回船,○,drill-edo1
 菱川師宣,菱川師宣,○,drill-edo1 edo-bunka
+落書,落書,○,sim-nanboku
+落書,落とし文,書き直し,sim-nanboku
+落書,落首,書き直し,sim-nanboku
+落書,二条河原落書,○,sim-nanboku
+落書,二条河原の落書,○,sim-nanboku
 葛飾北斎,葛飾北斎,○,drill-edo2 edo-bunka
 蔵屋敷,蔵屋敷,○,edo-shonin
 蔵屋敷,蔵屋しき,漢字で,edo-shonin
@@ -1565,8 +1565,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 軍記物,軍記物,○,kamakura-bunka
 軍記物,軍記物語,○,kamakura-bunka
 軽工業,軽工業,○,drill-meiji
-農地改革,農地改革,○,drill-showa2 sim-sengo showa2-sengo
-農地改革,農地解放,○,drill-showa2 sim-sengo showa2-sengo
+農地改革,農地改革,○,drill-showa2 showa2-sengo sim-sengo
+農地改革,農地解放,○,drill-showa2 showa2-sengo sim-sengo
 近松門左衛門,近松門左衛門,○,drill-edo1
 連歌,連歌,○,drill-muromachi muromachi-soudan
 運慶,運慶,○,drill-kamakura kamakura-bunka
