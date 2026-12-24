@@ -20,6 +20,8 @@ SC='''function SC(o){
   if(o.wi&&s.why) s.why.input={ans:o.wi,kana:o.wk||[]};
   if(o.cmap) s.map1=o.cmap;
   if(o.wmap&&s.why) s.why.map=o.wmap;
+  if(o.cpic) s.choices.forEach(x=>{ x.pic=o.cpic[x.t]; });  /* 絵でえらぶ1段目：cpic:{えらぶ言葉:"<img src='img/〇.jpg'>"}。言葉は答えたあとの説明と記録にだけ出る */
+  if(o.wfig&&s.why) s.why.fig=o.wfig;  /* 2段目の問いの下に見せる絵 */
   if(o.smap) s.map0=o.smap;  /* 1段目の問いに見せるだけの地図（●はタップしない。記述と合わせて使う） */
   return s;
 }

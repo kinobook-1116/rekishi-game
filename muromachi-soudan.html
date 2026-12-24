@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612242117"></script><script src="admin.js?v=202612242117"></script>
+<head><script src="cloud.js?v=202612242118"></script><script src="admin.js?v=202612242118"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>室町の相談役 ～室町のくらしと戦国時代～</title>
@@ -57,6 +57,12 @@ h3{font-size:19px;margin:18px 0 8px;font-weight:800}
 .year{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:1px 10px;font-weight:700;font-size:14px}
 .q{font-weight:800;font-size:19px;margin:16px 0 6px;padding-left:12px;border-left:6px solid var(--red)}
 .choice{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #eadfcb;transition:transform .1s}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.choice.pic{position:relative;margin:0;padding:6px;display:block}
+.choice.pic img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:9px}
+.choice.pic .mk{position:absolute;left:10px;top:10px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.choice.pic.tried img{opacity:.4}
+.wfig{text-align:center;margin:12px 0}.wfig img{max-width:100%;max-height:300px;border-radius:10px}
 .choice:hover{border-color:#d8c7a8}
 .choice:active{transform:translateY(2px);box-shadow:0 2px 0 #eadfcb}
 .choice .mk{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800}
@@ -197,7 +203,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612242117"></script><script src="hubkit.js?v=202612242117"></script><script src="items.js?v=202612242117"></script><script src="cats.js?v=202612242117"></script><script src="maps.js?v=202612242117"></script><script src="kao.js?v=202612242117"></script><script src="simmaps/muromachi-soudan.js?v=660fce56"></script>
+</script><script src="buddy.js?v=202612242118"></script><script src="hubkit.js?v=202612242118"></script><script src="items.js?v=202612242118"></script><script src="cats.js?v=202612242118"></script><script src="maps.js?v=202612242118"></script><script src="kao.js?v=202612242118"></script><script src="simmaps/muromachi-soudan.js?v=660fce56"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -223,6 +229,8 @@ function SC(o){
   if(o.wi&&s.why) s.why.input={ans:o.wi,kana:o.wk||[]};
   if(o.cmap) s.map1=o.cmap;
   if(o.wmap&&s.why) s.why.map=o.wmap;
+  if(o.cpic) s.choices.forEach(x=>{ x.pic=o.cpic[x.t]; });  /* 絵でえらぶ1段目：cpic:{えらぶ言葉:"<img src='img/〇.jpg'>"}。言葉は答えたあとの説明と記録にだけ出る */
+  if(o.wfig&&s.why) s.why.fig=o.wfig;  /* 2段目の問いの下に見せる絵 */
   if(o.smap) s.map0=o.smap;  /* 1段目の問いに見せるだけの地図（●はタップしない。記述と合わせて使う） */
   return s;
 }
@@ -582,19 +590,22 @@ const CHAPTERS=[
     wh:"書院造は、今の和室のもとになったつくりじゃ。和室に入ると、床や、部屋の仕切りはどうなっておる？",
     g:[["山荘","山の中の別荘。"],["違い棚","2枚の板を、段ちがいに取りつけたかざりだな。"],["明障子","木のわくにうすい紙をはった、光を通す戸。今の障子のこと。"],["渡り廊下","建物と建物をつなぐ、屋根のついた廊下。"],["物見やぐら","遠くを見はるための、高い建物。"]],
     e:"足利義政は書院造と禅寺風の<mark class='km'>銀閣（慈照寺）</mark>を建てた。<mark class='km'>書院造</mark>は、<mark class='km'>畳</mark>をしきつめ、<mark class='km'>違い棚</mark>や床の間をもうけ、ふすまや<mark class='km'>明障子</mark>で部屋を仕切った建て方で、<mark class='km'>今の和室のもと</mark>になった。銀閣と同じ敷地にある東求堂の、同仁斎という部屋が代表。<table><tr><th></th><th>寝殿造</th><th>書院造</th></tr><tr><th>時代</th><td>平安（貴族）</td><td>室町（武士）</td></tr><tr><th>つくり</th><td>渡り廊下で建物をつなぐ</td><td>違い棚や床の間がある</td></tr><tr><th>床</th><td>板の間</td><td>畳をしきつめる</td></tr><tr><th>仕切り</th><td>すだれ・屏風</td><td>ふすま・明障子</td></tr></table>このころの文化を<mark class='km'>東山文化</mark>という。「銀閣寺」は通称で、寺の正式な名前は慈照寺。<div style='margin:8px 0;text-align:center'><img src='img/art_ginkaku.jpg' alt='銀閣の写真' style='max-width:100%;max-height:260px;border-radius:10px'><div style='font:10px/1.4 sans-serif;color:#777'>銀閣（慈照寺）　写真 木野さん撮影</div></div><table><tr><th></th><th>金閣（鹿苑寺）</th><th>銀閣（慈照寺）</th></tr><tr><th>建てた人</th><td>足利義満</td><td>足利義政</td></tr><tr><th>階の数</th><td>3階建て</td><td>2階建て</td></tr><tr><th>つくり</th><td>1階が寝殿造、3階が禅宗様</td><td>1階が書院造、2階が禅宗様</td></tr><tr><th>文化</th><td>はなやかな北山文化</td><td>落ち着いた東山文化</td></tr></table>",k:"東山文化・銀閣・書院造"}),
-   SC({y:"1400年代後半",who:["🖌️","画僧・雪舟"],t:"わたしは中国（明）にわたって絵を学んできた。墨のこい・うすいだけで山や川をえがく絵を、日本で大成させたい。",q:"この絵を何という？",cq:true,
-    c:[["水墨画"],
+   SC({y:"1400年代後半",who:["🖌️","画僧・雪舟"],t:"わたしは明にわたって絵を学び、日本にもどって、自分の画風を大成させた。",q:"わたしのかいた絵は、どれじゃ？",cq:true,
+    c:[["山と水の景色の絵"],
+       ["貴族のくらしの絵","雪舟「それは、平安時代の貴族のくらしを、美しい色でえがいた『源氏物語絵巻』じゃ。わたしの絵には、色はほとんどないぞ」","『源氏物語絵巻』は、平安時代の大和絵の絵巻物。"],
+       ["武士の戦いの絵","雪舟「それは、鎌倉時代の元寇をえがいた『蒙古襲来絵詞』じゃ。わたしがえがくのは戦いではなく、自然の景色じゃ」","『蒙古襲来絵詞』は、鎌倉時代の御家人・竹崎季長がえがかせた絵巻物。"],
+       ["女の人たちの絵","雪舟「それは、飛鳥時代のころの高松塚古墳の壁画じゃ。わたしが生まれるより、700年以上も前の絵じゃぞ」","高松塚古墳の壁画は、白鳳文化のころのもの。"]],
+    cpic:{"山と水の景色の絵":"<img src='img/art_sesshu.jpg' alt=''>","貴族のくらしの絵":"<img src='img/art_genji.jpg' alt='' style='object-position:0 50%'>","武士の戦いの絵":"<img src='img/art_moko.jpg' alt=''>","女の人たちの絵":"<img src='img/art_takamatsu.jpg' alt=''>"},
+    h:"わたしの絵は、墨と水だけで、こい・うすいを使い分けてえがくのじゃ。",
+    wq:"雪舟「このように、墨のこい・うすいだけで山や川をえがく絵を、一般的に何という？」",
+    wfig:"<img src='img/art_sesshu.jpg' alt='雪舟の絵'>",
+    w:[["水墨画"],
        ["浮世絵","雪舟「浮世絵？ 聞いたことがない。わたしの絵は、色を使わず、墨だけでえがくのじゃ」","雪舟が大成させたのは水墨画。","江戸時代、町人のくらしや役者をえがいた浮世絵が人気になる。"],
        ["大和絵","雪舟「大和絵は、日本の景色や人を色あざやかにえがく絵じゃ。わたしの絵は、墨だけでえがくのじゃ」","大和絵は、平安時代の国風文化のころに生まれた日本風の絵。"]],
-    h:"墨と水だけで、こい・うすいを使い分けてえがく絵じゃ。",
-    wq:"雪舟「わたしの代表作はどれだと思う？」",
-    w:[["秋冬山水図"],
-       ["寒山拾得図","雪舟「寒山拾得図は、わたしの先輩の画僧・周文どのの作と伝わるものじゃ。わたしの絵は、四季の山や川を…」","雪舟の代表作は秋冬山水図。"],
-       ["見返り美人図","雪舟「ふりむく美人の絵か？ わたしは人ではなく、山や水の景色をえがくのじゃ」","雪舟の代表作は秋冬山水図。","江戸時代の元禄文化のころ、菱川師宣が『見返り美人図』をえがく。"]],
-    wh:"秋と冬の、山と水の景色をえがいた絵じゃ。",
-    ci:["水墨画"],
-    ck:["すいぼくが"],
-    e:"<mark class='km'>水墨画</mark>は、中国に渡った<mark class='km'>雪舟</mark>が大成させた。代表作は『秋冬山水図』（国宝）。",k:"水墨画・雪舟"}),
+    wh:"使う道具の「墨」という字が入る名前じゃ。",
+    wi:["水墨画"],
+    wk:["すいぼくが"],
+    e:"墨のこい・うすいだけで自然の景色などをえがく<mark class='km'>水墨画</mark>は、中国から伝わり、禅寺を中心に広まった。明にわたって学んだ<mark class='km'>雪舟</mark>が、日本の水墨画を大成させた。この絵は、代表作の『秋冬山水図』（国宝）。<table><tr><th></th><th>大和絵</th><th>水墨画</th></tr><tr><th>栄えた時代</th><td>平安（国風文化）</td><td>室町（東山文化）</td></tr><tr><th>えがき方</th><td>色を使う</td><td>墨のこい・うすいだけ</td></tr><tr><th>えがくもの</th><td>日本の景色・貴族のくらし</td><td>山や川の景色など</td></tr></table><div style='font:10px/1.5 sans-serif;color:#777;margin-top:6px'>秋冬山水図　ColBase（東京国立博物館）CC BY 4.0（えらぶ絵は一部を切り取って表示）<br>源氏物語絵巻・蒙古襲来絵詞・高松塚古墳の壁画　Wikimedia Commons（パブリックドメイン）</div>",k:"水墨画・雪舟"}),
    SC({y:"1400年代後半",who:["📖","町の物語好き"],t:"『一寸法師』や『浦島太郎』など、絵の入った楽しい物語が、町の人々に人気じゃ。",q:"このような物語を何という？",cq:true,
     c:[["御伽草子"],
        ["浮世草子","物語好き「浮世草子？ 聞いたことがないのう。わしが読んでおるのは、一寸法師や浦島太郎の話じゃ」","絵入りの物語＝御伽草子。","江戸時代の元禄文化のころ、井原西鶴が町人のくらしを浮世草子にえがく。"],
@@ -724,6 +735,9 @@ function SCQof(x,step){ const s=x.s; const t=String(s.text||"").replace(/<[^>]+>
 function stripName(q){ return q.replace(/^[^「]*「([\s\S]*)」$/,"$1"); }
 
 function choicesHTML(list, order, tried, handler){
+  /* 絵でえらぶ（SC の cpic）：言葉は出さず、同じ大きさの四角に切って2列にならべる */
+  if(list.every(x=>x.pic)) return `<div class="pics">${order.map((idx,k)=>{const t=tried.includes(idx);
+    return `<button class="choice pic${t?" tried":""}" data-idx="${idx}" ${t?"disabled":""} aria-label="絵 ${MARKS[k]}" onclick="${handler}(${idx})"><span class="mk">${t?"✕":MARKS[k]}</span>${list[idx].pic}</button>`}).join("")}</div>`;
   return order.map((idx,k)=>{const t=tried.includes(idx);
     return `<button class="choice${t?" tried":""}" data-idx="${idx}" ${t?"disabled":""} onclick="${handler}(${idx})"><span class="mk">${t?"✕":MARKS[k]}</span><span>${list[idx].t}${t?'<span class="small">（失敗した答え）</span>':""}</span></button>`}).join("");
 }
@@ -756,6 +770,7 @@ function sceneHTML(){
     top = `<div class="adopted">${s.match1?`✅ 正解は「${okMatch(s)}」！`:s.cq?`✅ 正解は「${okc.t}」！`:`✅ あなたのこたえ「${okc.t}」が${adp(s)}た！`}</div>
       <div class="who" style="margin-top:12px"><div class="face">${window.KAO?KAO("muromachi-soudan",w2):w2.face}</div><div class="name">${w2.name}</div></div>
       <div class="bubble why">${stripName(s.why.q)}</div>
+      ${s.why.fig?`<div class="wfig">${s.why.fig}</div>`:""}
       <div class="q">${useInput?'書いてこたえよう <span class="tag">✍️</span>':(selN(s,2)>1?`<b>${selN(s,2)}つ</b>えらんで、こたえよう`:(stepMap(s,2)?'地図でこたえよう':'こたえて、説明しよう'))}</div>`;
   }
   return `
