@@ -21,6 +21,7 @@ SC='''function SC(o){
   if(o.cmap) s.map1=o.cmap;
   if(o.wmap&&s.why) s.why.map=o.wmap;
   if(o.cpic) s.choices.forEach(x=>{ x.pic=o.cpic[x.t]; });  /* 絵でえらぶ1段目：cpic:{えらぶ言葉:"<img src='img/〇.jpg'>"}。言葉は答えたあとの説明と記録にだけ出る */
+  if(o.wpic&&s.why) s.why.choices.forEach(x=>{ x.pic=o.wpic[x.t]; });  /* 絵でえらぶ2段目（書き方は cpic と同じ） */
   if(o.cfig) s.fig=o.cfig;  /* 1段目の問いの下に見せる絵（答えの名前を alt やファイル名に書かない） */
   if(o.wfig&&s.why) s.why.fig=o.wfig;  /* 2段目の問いの下に見せる絵 */
   if(o.smap) s.map0=o.smap;  /* 1段目の問いに見せるだけの地図（●はタップしない。記述と合わせて使う） */

@@ -203,10 +203,10 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 世間胸算用,胸算用,○,edo-bunka
 世阿弥,世阿弥,○,muromachi-shiwake
 両替商,両替商,○,drill-edo1 edo-shonin
-中大兄皇子,中大兄皇子,○,drill-asuka asuka-kuni sim-asuka
-中大兄皇子,天智天皇,書き直し,drill-asuka sim-asuka
-中大兄皇子,中大兄王子,×,drill-asuka asuka-kuni sim-asuka
+中大兄皇子,中大兄皇子,○,asuka-kuni drill-asuka sim-asuka
 中大兄皇子,天智天皇,○,asuka-kuni
+中大兄皇子,中大兄王子,×,asuka-kuni drill-asuka sim-asuka
+中大兄皇子,天智天皇,書き直し,drill-asuka sim-asuka
 中尊寺金色堂,中尊寺金色堂,○,drill-heian sim-heian
 中尊寺金色堂,金色堂,○,drill-heian sim-heian
 中尊寺金色堂,中尊寺の金色堂,○,drill-heian sim-heian
@@ -215,9 +215,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 中継貿易,中継貿易,○,drill-muromachi muromachi-soudan
 中継貿易,中継ぎ貿易,○,drill-muromachi muromachi-soudan
 中継貿易,日明貿易,×,drill-muromachi muromachi-soudan
-中臣鎌足,中臣鎌足,○,drill-asuka asuka-kuni sim-asuka
-中臣鎌足,藤原鎌足,○,drill-asuka asuka-kuni sim-asuka
-中臣鎌足,鎌足,書き直し,drill-asuka asuka-kuni
+中臣鎌足,中臣鎌足,○,asuka-kuni drill-asuka sim-asuka
+中臣鎌足,藤原鎌足,○,asuka-kuni drill-asuka sim-asuka
+中臣鎌足,鎌足,書き直し,asuka-kuni drill-asuka
 中臣鎌足,鎌足,○,sim-asuka
 中華人民共和国,中華人民共和国,○,drill-showa2
 中華人民共和国,中国,書き直し,drill-showa2
@@ -338,14 +338,14 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 公事方御定書,公事方御定書,○,drill-edo2 edo-roju sim-yoshimune
 公事方御定書,御定書百箇条,○,drill-edo2 edo-roju sim-yoshimune
 公事方御定書,公事方おさだめ書,漢字で,drill-edo2 edo-roju sim-yoshimune
-公地公民,公地公民,○,drill-asuka asuka-kuni sim-asuka
-公地公民,公地公民制,○,drill-asuka asuka-kuni sim-asuka
-公地公民,公地・公民,○,drill-asuka asuka-kuni sim-asuka
-公地公民,公地公民の制,○,drill-asuka asuka-kuni sim-asuka
-公地公民,改新の詔,×,drill-asuka asuka-kuni sim-asuka
-公地公民,大化の改新,×,drill-asuka asuka-kuni sim-asuka
-公地公民,班田収授の法,×,drill-asuka asuka-kuni sim-asuka
-公地公民,班田収授法,×,drill-asuka asuka-kuni sim-asuka
+公地公民,公地公民,○,asuka-kuni drill-asuka sim-asuka
+公地公民,公地公民制,○,asuka-kuni drill-asuka sim-asuka
+公地公民,公地・公民,○,asuka-kuni drill-asuka sim-asuka
+公地公民,公地公民の制,○,asuka-kuni drill-asuka sim-asuka
+公地公民,改新の詔,×,asuka-kuni drill-asuka sim-asuka
+公地公民,大化の改新,×,asuka-kuni drill-asuka sim-asuka
+公地公民,班田収授の法,×,asuka-kuni drill-asuka sim-asuka
+公地公民,班田収授法,×,asuka-kuni drill-asuka sim-asuka
 六波羅探題,六波羅探題,○,drill-kamakura kamakura-bushi sim-genpei
 六波羅探題,六波羅,書き直し,drill-kamakura kamakura-bushi sim-genpei
 六波羅探題,京都守護,×,drill-kamakura kamakura-bushi sim-genpei
@@ -445,11 +445,11 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 千利休,千の利休,○,azuchi drill-azuchi
 千利休,利休,書き直し,azuchi drill-azuchi
 千利休,千宗易,○,azuchi drill-azuchi
-千歯こき,千歯こき,○,drill-edo1 edo-shonin
-千歯こき,千歯扱き,○,drill-edo1 edo-shonin
-千歯こき,千歯扱,○,drill-edo1 edo-shonin
-千歯こき,千歯,書き直し,drill-edo1 edo-shonin
-千歯こき,千歯こぎ,○,drill-edo1 edo-shonin
+千歯こき,千歯こき,○,drill-edo1 edo-shonin sim-edomachi
+千歯こき,千歯扱き,○,drill-edo1 edo-shonin sim-edomachi
+千歯こき,千歯扱,○,drill-edo1 edo-shonin sim-edomachi
+千歯こき,千歯,書き直し,drill-edo1 edo-shonin sim-edomachi
+千歯こき,千歯こぎ,○,drill-edo1 edo-shonin sim-edomachi
 卑弥呼,卑弥呼,○,drill-genshi genshi-kuni
 卑弥呼,ひみこ女王,漢字で,drill-genshi genshi-kuni
 卑弥呼,女王卑弥呼,○,drill-genshi genshi-kuni
@@ -624,9 +624,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 大仏,盧舎那仏,○,drill-nara
 大化,大化,○,sim-asuka
 大化,大化の改新,書き直し,sim-asuka
-大化の改新,大化の改新,○,drill-asuka asuka-kuni
-大化の改新,大化改新,○,drill-asuka asuka-kuni
-大化の改新,大化,書き直し,drill-asuka asuka-kuni
+大化の改新,大化の改新,○,asuka-kuni drill-asuka
+大化の改新,大化改新,○,asuka-kuni drill-asuka
+大化の改新,大化,書き直し,asuka-kuni drill-asuka
 大名,大名,○,drill-edo1
 大和,大和,○,heian-emaki
 大和,大和絵,○,heian-emaki
@@ -706,9 +706,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 天明のききん,浅間山の噴火,×,sim-tanuma
 天智天皇,天智天皇,○,drill-asuka
 天智天皇,中大兄皇子,書き直し,drill-asuka
-天武天皇,天武天皇,○,drill-asuka asuka-kuni sim-asuka
-天武天皇,大海人皇子,書き直し,drill-asuka sim-asuka
+天武天皇,天武天皇,○,asuka-kuni drill-asuka sim-asuka
 天武天皇,大海人皇子,○,asuka-kuni
+天武天皇,大海人皇子,書き直し,drill-asuka sim-asuka
 太安万侶,太安万侶,○,nara-miyako
 太安万侶,太安麻呂,○,nara-miyako
 太平洋戦争,太平洋戦争,○,drill-showa1
@@ -849,7 +849,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 小作人,小作人,○,drill-meiji
 小村寿太郎,小村寿太郎,○,drill-meiji meiji-kindai
 小林一茶,小林一茶,○,drill-edo2
-小野妹子,小野妹子,○,drill-asuka asuka-kuni
+小野妹子,小野妹子,○,asuka-kuni drill-asuka
 尾崎行雄,尾崎行雄,○,drill-taisho taisho-demo
 居留地,居留地,○,drill-bakumatsu
 屯田兵,屯田兵,○,sim-ito
@@ -1037,9 +1037,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 慶長の役,慶長の役,○,drill-azuchi
 慶長の役,慶長の戦い,○,drill-azuchi
 慶長の役,第二次朝鮮出兵,書き直し,drill-azuchi
-憲法十七条,憲法十七条,○,drill-asuka asuka-kuni
-憲法十七条,十七条の憲法,○,drill-asuka asuka-kuni
-憲法十七条,十七条憲法,○,drill-asuka asuka-kuni
+憲法十七条,憲法十七条,○,asuka-kuni drill-asuka
+憲法十七条,十七条の憲法,○,asuka-kuni drill-asuka
+憲法十七条,十七条憲法,○,asuka-kuni drill-asuka
 戊辰戦争,戊辰戦争,○,bakumatsu-soudan drill-bakumatsu kurofune
 戊辰戦争,戊辰の戦い,○,bakumatsu-soudan drill-bakumatsu kurofune
 戊辰戦争,戊辰の役,○,bakumatsu-soudan drill-bakumatsu kurofune
@@ -1072,16 +1072,16 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 承久の乱,承久の変,○,drill-kamakura sim-genpei
 承久の乱,承久,書き直し,drill-kamakura sim-genpei
 承久の乱,後鳥羽上皇,×,drill-kamakura sim-genpei
-持統天皇,持統天皇,○,drill-asuka asuka-kuni
-推古天皇,推古天皇,○,drill-asuka asuka-kuni
-推古天皇,推古女帝,○,drill-asuka asuka-kuni
-摂政,摂政,○,drill-asuka asuka-kuni
+持統天皇,持統天皇,○,asuka-kuni drill-asuka
+推古天皇,推古天皇,○,asuka-kuni drill-asuka
+推古天皇,推古女帝,○,asuka-kuni drill-asuka
+摂政,摂政,○,asuka-kuni drill-asuka
 摂関政治,摂関政治,○,drill-heian heian-emaki
 摂関政治,摂政関白政治,○,drill-heian heian-emaki
 摂関政治,摂政・関白政治,○,drill-heian heian-emaki
-改新の詔,改新の詔,○,drill-asuka asuka-kuni
-改新の詔,大化の改新の詔,○,drill-asuka asuka-kuni
-改新の詔,改新のみことのり,漢字で,drill-asuka asuka-kuni
+改新の詔,改新の詔,○,asuka-kuni drill-asuka
+改新の詔,大化の改新の詔,○,asuka-kuni drill-asuka
+改新の詔,改新のみことのり,漢字で,asuka-kuni drill-asuka
 政党,政党,○,taisho-demo
 政党,政党内閣,○,taisho-demo
 政所,政所,○,drill-kamakura muromachi-soudan
@@ -1430,8 +1430,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 治安維持法,普通選挙法,×,drill-taisho sim-taisen taisho-demo
 法然,法然,○,drill-kamakura kamakura-bunka
 法然,法然上人,○,drill-kamakura kamakura-bunka
-法隆寺,法隆寺,○,drill-asuka asuka-kuni sim-asuka
-法隆寺,斑鳩寺,○,drill-asuka asuka-kuni sim-asuka
+法隆寺,法隆寺,○,asuka-kuni drill-asuka sim-asuka
+法隆寺,斑鳩寺,○,asuka-kuni drill-asuka sim-asuka
 津田梅子,津田梅子,○,drill-meiji
 浄土,浄土,○,heian-emaki
 浄土,浄土教,○,heian-emaki
@@ -1678,11 +1678,11 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 織田信長,織田信長,○,azuchi drill-azuchi
 老中,老中,○,drill-edo1
 老中,大老,書き直し,drill-edo1
-聖徳太子,聖徳太子,○,drill-asuka asuka-kuni
-聖徳太子,厩戸皇子,問題文の言葉,drill-asuka
-聖徳太子,厩戸王,○,drill-asuka asuka-kuni
-聖徳太子,厩戸王（聖徳太子）,○,drill-asuka asuka-kuni
+聖徳太子,聖徳太子,○,asuka-kuni drill-asuka
 聖徳太子,厩戸皇子,○,asuka-kuni
+聖徳太子,厩戸王,○,asuka-kuni drill-asuka
+聖徳太子,厩戸王（聖徳太子）,○,asuka-kuni drill-asuka
+聖徳太子,厩戸皇子,問題文の言葉,drill-asuka
 聖武天皇,聖武天皇,○,drill-nara nara-miyako
 聖武天皇,聖武上皇,書き直し,drill-nara nara-miyako
 能,能,○,sim-nanboku
@@ -1787,7 +1787,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 西廻り航路,西回り航路,○,drill-edo1 edo-shonin
 西廻り航路,西廻航路,○,drill-edo1 edo-shonin
 西廻り航路,西まわり航路,漢字で,drill-edo1 edo-shonin
-西郷隆盛,西郷隆盛,○,drill-bakumatsu meiji-kindai kurofune
+西郷隆盛,西郷隆盛,○,drill-bakumatsu kurofune meiji-kindai
 親藩,親藩,○,drill-edo1
 親藩,親藩大名,○,drill-edo1
 親鸞,親鸞,○,drill-kamakura kamakura-bunka
@@ -1971,7 +1971,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 闇市,闇市,○,drill-showa2 showa2-sengo
 闇市,ヤミ市,漢字で,drill-showa2 showa2-sengo
 闇市,やみ市,漢字で,drill-showa2 showa2-sengo
-防人,防人,○,drill-asuka asuka-kuni
+防人,防人,○,asuka-kuni drill-asuka
 阿倍仲麻呂,阿倍仲麻呂,○,drill-nara nara-miyako
 阿倍仲麻呂,安倍仲麻呂,○,drill-nara nara-miyako
 阿倍仲麻呂,阿部仲麻呂,×,drill-nara nara-miyako

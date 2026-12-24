@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612242245"></script><script src="admin.js?v=202612242245"></script>
+<head><script src="cloud.js?v=202612242249"></script><script src="admin.js?v=202612242249"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸の町と産業の相談役 ～三都・街道・村のくらし～</title>
@@ -207,7 +207,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612242245"></script><script src="hubkit.js?v=202612242245"></script><script src="items.js?v=202612242245"></script><script src="cats.js?v=202612242245"></script><script src="maps.js?v=202612242245"></script><script src="kao.js?v=202612242245"></script><script src="simmaps/sim-edomachi.js?v=bfca9571"></script>
+</script><script src="buddy.js?v=202612242249"></script><script src="hubkit.js?v=202612242249"></script><script src="items.js?v=202612242249"></script><script src="cats.js?v=202612242249"></script><script src="maps.js?v=202612242249"></script><script src="kao.js?v=202612242249"></script><script src="simmaps/sim-edomachi.js?v=bfca9571"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -234,6 +234,7 @@ function SC(o){
   if(o.cmap) s.map1=o.cmap;
   if(o.wmap&&s.why) s.why.map=o.wmap;
   if(o.cpic) s.choices.forEach(x=>{ x.pic=o.cpic[x.t]; });  /* 絵でえらぶ1段目：cpic:{えらぶ言葉:"<img src='img/〇.jpg'>"}。言葉は答えたあとの説明と記録にだけ出る */
+  if(o.wpic&&s.why) s.why.choices.forEach(x=>{ x.pic=o.wpic[x.t]; });  /* 絵でえらぶ2段目（書き方は cpic と同じ） */
   if(o.cfig) s.fig=o.cfig;  /* 1段目の問いの下に見せる絵（答えの名前を alt やファイル名に書かない） */
   if(o.wfig&&s.why) s.why.fig=o.wfig;  /* 2段目の問いの下に見せる絵 */
   if(o.smap) s.map0=o.smap;  /* 1段目の問いに見せるだけの地図（●はタップしない。記述と合わせて使う） */
@@ -428,25 +429,40 @@ const CHAPTERS=[
   scenes:[
    SC({y:"江戸時代",t:"田んぼの土を、もっと深く耕したい。",q:"土を深く耕す、この農具を何という？",na:true,cfig:"<img src='img/art_nogu1.jpg' alt='農具の絵'>",ci:["備中ぐわ","備中鍬","備中くわ"],ck:["びっちゅうぐわ","びっちゅうくわ"],
     c:[["備中ぐわ"],
-       ["千歯こき","千歯こきを田んぼに持っていったけれど…これは稲の穂からもみを落とす道具。土はちっとも耕せない…。","千歯こきは脱穀の道具だよ。","耕せぬ田｜土はかたいまま。稲の根は張らず、秋のとれ高は去年の半分に。"],
-       ["唐み","唐みを田んぼに運んだけれど…これは風でもみがらを飛ばす道具。土は耕せない…。","唐みは米の選別の道具だよ。","かたい土のまま｜田んぼは耕せず、村の米はちっとも増えなかった。"],
+       ["千歯こき","千歯こきを田んぼに持っていったけれど…これは稲をかり取ったあとに使う道具。土はちっとも耕せない…。","千歯こきは、稲をかり取ったあとに使う道具だよ。","耕せぬ田｜土はかたいまま。稲の根は張らず、秋のとれ高は去年の半分に。"],
+       ["唐み","唐みを田んぼに運んだけれど…これも稲をかり取ったあとに使う道具。土は耕せない…。","唐みは、稲をかり取ったあとに使う道具だよ。","かたい土のまま｜田んぼは耕せず、村の米はちっとも増えなかった。"],
        ["千石どおし","千石どおしを田んぼに運んだけれど…これは、ななめに張った網の上に米を流して、つぶの大きさで選り分ける道具。土は耕せない…。","千石どおしは米の選別の道具だよ。","手つかずの田｜道具を運んだだけで一日が終わり、田はかたいまま。種まきの時期をのがしてしまった。"]],
     h:"土を深く耕すには、先がいくつかに分かれた、じょうぶな『くわ』がよいそうな。",
-    wq:"伊兵衛「では、千歯こきは何に使う道具かのう？」",
-    w:[["稲の穂から、もみを落とす（脱穀）"],
-       ["田んぼの土を、深く耕す","伊兵衛「それは備中ぐわのことじゃろう？」","深く耕すのは備中ぐわ。"],
-       ["風を起こして、もみがらを飛ばす","伊兵衛「それは唐みのことではないかのう？」","風でもみがらを飛ばすのは唐み。"],
-       ["つぶの大きさで、米を選り分ける","伊兵衛「それは千石どおしのことじゃろう？」","つぶの大きさで米を選り分けるのは千石どおし。"]],
-    wh:"たくさんの歯がならんだ道具に、稲の穂をはさんで引くと…。",
     g:[["耕す","田畑の土をほりおこして、やわらかくすること。"]],
-    e:"幕府や藩は、<mark class='km'>新田開発</mark>や用水路の開発に力を入れ、耕地面積が増加した。農具も改良され、<mark class='km'>土を深く耕すための備中ぐわ</mark>や、<mark class='km'>脱穀のための千歯こき</mark>などが用いられたよ。",k:"備中ぐわ・千歯こき"}),
+    e:"幕府や藩は、<mark class='km'>新田開発</mark>や用水路の開発に力を入れ、耕地面積が増加した。農具も改良され、<mark class='km'>備中ぐわ</mark>を使うと、かたい土も<mark class='km'>深く耕せる</mark>ようになった。土を深く耕すと、稲の根がよく張って、とれ高がふえるよ。",k:"備中ぐわ"}),
+   SC({y:"江戸時代",t:"秋になって、稲をかり取った。次は、脱穀じゃ。",q:"脱穀したいのだが、どれを使えばよいかのう？",na:true,
+    c:[["稲の穂から、もみを落とす道具"],
+       ["取っ手を回して使う、箱の形の道具","稲の束を入れてみたけれど…もみは穂についたまま。これは、脱穀のあとに使う道具だった…。","これは、脱穀のあとに使う道具だよ。","もみが取れぬ秋｜もみは穂についたまま。年貢を納める日に間に合わなかった。"],
+       ["ななめに立てた、あみのついた道具","稲の束をのせてみたけれど…すべり落ちるだけで、もみは穂についたまま。これも、脱穀のあとに使う道具だった…。","これも、脱穀のあとに使う道具だよ。","山づみの稲｜稲の束は山づみのまま。雨にぬれて、くさってしまった。"]],
+    cpic:{"稲の穂から、もみを落とす道具":"<img src='img/art_nogu3.jpg' alt=''>","取っ手を回して使う、箱の形の道具":"<img src='img/art_nogu4.jpg' alt=''>","ななめに立てた、あみのついた道具":"<img src='img/art_nogu2.jpg' alt=''>"},
+    h:"脱穀とは、稲の穂から、もみを落とすこと。稲の穂を引っかけて、もみを落とせそうなのは…？",
+    wq:"伊兵衛「それじゃ、それじゃ。ところで、これを何という？」",wfig:"<img src='img/art_nogu3.jpg' alt='農具の絵'>",
+    wi:["千歯こき","千歯扱き","千歯扱"],wk:["せんばこき"],
+    w:[["千歯こき"],
+       ["備中ぐわ","伊兵衛「備中ぐわは、さっき、田んぼの土を深く耕すのに使ったじゃろう？」","備中ぐわは、土を深く耕す道具。"],
+       ["唐み","伊兵衛「唐みは、脱穀のあとに使う道具じゃ」","唐みは、脱穀のあとに使う道具。"],
+       ["千石どおし","伊兵衛「千石どおしも、脱穀のあとに使う道具じゃ」","千石どおしは、脱穀のあとに使う道具。"]],
+    wh:"『歯』がたくさんならんでおるのう。稲の穂をしごいて、もみを落とすことを『こく』というのじゃ。",
+    g:[["脱穀","稲の穂から、もみを取りはなすこと。"],["もみ","からがついたままの、米のつぶ。"]],
+    e:"<mark class='km'>千歯こき</mark>は、くしのようにならんだ鉄の歯に稲の穂をかけて引き、もみを落とす<mark class='km'>脱穀</mark>の道具。それまでは「こきばし」という2本の棒に穂をはさんで、少しずつ落としていた。千歯こきのおかげで、脱穀がずっと早くできるようになったよ。",k:"千歯こき（脱穀）"}),
    SC({y:"江戸時代",t:"脱穀したもみを、よい米と、もみがらやごみに選り分けたい。どうすればよいかのう？",q:"伊兵衛にどう助言する？",
     c:[["唐みを使って分ける"],
        ["千歯こきをもう一度使う","千歯こきにもう一度かけてみた…けれど、もみがらやごみはまざったまま…。","千歯こきは脱穀の道具。選別には唐みを使うよ。","ごみまじりの米｜もみがらまじりの米は年貢として受け取ってもらえず、村はこまりはてた。"],
        ["備中ぐわでかきまぜる","備中ぐわでかきまぜてみた…けれど、ますますごちゃまぜに…。","備中ぐわは土を深く耕す道具だよ。","台なしの米｜米は土まみれ。売り物にも年貢にもならなかった。"]],
     h:"もみがらやごみは軽い。風を起こしてとばせば…。",
+    wq:"伊兵衛「なるほど、唐みじゃな！ して、それはどの道具じゃ？」",
+    w:[["唐み"],
+       ["千石どおし","伊兵衛「それは千石どおしじゃ。ななめのあみに米を流して、つぶの大きさで分ける道具じゃぞ。風は起こせぬのう」","千石どおしは、ななめのあみで、つぶの大きさを分ける道具。唐みは、取っ手を回して風を起こす。"],
+       ["千歯こき","伊兵衛「それは千歯こきじゃ。さっき、脱穀に使ったじゃろう？」","千歯こきは、稲の穂からもみを落とす道具。唐みは、取っ手を回して風を起こす。"]],
+    wpic:{"唐み":"<img src='img/art_nogu4.jpg' alt=''>","千石どおし":"<img src='img/art_nogu2.jpg' alt=''>","千歯こき":"<img src='img/art_nogu3.jpg' alt=''>"},
+    wh:"唐みは、取っ手をぐるぐる回して、中の羽根で風を起こす道具じゃ。",
     g:[["脱穀","稲の穂から、もみを取りはなすこと。"]],
-    e:"<mark class='km'>千石どおし</mark>（ななめのふるいで選り分ける）と<mark class='km'>唐み</mark>（ハンドルを回して風を起こし、もみがらを飛ばす）は、どちらも<mark class='km'>米の選別</mark>に用いられたよ。",k:"唐み"}),
+    e:"<mark class='km'>千石どおし</mark>（ななめのふるいで選り分ける）と<mark class='km'>唐み</mark>（ハンドルを回して風を起こし、もみがらを飛ばす）は、どちらも<mark class='km'>米の選別</mark>に用いられたよ。<br>農具を、使う順にならべると…<div style='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0'><figure style='margin:0;text-align:center'><img src='img/art_nogu1.jpg' alt='備中ぐわの絵' style='width:100%;border-radius:8px'><figcaption>①土を深く耕す<br><b>備中ぐわ</b></figcaption></figure><figure style='margin:0;text-align:center'><img src='img/art_nogu3.jpg' alt='千歯こきの絵' style='width:100%;border-radius:8px'><figcaption>②脱穀する<br><b>千歯こき</b></figcaption></figure><figure style='margin:0;text-align:center'><img src='img/art_nogu4.jpg' alt='唐みの絵' style='width:100%;border-radius:8px'><figcaption>③もみがらを飛ばす<br><b>唐み</b></figcaption></figure><figure style='margin:0;text-align:center'><img src='img/art_nogu2.jpg' alt='千石どおしの絵' style='width:100%;border-radius:8px'><figcaption>④つぶをより分ける<br><b>千石どおし</b></figcaption></figure></div>こうした農具で作業が早く、楽になり、新田開発や肥料の広まりとも合わさって、<mark class='km'>米の生産が大きくふえた</mark>よ。",k:"唐み"}),
    SC({y:"江戸時代",t:"わしの村では木綿をつくっておる。木綿はたくさん肥料がいる作物じゃ。どんな肥料を買えばよいかのう？",q:"伊兵衛にどう助言する？",
     c:[["九十九里浜でとれた、いわしを干した肥料"],
        ["自分の家のかまどの灰を、たくさんまく","灰をたくさん集めてまいた！…悪くはないけれど、木綿の育ちはいまひとつ。もっと効く肥料があるはず…。","灰も肥料に使われたけれど、木綿づくりには干したいわしがよく使われたよ。","やせた木綿畑｜灰だけでは足りず、木綿のとれ高は半分に。借金だけが残った。"],
@@ -673,7 +689,7 @@ function sceneHTML(){
       <div class="who" style="margin-top:12px"><div class="face">${window.KAO?KAO("sim-edomachi",w2):w2.face}</div><div class="name">${w2.name}</div></div>
       <div class="bubble why">${stripName(s.why.q)}</div>
       ${s.why.fig?`<div class="wfig">${s.why.fig}</div>`:""}
-      <div class="q">${useInput?'書いてこたえよう <span class="tag">✍️</span>':(selN(s,2)>1?`<b>${selN(s,2)}つ</b>えらんで、こたえよう`:(stepMap(s,2)?'地図でこたえよう':'こたえて、説明しよう'))}</div>`;
+      <div class="q">${useInput?'書いてこたえよう <span class="tag">✍️</span>':(selN(s,2)>1?`<b>${selN(s,2)}つ</b>えらんで、こたえよう`:(stepMap(s,2)?'地図でこたえよう':s.why.choices.every(x=>x.pic)?'絵からえらぼう':'こたえて、説明しよう'))}</div>`;
   }
   return `
   <div class="card">

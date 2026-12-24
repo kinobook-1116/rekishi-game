@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612242245"></script><script src="admin.js?v=202612242245"></script>
+<head><script src="cloud.js?v=202612242249"></script><script src="admin.js?v=202612242249"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>原始・古墳の相談役 ～旧石器時代からヤマト政権へ～</title>
@@ -207,7 +207,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612242245"></script><script src="hubkit.js?v=202612242245"></script><script src="items.js?v=202612242245"></script><script src="cats.js?v=202612242245"></script><script src="maps.js?v=202612242245"></script><script src="kao.js?v=202612242245"></script><script src="simmaps/sim-genshi.js?v=e2bd5f5e"></script>
+</script><script src="buddy.js?v=202612242249"></script><script src="hubkit.js?v=202612242249"></script><script src="items.js?v=202612242249"></script><script src="cats.js?v=202612242249"></script><script src="maps.js?v=202612242249"></script><script src="kao.js?v=202612242249"></script><script src="simmaps/sim-genshi.js?v=e2bd5f5e"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -234,6 +234,7 @@ function SC(o){
   if(o.cmap) s.map1=o.cmap;
   if(o.wmap&&s.why) s.why.map=o.wmap;
   if(o.cpic) s.choices.forEach(x=>{ x.pic=o.cpic[x.t]; });  /* 絵でえらぶ1段目：cpic:{えらぶ言葉:"<img src='img/〇.jpg'>"}。言葉は答えたあとの説明と記録にだけ出る */
+  if(o.wpic&&s.why) s.why.choices.forEach(x=>{ x.pic=o.wpic[x.t]; });  /* 絵でえらぶ2段目（書き方は cpic と同じ） */
   if(o.cfig) s.fig=o.cfig;  /* 1段目の問いの下に見せる絵（答えの名前を alt やファイル名に書かない） */
   if(o.wfig&&s.why) s.why.fig=o.wfig;  /* 2段目の問いの下に見せる絵 */
   if(o.smap) s.map0=o.smap;  /* 1段目の問いに見せるだけの地図（●はタップしない。記述と合わせて使う） */
@@ -731,7 +732,7 @@ function sceneHTML(){
       <div class="who" style="margin-top:12px"><div class="face">${window.KAO?KAO("sim-genshi",w2):w2.face}</div><div class="name">${w2.name}</div></div>
       <div class="bubble why">${stripName(s.why.q)}</div>
       ${s.why.fig?`<div class="wfig">${s.why.fig}</div>`:""}
-      <div class="q">${useInput?'書いてこたえよう <span class="tag">✍️</span>':(selN(s,2)>1?`<b>${selN(s,2)}つ</b>えらんで、こたえよう`:(stepMap(s,2)?'地図でこたえよう':'こたえて、説明しよう'))}</div>`;
+      <div class="q">${useInput?'書いてこたえよう <span class="tag">✍️</span>':(selN(s,2)>1?`<b>${selN(s,2)}つ</b>えらんで、こたえよう`:(stepMap(s,2)?'地図でこたえよう':s.why.choices.every(x=>x.pic)?'絵からえらぼう':'こたえて、説明しよう'))}</div>`;
   }
   return `
   <div class="card">
