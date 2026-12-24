@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612242111"></script><script src="admin.js?v=202612242111"></script>
+<head><script src="cloud.js?v=202612242114"></script><script src="admin.js?v=202612242114"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>室町の相談役 ～室町のくらしと戦国時代～</title>
@@ -197,7 +197,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612242111"></script><script src="hubkit.js?v=202612242111"></script><script src="items.js?v=202612242111"></script><script src="cats.js?v=202612242111"></script><script src="maps.js?v=202612242111"></script><script src="kao.js?v=202612242111"></script><script src="simmaps/muromachi-soudan.js?v=660fce56"></script>
+</script><script src="buddy.js?v=202612242114"></script><script src="hubkit.js?v=202612242114"></script><script src="items.js?v=202612242114"></script><script src="cats.js?v=202612242114"></script><script src="maps.js?v=202612242114"></script><script src="kao.js?v=202612242114"></script><script src="simmaps/muromachi-soudan.js?v=660fce56"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -571,13 +571,16 @@ const CHAPTERS=[
        ["寝殿造と禅宗様をあわせた、3階建ての建物","義政は、はなやかな3階建ての建物を建てようとした。だが、応仁の乱で幕府にはお金がない…","義政が建てたのは、書院造と禅寺風をあわせた2階建ての建物。","建たない山荘｜工事は途中で止まり、東山には柱だけが残った。"],
        ["和様でつくった、仏をまつる木の五重の塔","東山に五重塔を建てた。だが、塔の中では、静かにくらすことも、客をもてなすこともできない…","義政が建てたのは、書院造と禅寺風をあわせた2階建ての建物。","住めない山荘｜義政は心を休める場所を得られず、荒れた都をながめてなげいた。"]],
     h:"わたしは、はなやかさより、静かで落ち着いた美しさがほしいのじゃ。",
-    wq:"義政「書院造は、今の日本の何のもとになったと思う？」",
-    w:[["住まいの和室"],
-       ["お城の天守閣","義政「城は、戦のための建物じゃろう？ わたしの書院造は、たたみや障子のある、くらしのための部屋じゃ」","書院造（たたみ・障子・違いだな）は、今の和室のもと。"],
-       ["神社の本殿","義政「神社は神をまつる所じゃ。書院造は、人がくらす部屋のつくりじゃぞ。いまのみなの家にも…」","書院造は、今の日本の住まい（和室）のもと。"]],
-    wh:"たたみ・障子・ふすま・床の間…。あなたの家にもあるかな？",
-    g:[["書院造","たたみ・障子・ふすま・床の間などがある部屋のつくり。"],["山荘","山の中の別荘。"]],
-    e:"足利義政は書院造と禅寺風の<mark class='km'>銀閣（慈照寺）</mark>を建てた。書院造は、たたみがしきつめられ、障子や違いだななどがあり、<mark class='km'>今日の日本の住まいのもと</mark>になっている。このころの文化を<mark class='km'>東山文化</mark>という。「銀閣寺」は通称で、寺の正式な名前は慈照寺。<table><tr><th></th><th>金閣（鹿苑寺）</th><th>銀閣（慈照寺）</th></tr><tr><th>建てた人</th><td>足利義満</td><td>足利義政</td></tr><tr><th>階の数</th><td>3階建て</td><td>2階建て</td></tr><tr><th>つくり</th><td>1階が寝殿造、3階が禅宗様</td><td>1階が書院造、2階が禅宗様</td></tr><tr><th>文化</th><td>はなやかな北山文化</td><td>落ち着いた東山文化</td></tr></table>",k:"東山文化・銀閣・書院造"}),
+    wq:"義政「書院造の部屋は、平安時代の寝殿造とは、ずいぶんちがうのじゃ。書院造の部屋にあるものを、3つえらぼう」",
+    wn:3,
+    w:[["畳"],
+       ["違い棚"],
+       ["明障子"],
+       ["板の間","義政「板の間は、寝殿造の床じゃ。平安時代の貴族は、板の床の、すわる所だけに敷物をしいておった。書院造では、部屋じゅうに…」","寝殿造は板の間、書院造は畳をしきつめる。"],
+       ["すだれ","義政「すだれは、寝殿造で部屋を仕切るのに使ったものじゃ。書院造では、もっとしっかり仕切り、しかも光は入るようにした」","寝殿造の仕切りはすだれや屏風、書院造の仕切りはふすまや障子。"]],
+    wh:"書院造は、今の和室のもとになったつくりじゃ。和室に入ると、床や、部屋の仕切りはどうなっておる？",
+    g:[["山荘","山の中の別荘。"],["違い棚","2枚の板を、段ちがいに取りつけたかざりだな。"],["明障子","木のわくにうすい紙をはった、光を通す戸。今の障子のこと。"],["すだれ","細くわった竹などをあんで、つるすもの。"]],
+    e:"足利義政は書院造と禅寺風の<mark class='km'>銀閣（慈照寺）</mark>を建てた。<mark class='km'>書院造</mark>は、<mark class='km'>畳</mark>をしきつめ、<mark class='km'>違い棚</mark>や床の間をもうけ、ふすまや<mark class='km'>明障子</mark>で部屋を仕切った建て方で、<mark class='km'>今の和室のもと</mark>になった。銀閣と同じ敷地にある東求堂の、同仁斎という部屋が代表。<table><tr><th></th><th>寝殿造</th><th>書院造</th></tr><tr><th>時代</th><td>平安（貴族）</td><td>室町（武士）</td></tr><tr><th>床</th><td>板の間</td><td>畳をしきつめる</td></tr><tr><th>仕切り</th><td>すだれ・屏風</td><td>ふすま・明障子</td></tr></table>このころの文化を<mark class='km'>東山文化</mark>という。「銀閣寺」は通称で、寺の正式な名前は慈照寺。<div style='margin:8px 0;text-align:center'><img src='img/art_ginkaku.jpg' alt='銀閣の写真' style='max-width:100%;max-height:260px;border-radius:10px'><div style='font:10px/1.4 sans-serif;color:#777'>銀閣（慈照寺）　写真 木野さん撮影</div></div><table><tr><th></th><th>金閣（鹿苑寺）</th><th>銀閣（慈照寺）</th></tr><tr><th>建てた人</th><td>足利義満</td><td>足利義政</td></tr><tr><th>階の数</th><td>3階建て</td><td>2階建て</td></tr><tr><th>つくり</th><td>1階が寝殿造、3階が禅宗様</td><td>1階が書院造、2階が禅宗様</td></tr><tr><th>文化</th><td>はなやかな北山文化</td><td>落ち着いた東山文化</td></tr></table>",k:"東山文化・銀閣・書院造"}),
    SC({y:"1400年代後半",who:["🖌️","画僧・雪舟"],t:"わたしは中国（明）にわたって絵を学んできた。墨のこい・うすいだけで山や川をえがく絵を、日本で大成させたい。",q:"この絵を何という？",cq:true,
     c:[["水墨画"],
        ["浮世絵","雪舟「浮世絵？ 聞いたことがない。わたしの絵は、色を使わず、墨だけでえがくのじゃ」","雪舟が大成させたのは水墨画。","江戸時代、町人のくらしや役者をえがいた浮世絵が人気になる。"],
