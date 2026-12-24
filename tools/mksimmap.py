@@ -12,7 +12,7 @@ SPEC={}; USE={}
 for f in sorted(glob.glob(os.path.join(root,"sims","*.js"))):
     sid=os.path.basename(f)[:-3]; USE[sid]=[]
     for m in re.finditer(r'map:\{b:"(sim_[a-z0-9_]+)",p:(\{[^}]*\})\}',open(f,encoding="utf-8").read()):
-        SPEC[m.group(1)]=list(json.loads(m.group(2)).values()); USE[sid].append(m.group(1))
+        SPEC.setdefault(m.group(1),[]).extend(v for v in json.loads(m.group(2)).values() if v not in SPEC.get(m.group(1),[])); USE[sid].append(m.group(1))  # 同じ地図を2つの問い（wmap と smap）で使うときは、●を合わせて範囲を決める
 W=900
 out={}
 for k,pts in SPEC.items():

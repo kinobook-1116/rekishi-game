@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612241749"></script><script src="admin.js?v=202612241749"></script>
+<head><script src="cloud.js?v=202612241752"></script><script src="admin.js?v=202612241752"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>平安の相談役 ～桓武天皇から藤原道長へ～</title>
@@ -98,6 +98,7 @@ th{background:#f6ecda;font-weight:800}
 .chap-btn{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #eadfcb;text-align:left}
 .chap-btn:active{transform:translateY(2px)}
 .inbox{margin-top:12px}
+.mdot.show{pointer-events:none}.mdot.show .dot{fill:var(--red)}
 .mpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;align-items:start}
 .mpair>div{display:grid;gap:8px}
 .mpb{width:100%;min-height:52px;padding:8px 10px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:12px;cursor:pointer}
@@ -195,7 +196,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612241749"></script><script src="hubkit.js?v=202612241749"></script><script src="items.js?v=202612241749"></script><script src="cats.js?v=202612241749"></script><script src="maps.js?v=202612241749"></script><script src="simmaps/sim-heian.js?v=73229296"></script>
+</script><script src="buddy.js?v=202612241752"></script><script src="hubkit.js?v=202612241752"></script><script src="items.js?v=202612241752"></script><script src="cats.js?v=202612241752"></script><script src="maps.js?v=202612241752"></script><script src="simmaps/sim-heian.js?v=73229296"></script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -221,6 +222,7 @@ function SC(o){
   if(o.wi&&s.why) s.why.input={ans:o.wi,kana:o.wk||[]};
   if(o.cmap) s.map1=o.cmap;
   if(o.wmap&&s.why) s.why.map=o.wmap;
+  if(o.smap) s.map0=o.smap;  /* 1段目の問いに見せるだけの地図（●はタップしない。記述と合わせて使う） */
   return s;
 }
 const META={title:"平安の相談役",sub:"桓武天皇から藤原道長へ",icon:"🌸",
@@ -450,6 +452,11 @@ function mapHTML(list, mp, tried, handler){
     return `<g class="mdot${t?" ng":""}" data-idx="${i}" onclick="${handler}(${i})"><circle cx="${X}" cy="${Y}" r="${Math.max(16,hitR(i))}" class="hit"/><circle cx="${X}" cy="${Y}" r="16" class="dot"/><text class="mlab" x="${X+(X>620?-24:24)}" y="${Y+9}" text-anchor="${X>620?"end":"start"}">${x.t}</text></g>`; }).join("");
   return `<div class="mapbox"><svg viewBox="0 0 ${B.w} ${B.h}" xmlns="http://www.w3.org/2000/svg">${B.svg}${dots}</svg></div><div class="small" style="text-align:center">●をタップしてこたえよう</div>`;
 }
+/* 見せるだけの地図（SC の smap） */
+function showMap(mp){
+  const B=mapBase(mp.b); if(!B) return "";
+  return `<div class="mapbox" style="margin-bottom:12px"><svg viewBox="0 0 ${B.w} ${B.h}" xmlns="http://www.w3.org/2000/svg">${B.svg}${Object.values(mp.p).map(p=>{ const [X,Y]=mapXY(mp.b,p[0],p[1]); return `<g class="mdot show"><circle cx="${X}" cy="${Y}" r="18" class="dot"/></g>`; }).join("")}</svg></div>`;
+}
 function stepList(s, step){ return step===1 ? s.choices : s.why.choices; }
 function stepInput(s, step){ return step===1 ? s.in1 : s.why.input; }
 function SCQ(step){ return SCQof(cur(),step); }
@@ -483,7 +490,7 @@ function sceneHTML(){
   const body = step===1&&s.match1 ? `<div id="mpArea">${matchHTML(s)}</div>` : useInput ? inputHTML() : (mp ? mapHTML(list, mp, tried, step===1?"pick":"pickWhy") : `<div>${choicesHTML(list, order, tried, step===1?"pick":"pickWhy")}</div>`);
   let top;
   if(step===1){
-    top = `<div class="q">${s.q}${selN(s,1)>1&&!useInput&&!s.match1?` <span class="tag">${selN(s,1)}つえらぶ</span>`:""}${useInput?' <span class="tag">✍️ 書いてこたえる</span>':''}</div>`;
+    top = `${s.map0?showMap(s.map0):""}<div class="q">${s.q}${selN(s,1)>1&&!useInput&&!s.match1?` <span class="tag">${selN(s,1)}つえらぶ</span>`:""}${useInput?' <span class="tag">✍️ 書いてこたえる</span>':''}</div>`;
   }else{
     const oks = s.choices.filter(x=>x.ok).map(x=>x.t), okc = {t:oks.join(oks.every(t=>t.length<7)?"と":"」と「")};   /* 複数えらぶ場面は「広島と長崎」のように全部出す（2026-12-24 木野さん） */
     top = `<div class="adopted">${s.match1?`✅ 正解は「${okMatch(s)}」！`:s.cq?`✅ 正解は「${okc.t}」！`:`✅ あなたのこたえ「${okc.t}」が${adp(s)}た！`}</div>
