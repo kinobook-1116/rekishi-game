@@ -564,12 +564,12 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 坂上田村麻呂,田村麻呂,○,sim-heian
 坂本龍馬,坂本龍馬,○,drill-bakumatsu kurofune
 坂本龍馬,坂本竜馬,○,drill-bakumatsu kurofune
-城下町,城下町,○,drill-azuchi edo2-soudan
-城下町,城下,書き直し,drill-azuchi edo2-soudan
-城下町,名古屋,×,drill-azuchi edo2-soudan
-城下町,金沢,×,drill-azuchi edo2-soudan
-城下町,姫路,×,drill-azuchi edo2-soudan
-城下町,仙台,×,drill-azuchi edo2-soudan
+城下町,城下町,○,drill-azuchi edo2-soudan muromachi-soudan
+城下町,城下,書き直し,drill-azuchi edo2-soudan muromachi-soudan
+城下町,名古屋,×,drill-azuchi edo2-soudan muromachi-soudan
+城下町,金沢,×,drill-azuchi edo2-soudan muromachi-soudan
+城下町,姫路,×,drill-azuchi edo2-soudan muromachi-soudan
+城下町,仙台,×,drill-azuchi edo2-soudan muromachi-soudan
 埴輪,埴輪,○,drill-genshi genshi-kuni sim-genshi
 埴輪,はに輪,漢字で,drill-genshi genshi-kuni sim-genshi
 執権,執権,○,drill-kamakura kamakura-bushi
@@ -954,9 +954,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 後漢書東夷伝,後漢書東夷伝,○,drill-genshi
 後漢書東夷伝,後漢書,書き直し,drill-genshi
 後漢書東夷伝,「後漢書」東夷伝,○,drill-genshi
-後醍醐天皇,後醍醐天皇,○,drill-muromachi muromachi-shiwake
-後醍醐天皇,後醍醐,書き直し,drill-muromachi
+後醍醐天皇,後醍醐天皇,○,muromachi-shiwake drill-muromachi
 後醍醐天皇,後醍醐,○,muromachi-shiwake
+後醍醐天皇,後醍醐,書き直し,drill-muromachi
 後鳥羽上皇,後鳥羽上皇,○,drill-kamakura kamakura-bushi
 後鳥羽上皇,後鳥羽院,○,drill-kamakura kamakura-bushi
 後鳥羽上皇,後鳥羽法皇,○,drill-kamakura kamakura-bushi
@@ -1397,7 +1397,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 特需景気,特需,○,sim-sengo showa2-sengo
 特需景気,朝鮮戦争特需,○,sim-sengo showa2-sengo
 特需景気,高度経済成長,×,sim-sengo showa2-sengo
-犬養毅,犬養毅,○,drill-taisho showa1-sensou taisho-demo
+犬養毅,犬養毅,○,showa1-sensou drill-taisho taisho-demo
 狂歌,狂歌,○,drill-edo2
 狂歌,狂歌（きょうか）,漢字で,drill-edo2
 狂言,狂言,○,drill-muromachi sim-nanboku
@@ -1726,13 +1726,13 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 貴族,公家,書き直し,drill-nara
 貴族院,貴族院,○,drill-meiji
 貴族院,貴族議院,○,drill-meiji
-足利尊氏,足利尊氏,○,drill-muromachi muromachi-shiwake
-足利尊氏,足利高氏,○,drill-muromachi muromachi-shiwake
-足利尊氏,尊氏,書き直し,drill-muromachi
+足利尊氏,足利尊氏,○,muromachi-shiwake drill-muromachi
+足利尊氏,足利高氏,○,muromachi-shiwake drill-muromachi
 足利尊氏,尊氏,○,muromachi-shiwake
-足利義政,足利義政,○,drill-muromachi muromachi-shiwake
+足利尊氏,尊氏,書き直し,drill-muromachi
+足利義政,足利義政,○,muromachi-shiwake drill-muromachi
 足利義昭,足利義昭,○,azuchi
-足利義満,足利義満,○,drill-muromachi muromachi-shiwake
+足利義満,足利義満,○,muromachi-shiwake drill-muromachi
 足尾銅山,足尾銅山,○,sim-nisshin
 足尾銅山,足尾銅山鉱毒事件,書き直し,sim-nisshin
 足尾銅山,足尾,書き直し,sim-nisshin
@@ -1865,8 +1865,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 障壁画,襖絵,×,drill-azuchi
 隣組,隣組,○,drill-showa1
 雑徭,雑徭,○,drill-nara
-雪舟,雪舟,○,drill-muromachi muromachi-shiwake
-雪舟,雪舟等楊,○,drill-muromachi muromachi-shiwake
+雪舟,雪舟,○,muromachi-shiwake drill-muromachi
+雪舟,雪舟等楊,○,muromachi-shiwake drill-muromachi
 青木昆陽,青木昆陽,○,drill-edo2 edo-roju edo-bunka edo2-soudan
 青銅,青銅,○,genshi-kuni
 青銅,青銅器,○,genshi-kuni
