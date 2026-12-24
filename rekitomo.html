@@ -133,7 +133,7 @@ dialog::backdrop{background:#0008}
    返事係の Apps Script（tools/gas/rekitomo.gs）に聞きに行く。EXEC が空のあいだは「準備中」になる。
    ゲーム館だけのページ（販売版には入れない。2026-12-24 木野さん） */
 window.REKITOMO=(()=>{
- const EXEC="",K="rekitomo-pass";
+ const EXEC="https://script.google.com/macros/s/AKfycbw4SDrekJ22NZWHFh3IZjaxY7a6NS_CUepcIwEvDV4A4l0EiDu57_v13QRrK9UsFyuI/exec",K="rekitomo-pass";
  const get=()=>{try{return localStorage.getItem(K)||""}catch{return""}};
  const bad=code=>Object.assign(new Error(code),{code});
  async function call(body,signal){
