@@ -647,6 +647,8 @@ window.HUBKIT = (function () {
     if ((ans || [])[0] === "平等院鳳凰堂" && /^(平等院|びょうどういん)$/.test(v)) { window.HUBNEARMSG = "👀 おしい！ それは<b>お寺の名前</b>だよ。<b>建物の名前</b>まで書いてみよう<span class='small'>（まちがいには数えないよ）</span>"; return true; }
     /* 封建制度は、御恩と奉公で結ばれた社会のしくみの名前。知っていて書いた答えなので、まちがいに数えない（2026-12-24 木野さん） */
     if ((ans || [])[0] === "御恩と奉公" && /^(封建(制度?|社会|関係|的?主従関係)?|ほうけん(せいど|せい|しゃかい)?)$/.test(v)) { window.HUBNEARMSG = "📜 よく知っていますね！ 土地をなかだちにした主従関係の<b>社会のしくみ</b>を、封建制度といいます。では、その中で<b>将軍があたえるもの</b>と、<b>御家人がつくすこと</b>は？ 『○○と○○』と書いてみよう<span class='small'>（まちがいには数えないよ）</span>"; return true; }
+    /* 御恩・奉公を1つずつ聞く問題で「御恩と奉公」と書いたとき */
+    if (/^(御恩|奉公)$/.test((ans || [])[0]) && /^(御?恩と?奉公|ご恩と?奉公|ごおんと?ほうこう)$/.test(v)) { window.HUBNEARMSG = "👀 2つとも知っているね！ ここで聞いているのは、そのうちの<b>どちらか1つ</b>だよ<span class='small'>（まちがいには数えないよ）</span>"; return true; }
     var old = (ans || []).filter(function (a) { return OLDNAME[a] && OLDNAME[a].test(v); })[0];
     if (old) { window.HUBNEARMSG = "📜 よく知っているね！ それは<b>昔のよび名</b>だよ。<b>今の教科書</b>では何とよぶ？ もう一度書いてみよう<span class='small'>（まちがいには数えないよ）</span>"; return true; }
     /* 小さい字と大きい字だけのちがい（ポッダム宣言）。入試では×なので、正解にはせず、まちがいにも数えない（2026-12-24 木野さん） */
@@ -742,6 +744,20 @@ window.HUBKIT = (function () {
       n = nx;
     }
   }
+  /* 「御恩と奉公」「壇ノ浦の戦い」のように、間にひらがなが入る言葉は、漢字のところだけに分けてふりがなをつける（2026-12-24 木野さん「『と』はいらないよ」）。
+     戦・法・制など、だれでも読める部分にはつけない。返すのは [文字, よみ] の並び */
+  var EASYSEG = /^(戦|法|制|航路|教科書)$/, segMemo = {};
+  function hira(t) { return t.replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); }); }
+  function rubySegs(w, y) {
+    if (segMemo[w]) return segMemo[w];
+    var out = [[w, y]];
+    if (/[㐀-鿿々][ぁ-んァ-ヶ]+[㐀-鿿々]/.test(w)) {
+      var ps = w.match(/[ぁ-んァ-ヶ]+|[^ぁ-んァ-ヶ]+/g);
+      var m = y.match(new RegExp("^" + ps.map(function (p) { return /^[ぁ-んァ-ヶ]/.test(p) ? hira(p) : "(.+?)"; }).join("") + "$")), i = 1;
+      if (m) out = ps.map(function (p) { if (/^[ぁ-んァ-ヶ]/.test(p)) return [p, ""]; var r = m[i++]; return [p, EASYSEG.test(p) ? "" : r]; });
+    }
+    return (segMemo[w] = out);
+  }
   function rubyText(t) {
     var s = t.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
     FRE.lastIndex = 0;
@@ -749,11 +765,14 @@ window.HUBKIT = (function () {
       if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
       /* よみが空の言葉は、短い言葉のふりがなに引っかからないためのよけ（外国人 が「国人＝こくじん」にならない。2026-12-22） */
       if (!FU[m[0]]) { frag.appendChild(document.createTextNode(m[0])); last = m.index + m[0].length; continue; }
-      var rb = document.createElement("ruby"); rb.textContent = m[0]; rb.setAttribute("data-f", "1");
-      var rt = document.createElement("rt"); rt.textContent = FU[m[0]]; rb.appendChild(rt); frag.appendChild(rb);
-      /* よみが漢字より長いときは、そのぶん左右をあけて、となりの字やよみと重ならないようにする（2026-12-20） */
-      var ex = FU[m[0]].length * 0.5 - m[0].length; if (ex > 0) rb.style.padding = "0.5em " + (ex / 2 + 0.05).toFixed(2) + "em 0";
-      fuNew.push(rb);
+      rubySegs(m[0], FU[m[0]]).forEach(function (g) {
+        if (!g[1]) { frag.appendChild(document.createTextNode(g[0])); return; }
+        var rb = document.createElement("ruby"); rb.textContent = g[0]; rb.setAttribute("data-f", "1");
+        var rt = document.createElement("rt"); rt.textContent = g[1]; rb.appendChild(rt); frag.appendChild(rb);
+        /* よみが漢字より長いときは、そのぶん左右をあけて、となりの字やよみと重ならないようにする（2026-12-20） */
+        var ex = g[1].length * 0.5 - g[0].length; if (ex > 0) rb.style.padding = "0.5em " + (ex / 2 + 0.05).toFixed(2) + "em 0";
+        fuNew.push(rb);
+      });
       last = m.index + m[0].length;
     }
     if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
