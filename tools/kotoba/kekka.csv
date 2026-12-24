@@ -82,9 +82,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 ポーツマス条約,ポーツマス条約,○,drill-meiji
 ポーツマス条約,日露講和条約,○,drill-meiji
 ポーツマス条約,ポーツマス講和条約,○,drill-meiji
-マッカーサー,マッカーサー,○,drill-showa2 sim-sengo showa2-sengo
-マッカーサー,ダグラス・マッカーサー,○,drill-showa2 sim-sengo showa2-sengo
-マッカーサー,マッカーサー元帥,○,drill-showa2 sim-sengo showa2-sengo
+マッカーサー,マッカーサー,○,drill-showa2 showa2-sengo sim-sengo
+マッカーサー,ダグラス・マッカーサー,○,drill-showa2 showa2-sengo sim-sengo
+マッカーサー,マッカーサー元帥,○,drill-showa2 showa2-sengo sim-sengo
 マルコ=ポーロ,マルコ=ポーロ,○,drill-kamakura kamakura-bushi
 マルコ=ポーロ,マルコポーロ,○,drill-kamakura kamakura-bushi
 マルコ=ポーロ,マルコ・ポーロ,○,drill-kamakura kamakura-bushi
@@ -343,6 +343,14 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 分国法,分国法,○,drill-azuchi muromachi-soudan
 分国法,家法,○,drill-azuchi muromachi-soudan
 分国法,戦国家法,○,drill-azuchi muromachi-soudan
+分国法,今川仮名目録,×,drill-azuchi muromachi-soudan
+分国法,甲州法度之次第,×,drill-azuchi muromachi-soudan
+分国法,甲州法度,×,drill-azuchi muromachi-soudan
+分国法,信玄家法,×,drill-azuchi muromachi-soudan
+分国法,塵芥集,×,drill-azuchi muromachi-soudan
+分国法,朝倉孝景条々,×,drill-azuchi muromachi-soudan
+分国法,朝倉敏景十七箇条,×,drill-azuchi muromachi-soudan
+分国法,朝倉敏景十七カ条,×,drill-azuchi muromachi-soudan
 前方後円墳,前方後円墳,○,genshi-kuni sim-genshi
 前方後円墳,前方後円古墳,○,genshi-kuni sim-genshi
 加藤高明,加藤高明,○,taisho-demo
@@ -894,9 +902,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 徴兵令,徴兵制,○,drill-meiji meiji-kindai sim-ito
 徴兵令,徴兵制度,○,drill-meiji meiji-kindai sim-ito
 志賀潔,志賀潔,○,drill-meiji
-応仁の乱,応仁の乱,○,drill-muromachi
-応仁の乱,応仁・文明の乱,○,drill-muromachi
-応仁の乱,応仁,書き直し,drill-muromachi
+応仁の乱,応仁の乱,○,drill-muromachi muromachi-soudan
+応仁の乱,応仁・文明の乱,○,drill-muromachi muromachi-soudan
+応仁の乱,応仁,書き直し,drill-muromachi muromachi-soudan
 惣,惣,○,muromachi-soudan
 惣,惣村,○,muromachi-soudan
 慶長,慶長,○,azuchi
@@ -1248,10 +1256,10 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 漢書地理志,「漢書」地理志,○,drill-genshi
 版籍奉還,版籍奉還,○,drill-meiji
 版籍奉還,版籍の奉還,○,drill-meiji
-特需景気,特需景気,○,sim-sengo showa2-sengo
-特需景気,朝鮮特需,○,sim-sengo showa2-sengo
-特需景気,特需,○,sim-sengo showa2-sengo
-特需景気,朝鮮戦争特需,○,sim-sengo showa2-sengo
+特需景気,特需景気,○,showa2-sengo sim-sengo
+特需景気,朝鮮特需,○,showa2-sengo sim-sengo
+特需景気,特需,○,showa2-sengo sim-sengo
+特需景気,朝鮮戦争特需,○,showa2-sengo sim-sengo
 犬養毅,犬養毅,○,drill-taisho showa1-sensou taisho-demo
 狂歌,狂歌,○,drill-edo2
 狂歌,狂歌（きょうか）,漢字で,drill-edo2
@@ -1504,7 +1512,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 蘇我馬子,蘇我馬子,○,asuka-kuni
 蘭学,蘭学,○,drill-edo2 sim-yoshimune
 蘭学事始,蘭学事始,○,edo-bunka
-蛮社の獄,蛮社の獄,○,bakumatsu-soudan drill-edo2 drill-bakumatsu edo-bunka kurofune edo2-soudan
+蛮社の獄,蛮社の獄,○,bakumatsu-soudan drill-edo2 drill-bakumatsu edo-bunka edo2-soudan kurofune
 蛮社の獄,蛮社の獄事件,書き直し,bakumatsu-soudan edo2-soudan
 蛮社の獄,蛮社の獄事件,○,drill-edo2 drill-bakumatsu edo-bunka kurofune
 蝦夷,蝦夷,○,drill-heian
@@ -1518,7 +1526,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 西廻り航路,西回り航路,○,drill-edo1 edo-shonin
 西廻り航路,西廻航路,○,drill-edo1 edo-shonin
 西廻り航路,西まわり航路,漢字で,drill-edo1 edo-shonin
-西郷隆盛,西郷隆盛,○,drill-bakumatsu kurofune meiji-kindai
+西郷隆盛,西郷隆盛,○,drill-bakumatsu meiji-kindai kurofune
 親藩,親藩,○,drill-edo1
 親藩,親藩大名,○,drill-edo1
 親鸞,親鸞,○,drill-kamakura kamakura-bunka
@@ -1571,8 +1579,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 軍記物,軍記物,○,kamakura-bunka
 軍記物,軍記物語,○,kamakura-bunka
 軽工業,軽工業,○,drill-meiji
-農地改革,農地改革,○,drill-showa2 sim-sengo showa2-sengo
-農地改革,農地解放,○,drill-showa2 sim-sengo showa2-sengo
+農地改革,農地改革,○,drill-showa2 showa2-sengo sim-sengo
+農地改革,農地解放,○,drill-showa2 showa2-sengo sim-sengo
 近松門左衛門,近松門左衛門,○,drill-edo1
 連歌,連歌,○,drill-muromachi muromachi-soudan
 運慶,運慶,○,drill-kamakura kamakura-bunka
