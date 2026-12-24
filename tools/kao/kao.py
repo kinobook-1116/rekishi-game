@@ -12,22 +12,31 @@ def mir(g): return g+f'<g transform="matrix(-1 0 0 1 100 0)">{g}</g>'
 FACE="M26 49C26 30 36 24 50 24S74 30 74 49C74 65 64 74 50 74S26 65 26 49Z"
 
 # ---- 服 ----
+class F(str): pass      # 服の部品のしるし。頭（服でない部品）は AGO だけ下げて、あごを襟に重ねる（首が浮いて見えないように。木野さん）
+AGO=7
+def fuku(f): return lambda *a,**k: F(f(*a,**k))
+def kasane(g,ago): return "".join(x if isinstance(x,F) else f'<g transform="translate(0 {ago})">{x}</g>' for x in g if x)
 BODY="M8 104C9 87 22 81 39 79L50 84L61 79C78 81 91 87 92 104Z"
+@fuku
 def kimono(c,eri=W,kesa=None):
     g=p(BODY,c)+p("M37 76L50 92L63 76L69 80L52 104L45 104L31 80Z",eri)+p("M50 92L45 104")
     if kesa: g+=p("M70 80L83 84L42 106L24 106Z",kesa)+p("M57 87L66 96M43 95L51 102",s=S.replace('"2"','"1.2"'))
     return g
+@fuku
 def maru(c,eri=W):      # 丸えりの束帯・袍
     return p(BODY,c)+p("M35 78C38 90 62 90 65 78L61 74H39Z",eri)+p("M50 87V104",s=S.replace('"2"','"1.4"'))
+@fuku
 def yoroi(c,ito):
     g=p(BODY,"#8b6a4f")+p("M29 81H71L74 104H26Z",c)+p("M37 76L50 88L63 76L66 81L50 95L34 81Z",W)
     g+=p("M28 97H72",s=f'stroke="{ito}" stroke-width="3" stroke-dasharray="3 3"')
     return g+mir(p("M8 86L25 80L29 104H5Z",c)+p("M8 92L26 88M7 99L27 96",s=f'stroke="{ito}" stroke-width="2.4" stroke-dasharray="3 2.4"'))
+@fuku
 def youfuku(c,tie="cho",tc="#4a403f"):
     g=p(BODY,c)+p("M38 77L50 104L62 77Z",W)+mir(p("M37 77L28 85L35 89L32 92L49 106Z",c))
     if tie=="cho": g+=mir(p("M50 87L42 83V92Z",tc))+e(50,87.5,2,2.4,tc)
     else: g+=p("M47 83H53L52 88L55 104H45L48 88Z",tc)
     return g
+@fuku
 def kodai():            # 白い衣・赤いえり・まが玉の首かざり
     g=p(BODY,W)+p("M35 78C38 92 62 92 65 78L70 80C67 99 33 99 30 80Z","#d9604c")
     for x,y,c in((33,88,"#6fb08f"),(39,94,"#e8b84a"),(61,94,"#e8b84a"),(67,88,"#6fb08f")): g+=e(x,y,2.8,2.8,c)
@@ -87,7 +96,7 @@ def chon(c=BK):         # 月代（さかやき）とまげ
     return mir(p("M25 55C18 42 20 24 37 20C33 28 30 34 30 41C28 45 27 50 25 55Z",c))+p("M45 26C42 18 44 9 50 9S58 18 55 26Q50 28 45 26Z",c)+p("M45 20H55",s='stroke="#fffdf8" stroke-width="2.2"')
 def mage(c=BK):         # なでつけた髪に、上のまげ（古代・総髪）
     return p("M44 19C40 11 44 5 50 5S60 11 56 19Z",c)+usui(c)+p("M44.5 17H55.5",s='stroke="#fffdf8" stroke-width="2.2"')
-KUBI=p("M41 68H59V80L50 90L41 80Z",SKIN)
+KUBI=F(p("M41 68H59V80L50 90L41 80Z",SKIN))
 def ushiro(c=BK): return p("M58 20C74 8 88 20 86 40C85 50 80 54 77 58C78 44 76 32 66 26Z",c)
 def nuno(c): return p("M24 39C36 31 64 31 76 39L76 32C64 23 36 23 24 32Z",c)
 def bosa(c=BK): return p("M23 56C14 34 24 14 36 17C40 10 48 14 51 11C58 10 62 16 67 16C80 20 84 38 77 56C75 48 73 42 69 37L62 40L57 34L50 40L43 34L38 40L31 37C27 42 25 48 23 56Z",c)
@@ -126,28 +135,45 @@ def usuge(c):           # 頭の上に数本だけの髪（横の髪はなし。
 def herumetto(): return MOMI+p("M23 34C21 14 35 7 50 7S79 14 77 34Z","#f2d25c")+p("M18 34C36 28 64 28 82 34C80 39 72 37 50 36S20 39 18 34Z","#f2d25c")+p("M50 7V29",s=S.replace('"2"','"1.4"'))
 def megane(): return mir(e(40.5,52,7.2,6.6,"none",'stroke="#5b4035" stroke-width="1.7"')+p("M33.3 51L26 49",s='stroke="#5b4035" stroke-width="1.7"'))+p("M47.7 51Q50 49.5 52.3 51",s='stroke="#5b4035" stroke-width="1.7"')
 # 服
+@fuku
 def kamishimo(c,naka="#e9e4da"): return kimono(naka)+mir(p("M38 79L3 82L14 104H41L47 93Z",c)+p("M34 84L38 104M26 84L28 104",s=S.replace('"2"','"1.1"')))+mir(e(24,95,2.8,2.8,W,S.replace('"2"','"1"')))
+@fuku
 def haori(c,naka="#cfc7ba",eri=W): return kimono(naka,eri)+mir(p("M36 78C20 81 9 87 8 104H40L35 90Z",c))+p("M37 98Q50 103 63 98",s=f'stroke="{W}" stroke-width="2.2"')
+@fuku
 def kariginu(c): return maru(c)+mir(p("M30 82L24 104",s=S.replace('"2"','"1.4"')))+e(63,83,2.6,2.6,"#d9604c")
+@fuku
 def hitatare(c): return kimono(c)+mir(p("M27 84L24 104",s=S.replace('"2"','"1.4"')))+p("M50 93L45 100M50 93L55 100",s=f'stroke="{W}" stroke-width="2.4" stroke-linecap="round"')
+@fuku
 def gunpuku(c,kata=True,eri=None): return p(BODY,c)+p("M37 74H63L65 84Q50 90 35 84Z",eri or c)+p("M50 87V104")+e(50,92,1.9,1.9,"#eabf4f")+e(50,99,1.9,1.9,"#eabf4f")+(mir(p("M10 88L27 81L30 87L10 95Z","#eabf4f")) if kata else "")
+@fuku
 def chousan(c): return p(BODY,c)+p("M38 75H62L63 83Q50 88 37 83Z",c)+p("M50 85L66 92L72 104")+e(58,89,1.7,1.7,W)
+@fuku
 def kegawa(c="#b58a5e"): return p("M7 104L10 93L15 95L18 86L25 88L30 80L37 83L41 78Q50 88 59 78L63 83L70 80L75 88L82 86L85 95L90 93L93 104Z",c)+p("M28 93L31 97M44 94L47 98M62 92L65 96M74 97L77 100",s=S.replace('"2"','"1.4"'))
+@fuku
 def kantoui(c,mon=None):
     g=p(BODY,c)+p("M37 77L50 91L63 77",SKIN)
     return g+(mir(p("M12 99Q17 92 22 99T32 99T42 99",s=f'stroke="{mon}" stroke-width="2.4" stroke-linecap="round"')) if mon else "")
+@fuku
 def tama(): return "".join(e(x,y,2.8,2.8,c) for x,y,c in((36,83,"#6fb08f"),(41,89,"#7fa3bd"),(59,89,"#7fa3bd"),(64,83,"#6fb08f")))+p("M47 89C47 85 54 85 54 90C54 95 49 97 46 96C49 94 50 93 49 92C47 92 47 90 47 89Z","#4f9b78")
+@fuku
 def attus(): return kimono("#d9bd8c","#4f5d78")+mir(p("M14 94C20 86 27 90 24 96C22 100 17 98 19 95",s='stroke="#4f5d78" stroke-width="2.6" stroke-linecap="round"'))
+@fuku
 def hiza_eri(): return kimono("#7a5a80")+"".join(e(x,y,5,4.4,W) for x,y in((33,78),(41,83),(50,85),(59,83),(67,78)))+p("M50 91V102M46 95H54",s='stroke="#eabf4f" stroke-width="2.6" stroke-linecap="round"')
+@fuku
 def hakui(): return youfuku(W,"nekutai","#6f8f7d")
+@fuku
 def blouse(): return p(BODY,"#7f8d74")+mir(p("M37 77L50 88L40 95L30 82Z",W))+e(50,96,1.6,1.6,W)
+@fuku
 def sagyou(c): return p(BODY,c)+mir(p("M37 77L50 87L41 93L31 82Z",c))+p("M50 87V104")+e(50,97,1.6,1.6,W)
+@fuku
 def juzu(): return "".join(e(x,y,2.5,2.5,"#a8734a",S.replace('"2"','"1.2"')) for x,y in((34,83),(37,89),(42,94),(48,97),(54,96),(60,92),(64,86)))
 def hige_hoho(c):       # もみあげから続くひげ
     return p("M26 50C25 70 34 84 50 85S75 70 74 50C71 58 68 62 61 61C55 60 45 60 39 61C32 62 29 58 26 50Z",c)+p("M45 66.5Q50 71 55 66.5Q50 65 45 66.5Z","#d98876",S.replace('"2"','"1.3"'))
 def mijikahige(c): return p("M32 63C34 74 42 80 50 80S66 74 68 63C63 70 58 72 50 72S37 70 32 63Z",c,S.replace('"2"','"1.5"'))
 
-def svg(*g,SC=1.12,sx=1): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g transform="translate({50-50*SC*sx:.3g} {100-100*SC:.4g}) scale({SC*sx:.3g} {SC:.3g})">'+"".join(g)+"</g></svg>"
+def svg(*g,SC=1.12,sx=1,ago=AGO):
+    SC=SC*(1.06 if ago>4 else 1)  # 頭を下げてあいた上のぶん、少し大きく
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g transform="translate({50-50*SC*sx:.3g} {100-100*SC:.4g}) scale({SC*sx:.3g} {SC:.3g})">'+kasane(g,ago)+"</g></svg>"
 HAI="#d8d2cc"; SHIRO="#eeeae4"; NEZU="#8d8580"; CHA="#8a6248"
 K=kao; P={}; NA={}
 def H(key,names,*g,**k):
@@ -186,7 +212,7 @@ H("ganjin","鑑真",kimono("#a5503c",W,"#d08a4e"),K(toshi=True,me="toji"))
 H("komyo","光明皇后",kimono("#e08f86","#f7e3b0"),K("hoso",kuchi="beni",beni=True,mimi=False),tenpyo(True),SC=.96)
 # ==== 平安 ====
 kan("kanmu","桓武天皇",maru("#d9a441"),kh(BK),ago(BK),f=K("futo"))
-H("saicho","最澄",kimono("#8a6a4a",W,"#c9a06a"),K(mimi=False),soto("#efe3c8"),SC=1.05)
+H("saicho","最澄",kimono("#8a6a4a",W,"#c9a06a"),K(mimi=False),soto("#efe3c8"),SC=1.05,ago=2)
 kan("michinaga","藤原道長",maru("#4f4a55"),kh(BK),ago(BK),sx=1.07)
 kan("michizane","菅原道真",maru("#5a6c9c"),hh(NEZU),mijikahige(HAI),f=K(mc=NEZU))
 kan("yorimichi","藤原頼通",maru("#b5483a"),hh(BK),f=K("hoso"))
@@ -199,7 +225,7 @@ tat("yoritomo","源頼朝",maru("#4f4a55"),hh(BK),ago(BK),f=K(kuchi="kiri"))
 kab("yoshitsune","源義経","#b5483a","#f2e3b0",f=K(mimi=False))
 ori("gokenin","御家人",yoroi("#5f7a5a","#e0a13c"),kh(BK),f=K("futo",kuchi="kiri"))
 ori("yasutoki","北条泰時",hitatare("#6d9a86"),hh(BK),ago(BK))
-H("masako","北条政子",kimono("#8a7a9c"),ab,K("hoso",kuchi="beni",mimi=False,beni=True),af,SC=1.03)
+H("masako","北条政子",kimono("#8a7a9c"),ab,K("hoso",kuchi="beni",mimi=False,beni=True),af,SC=1.03,ago=2)
 ori("tokimune","北条時宗|8代執権",hitatare("#4f6a9c"),hh(BK),f=K("futo",kuchi="kiri"))
 kab("kyushu","九州の御家人","#5f7a5a","#e0a13c",mijikahige(BK))
 ori("komatta","困った御家人",hitatare("#b59a78"),mijikahige(BK),f=K("komari",kuchi="he"))
@@ -261,7 +287,8 @@ cho("chonin","江戸の町人",kimono("#5a6f9c","#4f4a55"))
 cho("osaka_chonin","大阪の町人",kimono("#8a6a4a","#e8dcc0"),f=K("komari"))
 cho("terakoya","寺子屋の先生",haori("#5a7a68","#e8dcc0"),f=K("hoso",kuchi="niko"))
 cho("matsumae","松前藩の役人",haori("#5a6a7a","#a8815a"),f=K("futo"))
-def G(x,y,k,*g): return f'<g transform="translate({x} {y}) scale({k})">'+"".join(g)+"</g>"
+@fuku
+def G(x,y,k,*g): return f'<g transform="translate({x} {y}) scale({k})">'+kasane(g,AGO)+"</g>"
 H("kazan_choei","渡辺崋山と高野長英",G(27,13,.82,haori("#5a7f73"),K("futo"),mijikahige(BK),mage()),G(-9,24,.82,haori("#6a5a7a"),K("hoso",mc=BK),chon()),SC=1.0)
 # ==== 幕末 ====
 H("perry","アメリカの提督・ペリー",gunpuku("#3f4f78",eri="#eabf4f"),K("futo",mc=CHA),yokowake(CHA),MOMI.replace(BK,CHA))
