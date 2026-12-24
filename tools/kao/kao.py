@@ -121,8 +121,8 @@ def bowler(): return p("M29 30C27 6 38 3 50 3S73 6 71 30Z","#6a5a50")+p("M19 29C
 def nakaore(c): return p("M28 30C29 10 34 4 42 6Q50 11 58 6C66 4 71 10 72 30Z",c)+p("M28 24C40 29 60 29 72 24V31H28Z",BK)+p("M12 31C28 40 72 40 88 31C80 26 74 28 72 29C58 34 42 34 28 29C26 28 20 26 12 31Z",c)
 def seibou(c,obi="#eabf4f",mon=None): # 制帽
     return MOMI+p("M20 21C24 8 38 6 50 6S76 8 80 21L74 31H26Z",c)+p("M26 25C40 20 60 20 74 25V34C62 29 38 29 26 34Z",obi)+p("M27 33C38 28 62 28 73 33C68 41 32 41 27 33Z","#3f3a3d")+e(50,17,3.6,3.6,mon or "#eabf4f")
-def usuge(c):           # 頭の上がうすい髪（横に少しと、上に数本）
-    return mir(p("M25 54C20 50 19 40 25 36C29 34 31 37 30 41C29 46 27 50 25 54Z",c))+p("M37 27Q46 20 62 25M40 30Q50 24 64 29",s=f'stroke="{c}" stroke-width="2" stroke-linecap="round"')
+def usuge(c):           # 頭の上に数本だけの髪（横の髪はなし。木野さん）
+    return p("M37 27Q46 20 62 25M40 30Q50 24 64 29",s=f'stroke="{c}" stroke-width="2" stroke-linecap="round"')
 def herumetto(): return MOMI+p("M23 34C21 14 35 7 50 7S79 14 77 34Z","#f2d25c")+p("M18 34C36 28 64 28 82 34C80 39 72 37 50 36S20 39 18 34Z","#f2d25c")+p("M50 7V29",s=S.replace('"2"','"1.4"'))
 def megane(): return mir(e(40.5,52,7.2,6.6,"none",'stroke="#5b4035" stroke-width="1.7"')+p("M33.3 51L26 49",s='stroke="#5b4035" stroke-width="1.7"'))+p("M47.7 51Q50 49.5 52.3 51",s='stroke="#5b4035" stroke-width="1.7"')
 # 服
