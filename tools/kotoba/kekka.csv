@@ -579,12 +579,12 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 坂上田村麻呂,田村麻呂,○,sim-heian
 坂本龍馬,坂本龍馬,○,drill-bakumatsu kurofune
 坂本龍馬,坂本竜馬,○,drill-bakumatsu kurofune
-城下町,城下町,○,drill-azuchi sim-edomachi muromachi-soudan
-城下町,城下,書き直し,drill-azuchi sim-edomachi muromachi-soudan
-城下町,名古屋,×,drill-azuchi sim-edomachi muromachi-soudan
-城下町,金沢,×,drill-azuchi sim-edomachi muromachi-soudan
-城下町,姫路,×,drill-azuchi sim-edomachi muromachi-soudan
-城下町,仙台,×,drill-azuchi sim-edomachi muromachi-soudan
+城下町,城下町,○,drill-azuchi muromachi-soudan
+城下町,城下,書き直し,drill-azuchi muromachi-soudan
+城下町,名古屋,×,drill-azuchi muromachi-soudan
+城下町,金沢,×,drill-azuchi muromachi-soudan
+城下町,姫路,×,drill-azuchi muromachi-soudan
+城下町,仙台,×,drill-azuchi muromachi-soudan
 埴輪,埴輪,○,drill-genshi genshi-kuni sim-genshi
 埴輪,はに輪,漢字で,drill-genshi genshi-kuni sim-genshi
 執権,執権,○,drill-kamakura kamakura-bushi
@@ -1932,6 +1932,12 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 長篠の戦い,長篠,書き直し,drill-azuchi
 長野,長野,○,edo-shonin
 長野,長野市,○,edo-shonin
+門前町,門前町,○,sim-edomachi
+門前町,鳥居前町,書き直し,sim-edomachi
+門前町,門前,書き直し,sim-edomachi
+門前町,長野,×,sim-edomachi
+門前町,善光寺,×,sim-edomachi
+門前町,日光,×,sim-edomachi
 間宮林蔵,間宮林蔵,○,drill-edo2 drill-bakumatsu kurofune
 関ヶ原の戦い,関ヶ原の戦い,○,drill-edo1
 関ヶ原の戦い,関ヶ原の合戦,○,drill-edo1
