@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612242108"></script><script src="admin.js?v=202612242108"></script>
+<head><script src="cloud.js?v=202612242111"></script><script src="admin.js?v=202612242111"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>室町 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612242108"></script><script src="hubkit.js?v=202612242108"></script><script src="imgsrc.js?v=202612242108"></script><script src="items.js?v=202612242108"></script><script src="maps.js?v=202612242108"></script><script src="cats.js?v=202612242108"></script><script src="stinfo.js?v=202612242108"></script><script src="nagare.js?v=202612242108"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612242111"></script><script src="hubkit.js?v=202612242111"></script><script src="imgsrc.js?v=202612242111"></script><script src="items.js?v=202612242111"></script><script src="maps.js?v=202612242111"></script><script src="cats.js?v=202612242111"></script><script src="stinfo.js?v=202612242111"></script><script src="nagare.js?v=202612242111"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -2467,6 +2467,25 @@ const APP = {
 "❌ 「朝鮮」は、14世紀末、高麗にかわって朝鮮半島にできた国。",
 "❌ 蝦夷地は北海道のこと。首里城は沖縄。"
 ]
+},
+{
+"q": "戦国大名には、守護大名からなった者と、農村に住む武士（国人）から力をつけてなった者がいた。国人から戦国大名になった家の組み合わせは？1つえらぼう",
+"opts": [
+"毛利氏・長宗我部氏",
+"今川氏・武田氏",
+"島津氏・大友氏",
+"山名氏・佐竹氏"
+],
+"ans": [
+0
+],
+"exp": "<b>毛利氏</b>は安芸（広島県）、<b>長宗我部氏</b>は土佐（高知県）の国人だった。まわりの国人を従えながら力をつけ、守護大名をしのぐ戦国大名になった。幕府の任命ではなく、実力で国を治めるようになったのが下剋上の世の特徴。<br>東北の伊達氏も国人から大きくなった家だが、のちに幕府から陸奥の守護に任命されている。",
+"why": [
+"⭕ どちらも国人から、実力で戦国大名になった。",
+"❌ 今川氏は駿河（静岡県）、武田氏は甲斐（山梨県）の守護だった家。",
+"❌ 島津氏は薩摩（鹿児島県）、大友氏は豊後（大分県）の守護だった家。",
+"❌ 山名氏は山陰地方の国々、佐竹氏は常陸（茨城県）の守護だった家。"
+]
 }
 ]
 }
@@ -3789,6 +3808,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612242108"></script><script>if(NAGARE) NAGARE_START();</script>
+<script src="tf.js?v=202612242111"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>
