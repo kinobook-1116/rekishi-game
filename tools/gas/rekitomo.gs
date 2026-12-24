@@ -102,6 +102,7 @@ function ask(messages, web) {
     var d = JSON.parse(r.getContentText());
     if (d.stop_reason === "refusal") return { ok: false, err: "refused" };
     (d.content || []).forEach(function (b) {
+      if (b.type === "server_tool_use") text = "";   // 「調べます」のような前置きは出さない
       if (b.type === "text") {
         text += b.text;
         (b.citations || []).forEach(function (c) { if (c.url && !seen[c.url]) { seen[c.url] = 1; sources.push({ url: c.url, title: c.title || "" }); } });
