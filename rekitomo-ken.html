@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja"><head><script src="cloud.js?v=202612252050"></script><script src="admin.js?v=202612252050"></script><script src="items.js?v=202612252050"></script><meta charset="utf-8">
+<title>歴トモの回数券</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/rekitomo.svg?v=2" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fdf6e9;color:#2b2118;font:700 17px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}
+#hub-back{display:block;background:#1d3557;color:#fff;font-size:15px;line-height:1;padding:14px 16px;text-decoration:none}
+main{max-width:460px;margin:28px auto;padding:0 16px;text-align:center}
+.card{background:#fffdf8;border:2px solid #e6d9bf;border-radius:20px;padding:24px 20px}
+.card img{width:84px;height:84px;display:block;margin:0 auto 8px}
+h1{font-size:24px;line-height:1.35;margin:0 0 10px}p{margin:10px 0}
+.big{font-size:22px}.sub{font-size:14px;color:#6b5c4a}
+button,.go{display:block;width:100%;min-height:54px;margin-top:12px;border:0;border-radius:14px;font:inherit;line-height:1.4;padding:13px;text-decoration:none;cursor:pointer}
+.main{background:#b3262d;color:#fff}.main:disabled{opacity:.45;cursor:default}.plain{background:#efe5d0;color:#2b2118}
+:focus-visible{outline:3px solid #1d3557;outline-offset:2px}
+.it-boost,.it-kzcard{display:none!important}
+</style></head><body>
+<a href="index.html" id="hub-back">← 寺子屋クエストにもどる</a>
+<main><div class="card"><img src="img/rekitomo.svg?v=2" alt=""><div id="box" aria-live="polite"></div></div></main>
+<script>
+/* 歴トモの回数券をコインで買うページ（ゲーム館だけ。販売版には入れない。2026-12-25 木野さん）
+   歴トモ（Cloudflare の別サイト）で券を選ぶ → 注文番号つきでここに来る → 🪙を払う → 歴トモの回数がふえる。
+   ・払う前に、歴トモにつながるかと注文を確かめる。つながらないときはコインを取らない
+   ・払ったのに届けられなかった注文は rekitomo-ken:<あそぶ人> に残し、次に開いたとき、コインを取らずに届ける */
+(function () {
+  var TOMO = "https://rekitomo.kino1116.workers.dev", box = document.getElementById("box");
+  var who = ""; try { who = localStorage.getItem("hub-player") || ""; } catch (e) { }
+  var KEY = "rekitomo-ken:" + who, id = location.hash.slice(1);
+  function paid() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  /* 1＝払ったがまだ届いていない　2＝届いた。覚えておくのは新しい30件 */
+  function mark(k, v) { var p = paid(); delete p[k]; p[k] = v; Object.keys(p).slice(0, -30).forEach(function (x) { if (p[x] === 2) delete p[x]; }); localStorage.setItem(KEY, JSON.stringify(p)); }
+  function show(h) { box.innerHTML = h; }
+  function call(op, k) {
+    return fetch(TOMO + "/ken/" + op, { method: "POST", credentials: "omit", headers: { "Content-Type": "text/plain" }, body: k })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw d.e || "net"; return d; }); });
+  }
+  var back = '<a class="go main" href="' + TOMO + '/">歴トモにもどる</a>', quit = '<a class="go plain" href="' + TOMO + '/">買わずに歴トモにもどる</a>';
+  function again(f) { box.querySelector("[data-again]").onclick = f; }
+  function deliver(k) {
+    show("<h1>回数券をとどけています…</h1>");
+    var n = 0;
+    (function go() {
+      call("done", k).then(function (d) {
+        mark(k, 2);
+        show('<h1>🎫 ' + (d.n - d.back) + '回分ふえたよ！</h1><p class="big">歴トモののこり　' + d.left + '回</p>' + (d.back ? '<p class="sub">「あと10回だけ」で先に使った' + d.back + '回を引いた数だよ。</p>' : '') + '<p class="sub">いまの🪙　' + ITEMS.state().coins + 'コイン</p>' + back);
+      }).catch(function () {
+        if (++n < 3) return setTimeout(go, 1500);
+        show('<h1>まだとどいていないよ</h1><p>コインは払ってあるので、もう一度払わなくて大丈夫。下のボタンを押してね。</p><button class="main" data-again>もう一度とどける</button>');
+        again(function () { deliver(k); });
+      });
+    })();
+  }
+  function start() {
+    if (!who) return show('<h1>だれがあそぶ？</h1><p>先にホームで、あそぶ人をえらんでね。</p><a class="go main" href="index.html">ホームへ</a>');
+    var p = paid(), late = Object.keys(p).filter(function (k) { return p[k] === 1; })[0];
+    if (p[id] === 1 || late) return deliver(p[id] === 1 ? id : late);
+    if (!id) return show('<h1>歴トモの回数券</h1><p>歴トモの「🎫 のこり○回」を押して、券をえらんでね。</p>' + back);
+    show("<h1>確かめています…</h1>");
+    call("see", id).then(function (d) {
+      if (d.ok) return show('<h1>この回数券は、受けとりずみだよ</h1><p class="big">歴トモののこり　' + d.left + '回</p>' + back);
+      var c = ITEMS.state().coins, ok = c >= d.price;
+      show('<h1>🎫 歴トモの回数券　' + d.n + '回</h1><p class="big">🪙 ' + d.price + ' コイン</p><p>いま 🪙 ' + c + (ok ? ' → ' + (c - d.price) : '（あと ' + (d.price - c) + ' コイン）') + '</p>' + (d.back ? '<p class="sub">「あと10回だけ」で先に使った' + d.back + '回を引くので、ふえるのは' + (d.n - d.back) + '回だよ。</p>' : '') + '<p class="sub">のこりは、使いきるまで消えないよ。</p><button class="main" id="buy"' + (ok ? "" : " disabled") + '>' + (ok ? "買う" : "コインがたりないよ") + '</button>' + quit);
+      document.getElementById("buy").onclick = function () {
+        if (paid()[id]) return start();               /* 二度押し・別のタブで払ったとき */
+        if (ITEMS.state().coins < d.price) return start();
+        try { mark(id, 1); } catch (e) { return show('<h1>買えませんでした</h1><p>コインは使っていないよ。</p>' + quit); }
+        ITEMS.addCoins(-d.price, "歴トモの回数券", (d.n - d.back) + "回");
+        deliver(id);
+      };
+    }).catch(function (e) {
+      if (e === "not_found") return show('<h1>この注文は見つからないよ</h1><p>コインは使っていないよ。歴トモで、もう一度券をえらんでね。</p>' + back);
+      show('<h1>歴トモにつながりませんでした</h1><p>コインは使っていないよ。</p><button class="main" data-again>もう一度ためす</button>' + quit);
+      again(start);
+    });
+  }
+  addEventListener("hashchange", function () { id = location.hash.slice(1); start(); });
+  start();
+})();
+</script></body></html>
