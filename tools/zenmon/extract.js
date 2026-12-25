@@ -18,10 +18,22 @@ function grab(src, marker) {
   }
   throw new Error('APP の終わりが見つからない: ' + marker);
 }
+// 画面で問題文のはじめに足している「江戸時代、」など（jidai.js）を、一覧の問題文にも足す
+const win = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'jidai.js'), 'utf8'))(win);
+function addLead(app) {
+  for (const st of app.stages || []) {
+    if (!['pick', 'type', 'tf', 'map'].includes(st.type) || !st.qs) continue;
+    for (const q of st.qs) {
+      const w = win.JIDAI.lead(st, q); if (!w) continue;
+      if (q.cloze) q.cloze = w + q.cloze; else if (q.q) q.q = q.q.replace(/^(この説明にあてはまる言葉は？　)?/, (x) => x + w); else if (q.hints) q.hints[0] = '（' + w.replace(/[、。]$/, '') + '）' + q.hints[0];
+    }
+  }
+}
 for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))) {
   const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
   if (!src.includes('const APP = {') && !src.includes('const APP={')) continue;
   const app = grab(src, src.includes('const APP = {') ? 'const APP = {' : 'const APP={');
+  addLead(app);
   fs.writeFileSync(path.join(OUT, 'html', f.replace(/\.html$/, '.json')), JSON.stringify(app));
 }
 // SC() は sims/build.py の中にある（相談役の場面を作る関数）
