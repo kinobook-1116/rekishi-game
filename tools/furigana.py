@@ -92,8 +92,24 @@ for w in ["外国人","中国人","異国人","米国人","英国人","各国人
 KANE=["お金","引き金","金もうけ","金がかか","金で動","金で職人","金をつま","金をはら","金を払","金を貸","金を借","金をかせ","金をため","金をたくわえ","金ヶ崎","金ぱく"]
 F["金"]="きん"
 for w in KANE: F[w]=""
+F["化政"]="かせい"   # 化政期・化政のころ
 # 山の名と寺の名が続く言葉は、ふりがなを2つに分ける（2026-12-23 木野さんの報告「ひえいざん と えんりゃくじ でフリガナを分けて」）。短い言葉のほうのふりがなが1つずつ付く
 F.pop("比叡山延暦寺",None)
 F.pop("ワカタケル大王",None)   # 「大王（おおきみ）」だけにふりがな。カタカナの上には付けない（2026-12-25 木野さん）
-open(os.path.join(root,'furigana.js'),'w',encoding='utf-8').write('/* tools/furigana.py が書く。読みにくい言葉のよみ（習わない漢字をふくむ言葉の、読みにくい部分＋特別な読みの言葉） */\nwindow.FURIGANA='+json.dumps(F,ensure_ascii=False)+';\n')
+# 漢字1字ずつに分ける表（tools/furiwake.txt）→ window.FURIWAKE。{"化政文化":[["化","か"],["政","せい"],["文化",""]]}
+WAKE={}
+for l in open(os.path.join(root,'tools','furiwake.txt'),encoding='utf-8'):
+    l=l.strip()
+    if not l or l[0]=='#': continue
+    mae=l.startswith('? ')
+    a=[(x.split(':')+[""])[:2] for x in (l[2:] if mae else l).split()]
+    w=''.join(x[0] for x in a)
+    if w not in F: print('furiwake.txt：ふりがなの表にない言葉',w); continue
+    # よみをつないだものが、もとのよみと合うか（よみのない部分は何でもよい）
+    if not re.fullmatch(''.join(re.escape(k2h(y)) if y else '.+' for _,y in a),k2h(F[w])): raise SystemExit('furiwake.txt：よみが合わない '+l+' ／ '+F[w])
+    WAKE[w]=None if mae else a
+nai=[w for w,r in F.items() if r and w not in WAKE and len(re.findall('[一-鿿々]',w))>1]
+print('まとめたまま：',' '.join(nai))
+WAKE={w:a for w,a in WAKE.items() if a}
+open(os.path.join(root,'furigana.js'),'w',encoding='utf-8').write('/* tools/furigana.py が書く。読みにくい言葉のよみ（習わない漢字をふくむ言葉の、読みにくい部分＋特別な読みの言葉） */\nwindow.FURIGANA='+json.dumps(F,ensure_ascii=False)+';\n/* 漢字1字ずつに分けた形（tools/furiwake.txt） */\nwindow.FURIWAKE='+json.dumps(WAKE,ensure_ascii=False,separators=(',',':'))+';\n')
 print(len(F))
