@@ -218,6 +218,8 @@ for _w,_a in {"幕領":[("天領","てんりょう")],"甲午農民戦争":[("�
  "安保闘争":[("60年安保","ろくじゅうねんあんぽ"),("安保反対運動","あんぽはんたいうんどう")]}.items():
     ALT[_w]=ALT.get(_w,[])+[x for x in _a if x not in ALT.get(_w,[])]
 SUFX_KANA=[("氏","し"),("氏","じ"),("時代","じだい"),("文化","ぶんか"),("の乱","のらん"),("の変","のへん"),("の役","のえき"),("の戦い","のたたかい"),("条約","じょうやく"),("戦争","せんそう"),("天皇","てんのう"),("上皇","じょうこう"),("遺跡","いせき"),("古墳","こふん"),("貝塚","かいづか"),("事件","じけん"),("運動","うんどう"),("改革","かいかく"),("一揆","いっき"),("和歌集","わかしゅう"),("物語","ものがたり"),("貿易","ぼうえき"),("文化","ぶんか")]
+# 正誤問題で、説明をたがいに入れかえる組（2026-12-26 木野さん：百姓一揆に戦争の説明ではなく、まぎらわしい打ちこわしの説明を）
+TFPAIR={"百姓一揆":"打ちこわし","打ちこわし":"百姓一揆"}
 def tfq(ws,rnd,cname):
     """正誤問題：「言葉」は、説明。正しい組み合わせ／入れかえた組み合わせ"""
     if len(ws)<5: return []
@@ -244,7 +246,8 @@ def tfq(ws,rnd,cname):
                   cand=[x for x in ws if x['k']==g['k'] and okc(x,pick) and x not in pick and x['w'] not in used and ok_distr(g,x)] or [x for x in ws if x['k']==g['k'] and okc(x,pick) and x not in pick[:nt] and x is not g and x['w'] not in used and ok_distr(g,x)] or [x for x in G if x['e']==g['e'] and x['k']==g['k'] and okc(x,pick) and x not in pick and x['w'] not in used and ok_distr(g,x)] or [x for x in G if x['e']!=g['e'] and x['e'] in EORD and abs(EORD.index(x['e'])-EORD.index(g['e']))==1 and x['k']==g['k'] and okc(x,pick) and x['w'] not in used and ok_distr(g,x)]
                   if not cand: true_=True; opts.append("「"+base(g['w'])+"」は、"+first(g['d'])); why.append("⭕ 正しい組み合わせ。")
                   else:
-                      x=rnd.choice(cand); used.add(x['w'])
+                      x=rnd.choice(cand)
+                      x=next((y for y in ws if base(y['w'])==TFPAIR.get(base(g['w'])) and y['w'] not in used),x); used.add(x['w'])
                       cx=clue(x)
                       opts.append("「"+base(g['w'])+"」は、"+first(cx[1]))
                       notes.append("「"+base(g['w'])+"」はまちがい。その説明は「<mark class=\"km\">"+base(x['w'])+"</mark>」のこと。")
