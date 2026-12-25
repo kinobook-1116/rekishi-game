@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612260111"></script><script src="admin.js?v=202612260111"></script>
+<head><script src="cloud.js?v=202612260132"></script><script src="admin.js?v=202612260132"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸の政治 人物ならべ</title>
@@ -169,7 +169,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612260111"></script><script src="hubkit.js?v=202612260111"></script><script src="jidai.js?v=202612260111"></script><script src="imgsrc.js?v=202612260111"></script><script src="items.js?v=202612260111"></script><script src="cats.js?v=202612260111"></script><script src="junban.js?v=202612260111"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612260132"></script><script src="hubkit.js?v=202612260132"></script><script src="jidai.js?v=202612260132"></script><script src="imgsrc.js?v=202612260132"></script><script src="items.js?v=202612260132"></script><script src="cats.js?v=202612260132"></script><script src="junban.js?v=202612260132"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -228,8 +228,8 @@ const APP = {
       {q:"どっちが先？",opts:["松平定信が老中をやめる","化政文化が栄える"],ans:0,exp:"🧭 江戸中期の軸：引きしめとゆるみがくり返す。白石（綱吉の後始末）→ 吉宗（引きしめ）→ 田沼（ゆるみ・商業）→ 定信（引きしめ）→ 家斉の文化・文政（ゆるみ）→ 忠邦（引きしめ）。<br>定信のきびしい取りしまりで町人の文化は冷えこんだ。定信がやめてゆるむと、町人の文化が再び花開いた（化政文化）。<mark class='km'>引きしめがなくなった</mark>（原因）→文化が栄える（結果）。"},
       {q:"どっちが先？",opts:["異国船打払令が出される","水野忠邦が天保の改革を始める"],ans:0,exp:"🧭 江戸中期の軸：引きしめとゆるみがくり返す。白石（綱吉の後始末）→ 吉宗（引きしめ）→ 田沼（ゆるみ・商業）→ 定信（引きしめ）→ 家斉の文化・文政（ゆるみ）→ 忠邦（引きしめ）。<br>打払令は家斉のころ（文化・文政）。忠邦はそのあとの人物。人物の順番で決まる。外国船を追いはらう→<mark class='km'>アヘン戦争で清が負けたのを知り</mark>、忠邦は打払令をゆるめた、という流れもある。"},
       {q:"どっちが先？",opts:["水野忠邦が株仲間を解散させる","ペリーが浦賀に来航する"],ans:0,exp:"🧭 幕末の軸：忠邦の改革 → ペリー来航（開国）→ 井伊直弼（通商条約・反対派を処罰）→ 井伊が暗殺される。<br>忠邦の改革は「<mark class='km'>外国がせまる前に国内を立て直す</mark>」もの。ペリーが来て開国したのはそのあと。忠邦→ペリー。"},
-      {q:"どっちが先？",opts:["日米和親条約を結ぶ","日米修好通商条約を結ぶ（井伊直弼）"],ans:0,exp:"🧭 幕末の軸：忠邦の改革 → ペリー来航（開国）→ 井伊直弼（通商条約・反対派を処罰）→ 井伊が暗殺される。<br>和親条約は「港を開いて水や食料をあたえる」約束。通商条約は「貿易を始める」約束。<mark class='km'>まず港を開いて、それから貿易</mark>。開国→貿易の順は、言葉の意味からもわかる。"},
-      {q:"どっちが先？",opts:["井伊直弼が安政の大獄で反対派を処罰する","桜田門外の変で井伊直弼が暗殺される"],ans:0,exp:"🧭 幕末の軸：忠邦の改革 → ペリー来航（開国）→ 井伊直弼（通商条約・反対派を処罰）→ 井伊が暗殺される。<br>井伊は、条約を結んだことに反対する大名や武士を処罰した。<mark class='km'>処罰されたことへのうらみ</mark>から、元水戸藩士らが桜田門外で井伊を暗殺する。<mark class='km'>処罰（原因）→暗殺（結果）</mark>の順。"}
+      {q:"どっちが先？",opts:["日米和親条約を結ぶ","日米修好通商条約を結ぶ"],ans:0,exp:"🧭 幕末の軸：忠邦の改革 → ペリー来航（開国）→ 井伊直弼（通商条約・反対派を処罰）→ 井伊が暗殺される。<br>和親条約は「港を開いて水や食料をあたえる」約束。通商条約は、大老の井伊直弼が結んだ「貿易を始める」約束。<mark class='km'>まず港を開いて、それから貿易</mark>。開国→貿易の順は、言葉の意味からもわかる。"},
+      {q:"どっちが先？",opts:["安政の大獄","桜田門外の変"],ans:0,exp:"🧭 幕末の軸：忠邦の改革 → ペリー来航（開国）→ 井伊直弼（通商条約・反対派を処罰）→ 井伊が暗殺される。<br>安政の大獄は、大老の井伊直弼が、条約を結んだことに反対する大名や武士を処罰したできごと。<mark class='km'>処罰されたことへのうらみ</mark>から、元水戸藩士らが江戸城の桜田門外で井伊を暗殺したのが、桜田門外の変。<mark class='km'>処罰（原因）→暗殺（結果）</mark>の順。"}
      ]},
 
     {type:"type", name:"わたしはだれ？", intro:"ヒントを読んで、人物の名前を漢字で打ちこむのじゃ。ヒントが少ないうちに当てたら一人前！", q:"わたしはだれ？",
