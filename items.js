@@ -240,6 +240,8 @@ window.ITEMS = (function () {
     ".it-rule{color:var(--sub,#6f6151);font-size:15px;line-height:1.6;margin:0 0 14px}" +
     ".it-rule h3{margin:0 0 4px;font-size:16px;font-weight:900;color:var(--ink,#2b2622)}" +
     ".it-rule ul{margin:0 0 12px;padding-left:1.4em;list-style:disc}.it-rule li{margin:0 0 4px}.it-rule .n{white-space:nowrap}" +
+    ".it-rule summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;border-radius:99px;border:2px solid var(--line,#e6d9bf);background:var(--card,#fffdf7);color:var(--ink,#2b2622);font-weight:900;cursor:pointer;list-style:none}" +
+    ".it-rule summary::-webkit-details-marker{display:none}.it-rule[open] summary{margin-bottom:12px}.it-rule[open] .ar{transform:rotate(180deg)}" +
     ".it-over{position:fixed;inset:0;z-index:9500;background:rgba(20,32,46,.55);display:flex;align-items:center;justify-content:center;padding:16px}" +
     ".it-pan{background:var(--card,#fffdf7);color:var(--ink,#2a2118);border-radius:22px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:20px;display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:20px;position:relative}" +
     "@media(max-width:560px){.it-pan{grid-template-columns:1fr}.it-pan .face{max-width:220px;margin:0 auto}}" +
@@ -345,6 +347,7 @@ window.ITEMS = (function () {
   }
 
   /* ---------- 画面 ---------- */
+  var ruleOpen = false; /* コインの説明：ふだんは閉じておく（2026-12-25 木野さん）。描き直しても開け閉めはそのまま */
   var root = null, view = "zukan", fEra = "", fField = "", fSort = "id", fOwn = "", fAll = false;
   function mount(el, o) {
     root = el; opts = o || {}; addCss();
@@ -363,7 +366,7 @@ window.ITEMS = (function () {
   }
   function zukan(s) {
     var cs = DATA.cards, own = cs.filter(function (c) { return s.own[c.id]; }).length;
-    var h = '<div class="it-rule"><h3>🪙 コインのため方</h3><ul>' +
+    var h = '<details class="it-rule"' + (ruleOpen ? " open" : "") + '><summary>🪙 コインのため方・使い方<span class="ar" aria-hidden="true">🔽</span></summary><h3>🪙 コインのため方</h3><ul>' +
       '<li>クイズで1回目に正解すると <span class="n">🪙+10</span></li>' +
       '<li>きのうより前にまちがえた問題を1回目で正解すると「思い出せた！」で、おまけの <span class="n">🪙+10</span></li>' +
       '<li>その日はじめて答えてから15分間は、問題のコインが2倍</li>' +
@@ -374,7 +377,7 @@ window.ITEMS = (function () {
       '</ul><h3>🏺 コインの使い方</h3><ul>' +
       '<li>上の「骨董屋」をおすと、コインでカードを買える</li>' +
       '<li>時代のステージをクリアすると、その時代のたなが開く</li>' +
-      '</ul></div>';
+      '</ul></details>';
     h += '<div class="it-prog"><div class="t"><span>集めたカード</span><span><b>' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
     h += '<div class="it-f" data-f="era"><button type="button" data-x="" class="' + (fEra ? "" : "on") + '">ぜんぶ</button>' + DATA.eras.filter(function (e) { return cs.some(function (c) { return c.era === e; }); }).map(function (e) {
       var a = cs.filter(function (c) { return c.era === e; }), n = a.filter(function (c) { return s.own[c.id]; }).length;
@@ -1039,6 +1042,7 @@ window.ITEMS = (function () {
   hook(); window.addEventListener("load", hook);
 
   /* ---------- 操作 ---------- */
+  document.addEventListener("toggle", function (e) { if (e.target.matches && e.target.matches("details.it-rule")) ruleOpen = e.target.open; }, true);
   document.addEventListener("click", function (e) {
     if (!root || !root.contains(e.target)) return;
     var b;
