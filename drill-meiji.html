@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612260203"></script><script src="admin.js?v=202612260203"></script>
+<head><script src="cloud.js?v=202612260207"></script><script src="admin.js?v=202612260207"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>明治 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612260203"></script><script src="hubkit.js?v=202612260203"></script><script src="jidai.js?v=202612260203"></script><script src="imgsrc.js?v=202612260203"></script><script src="items.js?v=202612260203"></script><script src="maps.js?v=202612260203"></script><script src="cats.js?v=202612260203"></script><script src="junban.js?v=202612260203"></script><script src="stinfo.js?v=202612260203"></script><script src="nagare.js?v=202612260203"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612260207"></script><script src="hubkit.js?v=202612260207"></script><script src="jidai.js?v=202612260207"></script><script src="imgsrc.js?v=202612260207"></script><script src="items.js?v=202612260207"></script><script src="maps.js?v=202612260207"></script><script src="cats.js?v=202612260207"></script><script src="junban.js?v=202612260207"></script><script src="stinfo.js?v=202612260207"></script><script src="nagare.js?v=202612260207"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -3382,7 +3382,7 @@ const APP = {
 "",
 "「日朝修好条規」は、日本が軍艦の力を背景に朝鮮に結ばせた、朝鮮に不利な条約だよ。",
 "「樺太・千島交換条約」は、ロシアと結んだ、樺太をロシアの領土とするかわりに千島列島を日本の領土とした条約だよ。",
-"「日清修好条規」は、清との間で結んだ、対等な立場の条約だよ。"
+"「日清修好条規」は、日本と中国（清）の歴史で、初めて対等な立場で国交を結んだ条約だよ。"
 ]
 },
 {
@@ -3500,7 +3500,7 @@ const APP = {
 "",
 "「日朝修好条規」は、日本が軍艦の力を背景に朝鮮に結ばせた、朝鮮に不利な条約だよ。",
 "「樺太・千島交換条約」は、ロシアと結んだ、樺太をロシアの領土とするかわりに千島列島を日本の領土とした条約だよ。",
-"「日清修好条規」は、清との間で結んだ、対等な立場の条約だよ。"
+"「日清修好条規」は、日本と中国（清）の歴史で、初めて対等な立場で国交を結んだ条約だよ。"
 ]
 },
 {
@@ -3839,7 +3839,7 @@ const APP = {
 "opts": [
 "「日英同盟」は、幕末に欧米の国々と結んだ、領事裁判権を認め、関税自主権をもたない条約。",
 "「日朝修好条規」は、日清戦争を終わらせるために結んだ取り決め。",
-"「日清修好条規」は、清との間で結んだ、対等な立場の条約。",
+"「日清修好条規」は、日本と中国（清）の歴史で、初めて対等な立場で国交を結んだ条約。",
 "「日露戦争」は、朝鮮で、外国の勢力を追いはらい政治を改めることをめざしておこった反乱。"
 ],
 "ans": [
@@ -3942,7 +3942,7 @@ const APP = {
 "q": "明治時代の外交について、正しいものを1つえらぼう",
 "opts": [
 "「韓国併合」は、下関条約のあと、ロシアがフランスとドイツをさそって、日本に遼東半島を清へ返すようせまったこと。",
-"「樺太・千島交換条約」は、明治政府が結んだ、日本として初めての対等な条約。",
+"「樺太・千島交換条約」は、日本と中国（清）の歴史で、初めて対等な立場で国交を結んだ条約。",
 "「日比谷焼き打ち事件」は、賠償金のないポーツマス条約に怒った人々が、東京の日比谷で交番などに火をつけたできごと。",
 "「日清戦争」は、満州と朝鮮をめぐって争った国との戦争。"
 ],
@@ -3975,7 +3975,7 @@ const APP = {
 0
 ],
 "why": [
-"❌ この説明は「ポーツマス条約」のこと。「日清修好条規」は、清との間で結んだ、対等な立場の条約。",
+"❌ この説明は「ポーツマス条約」のこと。「日清修好条規」は、日本と中国（清）の歴史で、初めて対等な立場で国交を結んだ条約。",
 "⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。"
@@ -6680,6 +6680,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612260203"></script><script>if(NAGARE) NAGARE_START();</script>
+<script src="tf.js?v=202612260207"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>
