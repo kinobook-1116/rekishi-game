@@ -1,4 +1,4 @@
-<!doctype html><html><head><script src="cloud.js?v=202612251447"></script><script src="admin.js?v=202612251447"></script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none;letter-spacing:.02em">← 寺子屋クエストにもどる</a><script>/* ===== 歴史ゲーム館：記録係（Apps Script版） ===== */
+<!doctype html><html><head><script src="cloud.js?v=202612251448"></script><script src="admin.js?v=202612251448"></script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none;letter-spacing:.02em">← 寺子屋クエストにもどる</a><script>/* ===== 歴史ゲーム館：記録係（Apps Script版） ===== */
 window.HUB = (function () {
   var GAME = "kamakura-yontaku", TITLE = (function(){var r=(location.search.match(/[?&]r=(\w+)/)||[])[1];return (r==="kamakura"?"鎌倉":r==="muromachi"?"室町":"鎌倉〜室町")+" 四択クイズ"})();
   var sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -64,7 +64,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612251447"></script><script src="hubkit.js?v=202612251447"></script><script src="items.js?v=202612251447"></script>
+</script><script src="buddy.js?v=202612251448"></script><script src="hubkit.js?v=202612251448"></script><script src="items.js?v=202612251448"></script>
 <title>鎌倉〜室町 四択クイズ</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -193,13 +193,13 @@ function result(){ HUB.mark("結果",{note:"正解 "+correct+"/"+order.length});
   <div><span class="score">${correct}</span><span class="meta"> / ${order.length} 問</span></div>
   ${missed.length?`<ul class="miss">${missed.map(m=>`<li>${Q[m][2]}<br><span class="a">${Q[m][3]}</span></li>`).join("")}</ul>`:'<p class="q">全問正解です。</p>'}
   <div class="row">${missed.length?'<button class="btn" id="retry">まちがえた問題だけ解き直す</button>':''}
-  <button class="btn sub" id="again">番号順でもう一度</button><button class="btn sub" id="rand">もう一度（順番バラバラ）</button></div></div>`;
+  <button class="btn sub" id="again">年代順でもう一度</button><button class="btn sub" id="rand">もう一度（順番バラバラ）</button></div></div>`;
   const ms=missed.slice();
-  document.getElementById('retry')?.addEventListener('click',()=>start(ms,"random"));
-  document.getElementById('again').onclick=()=>start(ALL,"random");
+  document.getElementById('retry')?.addEventListener('click',()=>start(ms.sort((a,b)=>a-b),"year"));
+  document.getElementById('again').onclick=()=>start(ALL,"year");
   document.getElementById('rand').onclick=()=>start(ALL,"random");
 }
-start(ALL,"random");
+start(ALL,"year");
 </script>
 
 </body></html>

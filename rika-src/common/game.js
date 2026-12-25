@@ -64,9 +64,14 @@
     });
     return out;
   }
+  /* 選んだ10問を、年の古い順に出す（junban.js の表がある単元だけ。2026-12-25 木野さん） */
+  function byYear(Q, sel) {
+    var y = window.JUNBAN && JUNBAN.years(GID, String(Q.n)); if (!y) return sel;
+    return JUNBAN.sort(sel, function (q) { return y[Q.qs.indexOf(q)]; });
+  }
   function start(n, k) {
     var Q = QUESTS.filter(function (x) { return x.n === n; })[0]; if (!Q) return;
-    RUN = { Q: Q, k: k, qs: pairUp(poolOf(Q, k), poolAll(Q)).map(function (q) { return { d: q, miss: false }; }), i: 0, ok: 0 };
+    RUN = { Q: Q, k: k, qs: byYear(Q, pairUp(poolOf(Q, k), poolAll(Q))).map(function (q) { return { d: q, miss: false }; }), i: 0, ok: 0 };
     window.__RUN = RUN;
     show("vPlay"); drawQ();
   }

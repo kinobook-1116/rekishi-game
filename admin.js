@@ -341,6 +341,7 @@ window.ADMIN = (function () {
       var key = st.type === "sort" ? "sq" : st.type === "map" ? "mq" : MULTI[st.type] ? "qs" : "";
       if (key) {
         var ord = key === "mq" ? (ORD[si] || (ORD[si] = s.mq.slice())) : st.chain && window.chainUnits ? [].concat.apply([], window.chainUnits(st)) : (key === "sq" ? st.items : st.qs).map(function (x, i) { return i; });
+        if (key === "qs" && window.JUNBAN) ord = JUNBAN.order(st, ord) || ord; /* 子どもの画面と同じ、年の古い順 */
         s[key] = ord.slice();
       }
       if (k === "last") k = cnt(st) - 1;
