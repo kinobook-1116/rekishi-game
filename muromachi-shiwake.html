@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612260132"></script><script src="admin.js?v=202612260132"></script>
+<head><script src="cloud.js?v=202612260137"></script><script src="admin.js?v=202612260137"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>室町の仕分け道場</title>
@@ -169,7 +169,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612260132"></script><script src="hubkit.js?v=202612260132"></script><script src="jidai.js?v=202612260132"></script><script src="imgsrc.js?v=202612260132"></script><script src="items.js?v=202612260132"></script><script src="cats.js?v=202612260132"></script><script src="junban.js?v=202612260132"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612260137"></script><script src="hubkit.js?v=202612260137"></script><script src="jidai.js?v=202612260137"></script><script src="imgsrc.js?v=202612260137"></script><script src="items.js?v=202612260137"></script><script src="cats.js?v=202612260137"></script><script src="junban.js?v=202612260137"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -248,7 +248,7 @@ const APP = {
       {q:"なかまはずれはどれ？（門前町）",opts:["長野（善光寺）","宇治山田（伊勢神宮）","堺","奈良（興福寺など）"],yo:["「長野」は、善光寺の門前町だよ。","「宇治山田」は、伊勢神宮の門前町だよ。","","「奈良」は、興福寺などの大きな寺の門前町だよ。"],ans:2,exp:"堺は港町。日明貿易で栄え、<mark class='km'>有力な商人たちの相談で町の政治が行われた</mark>（町のまわりに堀をめぐらせて守った）。ほかは門前町：長野＝善光寺、宇治山田＝伊勢神宮、奈良＝東大寺・興福寺などの大きな寺社の前に、参詣者向けの宿屋や店が集まってできた町。"},
       {q:"戦国大名について、<b>まちがっている</b>文は？",opts:["分国法というきびしい法律で家来や農民を支配した","交通の便のよい平地に城を築き、城下町をつくった","すべて幕府が任命した守護大名だった","産業をさかんにして領地を豊かにした"],yo:["これは正しい文だよ。","これは正しい文だよ。","","これは正しい文だよ。"],ans:2,exp:"守護大名の<mark class='km'>家来が実力で主人をたおして</mark>戦国大名になった例も多い（下剋上）。毛利氏・伊達氏などは国人から戦国大名になった。城は、はじめは守りやすい山城が中心で、領地が広がると、<mark class='km'>治めるのに便利な平地の城</mark>へうつっていった。"},
       {q:"国人から戦国大名になったのはどれ？",opts:["毛利氏","今川氏","武田氏","島津氏"],yo:["","「今川氏」は、守護大名から戦国大名になったよ。","「武田氏」は、守護大名から戦国大名になったよ。","「島津氏」は、守護大名から戦国大名になったよ。"],ans:0,exp:"毛利・伊達・浅井・長宗我部・竜造寺は国人から。<mark class='km'>今川・武田・島津・大友は守護大名から</mark>戦国大名になった。"},
-      {q:"喧嘩両成敗を定めた分国法は？",opts:["今川仮名目録（今川氏）","楽市令","御成敗式目","武家諸法度"],yo:["","「楽市令」は、市での商売を自由にさせるための命令だよ。","「御成敗式目」は、北条泰時が定めた、武家のための最初の法律だよ（貞永式目）。","「武家諸法度」は、江戸幕府が大名を取りしまるために定めたきまりだよ。"],ans:0,exp:"争いを当人どうしの力で決着させず、<mark class='km'>必ず大名がさばくようにする</mark>のがねらい。勝手に力で争えば、<mark class='km'>理由を問わず両方とも処罰</mark>した。御成敗式目は鎌倉、武家諸法度は江戸、楽市令は商業を自由にする命令。"},
+      {q:"喧嘩両成敗を定めた分国法は？",opts:["今川仮名目録","楽市令","御成敗式目","武家諸法度"],yo:["","「楽市令」は、市での商売を自由にさせるための命令だよ。","「御成敗式目」は、北条泰時が定めた、武家のための最初の法律だよ（貞永式目）。","「武家諸法度」は、江戸幕府が大名を取りしまるために定めたきまりだよ。"],ans:0,exp:"今川仮名目録は、駿河（静岡県）などを治めた戦国大名・今川氏の分国法。争いを当人どうしの力で決着させず、<mark class='km'>必ず大名がさばくようにする</mark>のがねらい。勝手に力で争えば、<mark class='km'>理由を問わず両方とも処罰</mark>した。御成敗式目は鎌倉、武家諸法度は江戸、楽市令は商業を自由にする命令。"},
       {q:"室町時代の農業で、<b>まちがっている</b>ものは？",opts:["二毛作が関東まで広まった","牛馬による耕作が行われた","水車を使ったかんがいが行われた","備中ぐわや千歯こきが広まった"],yo:["これは正しい文だよ。","これは正しい文だよ。","これは正しい文だよ。",""],ans:3,exp:"備中ぐわ・千歯こきは江戸時代の農具。室町時代の農業は、<mark class='km'>二毛作が広まり</mark>、牛や馬に引かせて耕すことや、水車で田に水を入れることがふえた。くらしにゆとりができた農民は<mark class='km'>惣（自治の村）</mark>をつくって力をつけた。"},
       {q:"定期市について、正しいものは？",opts:["月3回から6回にふえ、明銭が使われた","月1回だけ、物々交換で行われた","江戸時代になって初めて開かれた","お金のかわりに米だけが使われた"],yo:["","市が開かれた回数は、もっと多かったよ。","定期市は、鎌倉時代にはもう開かれていたよ。","米だけで取り引きしていたわけではないよ。"],ans:0,exp:"農業や手工業が発達して、<mark class='km'>売り買いする品物がふえた</mark>ので、市の回数もふえた。使われたのは、日明貿易で入ってきた明銭。<mark class='km'>運送業者の馬借</mark>や、お金を貸す土倉・酒屋も活躍し、商業がさかんになった。"}
      ]},
