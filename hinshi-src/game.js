@@ -275,7 +275,7 @@
   }
   $("dBody").addEventListener("click", function (e) { var b = e.target.closest(".tk"); if (b && !b.disabled) b.classList.toggle("sel"); });
   function fbShow(ok, html) {
-    $("dFb").innerHTML = (ok ? "⭕ せいかい！" : "❌ ざんねん") + (html ? '<div class="naze">' + html + '</div>' : "");
+    $("dFb").innerHTML = (ok ? "⭕ せいかい！" : NGX + " ざんねん") + (html ? '<div class="naze">' + html + '</div>' : "");
     $("dFb").className = "fb " + (ok ? "ok" : "ng"); $("dFb").hidden = false;
     if (ok) DR.ok++;
     $("dNext").hidden = false; $("dNext").textContent = DR.i === DR.qs.length - 1 ? "結果を見る ▶" : "つぎへ ▶"; $("dNext").focus();
@@ -400,7 +400,7 @@
     if (!ok) { b.classList.add("wrong"); q.miss = true; }
     try { HUB.log({ sec: SEC, q: q.w + "（" + plain(q.s) + "）", step: q.cur.step, ans: ans, ok: ok, correct: st[1], kind: "選択" }); } catch (x) {}
     var last = RUN.k === q.steps.length - 1;
-    var fb = ok ? "⭕ せいかい！" : "❌ 正しくは「" + st[1] + "」";
+    var fb = ok ? "⭕ せいかい！" : NGX + " 正しくは「" + st[1] + "」";
     if (!ok && st[0] !== "hs") { var wy = ""; try { wy = why(q, st[0]); } catch (x) {} if (wy) fb += '<div class="naze"><span class="nz">💡 なぜ？</span>' + wy + '</div>'; }
     if (ok && st[0] === "yg" && q.base) fb += '<br><span class="sub">言い切りの形は「' + esc(q.base) + '」</span>';
     if (last) fb += '<div class="why"><b>' + esc(q.h) + '</b>：' + esc(WHY[q.h]) + '<br><span class="sub">分類：' + q.steps.slice(0, -1).map(function (x) { return esc(x[1]); }).join(" → ") + ' → ' + esc(q.h) + '</span></div>';

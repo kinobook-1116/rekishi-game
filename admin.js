@@ -410,7 +410,7 @@ window.ADMIN = (function () {
     wrap("pPick", function () {
       var c = cur(); if (!c) return; var q = c.st.qs[c.s.qs[c.s.qk]];
       peekable("#app .opt", function (b) { var m = /^p(\d+)$/.exec(b.id || ""); return m ? +m[1] : null; },
-        function (i, t) { return (q.why && q.why[i] ? '<div>❌ ' + q.why[i] + '</div>' : "") + (gloss(t) || (q.why && q.why[i] ? "" : "❌ ちがうよ（この言葉の説明は辞書にありません）")); }, "fb");
+        function (i, t) { return (q.why && q.why[i] ? '<div>' + (/^[⭕❌]/.test(q.why[i]) ? '' : NGX + ' ') + NGT(q.why[i]) + '</div>' : "") + (gloss(t) || (q.why && q.why[i] ? "" : NGX + " ちがうよ（この言葉の説明は辞書にありません）")); }, "fb");
     });
     /* 地図：正解したあとに、ほかの●（都道府県）をおすと、その場所の名前と説明 */
     function mapPeek(g, name) {
@@ -433,7 +433,7 @@ window.ADMIN = (function () {
     /* 書く問題の「4択で再挑戦」も同じ */
     wrap("tPick", function () {
       peekable("#app .opt", function (b) { var m = /^t(\d+)$/.exec(b.id || ""); return m ? +m[1] : null; },
-        function (i, t) { return gloss(t) || "❌ ちがうよ（この言葉の説明は辞書にありません）"; }, "fb");
+        function (i, t) { return gloss(t) || NGX + " ちがうよ（この言葉の説明は辞書にありません）"; }, "fb");
     });
   }
 

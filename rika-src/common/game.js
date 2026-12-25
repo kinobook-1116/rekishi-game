@@ -138,7 +138,7 @@
     var q = it.d; it.done = true;
     if (!ok) it.miss = true; else RUN.ok++;
     try { HUB.log({ sec: RUN.Q.t, q: q.k || q.q, ans: ans, ok: ok, correct: correct, kind: kind }); } catch (x) {}
-    var fb = ok ? "⭕ せいかい！" : "❌ 正しくは「" + esc(q.tf ? correct : q.a) + "」";
+    var fb = ok ? "⭕ せいかい！" : NGX + " 正しくは「" + esc(q.tf ? correct : q.a) + "」";
     if (q.y) fb += '<div class="naze"><span class="nz">💡 ' + (ok ? "ポイント" : "なぜ？") + '</span>' + esc(q.y) + '</div>';
     $("qFb").innerHTML = fb; $("qFb").className = "fb " + (ok ? "ok" : "ng"); $("qFb").hidden = false;
     $("qNext").hidden = false; $("qNext").textContent = RUN.i === RUN.qs.length - 1 ? "結果を見る ▶" : "つぎの問題へ ▶";
