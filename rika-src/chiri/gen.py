@@ -56,8 +56,8 @@ def write(fn,out,head):
     open(os.path.join(R,'..',out,'data.js'),'w',encoding='utf8').write(js)
     print(out,len(QS),'単元',sum(len(Q['qs']) for Q in QS),'問')
     return len(warn)
-w=write('qs.txt','chiri','社会・地理「日本の地理」の問題（教材：日本の地理 基本編の本文・要点チェックとその解答）')
+w=write('qs.txt','chiri','社会・地理「日本の地理」の問題')
 if os.path.exists(os.path.join(R,'chihou.txt')):
-    w+=write('chihou.txt','chihou','社会・地理「地方のすがた」の問題（教材：発展編 地方のすがた の白地図と解答）')
+    w+=write('chihou.txt','chihou','社会・地理「地方のすがた」の問題')
     import shutil; shutil.copy(os.path.join(R,'figs.js'),os.path.join(R,'..','chihou','figs.js'))
 sys.exit(1 if w and '--strict' in sys.argv else 0)

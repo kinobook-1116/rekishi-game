@@ -99,7 +99,7 @@ def ikki(end=1850, marks=True):
         for lab, y in [("A", 1785), ("B", 1836)] + ([("C", 1866)] if end >= 1866 else []):
             if y <= end:
                 b += f'<circle cx="{X(y):.1f}" cy="{Y(p.get(y,p[y-1]) if lab!="A" else 52)-10:.1f}" r="7" fill="#fff" stroke="#c0392b" stroke-width="1.5"/><text x="{X(y):.1f}" y="{Y(p.get(y,0) if lab!="A" else 52)-6.5:.1f}" font-size="9" font-weight="700" fill="#c0392b" text-anchor="middle">{lab}</text>'
-    return svg(W, B+12, b, "教材のグラフをもとにかんたんにしたもの（おおよその形）")
+    return svg(W, B+12, b, "件数のうつりかわりをかんたんにした図（おおよその形）")
 
 if __name__ == "__main__":
     open("/tmp/g.html", "w").write("<meta charset=utf-8>" + boueki_pie() + boueki_line() + ikki() + ikki(1867))

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612252058"></script><script src="admin.js?v=202612252058"></script>
+<head><script src="cloud.js?v=202612252210"></script><script src="admin.js?v=202612252210"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>呼吸・血液の循環｜寺子屋クエスト</title>
@@ -214,7 +214,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612252058"></script><script src="hubkit.js?v=202612252058"></script><script src="items.js?v=202612252058"></script>
+</script><script src="buddy.js?v=202612252210"></script><script src="hubkit.js?v=202612252210"></script><script src="items.js?v=202612252210"></script>
 <div id="app">
  <section id="vMap">
   <h1 class="ttl"><small>理科・生物・ヒトのからだ</small>🫀 呼吸・血液の循環</h1>
@@ -242,7 +242,6 @@ window.HUB = (function () {
 <script>
 window.UNIT={"id": "rika-hito", "out": "rika-hito.html", "title": "呼吸・血液の循環", "sub": "理科・生物・ヒトのからだ", "icon": "🫀"};
 /* ===== 理科・ヒトのからだ「呼吸・血液の循環」の問題 =====
-   教材：理科 第6回「ヒトと動物の呼吸・循環」
    {fig:図, hl:光らせるラベル, q:問題, a:答え, w:[誤答], y:💡説明, pair:セットで出す問題の印}
    {tf:1, q:問題（正しいものを◯つ）, o:[[文, 1=正しい/0=誤り]...], y:説明} */
 window.QUESTS = [
@@ -348,7 +347,7 @@ window.QUESTS = [
  ]}
 ];
 
-/* ===== 図（SVG）：教材の図をもとに、ゲーム用に描き直したもの =====
+/* ===== 図（SVG）：ゲーム用に描いたもの =====
    FIG[名前]() は SVG の文字列。ラベル（ア・イ…）は <g class="lb" data-l="ア"> で、問題で光らせる */
 window.FIG = (function () {
   var B = "#3a78c2", R = "#d2473a", P = "#8b5aa8", INK = "#2a2118", BG = "#fffdf7";

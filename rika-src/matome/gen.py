@@ -56,5 +56,5 @@ def write(fn,out,head):
     open(os.path.join(R,'..',out,'data.js'),'w',encoding='utf8').write(js)
     print(out,len(QS),'単元',sum(len(Q['qs']) for Q in QS),'問')
     return len(warn)
-w=write('qs.txt','matome','社会・歴史「日本の歴史 まとめ」の問題（教材：発展編 2 日本の歴史 p152〜183 と解答 p230〜234）')
+w=write('qs.txt','matome','社会・歴史「日本の歴史 まとめ」の問題')
 sys.exit(1 if w and '--strict' in sys.argv else 0)

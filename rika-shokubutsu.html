@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612252058"></script><script src="admin.js?v=202612252058"></script>
+<head><script src="cloud.js?v=202612252210"></script><script src="admin.js?v=202612252210"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>植物の増え方と分類｜寺子屋クエスト</title>
@@ -214,7 +214,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612252058"></script><script src="hubkit.js?v=202612252058"></script><script src="items.js?v=202612252058"></script>
+</script><script src="buddy.js?v=202612252210"></script><script src="hubkit.js?v=202612252210"></script><script src="items.js?v=202612252210"></script>
 <div id="app">
  <section id="vMap">
   <h1 class="ttl"><small>理科・生物・植物</small>🌱 植物の増え方と分類</h1>
@@ -242,7 +242,6 @@ window.HUB = (function () {
 <script>
 window.UNIT={"id": "rika-shokubutsu", "out": "rika-shokubutsu.html", "title": "植物の増え方と分類", "sub": "理科・生物・植物", "icon": "🌱"};
 /* ===== 理科・植物「植物の増え方と分類」の問題 =====
-   教材：理科 第1回「植物の増え方と分類」（本文・練習問題・復習問題・チャレンジ問題とその解答）
    のぞみの赤ペン（まちがえた所）は、言いかえ問題を多めに入れてある
    {fig:図, hl:光らせるラベル, q:問題, a:答え, w:[誤答], y:💡説明}
    {tf:1, q:問題（正しいものを◯つ）, o:[[文, 1=正しい/0=誤り]...], y:説明} */
@@ -389,7 +388,7 @@ window.QUESTS = [
  ]}
 ];
 
-/* ===== 図（SVG）：第1回「植物の増え方と分類」の教材の図をもとに、ゲーム用に描き直したもの =====
+/* ===== 図（SVG）：ゲーム用に描いたもの =====
    FIG[名前](引数) は SVG の文字列。ラベルは <g class="lb" data-l="ア">。問題の hl のラベルが光る */
 window.FIG = (function () {
   var INK = "#2a2118", G = "#5d9b4a", GL = "#a8d08d", Y = "#f2c94c", P = "#f4a7b9", BR = "#9c6b3c";
