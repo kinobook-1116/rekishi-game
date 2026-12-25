@@ -568,6 +568,7 @@ def marker(eid,stages,flow):
                 ks=[k for k in Q if re.sub('<.*?>','',q.get('q','')).startswith(k)]
                 if not ks: continue
                 P=Q[max(ks,key=len)]
+            if q['exp'].count('<mark')>=3: hit.update(x for x in P if x in re.sub('<.*?>','',q['exp'])); continue   # もう3か所ある解説には足さない
             for x in P:
                 for n in NX.get((si,qi),[]):
                     if n and re.sub('（.*','',n) in x: raise SystemExit(f"marker/{eid}：「{x}」は次の答え「{n}」をふくむ")
