@@ -1,6 +1,7 @@
 """地名クイズの地図をつくる → maps.js（window.MAPS）
    もと：地球地図日本（国土地理院）の都道府県境データ（dataofjapan/land の japan.geojson）、
-         Natural Earth の陸地・湖（パブリックドメイン）。地図データは /home/claude/geo に置く（リポジトリには入れない）
+         Natural Earth の陸地・湖（パブリックドメイン）。地図データは /home/claude/geo（か環境変数 GEO）に置く（リポジトリには入れない）。
+         countries.geojson＝ne_50m_admin_0_countries、lakes.geojson＝ne_10m_lakes
    使い方：python3 tools/mkmap.py  （drills/maps.json の地図と地点を読む）
          python3 tools/mkmap.py --pts （地点だけ変えたとき。地図の形は今の maps.js のまま）"""
 import json,math,os,sys
@@ -19,6 +20,7 @@ BASES={  # id: (タイトル, [西,南,東,北], 幅, 使うデータ)
  "kanto_pf":("🗾 関東のまわり（都県をタップ）", [138.2,34.55,141.0,37.25],900,"pref"),
  "kyushu_pf":("🗾 九州北部（県をタップ）", [129.4,31.2,132.2,34.1],900,"pref"),
 }
+FINE={"jp","ok","asia"}   # 広い地図は、選ぶ●のまわりに寄せて出す（hubkit.js の mapZoom）ので、線を細かくかいておく（2026-12-25）
 def load(p): return json.load(open(os.path.join(GEO,p)))
 _cache={}
 def layer(kind,bb):
@@ -44,7 +46,8 @@ def proj(bb,W):
     sx=W/(bb[2]-bb[0]); sy=sx/math.cos(lat0)
     H=int(round((bb[3]-bb[1])*sy))
     return (lambda lon,lat:((lon-bb[0])*sx,(bb[3]-lat)*sy)),H,sx
-def path(g,P,tol):
+def path(g,P,tol,fine=False):
+    num=(lambda v:("%.1f"%v).replace(".0","")) if fine else (lambda v:"%d"%round(v)); least=0.7 if fine else 2
     out=[]
     geoms=[g] if g.geom_type=='Polygon' else list(getattr(g,'geoms',[]))
     for p in geoms:
@@ -54,11 +57,11 @@ def path(g,P,tol):
             pts=[P(x,y) for x,y in ring.coords]
             if len(pts)<4: continue
             xs=[a for a,b in pts]; ys=[b for a,b in pts]
-            if max(xs)-min(xs)<2 and max(ys)-min(ys)<2: continue
-            out.append("M"+"L".join("%d,%d"%(round(a),round(b)) for a,b in pts)+"Z")
+            if max(xs)-min(xs)<least and max(ys)-min(ys)<least: continue
+            out.append("M"+"L".join(num(a)+","+num(b) for a,b in pts)+"Z")
     return "".join(out)
 def base(bid):
-    title,bb,W,kind=BASES[bid]; P,H,sx=proj(bb,W); tol=1.2/sx
+    title,bb,W,kind=BASES[bid]; P,H,sx=proj(bb,W); fine=bid in FINE; tol=(0.45 if fine else 1.2)/sx
     if kind=="pref":
         # 都道府県ごとの形（タップして答える）
         clip=box(bb[0]-1,bb[1]-1,bb[2]+1,bb[3]+1); svg='<rect width="%d" height="%d" class="sea"/><g class="land">'%(W,H)
@@ -76,8 +79,8 @@ def base(bid):
         return {"w":W,"h":H,"svg":svg,"title":title,"mode":"pref","cx":cx},P
     polys,lakes=layer("jp" if kind=="jp0" else kind,bb)
     if kind=="jp0": polys=[unary_union([g.buffer(0.0008) for g in polys if not g.is_empty]).buffer(-0.0008)]
-    svg='<rect width="%d" height="%d" class="sea"/><g class="land">'%(W,H)+"".join('<path d="%s"/>'%path(g,P,tol) for g in polys if not g.is_empty and path(g,P,tol))+'</g>'
-    svg+='<g class="lake">'+"".join('<path d="%s" class="lake"/>'%path(g,P,tol) for g in lakes if not g.is_empty and path(g,P,tol))+'</g>'
+    svg='<rect width="%d" height="%d" class="sea"/><g class="land">'%(W,H)+"".join('<path d="%s"/>'%path(g,P,tol,fine) for g in polys if not g.is_empty and path(g,P,tol,fine))+'</g>'
+    svg+='<g class="lake">'+"".join('<path d="%s" class="lake"/>'%path(g,P,tol,fine) for g in lakes if not g.is_empty and path(g,P,tol,fine))+'</g>'
     return {"w":W,"h":H,"svg":svg,"title":title},P
 _PF=None
 def pref_of(lon,lat):
