@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612252233"></script><script src="admin.js?v=202612252233"></script>
+<head><script src="cloud.js?v=202612252259"></script><script src="admin.js?v=202612252259"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸中期 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612252233"></script><script src="hubkit.js?v=202612252233"></script><script src="imgsrc.js?v=202612252233"></script><script src="items.js?v=202612252233"></script><script src="maps.js?v=202612252233"></script><script src="cats.js?v=202612252233"></script><script src="junban.js?v=202612252233"></script><script src="stinfo.js?v=202612252233"></script><script src="nagare.js?v=202612252233"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612252259"></script><script src="hubkit.js?v=202612252259"></script><script src="imgsrc.js?v=202612252259"></script><script src="items.js?v=202612252259"></script><script src="maps.js?v=202612252259"></script><script src="cats.js?v=202612252259"></script><script src="junban.js?v=202612252259"></script><script src="stinfo.js?v=202612252259"></script><script src="nagare.js?v=202612252259"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -656,7 +656,7 @@ const APP = {
 "⭕ 正しい組み合わせ。",
 "❌ この説明は「天保の改革」のこと。「享保の改革」は、8代将軍徳川吉宗が18世紀前半に行った、幕府の立て直しのための改革。"
 ],
-"exp": "「享保の改革」はまちがい。その説明は「天保の改革」のこと。<br>「目安箱」はまちがい。その説明は「参勤交代」のこと。<br>「大塩平八郎の乱」はまちがい。その説明は「百姓一揆」のこと。",
+"exp": "「享保の改革」はまちがい。その説明は「<mark class=\"km\">天保の改革</mark>」のこと。<br>「目安箱」はまちがい。その説明は「<mark class=\"km\">参勤交代</mark>」のこと。<br>「大塩平八郎の乱」はまちがい。その説明は「<mark class=\"km\">百姓一揆</mark>」のこと。",
 "yo": [
 "それは「百姓一揆」の説明だよ。「大塩平八郎の乱」は、大阪町奉行所の元役人の大塩平八郎が、ききんに苦しむ人々を救おうと大阪でおこした反乱だよ。",
 "それは「参勤交代」の説明だよ。「目安箱」は、8代将軍吉宗が、広く人々の意見を聞くために江戸においた投書箱だよ。",
@@ -681,7 +681,7 @@ const APP = {
 "⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「水野忠邦」はまちがい。その説明は「井伊直弼」のこと。",
+"exp": "「水野忠邦」はまちがい。その説明は「<mark class=\"km\">井伊直弼</mark>」のこと。",
 "yo": [
 "これは正しい文だよ。",
 "",
@@ -707,7 +707,7 @@ const APP = {
 "❌ この説明は「百姓一揆」のこと。「大塩平八郎の乱」は、大阪町奉行所の元役人の大塩平八郎が、ききんに苦しむ人々を救おうと大阪でおこした反乱。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「水野忠邦」はまちがい。その説明は「井伊直弼」のこと。<br>「大塩平八郎の乱」はまちがい。その説明は「百姓一揆」のこと。",
+"exp": "「水野忠邦」はまちがい。その説明は「<mark class=\"km\">井伊直弼</mark>」のこと。<br>「大塩平八郎の乱」はまちがい。その説明は「<mark class=\"km\">百姓一揆</mark>」のこと。",
 "yo": [
 "それは「井伊直弼」の説明だよ。「水野忠邦」は、天保の改革を行った老中だよ。",
 "",
@@ -734,7 +734,7 @@ const APP = {
 "⭕ 正しい組み合わせ。",
 "❌ この説明は「享保の改革」のこと。「寛政の改革」は、18世紀末、老中松平定信が行った改革。"
 ],
-"exp": "「寛政の改革」はまちがい。その説明は「享保の改革」のこと。",
+"exp": "「寛政の改革」はまちがい。その説明は「<mark class=\"km\">享保の改革</mark>」のこと。",
 "yo": [
 "",
 "",
@@ -759,7 +759,7 @@ const APP = {
 "❌ この説明は「異国船打払令」のこと。「公事方御定書」は、8代将軍吉宗のときにつくられた、裁判や刑罰の基準を定めた法律。",
 "❌ この説明は「新井白石」のこと。「田沼意次」は、18世紀後半、商人の力を利用して幕府の収入をふやそうとした老中。"
 ],
-"exp": "「公事方御定書」はまちがい。その説明は「異国船打払令」のこと。<br>「徳川吉宗」はまちがい。その説明は「徳川綱吉」のこと。<br>「田沼意次」はまちがい。その説明は「新井白石」のこと。",
+"exp": "「公事方御定書」はまちがい。その説明は「<mark class=\"km\">異国船打払令</mark>」のこと。<br>「徳川吉宗」はまちがい。その説明は「<mark class=\"km\">徳川綱吉</mark>」のこと。<br>「田沼意次」はまちがい。その説明は「<mark class=\"km\">新井白石</mark>」のこと。",
 "yo": [
 "",
 "それは「徳川綱吉」の説明だよ。「徳川吉宗」は、紀伊藩主から8代将軍になった人物だよ。",
@@ -1014,7 +1014,7 @@ const APP = {
 "❌ この説明は「戊辰戦争」のこと。「百姓一揆」は、百姓たちが団結して、年貢を軽くすることや役人の不正をただすことを求めて立ち上がったこと。",
 "❌ この説明は「ええじゃないか」のこと。「打ちこわし」は、都市の貧しい人々が、米を買いしめて値上がりさせた米屋や大商人の家・店をこわしたこと。"
 ],
-"exp": "「株仲間」はまちがい。その説明は「五人組」のこと。<br>「百姓一揆」はまちがい。その説明は「戊辰戦争」のこと。<br>「打ちこわし」はまちがい。その説明は「ええじゃないか」のこと。",
+"exp": "「株仲間」はまちがい。その説明は「<mark class=\"km\">五人組</mark>」のこと。<br>「百姓一揆」はまちがい。その説明は「<mark class=\"km\">戊辰戦争</mark>」のこと。<br>「打ちこわし」はまちがい。その説明は「<mark class=\"km\">ええじゃないか</mark>」のこと。",
 "yo": [
 "それは「五人組」の説明だよ。「株仲間」は、商人や職人がつくった同業者の組合だよ。",
 "",
@@ -1039,7 +1039,7 @@ const APP = {
 "⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「問屋制家内工業」はまちがい。その説明は「工場制手工業」のこと。",
+"exp": "「問屋制家内工業」はまちがい。その説明は「<mark class=\"km\">工場制手工業</mark>」のこと。",
 "yo": [
 "",
 "これは正しい文だよ。",
@@ -1065,7 +1065,7 @@ const APP = {
 "❌ この説明は「ええじゃないか」のこと。「打ちこわし」は、都市の貧しい人々が、米を買いしめて値上がりさせた米屋や大商人の家・店をこわしたこと。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「打ちこわし」はまちがい。その説明は「ええじゃないか」のこと。<br>「株仲間」はまちがい。その説明は「五人組」のこと。",
+"exp": "「打ちこわし」はまちがい。その説明は「<mark class=\"km\">ええじゃないか</mark>」のこと。<br>「株仲間」はまちがい。その説明は「<mark class=\"km\">五人組</mark>」のこと。",
 "yo": [
 "それは「五人組」の説明だよ。「株仲間」は、商人や職人がつくった同業者の組合だよ。",
 "",
@@ -1892,7 +1892,7 @@ const APP = {
 "❌ この説明は「川柳」のこと。「狂歌」は、五・七・五・七・七の和歌の形を借りて、世の中を皮肉ったり、ことば遊びを楽しんだりしたもの。",
 "❌ この説明は「ラクスマン」のこと。「シーボルト」は、長崎のオランダ商館の医者として来日したドイツ人。"
 ],
-"exp": "「シーボルト」はまちがい。その説明は「ラクスマン」のこと。<br>「狂歌」はまちがい。その説明は「川柳」のこと。<br>「歌川広重」はまちがい。その説明は「喜多川歌麿」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：和歌から生まれた歌のなかま</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>名前</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">形</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな歌？</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代・例</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>和歌</span>（短歌）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五・七・七</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自然や心の動きをよむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良時代の『万葉集』、平安時代の『古今和歌集』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>連歌</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">上の句（五・七・五）と下の句（七・七）を何人かでつなげる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">みんなでよみ合う</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">室町時代にさかん</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>俳諧</span>（俳句）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">連歌の最初の五・七・五が独立。自然や季節をよむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">元禄のころ松尾芭蕉、のちに与謝蕪村・小林一茶</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>狂歌</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五・七・七（和歌の形）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">世の中を皮肉る・ことば遊び</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「白河の清きに魚のすみかねて…」</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>川柳</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五（俳句の形）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人や世の中をおもしろおかしく皮肉る</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「役人の子はにぎにぎをよく覚え」</td></tr></table></div></div>",
+"exp": "「シーボルト」はまちがい。その説明は「<mark class=\"km\">ラクスマン</mark>」のこと。<br>「狂歌」はまちがい。その説明は「<mark class=\"km\">川柳</mark>」のこと。<br>「歌川広重」はまちがい。その説明は「<mark class=\"km\">喜多川歌麿</mark>」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：和歌から生まれた歌のなかま</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>名前</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">形</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな歌？</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代・例</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>和歌</span>（短歌）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五・七・七</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自然や心の動きをよむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良時代の『万葉集』、平安時代の『古今和歌集』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>連歌</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">上の句（五・七・五）と下の句（七・七）を何人かでつなげる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">みんなでよみ合う</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">室町時代にさかん</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>俳諧</span>（俳句）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">連歌の最初の五・七・五が独立。自然や季節をよむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">元禄のころ松尾芭蕉、のちに与謝蕪村・小林一茶</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>狂歌</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五・七・七（和歌の形）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">世の中を皮肉る・ことば遊び</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「白河の清きに魚のすみかねて…」</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>川柳</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五（俳句の形）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人や世の中をおもしろおかしく皮肉る</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「役人の子はにぎにぎをよく覚え」</td></tr></table></div></div>",
 "yo": [
 "",
 "それは「喜多川歌麿」の説明だよ。「歌川広重」は、江戸から京都までの宿場の風景をえがいた『東海道五十三次』で知られる浮世絵師だよ。",
@@ -1917,7 +1917,7 @@ const APP = {
 "⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「伊能忠敬」はまちがい。その説明は「青木昆陽」のこと。",
+"exp": "「伊能忠敬」はまちがい。その説明は「<mark class=\"km\">青木昆陽</mark>」のこと。",
 "yo": [
 "これは正しい文だよ。",
 "",
@@ -1943,7 +1943,7 @@ const APP = {
 "⭕ 正しい組み合わせ。",
 "❌ この説明は「青木昆陽」のこと。「本居宣長」は、伊勢の松阪の医者。『古事記』の研究に35年をかけて『古事記伝』を書き、国学を大成した。"
 ],
-"exp": "「杉田玄白」はまちがい。その説明は「伊能忠敬」のこと。<br>「本居宣長」はまちがい。その説明は「青木昆陽」のこと。",
+"exp": "「杉田玄白」はまちがい。その説明は「<mark class=\"km\">伊能忠敬</mark>」のこと。<br>「本居宣長」はまちがい。その説明は「<mark class=\"km\">青木昆陽</mark>」のこと。",
 "yo": [
 "それは「伊能忠敬」の説明だよ。「杉田玄白」は、江戸の医者。前野良沢らとオランダ語の解剖書を苦労して日本語に訳し、『解体新書』として出版したよ。",
 "",
@@ -1970,7 +1970,7 @@ const APP = {
 "⭕ 正しい組み合わせ。",
 "❌ この説明は「塩田」のこと。「藩校」は、藩が、家来の子どもたちに儒学や武術を学ばせるために開いた学校。"
 ],
-"exp": "「藩校」はまちがい。その説明は「塩田」のこと。",
+"exp": "「藩校」はまちがい。その説明は「<mark class=\"km\">塩田</mark>」のこと。",
 "yo": [
 "",
 "",
@@ -1995,7 +1995,7 @@ const APP = {
 "⭕ 正しい組み合わせ。",
 "❌ この説明は「与謝蕪村」のこと。「十返舎一九」は、弥次さん・喜多さんの2人が旅をする、こっけいな読み物『東海道中膝栗毛』を書いた作家。"
 ],
-"exp": "「川柳」はまちがい。その説明は「狂歌」のこと。<br>「与謝蕪村」はまちがい。その説明は「小林一茶」のこと。<br>「十返舎一九」はまちがい。その説明は「与謝蕪村」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：和歌から生まれた歌のなかま</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>名前</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">形</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな歌？</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代・例</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>和歌</span>（短歌）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五・七・七</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自然や心の動きをよむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良時代の『万葉集』、平安時代の『古今和歌集』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>連歌</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">上の句（五・七・五）と下の句（七・七）を何人かでつなげる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">みんなでよみ合う</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">室町時代にさかん</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>俳諧</span>（俳句）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">連歌の最初の五・七・五が独立。自然や季節をよむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">元禄のころ松尾芭蕉、のちに与謝蕪村・小林一茶</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>狂歌</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五・七・七（和歌の形）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">世の中を皮肉る・ことば遊び</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「白河の清きに魚のすみかねて…」</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>川柳</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五（俳句の形）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人や世の中をおもしろおかしく皮肉る</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「役人の子はにぎにぎをよく覚え」</td></tr></table></div></div>",
+"exp": "「川柳」はまちがい。その説明は「<mark class=\"km\">狂歌</mark>」のこと。<br>「与謝蕪村」はまちがい。その説明は「<mark class=\"km\">小林一茶</mark>」のこと。<br>「十返舎一九」はまちがい。その説明は「<mark class=\"km\">与謝蕪村</mark>」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：和歌から生まれた歌のなかま</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>名前</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">形</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな歌？</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代・例</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>和歌</span>（短歌）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五・七・七</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自然や心の動きをよむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良時代の『万葉集』、平安時代の『古今和歌集』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>連歌</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">上の句（五・七・五）と下の句（七・七）を何人かでつなげる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">みんなでよみ合う</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">室町時代にさかん</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>俳諧</span>（俳句）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">連歌の最初の五・七・五が独立。自然や季節をよむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">元禄のころ松尾芭蕉、のちに与謝蕪村・小林一茶</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>狂歌</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五・七・七（和歌の形）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">世の中を皮肉る・ことば遊び</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「白河の清きに魚のすみかねて…」</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>川柳</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五（俳句の形）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人や世の中をおもしろおかしく皮肉る</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「役人の子はにぎにぎをよく覚え」</td></tr></table></div></div>",
 "yo": [
 "それは「狂歌」の説明だよ。「川柳」は、五・七・五の俳句の形で、人々のくらしや世の中のようすを、おかしみや皮肉をこめてよんだものだよ。",
 "それは「小林一茶」の説明だよ。「与謝蕪村」は、絵をえがくように風景をよんだ俳人だよ。",
@@ -2020,7 +2020,7 @@ const APP = {
 "❌ この説明は「狂歌」のこと。「川柳」は、五・七・五の俳句の形で、人々のくらしや世の中のようすを、おかしみや皮肉をこめてよんだもの。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「川柳」はまちがい。その説明は「狂歌」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：和歌から生まれた歌のなかま</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>名前</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">形</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな歌？</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代・例</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>和歌</span>（短歌）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五・七・七</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自然や心の動きをよむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良時代の『万葉集』、平安時代の『古今和歌集』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>連歌</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">上の句（五・七・五）と下の句（七・七）を何人かでつなげる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">みんなでよみ合う</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">室町時代にさかん</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>俳諧</span>（俳句）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">連歌の最初の五・七・五が独立。自然や季節をよむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">元禄のころ松尾芭蕉、のちに与謝蕪村・小林一茶</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>狂歌</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五・七・七（和歌の形）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">世の中を皮肉る・ことば遊び</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「白河の清きに魚のすみかねて…」</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>川柳</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五（俳句の形）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人や世の中をおもしろおかしく皮肉る</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「役人の子はにぎにぎをよく覚え」</td></tr></table></div></div>",
+"exp": "「川柳」はまちがい。その説明は「<mark class=\"km\">狂歌</mark>」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：和歌から生まれた歌のなかま</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>名前</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">形</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな歌？</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">時代・例</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>和歌</span>（短歌）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五・七・七</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自然や心の動きをよむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">奈良時代の『万葉集』、平安時代の『古今和歌集』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>連歌</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">上の句（五・七・五）と下の句（七・七）を何人かでつなげる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">みんなでよみ合う</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">室町時代にさかん</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>俳諧</span>（俳句）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">連歌の最初の五・七・五が独立。自然や季節をよむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">元禄のころ松尾芭蕉、のちに与謝蕪村・小林一茶</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>狂歌</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五・七・七（和歌の形）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">世の中を皮肉る・ことば遊び</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「白河の清きに魚のすみかねて…」</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>川柳</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">五・七・五（俳句の形）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人や世の中をおもしろおかしく皮肉る</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「役人の子はにぎにぎをよく覚え」</td></tr></table></div></div>",
 "yo": [
 "これは正しい文だよ。",
 "これは正しい文だよ。",
@@ -2046,7 +2046,7 @@ const APP = {
 "⭕ 正しい組み合わせ。",
 "❌ この説明は「元禄文化」のこと。「化政文化」は、19世紀のはじめ、文化・文政のころに江戸を中心に栄えた町人の文化。"
 ],
-"exp": "「蘭学」はまちがい。その説明は「儒学」のこと。<br>「化政文化」はまちがい。その説明は「元禄文化」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：江戸時代の文化の流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>時期</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>元禄のころ</span>（綱吉、17世紀末〜18世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大阪・京都など上方の町人の文化が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">井原西鶴・近松門左衛門・松尾芭蕉</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>吉宗のころ</span>（享保の改革）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">漢訳洋書の輸入を許し、青木昆陽らにオランダ語を学ばせる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">蘭学の下地ができる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>田沼のころ</span>（18世紀後半）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">商業がさかんになり、町人の文化や蘭学が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『解体新書』（1774年）、与謝蕪村</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>寛政の改革</span>（松平定信）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ぜいたくや出版をきびしく取りしまり、町人の文化はいったん冷えこむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「白河の清きに魚のすみかねて…」の狂歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化・文政のころ（19世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸を中心に、町人の文化が再び花開く（化政文化）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">浮世絵・川柳・こっけいな読み物、『蘭学事始』（1815年）</td></tr></table></div></div>",
+"exp": "「蘭学」はまちがい。その説明は「<mark class=\"km\">儒学</mark>」のこと。<br>「化政文化」はまちがい。その説明は「<mark class=\"km\">元禄文化</mark>」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：江戸時代の文化の流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>時期</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>元禄のころ</span>（綱吉、17世紀末〜18世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大阪・京都など上方の町人の文化が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">井原西鶴・近松門左衛門・松尾芭蕉</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>吉宗のころ</span>（享保の改革）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">漢訳洋書の輸入を許し、青木昆陽らにオランダ語を学ばせる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">蘭学の下地ができる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>田沼のころ</span>（18世紀後半）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">商業がさかんになり、町人の文化や蘭学が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『解体新書』（1774年）、与謝蕪村</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>寛政の改革</span>（松平定信）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ぜいたくや出版をきびしく取りしまり、町人の文化はいったん冷えこむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「白河の清きに魚のすみかねて…」の狂歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化・文政のころ（19世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸を中心に、町人の文化が再び花開く（化政文化）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">浮世絵・川柳・こっけいな読み物、『蘭学事始』（1815年）</td></tr></table></div></div>",
 "yo": [
 "それは「儒学」の説明だよ。「蘭学」は、オランダ語の書物を通じて、西洋の医学や天文学などを学んだ学問だよ。",
 "",
@@ -2072,7 +2072,7 @@ const APP = {
 "❌ この説明は「歌川広重」のこと。「東洲斎写楽」は、歌舞伎役者の顔の特ちょうを大胆にえがいた役者絵で知られる浮世絵師。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「東洲斎写楽」はまちがい。その説明は「歌川広重」のこと。<br>「青木昆陽」はまちがい。その説明は「本居宣長」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：化政文化のころの浮世絵師</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>絵師</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">えがいたもの</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表作・手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>鈴木春信</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">多色刷りの錦絵を始めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">化政より少し前の、田沼のころ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>喜多川歌麿</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">美人画（美しい女性）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『ポッピンを吹く女』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>東洲斎写楽</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">役者絵（人気の歌舞伎役者）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10か月ほどで姿を消した、なぞの絵師</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>葛飾北斎</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富士山の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『富嶽三十六景』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>歌川広重</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東海道の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『東海道五十三次』</td></tr></table></div></div>",
+"exp": "「東洲斎写楽」はまちがい。その説明は「<mark class=\"km\">歌川広重</mark>」のこと。<br>「青木昆陽」はまちがい。その説明は「<mark class=\"km\">本居宣長</mark>」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：化政文化のころの浮世絵師</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>絵師</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">えがいたもの</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表作・手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>鈴木春信</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">多色刷りの錦絵を始めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">化政より少し前の、田沼のころ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>喜多川歌麿</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">美人画（美しい女性）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『ポッピンを吹く女』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>東洲斎写楽</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">役者絵（人気の歌舞伎役者）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10か月ほどで姿を消した、なぞの絵師</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>葛飾北斎</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富士山の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『富嶽三十六景』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>歌川広重</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東海道の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『東海道五十三次』</td></tr></table></div></div>",
 "yo": [
 "それは「本居宣長」の説明だよ。「青木昆陽」は、8代将軍吉宗に用いられた学者だよ。",
 "",
@@ -2370,7 +2370,7 @@ const APP = {
 "❌ この説明は「公事方御定書」のこと。「異国船打払令」は、江戸幕府が出した、日本に近づく外国船をためらわずに砲撃して追いはらえという命令。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「蛮社の獄」はまちがい。その説明は「モリソン号事件」のこと。<br>「間宮林蔵」はまちがい。その説明は「伊能忠敬」のこと。<br>「異国船打払令」はまちがい。その説明は「公事方御定書」のこと。",
+"exp": "「蛮社の獄」はまちがい。その説明は「<mark class=\"km\">モリソン号事件</mark>」のこと。<br>「間宮林蔵」はまちがい。その説明は「<mark class=\"km\">伊能忠敬</mark>」のこと。<br>「異国船打払令」はまちがい。その説明は「<mark class=\"km\">公事方御定書</mark>」のこと。",
 "yo": [
 "それは「モリソン号事件」の説明だよ。「蛮社の獄」は、外国船を追いはらう幕府の方針を批判した蘭学者の渡辺崋山と高野長英が、きびしく罰せられたできごとだよ。",
 "それは「伊能忠敬」の説明だよ。「間宮林蔵」は、幕府の命令で樺太を探検し、樺太が大陸からはなれた島であることを確かめた人物だよ。",
@@ -2395,7 +2395,7 @@ const APP = {
 "⭕ 正しい組み合わせ。",
 "❌ この説明は「本居宣長」のこと。「間宮林蔵」は、幕府の命令で樺太を探検し、樺太が大陸からはなれた島であることを確かめた人物。"
 ],
-"exp": "「間宮林蔵」はまちがい。その説明は「本居宣長」のこと。",
+"exp": "「間宮林蔵」はまちがい。その説明は「<mark class=\"km\">本居宣長</mark>」のこと。",
 "yo": [
 "これは正しい文だよ。",
 "これは正しい文だよ。",
@@ -2421,7 +2421,7 @@ const APP = {
 "❌ この説明は「蛮社の獄」のこと。「モリソン号事件」は、日本人の漂流民を送り届けて通商を求めに来たアメリカの商船を、幕府が砲撃して追いはらった事件。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「モリソン号事件」はまちがい。その説明は「蛮社の獄」のこと。<br>「蛮社の獄」はまちがい。その説明は「モリソン号事件」のこと。",
+"exp": "「モリソン号事件」はまちがい。その説明は「<mark class=\"km\">蛮社の獄</mark>」のこと。<br>「蛮社の獄」はまちがい。その説明は「<mark class=\"km\">モリソン号事件</mark>」のこと。",
 "yo": [
 "",
 "それは「モリソン号事件」の説明だよ。「蛮社の獄」は、外国船を追いはらう幕府の方針を批判した蘭学者の渡辺崋山と高野長英が、きびしく罰せられたできごとだよ。",
@@ -2525,7 +2525,7 @@ const APP = {
 "ans": [
 "mamiya"
 ],
-"exp": "<mark class=\"km\">間宮海峡</mark>（樺太と大陸の間）。幕府の命令で樺太を探検した間宮林蔵が、<mark class=\"km\">樺太が大陸からはなれた島</mark>であることを確かめた。",
+"exp": "<mark class=\"km\">間宮海峡</mark>（樺太と大陸の間）。ロシアの船が北方に近づくようになり、<mark class=\"km\">守りを固めたい幕府</mark>は間宮林蔵に樺太を調べさせた。林蔵は<mark class=\"km\">樺太が大陸からはなれた島</mark>であることを確かめ、のちにシーボルトがそれをヨーロッパに伝えた。",
 "hints": [
 "幕府の命令で北方を探検した人物が調べた",
 "樺太と大陸のあいだ",
@@ -2891,7 +2891,7 @@ const APP = {
 "ans": [
 0
 ],
-"exp": "江戸時代の同業者組合は株仲間。<table><tr><th><span style='white-space:nowrap'>言葉</span></th><th><span style='white-space:nowrap'>時代</span></th><th>どんなもの</th></tr><tr><td>座</td><td>鎌倉・室町</td><td>商人・職人の同業者組合。貴族や寺社に税を納めて営業を独占（信長の楽市・楽座でなくなる）</td></tr><tr><td><span style='white-space:nowrap'>土倉</span></td><td><span style='white-space:nowrap'>室町</span></td><td>お金を高い利子で貸した金融業者（酒屋とならぶ）</td></tr><tr><td>惣</td><td><span style='white-space:nowrap'>室町</span></td><td>農民の自治的な村</td></tr><tr><td><span style='white-space:nowrap'>株仲間</span></td><td><span style='white-space:nowrap'>江戸</span></td><td>商人の同業者組合。田沼意次が認め、水野忠邦が解散させた</td></tr></table>",
+"exp": "江戸時代の同業者組合は<mark class='km'>株仲間</mark>。<table><tr><th><span style='white-space:nowrap'>言葉</span></th><th><span style='white-space:nowrap'>時代</span></th><th>どんなもの</th></tr><tr><td>座</td><td>鎌倉・室町</td><td>商人・職人の同業者組合。貴族や寺社に税を納めて営業を独占（信長の楽市・楽座でなくなる）</td></tr><tr><td><span style='white-space:nowrap'>土倉</span></td><td><span style='white-space:nowrap'>室町</span></td><td>お金を高い利子で貸した金融業者（酒屋とならぶ）</td></tr><tr><td>惣</td><td><span style='white-space:nowrap'>室町</span></td><td>農民の自治的な村</td></tr><tr><td><span style='white-space:nowrap'>株仲間</span></td><td><span style='white-space:nowrap'>江戸</span></td><td>商人の同業者組合。田沼意次が認め、水野忠邦が解散させた</td></tr></table>",
 "why": [
 "⭕ 「株仲間」は、商人や職人がつくった同業者の組合。",
 "❌ 「座」は、同じ品物をあつかう商人や職人がつくった組合。",
@@ -3390,7 +3390,7 @@ const APP = {
 "ans": [
 0
 ],
-"exp": "1837年、日本の漂流民を送り届けに来たアメリカ船モリソン号を、幕府は異国船打払令にもとづいて砲撃した。これを批判したのが、蘭学を学ぶ仲間の渡辺崋山と高野長英。1839年、幕府は2人を罰した（蛮社の獄）。<br>📋 3つの本のちがい<br>・『慎機論』＝渡辺崋山。打ち払いは外国のうらみを買って危ないと、慎重な対応をうったえた。未完成の原稿で出版はされず、蛮社の獄のときに役人に見つかって罪の証拠にされた。<br>・『戊戌夢物語』＝高野長英。夢の中の話という形をとって、打ち払いを批判した。「戊戌（つちのえいぬ）」は書いた1838年の干支。<br>・『海国兵談』＝林子平。50年ほど前の寛政の改革のころ、ロシアの南下にそなえて海の守りを固めるべきとうったえたが、松平定信の幕府に罰せられた。<br>💡どれも、外国船への幕府の対応を論じて罰せられた本。このあとアヘン戦争で清がイギリスに負けると、幕府は打払令をやめて薪水給与令を出した。",
+"exp": "1837年、日本の漂流民を送り届けに来たアメリカ船モリソン号を、幕府は<mark class='km'>異国船打払令にもとづいて砲撃</mark>した。これを批判したのが、蘭学を学ぶ仲間の渡辺崋山と高野長英。1839年、幕府は2人を罰した（蛮社の獄）。<br>📋 3つの本のちがい<br>・『慎機論』＝渡辺崋山。打ち払いは外国のうらみを買って危ないと、慎重な対応をうったえた。未完成の原稿で出版はされず、蛮社の獄のときに役人に見つかって罪の証拠にされた。<br>・『戊戌夢物語』＝高野長英。夢の中の話という形をとって、打ち払いを批判した。「戊戌（つちのえいぬ）」は書いた1838年の干支。<br>・『海国兵談』＝林子平。50年ほど前の寛政の改革のころ、ロシアの南下にそなえて海の守りを固めるべきとうったえたが、松平定信の幕府に罰せられた。<br>💡どれも、<mark class='km'>外国船への幕府の対応を論じて罰せられた</mark>本。このあとアヘン戦争で清がイギリスに負けると、幕府は打払令をやめて薪水給与令を出した。",
 "why": [
 "⭕ 慎機論は渡辺崋山、戊戌夢物語は高野長英。",
 "❌ 2つの本の書き手が逆。",
@@ -4710,6 +4710,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612252233"></script><script>if(NAGARE) NAGARE_START();</script>
+<script src="tf.js?v=202612252259"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>

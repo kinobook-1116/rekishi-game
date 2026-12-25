@@ -247,7 +247,7 @@ def tfq(ws,rnd,cname):
                       x=rnd.choice(cand); used.add(x['w'])
                       cx=clue(x)
                       opts.append("「"+base(g['w'])+"」は、"+first(cx[1]))
-                      notes.append("「"+base(g['w'])+"」はまちがい。その説明は「"+base(x['w'])+"」のこと。")
+                      notes.append("「"+base(g['w'])+"」はまちがい。その説明は「<mark class=\"km\">"+base(x['w'])+"</mark>」のこと。")
                       why.append("❌ この説明は「"+base(x['w'])+"」のこと。「"+base(g['w'])+"」は、"+first(g['d']))
                       hx=hk(g['w'],x['w'])
                       if hx and hx not in tabs: tabs.append(hx)
