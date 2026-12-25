@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612251648"></script><script src="admin.js?v=202612251648"></script>
+<<<<<<< ours
+<head><script src="cloud.js?v=202612251649"></script><script src="admin.js?v=202612251649"></script>
+=======
+<head><script src="cloud.js?v=202612251649"></script><script src="admin.js?v=202612251649"></script>
+>>>>>>> theirs
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>平安 分野別ドリル</title>
@@ -178,7 +182,11 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612251648"></script><script src="hubkit.js?v=202612251648"></script><script src="imgsrc.js?v=202612251648"></script><script src="items.js?v=202612251648"></script><script src="maps.js?v=202612251648"></script><script src="cats.js?v=202612251648"></script><script src="junban.js?v=202612251648"></script><script src="stinfo.js?v=202612251648"></script><script src="nagare.js?v=202612251648"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+<<<<<<< ours
+</script><script src="buddy.js?v=202612251649"></script><script src="hubkit.js?v=202612251649"></script><script src="imgsrc.js?v=202612251649"></script><script src="items.js?v=202612251649"></script><script src="maps.js?v=202612251649"></script><script src="cats.js?v=202612251649"></script><script src="junban.js?v=202612251649"></script><script src="stinfo.js?v=202612251649"></script><script src="nagare.js?v=202612251649"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+=======
+</script><script src="buddy.js?v=202612251649"></script><script src="hubkit.js?v=202612251649"></script><script src="imgsrc.js?v=202612251649"></script><script src="items.js?v=202612251649"></script><script src="maps.js?v=202612251649"></script><script src="cats.js?v=202612251649"></script><script src="junban.js?v=202612251649"></script><script src="stinfo.js?v=202612251649"></script><script src="nagare.js?v=202612251649"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+>>>>>>> theirs
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1824,7 +1832,8 @@ const APP = {
 "opts": [
 "浄土教",
 "密教",
-"法華信仰"
+"法華信仰",
+"禅宗"
 ],
 "ans": 0,
 "k": "この教えを何という？",
@@ -1832,7 +1841,8 @@ const APP = {
 "yo": [
 "",
 "「密教」は、ひみつの教えを修行で身につけるとする仏教だよ。",
-"「法華信仰」は、法華経という経典を大切にする信仰だよ。"
+"「法華信仰」は、法華経という経典を大切にする信仰だよ。",
+"「禅宗」は、座禅によって自分の力で悟りを開こうとする仏教だよ。"
 ]
 },
 {
@@ -2170,14 +2180,16 @@ const APP = {
 "choices": [
 "浄土教",
 "密教",
-"法華信仰"
+"法華信仰",
+"禅宗"
 ],
 "k": "この教えを何という？",
 "exp": "<mark class=\"km\">浄土教</mark><br>💡なぜ不安が高まったのか？ ①仏の教えがおとろえて世が乱れる<mark class=\"km\">「末法」の時代</mark>が1052年から始まると信じられた ②地方の反乱や、都での病気・火事・盗賊。この世に希望が持てないので、死んだあと極楽浄土に生まれかわることを願った。<mark class=\"km\">念仏をとなえるだけでよい</mark>というわかりやすさで、貴族から民衆にまで広まった。",
 "yo": [
 "",
 "「密教」は、ひみつの教えを修行で身につけるとする仏教だよ。",
-"「法華信仰」は、法華経という経典を大切にする信仰だよ。"
+"「法華信仰」は、法華経という経典を大切にする信仰だよ。",
+"「禅宗」は、座禅によって自分の力で悟りを開こうとする仏教だよ。"
 ]
 },
 {
@@ -5348,6 +5360,10 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612251648"></script><script>if(NAGARE) NAGARE_START();</script>
+<<<<<<< ours
+<script src="tf.js?v=202612251649"></script><script>if(NAGARE) NAGARE_START();</script>
+=======
+<script src="tf.js?v=202612251649"></script><script>if(NAGARE) NAGARE_START();</script>
+>>>>>>> theirs
 </body>
 </html>

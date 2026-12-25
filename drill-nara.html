@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612251648"></script><script src="admin.js?v=202612251648"></script>
+<<<<<<< ours
+<head><script src="cloud.js?v=202612251649"></script><script src="admin.js?v=202612251649"></script>
+=======
+<head><script src="cloud.js?v=202612251649"></script><script src="admin.js?v=202612251649"></script>
+>>>>>>> theirs
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>奈良 分野別ドリル</title>
@@ -178,7 +182,11 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612251648"></script><script src="hubkit.js?v=202612251648"></script><script src="imgsrc.js?v=202612251648"></script><script src="items.js?v=202612251648"></script><script src="maps.js?v=202612251648"></script><script src="cats.js?v=202612251648"></script><script src="junban.js?v=202612251648"></script><script src="stinfo.js?v=202612251648"></script><script src="nagare.js?v=202612251648"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+<<<<<<< ours
+</script><script src="buddy.js?v=202612251649"></script><script src="hubkit.js?v=202612251649"></script><script src="imgsrc.js?v=202612251649"></script><script src="items.js?v=202612251649"></script><script src="maps.js?v=202612251649"></script><script src="cats.js?v=202612251649"></script><script src="junban.js?v=202612251649"></script><script src="stinfo.js?v=202612251649"></script><script src="nagare.js?v=202612251649"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+=======
+</script><script src="buddy.js?v=202612251649"></script><script src="hubkit.js?v=202612251649"></script><script src="imgsrc.js?v=202612251649"></script><script src="items.js?v=202612251649"></script><script src="maps.js?v=202612251649"></script><script src="cats.js?v=202612251649"></script><script src="junban.js?v=202612251649"></script><script src="stinfo.js?v=202612251649"></script><script src="nagare.js?v=202612251649"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+>>>>>>> theirs
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -269,7 +277,8 @@ const APP = {
 "opts": [
 "道鏡",
 "鑑真",
-"行基"
+"行基",
+"道元"
 ],
 "ans": 0,
 "k": "この僧はだれ？",
@@ -277,7 +286,8 @@ const APP = {
 "yo": [
 "",
 "「鑑真」は、日本の招きに応じた唐の高僧だよ。",
-"「行基」は、民衆の中に入って仏教を説き、各地で池や橋、道をつくった僧だよ。"
+"「行基」は、民衆の中に入って仏教を説き、各地で池や橋、道をつくった僧だよ。",
+"「道元」は、宋で禅を学び、曹洞宗を開いた僧だよ。"
 ]
 },
 {
@@ -568,14 +578,16 @@ const APP = {
 "choices": [
 "道鏡",
 "鑑真",
-"行基"
+"行基",
+"道元"
 ],
 "k": "この僧はだれ？",
 "exp": "<mark class=\"km\">道鏡</mark><br>💡道鏡が天皇の位をねらったとされるできごとで、<mark class=\"km\">仏教の勢力が政治に口を出す</mark>ことが問題になった。のちに桓武天皇が奈良の大寺院から離れて<mark class=\"km\">都を移した理由の一つ</mark>にもなった。",
 "yo": [
 "",
 "「鑑真」は、日本の招きに応じた唐の高僧だよ。",
-"「行基」は、民衆の中に入って仏教を説き、各地で池や橋、道をつくった僧だよ。"
+"「行基」は、民衆の中に入って仏教を説き、各地で池や橋、道をつくった僧だよ。",
+"「道元」は、宋で禅を学び、曹洞宗を開いた僧だよ。"
 ]
 },
 {
@@ -783,7 +795,8 @@ const APP = {
 "opts": [
 "荘園",
 "口分田",
-"条里制"
+"条里制",
+"幕領"
 ],
 "ans": 0,
 "k": "このような土地を何という？",
@@ -791,7 +804,8 @@ const APP = {
 "yo": [
 "",
 "「口分田」は、律令のしくみで、6歳以上の男女にわりあてられた田だよ。",
-"「条里制」は、田をわりあてやすくするため、土地を碁盤の目のように規則正しく区切ったしくみだよ。"
+"「条里制」は、田をわりあてやすくするため、土地を碁盤の目のように規則正しく区切ったしくみだよ。",
+"「幕領」は、江戸幕府が直接おさめた領地だよ（天領）。"
 ]
 },
 {
@@ -1072,14 +1086,16 @@ const APP = {
 "choices": [
 "荘園",
 "口分田",
-"条里制"
+"条里制",
+"幕領"
 ],
 "k": "このような土地を何という？",
 "exp": "<mark class=\"km\">荘園</mark><br>💡<mark class=\"km\">墾田永年私財法で認められた私有地</mark>が、のちの荘園のもとになった。荘園がふえると、<mark class=\"km\">国の土地（公領）と税がへっていった</mark>。律令の国づくり（公地公民）が、少しずつくずれていくことを表している。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：公地公民がくずれていく流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">順</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">できごと</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">なぜ？・どうなった？</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">①</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">公地公民・班田収授の法</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">土地と人は国のもの。戸籍をもとに6歳以上に口分田をあたえ、死ぬと返させた</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">②</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三世一身の法（723年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">人口がふえて口分田が足りなくなったので、新しく開いた田は3代まで持ってよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">③</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">墾田永年私財法（743年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">返す時期が近づくと田があれるので、開いた田はずっと自分のものにしてよいとした</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">④</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">荘園が広がる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">貴族や寺社が開墾して私有地（荘園）をふやし、公地公民のしくみがくずれていった</td></tr></table></div></div>",
 "yo": [
 "",
 "「口分田」は、律令のしくみで、6歳以上の男女にわりあてられた田だよ。",
-"「条里制」は、田をわりあてやすくするため、土地を碁盤の目のように規則正しく区切ったしくみだよ。"
+"「条里制」は、田をわりあてやすくするため、土地を碁盤の目のように規則正しく区切ったしくみだよ。",
+"「幕領」は、江戸幕府が直接おさめた領地だよ（天領）。"
 ]
 },
 {
@@ -1371,7 +1387,8 @@ const APP = {
 "opts": [
 "天平文化",
 "白鳳文化",
-"飛鳥文化"
+"飛鳥文化",
+"国風文化"
 ],
 "ans": 0,
 "k": "この文化の名前は？",
@@ -1379,7 +1396,8 @@ const APP = {
 "yo": [
 "",
 "「白鳳文化」は、7世紀後半から8世紀はじめ、天武・持統天皇のころに栄えた文化だよ。",
-"「飛鳥文化」は、7世紀前半、朝廷のあった奈良盆地南部を中心に栄えた、日本で最初の仏教文化だよ。"
+"「飛鳥文化」は、7世紀前半、朝廷のあった奈良盆地南部を中心に栄えた、日本で最初の仏教文化だよ。",
+"「国風文化」は、10世紀から11世紀ごろ、唐の文化をもとに、日本の風土や人々の感覚に合うように生まれた、はなやかで優美な貴族の文化だよ。"
 ]
 },
 {
@@ -1405,7 +1423,8 @@ const APP = {
 "opts": [
 "行基",
 "鑑真",
-"道鏡"
+"道鏡",
+"親鸞"
 ],
 "ans": 0,
 "k": "この僧はだれ？",
@@ -1413,7 +1432,8 @@ const APP = {
 "yo": [
 "",
 "「鑑真」は、日本の招きに応じた唐の高僧だよ。",
-"「道鏡」は、奈良時代後半、女性の天皇（称徳天皇）の信頼を得て、大きな力をふるった僧だよ。"
+"「道鏡」は、奈良時代後半、女性の天皇（称徳天皇）の信頼を得て、大きな力をふるった僧だよ。",
+"「親鸞」は、法然の弟子で、浄土真宗（一向宗）を開いた僧だよ。"
 ]
 },
 {
@@ -1439,7 +1459,8 @@ const APP = {
 "opts": [
 "万葉がな",
 "木簡",
-"金印"
+"金印",
+"漢文"
 ],
 "ans": 0,
 "k": "これを何という？",
@@ -1447,7 +1468,8 @@ const APP = {
 "yo": [
 "",
 "「木簡」は、文字を墨で書いた細長い木の札だよ。",
-"「金印」は、「漢委奴国王」の五文字がきざまれた、金でできた印だよ。"
+"「金印」は、「漢委奴国王」の五文字がきざまれた、金でできた印だよ。",
+"「漢文」は、漢字だけで書かれた、中国の書き言葉の文章だよ。"
 ]
 },
 {
@@ -1527,7 +1549,8 @@ const APP = {
 "opts": [
 "校倉造",
 "竪穴住居",
-"高床倉庫"
+"高床倉庫",
+"寝殿造"
 ],
 "ans": 0,
 "k": "このつくりを何という？",
@@ -1535,7 +1558,8 @@ const APP = {
 "yo": [
 "",
 "「竪穴住居」は、地面を数十センチほり下げて床にし、柱を立てて草や木の皮で屋根をふいた住まいだよ。",
-"「高床倉庫」は、床を地面から高くした、米をたくわえる建物だよ。"
+"「高床倉庫」は、床を地面から高くした、米をたくわえる建物だよ。",
+"「寝殿造」は、平安時代の貴族の屋敷のつくりだよ。"
 ]
 },
 {
@@ -1543,7 +1567,8 @@ const APP = {
 "opts": [
 "大仏",
 "釈迦三尊像",
-"興福寺の阿修羅像"
+"興福寺の阿修羅像",
+"金剛力士像"
 ],
 "ans": 0,
 "k": "この像の名前は？",
@@ -1551,7 +1576,8 @@ const APP = {
 "yo": [
 "",
 "「釈迦三尊像」は、法隆寺の金堂にある仏像だよ。",
-"「興福寺の阿修羅像」は、奈良の興福寺にある、3つの顔と6本のうでをもつ仏像だよ。"
+"「興福寺の阿修羅像」は、奈良の興福寺にある、3つの顔と6本のうでをもつ仏像だよ。",
+"「金剛力士像」は、東大寺南大門の左右に立つ、高さ約8mの仁王像だよ。"
 ]
 },
 {
@@ -1663,14 +1689,16 @@ const APP = {
 "choices": [
 "行基",
 "鑑真",
-"道鏡"
+"道鏡",
+"親鸞"
 ],
 "k": "この僧はだれ？",
 "exp": "<mark class=\"km\">行基</mark><br>💡<mark class=\"km\">はじめは、朝廷のゆるしなく民衆に仏教を広めた</mark>ため、活動を禁じられた。しかし、行基を信じる多くの<mark class=\"km\">民衆の力が大仏づくりに必要だった</mark>ので、朝廷は行基を大僧正にして協力を求めた。",
 "yo": [
 "",
 "「鑑真」は、日本の招きに応じた唐の高僧だよ。",
-"「道鏡」は、奈良時代後半、女性の天皇（称徳天皇）の信頼を得て、大きな力をふるった僧だよ。"
+"「道鏡」は、奈良時代後半、女性の天皇（称徳天皇）の信頼を得て、大きな力をふるった僧だよ。",
+"「親鸞」は、法然の弟子で、浄土真宗（一向宗）を開いた僧だよ。"
 ]
 },
 {
@@ -1684,14 +1712,16 @@ const APP = {
 "choices": [
 "校倉造",
 "竪穴住居",
-"高床倉庫"
+"高床倉庫",
+"寝殿造"
 ],
 "k": "このつくりを何という？",
 "exp": "<mark class=\"km\">校倉造</mark><br>💡木材を組み合わせたかべは、湿気の多い日は木がふくらんですき間がとじ、かわいた日は木がちぢんで風が通る、ともいわれる。そのため<mark class=\"km\">宝物を守るのに向いていた</mark>と考えられ、<mark class=\"km\">正倉院の宝物</mark>は1200年以上も残った。",
 "yo": [
 "",
 "「竪穴住居」は、地面を数十センチほり下げて床にし、柱を立てて草や木の皮で屋根をふいた住まいだよ。",
-"「高床倉庫」は、床を地面から高くした、米をたくわえる建物だよ。"
+"「高床倉庫」は、床を地面から高くした、米をたくわえる建物だよ。",
+"「寝殿造」は、平安時代の貴族の屋敷のつくりだよ。"
 ]
 },
 {
@@ -1705,14 +1735,16 @@ const APP = {
 "choices": [
 "天平文化",
 "白鳳文化",
-"飛鳥文化"
+"飛鳥文化",
+"国風文化"
 ],
 "k": "この文化の名前は？",
 "exp": "<mark class=\"km\">天平文化</mark><br>💡遣唐使を通して唐の文化が入り、さらに唐を通じてインド・西アジアの影響も伝わった、<mark class=\"km\">国際色ゆたかな文化</mark>。<mark class=\"km\">仏教を中心に</mark>、平城京の貴族たちが担い手だった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>文化</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>時期</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>代表</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>飛鳥文化</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀前半（聖徳太子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>法隆寺</span></td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>白鳳文化</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀後半（天武・持統）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">薬師寺・高松塚古墳</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>天平文化</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀（聖武天皇）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺の大仏・正倉院</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：飛鳥・白鳳・天平・国風文化</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">飛鳥文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">白鳳文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国風文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>時期</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀前半（聖徳太子のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀後半〜8世紀はじめ（天武・持統天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀（聖武天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10〜11世紀（藤原氏のころ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>特徴</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">若々しく明るい仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の影響が強い、国際的な仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">遣唐使の停止後に育った、日本風の貴族の文化</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>代表</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>法隆寺</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高松塚古墳の壁画・薬師寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺の大仏・正倉院</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字・源氏物語・平等院鳳凰堂</td></tr></table></div></div>",
 "yo": [
 "",
 "「白鳳文化」は、7世紀後半から8世紀はじめ、天武・持統天皇のころに栄えた文化だよ。",
-"「飛鳥文化」は、7世紀前半、朝廷のあった奈良盆地南部を中心に栄えた、日本で最初の仏教文化だよ。"
+"「飛鳥文化」は、7世紀前半、朝廷のあった奈良盆地南部を中心に栄えた、日本で最初の仏教文化だよ。",
+"「国風文化」は、10世紀から11世紀ごろ、唐の文化をもとに、日本の風土や人々の感覚に合うように生まれた、はなやかで優美な貴族の文化だよ。"
 ]
 },
 {
@@ -1841,14 +1873,16 @@ const APP = {
 "choices": [
 "大仏",
 "釈迦三尊像",
-"興福寺の阿修羅像"
+"興福寺の阿修羅像",
+"金剛力士像"
 ],
 "k": "この像の名前は？",
 "exp": "<mark class=\"km\">大仏</mark><br>💡大仏づくりには大量の銅が必要で、国中から集められた。<mark class=\"km\">民衆の中で人気のあった僧</mark>・行基が協力したことで、多くの人々が工事に参加した。開眼の儀式には、インドや中国の僧も参加した、<mark class=\"km\">国際的な大行事</mark>だった。",
 "yo": [
 "",
 "「釈迦三尊像」は、法隆寺の金堂にある仏像だよ。",
-"「興福寺の阿修羅像」は、奈良の興福寺にある、3つの顔と6本のうでをもつ仏像だよ。"
+"「興福寺の阿修羅像」は、奈良の興福寺にある、3つの顔と6本のうでをもつ仏像だよ。",
+"「金剛力士像」は、東大寺南大門の左右に立つ、高さ約8mの仁王像だよ。"
 ]
 },
 {
@@ -1954,14 +1988,16 @@ const APP = {
 "choices": [
 "万葉がな",
 "木簡",
-"金印"
+"金印",
+"漢文"
 ],
 "k": "これを何という？",
 "exp": "<mark class=\"km\">万葉がな</mark><br>💡<mark class=\"km\">漢字の音や訓を借りて</mark>、日本語の音をそのまま書き表した。たとえば「山」を「也末」と書くなど。この万葉がなをくずしたりして、のちに<mark class=\"km\">ひらがなやカタカナが生まれた</mark>。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：奈良時代の書物</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>古事記</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本書紀</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>風土記</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>万葉集</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>できた年</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">712年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">720年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>8世紀</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀後半</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>中身</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から推古天皇までの歴史</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から持統天皇までの国の歴史（漢文）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国ごとの地名の由来・産物・言い伝え</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇から防人・農民まで、約4500首の歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>ポイント</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稗田阿礼が覚えていたことを太安万侶がまとめた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の正式な歴史書</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方のようすがわかる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">万葉がなで書かれ、山上憶良の貧窮問答歌も入る</td></tr></table></div></div>",
 "yo": [
 "",
 "「木簡」は、文字を墨で書いた細長い木の札だよ。",
-"「金印」は、「漢委奴国王」の五文字がきざまれた、金でできた印だよ。"
+"「金印」は、「漢委奴国王」の五文字がきざまれた、金でできた印だよ。",
+"「漢文」は、漢字だけで書かれた、中国の書き言葉の文章だよ。"
 ]
 },
 {
@@ -2252,7 +2288,8 @@ const APP = {
 "opts": [
 "鑑真",
 "道鏡",
-"行基"
+"行基",
+"空海"
 ],
 "ans": 0,
 "k": "この僧はだれ？",
@@ -2260,7 +2297,8 @@ const APP = {
 "yo": [
 "",
 "「道鏡」は、奈良時代後半、女性の天皇（称徳天皇）の信頼を得て、大きな力をふるった僧だよ。",
-"「行基」は、民衆の中に入って仏教を説き、各地で池や橋、道をつくった僧だよ。"
+"「行基」は、民衆の中に入って仏教を説き、各地で池や橋、道をつくった僧だよ。",
+"「空海」は、9世紀はじめに唐で密教を学び、帰国して真言宗を開いた僧だよ。"
 ]
 },
 {
@@ -2405,14 +2443,16 @@ const APP = {
 "choices": [
 "鑑真",
 "道鏡",
-"行基"
+"行基",
+"空海"
 ],
 "k": "この僧はだれ？",
 "exp": "<mark class=\"km\">鑑真</mark><br>💡当時の日本には、正式に僧になるための<mark class=\"km\">きまり（戒律）を授けられる人がいなかった</mark>。そこで朝廷は唐から高僧を招こうとし、鑑真がそれに応えた。何度も航海に失敗し、<mark class=\"km\">目が見えなくなっても日本に来た</mark>ことで知られる。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：遣隋使と遣唐使</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>遣隋使</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>遣唐使</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>相手の国</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>おもな時期</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">600年ごろ〜（607年に小野妹子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">630年〜（894年に停止）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>目的</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">対等な国のつきあいを求め、進んだ制度や文化を学ぶ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">律令・仏教・文化を学ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">関わりの深い人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小野妹子</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">阿倍仲麻呂（唐で役人に）、鑑真（帰りの船で唐から来日した僧）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>その後</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋がほろびて唐へ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">菅原道真の意見で停止 → 日本風の国風文化が育つ</td></tr></table></div></div>",
 "yo": [
 "",
 "「道鏡」は、奈良時代後半、女性の天皇（称徳天皇）の信頼を得て、大きな力をふるった僧だよ。",
-"「行基」は、民衆の中に入って仏教を説き、各地で池や橋、道をつくった僧だよ。"
+"「行基」は、民衆の中に入って仏教を説き、各地で池や橋、道をつくった僧だよ。",
+"「空海」は、9世紀はじめに唐で密教を学び、帰国して真言宗を開いた僧だよ。"
 ]
 }
 ]
@@ -4172,6 +4212,10 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612251648"></script><script>if(NAGARE) NAGARE_START();</script>
+<<<<<<< ours
+<script src="tf.js?v=202612251649"></script><script>if(NAGARE) NAGARE_START();</script>
+=======
+<script src="tf.js?v=202612251649"></script><script>if(NAGARE) NAGARE_START();</script>
+>>>>>>> theirs
 </body>
 </html>

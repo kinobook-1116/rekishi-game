@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612251648"></script><script src="admin.js?v=202612251648"></script>
+<<<<<<< ours
+<head><script src="cloud.js?v=202612251649"></script><script src="admin.js?v=202612251649"></script>
+=======
+<head><script src="cloud.js?v=202612251649"></script><script src="admin.js?v=202612251649"></script>
+>>>>>>> theirs
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>室町 分野別ドリル</title>
@@ -178,7 +182,11 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612251648"></script><script src="hubkit.js?v=202612251648"></script><script src="imgsrc.js?v=202612251648"></script><script src="items.js?v=202612251648"></script><script src="maps.js?v=202612251648"></script><script src="cats.js?v=202612251648"></script><script src="junban.js?v=202612251648"></script><script src="stinfo.js?v=202612251648"></script><script src="nagare.js?v=202612251648"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+<<<<<<< ours
+</script><script src="buddy.js?v=202612251649"></script><script src="hubkit.js?v=202612251649"></script><script src="imgsrc.js?v=202612251649"></script><script src="items.js?v=202612251649"></script><script src="maps.js?v=202612251649"></script><script src="cats.js?v=202612251649"></script><script src="junban.js?v=202612251649"></script><script src="stinfo.js?v=202612251649"></script><script src="nagare.js?v=202612251649"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+=======
+</script><script src="buddy.js?v=202612251649"></script><script src="hubkit.js?v=202612251649"></script><script src="imgsrc.js?v=202612251649"></script><script src="items.js?v=202612251649"></script><script src="maps.js?v=202612251649"></script><script src="cats.js?v=202612251649"></script><script src="junban.js?v=202612251649"></script><script src="stinfo.js?v=202612251649"></script><script src="nagare.js?v=202612251649"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+>>>>>>> theirs
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -2534,7 +2542,8 @@ const APP = {
 "opts": [
 "中継貿易",
 "勘合貿易",
-"日宋貿易"
+"日宋貿易",
+"朱印船貿易"
 ],
 "ans": 0,
 "k": "この貿易を何という？",
@@ -2542,7 +2551,8 @@ const APP = {
 "yo": [
 "",
 "「勘合貿易」は、足利義満が始めた、中国の明との貿易だよ（日明貿易）。",
-"「日宋貿易」は、平清盛が力を入れた、中国との貿易だよ。"
+"「日宋貿易」は、平清盛が力を入れた、中国との貿易だよ。",
+"「朱印船貿易」は、江戸時代のはじめ、徳川家康が海外へ行くことを許す朱印状をあたえた船による貿易だよ。"
 ]
 },
 {
@@ -2550,7 +2560,8 @@ const APP = {
 "opts": [
 "勘合貿易",
 "中継貿易",
-"日宋貿易"
+"日宋貿易",
+"朱印船貿易"
 ],
 "ans": 0,
 "k": "この貿易を何という？",
@@ -2558,7 +2569,8 @@ const APP = {
 "yo": [
 "",
 "「中継貿易」は、ある国から買い入れた品物を、手を加えずにほかの国へ売る貿易だよ。",
-"「日宋貿易」は、平清盛が力を入れた、中国との貿易だよ。"
+"「日宋貿易」は、平清盛が力を入れた、中国との貿易だよ。",
+"「朱印船貿易」は、江戸時代のはじめ、徳川家康が海外へ行くことを許す朱印状をあたえた船による貿易だよ。"
 ]
 },
 {
@@ -2566,7 +2578,8 @@ const APP = {
 "opts": [
 "琉球王国",
 "シャム",
-"ルソン"
+"ルソン",
+"高麗"
 ],
 "ans": 0,
 "k": "この国の名前は？",
@@ -2574,7 +2587,8 @@ const APP = {
 "yo": [
 "",
 "「シャム」は、今のタイの古いよび名だよ。",
-"「ルソン」は、今のフィリピンの島。東南アジアの貿易の拠点の一つだよ。"
+"「ルソン」は、今のフィリピンの島。東南アジアの貿易の拠点の一つだよ。",
+"「高麗」は、10世紀前半に朝鮮半島を統一した国だよ。"
 ]
 },
 {
@@ -2614,14 +2628,16 @@ const APP = {
 "choices": [
 "勘合貿易",
 "中継貿易",
-"日宋貿易"
+"日宋貿易",
+"朱印船貿易"
 ],
 "k": "この貿易を何という？",
 "exp": "<mark class=\"km\">勘合貿易</mark><br>💡平安末の日宋貿易とくらべよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日宋貿易</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日明（勘合）貿易</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>始めた人</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>平清盛</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">足利義満</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">形</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">商人による貿易</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">朝貢の形（日本国王として）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>輸入品</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">宋銭・陶磁器・書物</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">明銭（永楽通宝）・生糸・絹織物</td></tr></table></div>どちらも<mark class=\"km\">中国のお金が大量に入り</mark>、<mark class=\"km\">日本の商業が発達するもと</mark>になった。",
 "yo": [
 "",
 "「中継貿易」は、ある国から買い入れた品物を、手を加えずにほかの国へ売る貿易だよ。",
-"「日宋貿易」は、平清盛が力を入れた、中国との貿易だよ。"
+"「日宋貿易」は、平清盛が力を入れた、中国との貿易だよ。",
+"「朱印船貿易」は、江戸時代のはじめ、徳川家康が海外へ行くことを許す朱印状をあたえた船による貿易だよ。"
 ]
 },
 {
@@ -2704,14 +2720,16 @@ const APP = {
 "choices": [
 "琉球王国",
 "シャム",
-"ルソン"
+"ルソン",
+"高麗"
 ],
 "k": "この国の名前は？",
 "exp": "<mark class=\"km\">琉球王国</mark><br>💡山が少なく、売れる産物が多くない島国だったが、<mark class=\"km\">海の道の真ん中という場所を生かして</mark>中継貿易で栄えた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>どこから</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>何を</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>日本</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">刀剣・扇</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>中国</span>（明）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">生糸・陶磁器</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>東南アジア</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">こしょう・象牙</td></tr></table></div>それぞれの品を別の国へ売った。",
 "yo": [
 "",
 "「シャム」は、今のタイの古いよび名だよ。",
-"「ルソン」は、今のフィリピンの島。東南アジアの貿易の拠点の一つだよ。"
+"「ルソン」は、今のフィリピンの島。東南アジアの貿易の拠点の一つだよ。",
+"「高麗」は、10世紀前半に朝鮮半島を統一した国だよ。"
 ]
 },
 {
@@ -2725,14 +2743,16 @@ const APP = {
 "choices": [
 "中継貿易",
 "勘合貿易",
-"日宋貿易"
+"日宋貿易",
+"朱印船貿易"
 ],
 "k": "この貿易を何という？",
 "exp": "<mark class=\"km\">中継貿易</mark><br>💡自分の国の産物ではなく「<mark class=\"km\">よその品を運んで売る</mark>」ことでもうける貿易。琉球は日本・中国・朝鮮・東南アジアの間にあるという<mark class=\"km\">場所を生かした</mark>。",
 "yo": [
 "",
 "「勘合貿易」は、足利義満が始めた、中国の明との貿易だよ（日明貿易）。",
-"「日宋貿易」は、平清盛が力を入れた、中国との貿易だよ。"
+"「日宋貿易」は、平清盛が力を入れた、中国との貿易だよ。",
+"「朱印船貿易」は、江戸時代のはじめ、徳川家康が海外へ行くことを許す朱印状をあたえた船による貿易だよ。"
 ]
 },
 {
@@ -3158,7 +3178,8 @@ const APP = {
 "opts": [
 "西陣織",
 "博多織",
-"結城紬"
+"結城紬",
+"大島紬"
 ],
 "ans": [
 0
@@ -3167,12 +3188,14 @@ const APP = {
 "why": [
 "⭕ 西軍の本陣があった西陣で織られる絹織物。",
 "❌ 博多織は福岡の織物。",
-"❌ 結城紬は茨城県・栃木県の織物。"
+"❌ 結城紬は茨城県・栃木県の織物。",
+"❌ 大島紬は鹿児島県の織物。"
 ],
 "yo": [
 "",
 "博多織は福岡の織物だよ。",
-"結城紬は茨城県・栃木県の織物だよ。"
+"結城紬は茨城県・栃木県の織物だよ。",
+"大島紬は鹿児島県の織物だよ。"
 ]
 },
 {
@@ -4578,6 +4601,10 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612251648"></script><script>if(NAGARE) NAGARE_START();</script>
+<<<<<<< ours
+<script src="tf.js?v=202612251649"></script><script>if(NAGARE) NAGARE_START();</script>
+=======
+<script src="tf.js?v=202612251649"></script><script>if(NAGARE) NAGARE_START();</script>
+>>>>>>> theirs
 </body>
 </html>

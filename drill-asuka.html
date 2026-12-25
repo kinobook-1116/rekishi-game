@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612251648"></script><script src="admin.js?v=202612251648"></script>
+<<<<<<< ours
+<head><script src="cloud.js?v=202612251649"></script><script src="admin.js?v=202612251649"></script>
+=======
+<head><script src="cloud.js?v=202612251649"></script><script src="admin.js?v=202612251649"></script>
+>>>>>>> theirs
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>飛鳥 分野別ドリル</title>
@@ -178,7 +182,11 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612251648"></script><script src="hubkit.js?v=202612251648"></script><script src="imgsrc.js?v=202612251648"></script><script src="items.js?v=202612251648"></script><script src="maps.js?v=202612251648"></script><script src="cats.js?v=202612251648"></script><script src="junban.js?v=202612251648"></script><script src="stinfo.js?v=202612251648"></script><script src="nagare.js?v=202612251648"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+<<<<<<< ours
+</script><script src="buddy.js?v=202612251649"></script><script src="hubkit.js?v=202612251649"></script><script src="imgsrc.js?v=202612251649"></script><script src="items.js?v=202612251649"></script><script src="maps.js?v=202612251649"></script><script src="cats.js?v=202612251649"></script><script src="junban.js?v=202612251649"></script><script src="stinfo.js?v=202612251649"></script><script src="nagare.js?v=202612251649"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+=======
+</script><script src="buddy.js?v=202612251649"></script><script src="hubkit.js?v=202612251649"></script><script src="imgsrc.js?v=202612251649"></script><script src="items.js?v=202612251649"></script><script src="maps.js?v=202612251649"></script><script src="cats.js?v=202612251649"></script><script src="junban.js?v=202612251649"></script><script src="stinfo.js?v=202612251649"></script><script src="nagare.js?v=202612251649"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+>>>>>>> theirs
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -251,7 +259,8 @@ const APP = {
 "opts": [
 "蘇我氏",
 "大伴氏",
-"中臣氏"
+"中臣氏",
+"藤原氏"
 ],
 "ans": 0,
 "k": "この豪族は何氏？",
@@ -259,7 +268,8 @@ const APP = {
 "yo": [
 "",
 "「大伴氏」は、ヤマト政権で、軍事を受けもった有力な豪族だよ。",
-"「中臣氏」は、ヤマト政権で、神々のまつりを受けもった豪族だよ。"
+"「中臣氏」は、ヤマト政権で、神々のまつりを受けもった豪族だよ。",
+"「藤原氏」は、中臣鎌足の子孫の一族。娘を天皇のきさきにし、生まれた皇子を天皇に立てて、その祖父として摂政や関白の地位を独占したよ。"
 ]
 },
 {
@@ -321,7 +331,8 @@ const APP = {
 "opts": [
 "藤原京",
 "難波宮",
-"大津宮"
+"大津宮",
+"平安京"
 ],
 "ans": 0,
 "k": "この都の名前は？",
@@ -329,7 +340,8 @@ const APP = {
 "yo": [
 "",
 "「難波宮」は、大化の改新のあと、孝徳天皇が今の大阪に置いた宮だよ。",
-"「大津宮」は、中大兄皇子（天智天皇）が、今の滋賀県大津市に移した都だよ。"
+"「大津宮」は、中大兄皇子（天智天皇）が、今の滋賀県大津市に移した都だよ。",
+"「平安京」は、今の京都市にあった都。唐の長安にならった碁盤の目のような町割りで、明治のはじめに東京へ移るまで、1000年以上にわたり都でありつづけたよ。"
 ]
 },
 {
@@ -606,14 +618,16 @@ const APP = {
 "choices": [
 "藤原京",
 "難波宮",
-"大津宮"
+"大津宮",
+"平安京"
 ],
 "k": "この都の名前は？",
 "exp": "<mark class=\"km\">藤原京</mark><br>💡それまでは天皇がかわるたびに宮をうつしていたが、藤原京は、天皇の宮のまわりに役人や人々が住む、<mark class=\"km\">長く使うため</mark>の本格的な都だった。天皇中心の国づくりが進み、役人が都に集まるようになったことを表している。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：天智天皇・天武天皇・持統天皇</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天智天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天武天皇</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">持統天皇</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>どんな人</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大化の改新を進めた中大兄皇子が即位</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天智天皇の弟（大海人皇子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇のきさき</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>したこと</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">白村江の戦いで敗れたあと、九州などの守りを固めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">壬申の乱に勝って即位し、天皇中心の国づくりを進めた（富本銭）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天武天皇の国づくりを引きつぎ、藤原京に都をうつした</td></tr></table></div></div>",
 "yo": [
 "",
 "「難波宮」は、大化の改新のあと、孝徳天皇が今の大阪に置いた宮だよ。",
-"「大津宮」は、中大兄皇子（天智天皇）が、今の滋賀県大津市に移した都だよ。"
+"「大津宮」は、中大兄皇子（天智天皇）が、今の滋賀県大津市に移した都だよ。",
+"「平安京」は、今の京都市にあった都。唐の長安にならった碁盤の目のような町割りで、明治のはじめに東京へ移るまで、1000年以上にわたり都でありつづけたよ。"
 ]
 },
 {
@@ -742,14 +756,16 @@ const APP = {
 "choices": [
 "蘇我氏",
 "大伴氏",
-"中臣氏"
+"中臣氏",
+"藤原氏"
 ],
 "k": "この豪族は何氏？",
 "exp": "<mark class=\"km\">蘇我氏</mark><br>💡蘇我氏は<mark class=\"km\">娘を天皇のきさきにして</mark>、天皇の親せきとして力を強めた。馬子は聖徳太子と協力したが、その孫の入鹿が太子の子（山背大兄王）の一族をほろぼすなど勢いが強すぎたため、中大兄皇子と中臣鎌足にたおされた（大化の改新）。",
 "yo": [
 "",
 "「大伴氏」は、ヤマト政権で、軍事を受けもった有力な豪族だよ。",
-"「中臣氏」は、ヤマト政権で、神々のまつりを受けもった豪族だよ。"
+"「中臣氏」は、ヤマト政権で、神々のまつりを受けもった豪族だよ。",
+"「藤原氏」は、中臣鎌足の子孫の一族。娘を天皇のきさきにし、生まれた皇子を天皇に立てて、その祖父として摂政や関白の地位を独占したよ。"
 ]
 },
 {
@@ -1431,7 +1447,8 @@ const APP = {
 "opts": [
 "法隆寺",
 "四天王寺",
-"飛鳥寺"
+"飛鳥寺",
+"東大寺"
 ],
 "ans": 0,
 "k": "この寺の名前は？",
@@ -1439,7 +1456,8 @@ const APP = {
 "yo": [
 "",
 "「四天王寺」は、聖徳太子が大阪に建てたと伝えられる寺だよ。",
-"「飛鳥寺」は、蘇我馬子が建てた、日本で最初の本格的な寺だよ。"
+"「飛鳥寺」は、蘇我馬子が建てた、日本で最初の本格的な寺だよ。",
+"「東大寺」は、奈良にある、聖武天皇が建てた寺だよ。"
 ]
 },
 {
@@ -1536,14 +1554,16 @@ const APP = {
 "choices": [
 "法隆寺",
 "四天王寺",
-"飛鳥寺"
+"飛鳥寺",
+"東大寺"
 ],
 "k": "この寺の名前は？",
 "exp": "<mark class=\"km\">法隆寺</mark><br>💡<mark class=\"km\">聖徳太子の住まいがあった斑鳩</mark>に建てられた。一度焼けて建て直されたと考えられているが、それでも1300年以上前の建物が今も残っている。金堂の釈迦三尊像など、飛鳥文化を代表する仏像が多い。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：飛鳥・白鳳・天平・国風文化</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">飛鳥文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">白鳳文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国風文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>時期</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀前半（聖徳太子のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀後半〜8世紀はじめ（天武・持統天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀（聖武天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10〜11世紀（藤原氏のころ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>特徴</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">若々しく明るい仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の影響が強い、国際的な仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">遣唐使の停止後に育った、日本風の貴族の文化</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>代表</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>法隆寺</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高松塚古墳の壁画・薬師寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺の大仏・正倉院</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字・源氏物語・平等院鳳凰堂</td></tr></table></div></div>",
 "yo": [
 "",
 "「四天王寺」は、聖徳太子が大阪に建てたと伝えられる寺だよ。",
-"「飛鳥寺」は、蘇我馬子が建てた、日本で最初の本格的な寺だよ。"
+"「飛鳥寺」は、蘇我馬子が建てた、日本で最初の本格的な寺だよ。",
+"「東大寺」は、奈良にある、聖武天皇が建てた寺だよ。"
 ]
 }
 ],
@@ -3987,6 +4007,10 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612251648"></script><script>if(NAGARE) NAGARE_START();</script>
+<<<<<<< ours
+<script src="tf.js?v=202612251649"></script><script>if(NAGARE) NAGARE_START();</script>
+=======
+<script src="tf.js?v=202612251649"></script><script>if(NAGARE) NAGARE_START();</script>
+>>>>>>> theirs
 </body>
 </html>

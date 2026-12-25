@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612251648"></script><script src="admin.js?v=202612251648"></script>
+<<<<<<< ours
+<head><script src="cloud.js?v=202612251649"></script><script src="admin.js?v=202612251649"></script>
+=======
+<head><script src="cloud.js?v=202612251649"></script><script src="admin.js?v=202612251649"></script>
+>>>>>>> theirs
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>原始・古墳 分野別ドリル</title>
@@ -178,7 +182,11 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612251648"></script><script src="hubkit.js?v=202612251648"></script><script src="imgsrc.js?v=202612251648"></script><script src="items.js?v=202612251648"></script><script src="maps.js?v=202612251648"></script><script src="cats.js?v=202612251648"></script><script src="junban.js?v=202612251648"></script><script src="stinfo.js?v=202612251648"></script><script src="nagare.js?v=202612251648"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+<<<<<<< ours
+</script><script src="buddy.js?v=202612251649"></script><script src="hubkit.js?v=202612251649"></script><script src="imgsrc.js?v=202612251649"></script><script src="items.js?v=202612251649"></script><script src="maps.js?v=202612251649"></script><script src="cats.js?v=202612251649"></script><script src="junban.js?v=202612251649"></script><script src="stinfo.js?v=202612251649"></script><script src="nagare.js?v=202612251649"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+=======
+</script><script src="buddy.js?v=202612251649"></script><script src="hubkit.js?v=202612251649"></script><script src="imgsrc.js?v=202612251649"></script><script src="items.js?v=202612251649"></script><script src="maps.js?v=202612251649"></script><script src="cats.js?v=202612251649"></script><script src="junban.js?v=202612251649"></script><script src="stinfo.js?v=202612251649"></script><script src="nagare.js?v=202612251649"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+>>>>>>> theirs
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -233,7 +241,8 @@ const APP = {
 "opts": [
 "環濠集落",
 "古墳",
-"貝塚"
+"貝塚",
+"高床倉庫"
 ],
 "ans": 0,
 "k": "これを何という？",
@@ -241,7 +250,8 @@ const APP = {
 "yo": [
 "",
 "「古墳」は、土を高くもり上げてつくった、王や豪族の墓だよ。",
-"「貝塚」は、縄文時代の人々が食べた貝のからや、魚・けものの骨、こわれた土器などをすてた場所が、積み重なって残った遺跡だよ。"
+"「貝塚」は、縄文時代の人々が食べた貝のからや、魚・けものの骨、こわれた土器などをすてた場所が、積み重なって残った遺跡だよ。",
+"「高床倉庫」は、床を地面から高くした、米をたくわえる建物だよ。"
 ]
 },
 {
@@ -301,7 +311,8 @@ const APP = {
 "opts": [
 "大仙古墳",
 "稲荷山古墳",
-"江田船山古墳"
+"江田船山古墳",
+"石舞台古墳"
 ],
 "ans": 0,
 "k": "この古墳の名前は？",
@@ -309,7 +320,8 @@ const APP = {
 "yo": [
 "",
 "「稲荷山古墳」は、埼玉県にある前方後円墳だよ。",
-"「江田船山古墳」は、熊本県にある古墳。「ワカタケル大王」と読める名をきざんだ鉄刀が見つかり、ヤマト政権の力が九州までおよんでいたことがわかったよ。"
+"「江田船山古墳」は、熊本県にある古墳。「ワカタケル大王」と読める名をきざんだ鉄刀が見つかり、ヤマト政権の力が九州までおよんでいたことがわかったよ。",
+"「石舞台古墳」は、大きな石を組んだ石室が外に出ている、奈良県の古墳だよ。"
 ]
 },
 {
@@ -393,14 +405,16 @@ const APP = {
 "choices": [
 "環濠集落",
 "古墳",
-"貝塚"
+"貝塚",
+"高床倉庫"
 ],
 "k": "これを何という？",
 "exp": "<mark class=\"km\">環濠集落</mark><br>💡米づくりで、<mark class=\"km\">米や土地、水をめぐるむらどうしの争い</mark>がおきたことを示す。縄文時代のむらにはこのような守りはなく、弥生時代になって<mark class=\"km\">戦いがふえた</mark>ことがわかる。代表が吉野ヶ里遺跡。",
 "yo": [
 "",
 "「古墳」は、土を高くもり上げてつくった、王や豪族の墓だよ。",
-"「貝塚」は、縄文時代の人々が食べた貝のからや、魚・けものの骨、こわれた土器などをすてた場所が、積み重なって残った遺跡だよ。"
+"「貝塚」は、縄文時代の人々が食べた貝のからや、魚・けものの骨、こわれた土器などをすてた場所が、積み重なって残った遺跡だよ。",
+"「高床倉庫」は、床を地面から高くした、米をたくわえる建物だよ。"
 ]
 },
 {
@@ -675,7 +689,8 @@ const APP = {
 "opts": [
 "貝塚",
 "古墳",
-"環濠集落"
+"環濠集落",
+"竪穴住居"
 ],
 "ans": 0,
 "k": "これを何という？",
@@ -683,7 +698,8 @@ const APP = {
 "yo": [
 "",
 "「古墳」は、土を高くもり上げてつくった、王や豪族の墓だよ。",
-"「環濠集落」は、ふだんくらす平地などで、まわりを深い堀でぐるりとかこんだ弥生時代のむらだよ。"
+"「環濠集落」は、ふだんくらす平地などで、まわりを深い堀でぐるりとかこんだ弥生時代のむらだよ。",
+"「竪穴住居」は、地面を数十センチほり下げて床にし、柱を立てて草や木の皮で屋根をふいた住まいだよ。"
 ]
 },
 {
@@ -727,7 +743,8 @@ const APP = {
 "opts": [
 "渡来人",
 "大王",
-"豪族"
+"豪族",
+"南蛮人"
 ],
 "ans": 0,
 "k": "このような人々を何という？",
@@ -735,7 +752,8 @@ const APP = {
 "yo": [
 "",
 "「大王」は、ヤマト政権の中心となった、もっとも有力な豪族の長だよ。",
-"「豪族」は、その土地で大きな力をもった有力な一族だよ（とその長）。"
+"「豪族」は、その土地で大きな力をもった有力な一族だよ（とその長）。",
+"「南蛮人」は、戦国時代の日本人が、南の海からやって来たポルトガル人やスペイン人をよんだ言葉だよ。"
 ]
 },
 {
@@ -937,14 +955,16 @@ const APP = {
 "choices": [
 "渡来人",
 "大王",
-"豪族"
+"豪族",
+"南蛮人"
 ],
 "k": "このような人々を何という？",
 "exp": "<mark class=\"km\">渡来人</mark><br>💡渡来人がもたらした技術や知識は、<mark class=\"km\">ヤマト政権の力のもと</mark>になった。<mark class=\"km\">漢字を使って記録や外交文書をつくる</mark>仕事もしていた。のちの蘇我氏は、渡来人と結びついて力をのばした。",
 "yo": [
 "",
 "「大王」は、ヤマト政権の中心となった、もっとも有力な豪族の長だよ。",
-"「豪族」は、その土地で大きな力をもった有力な一族だよ（とその長）。"
+"「豪族」は、その土地で大きな力をもった有力な一族だよ（とその長）。",
+"「南蛮人」は、戦国時代の日本人が、南の海からやって来たポルトガル人やスペイン人をよんだ言葉だよ。"
 ]
 },
 {
@@ -1165,14 +1185,16 @@ const APP = {
 "choices": [
 "貝塚",
 "古墳",
-"環濠集落"
+"環濠集落",
+"竪穴住居"
 ],
 "k": "これを何という？",
 "exp": "<mark class=\"km\">貝塚</mark><br>💡貝塚が今の海岸から遠い内陸で見つかることがある。これは、縄文時代は<mark class=\"km\">あたたかくて海面が高く</mark>、海が内陸まで入りこんでいたから（縄文海進）。貝塚は、当時の食べ物と海岸線を教えてくれる「<mark class=\"km\">縄文時代のごみすて場</mark>」。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：旧石器・縄文・弥生のくらし</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">旧石器時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">縄文時代</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">弥生時代</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>道具</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">打製石器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">磨製石器・縄文土器・骨角器</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">弥生土器・石包丁・青銅器・鉄器</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>食べ物</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">けものをかる・木の実を集める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">狩り・漁・木の実（貝塚が残る）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米づくり（稲作）が中心に</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>住まい</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">獲物を追って移動</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居をつくって定住</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">竪穴住居＋米をしまう高床倉庫</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">社会のようす</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小さな集団</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">身分や貧富の差は小さい</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米をたくわえて貧富・身分の差が生まれ、むら同士の争いがおこる（環濠集落）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">おもな遺跡</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">岩宿遺跡</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">三内丸山遺跡・大森貝塚</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">登呂遺跡・吉野ヶ里遺跡・板付遺跡</td></tr></table></div></div>",
 "yo": [
 "",
 "「古墳」は、土を高くもり上げてつくった、王や豪族の墓だよ。",
-"「環濠集落」は、ふだんくらす平地などで、まわりを深い堀でぐるりとかこんだ弥生時代のむらだよ。"
+"「環濠集落」は、ふだんくらす平地などで、まわりを深い堀でぐるりとかこんだ弥生時代のむらだよ。",
+"「竪穴住居」は、地面を数十センチほり下げて床にし、柱を立てて草や木の皮で屋根をふいた住まいだよ。"
 ]
 },
 {
@@ -1575,7 +1597,8 @@ const APP = {
 "opts": [
 "儒教",
 "道教",
-"神道"
+"神道",
+"仏教"
 ],
 "ans": 0,
 "k": "この教えを何という？",
@@ -1583,7 +1606,8 @@ const APP = {
 "yo": [
 "",
 "「道教」は、中国で生まれた教え。不老長寿をねがい、自然と一体になって生きることを説くよ。",
-"「神道」は、山・川・太陽などの自然や祖先を神としてまつる、日本にもとからあった信仰だよ。"
+"「神道」は、山・川・太陽などの自然や祖先を神としてまつる、日本にもとからあった信仰だよ。",
+"「仏教」は、インドのシャカ（釈迦）が紀元前5世紀ごろに開いた教えだよ。"
 ]
 },
 {
@@ -1833,14 +1857,16 @@ const APP = {
 "choices": [
 "儒教",
 "道教",
-"神道"
+"神道",
+"仏教"
 ],
 "k": "この教えを何という？",
 "exp": "<mark class=\"km\">儒教</mark><br>💡儒教は、<mark class=\"km\">親や目上の人をうやまう教え</mark>なので、天皇を中心にまとまる国づくりにも役立った。聖徳太子の冠位十二階の位の名（徳・仁・礼・信・義・智）や、<mark class=\"km\">憲法十七条</mark>にも、儒教の考えが取り入れられている。",
 "yo": [
 "",
 "「道教」は、中国で生まれた教え。不老長寿をねがい、自然と一体になって生きることを説くよ。",
-"「神道」は、山・川・太陽などの自然や祖先を神としてまつる、日本にもとからあった信仰だよ。"
+"「神道」は、山・川・太陽などの自然や祖先を神としてまつる、日本にもとからあった信仰だよ。",
+"「仏教」は、インドのシャカ（釈迦）が紀元前5世紀ごろに開いた教えだよ。"
 ]
 },
 {
@@ -2026,7 +2052,8 @@ const APP = {
 "opts": [
 "伽耶諸国",
 "百済",
-"高句麗"
+"高句麗",
+"高麗"
 ],
 "ans": 0,
 "k": "この国の名前は？",
@@ -2034,7 +2061,8 @@ const APP = {
 "yo": [
 "",
 "「百済」は、4世紀から7世紀まで朝鮮半島の南西部にあった国だよ。",
-"「高句麗」は、朝鮮半島の北部から中国の東北部にあった国だよ。"
+"「高句麗」は、朝鮮半島の北部から中国の東北部にあった国だよ。",
+"「高麗」は、10世紀前半に朝鮮半島を統一した国だよ。"
 ]
 },
 {
@@ -2269,14 +2297,16 @@ const APP = {
 "choices": [
 "伽耶諸国",
 "百済",
-"高句麗"
+"高句麗",
+"高麗"
 ],
 "k": "この国の名前は？",
 "exp": "<mark class=\"km\">伽耶諸国</mark><br>💡伽耶は<mark class=\"km\">鉄の産地</mark>で、ヤマト政権にとって鉄を手に入れる大切な地域だった。6世紀に<mark class=\"km\">新羅にほろぼされる</mark>と、ヤマト政権の朝鮮半島での足がかりは弱まった。",
 "yo": [
 "",
 "「百済」は、4世紀から7世紀まで朝鮮半島の南西部にあった国だよ。",
-"「高句麗」は、朝鮮半島の北部から中国の東北部にあった国だよ。"
+"「高句麗」は、朝鮮半島の北部から中国の東北部にあった国だよ。",
+"「高麗」は、10世紀前半に朝鮮半島を統一した国だよ。"
 ]
 },
 {
@@ -2718,7 +2748,8 @@ const APP = {
 "opts": [
 "ワカタケル大王",
 "卑弥呼",
-"好太王"
+"好太王",
+"仁徳天皇"
 ],
 "ans": [
 0
@@ -2727,12 +2758,14 @@ const APP = {
 "why": [
 "⭕ 稲荷山古墳などの鉄剣・鉄刀に名前がきざまれていた。",
 "❌ 「卑弥呼」は、3世紀の邪馬台国の女王。",
-"❌ 好太王は朝鮮半島の高句麗の王。"
+"❌ 好太王は朝鮮半島の高句麗の王。",
+"❌ 仁徳天皇は、日本最大の大仙古墳にほうむられたと伝えられる天皇。"
 ],
 "yo": [
 "",
 "「卑弥呼」は、3世紀の邪馬台国の女王だよ。",
-"好太王は朝鮮半島の高句麗の王だよ。"
+"好太王は朝鮮半島の高句麗の王だよ。",
+"仁徳天皇は、日本最大の大仙古墳にほうむられたと伝えられる天皇だよ。"
 ]
 },
 {
@@ -4339,6 +4372,10 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612251648"></script><script>if(NAGARE) NAGARE_START();</script>
+<<<<<<< ours
+<script src="tf.js?v=202612251649"></script><script>if(NAGARE) NAGARE_START();</script>
+=======
+<script src="tf.js?v=202612251649"></script><script>if(NAGARE) NAGARE_START();</script>
+>>>>>>> theirs
 </body>
 </html>
