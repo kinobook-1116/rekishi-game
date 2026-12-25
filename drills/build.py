@@ -8,6 +8,7 @@ G=json.loads(open(os.path.join(root,'glossary.js'),encoding='utf-8').read().spli
 GALL=G
 ERA_OF={}
 for _g in GALL: ERA_OF.setdefault(re.sub(r'（[^）]*）$','',_g['w']),_g['e'])
+GALL=G
 G=[g for g in G if not g.get('o')]   # 辞書だけの言葉（glossary/90_jisho-dake.txt）は問題にしない
 # 正式な歴史用語でない言葉（説明の言い回し）は、言葉をえらぶ・書く問題の答えにも語句の選択肢にもしない。
 # 出来事の理解は必要なので、正誤問題（文の形）には使う。辞書にものこす
@@ -180,6 +181,12 @@ def first(d):
     m=re.match(r'(.+?。.+?。)',d)
     return m.group(1) if m else d
 GW={}
+GO={}
+def look(w):
+    """言葉→辞書の説明の1文目（4択でまちがえたときのひとこと用）"""
+    if not GO:
+        for g in GALL: GO.setdefault(base(g['w']),g); GO.setdefault(g['w'],g)
+    g=GO.get(w); return first(g['d']) if g else None
 def xwhy(q):
     """手作りの正誤・4択（extra）で、答えたあと各選択肢の下に出す理由（q.why）。
        書いてあればそのまま、なければ辞書にある言葉の選択肢だけ辞書の説明でうめる（2026-12-21 木野さん）"""
@@ -671,6 +678,8 @@ for eid,ename,esub in ERAS:
     for s_ in stages:
         if s_['type']=='tf':
             for q in s_['qs']: hitokoto.add(eid,q)   # 1回目にまちがえたときのひとこと
+        if s_['type'] in ('pick','type','tf'):
+            for q in s_['qs']: hitokoto.pick(eid,q,look)
     marker(eid,stages,flow)
     title=f"{ename} 分野別ドリル"
     APP={"id":"drill-"+eid,"icon":"📝","title":title,"sub":(esub or ename)+"<br>政治・社会と経済・文化・外交の言葉を、分野ごとに練習しよう",
@@ -682,6 +691,7 @@ for eid,ename,esub in ERAS:
     open(os.path.join(root,f'drill-{eid}.html'),'w',encoding='utf-8').write(nw(html))
     out[f'drill-{eid}.html']={"era":eid,"name":ename,"title":title,"cats":cats,"n":sum(len(s['qs']) for s in stages)}
     if flow: out[f'drill-{eid}.html']["flow"]=[[f.get("keep") or f["name"],f.get("icon",""),len(f["src"]) if "src" in f else 0] for f in flow]
+hitokoto.games(root,look)
 hitokoto.check()
 # 総合テストで「えらんだ時代だけ」から選択肢を作り直すための表
 KD={base(g['w']):g['k'] for g in G if base(g['w']) not in NOTERM}

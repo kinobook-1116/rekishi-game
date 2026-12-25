@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612251551"></script><script src="admin.js?v=202612251551"></script>
+<head><script src="cloud.js?v=202612251608"></script><script src="admin.js?v=202612251608"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸前期 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612251551"></script><script src="hubkit.js?v=202612251551"></script><script src="imgsrc.js?v=202612251551"></script><script src="items.js?v=202612251551"></script><script src="maps.js?v=202612251551"></script><script src="cats.js?v=202612251551"></script><script src="junban.js?v=202612251551"></script><script src="stinfo.js?v=202612251551"></script><script src="nagare.js?v=202612251551"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612251608"></script><script src="hubkit.js?v=202612251608"></script><script src="imgsrc.js?v=202612251608"></script><script src="items.js?v=202612251608"></script><script src="maps.js?v=202612251608"></script><script src="cats.js?v=202612251608"></script><script src="junban.js?v=202612251608"></script><script src="stinfo.js?v=202612251608"></script><script src="nagare.js?v=202612251608"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -238,7 +238,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この武将はだれ？",
-"exp": "<mark class=\"km\">石田三成</mark><br>💡秀吉の政治を支えた役人タイプの武将で、検地などを担当した。<mark class=\"km\">豊臣家を守るために家康と戦った</mark>が、家康は豊臣の家来の大名たちをうまく味方につけた。三成と仲が悪かった武将たちが家康についたことも大きかった。"
+"exp": "<mark class=\"km\">石田三成</mark><br>💡秀吉の政治を支えた役人タイプの武将で、検地などを担当した。<mark class=\"km\">豊臣家を守るために家康と戦った</mark>が、家康は豊臣の家来の大名たちをうまく味方につけた。三成と仲が悪かった武将たちが家康についたことも大きかった。",
+"yo": [
+"",
+"「織田信長」は、尾張（愛知県）の戦国大名だよ。",
+"「明智光秀」は、織田信長の家来。本能寺で信長をたおしたが、すぐに山崎の戦いで羽柴（豊臣）秀吉に敗れたよ。",
+"「楠木正成」は、河内（大阪府）の武士。後醍醐天皇に味方して、千早城などで幕府の大軍とたたかい、幕府をたおすのに力をつくしたよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　関ヶ原の戦いのころから徳川家に従った領主。幕府の重い役職にはつけず、多くは江戸から遠い地方に配置された。",
@@ -250,7 +256,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "このような人々を何という？",
-"exp": "<mark class=\"km\">外様大名</mark>：関ヶ原の戦いのころから徳川家に従った大名。幕府の重い役職にはつけず、多くは江戸から遠い地方に配置された。<br>💡加賀の前田、薩摩の島津、長州の毛利など、大きな大名が多い。<mark class=\"km\">江戸から遠い所におかれ</mark>、親藩や譜代大名が近くで見はるように配置した。この外様の<mark class=\"km\">薩摩・長州</mark>が、江戸時代の終わりに幕府をたおす中心になる。"
+"exp": "<mark class=\"km\">外様大名</mark>：関ヶ原の戦いのころから徳川家に従った大名。幕府の重い役職にはつけず、多くは江戸から遠い地方に配置された。<br>💡加賀の前田、薩摩の島津、長州の毛利など、大きな大名が多い。<mark class=\"km\">江戸から遠い所におかれ</mark>、親藩や譜代大名が近くで見はるように配置した。この外様の<mark class=\"km\">薩摩・長州</mark>が、江戸時代の終わりに幕府をたおす中心になる。",
+"yo": [
+"",
+"「村方三役」は、名主（庄屋）・組頭・百姓代の3つの村役人だよ。",
+"「旗本」は、将軍に直接仕え、将軍に会う資格をもった1万石未満の家来だよ。",
+"「譜代大名」は、関ヶ原の戦いの前から徳川家に仕えていた大名だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　徳川家康が開いた武家の政権。15代将軍慶喜が政権を返すまで、260年あまり続いた。そのしくみは、3代将軍家光のころに整った。",
@@ -262,7 +274,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この幕府の名前は？",
-"exp": "<mark class=\"km\">江戸幕府</mark>：徳川家康が1603年に江戸に開いた武家の政権。15代将軍慶喜が政権を返すまで、260年あまり続いた。幕府のしくみは3代将軍家光のころに整った。<br>💡鎌倉・室町幕府とならべて覚えよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>幕府</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">開いた人</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>場所</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>終わり</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>鎌倉</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>源頼朝</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>鎌倉</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">後醍醐天皇らがたおす</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>室町</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">足利尊氏</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>京都</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">信長が義昭を追放</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">徳川家康</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">慶喜が政権を返す</td></tr></table></div>江戸幕府が<mark class=\"km\">いちばん長く続いた</mark>のは、大名を強くおさえるしくみが整っていたから。"
+"exp": "<mark class=\"km\">江戸幕府</mark>：徳川家康が1603年に江戸に開いた武家の政権。15代将軍慶喜が政権を返すまで、260年あまり続いた。幕府のしくみは3代将軍家光のころに整った。<br>💡鎌倉・室町幕府とならべて覚えよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>幕府</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">開いた人</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>場所</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>終わり</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>鎌倉</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>源頼朝</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>鎌倉</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">後醍醐天皇らがたおす</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>室町</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">足利尊氏</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>京都</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">信長が義昭を追放</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">徳川家康</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">慶喜が政権を返す</td></tr></table></div>江戸幕府が<mark class=\"km\">いちばん長く続いた</mark>のは、大名を強くおさえるしくみが整っていたから。",
+"yo": [
+"",
+"「鎌倉幕府」は、源頼朝が鎌倉を本拠に開いた、武士による政府だよ。",
+"「室町幕府」は、足利尊氏が京都に開いた武家の政権だよ。",
+"「六波羅探題」は、承久の乱のあと、幕府が京都においた役所だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　三河（愛知県）の戦国大名から身をおこし、信長・秀吉の時代に勢力をたくわえた人物。秀吉の死後、関ヶ原の戦いに勝って天下の実権をにぎり、征夷大将軍となって江戸に幕府を開いた。",
@@ -274,7 +292,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この将軍はだれ？",
-"exp": "<mark class=\"km\">徳川家康</mark>：三河（愛知県）の戦国大名から身をおこし、信長・秀吉の時代に勢力をたくわえた人物。秀吉の死後、1600年の関ヶ原の戦いに勝って天下の実権をにぎり、1603年に征夷大将軍となって江戸に幕府を開いた。<br>💡信長・秀吉の時代、家康は同盟者・家来として、大きな負けをさけながら力をたくわえた。秀吉の命令で関東に移されたが、そこで広い領地と江戸の町を育てた。天下を取ってからは、<mark class=\"km\">大名が二度と争わないしくみ</mark>（武家諸法度・大名の配置）を作ったので、江戸時代は260年以上も大きな戦いのない世の中になった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>信長</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>秀吉</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>家康</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>したこと</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">統一を始める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">統一を完成</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">長く続くしくみを作る</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>城・都</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>安土</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>大阪</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td></tr></table></div>"
+"exp": "<mark class=\"km\">徳川家康</mark>：三河（愛知県）の戦国大名から身をおこし、信長・秀吉の時代に勢力をたくわえた人物。秀吉の死後、1600年の関ヶ原の戦いに勝って天下の実権をにぎり、1603年に征夷大将軍となって江戸に幕府を開いた。<br>💡信長・秀吉の時代、家康は同盟者・家来として、大きな負けをさけながら力をたくわえた。秀吉の命令で関東に移されたが、そこで広い領地と江戸の町を育てた。天下を取ってからは、<mark class=\"km\">大名が二度と争わないしくみ</mark>（武家諸法度・大名の配置）を作ったので、江戸時代は260年以上も大きな戦いのない世の中になった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>信長</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>秀吉</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>家康</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>したこと</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">統一を始める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">統一を完成</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">長く続くしくみを作る</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>城・都</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>安土</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>大阪</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td></tr></table></div>",
+"yo": [
+"",
+"「徳川家光」は、江戸幕府の3代将軍。参勤交代を制度にし、日本人が海外へ行くことや帰国することを禁じるなど、鎖国の体制をかためたよ。",
+"「徳川綱吉」は、江戸幕府の5代将軍。儒学を重んじて武力より学問・礼儀による政治をめざしたよ。",
+"「足利尊氏」は、もとは鎌倉幕府の有力な御家人で、後醍醐天皇に味方して幕府をたおしたよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　江戸幕府の5代将軍。儒学を重んじて武力より学問・礼儀による政治をめざした。質を落とした貨幣を大量に出して物価が上がり、極端な動物の保護令で人々を苦しめた。",
@@ -286,7 +310,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この将軍はだれ？",
-"exp": "<mark class=\"km\">徳川綱吉</mark><br>💡戦国の気風が消え、平和な世の中になったので、武力ではなく<mark class=\"km\">学問と礼儀で治める政治（文治政治）</mark>に変わった。一方で、寺社の建築や金銀の産出の減少で幕府の財政が苦しくなり、<mark class=\"km\">質を落とした小判を大量につくったため、物価が上がった</mark>。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>武断政治</span>（家康〜家光）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文治政治（綱吉〜）</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大名の取りつぶし・武力でおさえる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">学問（朱子学）・礼儀で治める</td></tr></table></div>"
+"exp": "<mark class=\"km\">徳川綱吉</mark><br>💡戦国の気風が消え、平和な世の中になったので、武力ではなく<mark class=\"km\">学問と礼儀で治める政治（文治政治）</mark>に変わった。一方で、寺社の建築や金銀の産出の減少で幕府の財政が苦しくなり、<mark class=\"km\">質を落とした小判を大量につくったため、物価が上がった</mark>。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>武断政治</span>（家康〜家光）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文治政治（綱吉〜）</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大名の取りつぶし・武力でおさえる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">学問（朱子学）・礼儀で治める</td></tr></table></div>",
+"yo": [
+"",
+"「徳川家康」は、三河（愛知県）の戦国大名から身をおこし、信長・秀吉の時代に勢力をたくわえた人物だよ。",
+"「徳川家光」は、江戸幕府の3代将軍。参勤交代を制度にし、日本人が海外へ行くことや帰国することを禁じるなど、鎖国の体制をかためたよ。",
+"「足利義政」は、室町幕府の8代将軍。あとつぎをめぐる争いが応仁の乱の原因の一つとなったよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　江戸幕府で、全国の大名の動きを見はった役職。",
@@ -298,7 +328,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この役目を何という？",
-"exp": "<mark class=\"km\">大目付</mark><br>💡大名が勝手に城を直したり、<mark class=\"km\">幕府にさからう動きをしたりしないよう見はった</mark>。武家諸法度を守らせるための役職。"
+"exp": "<mark class=\"km\">大目付</mark><br>💡大名が勝手に城を直したり、<mark class=\"km\">幕府にさからう動きをしたりしないよう見はった</mark>。武家諸法度を守らせるための役職。",
+"yo": [
+"",
+"「老中」は、江戸幕府で、将軍の下で日常の政治をまとめた最高の常設の役職だよ。",
+"「大老」は、江戸幕府で、とくに大事なときにだけ老中の上におかれた臨時の最高職だよ。",
+"「京都所司代」は、江戸幕府が京都においた役職だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　江戸時代、将軍から1万石以上の領地を認められた武士。その領地と、それをおさめるしくみを藩という。",
@@ -310,7 +346,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "このような人々を何という？",
-"exp": "<mark class=\"km\">大名</mark><br>💡<mark class=\"km\">1万石以上が大名</mark>。将軍と大名の関係は、鎌倉時代の御恩と奉公と同じく、土地を認めてもらうかわりに将軍につくす封建制度。江戸時代はこの関係で「幕府」と「藩」が全国を分けて治めた（<mark class=\"km\">幕藩体制</mark>）。"
+"exp": "<mark class=\"km\">大名</mark><br>💡<mark class=\"km\">1万石以上が大名</mark>。将軍と大名の関係は、鎌倉時代の御恩と奉公と同じく、土地を認めてもらうかわりに将軍につくす封建制度。江戸時代はこの関係で「幕府」と「藩」が全国を分けて治めた（<mark class=\"km\">幕藩体制</mark>）。",
+"yo": [
+"",
+"「旗本」は、将軍に直接仕え、将軍に会う資格をもった1万石未満の家来だよ。",
+"「村方三役」は、名主（庄屋）・組頭・百姓代の3つの村役人だよ。",
+"「飛脚」は、手紙やお金・荷物を、走りついで遠くまで届けた人だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　6代・7代将軍に仕えた儒学者。貨幣の質をもとにもどして物価を落ち着かせようとし、金銀が海外に出ていかないよう長崎での貿易を制限した。",
@@ -322,7 +364,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この人物はだれ？",
-"exp": "<mark class=\"km\">新井白石</mark><br>💡綱吉のころに<mark class=\"km\">質を落とした小判を元にもどし</mark>、物価を落ち着かせようとした。また長崎貿易で金銀が海外へ流れ出るのをおさえるため、<mark class=\"km\">貿易の額を制限した</mark>。綱吉の政治の後始末をした人物。"
+"exp": "<mark class=\"km\">新井白石</mark><br>💡綱吉のころに<mark class=\"km\">質を落とした小判を元にもどし</mark>、物価を落ち着かせようとした。また長崎貿易で金銀が海外へ流れ出るのをおさえるため、<mark class=\"km\">貿易の額を制限した</mark>。綱吉の政治の後始末をした人物。",
+"yo": [
+"",
+"「林羅山」は、徳川家康から4代の将軍に仕えた儒学者だよ。",
+"「徳川綱吉」は、江戸幕府の5代将軍。儒学を重んじて武力より学問・礼儀による政治をめざしたよ。",
+"「石田三成」は、豊臣秀吉に仕えた武将。秀吉の死後、豊臣家を守ろうとして徳川家康と対立し、関ヶ原の戦いで敗れて処刑されたよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　名主（庄屋）・組頭・百姓代をまとめたよび名。本百姓の中から選ばれ、年貢の取りまとめなどの仕事にあたった。",
@@ -334,7 +382,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "このような人々を何という？",
-"exp": "<mark class=\"km\">村方三役</mark>：名主（庄屋）・組頭・百姓代の3つの村役人。本百姓の中から選ばれ、年貢の取りまとめなど村の運営にあたった。<br>💡幕府や藩は村に役人を送らず、<mark class=\"km\">村の有力な百姓に年貢を集めさせた</mark>。室町時代の惣村の「自分たちで治める」しくみを、支配に利用したといえる。"
+"exp": "<mark class=\"km\">村方三役</mark>：名主（庄屋）・組頭・百姓代の3つの村役人。本百姓の中から選ばれ、年貢の取りまとめなど村の運営にあたった。<br>💡幕府や藩は村に役人を送らず、<mark class=\"km\">村の有力な百姓に年貢を集めさせた</mark>。室町時代の惣村の「自分たちで治める」しくみを、支配に利用したといえる。",
+"yo": [
+"",
+"「五人組」は、近所の5戸ほどを1組にしたしくみだよ。",
+"「大目付」は、江戸幕府で、全国の大名の動きを見はった役職だよ。",
+"「惣」は、室町時代に、農民たちが自分たちでまとまって運営した村だよ（惣村）。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　関ヶ原の戦いの前から徳川家に仕えていた領主。老中など幕府の重い役職につき、江戸の近くや交通の要所に配置された。",
@@ -346,7 +400,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "このような人々を何という？",
-"exp": "<mark class=\"km\">譜代大名</mark>：関ヶ原の戦いの前から徳川家に仕えていた大名。老中など幕府の重い役職につき、江戸の近くや交通の要所に配置された。<br>💡領地は小さめだが、<mark class=\"km\">老中など幕府の役職につけた</mark>。外様大名は領地が大きくても役職につけない。「力（領地）」と「権力（役職）」を分けて、<mark class=\"km\">どちらにも力が集まりすぎないようにした</mark>。"
+"exp": "<mark class=\"km\">譜代大名</mark>：関ヶ原の戦いの前から徳川家に仕えていた大名。老中など幕府の重い役職につき、江戸の近くや交通の要所に配置された。<br>💡領地は小さめだが、<mark class=\"km\">老中など幕府の役職につけた</mark>。外様大名は領地が大きくても役職につけない。「力（領地）」と「権力（役職）」を分けて、<mark class=\"km\">どちらにも力が集まりすぎないようにした</mark>。",
+"yo": [
+"",
+"「外様大名」は、関ヶ原の戦いのころから徳川家に従った大名だよ。",
+"「旗本」は、将軍に直接仕え、将軍に会う資格をもった1万石未満の家来だよ。",
+"「親藩」は、徳川家の親せきにあたる大名だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　江戸幕府で、将軍の下で日常の政治をまとめた最高の常設の役職。譜代大名の中から数人が選ばれた。",
@@ -358,7 +418,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この役目を何という？",
-"exp": "<mark class=\"km\">老中</mark><br>💡<mark class=\"km\">ふだんの政治を受けもつ最高職</mark>。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>老中</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>大老</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>おかれ方</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">いつもいる（数人）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大事なときだけ（1人）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>選ばれる大名</span></th><td colspan=\"2\">譜代大名</td></tr></table></div><mark class=\"km\">外様大名は老中になれなかった</mark>。関ヶ原のあとから従った大名に政治をまかせないためのしくみ。"
+"exp": "<mark class=\"km\">老中</mark><br>💡<mark class=\"km\">ふだんの政治を受けもつ最高職</mark>。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>老中</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>大老</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>おかれ方</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">いつもいる（数人）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大事なときだけ（1人）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>選ばれる大名</span></th><td colspan=\"2\">譜代大名</td></tr></table></div><mark class=\"km\">外様大名は老中になれなかった</mark>。関ヶ原のあとから従った大名に政治をまかせないためのしくみ。",
+"yo": [
+"",
+"「大目付」は、江戸幕府で、全国の大名の動きを見はった役職だよ。",
+"「京都所司代」は、江戸幕府が京都においた役職だよ。",
+"「鎌倉府」は、室町幕府が、関東地方などをおさめるために鎌倉においた役所だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　年貢を納めることや犯罪をふせぐことに、近所の家どうしで共同の責任を負わせたしくみ。",
@@ -370,7 +436,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "このしくみを何という？",
-"exp": "<mark class=\"km\">五人組</mark>：近所の5戸ほどを1組にしたしくみ。年貢を納めることや犯罪をふせぐことに、組全体で責任を負わせた。<br>💡「<mark class=\"km\">連帯責任</mark>」で年貢を確実に納めさせ、犯罪もふせいだ。だれかが年貢を納めないと、組の全員が責任を負うので、<mark class=\"km\">たがいに見はり合う</mark>ことになった。"
+"exp": "<mark class=\"km\">五人組</mark>：近所の5戸ほどを1組にしたしくみ。年貢を納めることや犯罪をふせぐことに、組全体で責任を負わせた。<br>💡「<mark class=\"km\">連帯責任</mark>」で年貢を確実に納めさせ、犯罪もふせいだ。だれかが年貢を納めないと、組の全員が責任を負うので、<mark class=\"km\">たがいに見はり合う</mark>ことになった。",
+"yo": [
+"",
+"「村方三役」は、名主（庄屋）・組頭・百姓代の3つの村役人だよ。",
+"「寄合」は、惣村の農民たちが、神社などに集まって開いた話し合いだよ。",
+"「惣」は、室町時代に、農民たちが自分たちでまとまって運営した村だよ（惣村）。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　キリスト教の信者を見つけ出すため、キリストやマリアの像を足でふませたこと。",
@@ -382,7 +454,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "これを何という？",
-"exp": "<mark class=\"km\">絵踏</mark>：キリスト教の信者を見つけ出すため、キリストやマリアの像をふませたこと。ふませた像を踏絵という。<br>💡キリスト教の信者はキリストやマリアの像をふめない。それを利用して<mark class=\"km\">信者を見つけた</mark>。また、すべての人をどこかの寺に所属させ、キリシタンではないことを寺に証明させた（<mark class=\"km\">寺請制度</mark>）。"
+"exp": "<mark class=\"km\">絵踏</mark>：キリスト教の信者を見つけ出すため、キリストやマリアの像をふませたこと。ふませた像を踏絵という。<br>💡キリスト教の信者はキリストやマリアの像をふめない。それを利用して<mark class=\"km\">信者を見つけた</mark>。また、すべての人をどこかの寺に所属させ、キリシタンではないことを寺に証明させた（<mark class=\"km\">寺請制度</mark>）。",
+"yo": [
+"",
+"「刀狩」は、豊臣秀吉が農民から刀ややり・鉄砲などの武器を取りあげたことだよ。",
+"「検地」は、田畑の広さや土地のよしあしを調べ、そこでとれる米の量を決めることだよ。",
+"「寺請制度」は、人々をどこかの寺に入らせ、キリスト教の信者でないことを寺に証明させたしくみだよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　天皇や朝廷の人々の行いを取りしまるために、江戸幕府が定めたきまり。",
@@ -394,7 +472,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この決まりの名前は？",
-"exp": "<mark class=\"km\">禁中並公家諸法度</mark><br>💡天皇は政治にかかわらず学問にはげむように、と決めた。<mark class=\"km\">朝廷が大名と結びついて幕府にさからうのをふせぐため</mark>。武家諸法度は大名、こちらは朝廷を取りしまる法。"
+"exp": "<mark class=\"km\">禁中並公家諸法度</mark><br>💡天皇は政治にかかわらず学問にはげむように、と決めた。<mark class=\"km\">朝廷が大名と結びついて幕府にさからうのをふせぐため</mark>。武家諸法度は大名、こちらは朝廷を取りしまる法。",
+"yo": [
+"",
+"「武家諸法度」は、江戸幕府が大名を取りしまるために定めたきまりだよ。",
+"「生類憐みの令」は、5代将軍綱吉が出した、犬をはじめとする生き物を大切にするよう命じた法令だよ。",
+"「分国法」は、戦国大名が、自分の領国をおさめるために定めた独自の法律だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　5代将軍綱吉が出した、犬をはじめとする生き物を大切にするよう命じた法令。とりしまりが行きすぎて人々を苦しめ、綱吉の死後すぐにやめられた。",
@@ -406,7 +490,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この決まりの名前は？",
-"exp": "<mark class=\"km\">生類憐みの令</mark><br>💡犬などの生き物を極端に大切にさせ、人々を苦しめた法令として知られる。綱吉は「<mark class=\"km\">犬公方</mark>」とよばれた。一方、捨て子や病人を保護する内容もふくまれ、命を大切にする考えを広めたという見方もある。"
+"exp": "<mark class=\"km\">生類憐みの令</mark><br>💡犬などの生き物を極端に大切にさせ、人々を苦しめた法令として知られる。綱吉は「<mark class=\"km\">犬公方</mark>」とよばれた。一方、捨て子や病人を保護する内容もふくまれ、命を大切にする考えを広めたという見方もある。",
+"yo": [
+"",
+"「禁中並公家諸法度」は、天皇や朝廷の人々の行いを取りしまるために、江戸幕府が定めたきまりだよ。",
+"「武家諸法度」は、江戸幕府が大名を取りしまるために定めたきまりだよ。",
+"「分国法」は、戦国大名が、自分の領国をおさめるために定めた独自の法律だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　江戸幕府が大名を取りしまるために定めたきまり。家康の命令で出され、城を勝手に直すことや、大名どうしの無断の結婚を禁じた。やぶった大名は領地を取りあげられることもあった。",
@@ -418,7 +508,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この決まりの名前は？",
-"exp": "<mark class=\"km\">武家諸法度</mark>：江戸幕府が大名を取りしまるために定めたきまり。1615年に家康の命令で出され、城を勝手に直すことや、大名どうしの無断の結婚を禁じた。やぶった大名は領地を取りあげられることもあった。<br>💡城を勝手に修理すること、大名どうしで勝手に結婚することを禁じた。<mark class=\"km\">大名どうしが結びついて幕府にさからうのをふせぐ</mark>ため。鎌倉の御成敗式目や戦国の分国法と同じく武士の法の流れにあるが、江戸では「大名を取りしまる」ことがねらい。家光のときに参勤交代が加えられた。"
+"exp": "<mark class=\"km\">武家諸法度</mark>：江戸幕府が大名を取りしまるために定めたきまり。1615年に家康の命令で出され、城を勝手に直すことや、大名どうしの無断の結婚を禁じた。やぶった大名は領地を取りあげられることもあった。<br>💡城を勝手に修理すること、大名どうしで勝手に結婚することを禁じた。<mark class=\"km\">大名どうしが結びついて幕府にさからうのをふせぐ</mark>ため。鎌倉の御成敗式目や戦国の分国法と同じく武士の法の流れにあるが、江戸では「大名を取りしまる」ことがねらい。家光のときに参勤交代が加えられた。",
+"yo": [
+"",
+"「禁中並公家諸法度」は、天皇や朝廷の人々の行いを取りしまるために、江戸幕府が定めたきまりだよ。",
+"「生類憐みの令」は、5代将軍綱吉が出した、犬をはじめとする生き物を大切にするよう命じた法令だよ。",
+"「分国法」は、戦国大名が、自分の領国をおさめるために定めた独自の法律だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　江戸幕府の3代将軍。参勤交代を制度にし、日本人が海外へ行くことや帰国することを禁じるなど、鎖国の体制をかためた。",
@@ -430,7 +526,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この将軍はだれ？",
-"exp": "<mark class=\"km\">徳川家光</mark><br>💡「生まれながらの将軍」と言った3代目。家康・秀忠のころに作られた大名支配のしくみを完成させた。<mark class=\"km\">参勤交代の制度化と、鎖国の完成</mark>の両方が家光のとき。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>将軍</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">大事なこと</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>家康</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸幕府を開く・関ヶ原・朱印船</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>秀忠</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">武家諸法度（最初）・大阪の陣のころ</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>家光</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">参勤交代・鎖国の完成・島原の乱</td></tr></table></div>"
+"exp": "<mark class=\"km\">徳川家光</mark><br>💡「生まれながらの将軍」と言った3代目。家康・秀忠のころに作られた大名支配のしくみを完成させた。<mark class=\"km\">参勤交代の制度化と、鎖国の完成</mark>の両方が家光のとき。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>将軍</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">大事なこと</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>家康</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸幕府を開く・関ヶ原・朱印船</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>秀忠</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">武家諸法度（最初）・大阪の陣のころ</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>家光</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">参勤交代・鎖国の完成・島原の乱</td></tr></table></div>",
+"yo": [
+"",
+"「徳川家康」は、三河（愛知県）の戦国大名から身をおこし、信長・秀吉の時代に勢力をたくわえた人物だよ。",
+"「徳川綱吉」は、江戸幕府の5代将軍。儒学を重んじて武力より学問・礼儀による政治をめざしたよ。",
+"「足利義政」は、室町幕府の8代将軍。あとつぎをめぐる争いが応仁の乱の原因の一つとなったよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　徳川家の親せきにあたる大名。尾張・紀伊・水戸の「御三家」がとくに重んじられた。",
@@ -442,7 +544,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "このような人々を何という？",
-"exp": "<mark class=\"km\">親藩</mark><br>💡大名は、徳川家との関係で3つに分けられた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>種類</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな大名</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>配置</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>親藩</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">徳川家の親せき（<mark class=\"km\">御三家</mark>：尾張・紀伊・水戸）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大事な所</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>譜代</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">関ヶ原より前からの家来</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸の近く・大事な所</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>外様</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">関ヶ原のころから従った</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸から遠い所</td></tr></table></div>御三家は、将軍にあとつぎがいないとき将軍を出す家だった。"
+"exp": "<mark class=\"km\">親藩</mark><br>💡大名は、徳川家との関係で3つに分けられた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>種類</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな大名</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>配置</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>親藩</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">徳川家の親せき（<mark class=\"km\">御三家</mark>：尾張・紀伊・水戸）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大事な所</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>譜代</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">関ヶ原より前からの家来</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸の近く・大事な所</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>外様</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">関ヶ原のころから従った</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸から遠い所</td></tr></table></div>御三家は、将軍にあとつぎがいないとき将軍を出す家だった。",
+"yo": [
+"",
+"「浪人」は、仕える主君を失った武士だよ。",
+"「村方三役」は、名主（庄屋）・組頭・百姓代の3つの村役人だよ。",
+"「譜代大名」は、関ヶ原の戦いの前から徳川家に仕えていた大名だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　今の岐阜県でおこった、徳川家康の東軍と、石田三成らの西軍の戦い。家康が勝って全国の支配を固め、「天下分け目の戦い」とよばれる。",
@@ -454,7 +562,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この戦いを何という？",
-"exp": "<mark class=\"km\">関ヶ原の戦い</mark>：1600年、今の岐阜県でおこった、徳川家康の東軍と、石田三成らの西軍の戦い。家康が勝って全国の支配を固め、「天下分け目の戦い」とよばれる。<br>💡秀吉が亡くなったとき、あとつぎの秀頼はまだ幼かった。秀吉の家来たちは、豊臣家を守ろうとする石田三成の側と、力のある家康の側に分かれた。家康が勝ったことで<mark class=\"km\">天下の主導権をにぎった</mark>。このときより前から家康に仕えていたかどうかが、のちの<mark class=\"km\">大名の分け方（譜代・外様）</mark>のもとになった。"
+"exp": "<mark class=\"km\">関ヶ原の戦い</mark>：1600年、今の岐阜県でおこった、徳川家康の東軍と、石田三成らの西軍の戦い。家康が勝って全国の支配を固め、「天下分け目の戦い」とよばれる。<br>💡秀吉が亡くなったとき、あとつぎの秀頼はまだ幼かった。秀吉の家来たちは、豊臣家を守ろうとする石田三成の側と、力のある家康の側に分かれた。家康が勝ったことで<mark class=\"km\">天下の主導権をにぎった</mark>。このときより前から家康に仕えていたかどうかが、のちの<mark class=\"km\">大名の分け方（譜代・外様）</mark>のもとになった。",
+"yo": [
+"",
+"「大阪の陣」は、冬と夏、徳川家康が大阪城をせめた2度の戦いだよ。",
+"「島原・天草一揆」は、重い年貢とキリスト教の取りしまりに苦しむ島原（長崎県）・天草（熊本県）の農民たちが、少年の天草四郎を中心におこした一揆だよ（島原の乱）。",
+"「山崎の戦い」は、本能寺の変の直後に、羽柴（豊臣）秀吉が京都の山崎で明智光秀を破った戦いだよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　将軍に直接仕え、将軍に会う資格をもった1万石未満の家来。",
@@ -466,7 +580,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "このような人々を何という？",
-"exp": "<mark class=\"km\">旗本</mark><br>💡<mark class=\"km\">将軍に会える（お目見え）資格</mark>をもつ家来。会えない家来は御家人とよばれた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>旗本</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">御家人（江戸）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>大名</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1万石未満・将軍に会える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1万石未満・将軍に会えない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1万石以上</td></tr></table></div>鎌倉時代の御家人（将軍と主従関係を結んだ武士）とは意味がちがうので注意。"
+"exp": "<mark class=\"km\">旗本</mark><br>💡<mark class=\"km\">将軍に会える（お目見え）資格</mark>をもつ家来。会えない家来は御家人とよばれた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>旗本</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">御家人（江戸）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>大名</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1万石未満・将軍に会える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1万石未満・将軍に会えない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1万石以上</td></tr></table></div>鎌倉時代の御家人（将軍と主従関係を結んだ武士）とは意味がちがうので注意。",
+"yo": [
+"",
+"「譜代大名」は、関ヶ原の戦いの前から徳川家に仕えていた大名だよ。",
+"「外様大名」は、関ヶ原の戦いのころから徳川家に従った大名だよ。",
+"「浪人」は、仕える主君を失った武士だよ。"
+]
 }
 ]
 },
@@ -491,7 +611,13 @@ const APP = {
 "分国法"
 ],
 "k": "この決まりの名前は？",
-"exp": "<mark class=\"km\">生類憐みの令</mark><br>💡犬などの生き物を極端に大切にさせ、人々を苦しめた法令として知られる。綱吉は「<mark class=\"km\">犬公方</mark>」とよばれた。一方、捨て子や病人を保護する内容もふくまれ、命を大切にする考えを広めたという見方もある。"
+"exp": "<mark class=\"km\">生類憐みの令</mark><br>💡犬などの生き物を極端に大切にさせ、人々を苦しめた法令として知られる。綱吉は「<mark class=\"km\">犬公方</mark>」とよばれた。一方、捨て子や病人を保護する内容もふくまれ、命を大切にする考えを広めたという見方もある。",
+"yo": [
+"",
+"「禁中並公家諸法度」は、天皇や朝廷の人々の行いを取りしまるために、江戸幕府が定めたきまりだよ。",
+"「武家諸法度」は、江戸幕府が大名を取りしまるために定めたきまりだよ。",
+"「分国法」は、戦国大名が、自分の領国をおさめるために定めた独自の法律だよ。"
+]
 },
 {
 "cloze": "天皇や朝廷の人々の行いを取りしまるために、江戸幕府が定めたきまり。<br>👉 答え：＿＿",
@@ -508,7 +634,13 @@ const APP = {
 "分国法"
 ],
 "k": "この決まりの名前は？",
-"exp": "<mark class=\"km\">禁中並公家諸法度</mark><br>💡天皇は政治にかかわらず学問にはげむように、と決めた。<mark class=\"km\">朝廷が大名と結びついて幕府にさからうのをふせぐため</mark>。武家諸法度は大名、こちらは朝廷を取りしまる法。"
+"exp": "<mark class=\"km\">禁中並公家諸法度</mark><br>💡天皇は政治にかかわらず学問にはげむように、と決めた。<mark class=\"km\">朝廷が大名と結びついて幕府にさからうのをふせぐため</mark>。武家諸法度は大名、こちらは朝廷を取りしまる法。",
+"yo": [
+"",
+"「武家諸法度」は、江戸幕府が大名を取りしまるために定めたきまりだよ。",
+"「生類憐みの令」は、5代将軍綱吉が出した、犬をはじめとする生き物を大切にするよう命じた法令だよ。",
+"「分国法」は、戦国大名が、自分の領国をおさめるために定めた独自の法律だよ。"
+]
 },
 {
 "cloze": "今の岐阜県でおこった、徳川家康の東軍と、石田三成らの西軍の戦い。家康が勝って全国の支配を固め、「天下分け目の戦い」とよばれる。<br>👉 答え：＿＿",
@@ -525,7 +657,13 @@ const APP = {
 "山崎の戦い"
 ],
 "k": "この戦いを何という？",
-"exp": "<mark class=\"km\">関ヶ原の戦い</mark><br>💡秀吉が亡くなったとき、あとつぎの秀頼はまだ幼かった。秀吉の家来たちは、豊臣家を守ろうとする石田三成の側と、力のある家康の側に分かれた。家康が勝ったことで<mark class=\"km\">天下の主導権をにぎった</mark>。このときより前から家康に仕えていたかどうかが、のちの<mark class=\"km\">大名の分け方（譜代・外様）</mark>のもとになった。"
+"exp": "<mark class=\"km\">関ヶ原の戦い</mark><br>💡秀吉が亡くなったとき、あとつぎの秀頼はまだ幼かった。秀吉の家来たちは、豊臣家を守ろうとする石田三成の側と、力のある家康の側に分かれた。家康が勝ったことで<mark class=\"km\">天下の主導権をにぎった</mark>。このときより前から家康に仕えていたかどうかが、のちの<mark class=\"km\">大名の分け方（譜代・外様）</mark>のもとになった。",
+"yo": [
+"",
+"「大阪の陣」は、冬と夏、徳川家康が大阪城をせめた2度の戦いだよ。",
+"「島原・天草一揆」は、重い年貢とキリスト教の取りしまりに苦しむ島原（長崎県）・天草（熊本県）の農民たちが、少年の天草四郎を中心におこした一揆だよ（島原の乱）。",
+"「山崎の戦い」は、本能寺の変の直後に、羽柴（豊臣）秀吉が京都の山崎で明智光秀を破った戦いだよ。"
+]
 },
 {
 "cloze": "年貢を納めることや犯罪をふせぐことに、近所の家どうしで共同の責任を負わせたしくみ。<br>👉 答え：＿＿",
@@ -542,7 +680,13 @@ const APP = {
 "惣"
 ],
 "k": "このしくみを何という？",
-"exp": "<mark class=\"km\">五人組</mark><br>💡「<mark class=\"km\">連帯責任</mark>」で年貢を確実に納めさせ、犯罪もふせいだ。だれかが年貢を納めないと、組の全員が責任を負うので、<mark class=\"km\">たがいに見はり合う</mark>ことになった。"
+"exp": "<mark class=\"km\">五人組</mark><br>💡「<mark class=\"km\">連帯責任</mark>」で年貢を確実に納めさせ、犯罪もふせいだ。だれかが年貢を納めないと、組の全員が責任を負うので、<mark class=\"km\">たがいに見はり合う</mark>ことになった。",
+"yo": [
+"",
+"「村方三役」は、名主（庄屋）・組頭・百姓代の3つの村役人だよ。",
+"「寄合」は、惣村の農民たちが、神社などに集まって開いた話し合いだよ。",
+"「惣」は、室町時代に、農民たちが自分たちでまとまって運営した村だよ（惣村）。"
+]
 },
 {
 "cloze": "6代・7代将軍に仕えた儒学者。貨幣の質をもとにもどして物価を落ち着かせようとし、金銀が海外に出ていかないよう長崎での貿易を制限した。<br>👉 答え：＿＿",
@@ -559,7 +703,13 @@ const APP = {
 "石田三成"
 ],
 "k": "この人物はだれ？",
-"exp": "<mark class=\"km\">新井白石</mark><br>💡綱吉のころに<mark class=\"km\">質を落とした小判を元にもどし</mark>、物価を落ち着かせようとした。また長崎貿易で金銀が海外へ流れ出るのをおさえるため、<mark class=\"km\">貿易の額を制限した</mark>。綱吉の政治の後始末をした人物。"
+"exp": "<mark class=\"km\">新井白石</mark><br>💡綱吉のころに<mark class=\"km\">質を落とした小判を元にもどし</mark>、物価を落ち着かせようとした。また長崎貿易で金銀が海外へ流れ出るのをおさえるため、<mark class=\"km\">貿易の額を制限した</mark>。綱吉の政治の後始末をした人物。",
+"yo": [
+"",
+"「林羅山」は、徳川家康から4代の将軍に仕えた儒学者だよ。",
+"「徳川綱吉」は、江戸幕府の5代将軍。儒学を重んじて武力より学問・礼儀による政治をめざしたよ。",
+"「石田三成」は、豊臣秀吉に仕えた武将。秀吉の死後、豊臣家を守ろうとして徳川家康と対立し、関ヶ原の戦いで敗れて処刑されたよ。"
+]
 },
 {
 "cloze": "江戸時代、将軍から1万石以上の領地を認められた武士。その領地と、それをおさめるしくみを藩という。<br>👉 答え：＿＿",
@@ -576,7 +726,13 @@ const APP = {
 "飛脚"
 ],
 "k": "このような人々を何という？",
-"exp": "<mark class=\"km\">大名</mark><br>💡<mark class=\"km\">1万石以上が大名</mark>。将軍と大名の関係は、鎌倉時代の御恩と奉公と同じく、土地を認めてもらうかわりに将軍につくす封建制度。江戸時代はこの関係で「幕府」と「藩」が全国を分けて治めた（<mark class=\"km\">幕藩体制</mark>）。"
+"exp": "<mark class=\"km\">大名</mark><br>💡<mark class=\"km\">1万石以上が大名</mark>。将軍と大名の関係は、鎌倉時代の御恩と奉公と同じく、土地を認めてもらうかわりに将軍につくす封建制度。江戸時代はこの関係で「幕府」と「藩」が全国を分けて治めた（<mark class=\"km\">幕藩体制</mark>）。",
+"yo": [
+"",
+"「旗本」は、将軍に直接仕え、将軍に会う資格をもった1万石未満の家来だよ。",
+"「村方三役」は、名主（庄屋）・組頭・百姓代の3つの村役人だよ。",
+"「飛脚」は、手紙やお金・荷物を、走りついで遠くまで届けた人だよ。"
+]
 },
 {
 "cloze": "徳川家の親せきにあたる大名。尾張・紀伊・水戸の「御三家」がとくに重んじられた。<br>👉 答え：＿＿",
@@ -593,7 +749,13 @@ const APP = {
 "譜代大名"
 ],
 "k": "このような人々を何という？",
-"exp": "<mark class=\"km\">親藩</mark><br>💡大名は、徳川家との関係で3つに分けられた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>種類</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな大名</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>配置</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>親藩</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">徳川家の親せき（<mark class=\"km\">御三家</mark>：尾張・紀伊・水戸）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大事な所</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>譜代</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">関ヶ原より前からの家来</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸の近く・大事な所</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>外様</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">関ヶ原のころから従った</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸から遠い所</td></tr></table></div>御三家は、将軍にあとつぎがいないとき将軍を出す家だった。"
+"exp": "<mark class=\"km\">親藩</mark><br>💡大名は、徳川家との関係で3つに分けられた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>種類</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">どんな大名</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>配置</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>親藩</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">徳川家の親せき（<mark class=\"km\">御三家</mark>：尾張・紀伊・水戸）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大事な所</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>譜代</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">関ヶ原より前からの家来</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸の近く・大事な所</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>外様</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">関ヶ原のころから従った</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸から遠い所</td></tr></table></div>御三家は、将軍にあとつぎがいないとき将軍を出す家だった。",
+"yo": [
+"",
+"「浪人」は、仕える主君を失った武士だよ。",
+"「村方三役」は、名主（庄屋）・組頭・百姓代の3つの村役人だよ。",
+"「譜代大名」は、関ヶ原の戦いの前から徳川家に仕えていた大名だよ。"
+]
 },
 {
 "cloze": "江戸幕府で、全国の大名の動きを見はった役職。<br>👉 答え：＿＿",
@@ -610,7 +772,13 @@ const APP = {
 "京都所司代"
 ],
 "k": "この役目を何という？",
-"exp": "<mark class=\"km\">大目付</mark><br>💡大名が勝手に城を直したり、<mark class=\"km\">幕府にさからう動きをしたりしないよう見はった</mark>。武家諸法度を守らせるための役職。"
+"exp": "<mark class=\"km\">大目付</mark><br>💡大名が勝手に城を直したり、<mark class=\"km\">幕府にさからう動きをしたりしないよう見はった</mark>。武家諸法度を守らせるための役職。",
+"yo": [
+"",
+"「老中」は、江戸幕府で、将軍の下で日常の政治をまとめた最高の常設の役職だよ。",
+"「大老」は、江戸幕府で、とくに大事なときにだけ老中の上におかれた臨時の最高職だよ。",
+"「京都所司代」は、江戸幕府が京都においた役職だよ。"
+]
 },
 {
 "cloze": "江戸幕府の5代将軍。儒学を重んじて武力より学問・礼儀による政治をめざした。質を落とした貨幣を大量に出して物価が上がり、極端な動物の保護令で人々を苦しめた。<br>👉 答え：＿＿",
@@ -627,7 +795,13 @@ const APP = {
 "足利義政"
 ],
 "k": "この将軍はだれ？",
-"exp": "<mark class=\"km\">徳川綱吉</mark><br>💡戦国の気風が消え、平和な世の中になったので、武力ではなく<mark class=\"km\">学問と礼儀で治める政治（文治政治）</mark>に変わった。一方で、寺社の建築や金銀の産出の減少で幕府の財政が苦しくなり、<mark class=\"km\">質を落とした小判を大量につくったため、物価が上がった</mark>。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>武断政治</span>（家康〜家光）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文治政治（綱吉〜）</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大名の取りつぶし・武力でおさえる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">学問（朱子学）・礼儀で治める</td></tr></table></div>"
+"exp": "<mark class=\"km\">徳川綱吉</mark><br>💡戦国の気風が消え、平和な世の中になったので、武力ではなく<mark class=\"km\">学問と礼儀で治める政治（文治政治）</mark>に変わった。一方で、寺社の建築や金銀の産出の減少で幕府の財政が苦しくなり、<mark class=\"km\">質を落とした小判を大量につくったため、物価が上がった</mark>。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>武断政治</span>（家康〜家光）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文治政治（綱吉〜）</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大名の取りつぶし・武力でおさえる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">学問（朱子学）・礼儀で治める</td></tr></table></div>",
+"yo": [
+"",
+"「徳川家康」は、三河（愛知県）の戦国大名から身をおこし、信長・秀吉の時代に勢力をたくわえた人物だよ。",
+"「徳川家光」は、江戸幕府の3代将軍。参勤交代を制度にし、日本人が海外へ行くことや帰国することを禁じるなど、鎖国の体制をかためたよ。",
+"「足利義政」は、室町幕府の8代将軍。あとつぎをめぐる争いが応仁の乱の原因の一つとなったよ。"
+]
 },
 {
 "cloze": "徳川家康が開いた武家の政権。15代将軍慶喜が政権を返すまで、260年あまり続いた。そのしくみは、3代将軍家光のころに整った。<br>👉 答え：＿＿",
@@ -644,7 +818,13 @@ const APP = {
 "六波羅探題"
 ],
 "k": "この幕府の名前は？",
-"exp": "<mark class=\"km\">江戸幕府</mark><br>💡鎌倉・室町幕府とならべて覚えよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>幕府</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">開いた人</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>場所</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>終わり</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>鎌倉</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>源頼朝</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>鎌倉</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">後醍醐天皇らがたおす</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>室町</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">足利尊氏</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>京都</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">信長が義昭を追放</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">徳川家康</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">慶喜が政権を返す</td></tr></table></div>江戸幕府が<mark class=\"km\">いちばん長く続いた</mark>のは、大名を強くおさえるしくみが整っていたから。"
+"exp": "<mark class=\"km\">江戸幕府</mark><br>💡鎌倉・室町幕府とならべて覚えよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>幕府</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">開いた人</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>場所</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>終わり</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>鎌倉</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>源頼朝</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>鎌倉</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">後醍醐天皇らがたおす</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>室町</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">足利尊氏</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>京都</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">信長が義昭を追放</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">徳川家康</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">慶喜が政権を返す</td></tr></table></div>江戸幕府が<mark class=\"km\">いちばん長く続いた</mark>のは、大名を強くおさえるしくみが整っていたから。",
+"yo": [
+"",
+"「鎌倉幕府」は、源頼朝が鎌倉を本拠に開いた、武士による政府だよ。",
+"「室町幕府」は、足利尊氏が京都に開いた武家の政権だよ。",
+"「六波羅探題」は、承久の乱のあと、幕府が京都においた役所だよ。"
+]
 },
 {
 "cloze": "江戸幕府で、将軍の下で日常の政治をまとめた最高の常設の役職。譜代大名の中から数人が選ばれた。<br>👉 答え：＿＿",
@@ -661,7 +841,13 @@ const APP = {
 "鎌倉府"
 ],
 "k": "この役目を何という？",
-"exp": "<mark class=\"km\">老中</mark><br>💡<mark class=\"km\">ふだんの政治を受けもつ最高職</mark>。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>老中</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>大老</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>おかれ方</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">いつもいる（数人）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大事なときだけ（1人）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>選ばれる大名</span></th><td colspan=\"2\">譜代大名</td></tr></table></div><mark class=\"km\">外様大名は老中になれなかった</mark>。関ヶ原のあとから従った大名に政治をまかせないためのしくみ。"
+"exp": "<mark class=\"km\">老中</mark><br>💡<mark class=\"km\">ふだんの政治を受けもつ最高職</mark>。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>老中</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>大老</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>おかれ方</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">いつもいる（数人）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大事なときだけ（1人）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>選ばれる大名</span></th><td colspan=\"2\">譜代大名</td></tr></table></div><mark class=\"km\">外様大名は老中になれなかった</mark>。関ヶ原のあとから従った大名に政治をまかせないためのしくみ。",
+"yo": [
+"",
+"「大目付」は、江戸幕府で、全国の大名の動きを見はった役職だよ。",
+"「京都所司代」は、江戸幕府が京都においた役職だよ。",
+"「鎌倉府」は、室町幕府が、関東地方などをおさめるために鎌倉においた役所だよ。"
+]
 },
 {
 "cloze": "関ヶ原の戦いの前から徳川家に仕えていた領主。老中など幕府の重い役職につき、江戸の近くや交通の要所に配置された。<br>👉 答え：＿＿",
@@ -678,7 +864,13 @@ const APP = {
 "親藩"
 ],
 "k": "このような人々を何という？",
-"exp": "<mark class=\"km\">譜代大名</mark><br>💡領地は小さめだが、<mark class=\"km\">老中など幕府の役職につけた</mark>。外様大名は領地が大きくても役職につけない。「力（領地）」と「権力（役職）」を分けて、<mark class=\"km\">どちらにも力が集まりすぎないようにした</mark>。"
+"exp": "<mark class=\"km\">譜代大名</mark><br>💡領地は小さめだが、<mark class=\"km\">老中など幕府の役職につけた</mark>。外様大名は領地が大きくても役職につけない。「力（領地）」と「権力（役職）」を分けて、<mark class=\"km\">どちらにも力が集まりすぎないようにした</mark>。",
+"yo": [
+"",
+"「外様大名」は、関ヶ原の戦いのころから徳川家に従った大名だよ。",
+"「旗本」は、将軍に直接仕え、将軍に会う資格をもった1万石未満の家来だよ。",
+"「親藩」は、徳川家の親せきにあたる大名だよ。"
+]
 },
 {
 "cloze": "江戸幕府が大名を取りしまるために定めたきまり。家康の命令で出され、城を勝手に直すことや、大名どうしの無断の結婚を禁じた。やぶった大名は領地を取りあげられることもあった。<br>👉 答え：＿＿",
@@ -695,7 +887,13 @@ const APP = {
 "分国法"
 ],
 "k": "この決まりの名前は？",
-"exp": "<mark class=\"km\">武家諸法度</mark><br>💡城を勝手に修理すること、大名どうしで勝手に結婚することを禁じた。<mark class=\"km\">大名どうしが結びついて幕府にさからうのをふせぐ</mark>ため。鎌倉の御成敗式目や戦国の分国法と同じく武士の法の流れにあるが、江戸では「大名を取りしまる」ことがねらい。家光のときに参勤交代が加えられた。"
+"exp": "<mark class=\"km\">武家諸法度</mark><br>💡城を勝手に修理すること、大名どうしで勝手に結婚することを禁じた。<mark class=\"km\">大名どうしが結びついて幕府にさからうのをふせぐ</mark>ため。鎌倉の御成敗式目や戦国の分国法と同じく武士の法の流れにあるが、江戸では「大名を取りしまる」ことがねらい。家光のときに参勤交代が加えられた。",
+"yo": [
+"",
+"「禁中並公家諸法度」は、天皇や朝廷の人々の行いを取りしまるために、江戸幕府が定めたきまりだよ。",
+"「生類憐みの令」は、5代将軍綱吉が出した、犬をはじめとする生き物を大切にするよう命じた法令だよ。",
+"「分国法」は、戦国大名が、自分の領国をおさめるために定めた独自の法律だよ。"
+]
 },
 {
 "cloze": "江戸幕府の3代将軍。参勤交代を制度にし、日本人が海外へ行くことや帰国することを禁じるなど、鎖国の体制をかためた。<br>👉 答え：＿＿",
@@ -712,7 +910,13 @@ const APP = {
 "足利義政"
 ],
 "k": "この将軍はだれ？",
-"exp": "<mark class=\"km\">徳川家光</mark><br>💡「生まれながらの将軍」と言った3代目。家康・秀忠のころに作られた大名支配のしくみを完成させた。<mark class=\"km\">参勤交代の制度化と、鎖国の完成</mark>の両方が家光のとき。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>将軍</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">大事なこと</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>家康</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸幕府を開く・関ヶ原・朱印船</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>秀忠</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">武家諸法度（最初）・大阪の陣のころ</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>家光</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">参勤交代・鎖国の完成・島原の乱</td></tr></table></div>"
+"exp": "<mark class=\"km\">徳川家光</mark><br>💡「生まれながらの将軍」と言った3代目。家康・秀忠のころに作られた大名支配のしくみを完成させた。<mark class=\"km\">参勤交代の制度化と、鎖国の完成</mark>の両方が家光のとき。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>将軍</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">大事なこと</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>家康</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸幕府を開く・関ヶ原・朱印船</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>秀忠</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">武家諸法度（最初）・大阪の陣のころ</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>家光</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">参勤交代・鎖国の完成・島原の乱</td></tr></table></div>",
+"yo": [
+"",
+"「徳川家康」は、三河（愛知県）の戦国大名から身をおこし、信長・秀吉の時代に勢力をたくわえた人物だよ。",
+"「徳川綱吉」は、江戸幕府の5代将軍。儒学を重んじて武力より学問・礼儀による政治をめざしたよ。",
+"「足利義政」は、室町幕府の8代将軍。あとつぎをめぐる争いが応仁の乱の原因の一つとなったよ。"
+]
 },
 {
 "cloze": "三河（愛知県）の戦国大名から身をおこし、信長・秀吉の時代に勢力をたくわえた人物。秀吉の死後、関ヶ原の戦いに勝って天下の実権をにぎり、征夷大将軍となって江戸に幕府を開いた。<br>👉 答え：＿＿",
@@ -729,7 +933,13 @@ const APP = {
 "足利尊氏"
 ],
 "k": "この将軍はだれ？",
-"exp": "<mark class=\"km\">徳川家康</mark><br>💡信長・秀吉の時代、家康は同盟者・家来として、大きな負けをさけながら力をたくわえた。秀吉の命令で関東に移されたが、そこで広い領地と江戸の町を育てた。天下を取ってからは、<mark class=\"km\">大名が二度と争わないしくみ</mark>（武家諸法度・大名の配置）を作ったので、江戸時代は260年以上も大きな戦いのない世の中になった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>信長</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>秀吉</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>家康</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>したこと</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">統一を始める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">統一を完成</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">長く続くしくみを作る</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>城・都</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>安土</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>大阪</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td></tr></table></div>"
+"exp": "<mark class=\"km\">徳川家康</mark><br>💡信長・秀吉の時代、家康は同盟者・家来として、大きな負けをさけながら力をたくわえた。秀吉の命令で関東に移されたが、そこで広い領地と江戸の町を育てた。天下を取ってからは、<mark class=\"km\">大名が二度と争わないしくみ</mark>（武家諸法度・大名の配置）を作ったので、江戸時代は260年以上も大きな戦いのない世の中になった。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>信長</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>秀吉</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>家康</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>したこと</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">統一を始める</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">統一を完成</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">長く続くしくみを作る</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>城・都</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>安土</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>大阪</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td></tr></table></div>",
+"yo": [
+"",
+"「徳川家光」は、江戸幕府の3代将軍。参勤交代を制度にし、日本人が海外へ行くことや帰国することを禁じるなど、鎖国の体制をかためたよ。",
+"「徳川綱吉」は、江戸幕府の5代将軍。儒学を重んじて武力より学問・礼儀による政治をめざしたよ。",
+"「足利尊氏」は、もとは鎌倉幕府の有力な御家人で、後醍醐天皇に味方して幕府をたおしたよ。"
+]
 },
 {
 "cloze": "関ヶ原の戦いのころから徳川家に従った領主。幕府の重い役職にはつけず、多くは江戸から遠い地方に配置された。<br>👉 答え：＿＿",
@@ -746,7 +956,13 @@ const APP = {
 "譜代大名"
 ],
 "k": "このような人々を何という？",
-"exp": "<mark class=\"km\">外様大名</mark><br>💡加賀の前田、薩摩の島津、長州の毛利など、大きな大名が多い。<mark class=\"km\">江戸から遠い所におかれ</mark>、親藩や譜代大名が近くで見はるように配置した。この外様の<mark class=\"km\">薩摩・長州</mark>が、江戸時代の終わりに幕府をたおす中心になる。"
+"exp": "<mark class=\"km\">外様大名</mark><br>💡加賀の前田、薩摩の島津、長州の毛利など、大きな大名が多い。<mark class=\"km\">江戸から遠い所におかれ</mark>、親藩や譜代大名が近くで見はるように配置した。この外様の<mark class=\"km\">薩摩・長州</mark>が、江戸時代の終わりに幕府をたおす中心になる。",
+"yo": [
+"",
+"「村方三役」は、名主（庄屋）・組頭・百姓代の3つの村役人だよ。",
+"「旗本」は、将軍に直接仕え、将軍に会う資格をもった1万石未満の家来だよ。",
+"「譜代大名」は、関ヶ原の戦いの前から徳川家に仕えていた大名だよ。"
+]
 },
 {
 "cloze": "豊臣秀吉に仕えた武将。秀吉の死後、豊臣家を守ろうとして徳川家康と対立し、関ヶ原の戦いで敗れて処刑された。<br>👉 答え：＿＿",
@@ -763,7 +979,13 @@ const APP = {
 "楠木正成"
 ],
 "k": "この武将はだれ？",
-"exp": "<mark class=\"km\">石田三成</mark><br>💡秀吉の政治を支えた役人タイプの武将で、検地などを担当した。<mark class=\"km\">豊臣家を守るために家康と戦った</mark>が、家康は豊臣の家来の大名たちをうまく味方につけた。三成と仲が悪かった武将たちが家康についたことも大きかった。"
+"exp": "<mark class=\"km\">石田三成</mark><br>💡秀吉の政治を支えた役人タイプの武将で、検地などを担当した。<mark class=\"km\">豊臣家を守るために家康と戦った</mark>が、家康は豊臣の家来の大名たちをうまく味方につけた。三成と仲が悪かった武将たちが家康についたことも大きかった。",
+"yo": [
+"",
+"「織田信長」は、尾張（愛知県）の戦国大名だよ。",
+"「明智光秀」は、織田信長の家来。本能寺で信長をたおしたが、すぐに山崎の戦いで羽柴（豊臣）秀吉に敗れたよ。",
+"「楠木正成」は、河内（大阪府）の武士。後醍醐天皇に味方して、千早城などで幕府の大軍とたたかい、幕府をたおすのに力をつくしたよ。"
+]
 },
 {
 "cloze": "将軍に直接仕え、将軍に会う資格をもった1万石未満の家来。<br>👉 答え：＿＿",
@@ -780,7 +1002,13 @@ const APP = {
 "浪人"
 ],
 "k": "このような人々を何という？",
-"exp": "<mark class=\"km\">旗本</mark><br>💡<mark class=\"km\">将軍に会える（お目見え）資格</mark>をもつ家来。会えない家来は御家人とよばれた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>旗本</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">御家人（江戸）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>大名</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1万石未満・将軍に会える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1万石未満・将軍に会えない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1万石以上</td></tr></table></div>鎌倉時代の御家人（将軍と主従関係を結んだ武士）とは意味がちがうので注意。"
+"exp": "<mark class=\"km\">旗本</mark><br>💡<mark class=\"km\">将軍に会える（お目見え）資格</mark>をもつ家来。会えない家来は御家人とよばれた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>旗本</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">御家人（江戸）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>大名</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1万石未満・将軍に会える</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1万石未満・将軍に会えない</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">1万石以上</td></tr></table></div>鎌倉時代の御家人（将軍と主従関係を結んだ武士）とは意味がちがうので注意。",
+"yo": [
+"",
+"「譜代大名」は、関ヶ原の戦いの前から徳川家に仕えていた大名だよ。",
+"「外様大名」は、関ヶ原の戦いのころから徳川家に従った大名だよ。",
+"「浪人」は、仕える主君を失った武士だよ。"
+]
 },
 {
 "cloze": "名主（庄屋）・組頭・百姓代をまとめたよび名。本百姓の中から選ばれ、年貢の取りまとめなどの仕事にあたった。<br>👉 答え：＿＿",
@@ -797,7 +1025,13 @@ const APP = {
 "惣"
 ],
 "k": "このような人々を何という？",
-"exp": "<mark class=\"km\">村方三役</mark><br>💡幕府や藩は村に役人を送らず、<mark class=\"km\">村の有力な百姓に年貢を集めさせた</mark>。室町時代の惣村の「自分たちで治める」しくみを、支配に利用したといえる。"
+"exp": "<mark class=\"km\">村方三役</mark><br>💡幕府や藩は村に役人を送らず、<mark class=\"km\">村の有力な百姓に年貢を集めさせた</mark>。室町時代の惣村の「自分たちで治める」しくみを、支配に利用したといえる。",
+"yo": [
+"",
+"「五人組」は、近所の5戸ほどを1組にしたしくみだよ。",
+"「大目付」は、江戸幕府で、全国の大名の動きを見はった役職だよ。",
+"「惣」は、室町時代に、農民たちが自分たちでまとまって運営した村だよ（惣村）。"
+]
 },
 {
 "cloze": "キリスト教の信者を見つけ出すため、キリストやマリアの像を足でふませたこと。<br>👉 答え：＿＿",
@@ -814,7 +1048,13 @@ const APP = {
 "寺請制度"
 ],
 "k": "これを何という？",
-"exp": "<mark class=\"km\">絵踏</mark><br>💡キリスト教の信者はキリストやマリアの像をふめない。それを利用して<mark class=\"km\">信者を見つけた</mark>。また、すべての人をどこかの寺に所属させ、キリシタンではないことを寺に証明させた（<mark class=\"km\">寺請制度</mark>）。"
+"exp": "<mark class=\"km\">絵踏</mark><br>💡キリスト教の信者はキリストやマリアの像をふめない。それを利用して<mark class=\"km\">信者を見つけた</mark>。また、すべての人をどこかの寺に所属させ、キリシタンではないことを寺に証明させた（<mark class=\"km\">寺請制度</mark>）。",
+"yo": [
+"",
+"「刀狩」は、豊臣秀吉が農民から刀ややり・鉄砲などの武器を取りあげたことだよ。",
+"「検地」は、田畑の広さや土地のよしあしを調べ、そこでとれる米の量を決めることだよ。",
+"「寺請制度」は、人々をどこかの寺に入らせ、キリスト教の信者でないことを寺に証明させたしくみだよ。"
+]
 }
 ]
 },
@@ -1045,7 +1285,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この船を何という？",
-"exp": "<mark class=\"km\">樽廻船</mark>：上方の酒を江戸へ運んだ船。積み荷が樽なので、この名がある。<br>💡<mark class=\"km\">酒は早く運ばないと品質が落ちる</mark>ので、より速い船で運んだ。菱垣廻船と競争になり、やがて樽廻船が多くの荷物を運ぶようになった。"
+"exp": "<mark class=\"km\">樽廻船</mark>：上方の酒を江戸へ運んだ船。積み荷が樽なので、この名がある。<br>💡<mark class=\"km\">酒は早く運ばないと品質が落ちる</mark>ので、より速い船で運んだ。菱垣廻船と競争になり、やがて樽廻船が多くの荷物を運ぶようになった。",
+"yo": [
+"",
+"「北前船」は、日本海をまわって、蝦夷地や東北・北陸の産物を大阪に運んだ船だよ。",
+"「菱垣廻船」は、大阪と江戸をむすんで、木綿・油・しょうゆなどの日用品を定期的に運んだ船だよ。",
+"「朱印船」は、幕府の許可状（朱印状）をもって、東南アジアなどと貿易をした船だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　箱の中で羽根を回して風をおこし、もみがらやごみを吹き飛ばして、米つぶを選び分ける道具。",
@@ -1057,7 +1303,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この道具を何という？",
-"exp": "<mark class=\"km\">唐み</mark><br>💡名前に「唐」がつくのは、中国から伝わった道具だから。<mark class=\"km\">羽根を回して風をおこし</mark>、重い米つぶとかるいごみを分けた。"
+"exp": "<mark class=\"km\">唐み</mark><br>💡名前に「唐」がつくのは、中国から伝わった道具だから。<mark class=\"km\">羽根を回して風をおこし</mark>、重い米つぶとかるいごみを分けた。",
+"yo": [
+"",
+"「千歯こき」は、くしのような歯に稲の穂を通して、もみを落とす道具だよ。",
+"「備中ぐわ」は、先が3〜4本に分かれていて、田を深く耕すことができたくわだよ。",
+"「石包丁」は、稲の穂先だけをつみとるための、手のひらほどの大きさの石器だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　お金に困った農民から田畑を買い集めて、大きく耕地をふやした豊かな農民。小作人に田畑を貸した。",
@@ -1069,7 +1321,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "このような人々を何という？",
-"exp": "<mark class=\"km\">地主</mark>：ほかの農民の土地を買い集めて、多くの田畑をもつようになった豊かな農民。土地を手放した農民は、地主から田畑を借りて小作人になった。<br>💡商品作物でもうけた農民が、借金を返せなくなった農民の土地を手に入れて地主になった。<mark class=\"km\">土地を失った農民は小作人になった</mark>。お金の力が村の中にも差を生んだ。"
+"exp": "<mark class=\"km\">地主</mark>：ほかの農民の土地を買い集めて、多くの田畑をもつようになった豊かな農民。土地を手放した農民は、地主から田畑を借りて小作人になった。<br>💡商品作物でもうけた農民が、借金を返せなくなった農民の土地を手に入れて地主になった。<mark class=\"km\">土地を失った農民は小作人になった</mark>。お金の力が村の中にも差を生んだ。",
+"yo": [
+"",
+"「本百姓」は、自分の田畑をもち、年貢を納める責任を負った百姓だよ。",
+"「両替商」は、金貨・銀貨・銭の交換を行った商人だよ。",
+"「町人」は、城下町などに住んだ商人や職人だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　将軍家が直接おさめた土地。全国の石高の約7分の1にあたり、旗本の土地を合わせると約4分の1になった。",
@@ -1081,7 +1339,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この藩・領地を何という？",
-"exp": "<mark class=\"km\">幕領</mark>：江戸幕府が直接おさめた領地（天領）。約400万石で全国の石高の約7分の1にあたり、旗本の領地を合わせた約700万石で全国の約4分の1になった。<br>💡江戸・大阪・京都・長崎などの大事な都市や、<mark class=\"km\">佐渡金山・石見銀山</mark>などの鉱山も幕府が直接おさめた。幕府はほかの大名より圧倒的に多くの領地とお金をもっていたので、<mark class=\"km\">大名をおさえることができた</mark>。"
+"exp": "<mark class=\"km\">幕領</mark>：江戸幕府が直接おさめた領地（天領）。約400万石で全国の石高の約7分の1にあたり、旗本の領地を合わせた約700万石で全国の約4分の1になった。<br>💡江戸・大阪・京都・長崎などの大事な都市や、<mark class=\"km\">佐渡金山・石見銀山</mark>などの鉱山も幕府が直接おさめた。幕府はほかの大名より圧倒的に多くの領地とお金をもっていたので、<mark class=\"km\">大名をおさえることができた</mark>。",
+"yo": [
+"",
+"「藩」は、江戸時代、大名がおさめた領地と、その支配のしくみだよ。",
+"「荘園」は、貴族や寺社がもった私有地だよ。",
+"「口分田」は、律令のしくみで、6歳以上の男女にわりあてられた田だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　江戸の日本橋を出発点として整えられた5つの主要な道。",
@@ -1093,7 +1357,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "これらの道をまとめて何という？",
-"exp": "<mark class=\"km\">五街道</mark>：江戸の日本橋を出発点として整えられた5つの主要な道。東海道・中山道・日光街道・奥州街道・甲州街道があり、宿場や一里塚がおかれた。<br>💡<mark class=\"km\">参勤交代で大名が行き来する</mark>ために整えられた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>街道</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>行き先</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>東海道</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">京都（海ぞい）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>中山道</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">京都（山の中）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>甲州街道</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">甲府→下諏訪</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>日光街道</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日光（家康の墓）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>奥州街道</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>白河</span></td></tr></table></div>"
+"exp": "<mark class=\"km\">五街道</mark>：江戸の日本橋を出発点として整えられた5つの主要な道。東海道・中山道・日光街道・奥州街道・甲州街道があり、宿場や一里塚がおかれた。<br>💡<mark class=\"km\">参勤交代で大名が行き来する</mark>ために整えられた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>街道</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>行き先</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>東海道</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">京都（海ぞい）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>中山道</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">京都（山の中）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>甲州街道</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">甲府→下諏訪</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>日光街道</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日光（家康の墓）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>奥州街道</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>白河</span></td></tr></table></div>",
+"yo": [
+"",
+"「東廻り航路」は、東北地方の日本海側から津軽海峡をまわり、太平洋側を通って江戸へ物資を運んだ海の道だよ。",
+"「西廻り航路」は、日本海側の港から、下関（関門海峡）・瀬戸内海を通って大阪へ米などを運んだ海の道だよ。",
+"「鎌倉街道」は、鎌倉と各地をむすんだ道だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　江戸時代に特に栄えた江戸・大阪・京都のこと。江戸は政治、大阪は商業、京都は朝廷と伝統工芸・文化の中心だった。",
@@ -1105,7 +1375,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "これらの町をまとめて何という？",
-"exp": "<mark class=\"km\">三都</mark><br>💡<mark class=\"km\">三都の特ちょう</mark>をまとめよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>都市</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>よび名</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>役割</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">将軍のおひざもと</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">政治の中心</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>大阪</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天下の台所</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">商業の中心</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>京都</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">（天皇のいる都）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">朝廷・伝統工芸・文化</td></tr></table></div>"
+"exp": "<mark class=\"km\">三都</mark><br>💡<mark class=\"km\">三都の特ちょう</mark>をまとめよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>都市</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>よび名</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>役割</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">将軍のおひざもと</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">政治の中心</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>大阪</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天下の台所</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">商業の中心</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>京都</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">（天皇のいる都）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">朝廷・伝統工芸・文化</td></tr></table></div>",
+"yo": [
+"",
+"「五街道」は、江戸の日本橋を出発点として整えられた5つの主要な道だよ。",
+"「門前町」は、有名な寺社の門前に発達した町だよ。",
+"「宿場町」は、街道沿いに発達した町。品川・神奈川・草津などだよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　江戸時代、村に住んだ人々。大部分は農民で、収穫の4〜5割を年貢として納めた。田畑を売ったり、勝手に住む所を変えたりすることは禁じられた。",
@@ -1117,7 +1393,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "このような人々を何という？",
-"exp": "<mark class=\"km\">百姓</mark><br>💡年貢の取り立ての比率は「四公六民」（4割を納める）や「五公五民」（5割）とよばれた。<mark class=\"km\">幕府や藩の収入の中心は百姓の年貢</mark>だったので、百姓のくらしを細かく取りしまった。"
+"exp": "<mark class=\"km\">百姓</mark><br>💡年貢の取り立ての比率は「四公六民」（4割を納める）や「五公五民」（5割）とよばれた。<mark class=\"km\">幕府や藩の収入の中心は百姓の年貢</mark>だったので、百姓のくらしを細かく取りしまった。",
+"yo": [
+"",
+"「両替商」は、金貨・銀貨・銭の交換を行った商人だよ。",
+"「地主」は、ほかの農民の土地を買い集めて、多くの田畑をもつようになった豊かな農民だよ。",
+"「譜代大名」は、関ヶ原の戦いの前から徳川家に仕えていた大名だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　16世紀から大量の銀を産出し、南蛮貿易でも輸出された。世界遺産に登録されている。",
@@ -1129,7 +1411,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "ここを何という？",
-"exp": "<mark class=\"km\">石見銀山</mark>：島根県にあった銀山。16世紀から大量の銀を産出し、南蛮貿易でも輸出された。世界遺産に登録されている。<br>💡戦国時代に灰吹法という技術で生産がふえ、<mark class=\"km\">日本は世界有数の銀の産地</mark>になった。南蛮貿易で日本の銀が大量に海外に出た。今は世界遺産。"
+"exp": "<mark class=\"km\">石見銀山</mark>：島根県にあった銀山。16世紀から大量の銀を産出し、南蛮貿易でも輸出された。世界遺産に登録されている。<br>💡戦国時代に灰吹法という技術で生産がふえ、<mark class=\"km\">日本は世界有数の銀の産地</mark>になった。南蛮貿易で日本の銀が大量に海外に出た。今は世界遺産。",
+"yo": [
+"",
+"「佐渡金山」は、新潟県の佐渡島にあった金山だよ。",
+"「長崎」は、鎖国の時代に、オランダ・中国との貿易が許された唯一の港だよ。",
+"「堺」は、現在の大阪府にある港町だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　大阪のよび名。全国から米や産物が集まり、ここで取り引きされて各地へ送られた。",
@@ -1141,7 +1429,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "ここを何という？",
-"exp": "<mark class=\"km\">天下の台所</mark><br>💡諸藩は<mark class=\"km\">年貢米を大阪の蔵屋敷に運び、売ってお金にした</mark>。そのお金で必要なものを買った。米が全国から集まる大阪は、商業の中心として栄えた。"
+"exp": "<mark class=\"km\">天下の台所</mark><br>💡諸藩は<mark class=\"km\">年貢米を大阪の蔵屋敷に運び、売ってお金にした</mark>。そのお金で必要なものを買った。米が全国から集まる大阪は、商業の中心として栄えた。",
+"yo": [
+"",
+"「将軍のおひざもと」は、江戸のよび名。将軍の住む城下町で、全国の大名やその家来が集まり、18世紀には人口約100万人の世界有数の大都市になったよ。",
+"「門前町」は、有名な寺社の門前に発達した町だよ。",
+"「宿場町」は、街道沿いに発達した町。品川・神奈川・草津などだよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　東北地方の日本海側から津軽海峡をまわり、太平洋側を通って江戸へ物資を運んだ海の道。",
@@ -1153,7 +1447,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この道の名前は？",
-"exp": "<mark class=\"km\">東廻り航路</mark><br>💡<mark class=\"km\">東北の米を江戸へ運ぶ</mark>航路。西廻りと同じく<mark class=\"km\">河村瑞賢</mark>が整えた。江戸の大人口をまかなう米を運んだ。"
+"exp": "<mark class=\"km\">東廻り航路</mark><br>💡<mark class=\"km\">東北の米を江戸へ運ぶ</mark>航路。西廻りと同じく<mark class=\"km\">河村瑞賢</mark>が整えた。江戸の大人口をまかなう米を運んだ。",
+"yo": [
+"",
+"「五街道」は、江戸の日本橋を出発点として整えられた5つの主要な道だよ。",
+"「東海道」は、江戸と京都を、太平洋側の海ぞいにむすんだ五街道の一つだよ。",
+"「西廻り航路」は、日本海側の港から、下関（関門海峡）・瀬戸内海を通って大阪へ米などを運んだ海の道だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　おもに城のまわりの都市でくらした商人や職人。百姓にくらべて税の負担は軽かった。",
@@ -1165,7 +1465,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "このような人々を何という？",
-"exp": "<mark class=\"km\">町人</mark>：城下町などに住んだ商人や職人。百姓にくらべて税の負担は軽かった。<br>💡城下町に住み、商工業をになった。<mark class=\"km\">年貢を納める百姓より税は軽かった</mark>ので、元禄のころには大商人が大きな富をたくわえ、<mark class=\"km\">町人中心の元禄文化</mark>が生まれた。"
+"exp": "<mark class=\"km\">町人</mark>：城下町などに住んだ商人や職人。百姓にくらべて税の負担は軽かった。<br>💡城下町に住み、商工業をになった。<mark class=\"km\">年貢を納める百姓より税は軽かった</mark>ので、元禄のころには大商人が大きな富をたくわえ、<mark class=\"km\">町人中心の元禄文化</mark>が生まれた。",
+"yo": [
+"",
+"「両替商」は、金貨・銀貨・銭の交換を行った商人だよ。",
+"「本百姓」は、自分の田畑をもち、年貢を納める責任を負った百姓だよ。",
+"「地主」は、ほかの農民の土地を買い集めて、多くの田畑をもつようになった豊かな農民だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　江戸と京都を、太平洋側の海ぞいにむすんだ五街道の一つ。53の宿場があった。",
@@ -1177,7 +1483,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この道の名前は？",
-"exp": "<mark class=\"km\">東海道</mark><br>💡五街道で最も人の行き来が多い道。歌川広重の『<mark class=\"km\">東海道五十三次</mark>』にもえがかれた。今の東海道新幹線もほぼ同じ道すじ。"
+"exp": "<mark class=\"km\">東海道</mark><br>💡五街道で最も人の行き来が多い道。歌川広重の『<mark class=\"km\">東海道五十三次</mark>』にもえがかれた。今の東海道新幹線もほぼ同じ道すじ。",
+"yo": [
+"",
+"「東廻り航路」は、東北地方の日本海側から津軽海峡をまわり、太平洋側を通って江戸へ物資を運んだ海の道だよ。",
+"「西廻り航路」は、日本海側の港から、下関（関門海峡）・瀬戸内海を通って大阪へ米などを運んだ海の道だよ。",
+"「鎌倉街道」は、鎌倉と各地をむすんだ道だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　伊勢の松阪出身の商人。江戸で呉服店の越後屋を開き、値札どおり現金で売る新しい商売で成功した。",
@@ -1189,7 +1501,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この人物はだれ？",
-"exp": "<mark class=\"km\">三井高利</mark>：伊勢の松阪出身の商人。江戸で呉服店の越後屋を開き、値札どおり現金で売る新しい商売で成功した。両替商も営み、のちの三井のもとを築いた。<br>💡それまでの呉服店は、お得意様の家に品物を持って行き、代金はあとでまとめてはらう「つけ」が主だった。高利は「<mark class=\"km\">現金かけねなし</mark>」（値札どおり、その場で現金）で売り、安く売ることができて大繁盛した。のちの三井財閥のもと。"
+"exp": "<mark class=\"km\">三井高利</mark>：伊勢の松阪出身の商人。江戸で呉服店の越後屋を開き、値札どおり現金で売る新しい商売で成功した。両替商も営み、のちの三井のもとを築いた。<br>💡それまでの呉服店は、お得意様の家に品物を持って行き、代金はあとでまとめてはらう「つけ」が主だった。高利は「<mark class=\"km\">現金かけねなし</mark>」（値札どおり、その場で現金）で売り、安く売ることができて大繁盛した。のちの三井財閥のもと。",
+"yo": [
+"",
+"「山田長政」は、江戸時代のはじめにシャム（タイ）にわたり、日本町のかしらとして活やくして、国王に重く用いられた人物だよ。",
+"「千利休」は、堺の大商人で、豊臣秀吉に仕えた茶人だよ。",
+"「井原西鶴」は、大阪の町人で、お金や恋に生きる町人のすがたを生き生きとえがいた小説（浮世草子）を書いた人物だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　金貨・銀貨・銭の交換を行った商人。東日本ではおもに金、西日本ではおもに銀が使われたため栄え、お金の貸し付けや送金など、今の銀行のような仕事もした。",
@@ -1201,7 +1519,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "このような人々を何という？",
-"exp": "<mark class=\"km\">両替商</mark><br>💡<mark class=\"km\">東日本は金、西日本は銀</mark>が主に使われたので、交換する商人が必要だった。大名にお金を貸すほど大きな力をもつ商人も出た。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>東日本</span>（江戸）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">西日本（大阪）</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>金づかい</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">銀づかい</td></tr></table></div>"
+"exp": "<mark class=\"km\">両替商</mark><br>💡<mark class=\"km\">東日本は金、西日本は銀</mark>が主に使われたので、交換する商人が必要だった。大名にお金を貸すほど大きな力をもつ商人も出た。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>東日本</span>（江戸）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">西日本（大阪）</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>金づかい</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">銀づかい</td></tr></table></div>",
+"yo": [
+"",
+"「地主」は、ほかの農民の土地を買い集めて、多くの田畑をもつようになった豊かな農民だよ。",
+"「飛脚」は、手紙やお金・荷物を、走りついで遠くまで届けた人だよ。",
+"「本百姓」は、自分の田畑をもち、年貢を納める責任を負った百姓だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　海水を砂浜に引きこみ、日光で水分を蒸発させる所。瀬戸内海の沿岸でさかんだった。",
@@ -1213,7 +1537,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "これを何という？",
-"exp": "<mark class=\"km\">塩田</mark>：海水を砂浜に引きこみ、日光で水分を蒸発させて塩をとる所。瀬戸内海の沿岸でさかんだった。<br>💡瀬戸内海は<mark class=\"km\">雨が少なく、晴れの日が多い</mark>。遠浅の海岸も多かったので、塩づくりに向いていた。今の地理で学ぶ「瀬戸内の気候」とつながる。"
+"exp": "<mark class=\"km\">塩田</mark>：海水を砂浜に引きこみ、日光で水分を蒸発させて塩をとる所。瀬戸内海の沿岸でさかんだった。<br>💡瀬戸内海は<mark class=\"km\">雨が少なく、晴れの日が多い</mark>。遠浅の海岸も多かったので、塩づくりに向いていた。今の地理で学ぶ「瀬戸内の気候」とつながる。",
+"yo": [
+"",
+"「蔵屋敷」は、諸藩が、年貢米や特産物を保管して売りさばくために、おもに大阪においた倉庫と屋敷だよ。",
+"「信玄堤」は、甲斐（山梨県）の戦国大名・武田信玄が、釜無川などの洪水から甲府盆地を守るために築いた堤防だよ。",
+"「関所」は、交通の要所におかれた、人や荷物を調べる所だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　日本海側の港から、下関（関門海峡）・瀬戸内海を通って大阪へ米などを運んだ海の道。",
@@ -1225,7 +1555,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この道の名前は？",
-"exp": "<mark class=\"km\">西廻り航路</mark><br>💡<mark class=\"km\">東北の日本海側の米を、大阪へ</mark>船で運ぶ航路。陸より船の方が一度にたくさん運べた。<mark class=\"km\">河村瑞賢</mark>が整えた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>航路</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>行き先</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>通る所</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>西廻り</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>大阪</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本海→下関→瀬戸内海</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>東廻り</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">津軽海峡→太平洋</td></tr></table></div>"
+"exp": "<mark class=\"km\">西廻り航路</mark><br>💡<mark class=\"km\">東北の日本海側の米を、大阪へ</mark>船で運ぶ航路。陸より船の方が一度にたくさん運べた。<mark class=\"km\">河村瑞賢</mark>が整えた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>航路</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>行き先</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>通る所</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>西廻り</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>大阪</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本海→下関→瀬戸内海</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>東廻り</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">津軽海峡→太平洋</td></tr></table></div>",
+"yo": [
+"",
+"「東海道」は、江戸と京都を、太平洋側の海ぞいにむすんだ五街道の一つだよ。",
+"「五街道」は、江戸の日本橋を出発点として整えられた5つの主要な道だよ。",
+"「東廻り航路」は、東北地方の日本海側から津軽海峡をまわり、太平洋側を通って江戸へ物資を運んだ海の道だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　江戸をたたえたよび名。幕府の最高権力者が住む城下町で、全国の大名や家来が集まり、18世紀には人口約100万人の大都市になった。",
@@ -1237,7 +1573,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "ここはどこ？",
-"exp": "<mark class=\"km\">将軍のおひざもと</mark>：江戸のよび名。将軍の住む城下町で、全国の大名やその家来が集まり、18世紀には人口約100万人の世界有数の大都市になった。<br>💡<mark class=\"km\">参勤交代で大名とその家来が集まり</mark>、江戸は<mark class=\"km\">人口100万人</mark>ほどの世界有数の大都市になった。人口の約半分が武士だったのが特ちょう。"
+"exp": "<mark class=\"km\">将軍のおひざもと</mark>：江戸のよび名。将軍の住む城下町で、全国の大名やその家来が集まり、18世紀には人口約100万人の世界有数の大都市になった。<br>💡<mark class=\"km\">参勤交代で大名とその家来が集まり</mark>、江戸は<mark class=\"km\">人口100万人</mark>ほどの世界有数の大都市になった。人口の約半分が武士だったのが特ちょう。",
+"yo": [
+"",
+"「天下の台所」は、大阪のよび名。全国から米や産物が集まり、ここで取り引きされて各地へ送られたよ。",
+"「門前町」は、有名な寺社の門前に発達した町だよ。",
+"「宿場町」は、街道沿いに発達した町。品川・神奈川・草津などだよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　街道沿いに発達した町。品川・神奈川・草津など。",
@@ -1249,7 +1591,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "このような町を何という？",
-"exp": "<mark class=\"km\">宿場町</mark><br>💡なぜ宿場町？：江戸時代、五街道などの街道ぞいの「宿場」に、<mark class=\"km\">旅人が泊まる宿</mark>（大名が泊まる本陣、ふつうの人の旅籠）や、荷物を運ぶ人や馬を用意する問屋場が集まって町になったから。東海道には江戸の日本橋から京都までに53の宿場があり、歌川広重が浮世絵『東海道五十三次』にえがいた。品川は東海道で江戸を出て最初の宿場、神奈川は江戸から3番目（品川の2つ先）の宿場、草津（滋賀県）は東海道と中山道が合流する宿場。<mark class=\"km\">参勤交代の大名行列</mark>も宿場に泊まりながら進んだ。"
+"exp": "<mark class=\"km\">宿場町</mark><br>💡なぜ宿場町？：江戸時代、五街道などの街道ぞいの「宿場」に、<mark class=\"km\">旅人が泊まる宿</mark>（大名が泊まる本陣、ふつうの人の旅籠）や、荷物を運ぶ人や馬を用意する問屋場が集まって町になったから。東海道には江戸の日本橋から京都までに53の宿場があり、歌川広重が浮世絵『東海道五十三次』にえがいた。品川は東海道で江戸を出て最初の宿場、神奈川は江戸から3番目（品川の2つ先）の宿場、草津（滋賀県）は東海道と中山道が合流する宿場。<mark class=\"km\">参勤交代の大名行列</mark>も宿場に泊まりながら進んだ。",
+"yo": [
+"",
+"「城下町」は、戦国大名などの城のまわりに、家来の武士や商人・職人が集められてできた町だよ。",
+"「港町」は、港を中心に発達した町。日明貿易でさかえた博多や堺のほか、兵庫・敦賀などだよ。",
+"「門前町」は、有名な寺社の門前に発達した町だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　京都・大阪を中心とする地域のよび名。",
@@ -1261,7 +1609,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "ここを何という？",
-"exp": "<mark class=\"km\">上方</mark><br>💡天皇のいる京都の方を「上」と考えたので、<mark class=\"km\">京都・大阪の方</mark>を「上方」とよんだ。上方から江戸に送られる品物は「<mark class=\"km\">くだりもの</mark>」とよばれ、上等なものとされた（「くだらない」の語源の一つとされる）。"
+"exp": "<mark class=\"km\">上方</mark><br>💡天皇のいる京都の方を「上」と考えたので、<mark class=\"km\">京都・大阪の方</mark>を「上方」とよんだ。上方から江戸に送られる品物は「<mark class=\"km\">くだりもの</mark>」とよばれ、上等なものとされた（「くだらない」の語源の一つとされる）。",
+"yo": [
+"",
+"「将軍のおひざもと」は、江戸のよび名。将軍の住む城下町で、全国の大名やその家来が集まり、18世紀には人口約100万人の世界有数の大都市になったよ。",
+"「佐渡金山」は、新潟県の佐渡島にあった金山だよ。",
+"「天下の台所」は、大阪のよび名。全国から米や産物が集まり、ここで取り引きされて各地へ送られたよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　大阪と江戸をむすんで、木綿・油・しょうゆなどの日用品を定期的に運んだ船。",
@@ -1273,7 +1627,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この船を何という？",
-"exp": "<mark class=\"km\">菱垣廻船</mark>：大阪と江戸をむすんで、木綿・油・しょうゆなどの日用品を定期的に運んだ船。船べりにひし形の格子をつけていた。<br>💡大阪で生産された<mark class=\"km\">日用品を、大消費地の江戸へ</mark>運んだ。船のふちに菱形の格子（垣）を組んだのが名前の由来。"
+"exp": "<mark class=\"km\">菱垣廻船</mark>：大阪と江戸をむすんで、木綿・油・しょうゆなどの日用品を定期的に運んだ船。船べりにひし形の格子をつけていた。<br>💡大阪で生産された<mark class=\"km\">日用品を、大消費地の江戸へ</mark>運んだ。船のふちに菱形の格子（垣）を組んだのが名前の由来。",
+"yo": [
+"",
+"「北前船」は、日本海をまわって、蝦夷地や東北・北陸の産物を大阪に運んだ船だよ。",
+"「樽廻船」は、上方の酒を江戸へ運んだ船だよ。",
+"「朱印船」は、幕府の許可状（朱印状）をもって、東南アジアなどと貿易をした船だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　日本海をまわって、蝦夷地や東北・北陸の産物を大阪に運んだ船。こんぶやにしんなどがもたらされた。",
@@ -1285,7 +1645,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この船を何という？",
-"exp": "<mark class=\"km\">北前船</mark><br>💡<mark class=\"km\">西廻り航路を使い</mark>、行く先々の港で売り買いしながら進んだ。<mark class=\"km\">蝦夷地のこんぶ</mark>が大阪や、さらに琉球・中国にまで運ばれた。こんぶのとれない沖縄や大阪で、料理やだしにこんぶがよく使われるのはこのため。"
+"exp": "<mark class=\"km\">北前船</mark><br>💡<mark class=\"km\">西廻り航路を使い</mark>、行く先々の港で売り買いしながら進んだ。<mark class=\"km\">蝦夷地のこんぶ</mark>が大阪や、さらに琉球・中国にまで運ばれた。こんぶのとれない沖縄や大阪で、料理やだしにこんぶがよく使われるのはこのため。",
+"yo": [
+"",
+"「菱垣廻船」は、大阪と江戸をむすんで、木綿・油・しょうゆなどの日用品を定期的に運んだ船だよ。",
+"「樽廻船」は、上方の酒を江戸へ運んだ船だよ。",
+"「朱印船」は、幕府の許可状（朱印状）をもって、東南アジアなどと貿易をした船だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　先が3〜4本に分かれていて、土を深く耕すことができた農具。江戸時代に広まった。",
@@ -1297,7 +1663,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この道具を何という？",
-"exp": "<mark class=\"km\">備中ぐわ</mark>：先が3〜4本に分かれていて、田を深く耕すことができたくわ。江戸時代に広まった。<br>💡農具の発達をまとめよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>農具</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">使いみち</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>備中ぐわ</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">田を深く耕す</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>千歯こき</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稲の穂からもみを落とす（脱穀）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>唐み</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">もみとごみを風で分ける</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>千石どおし</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米つぶの大きさで選び分ける</td></tr></table></div>農具が発達して仕事が速くなり、<mark class=\"km\">生産がふえた</mark>。"
+"exp": "<mark class=\"km\">備中ぐわ</mark>：先が3〜4本に分かれていて、田を深く耕すことができたくわ。江戸時代に広まった。<br>💡農具の発達をまとめよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>農具</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">使いみち</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>備中ぐわ</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">田を深く耕す</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>千歯こき</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稲の穂からもみを落とす（脱穀）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>唐み</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">もみとごみを風で分ける</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>千石どおし</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米つぶの大きさで選び分ける</td></tr></table></div>農具が発達して仕事が速くなり、<mark class=\"km\">生産がふえた</mark>。",
+"yo": [
+"",
+"「千歯こき」は、くしのような歯に稲の穂を通して、もみを落とす道具だよ。",
+"「唐み」は、箱の中で羽根を回して風をおこし、もみがらやごみを吹き飛ばして、米つぶを選び分ける道具だよ。",
+"「田げた」は、水田の泥に足がうまらないよう、足の下につけた板だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　海や沼をうめたてたり荒れ地を開いたりして、耕地を広げたこと。江戸時代の前半だけで、耕地はおよそ2倍にふえた。",
@@ -1309,7 +1681,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "これを何という？",
-"exp": "<mark class=\"km\">新田開発</mark>：江戸時代、幕府や藩、大商人が、海や沼をうめたてたり荒れ地を開いたりして田を広げたこと。江戸時代の前半だけで、耕地はおよそ2倍にふえた。<br>💡戦いがなくなり、大名は兵ではなく米をふやすことに力を入れた。田の面積は江戸時代の100年ほどで<mark class=\"km\">約2倍になり</mark>、人口もふえた。米がふえると米を売ってお金にする必要が生まれ、<mark class=\"km\">商業が発達した</mark>。"
+"exp": "<mark class=\"km\">新田開発</mark>：江戸時代、幕府や藩、大商人が、海や沼をうめたてたり荒れ地を開いたりして田を広げたこと。江戸時代の前半だけで、耕地はおよそ2倍にふえた。<br>💡戦いがなくなり、大名は兵ではなく米をふやすことに力を入れた。田の面積は江戸時代の100年ほどで<mark class=\"km\">約2倍になり</mark>、人口もふえた。米がふえると米を売ってお金にする必要が生まれ、<mark class=\"km\">商業が発達した</mark>。",
+"yo": [
+"",
+"「太閤検地」は、豊臣秀吉が全国で行った検地だよ。",
+"「二毛作」は、1年のうちに同じ田で2種類の作物をつくることだよ。",
+"「楽市・楽座」は、織田信長が安土の城下町などで行った政策だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　くしのような部分に稲の穂を通して、もみを落とす道具。それまでよりずっと早く脱穀できるようになった。",
@@ -1321,7 +1699,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この道具を何という？",
-"exp": "<mark class=\"km\">千歯こき</mark>：くしのような歯に稲の穂を通して、もみを落とす道具。それまでよりずっと早く脱穀できるようになった。<br>💡それまではこきばしという2本の棒ではさんで<mark class=\"km\">もみを落としていて</mark>、主に未亡人の仕事だった。千歯こきでその仕事がなくなったので「後家倒し」ともよばれた。"
+"exp": "<mark class=\"km\">千歯こき</mark>：くしのような歯に稲の穂を通して、もみを落とす道具。それまでよりずっと早く脱穀できるようになった。<br>💡それまではこきばしという2本の棒ではさんで<mark class=\"km\">もみを落としていて</mark>、主に未亡人の仕事だった。千歯こきでその仕事がなくなったので「後家倒し」ともよばれた。",
+"yo": [
+"",
+"「備中ぐわ」は、先が3〜4本に分かれていて、田を深く耕すことができたくわだよ。",
+"「唐み」は、箱の中で羽根を回して風をおこし、もみがらやごみを吹き飛ばして、米つぶを選び分ける道具だよ。",
+"「千石どおし」は、ななめのあみの上に米を流して、大きさで選び分ける道具だよ。"
+]
 }
 ]
 },
@@ -1346,7 +1730,13 @@ const APP = {
 "本百姓"
 ],
 "k": "このような人々を何という？",
-"exp": "<mark class=\"km\">両替商</mark><br>💡<mark class=\"km\">東日本は金、西日本は銀</mark>が主に使われたので、交換する商人が必要だった。大名にお金を貸すほど大きな力をもつ商人も出た。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>東日本</span>（江戸）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">西日本（大阪）</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>金づかい</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">銀づかい</td></tr></table></div>"
+"exp": "<mark class=\"km\">両替商</mark><br>💡<mark class=\"km\">東日本は金、西日本は銀</mark>が主に使われたので、交換する商人が必要だった。大名にお金を貸すほど大きな力をもつ商人も出た。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>東日本</span>（江戸）</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">西日本（大阪）</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>金づかい</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">銀づかい</td></tr></table></div>",
+"yo": [
+"",
+"「地主」は、ほかの農民の土地を買い集めて、多くの田畑をもつようになった豊かな農民だよ。",
+"「飛脚」は、手紙やお金・荷物を、走りついで遠くまで届けた人だよ。",
+"「本百姓」は、自分の田畑をもち、年貢を納める責任を負った百姓だよ。"
+]
 },
 {
 "cloze": "くしのような部分に稲の穂を通して、もみを落とす道具。それまでよりずっと早く脱穀できるようになった。<br>👉 答え：＿＿",
@@ -1363,7 +1753,13 @@ const APP = {
 "千石どおし"
 ],
 "k": "この道具を何という？",
-"exp": "<mark class=\"km\">千歯こき</mark><br>💡それまではこきばしという2本の棒ではさんで<mark class=\"km\">もみを落としていて</mark>、主に未亡人の仕事だった。千歯こきでその仕事がなくなったので「後家倒し」ともよばれた。"
+"exp": "<mark class=\"km\">千歯こき</mark><br>💡それまではこきばしという2本の棒ではさんで<mark class=\"km\">もみを落としていて</mark>、主に未亡人の仕事だった。千歯こきでその仕事がなくなったので「後家倒し」ともよばれた。",
+"yo": [
+"",
+"「備中ぐわ」は、先が3〜4本に分かれていて、田を深く耕すことができたくわだよ。",
+"「唐み」は、箱の中で羽根を回して風をおこし、もみがらやごみを吹き飛ばして、米つぶを選び分ける道具だよ。",
+"「千石どおし」は、ななめのあみの上に米を流して、大きさで選び分ける道具だよ。"
+]
 },
 {
 "cloze": "江戸の日本橋を出発点として整えられた5つの主要な道。<br>👉 答え：＿＿",
@@ -1380,7 +1776,13 @@ const APP = {
 "鎌倉街道"
 ],
 "k": "これらの道をまとめて何という？",
-"exp": "<mark class=\"km\">五街道</mark><br>💡<mark class=\"km\">参勤交代で大名が行き来する</mark>ために整えられた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>街道</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>行き先</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>東海道</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">京都（海ぞい）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>中山道</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">京都（山の中）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>甲州街道</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">甲府→下諏訪</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>日光街道</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日光（家康の墓）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>奥州街道</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>白河</span></td></tr></table></div>"
+"exp": "<mark class=\"km\">五街道</mark><br>💡<mark class=\"km\">参勤交代で大名が行き来する</mark>ために整えられた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>街道</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>行き先</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>東海道</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">京都（海ぞい）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>中山道</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">京都（山の中）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>甲州街道</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">甲府→下諏訪</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>日光街道</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日光（家康の墓）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>奥州街道</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>白河</span></td></tr></table></div>",
+"yo": [
+"",
+"「東廻り航路」は、東北地方の日本海側から津軽海峡をまわり、太平洋側を通って江戸へ物資を運んだ海の道だよ。",
+"「西廻り航路」は、日本海側の港から、下関（関門海峡）・瀬戸内海を通って大阪へ米などを運んだ海の道だよ。",
+"「鎌倉街道」は、鎌倉と各地をむすんだ道だよ。"
+]
 },
 {
 "cloze": "京都・大阪を中心とする地域のよび名。<br>👉 答え：＿＿",
@@ -1397,7 +1799,13 @@ const APP = {
 "天下の台所"
 ],
 "k": "ここを何という？",
-"exp": "<mark class=\"km\">上方</mark><br>💡天皇のいる京都の方を「上」と考えたので、<mark class=\"km\">京都・大阪の方</mark>を「上方」とよんだ。上方から江戸に送られる品物は「<mark class=\"km\">くだりもの</mark>」とよばれ、上等なものとされた（「くだらない」の語源の一つとされる）。"
+"exp": "<mark class=\"km\">上方</mark><br>💡天皇のいる京都の方を「上」と考えたので、<mark class=\"km\">京都・大阪の方</mark>を「上方」とよんだ。上方から江戸に送られる品物は「<mark class=\"km\">くだりもの</mark>」とよばれ、上等なものとされた（「くだらない」の語源の一つとされる）。",
+"yo": [
+"",
+"「将軍のおひざもと」は、江戸のよび名。将軍の住む城下町で、全国の大名やその家来が集まり、18世紀には人口約100万人の世界有数の大都市になったよ。",
+"「佐渡金山」は、新潟県の佐渡島にあった金山だよ。",
+"「天下の台所」は、大阪のよび名。全国から米や産物が集まり、ここで取り引きされて各地へ送られたよ。"
+]
 },
 {
 "cloze": "先が3〜4本に分かれていて、土を深く耕すことができた農具。江戸時代に広まった。<br>👉 答え：＿＿",
@@ -1414,7 +1822,13 @@ const APP = {
 "田げた"
 ],
 "k": "この道具を何という？",
-"exp": "<mark class=\"km\">備中ぐわ</mark><br>💡農具の発達をまとめよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>農具</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">使いみち</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>備中ぐわ</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">田を深く耕す</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>千歯こき</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稲の穂からもみを落とす（脱穀）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>唐み</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">もみとごみを風で分ける</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>千石どおし</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米つぶの大きさで選び分ける</td></tr></table></div>農具が発達して仕事が速くなり、<mark class=\"km\">生産がふえた</mark>。"
+"exp": "<mark class=\"km\">備中ぐわ</mark><br>💡農具の発達をまとめよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>農具</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">使いみち</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>備中ぐわ</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">田を深く耕す</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>千歯こき</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稲の穂からもみを落とす（脱穀）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>唐み</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">もみとごみを風で分ける</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>千石どおし</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">米つぶの大きさで選び分ける</td></tr></table></div>農具が発達して仕事が速くなり、<mark class=\"km\">生産がふえた</mark>。",
+"yo": [
+"",
+"「千歯こき」は、くしのような歯に稲の穂を通して、もみを落とす道具だよ。",
+"「唐み」は、箱の中で羽根を回して風をおこし、もみがらやごみを吹き飛ばして、米つぶを選び分ける道具だよ。",
+"「田げた」は、水田の泥に足がうまらないよう、足の下につけた板だよ。"
+]
 },
 {
 "cloze": "海や沼をうめたてたり荒れ地を開いたりして、耕地を広げたこと。江戸時代の前半だけで、耕地はおよそ2倍にふえた。<br>👉 答え：＿＿",
@@ -1431,7 +1845,13 @@ const APP = {
 "楽市・楽座"
 ],
 "k": "これを何という？",
-"exp": "<mark class=\"km\">新田開発</mark><br>💡戦いがなくなり、大名は兵ではなく米をふやすことに力を入れた。田の面積は江戸時代の100年ほどで<mark class=\"km\">約2倍になり</mark>、人口もふえた。米がふえると米を売ってお金にする必要が生まれ、<mark class=\"km\">商業が発達した</mark>。"
+"exp": "<mark class=\"km\">新田開発</mark><br>💡戦いがなくなり、大名は兵ではなく米をふやすことに力を入れた。田の面積は江戸時代の100年ほどで<mark class=\"km\">約2倍になり</mark>、人口もふえた。米がふえると米を売ってお金にする必要が生まれ、<mark class=\"km\">商業が発達した</mark>。",
+"yo": [
+"",
+"「太閤検地」は、豊臣秀吉が全国で行った検地だよ。",
+"「二毛作」は、1年のうちに同じ田で2種類の作物をつくることだよ。",
+"「楽市・楽座」は、織田信長が安土の城下町などで行った政策だよ。"
+]
 },
 {
 "cloze": "東北地方の日本海側から津軽海峡をまわり、太平洋側を通って江戸へ物資を運んだ海の道。<br>👉 答え：＿＿",
@@ -1448,7 +1868,13 @@ const APP = {
 "西廻り航路"
 ],
 "k": "この道の名前は？",
-"exp": "<mark class=\"km\">東廻り航路</mark><br>💡<mark class=\"km\">東北の米を江戸へ運ぶ</mark>航路。西廻りと同じく<mark class=\"km\">河村瑞賢</mark>が整えた。江戸の大人口をまかなう米を運んだ。"
+"exp": "<mark class=\"km\">東廻り航路</mark><br>💡<mark class=\"km\">東北の米を江戸へ運ぶ</mark>航路。西廻りと同じく<mark class=\"km\">河村瑞賢</mark>が整えた。江戸の大人口をまかなう米を運んだ。",
+"yo": [
+"",
+"「五街道」は、江戸の日本橋を出発点として整えられた5つの主要な道だよ。",
+"「東海道」は、江戸と京都を、太平洋側の海ぞいにむすんだ五街道の一つだよ。",
+"「西廻り航路」は、日本海側の港から、下関（関門海峡）・瀬戸内海を通って大阪へ米などを運んだ海の道だよ。"
+]
 },
 {
 "cloze": "おもに城のまわりの都市でくらした商人や職人。百姓にくらべて税の負担は軽かった。<br>👉 答え：＿＿",
@@ -1465,7 +1891,13 @@ const APP = {
 "地主"
 ],
 "k": "このような人々を何という？",
-"exp": "<mark class=\"km\">町人</mark><br>💡城下町に住み、商工業をになった。<mark class=\"km\">年貢を納める百姓より税は軽かった</mark>ので、元禄のころには大商人が大きな富をたくわえ、<mark class=\"km\">町人中心の元禄文化</mark>が生まれた。"
+"exp": "<mark class=\"km\">町人</mark><br>💡城下町に住み、商工業をになった。<mark class=\"km\">年貢を納める百姓より税は軽かった</mark>ので、元禄のころには大商人が大きな富をたくわえ、<mark class=\"km\">町人中心の元禄文化</mark>が生まれた。",
+"yo": [
+"",
+"「両替商」は、金貨・銀貨・銭の交換を行った商人だよ。",
+"「本百姓」は、自分の田畑をもち、年貢を納める責任を負った百姓だよ。",
+"「地主」は、ほかの農民の土地を買い集めて、多くの田畑をもつようになった豊かな農民だよ。"
+]
 },
 {
 "cloze": "伊勢の松阪出身の商人。江戸で呉服店の越後屋を開き、値札どおり現金で売る新しい商売で成功した。<br>👉 答え：＿＿",
@@ -1482,7 +1914,13 @@ const APP = {
 "井原西鶴"
 ],
 "k": "この人物はだれ？",
-"exp": "<mark class=\"km\">三井高利</mark><br>💡それまでの呉服店は、お得意様の家に品物を持って行き、代金はあとでまとめてはらう「つけ」が主だった。高利は「<mark class=\"km\">現金かけねなし</mark>」（値札どおり、その場で現金）で売り、安く売ることができて大繁盛した。のちの三井財閥のもと。"
+"exp": "<mark class=\"km\">三井高利</mark><br>💡それまでの呉服店は、お得意様の家に品物を持って行き、代金はあとでまとめてはらう「つけ」が主だった。高利は「<mark class=\"km\">現金かけねなし</mark>」（値札どおり、その場で現金）で売り、安く売ることができて大繁盛した。のちの三井財閥のもと。",
+"yo": [
+"",
+"「山田長政」は、江戸時代のはじめにシャム（タイ）にわたり、日本町のかしらとして活やくして、国王に重く用いられた人物だよ。",
+"「千利休」は、堺の大商人で、豊臣秀吉に仕えた茶人だよ。",
+"「井原西鶴」は、大阪の町人で、お金や恋に生きる町人のすがたを生き生きとえがいた小説（浮世草子）を書いた人物だよ。"
+]
 },
 {
 "cloze": "将軍家が直接おさめた土地。全国の石高の約7分の1にあたり、旗本の土地を合わせると約4分の1になった。<br>👉 答え：＿＿",
@@ -1501,7 +1939,13 @@ const APP = {
 "口分田"
 ],
 "k": "この藩・領地を何という？",
-"exp": "<mark class=\"km\">幕領</mark><br>💡江戸・大阪・京都・長崎などの大事な都市や、<mark class=\"km\">佐渡金山・石見銀山</mark>などの鉱山も幕府が直接おさめた。幕府はほかの大名より圧倒的に多くの領地とお金をもっていたので、<mark class=\"km\">大名をおさえることができた</mark>。"
+"exp": "<mark class=\"km\">幕領</mark><br>💡江戸・大阪・京都・長崎などの大事な都市や、<mark class=\"km\">佐渡金山・石見銀山</mark>などの鉱山も幕府が直接おさめた。幕府はほかの大名より圧倒的に多くの領地とお金をもっていたので、<mark class=\"km\">大名をおさえることができた</mark>。",
+"yo": [
+"",
+"「藩」は、江戸時代、大名がおさめた領地と、その支配のしくみだよ。",
+"「荘園」は、貴族や寺社がもった私有地だよ。",
+"「口分田」は、律令のしくみで、6歳以上の男女にわりあてられた田だよ。"
+]
 },
 {
 "cloze": "江戸時代、村に住んだ人々。大部分は農民で、収穫の4〜5割を年貢として納めた。田畑を売ったり、勝手に住む所を変えたりすることは禁じられた。<br>👉 答え：＿＿",
@@ -1518,7 +1962,13 @@ const APP = {
 "譜代大名"
 ],
 "k": "このような人々を何という？",
-"exp": "<mark class=\"km\">百姓</mark><br>💡年貢の取り立ての比率は「四公六民」（4割を納める）や「五公五民」（5割）とよばれた。<mark class=\"km\">幕府や藩の収入の中心は百姓の年貢</mark>だったので、百姓のくらしを細かく取りしまった。"
+"exp": "<mark class=\"km\">百姓</mark><br>💡年貢の取り立ての比率は「四公六民」（4割を納める）や「五公五民」（5割）とよばれた。<mark class=\"km\">幕府や藩の収入の中心は百姓の年貢</mark>だったので、百姓のくらしを細かく取りしまった。",
+"yo": [
+"",
+"「両替商」は、金貨・銀貨・銭の交換を行った商人だよ。",
+"「地主」は、ほかの農民の土地を買い集めて、多くの田畑をもつようになった豊かな農民だよ。",
+"「譜代大名」は、関ヶ原の戦いの前から徳川家に仕えていた大名だよ。"
+]
 },
 {
 "cloze": "江戸と京都を、太平洋側の海ぞいにむすんだ五街道の一つ。53の宿場があった。<br>👉 答え：＿＿",
@@ -1535,7 +1985,13 @@ const APP = {
 "鎌倉街道"
 ],
 "k": "この道の名前は？",
-"exp": "<mark class=\"km\">東海道</mark><br>💡五街道で最も人の行き来が多い道。歌川広重の『<mark class=\"km\">東海道五十三次</mark>』にもえがかれた。今の東海道新幹線もほぼ同じ道すじ。"
+"exp": "<mark class=\"km\">東海道</mark><br>💡五街道で最も人の行き来が多い道。歌川広重の『<mark class=\"km\">東海道五十三次</mark>』にもえがかれた。今の東海道新幹線もほぼ同じ道すじ。",
+"yo": [
+"",
+"「東廻り航路」は、東北地方の日本海側から津軽海峡をまわり、太平洋側を通って江戸へ物資を運んだ海の道だよ。",
+"「西廻り航路」は、日本海側の港から、下関（関門海峡）・瀬戸内海を通って大阪へ米などを運んだ海の道だよ。",
+"「鎌倉街道」は、鎌倉と各地をむすんだ道だよ。"
+]
 },
 {
 "cloze": "箱の中で羽根を回して風をおこし、もみがらやごみを吹き飛ばして、米つぶを選び分ける道具。<br>👉 答え：＿＿",
@@ -1552,7 +2008,13 @@ const APP = {
 "石包丁"
 ],
 "k": "この道具を何という？",
-"exp": "<mark class=\"km\">唐み</mark><br>💡名前に「唐」がつくのは、中国から伝わった道具だから。<mark class=\"km\">羽根を回して風をおこし</mark>、重い米つぶとかるいごみを分けた。"
+"exp": "<mark class=\"km\">唐み</mark><br>💡名前に「唐」がつくのは、中国から伝わった道具だから。<mark class=\"km\">羽根を回して風をおこし</mark>、重い米つぶとかるいごみを分けた。",
+"yo": [
+"",
+"「千歯こき」は、くしのような歯に稲の穂を通して、もみを落とす道具だよ。",
+"「備中ぐわ」は、先が3〜4本に分かれていて、田を深く耕すことができたくわだよ。",
+"「石包丁」は、稲の穂先だけをつみとるための、手のひらほどの大きさの石器だよ。"
+]
 },
 {
 "cloze": "江戸時代に特に栄えた江戸・大阪・京都のこと。江戸は政治、大阪は商業、京都は朝廷と伝統工芸・文化の中心だった。<br>👉 答え：＿＿",
@@ -1569,7 +2031,13 @@ const APP = {
 "宿場町"
 ],
 "k": "これらの町をまとめて何という？",
-"exp": "<mark class=\"km\">三都</mark><br>💡<mark class=\"km\">三都の特ちょう</mark>をまとめよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>都市</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>よび名</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>役割</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">将軍のおひざもと</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">政治の中心</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>大阪</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天下の台所</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">商業の中心</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>京都</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">（天皇のいる都）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">朝廷・伝統工芸・文化</td></tr></table></div>"
+"exp": "<mark class=\"km\">三都</mark><br>💡<mark class=\"km\">三都の特ちょう</mark>をまとめよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>都市</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>よび名</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>役割</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">将軍のおひざもと</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">政治の中心</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>大阪</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天下の台所</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">商業の中心</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>京都</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">（天皇のいる都）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">朝廷・伝統工芸・文化</td></tr></table></div>",
+"yo": [
+"",
+"「五街道」は、江戸の日本橋を出発点として整えられた5つの主要な道だよ。",
+"「門前町」は、有名な寺社の門前に発達した町だよ。",
+"「宿場町」は、街道沿いに発達した町。品川・神奈川・草津などだよ。"
+]
 },
 {
 "cloze": "海水を砂浜に引きこみ、日光で水分を蒸発させる所。瀬戸内海の沿岸でさかんだった。<br>👉 答え：＿＿",
@@ -1586,7 +2054,13 @@ const APP = {
 "関所"
 ],
 "k": "これを何という？",
-"exp": "<mark class=\"km\">塩田</mark><br>💡瀬戸内海は<mark class=\"km\">雨が少なく、晴れの日が多い</mark>。遠浅の海岸も多かったので、塩づくりに向いていた。今の地理で学ぶ「瀬戸内の気候」とつながる。"
+"exp": "<mark class=\"km\">塩田</mark><br>💡瀬戸内海は<mark class=\"km\">雨が少なく、晴れの日が多い</mark>。遠浅の海岸も多かったので、塩づくりに向いていた。今の地理で学ぶ「瀬戸内の気候」とつながる。",
+"yo": [
+"",
+"「蔵屋敷」は、諸藩が、年貢米や特産物を保管して売りさばくために、おもに大阪においた倉庫と屋敷だよ。",
+"「信玄堤」は、甲斐（山梨県）の戦国大名・武田信玄が、釜無川などの洪水から甲府盆地を守るために築いた堤防だよ。",
+"「関所」は、交通の要所におかれた、人や荷物を調べる所だよ。"
+]
 },
 {
 "cloze": "上方の酒を江戸へ速く運んだ船。のちには、ほかの荷物も安く運ぶようになった。<br>👉 答え：＿＿",
@@ -1603,7 +2077,13 @@ const APP = {
 "朱印船"
 ],
 "k": "この船を何という？",
-"exp": "<mark class=\"km\">樽廻船</mark><br>💡<mark class=\"km\">酒は早く運ばないと品質が落ちる</mark>ので、より速い船で運んだ。菱垣廻船と競争になり、やがて樽廻船が多くの荷物を運ぶようになった。"
+"exp": "<mark class=\"km\">樽廻船</mark><br>💡<mark class=\"km\">酒は早く運ばないと品質が落ちる</mark>ので、より速い船で運んだ。菱垣廻船と競争になり、やがて樽廻船が多くの荷物を運ぶようになった。",
+"yo": [
+"",
+"「北前船」は、日本海をまわって、蝦夷地や東北・北陸の産物を大阪に運んだ船だよ。",
+"「菱垣廻船」は、大阪と江戸をむすんで、木綿・油・しょうゆなどの日用品を定期的に運んだ船だよ。",
+"「朱印船」は、幕府の許可状（朱印状）をもって、東南アジアなどと貿易をした船だよ。"
+]
 },
 {
 "cloze": "日本海をまわって、蝦夷地や東北・北陸の産物を大阪に運んだ船。こんぶやにしんなどがもたらされた。<br>👉 答え：＿＿",
@@ -1620,7 +2100,13 @@ const APP = {
 "朱印船"
 ],
 "k": "この船を何という？",
-"exp": "<mark class=\"km\">北前船</mark><br>💡<mark class=\"km\">西廻り航路を使い</mark>、行く先々の港で売り買いしながら進んだ。<mark class=\"km\">蝦夷地のこんぶ</mark>が大阪や、さらに琉球・中国にまで運ばれた。こんぶのとれない沖縄や大阪で、料理やだしにこんぶがよく使われるのはこのため。"
+"exp": "<mark class=\"km\">北前船</mark><br>💡<mark class=\"km\">西廻り航路を使い</mark>、行く先々の港で売り買いしながら進んだ。<mark class=\"km\">蝦夷地のこんぶ</mark>が大阪や、さらに琉球・中国にまで運ばれた。こんぶのとれない沖縄や大阪で、料理やだしにこんぶがよく使われるのはこのため。",
+"yo": [
+"",
+"「菱垣廻船」は、大阪と江戸をむすんで、木綿・油・しょうゆなどの日用品を定期的に運んだ船だよ。",
+"「樽廻船」は、上方の酒を江戸へ運んだ船だよ。",
+"「朱印船」は、幕府の許可状（朱印状）をもって、東南アジアなどと貿易をした船だよ。"
+]
 },
 {
 "cloze": "大阪のよび名。全国から米や産物が集まり、ここで取り引きされて各地へ送られた。<br>👉 答え：＿＿",
@@ -1637,7 +2123,13 @@ const APP = {
 "宿場町"
 ],
 "k": "ここを何という？",
-"exp": "<mark class=\"km\">天下の台所</mark><br>💡諸藩は<mark class=\"km\">年貢米を大阪の蔵屋敷に運び、売ってお金にした</mark>。そのお金で必要なものを買った。米が全国から集まる大阪は、商業の中心として栄えた。"
+"exp": "<mark class=\"km\">天下の台所</mark><br>💡諸藩は<mark class=\"km\">年貢米を大阪の蔵屋敷に運び、売ってお金にした</mark>。そのお金で必要なものを買った。米が全国から集まる大阪は、商業の中心として栄えた。",
+"yo": [
+"",
+"「将軍のおひざもと」は、江戸のよび名。将軍の住む城下町で、全国の大名やその家来が集まり、18世紀には人口約100万人の世界有数の大都市になったよ。",
+"「門前町」は、有名な寺社の門前に発達した町だよ。",
+"「宿場町」は、街道沿いに発達した町。品川・神奈川・草津などだよ。"
+]
 },
 {
 "cloze": "街道沿いに発達した町。品川・神奈川・草津など。<br>👉 答え：＿＿",
@@ -1654,7 +2146,13 @@ const APP = {
 "門前町"
 ],
 "k": "このような町を何という？",
-"exp": "<mark class=\"km\">宿場町</mark><br>💡なぜ宿場町？：江戸時代、五街道などの街道ぞいの「宿場」に、<mark class=\"km\">旅人が泊まる宿</mark>（大名が泊まる本陣、ふつうの人の旅籠）や、荷物を運ぶ人や馬を用意する問屋場が集まって町になったから。東海道には江戸の日本橋から京都までに53の宿場があり、歌川広重が浮世絵『東海道五十三次』にえがいた。品川は東海道で江戸を出て最初の宿場、神奈川は江戸から3番目（品川の2つ先）の宿場、草津（滋賀県）は東海道と中山道が合流する宿場。<mark class=\"km\">参勤交代の大名行列</mark>も宿場に泊まりながら進んだ。"
+"exp": "<mark class=\"km\">宿場町</mark><br>💡なぜ宿場町？：江戸時代、五街道などの街道ぞいの「宿場」に、<mark class=\"km\">旅人が泊まる宿</mark>（大名が泊まる本陣、ふつうの人の旅籠）や、荷物を運ぶ人や馬を用意する問屋場が集まって町になったから。東海道には江戸の日本橋から京都までに53の宿場があり、歌川広重が浮世絵『東海道五十三次』にえがいた。品川は東海道で江戸を出て最初の宿場、神奈川は江戸から3番目（品川の2つ先）の宿場、草津（滋賀県）は東海道と中山道が合流する宿場。<mark class=\"km\">参勤交代の大名行列</mark>も宿場に泊まりながら進んだ。",
+"yo": [
+"",
+"「城下町」は、戦国大名などの城のまわりに、家来の武士や商人・職人が集められてできた町だよ。",
+"「港町」は、港を中心に発達した町。日明貿易でさかえた博多や堺のほか、兵庫・敦賀などだよ。",
+"「門前町」は、有名な寺社の門前に発達した町だよ。"
+]
 },
 {
 "cloze": "江戸をたたえたよび名。幕府の最高権力者が住む城下町で、全国の大名や家来が集まり、18世紀には人口約100万人の大都市になった。<br>👉 答え：＿＿",
@@ -1671,7 +2169,13 @@ const APP = {
 "宿場町"
 ],
 "k": "ここはどこ？",
-"exp": "<mark class=\"km\">将軍のおひざもと</mark><br>💡<mark class=\"km\">参勤交代で大名とその家来が集まり</mark>、江戸は<mark class=\"km\">人口100万人</mark>ほどの世界有数の大都市になった。人口の約半分が武士だったのが特ちょう。"
+"exp": "<mark class=\"km\">将軍のおひざもと</mark><br>💡<mark class=\"km\">参勤交代で大名とその家来が集まり</mark>、江戸は<mark class=\"km\">人口100万人</mark>ほどの世界有数の大都市になった。人口の約半分が武士だったのが特ちょう。",
+"yo": [
+"",
+"「天下の台所」は、大阪のよび名。全国から米や産物が集まり、ここで取り引きされて各地へ送られたよ。",
+"「門前町」は、有名な寺社の門前に発達した町だよ。",
+"「宿場町」は、街道沿いに発達した町。品川・神奈川・草津などだよ。"
+]
 },
 {
 "cloze": "お金に困った農民から田畑を買い集めて、大きく耕地をふやした豊かな農民。小作人に田畑を貸した。<br>👉 答え：＿＿",
@@ -1688,7 +2192,13 @@ const APP = {
 "町人"
 ],
 "k": "このような人々を何という？",
-"exp": "<mark class=\"km\">地主</mark><br>💡商品作物でもうけた農民が、借金を返せなくなった農民の土地を手に入れて地主になった。<mark class=\"km\">土地を失った農民は小作人になった</mark>。お金の力が村の中にも差を生んだ。"
+"exp": "<mark class=\"km\">地主</mark><br>💡商品作物でもうけた農民が、借金を返せなくなった農民の土地を手に入れて地主になった。<mark class=\"km\">土地を失った農民は小作人になった</mark>。お金の力が村の中にも差を生んだ。",
+"yo": [
+"",
+"「本百姓」は、自分の田畑をもち、年貢を納める責任を負った百姓だよ。",
+"「両替商」は、金貨・銀貨・銭の交換を行った商人だよ。",
+"「町人」は、城下町などに住んだ商人や職人だよ。"
+]
 },
 {
 "cloze": "16世紀から大量の銀を産出し、南蛮貿易でも輸出された。世界遺産に登録されている。<br>👉 答え：＿＿",
@@ -1705,7 +2215,13 @@ const APP = {
 "堺"
 ],
 "k": "ここを何という？",
-"exp": "<mark class=\"km\">石見銀山</mark><br>💡戦国時代に灰吹法という技術で生産がふえ、<mark class=\"km\">日本は世界有数の銀の産地</mark>になった。南蛮貿易で日本の銀が大量に海外に出た。今は世界遺産。"
+"exp": "<mark class=\"km\">石見銀山</mark><br>💡戦国時代に灰吹法という技術で生産がふえ、<mark class=\"km\">日本は世界有数の銀の産地</mark>になった。南蛮貿易で日本の銀が大量に海外に出た。今は世界遺産。",
+"yo": [
+"",
+"「佐渡金山」は、新潟県の佐渡島にあった金山だよ。",
+"「長崎」は、鎖国の時代に、オランダ・中国との貿易が許された唯一の港だよ。",
+"「堺」は、現在の大阪府にある港町だよ。"
+]
 },
 {
 "cloze": "大阪と江戸をむすんで、木綿・油・しょうゆなどの日用品を定期的に運んだ船。<br>👉 答え：＿＿",
@@ -1722,7 +2238,13 @@ const APP = {
 "朱印船"
 ],
 "k": "この船を何という？",
-"exp": "<mark class=\"km\">菱垣廻船</mark><br>💡大阪で生産された<mark class=\"km\">日用品を、大消費地の江戸へ</mark>運んだ。船のふちに菱形の格子（垣）を組んだのが名前の由来。"
+"exp": "<mark class=\"km\">菱垣廻船</mark><br>💡大阪で生産された<mark class=\"km\">日用品を、大消費地の江戸へ</mark>運んだ。船のふちに菱形の格子（垣）を組んだのが名前の由来。",
+"yo": [
+"",
+"「北前船」は、日本海をまわって、蝦夷地や東北・北陸の産物を大阪に運んだ船だよ。",
+"「樽廻船」は、上方の酒を江戸へ運んだ船だよ。",
+"「朱印船」は、幕府の許可状（朱印状）をもって、東南アジアなどと貿易をした船だよ。"
+]
 },
 {
 "cloze": "日本海側の港から、下関（関門海峡）・瀬戸内海を通って大阪へ米などを運んだ海の道。<br>👉 答え：＿＿",
@@ -1739,7 +2261,13 @@ const APP = {
 "東廻り航路"
 ],
 "k": "この道の名前は？",
-"exp": "<mark class=\"km\">西廻り航路</mark><br>💡<mark class=\"km\">東北の日本海側の米を、大阪へ</mark>船で運ぶ航路。陸より船の方が一度にたくさん運べた。<mark class=\"km\">河村瑞賢</mark>が整えた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>航路</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>行き先</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>通る所</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>西廻り</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>大阪</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本海→下関→瀬戸内海</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>東廻り</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">津軽海峡→太平洋</td></tr></table></div>"
+"exp": "<mark class=\"km\">西廻り航路</mark><br>💡<mark class=\"km\">東北の日本海側の米を、大阪へ</mark>船で運ぶ航路。陸より船の方が一度にたくさん運べた。<mark class=\"km\">河村瑞賢</mark>が整えた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>航路</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>行き先</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>通る所</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>西廻り</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>大阪</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本海→下関→瀬戸内海</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>東廻り</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">津軽海峡→太平洋</td></tr></table></div>",
+"yo": [
+"",
+"「東海道」は、江戸と京都を、太平洋側の海ぞいにむすんだ五街道の一つだよ。",
+"「五街道」は、江戸の日本橋を出発点として整えられた5つの主要な道だよ。",
+"「東廻り航路」は、東北地方の日本海側から津軽海峡をまわり、太平洋側を通って江戸へ物資を運んだ海の道だよ。"
+]
 }
 ]
 },
@@ -1949,7 +2477,7 @@ const APP = {
 "exp": "「商品作物」はまちがい。その説明は「有田焼」のこと。<br>「東海道」はまちがい。その説明は「東廻り航路」のこと。",
 "yo": [
 "",
-"それは「東廻り航路」の説明だよ。「東海道」は、江戸と京都を、太平洋側の海ぞいにむすんだ五街道の一つよ。",
+"それは「東廻り航路」の説明だよ。「東海道」は、江戸と京都を、太平洋側の海ぞいにむすんだ五街道の一つだよ。",
 "それは「有田焼」の説明だよ。「商品作物」は、売ってお金にするためにつくる作物だよ。",
 ""
 ]
@@ -1972,7 +2500,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この学問を何という？",
-"exp": "<mark class=\"km\">朱子学</mark><br>💡儒学の中でも、<mark class=\"km\">上下の秩序を特に重んじた</mark>ので、<mark class=\"km\">幕府の支配に都合がよかった</mark>。綱吉は湯島聖堂を建てて学問を奨励した。"
+"exp": "<mark class=\"km\">朱子学</mark><br>💡儒学の中でも、<mark class=\"km\">上下の秩序を特に重んじた</mark>ので、<mark class=\"km\">幕府の支配に都合がよかった</mark>。綱吉は湯島聖堂を建てて学問を奨励した。",
+"yo": [
+"",
+"「仏教」は、インドのシャカ（釈迦）が紀元前5世紀ごろに開いた教えだよ。",
+"「神道」は、山・川・太陽などの自然や祖先を神としてまつる、日本にもとからあった信仰だよ。",
+"「道教」は、中国で生まれた教え。不老長寿をねがい、自然と一体になって生きることを説くよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　江戸の町のくらしや人物をえがき、浮世絵を始めた絵師。『見返り美人図』で知られる。",
@@ -1984,7 +2518,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この人物はだれ？",
-"exp": "<mark class=\"km\">菱川師宣</mark><br>💡師宣は、版画と肉筆画（筆でじかにかいた絵）の両方をかいた。それまでの絵は一枚ずつかく高価なものだったが、師宣は<mark class=\"km\">版画にして大量に刷った</mark>ので、町人でも買えるようになった。いっぽう、有名な『<mark class=\"km\">見返り美人図</mark>』のほうは、1枚だけの肉筆画。"
+"exp": "<mark class=\"km\">菱川師宣</mark><br>💡師宣は、版画と肉筆画（筆でじかにかいた絵）の両方をかいた。それまでの絵は一枚ずつかく高価なものだったが、師宣は<mark class=\"km\">版画にして大量に刷った</mark>ので、町人でも買えるようになった。いっぽう、有名な『<mark class=\"km\">見返り美人図</mark>』のほうは、1枚だけの肉筆画。",
+"yo": [
+"",
+"「狩野永徳」は、金ぱくの地に、あざやかな色で力強い絵をえがいた画家だよ。",
+"「雪舟」は、明にわたって絵を学び、日本の水墨画を大成した禅僧だよ。",
+"「運慶」は、鎌倉時代を代表する仏師だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　俳諧を芸術の域にまで高めた人物。各地を旅して自然や人生をよみ、東北・北陸への旅をまとめた紀行文『奥の細道』を残した。",
@@ -1996,7 +2536,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この人物はだれ？",
-"exp": "<mark class=\"km\">松尾芭蕉</mark><br>💡俳諧はもともと言葉遊びのような楽しみだったが、芭蕉は<mark class=\"km\">自然や人生をしみじみと表す芸術</mark>にした。『<mark class=\"km\">奥の細道</mark>』の旅は、平泉など歴史の舞台をたずね、「夏草や兵どもが夢の跡」とよんだ。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>元禄</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>化政</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>松尾芭蕉</span>（旅・わび・さび）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">与謝蕪村（絵のような句）・小林一茶（生き物・人情）</td></tr></table></div>"
+"exp": "<mark class=\"km\">松尾芭蕉</mark><br>💡俳諧はもともと言葉遊びのような楽しみだったが、芭蕉は<mark class=\"km\">自然や人生をしみじみと表す芸術</mark>にした。『<mark class=\"km\">奥の細道</mark>』の旅は、平泉など歴史の舞台をたずね、「夏草や兵どもが夢の跡」とよんだ。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>元禄</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>化政</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>松尾芭蕉</span>（旅・わび・さび）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">与謝蕪村（絵のような句）・小林一茶（生き物・人情）</td></tr></table></div>",
+"yo": [
+"",
+"「井原西鶴」は、大阪の町人で、お金や恋に生きる町人のすがたを生き生きとえがいた小説（浮世草子）を書いた人物だよ。",
+"「近松門左衛門」は、人形浄瑠璃や歌舞伎の脚本を書いた作家だよ。",
+"「菱川師宣」は、江戸の町のくらしや人物をえがき、浮世絵を始めた絵師だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　17世紀末から18世紀はじめ、大阪・京都など上方の町人を中心に栄えた、明るく活気のある文化。小説・俳諧・人形浄瑠璃・浮世絵などが生まれた。",
@@ -2008,7 +2554,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この文化の名前は？",
-"exp": "<mark class=\"km\">元禄文化</mark><br>💡戦国時代の豪華な桃山文化とくらべよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">桃山文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">元禄文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>中心</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大名・大商人</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">上方の町人</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>特ちょう</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">豪華・雄大</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">明るく活気がある</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>代表</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天守・狩野永徳・千利休</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">西鶴・芭蕉・近松・菱川師宣</td></tr></table></div><mark class=\"km\">商業の発達で町人が豊かになった</mark>ことが、町人の文化を生んだ。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：江戸時代の文化の流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>時期</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>元禄のころ</span>（綱吉、17世紀末〜18世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大阪・京都など上方の町人の文化が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">井原西鶴・近松門左衛門・松尾芭蕉</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>吉宗のころ</span>（享保の改革）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">漢訳洋書の輸入を許し、青木昆陽らにオランダ語を学ばせる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">蘭学の下地ができる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>田沼のころ</span>（18世紀後半）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">商業がさかんになり、町人の文化や蘭学が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『解体新書』（1774年）、与謝蕪村</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>寛政の改革</span>（松平定信）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ぜいたくや出版をきびしく取りしまり、町人の文化はいったん冷えこむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「白河の清きに魚のすみかねて…」の狂歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化・文政のころ（19世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸を中心に、町人の文化が再び花開く（化政文化）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">浮世絵・川柳・こっけいな読み物、『蘭学事始』（1815年）</td></tr></table></div></div>"
+"exp": "<mark class=\"km\">元禄文化</mark><br>💡戦国時代の豪華な桃山文化とくらべよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">桃山文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">元禄文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>中心</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大名・大商人</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">上方の町人</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>特ちょう</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">豪華・雄大</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">明るく活気がある</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>代表</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天守・狩野永徳・千利休</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">西鶴・芭蕉・近松・菱川師宣</td></tr></table></div><mark class=\"km\">商業の発達で町人が豊かになった</mark>ことが、町人の文化を生んだ。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：江戸時代の文化の流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>時期</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>元禄のころ</span>（綱吉、17世紀末〜18世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大阪・京都など上方の町人の文化が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">井原西鶴・近松門左衛門・松尾芭蕉</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>吉宗のころ</span>（享保の改革）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">漢訳洋書の輸入を許し、青木昆陽らにオランダ語を学ばせる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">蘭学の下地ができる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>田沼のころ</span>（18世紀後半）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">商業がさかんになり、町人の文化や蘭学が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『解体新書』（1774年）、与謝蕪村</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>寛政の改革</span>（松平定信）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ぜいたくや出版をきびしく取りしまり、町人の文化はいったん冷えこむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「白河の清きに魚のすみかねて…」の狂歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化・文政のころ（19世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸を中心に、町人の文化が再び花開く（化政文化）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">浮世絵・川柳・こっけいな読み物、『蘭学事始』（1815年）</td></tr></table></div></div>",
+"yo": [
+"",
+"「桃山文化」は、織田信長・豊臣秀吉のころの、大名や大商人の力と富を反映した、豪華でスケールの大きな文化だよ。",
+"「東山文化」は、8代将軍足利義政のころの文化だよ。",
+"「北山文化」は、3代将軍足利義満のころの文化だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　中国の孔子の教えを学ぶ学問。親や主君を敬い、上下の秩序を重んじる考え方が身分制度に合っていたため、江戸幕府に重んじられた。",
@@ -2020,7 +2572,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この学問を何という？",
-"exp": "<mark class=\"km\">儒学</mark><br>💡戦国の世では「実力で上の者をたおす」下剋上が当たり前だった。平和を長く続けるには、<mark class=\"km\">主君に従い、身分の上下を守る考え方</mark>が必要だったので、幕府は儒学を重んじた。"
+"exp": "<mark class=\"km\">儒学</mark><br>💡戦国の世では「実力で上の者をたおす」下剋上が当たり前だった。平和を長く続けるには、<mark class=\"km\">主君に従い、身分の上下を守る考え方</mark>が必要だったので、幕府は儒学を重んじた。",
+"yo": [
+"",
+"「仏教」は、インドのシャカ（釈迦）が紀元前5世紀ごろに開いた教えだよ。",
+"「神道」は、山・川・太陽などの自然や祖先を神としてまつる、日本にもとからあった信仰だよ。",
+"「道教」は、中国で生まれた教え。不老長寿をねがい、自然と一体になって生きることを説くよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　大阪の町人で、お金や恋に生きる町人のすがたを生き生きとえがいた小説（浮世草子）を書いた人物。代表作は『世間胸算用』。",
@@ -2032,7 +2590,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この人物はだれ？",
-"exp": "<mark class=\"km\">井原西鶴</mark><br>💡それまでの物語は貴族や武士が主人公だったが、西鶴は<mark class=\"km\">町人を主人公に</mark>して、お金もうけや恋をえがいた（<mark class=\"km\">浮世草子</mark>）。商業で豊かになった町人が、自分たちのくらしを楽しむ時代になったことをあらわす。"
+"exp": "<mark class=\"km\">井原西鶴</mark><br>💡それまでの物語は貴族や武士が主人公だったが、西鶴は<mark class=\"km\">町人を主人公に</mark>して、お金もうけや恋をえがいた（<mark class=\"km\">浮世草子</mark>）。商業で豊かになった町人が、自分たちのくらしを楽しむ時代になったことをあらわす。",
+"yo": [
+"",
+"「松尾芭蕉」は、俳諧を芸術の域にまで高めた人物だよ。",
+"「近松門左衛門」は、人形浄瑠璃や歌舞伎の脚本を書いた作家だよ。",
+"「菱川師宣」は、江戸の町のくらしや人物をえがき、浮世絵を始めた絵師だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　人形浄瑠璃や歌舞伎の脚本を書いた作家。義理と人情のあいだで苦しむ町人のすがたをえがき、『曽根崎心中』などが評判になった。",
@@ -2044,7 +2608,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この人物はだれ？",
-"exp": "<mark class=\"km\">近松門左衛門</mark><br>💡<mark class=\"km\">義理（守らなければならない決まり）と人情（人の気持ち）</mark>の間で苦しむ町人の姿をえがき、観客の共感をよんだ。実際の心中事件をもとにした『<mark class=\"km\">曽根崎心中</mark>』が有名。人形浄瑠璃の脚本が中心。"
+"exp": "<mark class=\"km\">近松門左衛門</mark><br>💡<mark class=\"km\">義理（守らなければならない決まり）と人情（人の気持ち）</mark>の間で苦しむ町人の姿をえがき、観客の共感をよんだ。実際の心中事件をもとにした『<mark class=\"km\">曽根崎心中</mark>』が有名。人形浄瑠璃の脚本が中心。",
+"yo": [
+"",
+"「井原西鶴」は、大阪の町人で、お金や恋に生きる町人のすがたを生き生きとえがいた小説（浮世草子）を書いた人物だよ。",
+"「松尾芭蕉」は、俳諧を芸術の域にまで高めた人物だよ。",
+"「菱川師宣」は、江戸の町のくらしや人物をえがき、浮世絵を始めた絵師だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　出雲の阿国のおどりをもとに発展した演劇。江戸時代に男性の役者だけで演じる形になり、町人の大きな楽しみになった。",
@@ -2056,7 +2626,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この文化・芸能を何という？",
-"exp": "<mark class=\"km\">歌舞伎</mark><br>💡はじまりは<mark class=\"km\">出雲の阿国</mark>の「かぶき踊り」（江戸時代のはじめ）。はじめは女性も演じたが、風紀を乱すとして禁止され、男性だけになった。だから<mark class=\"km\">女性の役も男性（女形）が演じる</mark>。元禄のころに演劇として発達した。"
+"exp": "<mark class=\"km\">歌舞伎</mark><br>💡はじまりは<mark class=\"km\">出雲の阿国</mark>の「かぶき踊り」（江戸時代のはじめ）。はじめは女性も演じたが、風紀を乱すとして禁止され、男性だけになった。だから<mark class=\"km\">女性の役も男性（女形）が演じる</mark>。元禄のころに演劇として発達した。",
+"yo": [
+"",
+"「人形浄瑠璃」は、三味線の音楽と語りに合わせて、人形を動かして演じる芝居だよ。",
+"「能」は、足利義満の保護を受けて、観阿弥・世阿弥の親子が大成した芸能だよ。",
+"「狂言」は、能の合間に演じられた、こっけいなせりふ劇だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　町人の風俗や役者・美人・風景をえがいた絵。版画にして大量に刷ったので安く買え、多色刷りの錦絵も生まれた。のちにヨーロッパの画家たちにも影響をあたえた。",
@@ -2068,7 +2644,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この絵を何という？",
-"exp": "<mark class=\"km\">浮世絵</mark><br>💡「浮世」は「今の世の中」という意味。<mark class=\"km\">町人の興味のあるもの</mark>（役者・美人・名所）をえがいた。筆で1枚だけかいた肉筆画もあるが、多くは版画。<mark class=\"km\">版画なので安く</mark>、今のポスターやブロマイドのように楽しまれた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>元禄</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>化政</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>菱川師宣</span>（浮世絵を始めた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鈴木春信（錦絵）・喜多川歌麿・葛飾北斎・歌川広重</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：化政文化のころの浮世絵師</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>絵師</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">えがいたもの</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表作・手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>鈴木春信</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">多色刷りの錦絵を始めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">化政より少し前の、田沼のころ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>喜多川歌麿</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">美人画（美しい女性）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『ポッピンを吹く女』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>東洲斎写楽</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">役者絵（人気の歌舞伎役者）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10か月ほどで姿を消した、なぞの絵師</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>葛飾北斎</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富士山の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『富嶽三十六景』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>歌川広重</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東海道の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『東海道五十三次』</td></tr></table></div></div>"
+"exp": "<mark class=\"km\">浮世絵</mark><br>💡「浮世」は「今の世の中」という意味。<mark class=\"km\">町人の興味のあるもの</mark>（役者・美人・名所）をえがいた。筆で1枚だけかいた肉筆画もあるが、多くは版画。<mark class=\"km\">版画なので安く</mark>、今のポスターやブロマイドのように楽しまれた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>元禄</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>化政</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>菱川師宣</span>（浮世絵を始めた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鈴木春信（錦絵）・喜多川歌麿・葛飾北斎・歌川広重</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：化政文化のころの浮世絵師</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>絵師</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">えがいたもの</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表作・手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>鈴木春信</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">多色刷りの錦絵を始めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">化政より少し前の、田沼のころ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>喜多川歌麿</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">美人画（美しい女性）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『ポッピンを吹く女』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>東洲斎写楽</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">役者絵（人気の歌舞伎役者）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10か月ほどで姿を消した、なぞの絵師</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>葛飾北斎</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富士山の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『富嶽三十六景』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>歌川広重</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東海道の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『東海道五十三次』</td></tr></table></div></div>",
+"yo": [
+"",
+"「水墨画」は、墨の濃い・うすいだけで、山や川などの景色をえがく絵だよ。",
+"「大和絵」は、日本の風景や行事、人々のくらしを、やわらかな線とあざやかな色でえがいた日本風の絵だよ。",
+"「障壁画」は、ふすまやびょうぶ・かべなどにえがかれた絵だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　三味線の音楽と語りに合わせて、人の形をした作り物を動かして演じる芝居。近松門左衛門の脚本で人気を集めた。",
@@ -2080,7 +2662,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この文化・芸能を何という？",
-"exp": "<mark class=\"km\">人形浄瑠璃</mark>：三味線の音楽と語りに合わせて、人形を動かして演じる芝居。近松門左衛門の脚本で人気を集めた。<mark class=\"km\">今の文楽</mark>。<br>💡三味線（桃山時代に伝わった）の伴奏と語り（浄瑠璃）、人形の3つが合わさった芝居。近松が脚本、竹本義太夫が語り手で、大阪で人気になった。今の文楽。"
+"exp": "<mark class=\"km\">人形浄瑠璃</mark>：三味線の音楽と語りに合わせて、人形を動かして演じる芝居。近松門左衛門の脚本で人気を集めた。<mark class=\"km\">今の文楽</mark>。<br>💡三味線（桃山時代に伝わった）の伴奏と語り（浄瑠璃）、人形の3つが合わさった芝居。近松が脚本、竹本義太夫が語り手で、大阪で人気になった。今の文楽。",
+"yo": [
+"",
+"「歌舞伎」は、出雲の阿国のおどりをもとに発展した演劇だよ。",
+"「能」は、足利義満の保護を受けて、観阿弥・世阿弥の親子が大成した芸能だよ。",
+"「狂言」は、能の合間に演じられた、こっけいなせりふ劇だよ。"
+]
 }
 ]
 },
@@ -2105,7 +2693,13 @@ const APP = {
 "菱川師宣"
 ],
 "k": "この人物はだれ？",
-"exp": "<mark class=\"km\">近松門左衛門</mark><br>💡<mark class=\"km\">義理（守らなければならない決まり）と人情（人の気持ち）</mark>の間で苦しむ町人の姿をえがき、観客の共感をよんだ。実際の心中事件をもとにした『<mark class=\"km\">曽根崎心中</mark>』が有名。人形浄瑠璃の脚本が中心。"
+"exp": "<mark class=\"km\">近松門左衛門</mark><br>💡<mark class=\"km\">義理（守らなければならない決まり）と人情（人の気持ち）</mark>の間で苦しむ町人の姿をえがき、観客の共感をよんだ。実際の心中事件をもとにした『<mark class=\"km\">曽根崎心中</mark>』が有名。人形浄瑠璃の脚本が中心。",
+"yo": [
+"",
+"「井原西鶴」は、大阪の町人で、お金や恋に生きる町人のすがたを生き生きとえがいた小説（浮世草子）を書いた人物だよ。",
+"「松尾芭蕉」は、俳諧を芸術の域にまで高めた人物だよ。",
+"「菱川師宣」は、江戸の町のくらしや人物をえがき、浮世絵を始めた絵師だよ。"
+]
 },
 {
 "cloze": "江戸の町のくらしや人物をえがき、浮世絵を始めた絵師。『見返り美人図』で知られる。<br>👉 答え：＿＿",
@@ -2122,7 +2716,13 @@ const APP = {
 "運慶"
 ],
 "k": "この人物はだれ？",
-"exp": "<mark class=\"km\">菱川師宣</mark><br>💡師宣は、版画と肉筆画（筆でじかにかいた絵）の両方をかいた。それまでの絵は一枚ずつかく高価なものだったが、師宣は<mark class=\"km\">版画にして大量に刷った</mark>ので、町人でも買えるようになった。いっぽう、有名な『<mark class=\"km\">見返り美人図</mark>』のほうは、1枚だけの肉筆画。"
+"exp": "<mark class=\"km\">菱川師宣</mark><br>💡師宣は、版画と肉筆画（筆でじかにかいた絵）の両方をかいた。それまでの絵は一枚ずつかく高価なものだったが、師宣は<mark class=\"km\">版画にして大量に刷った</mark>ので、町人でも買えるようになった。いっぽう、有名な『<mark class=\"km\">見返り美人図</mark>』のほうは、1枚だけの肉筆画。",
+"yo": [
+"",
+"「狩野永徳」は、金ぱくの地に、あざやかな色で力強い絵をえがいた画家だよ。",
+"「雪舟」は、明にわたって絵を学び、日本の水墨画を大成した禅僧だよ。",
+"「運慶」は、鎌倉時代を代表する仏師だよ。"
+]
 },
 {
 "cloze": "中国の孔子の教えを学ぶ学問。親や主君を敬い、上下の秩序を重んじる考え方が身分制度に合っていたため、江戸幕府に重んじられた。<br>👉 答え：＿＿",
@@ -2139,7 +2739,13 @@ const APP = {
 "道教"
 ],
 "k": "この学問を何という？",
-"exp": "<mark class=\"km\">儒学</mark><br>💡戦国の世では「実力で上の者をたおす」下剋上が当たり前だった。平和を長く続けるには、<mark class=\"km\">主君に従い、身分の上下を守る考え方</mark>が必要だったので、幕府は儒学を重んじた。"
+"exp": "<mark class=\"km\">儒学</mark><br>💡戦国の世では「実力で上の者をたおす」下剋上が当たり前だった。平和を長く続けるには、<mark class=\"km\">主君に従い、身分の上下を守る考え方</mark>が必要だったので、幕府は儒学を重んじた。",
+"yo": [
+"",
+"「仏教」は、インドのシャカ（釈迦）が紀元前5世紀ごろに開いた教えだよ。",
+"「神道」は、山・川・太陽などの自然や祖先を神としてまつる、日本にもとからあった信仰だよ。",
+"「道教」は、中国で生まれた教え。不老長寿をねがい、自然と一体になって生きることを説くよ。"
+]
 },
 {
 "cloze": "17世紀末から18世紀はじめ、大阪・京都など上方の町人を中心に栄えた、明るく活気のある文化。小説・俳諧・人形浄瑠璃・浮世絵などが生まれた。<br>👉 答え：＿＿",
@@ -2156,7 +2762,13 @@ const APP = {
 "北山文化"
 ],
 "k": "この文化の名前は？",
-"exp": "<mark class=\"km\">元禄文化</mark><br>💡戦国時代の豪華な桃山文化とくらべよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">桃山文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">元禄文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>中心</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大名・大商人</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">上方の町人</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>特ちょう</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">豪華・雄大</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">明るく活気がある</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>代表</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天守・狩野永徳・千利休</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">西鶴・芭蕉・近松・菱川師宣</td></tr></table></div><mark class=\"km\">商業の発達で町人が豊かになった</mark>ことが、町人の文化を生んだ。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：江戸時代の文化の流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>時期</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>元禄のころ</span>（綱吉、17世紀末〜18世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大阪・京都など上方の町人の文化が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">井原西鶴・近松門左衛門・松尾芭蕉</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>吉宗のころ</span>（享保の改革）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">漢訳洋書の輸入を許し、青木昆陽らにオランダ語を学ばせる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">蘭学の下地ができる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>田沼のころ</span>（18世紀後半）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">商業がさかんになり、町人の文化や蘭学が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『解体新書』（1774年）、与謝蕪村</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>寛政の改革</span>（松平定信）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ぜいたくや出版をきびしく取りしまり、町人の文化はいったん冷えこむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「白河の清きに魚のすみかねて…」の狂歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化・文政のころ（19世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸を中心に、町人の文化が再び花開く（化政文化）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">浮世絵・川柳・こっけいな読み物、『蘭学事始』（1815年）</td></tr></table></div></div>"
+"exp": "<mark class=\"km\">元禄文化</mark><br>💡戦国時代の豪華な桃山文化とくらべよう。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">桃山文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">元禄文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>中心</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大名・大商人</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">上方の町人</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>特ちょう</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">豪華・雄大</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">明るく活気がある</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>代表</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天守・狩野永徳・千利休</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">西鶴・芭蕉・近松・菱川師宣</td></tr></table></div><mark class=\"km\">商業の発達で町人が豊かになった</mark>ことが、町人の文化を生んだ。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：江戸時代の文化の流れ</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>時期</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化のようす</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>元禄のころ</span>（綱吉、17世紀末〜18世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">大阪・京都など上方の町人の文化が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">井原西鶴・近松門左衛門・松尾芭蕉</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>吉宗のころ</span>（享保の改革）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">漢訳洋書の輸入を許し、青木昆陽らにオランダ語を学ばせる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">蘭学の下地ができる</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>田沼のころ</span>（18世紀後半）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">商業がさかんになり、町人の文化や蘭学が花開く</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『解体新書』（1774年）、与謝蕪村</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>寛政の改革</span>（松平定信）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">ぜいたくや出版をきびしく取りしまり、町人の文化はいったん冷えこむ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">「白河の清きに魚のすみかねて…」の狂歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">文化・文政のころ（19世紀はじめ）</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">江戸を中心に、町人の文化が再び花開く（化政文化）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">浮世絵・川柳・こっけいな読み物、『蘭学事始』（1815年）</td></tr></table></div></div>",
+"yo": [
+"",
+"「桃山文化」は、織田信長・豊臣秀吉のころの、大名や大商人の力と富を反映した、豪華でスケールの大きな文化だよ。",
+"「東山文化」は、8代将軍足利義政のころの文化だよ。",
+"「北山文化」は、3代将軍足利義満のころの文化だよ。"
+]
 },
 {
 "cloze": "町人の風俗や役者・美人・風景をえがいた絵。版画にして大量に刷ったので安く買え、多色刷りの錦絵も生まれた。のちにヨーロッパの画家たちにも影響をあたえた。<br>👉 答え：＿＿",
@@ -2173,7 +2785,13 @@ const APP = {
 "障壁画"
 ],
 "k": "この絵を何という？",
-"exp": "<mark class=\"km\">浮世絵</mark><br>💡「浮世」は「今の世の中」という意味。<mark class=\"km\">町人の興味のあるもの</mark>（役者・美人・名所）をえがいた。筆で1枚だけかいた肉筆画もあるが、多くは版画。<mark class=\"km\">版画なので安く</mark>、今のポスターやブロマイドのように楽しまれた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>元禄</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>化政</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>菱川師宣</span>（浮世絵を始めた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鈴木春信（錦絵）・喜多川歌麿・葛飾北斎・歌川広重</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：化政文化のころの浮世絵師</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>絵師</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">えがいたもの</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表作・手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>鈴木春信</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">多色刷りの錦絵を始めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">化政より少し前の、田沼のころ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>喜多川歌麿</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">美人画（美しい女性）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『ポッピンを吹く女』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>東洲斎写楽</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">役者絵（人気の歌舞伎役者）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10か月ほどで姿を消した、なぞの絵師</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>葛飾北斎</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富士山の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『富嶽三十六景』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>歌川広重</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東海道の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『東海道五十三次』</td></tr></table></div></div>"
+"exp": "<mark class=\"km\">浮世絵</mark><br>💡「浮世」は「今の世の中」という意味。<mark class=\"km\">町人の興味のあるもの</mark>（役者・美人・名所）をえがいた。筆で1枚だけかいた肉筆画もあるが、多くは版画。<mark class=\"km\">版画なので安く</mark>、今のポスターやブロマイドのように楽しまれた。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>元禄</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>化政</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>菱川師宣</span>（浮世絵を始めた）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">鈴木春信（錦絵）・喜多川歌麿・葛飾北斎・歌川広重</td></tr></table></div><div style=\"margin-top:8px\"><b>📋 くらべてみよう：化政文化のころの浮世絵師</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>絵師</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">えがいたもの</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">代表作・手がかり</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>鈴木春信</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">多色刷りの錦絵を始めた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">化政より少し前の、田沼のころ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>喜多川歌麿</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">美人画（美しい女性）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『ポッピンを吹く女』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>東洲斎写楽</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">役者絵（人気の歌舞伎役者）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10か月ほどで姿を消した、なぞの絵師</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>葛飾北斎</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">富士山の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『富嶽三十六景』</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>歌川広重</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東海道の風景画</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">『東海道五十三次』</td></tr></table></div></div>",
+"yo": [
+"",
+"「水墨画」は、墨の濃い・うすいだけで、山や川などの景色をえがく絵だよ。",
+"「大和絵」は、日本の風景や行事、人々のくらしを、やわらかな線とあざやかな色でえがいた日本風の絵だよ。",
+"「障壁画」は、ふすまやびょうぶ・かべなどにえがかれた絵だよ。"
+]
 },
 {
 "cloze": "大阪の町人で、お金や恋に生きる町人のすがたを生き生きとえがいた小説（浮世草子）を書いた人物。代表作は『世間胸算用』。<br>👉 答え：＿＿",
@@ -2190,7 +2808,13 @@ const APP = {
 "菱川師宣"
 ],
 "k": "この人物はだれ？",
-"exp": "<mark class=\"km\">井原西鶴</mark><br>💡それまでの物語は貴族や武士が主人公だったが、西鶴は<mark class=\"km\">町人を主人公に</mark>して、お金もうけや恋をえがいた（<mark class=\"km\">浮世草子</mark>）。商業で豊かになった町人が、自分たちのくらしを楽しむ時代になったことをあらわす。"
+"exp": "<mark class=\"km\">井原西鶴</mark><br>💡それまでの物語は貴族や武士が主人公だったが、西鶴は<mark class=\"km\">町人を主人公に</mark>して、お金もうけや恋をえがいた（<mark class=\"km\">浮世草子</mark>）。商業で豊かになった町人が、自分たちのくらしを楽しむ時代になったことをあらわす。",
+"yo": [
+"",
+"「松尾芭蕉」は、俳諧を芸術の域にまで高めた人物だよ。",
+"「近松門左衛門」は、人形浄瑠璃や歌舞伎の脚本を書いた作家だよ。",
+"「菱川師宣」は、江戸の町のくらしや人物をえがき、浮世絵を始めた絵師だよ。"
+]
 },
 {
 "cloze": "儒学の一派で、身分の上下や礼儀を重んじた。江戸幕府が正式な学問として保護した。<br>👉 答え：＿＿",
@@ -2207,7 +2831,13 @@ const APP = {
 "道教"
 ],
 "k": "この学問を何という？",
-"exp": "<mark class=\"km\">朱子学</mark><br>💡儒学の中でも、<mark class=\"km\">上下の秩序を特に重んじた</mark>ので、<mark class=\"km\">幕府の支配に都合がよかった</mark>。綱吉は湯島聖堂を建てて学問を奨励した。"
+"exp": "<mark class=\"km\">朱子学</mark><br>💡儒学の中でも、<mark class=\"km\">上下の秩序を特に重んじた</mark>ので、<mark class=\"km\">幕府の支配に都合がよかった</mark>。綱吉は湯島聖堂を建てて学問を奨励した。",
+"yo": [
+"",
+"「仏教」は、インドのシャカ（釈迦）が紀元前5世紀ごろに開いた教えだよ。",
+"「神道」は、山・川・太陽などの自然や祖先を神としてまつる、日本にもとからあった信仰だよ。",
+"「道教」は、中国で生まれた教え。不老長寿をねがい、自然と一体になって生きることを説くよ。"
+]
 },
 {
 "cloze": "俳諧を芸術の域にまで高めた人物。各地を旅して自然や人生をよみ、東北・北陸への旅をまとめた紀行文『奥の細道』を残した。<br>👉 答え：＿＿",
@@ -2224,7 +2854,13 @@ const APP = {
 "菱川師宣"
 ],
 "k": "この人物はだれ？",
-"exp": "<mark class=\"km\">松尾芭蕉</mark><br>💡俳諧はもともと言葉遊びのような楽しみだったが、芭蕉は<mark class=\"km\">自然や人生をしみじみと表す芸術</mark>にした。『<mark class=\"km\">奥の細道</mark>』の旅は、平泉など歴史の舞台をたずね、「夏草や兵どもが夢の跡」とよんだ。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>元禄</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>化政</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>松尾芭蕉</span>（旅・わび・さび）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">与謝蕪村（絵のような句）・小林一茶（生き物・人情）</td></tr></table></div>"
+"exp": "<mark class=\"km\">松尾芭蕉</mark><br>💡俳諧はもともと言葉遊びのような楽しみだったが、芭蕉は<mark class=\"km\">自然や人生をしみじみと表す芸術</mark>にした。『<mark class=\"km\">奥の細道</mark>』の旅は、平泉など歴史の舞台をたずね、「夏草や兵どもが夢の跡」とよんだ。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>元禄</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>化政</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>松尾芭蕉</span>（旅・わび・さび）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">与謝蕪村（絵のような句）・小林一茶（生き物・人情）</td></tr></table></div>",
+"yo": [
+"",
+"「井原西鶴」は、大阪の町人で、お金や恋に生きる町人のすがたを生き生きとえがいた小説（浮世草子）を書いた人物だよ。",
+"「近松門左衛門」は、人形浄瑠璃や歌舞伎の脚本を書いた作家だよ。",
+"「菱川師宣」は、江戸の町のくらしや人物をえがき、浮世絵を始めた絵師だよ。"
+]
 },
 {
 "cloze": "出雲の阿国のおどりをもとに発展した演劇。江戸時代に男性の役者だけで演じる形になり、町人の大きな楽しみになった。<br>👉 答え：＿＿",
@@ -2241,7 +2877,13 @@ const APP = {
 "狂言"
 ],
 "k": "この文化・芸能を何という？",
-"exp": "<mark class=\"km\">歌舞伎</mark><br>💡はじまりは<mark class=\"km\">出雲の阿国</mark>の「かぶき踊り」（江戸時代のはじめ）。はじめは女性も演じたが、風紀を乱すとして禁止され、男性だけになった。だから<mark class=\"km\">女性の役も男性（女形）が演じる</mark>。元禄のころに演劇として発達した。"
+"exp": "<mark class=\"km\">歌舞伎</mark><br>💡はじまりは<mark class=\"km\">出雲の阿国</mark>の「かぶき踊り」（江戸時代のはじめ）。はじめは女性も演じたが、風紀を乱すとして禁止され、男性だけになった。だから<mark class=\"km\">女性の役も男性（女形）が演じる</mark>。元禄のころに演劇として発達した。",
+"yo": [
+"",
+"「人形浄瑠璃」は、三味線の音楽と語りに合わせて、人形を動かして演じる芝居だよ。",
+"「能」は、足利義満の保護を受けて、観阿弥・世阿弥の親子が大成した芸能だよ。",
+"「狂言」は、能の合間に演じられた、こっけいなせりふ劇だよ。"
+]
 },
 {
 "cloze": "三味線の音楽と語りに合わせて、人の形をした作り物を動かして演じる芝居。近松門左衛門の脚本で人気を集めた。<br>👉 答え：＿＿",
@@ -2260,7 +2902,13 @@ const APP = {
 "狂言"
 ],
 "k": "この文化・芸能を何という？",
-"exp": "<mark class=\"km\">人形浄瑠璃</mark><br>💡三味線（桃山時代に伝わった）の伴奏と語り（浄瑠璃）、人形の3つが合わさった芝居。近松が脚本、竹本義太夫が語り手で、大阪で人気になった。<mark class=\"km\">今の文楽</mark>。"
+"exp": "<mark class=\"km\">人形浄瑠璃</mark><br>💡三味線（桃山時代に伝わった）の伴奏と語り（浄瑠璃）、人形の3つが合わさった芝居。近松が脚本、竹本義太夫が語り手で、大阪で人気になった。<mark class=\"km\">今の文楽</mark>。",
+"yo": [
+"",
+"「歌舞伎」は、出雲の阿国のおどりをもとに発展した演劇だよ。",
+"「能」は、足利義満の保護を受けて、観阿弥・世阿弥の親子が大成した芸能だよ。",
+"「狂言」は、能の合間に演じられた、こっけいなせりふ劇だよ。"
+]
 }
 ]
 },
@@ -2416,7 +3064,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この藩・領地を何という？",
-"exp": "<mark class=\"km\">松前藩</mark><br>💡蝦夷地では米がとれないので、松前藩は<mark class=\"km\">アイヌとの交易の利益</mark>で成り立っていた。アイヌの人々に<mark class=\"km\">不利な取り引きをおしつけ</mark>、シャクシャインの戦いの原因になった。"
+"exp": "<mark class=\"km\">松前藩</mark><br>💡蝦夷地では米がとれないので、松前藩は<mark class=\"km\">アイヌとの交易の利益</mark>で成り立っていた。アイヌの人々に<mark class=\"km\">不利な取り引きをおしつけ</mark>、シャクシャインの戦いの原因になった。",
+"yo": [
+"",
+"「薩摩藩」は、今の鹿児島県をおさめた藩だよ。",
+"「対馬藩」は、江戸時代に朝鮮との外交や貿易の窓口となった藩だよ。",
+"「幕領」は、江戸幕府が直接おさめた領地だよ（天領）。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　江戸時代のはじめ、徳川家康が海外へ行くことを許す証明書をあたえた船による取り引き。東南アジアの各地に日本人が移り住み、日本町ができた。",
@@ -2428,7 +3082,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この貿易を何という？",
-"exp": "<mark class=\"km\">朱印船貿易</mark>：江戸時代のはじめ、徳川家康が海外へ行くことを許す朱印状をあたえた船による貿易。東南アジアの国々とさかんに行われ、各地に日本人の町ができた。<br>💡家康は、はじめは貿易に積極的だった。朱印状は「<mark class=\"km\">正式な貿易船</mark>」という証明で、室町時代の勘合と同じ役割。東南アジアへ多くの船が出て、<mark class=\"km\">日本町ができた</mark>。キリスト教の広まりをおそれて、鎖国へと進む前の時代。"
+"exp": "<mark class=\"km\">朱印船貿易</mark>：江戸時代のはじめ、徳川家康が海外へ行くことを許す朱印状をあたえた船による貿易。東南アジアの国々とさかんに行われ、各地に日本人の町ができた。<br>💡家康は、はじめは貿易に積極的だった。朱印状は「<mark class=\"km\">正式な貿易船</mark>」という証明で、室町時代の勘合と同じ役割。東南アジアへ多くの船が出て、<mark class=\"km\">日本町ができた</mark>。キリスト教の広まりをおそれて、鎖国へと進む前の時代。",
+"yo": [
+"",
+"「鎖国」は、江戸幕府が日本人の海外への行き来を禁じ、貿易の相手と場所をかぎった体制だよ。",
+"「南蛮貿易」は、ポルトガルやスペインの人々との貿易だよ。",
+"「勘合貿易」は、足利義満が始めた、中国の明との貿易だよ（日明貿易）。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　長崎の港につくられた、おうぎ形の人工の島。オランダの商館がおかれ、オランダ人はここだけで貿易を許された。",
@@ -2440,7 +3100,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "ここを何という？",
-"exp": "<mark class=\"km\">出島</mark><br>💡ポルトガル人を住まわせるためにつくられたが、ポルトガル船が禁止されたあと、平戸から<mark class=\"km\">オランダ商館</mark>を移した。オランダ人は出島から自由に出られなかった。小さな島が、<mark class=\"km\">日本とヨーロッパをつなぐ唯一の窓口</mark>だった。"
+"exp": "<mark class=\"km\">出島</mark><br>💡ポルトガル人を住まわせるためにつくられたが、ポルトガル船が禁止されたあと、平戸から<mark class=\"km\">オランダ商館</mark>を移した。オランダ人は出島から自由に出られなかった。小さな島が、<mark class=\"km\">日本とヨーロッパをつなぐ唯一の窓口</mark>だった。",
+"yo": [
+"",
+"「日本町」は、朱印船貿易がさかんになったころ、東南アジアの各地にできた、日本人が住む町だよ。",
+"「唐人屋敷」は、長崎で、中国の人たちが住む場所として決められた区域だよ。",
+"「平戸」は、長崎県の島にある港。戦国時代にポルトガル船が来て、南蛮貿易が行われたよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　松前藩の不公平な取り引きに反発して立ち上がったアイヌの指導者。戦いに敗れ、松前藩の支配はいっそう強まった。",
@@ -2452,7 +3118,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この人物はだれ？",
-"exp": "<mark class=\"km\">シャクシャイン</mark>：1669年、松前藩の不公平な取り引きに反発して立ち上がったアイヌの指導者。戦いに敗れ、松前藩の支配はいっそう強まった。<br>💡米や酒が少ししか手に入らないのに、多くの鮭や毛皮を出させられるなど、<mark class=\"km\">不公平な交易に反発した</mark>。松前藩はだまし討ちでシャクシャインを殺し、その後<mark class=\"km\">アイヌへの支配はさらにきびしくなった</mark>。"
+"exp": "<mark class=\"km\">シャクシャイン</mark>：1669年、松前藩の不公平な取り引きに反発して立ち上がったアイヌの指導者。戦いに敗れ、松前藩の支配はいっそう強まった。<br>💡米や酒が少ししか手に入らないのに、多くの鮭や毛皮を出させられるなど、<mark class=\"km\">不公平な交易に反発した</mark>。松前藩はだまし討ちでシャクシャインを殺し、その後<mark class=\"km\">アイヌへの支配はさらにきびしくなった</mark>。",
+"yo": [
+"",
+"「天草四郎」は、島原・天草一揆の中心になった、16歳ほどの少年だよ（益田四郎時貞）。",
+"「アテルイ」は、平安時代のはじめに、東北で朝廷の軍と戦った蝦夷の指導者だよ。",
+"「尚巴志」は、15世紀に沖縄の3つの国をまとめ、琉球王国を建てた人物だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　江戸幕府が日本人の海外への行き来を禁じ、貿易の相手と場所をかぎった体制。ポルトガル船の来航を禁じ、オランダ商館を出島に移して、長崎では、オランダ・中国とだけ貿易をした。19世紀半ばまで、200年あまり続いた。",
@@ -2464,7 +3136,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "これを何という？",
-"exp": "<mark class=\"km\">鎖国</mark><br>💡「国を閉ざした」といっても、<mark class=\"km\">4つの窓口で外国とつながっていた</mark>。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>窓口</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>相手</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>長崎</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">オランダ・中国</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>対馬藩</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>朝鮮</span></td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>薩摩藩</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>琉球</span></td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>松前藩</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>アイヌ</span></td></tr></table></div>ヨーロッパの国でオランダだけが許されたのは、<mark class=\"km\">キリスト教を広めず、貿易だけをした</mark>から（ポルトガル・スペインはカトリックの布教に熱心）。"
+"exp": "<mark class=\"km\">鎖国</mark><br>💡「国を閉ざした」といっても、<mark class=\"km\">4つの窓口で外国とつながっていた</mark>。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>窓口</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>相手</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>長崎</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">オランダ・中国</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>対馬藩</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>朝鮮</span></td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>薩摩藩</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>琉球</span></td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>松前藩</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>アイヌ</span></td></tr></table></div>ヨーロッパの国でオランダだけが許されたのは、<mark class=\"km\">キリスト教を広めず、貿易だけをした</mark>から（ポルトガル・スペインはカトリックの布教に熱心）。",
+"yo": [
+"",
+"「朱印船貿易」は、江戸時代のはじめ、徳川家康が海外へ行くことを許す朱印状をあたえた船による貿易だよ。",
+"「南蛮貿易」は、ポルトガルやスペインの人々との貿易だよ。",
+"「勘合貿易」は、足利義満が始めた、中国の明との貿易だよ（日明貿易）。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　今の鹿児島県をおさめた藩。17世紀はじめに琉球王国を従え、琉球を通して中国との貿易の利益も得た。",
@@ -2476,7 +3154,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この藩・領地を何という？",
-"exp": "<mark class=\"km\">薩摩藩</mark><br>💡琉球王国を従えたが、琉球は中国（明・清）にも貢ぎ物を送り続けた。薩摩は<mark class=\"km\">琉球を通して中国の品を手に入れ</mark>、大きな利益を得た。この財力が、のちに薩摩藩が幕府に対抗する力のもとになる。"
+"exp": "<mark class=\"km\">薩摩藩</mark><br>💡琉球王国を従えたが、琉球は中国（明・清）にも貢ぎ物を送り続けた。薩摩は<mark class=\"km\">琉球を通して中国の品を手に入れ</mark>、大きな利益を得た。この財力が、のちに薩摩藩が幕府に対抗する力のもとになる。",
+"yo": [
+"",
+"「対馬藩」は、江戸時代に朝鮮との外交や貿易の窓口となった藩だよ。",
+"「松前藩」は、蝦夷地（北海道）の南部をおさめた藩だよ。",
+"「幕領」は、江戸幕府が直接おさめた領地だよ（天領）。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　17世紀に明にかわって中国を支配した王朝。日本とは正式な国交はなかったが、長崎で貿易が行われた。",
@@ -2488,7 +3172,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この王朝の名前は？",
-"exp": "<mark class=\"km\">清</mark><br>💡満州の女真族が建てた王朝。明がほろびて清になった（1644年）。<mark class=\"km\">日本と正式な国交はなかった</mark>が、長崎で貿易は続いた。中国の人々は<mark class=\"km\">唐人屋敷</mark>に住んだ。"
+"exp": "<mark class=\"km\">清</mark><br>💡満州の女真族が建てた王朝。明がほろびて清になった（1644年）。<mark class=\"km\">日本と正式な国交はなかった</mark>が、長崎で貿易は続いた。中国の人々は<mark class=\"km\">唐人屋敷</mark>に住んだ。",
+"yo": [
+"",
+"「漢」は、秦のあと、約400年続いた中国の王朝だよ（前半を前漢、後半を後漢という）。",
+"「隋」は、6世紀の終わりに中国を統一した王朝だよ。",
+"「秦」は、紀元前3世紀に、はじめて中国を統一した王朝だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　鎖国の時代に、オランダ・中国との貿易が許された唯一の港。オランダ人は出島、中国人は唐人屋敷に住まわされた。",
@@ -2500,7 +3190,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "ここはどこ？",
-"exp": "<mark class=\"km\">長崎</mark><br>💡鎖国中、ヨーロッパの国では<mark class=\"km\">オランダだけが長崎で貿易を許された</mark>。幕府が直接治め、<mark class=\"km\">貿易の利益も幕府が独占した</mark>。オランダから入った学問は、のちに蘭学として発達する。"
+"exp": "<mark class=\"km\">長崎</mark><br>💡鎖国中、ヨーロッパの国では<mark class=\"km\">オランダだけが長崎で貿易を許された</mark>。幕府が直接治め、<mark class=\"km\">貿易の利益も幕府が独占した</mark>。オランダから入った学問は、のちに蘭学として発達する。",
+"yo": [
+"",
+"「平戸」は、鎖国の前に、オランダやイギリスの商館があった島の港だよ。",
+"「堺」は、現在の大阪府にある港町だよ。",
+"「博多」は、福岡県の港町。古くから大陸との貿易の窓口で、戦国時代には大商人が町を治めたよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　となりの国から日本に送られた、数百人の使節団。秀吉の出兵でとだえた国交が江戸時代に回復し、おもに将軍がかわるたびに江戸をおとずれた。",
@@ -2512,7 +3208,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この使節を何という？",
-"exp": "<mark class=\"km\">朝鮮通信使</mark>：朝鮮から日本に送られた使節団。秀吉の出兵でとだえた国交が江戸時代に回復し、おもに将軍がかわるたびに、数百人の行列が江戸をおとずれた。<br>💡秀吉の朝鮮侵略で国交がとだえたが、家康が<mark class=\"km\">対馬藩を通して回復させた</mark>。<mark class=\"km\">将軍が代わるたび</mark>などに約400人もの使節が江戸に来て、各地で学者や文化人と交流した。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>時代</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">朝鮮との関係</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>安土桃山</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">秀吉が2度出兵（国交がとだえる）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国交回復・朝鮮通信使</td></tr></table></div>"
+"exp": "<mark class=\"km\">朝鮮通信使</mark>：朝鮮から日本に送られた使節団。秀吉の出兵でとだえた国交が江戸時代に回復し、おもに将軍がかわるたびに、数百人の行列が江戸をおとずれた。<br>💡秀吉の朝鮮侵略で国交がとだえたが、家康が<mark class=\"km\">対馬藩を通して回復させた</mark>。<mark class=\"km\">将軍が代わるたび</mark>などに約400人もの使節が江戸に来て、各地で学者や文化人と交流した。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>時代</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">朝鮮との関係</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>安土桃山</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">秀吉が2度出兵（国交がとだえる）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国交回復・朝鮮通信使</td></tr></table></div>",
+"yo": [
+"",
+"「天正遣欧使節」は、九州のキリシタン大名が、ローマ教皇のもとへ送った4人の少年の使節だよ。",
+"「遣唐使」は、7世紀前半から9世紀前半まで、十数回にわたって中国に送られた使節だよ。",
+"「遣隋使」は、中国を統一した王朝の制度や文化を学ぶために、朝廷が7世紀のはじめに送った使節だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　江戸時代のはじめにシャム（タイ）にわたり、日本町のかしらとして活やくして、国王に重く用いられた人物。",
@@ -2524,7 +3226,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この人物はだれ？",
-"exp": "<mark class=\"km\">山田長政</mark><br>💡<mark class=\"km\">シャム（タイ）の日本町</mark>で活やくし、王に重く用いられた。鎖国前の日本人が海外で活やくしていたことを示す人物。"
+"exp": "<mark class=\"km\">山田長政</mark><br>💡<mark class=\"km\">シャム（タイ）の日本町</mark>で活やくし、王に重く用いられた。鎖国前の日本人が海外で活やくしていたことを示す人物。",
+"yo": [
+"",
+"「三井高利」は、伊勢の松阪出身の商人。江戸で呉服店の越後屋を開き、値札どおり現金で売る新しい商売で成功したよ。",
+"「千利休」は、堺の大商人で、豊臣秀吉に仕えた茶人だよ。",
+"「井原西鶴」は、大阪の町人で、お金や恋に生きる町人のすがたを生き生きとえがいた小説（浮世草子）を書いた人物だよ。"
+]
 },
 {
 "q": "この説明にあてはまる言葉は？　江戸時代に朝鮮との外交や貿易の窓口となった藩。朝鮮の釜山に倭館をおいて貿易した。",
@@ -2536,7 +3244,13 @@ const APP = {
 ],
 "ans": 0,
 "k": "この藩・領地を何という？",
-"exp": "<mark class=\"km\">対馬藩</mark><br>💡朝鮮半島と九州の間にある島なので、古くから朝鮮との窓口だった。米が少ない島なので、<mark class=\"km\">朝鮮との貿易がくらしを支えた</mark>。"
+"exp": "<mark class=\"km\">対馬藩</mark><br>💡朝鮮半島と九州の間にある島なので、古くから朝鮮との窓口だった。米が少ない島なので、<mark class=\"km\">朝鮮との貿易がくらしを支えた</mark>。",
+"yo": [
+"",
+"「薩摩藩」は、今の鹿児島県をおさめた藩だよ。",
+"「松前藩」は、蝦夷地（北海道）の南部をおさめた藩だよ。",
+"「幕領」は、江戸幕府が直接おさめた領地だよ（天領）。"
+]
 }
 ]
 },
@@ -2561,7 +3275,13 @@ const APP = {
 "平戸"
 ],
 "k": "ここを何という？",
-"exp": "<mark class=\"km\">出島</mark><br>💡ポルトガル人を住まわせるためにつくられたが、ポルトガル船が禁止されたあと、平戸から<mark class=\"km\">オランダ商館</mark>を移した。オランダ人は出島から自由に出られなかった。小さな島が、<mark class=\"km\">日本とヨーロッパをつなぐ唯一の窓口</mark>だった。"
+"exp": "<mark class=\"km\">出島</mark><br>💡ポルトガル人を住まわせるためにつくられたが、ポルトガル船が禁止されたあと、平戸から<mark class=\"km\">オランダ商館</mark>を移した。オランダ人は出島から自由に出られなかった。小さな島が、<mark class=\"km\">日本とヨーロッパをつなぐ唯一の窓口</mark>だった。",
+"yo": [
+"",
+"「日本町」は、朱印船貿易がさかんになったころ、東南アジアの各地にできた、日本人が住む町だよ。",
+"「唐人屋敷」は、長崎で、中国の人たちが住む場所として決められた区域だよ。",
+"「平戸」は、長崎県の島にある港。戦国時代にポルトガル船が来て、南蛮貿易が行われたよ。"
+]
 },
 {
 "cloze": "今の鹿児島県をおさめた藩。17世紀はじめに琉球王国を従え、琉球を通して中国との貿易の利益も得た。<br>👉 答え：＿＿",
@@ -2578,7 +3298,13 @@ const APP = {
 "幕領"
 ],
 "k": "この藩・領地を何という？",
-"exp": "<mark class=\"km\">薩摩藩</mark><br>💡琉球王国を従えたが、琉球は中国（明・清）にも貢ぎ物を送り続けた。薩摩は<mark class=\"km\">琉球を通して中国の品を手に入れ</mark>、大きな利益を得た。この財力が、のちに薩摩藩が幕府に対抗する力のもとになる。"
+"exp": "<mark class=\"km\">薩摩藩</mark><br>💡琉球王国を従えたが、琉球は中国（明・清）にも貢ぎ物を送り続けた。薩摩は<mark class=\"km\">琉球を通して中国の品を手に入れ</mark>、大きな利益を得た。この財力が、のちに薩摩藩が幕府に対抗する力のもとになる。",
+"yo": [
+"",
+"「対馬藩」は、江戸時代に朝鮮との外交や貿易の窓口となった藩だよ。",
+"「松前藩」は、蝦夷地（北海道）の南部をおさめた藩だよ。",
+"「幕領」は、江戸幕府が直接おさめた領地だよ（天領）。"
+]
 },
 {
 "cloze": "となりの国から日本に送られた、数百人の使節団。秀吉の出兵でとだえた国交が江戸時代に回復し、おもに将軍がかわるたびに江戸をおとずれた。<br>👉 答え：＿＿",
@@ -2597,7 +3323,13 @@ const APP = {
 "遣隋使"
 ],
 "k": "この使節を何という？",
-"exp": "<mark class=\"km\">朝鮮通信使</mark><br>💡秀吉の朝鮮侵略で国交がとだえたが、家康が<mark class=\"km\">対馬藩を通して回復させた</mark>。<mark class=\"km\">将軍が代わるたび</mark>などに約400人もの使節が江戸に来て、各地で学者や文化人と交流した。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>時代</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">朝鮮との関係</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>安土桃山</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">秀吉が2度出兵（国交がとだえる）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国交回復・朝鮮通信使</td></tr></table></div>"
+"exp": "<mark class=\"km\">朝鮮通信使</mark><br>💡秀吉の朝鮮侵略で国交がとだえたが、家康が<mark class=\"km\">対馬藩を通して回復させた</mark>。<mark class=\"km\">将軍が代わるたび</mark>などに約400人もの使節が江戸に来て、各地で学者や文化人と交流した。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>時代</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">朝鮮との関係</th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>安土桃山</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">秀吉が2度出兵（国交がとだえる）</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>江戸</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国交回復・朝鮮通信使</td></tr></table></div>",
+"yo": [
+"",
+"「天正遣欧使節」は、九州のキリシタン大名が、ローマ教皇のもとへ送った4人の少年の使節だよ。",
+"「遣唐使」は、7世紀前半から9世紀前半まで、十数回にわたって中国に送られた使節だよ。",
+"「遣隋使」は、中国を統一した王朝の制度や文化を学ぶために、朝廷が7世紀のはじめに送った使節だよ。"
+]
 },
 {
 "cloze": "蝦夷地（北海道）の南部をおさめた藩。アイヌの人々との交易を独占し、その窓口となった。<br>👉 答え：＿＿",
@@ -2614,7 +3346,13 @@ const APP = {
 "幕領"
 ],
 "k": "この藩・領地を何という？",
-"exp": "<mark class=\"km\">松前藩</mark><br>💡蝦夷地では米がとれないので、松前藩は<mark class=\"km\">アイヌとの交易の利益</mark>で成り立っていた。アイヌの人々に<mark class=\"km\">不利な取り引きをおしつけ</mark>、シャクシャインの戦いの原因になった。"
+"exp": "<mark class=\"km\">松前藩</mark><br>💡蝦夷地では米がとれないので、松前藩は<mark class=\"km\">アイヌとの交易の利益</mark>で成り立っていた。アイヌの人々に<mark class=\"km\">不利な取り引きをおしつけ</mark>、シャクシャインの戦いの原因になった。",
+"yo": [
+"",
+"「薩摩藩」は、今の鹿児島県をおさめた藩だよ。",
+"「対馬藩」は、江戸時代に朝鮮との外交や貿易の窓口となった藩だよ。",
+"「幕領」は、江戸幕府が直接おさめた領地だよ（天領）。"
+]
 },
 {
 "cloze": "松前藩の不公平な取り引きに反発して立ち上がったアイヌの指導者。戦いに敗れ、松前藩の支配はいっそう強まった。<br>👉 答え：＿＿",
@@ -2631,7 +3369,13 @@ const APP = {
 "尚巴志"
 ],
 "k": "この人物はだれ？",
-"exp": "<mark class=\"km\">シャクシャイン</mark><br>💡米や酒が少ししか手に入らないのに、多くの鮭や毛皮を出させられるなど、<mark class=\"km\">不公平な交易に反発した</mark>。松前藩はだまし討ちでシャクシャインを殺し、その後<mark class=\"km\">アイヌへの支配はさらにきびしくなった</mark>。"
+"exp": "<mark class=\"km\">シャクシャイン</mark><br>💡米や酒が少ししか手に入らないのに、多くの鮭や毛皮を出させられるなど、<mark class=\"km\">不公平な交易に反発した</mark>。松前藩はだまし討ちでシャクシャインを殺し、その後<mark class=\"km\">アイヌへの支配はさらにきびしくなった</mark>。",
+"yo": [
+"",
+"「天草四郎」は、島原・天草一揆の中心になった、16歳ほどの少年だよ（益田四郎時貞）。",
+"「アテルイ」は、平安時代のはじめに、東北で朝廷の軍と戦った蝦夷の指導者だよ。",
+"「尚巴志」は、15世紀に沖縄の3つの国をまとめ、琉球王国を建てた人物だよ。"
+]
 },
 {
 "cloze": "江戸時代のはじめ、徳川家康が海外へ行くことを許す証明書をあたえた船による取り引き。東南アジアの各地に日本人が移り住み、日本町ができた。<br>👉 答え：＿＿",
@@ -2648,7 +3392,13 @@ const APP = {
 "勘合貿易"
 ],
 "k": "この貿易を何という？",
-"exp": "<mark class=\"km\">朱印船貿易</mark><br>💡家康は、はじめは貿易に積極的だった。朱印状は「<mark class=\"km\">正式な貿易船</mark>」という証明で、室町時代の勘合と同じ役割。東南アジアへ多くの船が出て、<mark class=\"km\">日本町ができた</mark>。キリスト教の広まりをおそれて、鎖国へと進む前の時代。"
+"exp": "<mark class=\"km\">朱印船貿易</mark><br>💡家康は、はじめは貿易に積極的だった。朱印状は「<mark class=\"km\">正式な貿易船</mark>」という証明で、室町時代の勘合と同じ役割。東南アジアへ多くの船が出て、<mark class=\"km\">日本町ができた</mark>。キリスト教の広まりをおそれて、鎖国へと進む前の時代。",
+"yo": [
+"",
+"「鎖国」は、江戸幕府が日本人の海外への行き来を禁じ、貿易の相手と場所をかぎった体制だよ。",
+"「南蛮貿易」は、ポルトガルやスペインの人々との貿易だよ。",
+"「勘合貿易」は、足利義満が始めた、中国の明との貿易だよ（日明貿易）。"
+]
 },
 {
 "cloze": "17世紀に明にかわって中国を支配した王朝。日本とは正式な国交はなかったが、長崎で貿易が行われた。<br>👉 答え：＿＿",
@@ -2665,7 +3415,13 @@ const APP = {
 "秦"
 ],
 "k": "この王朝の名前は？",
-"exp": "<mark class=\"km\">清</mark><br>💡満州の女真族が建てた王朝。明がほろびて清になった（1644年）。<mark class=\"km\">日本と正式な国交はなかった</mark>が、長崎で貿易は続いた。中国の人々は<mark class=\"km\">唐人屋敷</mark>に住んだ。"
+"exp": "<mark class=\"km\">清</mark><br>💡満州の女真族が建てた王朝。明がほろびて清になった（1644年）。<mark class=\"km\">日本と正式な国交はなかった</mark>が、長崎で貿易は続いた。中国の人々は<mark class=\"km\">唐人屋敷</mark>に住んだ。",
+"yo": [
+"",
+"「漢」は、秦のあと、約400年続いた中国の王朝だよ（前半を前漢、後半を後漢という）。",
+"「隋」は、6世紀の終わりに中国を統一した王朝だよ。",
+"「秦」は、紀元前3世紀に、はじめて中国を統一した王朝だよ。"
+]
 },
 {
 "cloze": "江戸時代に朝鮮との外交や貿易の窓口となった藩。朝鮮の釜山に倭館をおいて貿易した。<br>👉 答え：＿＿",
@@ -2682,7 +3438,13 @@ const APP = {
 "幕領"
 ],
 "k": "この藩・領地を何という？",
-"exp": "<mark class=\"km\">対馬藩</mark><br>💡朝鮮半島と九州の間にある島なので、古くから朝鮮との窓口だった。米が少ない島なので、<mark class=\"km\">朝鮮との貿易がくらしを支えた</mark>。"
+"exp": "<mark class=\"km\">対馬藩</mark><br>💡朝鮮半島と九州の間にある島なので、古くから朝鮮との窓口だった。米が少ない島なので、<mark class=\"km\">朝鮮との貿易がくらしを支えた</mark>。",
+"yo": [
+"",
+"「薩摩藩」は、今の鹿児島県をおさめた藩だよ。",
+"「松前藩」は、蝦夷地（北海道）の南部をおさめた藩だよ。",
+"「幕領」は、江戸幕府が直接おさめた領地だよ（天領）。"
+]
 },
 {
 "cloze": "江戸幕府が日本人の海外への行き来を禁じ、貿易の相手と場所をかぎった体制。ポルトガル船の来航を禁じ、オランダ商館を出島に移して、長崎では、オランダ・中国とだけ貿易をした。19世紀半ばまで、200年あまり続いた。<br>👉 答え：＿＿",
@@ -2699,7 +3461,13 @@ const APP = {
 "勘合貿易"
 ],
 "k": "これを何という？",
-"exp": "<mark class=\"km\">鎖国</mark><br>💡「国を閉ざした」といっても、<mark class=\"km\">4つの窓口で外国とつながっていた</mark>。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>窓口</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>相手</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>長崎</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">オランダ・中国</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>対馬藩</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>朝鮮</span></td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>薩摩藩</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>琉球</span></td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>松前藩</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>アイヌ</span></td></tr></table></div>ヨーロッパの国でオランダだけが許されたのは、<mark class=\"km\">キリスト教を広めず、貿易だけをした</mark>から（ポルトガル・スペインはカトリックの布教に熱心）。"
+"exp": "<mark class=\"km\">鎖国</mark><br>💡「国を閉ざした」といっても、<mark class=\"km\">4つの窓口で外国とつながっていた</mark>。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>窓口</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>相手</span></th></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>長崎</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">オランダ・中国</td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>対馬藩</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>朝鮮</span></td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>薩摩藩</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>琉球</span></td></tr><tr><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>松前藩</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>アイヌ</span></td></tr></table></div>ヨーロッパの国でオランダだけが許されたのは、<mark class=\"km\">キリスト教を広めず、貿易だけをした</mark>から（ポルトガル・スペインはカトリックの布教に熱心）。",
+"yo": [
+"",
+"「朱印船貿易」は、江戸時代のはじめ、徳川家康が海外へ行くことを許す朱印状をあたえた船による貿易だよ。",
+"「南蛮貿易」は、ポルトガルやスペインの人々との貿易だよ。",
+"「勘合貿易」は、足利義満が始めた、中国の明との貿易だよ（日明貿易）。"
+]
 },
 {
 "cloze": "江戸時代のはじめにシャム（タイ）にわたり、日本町のかしらとして活やくして、国王に重く用いられた人物。<br>👉 答え：＿＿",
@@ -2716,7 +3484,13 @@ const APP = {
 "井原西鶴"
 ],
 "k": "この人物はだれ？",
-"exp": "<mark class=\"km\">山田長政</mark><br>💡<mark class=\"km\">シャム（タイ）の日本町</mark>で活やくし、王に重く用いられた。鎖国前の日本人が海外で活やくしていたことを示す人物。"
+"exp": "<mark class=\"km\">山田長政</mark><br>💡<mark class=\"km\">シャム（タイ）の日本町</mark>で活やくし、王に重く用いられた。鎖国前の日本人が海外で活やくしていたことを示す人物。",
+"yo": [
+"",
+"「三井高利」は、伊勢の松阪出身の商人。江戸で呉服店の越後屋を開き、値札どおり現金で売る新しい商売で成功したよ。",
+"「千利休」は、堺の大商人で、豊臣秀吉に仕えた茶人だよ。",
+"「井原西鶴」は、大阪の町人で、お金や恋に生きる町人のすがたを生き生きとえがいた小説（浮世草子）を書いた人物だよ。"
+]
 },
 {
 "cloze": "鎖国の時代に、オランダ・中国との貿易が許された唯一の港。オランダ人は出島、中国人は唐人屋敷に住まわされた。<br>👉 答え：＿＿",
@@ -2733,7 +3507,13 @@ const APP = {
 "博多"
 ],
 "k": "ここはどこ？",
-"exp": "<mark class=\"km\">長崎</mark><br>💡鎖国中、ヨーロッパの国では<mark class=\"km\">オランダだけが長崎で貿易を許された</mark>。幕府が直接治め、<mark class=\"km\">貿易の利益も幕府が独占した</mark>。オランダから入った学問は、のちに蘭学として発達する。"
+"exp": "<mark class=\"km\">長崎</mark><br>💡鎖国中、ヨーロッパの国では<mark class=\"km\">オランダだけが長崎で貿易を許された</mark>。幕府が直接治め、<mark class=\"km\">貿易の利益も幕府が独占した</mark>。オランダから入った学問は、のちに蘭学として発達する。",
+"yo": [
+"",
+"「平戸」は、鎖国の前に、オランダやイギリスの商館があった島の港だよ。",
+"「堺」は、現在の大阪府にある港町だよ。",
+"「博多」は、福岡県の港町。古くから大陸との貿易の窓口で、戦国時代には大商人が町を治めたよ。"
+]
 }
 ]
 },
@@ -5177,7 +5957,7 @@ function pPick(i){
         ${chainNext(st,S.qs)}<button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawPick(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
       return;
     }
-    document.getElementById("fb").innerHTML=`<div class="fb bad"><i class="ngx" role="img" aria-label="まちがい"></i> ちがうよ。${q.why&&q.why[i]?`<div class="n">${(window.NGT||String)(q.why[i])}</div>`:"もう一度！"}</div>`;
+    document.getElementById("fb").innerHTML=HUBYO(q,i);
   }
 }
 
@@ -5239,7 +6019,7 @@ function tPick(i){
   const st=APP.stages[S.si]; const q=st.qs[S.qs[S.qk]]; const el=document.getElementById("t"+i);
   HUB.log({sec:st.name, q:TQ(st,q), step:"4択で再挑戦", ans:q.choices[i], ok:i===0, correct:q.choices[0], kind:"選択"});
   if(i===0){ if(!S.t4) half(tRec(q)); else mark(false,tRec(q)); document.querySelectorAll(".opt").forEach(b=>b.disabled=true); el.classList.add("ok"); tDone(st,q,S.t4?"⭕ 正解！こんどは書けるようにしよう":"⭕ 選択肢から正解！　こんどは書けるようにしよう"); }
-  else{ S.t4=(S.t4||0)+1; el.classList.add("ng","shake"); el.disabled=true; document.getElementById("fb").innerHTML=`<div class="fb bad"><i class="ngx" role="img" aria-label="まちがい"></i> ちがうよ。もう一度！</div>`; }
+  else{ S.t4=(S.t4||0)+1; el.classList.add("ng","shake"); el.disabled=true; document.getElementById("fb").innerHTML=HUBYO(q,i); }
 }
 function tDone(st,q,head){
   stepDone(); S.to=null;
@@ -5292,6 +6072,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612251551"></script><script>if(NAGARE) NAGARE_START();</script>
+<script src="tf.js?v=202612251608"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612251551"></script><script src="admin.js?v=202612251551"></script>
+<head><script src="cloud.js?v=202612251608"></script><script src="admin.js?v=202612251608"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>総合テスト</title>
@@ -183,7 +183,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612251551"></script><script src="hubkit.js?v=202612251551"></script><script src="imgsrc.js?v=202612251551"></script><script src="items.js?v=202612251551"></script><script src="junban-all.js?v=202612251551"></script><script src="cats.js?v=202612251551"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612251608"></script><script src="hubkit.js?v=202612251608"></script><script src="imgsrc.js?v=202612251608"></script><script src="items.js?v=202612251608"></script><script src="junban-all.js?v=202612251608"></script><script src="cats.js?v=202612251608"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -283,6 +283,12 @@ function related(a,b){
   if(a.includes(b)||b.includes(a)) return true;
   return (window.DREL||[]).some(p=>(p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a));
 }
+/* 選択肢を作り直した問題の、まちがえたときのひとこと：ほかのドリルの問題から、同じ言葉の文をもってくる（正解の言葉が入る文は使わない） */
+let YOW=null;
+function yoOf(o){
+  if(!YOW){ YOW={}; POOL.forEach(P=>/^drill-/.test(P.game)&&(P.st.qs||[]).forEach(q=>{ const w=q.choices||q.opts; if(q.yo&&w&&!Array.isArray(q.ans)||q.yo&&q.choices) q.yo.forEach((t,i)=>{ if(t&&t.startsWith("「"+w[i]+"」")) YOW[w[i]]=t; }); })); }
+  return o.map((w,i)=>{ const t=i?YOW[w]:""; return t&&!t.replace(w,"").includes(o[0])?t:""; });
+}
 function reopt(st,eras){
   if(!window.GLOSSARY||!window.DKIND) return st;
   const pool=GLOSSARY.filter(g=>eras.includes(g.e)).map(g=>({w:gbase(g.w),d:g.d,e:g.e}));
@@ -305,8 +311,8 @@ function reopt(st,eras){
     return [a].concat(out);
   };
   /* えらんだ時代だけで4つそろわない問題は、この総合テストでは出さない */
-  if(st.type==="pick") st.qs=st.qs.map(q=>{ const o=fix(q.q,q.opts,q.ans); return o?Object.assign({},q,{opts:o,ans:0}):null; }).filter(Boolean);
-  if(st.type==="type") st.qs=st.qs.map(q=>{ if(!q.choices) return q; const o=fix(q.cloze||"",q.choices,q.choices.indexOf(q.ans[0])); return o?Object.assign({},q,{choices:o}):null; }).filter(Boolean);
+  if(st.type==="pick") st.qs=st.qs.map(q=>{ const o=fix(q.q,q.opts,q.ans); return o?Object.assign({},q,{opts:o,ans:0,yo:yoOf(o)}):null; }).filter(Boolean);
+  if(st.type==="type") st.qs=st.qs.map(q=>{ if(!q.choices) return q; const o=fix(q.cloze||"",q.choices,q.choices.indexOf(q.ans[0])); return o?Object.assign({},q,{choices:o,yo:yoOf(o)}):null; }).filter(Boolean);
   return st.qs&&!st.qs.length?null:st;
 }
 function ansOf(st,it){
@@ -972,7 +978,7 @@ function pPick(i){
         <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawPick(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
       return;
     }
-    document.getElementById("fb").innerHTML=`<div class="fb bad"><i class="ngx" role="img" aria-label="まちがい"></i> ちがうよ。${q.why&&q.why[i]?`<div class="n">${(window.NGT||String)(q.why[i])}</div>`:"もう一度！"}</div>`;
+    document.getElementById("fb").innerHTML=HUBYO(q,i);
   }
 }
 
@@ -1032,7 +1038,7 @@ function tPick(i){
   const st=APP.stages[S.si]; const q=st.qs[S.qs[S.qk]]; const el=document.getElementById("t"+i);
   HUB.log({sec:st.name, q:TQ(st,q), step:"4択で再挑戦", ans:q.choices[i], ok:i===0, correct:q.choices[0], kind:"選択"});
   if(i===0){ if(!S.t4) half(tRec(q)); else mark(false,tRec(q)); document.querySelectorAll(".opt").forEach(b=>b.disabled=true); el.classList.add("ok"); tDone(st,q,S.t4?"⭕ 正解！こんどは書けるようにしよう":"⭕ 選択肢から正解！　こんどは書けるようにしよう"); }
-  else{ S.t4=(S.t4||0)+1; el.classList.add("ng","shake"); el.disabled=true; document.getElementById("fb").innerHTML=`<div class="fb bad"><i class="ngx" role="img" aria-label="まちがい"></i> ちがうよ。もう一度！</div>`; }
+  else{ S.t4=(S.t4||0)+1; el.classList.add("ng","shake"); el.disabled=true; document.getElementById("fb").innerHTML=HUBYO(q,i); }
 }
 function tDone(st,q,head){
   stepDone(); S.to=null;
@@ -1049,6 +1055,6 @@ function tDone(st,q,head){
 goTitle();
 (function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":MODE==="nigate"&&!st._fill?"苦手10問":"総合テスト"}); return L(o); }; })();
 </script>
-<script src="glossary.js?v=202612251551"></script><script src="kinds.js?v=202612251551"></script><script src="tf.js?v=202612251551"></script>
+<script src="glossary.js?v=202612251608"></script><script src="kinds.js?v=202612251608"></script><script src="tf.js?v=202612251608"></script>
 </body>
 </html>

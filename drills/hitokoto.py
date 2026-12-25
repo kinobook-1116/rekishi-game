@@ -9,15 +9,20 @@ for _l in open(os.path.join(_here,'hitokoto.txt'),encoding='utf-8'):
     _p=_l.split('|')
     if len(_p)==2: YEAR[_p[0]]=_p[1]
     else: FIX.append([*_p,0])
+KOTOBA={}   # 言葉をえらぶ4択のひとこと（辞書にない言葉）
+for _l in open(os.path.join(_here,'hitokoto-kotoba.txt'),encoding='utf-8'):
+    _l=_l.strip()
+    if _l and _l[0]!='#': _k,_v=_l.split('|'); KOTOBA[_k]=_v
 _strip=lambda s:re.sub(r'<[^>]+>','',str(s))
 NEG=re.compile('誤っているもの|まちがっているもの')
+NEGP=re.compile('まちがっている|誤っている|正しくない')
 def yo_end(s):
     """最後の文だけ「〜だよ。」にする。（ ）で終わる文は、その前につける"""
     m=re.match(r'^(.*?)(（[^（）]*）)?。?$',s,re.S); a,b=m.group(1),m.group(2) or ''
     if re.search(r'(よ|！|？)$',a): return a+b+('' if a[-1] in '！？' else '。')
     # 動詞・形容詞・「た」「ない」で終わる文は「よ」、名詞で終わる文は「だよ」
     v=re.search(r'(た|だ|ない|いる|ある|あたる|残る|れる|せる|った|んだ|ぶ|む|う|く|す|つ|ぬ|大きい|多い|少ない|近い|遠い)$',a) or re.search(r'(がえ|まも|つく|ふえ|へ|とど|かわ|する|え|め|べ|け|げ|て|ね|じ|ち|み|り|き|ぎ|び)る$',a)
-    return a+('よ' if v and not a.endswith(('みつ','いくつ')) else 'だよ')+b+'。'
+    return a+('よ' if v and not a.endswith(('みつ','いくつ','一つ','しかた','残るかす')) else 'だよ')+b+'。'
 def yo(w,opt,neg):
     w=_strip(w).strip()
     m=re.match(r'^[⭕❌]?\s*',w); ok=w.startswith('⭕'); w=w[m.end():]
@@ -47,6 +52,63 @@ def add(eid,q):
         if not s: print('  ！ひとことがない：',eid,_strip(q['q'])[:30],'|',t[:20])
         out.append(s)
     q['yo']=out
+def leak(ans,s,w=''):
+    """文の中に答えの言葉（「・」で区切った一部もふくむ）が入っているか。えらんだ言葉そのものに入っている分は数えない"""
+    s=s.replace(w,'') if w else s
+    a=re.sub(r'（[^）]*）','',_strip(ans))
+    return any(len(p)>=2 and p in s for p in [a]+re.split('[・／=＝]',a)) if len(a)<=16 else False
+def pick(eid,q,look):
+    """言葉をえらぶ4択（pick）と「書いてみよう」の4択：えらんだ言葉が何なのかを話す。look(言葉)＝辞書の説明の1文目（なければ None）"""
+    if q.get('choices'): opts,ans=q['choices'],0
+    elif isinstance(q.get('ans'),int) and len(q.get('opts',[]))>2: opts,ans=q['opts'],q['ans']   # 2択は1回で終わる
+    else: return
+    qt=_strip(q.get('q') or q.get('cloze') or ''); neg=bool(NEGP.search(qt)); out=[]; a=_strip(opts[ans]); why=q.get('why') or {}
+    for j,o in enumerate(opts):
+        if j==ans: out.append(''); continue
+        t=_strip(o); s=''; w=(why.get(str(j)) or why.get(j)) if isinstance(why,dict) else why[j]
+        for f in FIX:
+            if f[0]==eid and (f[1][1:]==a if f[1][:1]=='=' else f[1] in qt) and t.startswith(f[2]): s=f[3]; f[4]+=1; break
+        if not s and w: s=yo(re.sub('^(これ|それ)は正しい(よ。|（.*）。?|。)','',w),t,neg) or 'これは正しい文だよ。'; s=re.sub('。[^。]*(へ|とともに|も)だよ。$','。',s)
+        if not s and neg: s='これは正しい文だよ。'
+        if not s: s=KOTOBA.get(t,'')
+        if not s:
+            d=look(t)
+            if d:
+                s='「'+t+'」は、'+yo_end(d)
+                if leak(a,s,t) and '。' in d[:-1]: s='「'+t+'」は、'+yo_end(d.split('。')[0])   # 答えの言葉が入るときは、はじめの文だけ
+        if s and not neg and leak(a,s,t): print('  ！ひとことに答え：',eid,qt[:24],'◎'+a,'|',t,'|',s); s=''
+        elif not s and not eid.startswith('g-'): print('  ！ひとことがない：',eid,qt[:24],'◎'+a,'|',t)
+        out.append(s)
+    if any(out): q['yo']=out
+def games(root,look):
+    """時代別ゲーム（<id>.html と、その元の apps/<id>.js）の4択に yo:[…] を書きこむ。何度実行しても同じ結果になる"""
+    import glob,json
+    lit=r'"(?:[^"\\]|\\.)*"'
+    arr=r'\[(?:'+lit+r',?)*\]'
+    get=lambda k,l:re.search(r'[{,]'+k+r':('+(lit if k in('q','cloze') else arr)+')',l)
+    for p in sorted(glob.glob(os.path.join(root,'*.html'))+glob.glob(os.path.join(root,'apps','*.js'))):
+        n=os.path.splitext(os.path.basename(p))[0]
+        if n.startswith(('drill-','sim-','sougou')): continue
+        s=open(p,encoding='utf-8').read()
+        if p.endswith('.html') and 'function pPick' not in s: continue
+        fx=[f[4] for f in FIX]; L=s.split('\n')
+        for i,l in enumerate(L):
+            if not re.match(r'\s*\{',l) or not ('opts:[' in l or 'choices:[' in l): continue
+            l=re.sub(r',yo:'+arr,'',l); q={}
+            for k in('q','cloze','opts','choices'):
+                m=get(k,l)
+                if m: q[k]=json.loads(m.group(1))
+            m=re.search(r'[\],]ans:(\d+)',l)
+            if m: q['ans']=int(m.group(1))
+            m=re.search(r',why:(\{.*?\})(?=[,}])',l)
+            if m: q['why']={a or b:json.loads(c) for a,b,c in re.findall(r'(?:(\d+)|"(\d+)"):('+lit+')',m.group(1))}
+            pick('g-'+n,q,look)
+            if q.get('yo'):
+                m=get('choices' if q.get('choices') else 'opts',l)
+                l=l[:m.end()]+',yo:'+json.dumps(q['yo'],ensure_ascii=False,separators=(',',':'))+l[m.end():]
+            L[i]=l
+        t='\n'.join(L)
+        if t!=s: open(p,'w',encoding='utf-8').write(t)
 def check():
     for f in FIX:
         if not f[4]: print('  ！hitokoto.txt の行が使われていない：','|'.join(f[:3]))
