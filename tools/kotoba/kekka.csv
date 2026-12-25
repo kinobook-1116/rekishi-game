@@ -1538,6 +1538,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 水俣病,第二水俣病,×,sim-sengo
 水墨画,水墨画,○,drill-muromachi muromachi-soudan
 水墨画,墨絵,○,drill-muromachi muromachi-soudan
+水墨画,墨画,○,drill-muromachi muromachi-soudan
+水墨画,山水画,書き直し,drill-muromachi muromachi-soudan
 水墨画,秋冬山水図,×,drill-muromachi muromachi-soudan
 水墨画,四季山水図,×,drill-muromachi muromachi-soudan
 水墨画,天橋立図,×,drill-muromachi muromachi-soudan

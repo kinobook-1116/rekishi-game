@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612250441"></script><script src="admin.js?v=202612250441"></script>
+<head><script src="cloud.js?v=202612251433"></script><script src="admin.js?v=202612251433"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>室町 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612250441"></script><script src="hubkit.js?v=202612250441"></script><script src="imgsrc.js?v=202612250441"></script><script src="items.js?v=202612250441"></script><script src="maps.js?v=202612250441"></script><script src="cats.js?v=202612250441"></script><script src="stinfo.js?v=202612250441"></script><script src="nagare.js?v=202612250441"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612251433"></script><script src="hubkit.js?v=202612251433"></script><script src="imgsrc.js?v=202612251433"></script><script src="items.js?v=202612251433"></script><script src="maps.js?v=202612251433"></script><script src="cats.js?v=202612251433"></script><script src="stinfo.js?v=202612251433"></script><script src="nagare.js?v=202612251433"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -400,8 +400,9 @@ const APP = {
 "q": "この説明にあてはまる言葉は？　足利義満が京都の室町に建てた豪華な屋敷。ここで政治が行われた。",
 "opts": [
 "花の御所",
+"金閣",
 "銀閣",
-"金閣"
+"平等院鳳凰堂"
 ],
 "ans": 0,
 "k": "この建物の名前は？",
@@ -614,8 +615,9 @@ const APP = {
 ],
 "choices": [
 "花の御所",
+"金閣",
 "銀閣",
-"金閣"
+"平等院鳳凰堂"
 ],
 "k": "この建物の名前は？",
 "exp": "<mark class=\"km\">花の御所</mark><br>💡ここが<mark class=\"km\">京都の「室町」にあった</mark>ので「室町幕府」「室町時代」という名前になった。鎌倉幕府が鎌倉という土地の名でよばれるのと同じ。"
@@ -899,7 +901,8 @@ const APP = {
 "opts": [
 "港町",
 "門前町",
-"寺内町"
+"寺内町",
+"城下町"
 ],
 "ans": 0,
 "k": "このような町を何という？",
@@ -958,7 +961,8 @@ const APP = {
 "opts": [
 "三毛作",
 "二毛作",
-"寄進"
+"二期作",
+"牛馬耕"
 ],
 "ans": 0,
 "k": "これを何という？",
@@ -1080,7 +1084,8 @@ const APP = {
 "choices": [
 "三毛作",
 "二毛作",
-"寄進"
+"二期作",
+"牛馬耕"
 ],
 "k": "これを何という？",
 "exp": "<mark class=\"km\">三毛作</mark><br>💡鎌倉時代の二毛作（米と麦）からさらに進んだ。肥料や水の管理の工夫、牛馬の利用が広まり、<mark class=\"km\">収穫がふえた</mark>。余った作物で特産物をつくったり売ったりできるようになり、<mark class=\"km\">農民の力が強まって</mark>惣村や一揆につながった。"
@@ -1113,7 +1118,8 @@ const APP = {
 "choices": [
 "港町",
 "門前町",
-"寺内町"
+"寺内町",
+"城下町"
 ],
 "k": "このような町を何という？",
 "exp": "<mark class=\"km\">港町</mark><br>💡なぜ港町？：船が出入りする港に、品物を売り買いする商人や倉庫が集まって町になったから。室町時代は、明との日明貿易（勘合貿易）の船が出入りした<mark class=\"km\">博多（福岡県）と堺（大阪府）</mark>が特に栄え、戦国時代には<mark class=\"km\">大商人たちが自分たちで町を運営する</mark>ほどになった（堺は町のまわりに堀をめぐらせた）。ほかに、瀬戸内海の兵庫（神戸）や、日本海でとれた物を琵琶湖を通って京都へ運ぶ入り口になった敦賀（福井県）なども港町。"
@@ -1351,7 +1357,8 @@ const APP = {
 "opts": [
 "金閣",
 "銀閣",
-"花の御所"
+"花の御所",
+"平等院鳳凰堂"
 ],
 "ans": 0,
 "k": "この建物の名前は？",
@@ -1362,6 +1369,7 @@ const APP = {
 "opts": [
 "雪舟",
 "運慶",
+"栄西",
 "観阿弥・世阿弥"
 ],
 "ans": 0,
@@ -1385,14 +1393,15 @@ const APP = {
 "opts": [
 "銀閣",
 "金閣",
-"花の御所"
+"花の御所",
+"平等院鳳凰堂"
 ],
 "ans": 0,
 "k": "この建物の名前は？",
 "exp": "<mark class=\"km\">銀閣</mark><br>💡「銀閣寺」は通称で、寺の正式な名前は慈照寺。名前は「銀閣」だが、<mark class=\"km\">銀ははられていない</mark>。金閣のはなやかさに対し、<mark class=\"km\">落ち着いた美しさ</mark>を重んじた東山文化を代表する。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>金閣</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>銀閣</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>建てた人</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">足利義満</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">足利義政</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>寺の名</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>鹿苑寺</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>慈照寺</span></td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>階数</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">3階建て</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">2階建て</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>文化</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">北山文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東山文化</td></tr></table></div>"
 },
 {
-"q": "この説明にあてはまる言葉は？　客をもてなす作法。禅寺で始まり、室町時代に武士や町の人々の間にも広まった。のちに千利休が大成した。",
+"q": "この説明にあてはまる言葉は？　茶をたてて客をもてなす作法。禅寺で茶を飲む習わしがもとになり、室町時代に武士や町の人々の間にも広まった。のちに千利休が大成した。",
 "opts": [
 "茶の湯",
 "狂言",
@@ -1401,7 +1410,7 @@ const APP = {
 ],
 "ans": 0,
 "k": "この文化・芸能を何という？",
-"exp": "<mark class=\"km\">茶の湯</mark>：茶をたてて客をもてなす作法。禅寺で始まり、室町時代に武士や町の人々の間にも広まった。<br>💡のちに<mark class=\"km\">千利休が大成した</mark>。"
+"exp": "<mark class=\"km\">茶の湯</mark>：茶をたてて客をもてなす作法。禅寺で茶を飲む習わしがもとになり、室町時代に武士や町の人々の間にも広まった。<br>💡のちに<mark class=\"km\">千利休が大成した</mark>。"
 },
 {
 "q": "この説明にあてはまる言葉は？　室町時代に生まれた、絵入りの短い物語。「浦島太郎」「一寸法師」「物くさ太郎」など、庶民にも親しまれた。",
@@ -1547,7 +1556,8 @@ const APP = {
 "choices": [
 "金閣",
 "銀閣",
-"花の御所"
+"花の御所",
+"平等院鳳凰堂"
 ],
 "k": "この建物の名前は？",
 "exp": "<mark class=\"km\">金閣</mark><br>💡1階は公家風の寝殿造、2階は武家風、3階は禅宗の仏殿風と、<mark class=\"km\">階ごとにつくりがちがう</mark>。<mark class=\"km\">公家と武家の両方の頂点に立った義満の力</mark>をあらわしている。「金閣寺」は通称で、寺の正式な名前は鹿苑寺。"
@@ -1587,7 +1597,7 @@ const APP = {
 "exp": "<mark class=\"km\">狂言</mark><br>💡能がまじめで重い話なのに対し、狂言は<mark class=\"km\">笑い</mark>。大名や僧をからかう内容が民衆に喜ばれたのは、<mark class=\"km\">下の者が上の者に負けない力をつけてきた</mark>時代だったから。"
 },
 {
-"cloze": "客をもてなす作法。禅寺で始まり、室町時代に武士や町の人々の間にも広まった。のちに千利休が大成した。<br>👉 答え：＿＿",
+"cloze": "茶をたてて客をもてなす作法。禅寺で茶を飲む習わしがもとになり、室町時代に武士や町の人々の間にも広まった。のちに千利休が大成した。<br>👉 答え：＿＿",
 "ans": [
 "茶の湯",
 "茶道",
@@ -1652,6 +1662,7 @@ const APP = {
 "choices": [
 "雪舟",
 "運慶",
+"栄西",
 "観阿弥・世阿弥"
 ],
 "k": "この人物はだれ？",
@@ -1706,7 +1717,8 @@ const APP = {
 "choices": [
 "銀閣",
 "金閣",
-"花の御所"
+"花の御所",
+"平等院鳳凰堂"
 ],
 "k": "この建物の名前は？",
 "exp": "<mark class=\"km\">銀閣</mark><br>💡「銀閣寺」は通称で、寺の正式な名前は慈照寺。名前は「銀閣」だが、<mark class=\"km\">銀ははられていない</mark>。金閣のはなやかさに対し、<mark class=\"km\">落ち着いた美しさ</mark>を重んじた東山文化を代表する。<div style=\"overflow-x:auto;margin-top:6px\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>金閣</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>銀閣</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>建てた人</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">足利義満</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">足利義政</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>寺の名</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>鹿苑寺</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>慈照寺</span></td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>階数</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">3階建て</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">2階建て</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>文化</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">北山文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東山文化</td></tr></table></div>"
@@ -1800,7 +1812,7 @@ const APP = {
 {
 "q": "室町時代の文化について、正しいものを1つえらぼう",
 "opts": [
-"「狂言」は、客をもてなす作法。禅寺で始まり、室町時代に武士や町の人々の間にも広まった。",
+"「狂言」は、茶をたてて客をもてなす作法。",
 "「枯山水」は、床の間やちがい棚をもうけ、畳をしきつめ、ふすまや障子で部屋を仕切った建て方。",
 "「雪舟」は、明にわたって絵を学び、日本の水墨画を大成した禅僧。",
 "「観阿弥・世阿弥」は、堺の大商人で、豊臣秀吉に仕えた茶人。"
@@ -1879,9 +1891,9 @@ const APP = {
 "q": "この説明にあてはまる言葉は？　朝鮮半島や中国の沿岸をあらした海賊。はじめは九州北部や瀬戸内海の日本人が多かった。",
 "opts": [
 "倭寇",
-"土倉",
-"守護大名",
-"問屋"
+"悪党",
+"僧兵",
+"防人"
 ],
 "ans": 0,
 "k": "このような人々を何という？",
@@ -1892,7 +1904,8 @@ const APP = {
 "opts": [
 "朝鮮",
 "高句麗",
-"新羅"
+"新羅",
+"百済"
 ],
 "ans": 0,
 "k": "この国の名前は？",
@@ -1935,9 +1948,9 @@ const APP = {
 "q": "この説明にあてはまる言葉は？　明との貿易で、正式な貿易船と海賊船とを見分けるために使った合い札。",
 "opts": [
 "勘合",
-"かな文字",
 "金印",
-"戸籍"
+"木簡",
+"国書"
 ],
 "ans": 0,
 "k": "これを何という？",
@@ -1995,7 +2008,8 @@ const APP = {
 "choices": [
 "朝鮮",
 "高句麗",
-"新羅"
+"新羅",
+"百済"
 ],
 "k": "この国の名前は？",
 "exp": "<mark class=\"km\">朝鮮</mark><br>💡<mark class=\"km\">高麗（鎌倉時代の元寇で兵を出させられた国）のあとにできた国</mark>。日本からは銅や硫黄を送り、朝鮮からは<mark class=\"km\">木綿</mark>や大蔵経（仏教の経典）が入った。木綿は日本人の衣服を大きく変えた。"
@@ -2010,9 +2024,9 @@ const APP = {
 ],
 "choices": [
 "勘合",
-"かな文字",
 "金印",
-"戸籍"
+"木簡",
+"国書"
 ],
 "k": "これを何という？",
 "exp": "<mark class=\"km\">勘合</mark><br>💡1枚の紙を2つに分け、片方を日本、片方を明が持ち、明の港で照らし合わせて<mark class=\"km\">本物の貿易船か確かめた</mark>。<mark class=\"km\">倭寇とまちがえられないため</mark>の工夫。"
@@ -2059,9 +2073,9 @@ const APP = {
 ],
 "choices": [
 "倭寇",
-"土倉",
-"守護大名",
-"問屋"
+"悪党",
+"僧兵",
+"防人"
 ],
 "k": "このような人々を何という？",
 "exp": "<mark class=\"km\">倭寇</mark><br>💡倭寇がさかんになったのは、南北朝の争乱で<mark class=\"km\">日本の取りしまりがゆるんでいた</mark>から。明は倭寇に困って日本に取りしまりを求め、義満がそれにこたえたことで、明との<mark class=\"km\">正式な貿易が始まった</mark>。倭寇（原因）→勘合貿易（結果）という流れが大事。"
@@ -3810,6 +3824,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612250441"></script><script>if(NAGARE) NAGARE_START();</script>
+<script src="tf.js?v=202612251433"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>
