@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612251830"></script><script src="admin.js?v=202612251830"></script>
+<head><script src="cloud.js?v=202612251831"></script><script src="admin.js?v=202612251831"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>総合テスト</title>
@@ -189,7 +189,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612251830"></script><script src="hubkit.js?v=202612251830"></script><script src="imgsrc.js?v=202612251830"></script><script src="items.js?v=202612251830"></script><script src="junban-all.js?v=202612251830"></script><script src="cats.js?v=202612251830"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612251831"></script><script src="hubkit.js?v=202612251831"></script><script src="imgsrc.js?v=202612251831"></script><script src="items.js?v=202612251831"></script><script src="junban-all.js?v=202612251831"></script><script src="cats.js?v=202612251831"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -410,7 +410,7 @@ function wordCands(){
   const ys=out.filter(c=>c.tier===0).map(c=>yrOf(c.items[0])).filter(y=>y<9999).sort((a,b)=>a-b), y=ys[ys.length>>1];
   return WCAND=out.concat(near.filter(c=>y!==undefined&&Math.abs(yrOf(c.items[0])-y)<=40));
 }
-const WN=[5,10,20], WKIND=[["mix","🎲","ランダム","問からまぜて"],["weak","💪","苦手な順","問を正答率の低い順に"],["pick","🔍","えらぶ"],["type","✍️","書く"],["tf","⭕","〇×"],["sort","🗂","仕分け"],["match","🔗","組み合わせ"],["flow","➡️","流れをつなげ"]];
+const WN=[5,10,20], WKIND=[["mix","🎲","ランダム","問からまぜて"],["weak","💪","苦手な順","問を正答率の低い順に"],["pick","🔍","言葉をえらぶ"],["type","✍️","言葉を書く"],["tf","⭕","正しい文をえらぶ"],["sort","🗂","仕分け"],["match","🧩","組み合わせ（ペア）"],["flow","➡️","流れをつなげ"]];
 const wordList=()=>wordCands().filter(c=>WK==="mix"||WK==="weak"||c.t===WK);
 /* n：問題の数（0＝全部） */
 function buildWord(n){
@@ -440,7 +440,7 @@ function wordTitle(){
     ${all.length?`<p class="lead center">この言葉と関係のある問題が、${all.length}問あるよ。</p>
     <div class="wcols"><div><div class="wrows">${WKIND.slice(0,2).map(row).join("")}</div>
     ${ks.length>1?`<div class="wh">✏️ 解き方で選ぶ</div><div class="wrows">${ks.map(row).join("")}</div>`:""}</div>
-    <div class="wc2"><div class="wh">${K[1]} ${K[2]}：何問やる？</div>
+    <div class="wc2"><div class="wh">${K[2]}：<span style="white-space:nowrap">何問やる？</span></div>
     <div class="wnums">${WN.filter(x=>x<m).map(x=>`<button type="button" class="wrow" onclick="startWord(${x})">${x}問</button>`).join("")}<button type="button" class="wrow" onclick="startWord(0)"><span>全部<small>${m}問</small></span></button></div></div></div>`
       :`<p class="lead center">この言葉が出てくる問題は、まだゲーム館にないよ。<br>新しい時代や分野の問題ができたら、ここで解けるようになるよ。</p>`}
     <p class="small center" style="margin-top:16px">物語のゲーム（相談役）や年表クイズの問題は、ここには出ないよ。</p>
@@ -1118,6 +1118,6 @@ function tDone(st,q,head){
 goTitle();
 (function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":MODE==="nigate"&&!st._fill?"苦手10問":"総合テスト"}); return L(o); }; })();
 </script>
-<script src="glossary.js?v=202612251830"></script><script src="kinds.js?v=202612251830"></script><script src="tf.js?v=202612251830"></script>
+<script src="glossary.js?v=202612251831"></script><script src="kinds.js?v=202612251831"></script><script src="tf.js?v=202612251831"></script>
 </body>
 </html>
