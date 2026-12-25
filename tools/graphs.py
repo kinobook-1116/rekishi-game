@@ -8,39 +8,41 @@ def svg(w, h, body, src):
     return (f'<svg viewBox="0 0 {w} {h+16}" style="width:100%;max-width:{w*1.6:.0f}px;display:block;margin:4px auto;{FONT}" '
             f'role="img">{body}<text x="{w-2}" y="{h+12}" font-size="8" text-anchor="end" fill="#888">{src}</text></svg>')
 
-def donut(cx, cy, r, items, title, colors):
-    """items: [(ラベル, 値)]。12時から時計回り"""
-    out = []
-    tot = sum(v for _, v in items); a = -math.pi/2; small = []
+def donut(cx, cy, r, items, title, colors, ys):
+    """items: [(ラベル, 値)]。12時から時計回り。凡例は使わない（2026-12-26 木野さん「凡例とグラフ、わかりにくい」）。
+    大きい品は中に、小さい品は左の列に名前と割合を書いて線でつなぐ。ys は左の列の文字の高さ（12時に近い品ほど上）"""
+    out = []; lines = []
+    tot = sum(v for _, v in items); a = -math.pi/2; n = 0
     for k, (lab, v) in enumerate(items):
         b = a + 2*math.pi*v/tot
         large = 1 if b-a > math.pi else 0
         x1, y1 = cx+r*math.cos(a), cy+r*math.sin(a); x2, y2 = cx+r*math.cos(b), cy+r*math.sin(b)
-        ri = r*0.40
-        x3, y3 = cx+ri*math.cos(b), cy+ri*math.sin(b); x4, y4 = cx+ri*math.cos(a), cy+ri*math.sin(a)
-        out.append(f'<path d="M{x1:.1f},{y1:.1f}A{r},{r} 0 {large} 1 {x2:.1f},{y2:.1f}L{x3:.1f},{y3:.1f}A{ri},{ri} 0 {large} 0 {x4:.1f},{y4:.1f}Z" fill="{colors[k%len(colors)]}" stroke="#fff" stroke-width="1"/>')
-        m = (a+b)/2; big = v/tot > 0.15
-        if big:
-            tx, ty = cx+r*0.71*math.cos(m), cy+r*0.71*math.sin(m)
-            out.append(f'<text x="{tx:.1f}" y="{ty-1:.1f}" font-size="11" text-anchor="middle" font-weight="700">{lab}</text>'
-                       f'<text x="{tx:.1f}" y="{ty+10:.1f}" font-size="10" text-anchor="middle">{v}%</text>')
+        out.append(f'<path d="M{x1:.1f},{y1:.1f}A{r},{r} 0 {large} 1 {x2:.1f},{y2:.1f}L{cx},{cy}Z" fill="{colors[k]}" stroke="#fff" stroke-width="1.5"/>')
+        m = (a+b)/2
+        if v/tot > 0.15:
+            tx, ty = cx+r*0.56*math.cos(m), cy+r*0.56*math.sin(m)
+            fs = 20 if len(lab) == 1 else 14
+            out.append(f'<text x="{tx:.1f}" y="{ty:.1f}" font-size="{fs}" text-anchor="middle" font-weight="700">{lab}</text>'
+                       f'<text x="{tx:.1f}" y="{ty+14:.1f}" font-size="13" text-anchor="middle">{v}%</text>')
         else:
-            small.append((lab, v, colors[k%len(colors)]))
+            y = ys[n]; n += 1; lx = cx-r-12   # 文字の右はし
+            px, py = cx+r*0.90*math.cos(m), cy+r*0.90*math.sin(m)
+            lines.append(f'<polyline points="{lx+3:.1f},{y} {px:.1f},{py:.1f}" fill="none" stroke="#555" stroke-width=".9"/><circle cx="{px:.1f}" cy="{py:.1f}" r="1.6" fill="#333"/>'
+                         f'<text x="{lx:.1f}" y="{y}" font-size="14" text-anchor="end" font-weight="700">{lab}</text>'
+                         f'<text x="{lx:.1f}" y="{y+13}" font-size="13" text-anchor="end">{v}%</text>')
         a = b
-    out.append(f'<text x="{cx}" y="{cy+4}" font-size="11" text-anchor="middle" font-weight="700">{title}</text>')
-    for k, (lab, v, c) in enumerate(small):   # 小さい品は下に一覧で（となりとくっつかないように、列の間をあける）
-        x = cx - r - 8 + (k % 2)*(r+16); y = cy + r + 14 + (k//2)*13
-        out.append(f'<rect x="{x:.1f}" y="{y-8}" width="9" height="9" fill="{c}" stroke="#999" stroke-width=".5"/><text x="{x+12:.1f}" y="{y}" font-size="10">{lab} {v}%</text>')
-    return "".join(out)
+    out.append(f'<text x="{cx}" y="{cy+r+18}" font-size="15" text-anchor="middle" font-weight="700">{title}</text>')
+    return "".join(out + lines)
 
 def boueki_pie(exp_first="ア", imp_first="イ"):
-    """1865年の主要輸出入品の割合。1位の品をア・イで伏せる"""
+    """1865年の主要輸出入品の割合。1位の品をア・イで伏せる。
+    同じ色を左右の円で使わない（同じ品物に見えるため）。その他だけ灰色でそろえる"""
     ex = [(exp_first, 79.4), ("茶", 10.5), ("蚕卵紙", 3.9), ("海産物", 2.9), ("その他", 3.3)]
     im = [(imp_first, 40.3), ("綿織物", 33.5), ("武器", 7.0), ("艦船", 6.3), ("綿糸", 5.8), ("その他", 7.1)]
-    b = donut(85, 92, 62, ex, "輸出品", ["#9fc5e8", "#4f8fc9", "#b9d4ee", "#7fb0dc", "#e3eef8"])
-    b += donut(260, 92, 62, im, "輸入品", ["#f6c48b", "#fbe0bd", "#c97f3a", "#e6a35f", "#a86424", "#f3ead9"])
-    b += '<text x="172" y="14" font-size="12" text-anchor="middle" font-weight="700">主な輸出入品の割合（1865年）</text>'
-    return svg(345, 198, b, "『幕末貿易史の研究』より作図")
+    b = donut(115, 140, 54, ex, "輸出品", ["#9ccaf0", "#3f9a4f", "#f0c419", "#7a5bb5", "#c4c4c4"], [128, 98, 68, 38])
+    b += donut(289, 140, 54, im, "輸入品", ["#f29b4e", "#fae48f", "#7b4a21", "#e88fb4", "#2f6f9f", "#c4c4c4"], [128, 98, 68, 38])
+    b += '<text x="172" y="15" font-size="15" text-anchor="middle" font-weight="700">主な輸出入品の割合（1865年）</text>'
+    return svg(345, 220, b, "『幕末貿易史の研究』より作図")
 
 # 貿易額（百万ドル）。教材のグラフから読んだおおよその値
 YRS = list(range(1859, 1868))
@@ -50,24 +52,24 @@ YEXP = [0.3, 4.0, 2.6, 6.5, 10.6, 9.2, 17.8, 14.4, 10.2]
 YIMP = [0.2, 0.8, 1.3, 2.3, 3.3, 5.6, 13.1, 11.7, 13.1]
 
 def boueki_line():
-    W, H, L, T, R, B = 345, 210, 34, 22, 335, 180
+    """色＝輸出（青）と輸入（オレンジ）、太い線＝総額、細い点線＝横浜港。凡例は使わず、線の右はしに名前を書く"""
+    W, L, T, R, B = 345, 24, 40, 238, 205
     X = lambda i: L + (R-L)*i/(len(YRS)-1); Y = lambda v: B - (B-T)*v/20
-    b = '<text x="172" y="12" font-size="12" text-anchor="middle" font-weight="700">貿易額の変化</text>'
-    b += f'<text x="2" y="{T-8}" font-size="8">（百万ドル）</text>'
+    b = '<text x="172" y="15" font-size="15" text-anchor="middle" font-weight="700">貿易額の変化</text>'
+    b += f'<text x="2" y="{T-8}" font-size="11">（百万ドル）</text>'
     for v in range(0, 21, 5):
-        b += f'<line x1="{L}" y1="{Y(v):.1f}" x2="{R}" y2="{Y(v):.1f}" stroke="#ddd"/><text x="{L-4}" y="{Y(v)+3:.1f}" font-size="9" text-anchor="end">{v}</text>'
+        b += f'<line x1="{L}" y1="{Y(v):.1f}" x2="{R}" y2="{Y(v):.1f}" stroke="#ddd"/><text x="{L-4}" y="{Y(v)+4:.1f}" font-size="12" text-anchor="end">{v}</text>'
     for i, y in enumerate(YRS):
-        b += f'<text x="{X(i):.1f}" y="{B+12}" font-size="9" text-anchor="middle">{y if i==0 else str(y)[2:]}{"年" if i==0 else ""}</text>'
-    def line(vals, col, dash):
-        pts = " ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(vals))
-        return f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="2.2" {"stroke-dasharray=\"3 3\"" if dash else ""}/>'
-    b += line(EXP, "#e0663c", 0) + line(YEXP, "#1f9a8a", 0) + line(IMP, "#e0663c", 1) + line(YIMP, "#1f9a8a", 1)
-    # 凡例
-    lg = [("輸出総額", "#e0663c", 0), ("横浜港の輸出", "#1f9a8a", 0), ("輸入総額", "#e0663c", 1), ("横浜港の輸入", "#1f9a8a", 1)]
-    for k, (t, c, d) in enumerate(lg):
-        x, y = L+6, T+6+k*12
-        b += f'<line x1="{x}" y1="{y}" x2="{x+16}" y2="{y}" stroke="{c}" stroke-width="2.2" {"stroke-dasharray=\"3 3\"" if d else ""}/><text x="{x+20}" y="{y+3}" font-size="9">{t}</text>'
-    return svg(W, B+14, b, "『幕末貿易史の研究』より作図（おおよその値）")
+        b += f'<text x="{X(i) if i else 4:.1f}" y="{B+15}" font-size="12" text-anchor="{"start" if i==0 else "middle"}">{y if i==0 else str(y)[2:]}</text>'
+    b += f'<text x="{R+10}" y="{B+15}" font-size="12">（年）</text>'
+    BL, OR = "#1f6fb5", "#d9731a"
+    for name, vals, col, yoko, ly in [("輸出総額", EXP, BL, 0, 117), ("横浜港の輸出", YEXP, BL, 1, 142),
+                                      ("輸入総額", IMP, OR, 0, 54), ("横浜港の輸入", YIMP, OR, 1, 92)]:
+        pts = " ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(vals)); ye = Y(vals[-1])
+        st = 'stroke-width="1.7" stroke-dasharray="4 2.5"' if yoko else 'stroke-width="2.8"'
+        b += f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-linejoin="round" {st}/><circle cx="{R}" cy="{ye:.1f}" r="2.4" fill="{col}"/>'
+        b += f'<line x1="{R+3}" y1="{ye:.1f}" x2="{R+13}" y2="{ly}" stroke="{col}" stroke-width=".9"/><text x="{R+16}" y="{ly+5}" font-size="14" font-weight="700">{name}</text>'
+    return svg(W, B+22, b, "『幕末貿易史の研究』より作図（おおよその値）")
 
 # 百姓一揆の件数（1年ごと）。教材のグラフの形をかんたんにしたもの（おおよその値）
 def ikki_series(end):
