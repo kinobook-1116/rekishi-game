@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612252056"></script><script src="admin.js?v=202612252056"></script>
+<head><script src="cloud.js?v=202612252058"></script><script src="admin.js?v=202612252058"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>黒船来航！幕末タイムトラベル</title>
+<title>黒船来航！ゆれる幕末クイズ</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,7 +105,7 @@ h2{font-size:22px;margin:4px 0 8px;font-weight:800}
 </head>
 <body><a href="index.html" id="hub-back" style="display:block;background:#1d3557;color:#fff;font:700 15px/1 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;padding:12px 16px;text-decoration:none;letter-spacing:.02em">← 寺子屋クエストにもどる</a><script>/* ===== 歴史ゲーム館：記録係（Apps Script版） ===== */
 window.HUB = (function () {
-  var GAME = "kurofune", TITLE = "黒船来航！幕末タイムトラベル";
+  var GAME = "kurofune", TITLE = "黒船来航！ゆれる幕末クイズ";
   var sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   var seq = 0, tries = {}, queue = [], timer = null, sending = false;
   function ls(k, v) {
@@ -169,7 +169,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612252056"></script><script src="hubkit.js?v=202612252056"></script><script src="imgsrc.js?v=202612252056"></script><script src="items.js?v=202612252056"></script><script src="cats.js?v=202612252056"></script><script src="junban.js?v=202612252056"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612252058"></script><script src="hubkit.js?v=202612252058"></script><script src="imgsrc.js?v=202612252058"></script><script src="items.js?v=202612252058"></script><script src="cats.js?v=202612252058"></script><script src="junban.js?v=202612252058"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -177,7 +177,7 @@ window.HUB = (function () {
 </div>
 <script>
 const APP = {
-  id:"bakumatsu", icon:"⚓", title:"黒船来航！幕末タイムトラベル", sub:"江戸時代（3）<br>外国船の出現・開国・江戸幕府の滅亡",
+  id:"bakumatsu", icon:"⚓", title:"黒船来航！ゆれる幕末クイズ", sub:"江戸時代（3）<br>外国船の出現・開国・江戸幕府の滅亡",
   host:{face:"🧭", name:"幕末の案内人", say:"ロシアの船が来てから、幕府がたおれるまで約80年。ここが時代の大きな曲がり角じゃ。いっしょに旅をしよう！"},
   ranks:[
     {min:95,name:"幕末の志士マスター",face:"🌅",msg:"開国から戊辰戦争まで、流れも人物もばっちり！"},

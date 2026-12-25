@@ -17,8 +17,8 @@ def build(path):
     main = re.search(r'//\s*main:(#[0-9a-fA-F]{6})', src).group(1)
     body = src[src.index("const APP = {"):].rstrip() + "\n\n"
     h = TPL[:a] + body + TPL[b:]
-    h = h.replace("<title>黒船来航！幕末タイムトラベル</title>", "<title>%s</title>" % title, 1)
-    h = h.replace('var GAME = "kurofune", TITLE = "黒船来航！幕末タイムトラベル";', 'var GAME = "%s", TITLE = "%s";' % (gid, title), 1)
+    h = h.replace("<title>黒船来航！ゆれる幕末クイズ</title>", "<title>%s</title>" % title, 1)
+    h = h.replace('var GAME = "kurofune", TITLE = "黒船来航！ゆれる幕末クイズ";', 'var GAME = "%s", TITLE = "%s";' % (gid, title), 1)
     h = h.replace("--main:#2d4a7a;}", "--main:%s;}" % main, 1)
     assert 'GAME = "%s"' % gid in h
     out = os.path.join(ROOT, gid + ".html")
