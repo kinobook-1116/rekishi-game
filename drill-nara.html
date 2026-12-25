@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612251522"></script><script src="admin.js?v=202612251522"></script>
+<head><script src="cloud.js?v=202612251551"></script><script src="admin.js?v=202612251551"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>奈良 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612251522"></script><script src="hubkit.js?v=202612251522"></script><script src="imgsrc.js?v=202612251522"></script><script src="items.js?v=202612251522"></script><script src="maps.js?v=202612251522"></script><script src="cats.js?v=202612251522"></script><script src="junban.js?v=202612251522"></script><script src="stinfo.js?v=202612251522"></script><script src="nagare.js?v=202612251522"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612251551"></script><script src="hubkit.js?v=202612251551"></script><script src="imgsrc.js?v=202612251551"></script><script src="items.js?v=202612251551"></script><script src="maps.js?v=202612251551"></script><script src="cats.js?v=202612251551"></script><script src="junban.js?v=202612251551"></script><script src="stinfo.js?v=202612251551"></script><script src="nagare.js?v=202612251551"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -519,7 +519,13 @@ const APP = {
 "❌ この説明は「木簡」のこと。「戸籍」は、一家の人々の名前・年齢・性別などを記した帳簿。",
 "❌ この説明は「防人」のこと。「貴族」は、律令のしくみの中で、天皇から高い位と役職をあたえられた人々。"
 ],
-"exp": "「国司」はまちがい。その説明は「太政官」のこと。<br>「貴族」はまちがい。その説明は「防人」のこと。<br>「戸籍」はまちがい。その説明は「木簡」のこと。"
+"exp": "「国司」はまちがい。その説明は「太政官」のこと。<br>「貴族」はまちがい。その説明は「防人」のこと。<br>「戸籍」はまちがい。その説明は「木簡」のこと。",
+"yo": [
+"",
+"それは「太政官」の説明だよ。「国司」は、都から地方の国ごとに送られた役人だよ。",
+"それは「木簡」の説明だよ。「戸籍」は、一家の人々の名前・年齢・性別などを記した帳簿だよ。",
+"それは「防人」の説明だよ。「貴族」は、律令のしくみの中で、天皇から高い位と役職をあたえられた人々だよ。"
+]
 },
 {
 "q": "奈良時代の政治について、誤っているものを1つえらぼう",
@@ -538,7 +544,13 @@ const APP = {
 "❌ この説明は「木簡」のこと。「戸籍」は、一家の人々の名前・年齢・性別などを記した帳簿。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「戸籍」はまちがい。その説明は「木簡」のこと。"
+"exp": "「戸籍」はまちがい。その説明は「木簡」のこと。",
+"yo": [
+"これは正しい文だよ。",
+"これは正しい文だよ。",
+"",
+"これは正しい文だよ。"
+]
 },
 {
 "q": "奈良時代の政治について、正しいものを2つえらぼう",
@@ -558,7 +570,13 @@ const APP = {
 "❌ この説明は「院政」のこと。「律令政治」は、律と令にもとづいて行われた、天皇を中心とする政治。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「聖武天皇」はまちがい。その説明は「推古天皇」のこと。<br>「律令政治」はまちがい。その説明は「院政」のこと。"
+"exp": "「聖武天皇」はまちがい。その説明は「推古天皇」のこと。<br>「律令政治」はまちがい。その説明は「院政」のこと。",
+"yo": [
+"",
+"それは「推古天皇」の説明だよ。「聖武天皇」は、8世紀前半に位にあり、仏教を国じゅうに広めた人物だよ。",
+"それは「院政」の説明だよ。「律令政治」は、律と令にもとづいて行われた、天皇を中心とする政治だよ。",
+""
+]
 },
 {
 "q": "奈良時代の政治について、正しいものをすべてえらぼう",
@@ -577,7 +595,13 @@ const APP = {
 "❌ この説明は「行基」のこと。「道鏡」は、奈良時代後半、女性の天皇（称徳天皇）の信頼を得て、大きな力をふるった僧。",
 "❌ この説明は「摂関政治」のこと。「律令政治」は、律と令にもとづいて行われた、天皇を中心とする政治。"
 ],
-"exp": "「道鏡」はまちがい。その説明は「行基」のこと。<br>「太政官」はまちがい。その説明は「国司」のこと。<br>「律令政治」はまちがい。その説明は「摂関政治」のこと。"
+"exp": "「道鏡」はまちがい。その説明は「行基」のこと。<br>「太政官」はまちがい。その説明は「国司」のこと。<br>「律令政治」はまちがい。その説明は「摂関政治」のこと。",
+"yo": [
+"それは「国司」の説明だよ。「太政官」は、律令のしくみで、国の政治をまとめた最高の役所だよ。",
+"",
+"それは「行基」の説明だよ。「道鏡」は、奈良時代後半、女性の天皇（称徳天皇）の信頼を得て、大きな力をふるった僧だよ。",
+"それは「摂関政治」の説明だよ。「律令政治」は、律と令にもとづいて行われた、天皇を中心とする政治だよ。"
+]
 },
 {
 "q": "奈良時代の政治について、正しいものを1つえらぼう",
@@ -596,7 +620,13 @@ const APP = {
 "⭕ 正しい組み合わせ。",
 "❌ この説明は「木簡」のこと。「戸籍」は、一家の人々の名前・年齢・性別などを記した帳簿。"
 ],
-"exp": "「太政官」はまちがい。その説明は「国司」のこと。<br>「戸籍」はまちがい。その説明は「木簡」のこと。<br>「聖武天皇」はまちがい。その説明は「白河上皇」のこと。"
+"exp": "「太政官」はまちがい。その説明は「国司」のこと。<br>「戸籍」はまちがい。その説明は「木簡」のこと。<br>「聖武天皇」はまちがい。その説明は「白河上皇」のこと。",
+"yo": [
+"それは「白河上皇」の説明だよ。「聖武天皇」は、8世紀前半に位にあり、仏教を国じゅうに広めた人物だよ。",
+"それは「国司」の説明だよ。「太政官」は、律令のしくみで、国の政治をまとめた最高の役所だよ。",
+"",
+"それは「木簡」の説明だよ。「戸籍」は、一家の人々の名前・年齢・性別などを記した帳簿だよ。"
+]
 }
 ]
 },
@@ -955,7 +985,13 @@ const APP = {
 "❌ この説明は「租」のこと。「庸」は、律令の税のうち、都で年に10日働くかわりに布を納めるもの。",
 "❌ この説明は「調」のこと。「租」は、律令の税のうち、田の収穫の約3％にあたる稲を納めるもの。"
 ],
-"exp": "「調」はまちがい。その説明は「雑徭」のこと。<br>「庸」はまちがい。その説明は「租」のこと。<br>「租」はまちがい。その説明は「調」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：農民の負担</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>負担</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>中身</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>どこへ</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">租</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">田の収穫の約3%の稲</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司（地方）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">調</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方の特産物（絹・魚・塩など）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">庸</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">都での労働のかわりに布</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>雑徭</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司のもとで年60日以内の労働</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>地方</span></td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>防人</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">北九州の守り（3年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>九州</span></td></tr></table></div></div>"
+"exp": "「調」はまちがい。その説明は「雑徭」のこと。<br>「庸」はまちがい。その説明は「租」のこと。<br>「租」はまちがい。その説明は「調」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：農民の負担</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>負担</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>中身</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>どこへ</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">租</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">田の収穫の約3%の稲</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司（地方）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">調</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方の特産物（絹・魚・塩など）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">庸</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">都での労働のかわりに布</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>雑徭</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司のもとで年60日以内の労働</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>地方</span></td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>防人</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">北九州の守り（3年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>九州</span></td></tr></table></div></div>",
+"yo": [
+"それは「雑徭」の説明だよ。「調」は、律令の税のうち、絹や布、地方の特産物などを納めるものだよ。",
+"",
+"それは「租」の説明だよ。「庸」は、律令の税のうち、都で年に10日働くかわりに布を納めるものだよ。",
+"それは「調」の説明だよ。「租」は、律令の税のうち、田の収穫の約3％にあたる稲を納めるものだよ。"
+]
 },
 {
 "q": "奈良時代の社会・経済について、誤っているものを1つえらぼう",
@@ -974,7 +1010,13 @@ const APP = {
 "⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「木簡」はまちがい。その説明は「万葉がな」のこと。"
+"exp": "「木簡」はまちがい。その説明は「万葉がな」のこと。",
+"yo": [
+"これは正しい文だよ。",
+"",
+"これは正しい文だよ。",
+"これは正しい文だよ。"
+]
 },
 {
 "q": "奈良時代の社会・経済について、正しいものを2つえらぼう",
@@ -994,7 +1036,13 @@ const APP = {
 "❌ この説明は「雑徭」のこと。「庸」は、律令の税のうち、都で年に10日働くかわりに布を納めるもの。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「調」はまちがい。その説明は「租」のこと。<br>「庸」はまちがい。その説明は「雑徭」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：農民の負担</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>負担</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>中身</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>どこへ</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">租</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">田の収穫の約3%の稲</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司（地方）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">調</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方の特産物（絹・魚・塩など）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">庸</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">都での労働のかわりに布</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>雑徭</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司のもとで年60日以内の労働</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>地方</span></td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>防人</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">北九州の守り（3年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>九州</span></td></tr></table></div></div>"
+"exp": "「調」はまちがい。その説明は「租」のこと。<br>「庸」はまちがい。その説明は「雑徭」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：農民の負担</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>負担</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>中身</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>どこへ</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">租</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">田の収穫の約3%の稲</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司（地方）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">調</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方の特産物（絹・魚・塩など）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">庸</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">都での労働のかわりに布</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">自分で都まで運ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>雑徭</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国司のもとで年60日以内の労働</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>地方</span></td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>防人</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">北九州の守り（3年）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>九州</span></td></tr></table></div></div>",
+"yo": [
+"",
+"それは「租」の説明だよ。「調」は、律令の税のうち、絹や布、地方の特産物などを納めるものだよ。",
+"それは「雑徭」の説明だよ。「庸」は、律令の税のうち、都で年に10日働くかわりに布を納めるものだよ。",
+""
+]
 },
 {
 "q": "奈良時代の社会・経済について、正しいものをすべてえらぼう",
@@ -1016,7 +1064,13 @@ const APP = {
 "⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "4つとも正しい組み合わせ。"
+"exp": "4つとも正しい組み合わせ。",
+"yo": [
+"",
+"",
+"",
+""
+]
 },
 {
 "q": "奈良時代の社会・経済について、正しいものを1つえらぼう",
@@ -1035,7 +1089,13 @@ const APP = {
 "⭕ 正しい組み合わせ。",
 "❌ この説明は「大宝律令」のこと。「三世一身の法」は、口分田の不足をおぎなうために出された、新しく用水路をつくって開いた土地は3代まで、もとの水路を使った土地は本人1代にかぎり、自分のものにしてよいというきまり。"
 ],
-"exp": "「条里制」はまちがい。その説明は「口分田」のこと。<br>「荘園」はまちがい。その説明は「条里制」のこと。<br>「三世一身の法」はまちがい。その説明は「大宝律令」のこと。"
+"exp": "「条里制」はまちがい。その説明は「口分田」のこと。<br>「荘園」はまちがい。その説明は「条里制」のこと。<br>「三世一身の法」はまちがい。その説明は「大宝律令」のこと。",
+"yo": [
+"それは「条里制」の説明だよ。「荘園」は、貴族や寺社がもった私有地だよ。",
+"それは「口分田」の説明だよ。「条里制」は、田をわりあてやすくするため、土地を碁盤の目のように規則正しく区切ったしくみだよ。",
+"",
+"それは「大宝律令」の説明だよ。「三世一身の法」は、口分田の不足をおぎなうために出された、新しく用水路をつくって開いた土地は3代まで、もとの水路を使った土地は本人1代にかぎり、自分のものにしてよいというきまりだよ。"
+]
 },
 {
 "q": "奈良時代の社会・経済について、誤っているものを1つえらぼう",
@@ -1054,7 +1114,13 @@ const APP = {
 "❌ この説明は「大宝律令」のこと。「墾田永年私財法」は、新しく切り開いた田を、いつまでも自分のものにしてよいというきまり。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「墾田永年私財法」はまちがい。その説明は「大宝律令」のこと。"
+"exp": "「墾田永年私財法」はまちがい。その説明は「大宝律令」のこと。",
+"yo": [
+"これは正しい文だよ。",
+"これは正しい文だよ。",
+"",
+"これは正しい文だよ。"
+]
 }
 ]
 },
@@ -1550,7 +1616,13 @@ const APP = {
 "❌ この説明は「飛鳥文化」のこと。「天平文化」は、聖武天皇のころを中心とする奈良時代の文化。",
 "❌ この説明は「正倉院」のこと。「国分寺」は、聖武天皇の命令で国ごとに建てられた、国の平安をいのる寺。"
 ],
-"exp": "「国分寺」はまちがい。その説明は「正倉院」のこと。<br>「光明皇后」はまちがい。その説明は「持統天皇」のこと。<br>「天平文化」はまちがい。その説明は「飛鳥文化」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：飛鳥・白鳳・天平・国風文化</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">飛鳥文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">白鳳文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国風文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>時期</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀前半（聖徳太子のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀後半〜8世紀はじめ（天武・持統天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀（聖武天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10〜11世紀（藤原氏のころ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>特徴</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">若々しく明るい仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の影響が強い、国際的な仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">遣唐使の停止後に育った、日本風の貴族の文化</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>代表</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>法隆寺</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高松塚古墳の壁画・薬師寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺の大仏・正倉院</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字・源氏物語・平等院鳳凰堂</td></tr></table></div></div>"
+"exp": "「国分寺」はまちがい。その説明は「正倉院」のこと。<br>「光明皇后」はまちがい。その説明は「持統天皇」のこと。<br>「天平文化」はまちがい。その説明は「飛鳥文化」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：飛鳥・白鳳・天平・国風文化</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">飛鳥文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">白鳳文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国風文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>時期</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀前半（聖徳太子のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀後半〜8世紀はじめ（天武・持統天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀（聖武天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10〜11世紀（藤原氏のころ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>特徴</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">若々しく明るい仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の影響が強い、国際的な仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">遣唐使の停止後に育った、日本風の貴族の文化</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>代表</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>法隆寺</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高松塚古墳の壁画・薬師寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺の大仏・正倉院</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字・源氏物語・平等院鳳凰堂</td></tr></table></div></div>",
+"yo": [
+"",
+"それは「持統天皇」の説明だよ。「光明皇后」は、聖武天皇のきさきだよ（藤原不比等の娘）。",
+"それは「飛鳥文化」の説明だよ。「天平文化」は、聖武天皇のころを中心とする奈良時代の文化だよ。",
+"それは「正倉院」の説明だよ。「国分寺」は、聖武天皇の命令で国ごとに建てられた、国の平安をいのる寺だよ。"
+]
 },
 {
 "q": "奈良時代の文化について、誤っているものを1つえらぼう",
@@ -1569,7 +1641,13 @@ const APP = {
 "❌ この説明は「木簡」のこと。「万葉がな」は、ひらがなやカタカナが生まれる前に、漢字の音や訓を借りて日本語を書き表した文字づかい。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「万葉がな」はまちがい。その説明は「木簡」のこと。"
+"exp": "「万葉がな」はまちがい。その説明は「木簡」のこと。",
+"yo": [
+"これは正しい文だよ。",
+"これは正しい文だよ。",
+"",
+"これは正しい文だよ。"
+]
 },
 {
 "q": "奈良時代の文化について、正しいものを2つえらぼう",
@@ -1589,7 +1667,13 @@ const APP = {
 "❌ この説明は「鑑真」のこと。「行基」は、民衆の中に入って仏教を説き、各地で池や橋、道をつくった僧。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「貧窮問答歌」はまちがい。その説明は「日本書紀」のこと。<br>「行基」はまちがい。その説明は「鑑真」のこと。"
+"exp": "「貧窮問答歌」はまちがい。その説明は「日本書紀」のこと。<br>「行基」はまちがい。その説明は「鑑真」のこと。",
+"yo": [
+"",
+"それは「日本書紀」の説明だよ。「貧窮問答歌」は、奈良時代の歌人・山上憶良が、重い税や役人の取り立てに苦しむ農民のくらしを、問いと答えの形でよんだ長い歌だよ。",
+"それは「鑑真」の説明だよ。「行基」は、民衆の中に入って仏教を説き、各地で池や橋、道をつくった僧だよ。",
+""
+]
 },
 {
 "q": "奈良時代の文化について、正しいものをすべてえらぼう",
@@ -1610,7 +1694,13 @@ const APP = {
 "⭕ 正しい組み合わせ。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「万葉集」はまちがい。その説明は「古事記」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：奈良時代の書物</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>古事記</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本書紀</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>風土記</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>万葉集</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>できた年</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">712年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">720年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>8世紀</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀後半</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>中身</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から推古天皇までの歴史</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から持統天皇までの国の歴史（漢文）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国ごとの地名の由来・産物・言い伝え</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇から防人・農民まで、約4500首の歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>ポイント</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稗田阿礼が覚えていたことを太安万侶がまとめた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の正式な歴史書</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方のようすがわかる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">万葉がなで書かれ、山上憶良の貧窮問答歌も入る</td></tr></table></div></div>"
+"exp": "「万葉集」はまちがい。その説明は「古事記」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：奈良時代の書物</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>古事記</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本書紀</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>風土記</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>万葉集</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>できた年</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">712年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">720年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>8世紀</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀後半</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>中身</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から推古天皇までの歴史</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から持統天皇までの国の歴史（漢文）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国ごとの地名の由来・産物・言い伝え</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇から防人・農民まで、約4500首の歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>ポイント</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稗田阿礼が覚えていたことを太安万侶がまとめた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の正式な歴史書</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方のようすがわかる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">万葉がなで書かれ、山上憶良の貧窮問答歌も入る</td></tr></table></div></div>",
+"yo": [
+"",
+"それは「古事記」の説明だよ。「万葉集」は、奈良時代の終わりごろまでにまとめられた、日本で最も古い和歌集だよ。",
+"",
+""
+]
 },
 {
 "q": "奈良時代の文化について、正しいものを1つえらぼう",
@@ -1629,7 +1719,13 @@ const APP = {
 "⭕ 正しい組み合わせ。",
 "❌ この説明は「万葉集」のこと。「古事記」は、日本に残る最も古い歴史書。"
 ],
-"exp": "「古事記」はまちがい。その説明は「万葉集」のこと。<br>「校倉造」はまちがい。その説明は「寝殿造」のこと。<br>「日本書紀」はまちがい。その説明は「風土記」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：奈良時代の書物</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>古事記</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本書紀</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>風土記</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>万葉集</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>できた年</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">712年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">720年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>8世紀</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀後半</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>中身</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から推古天皇までの歴史</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から持統天皇までの国の歴史（漢文）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国ごとの地名の由来・産物・言い伝え</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇から防人・農民まで、約4500首の歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>ポイント</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稗田阿礼が覚えていたことを太安万侶がまとめた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の正式な歴史書</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方のようすがわかる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">万葉がなで書かれ、山上憶良の貧窮問答歌も入る</td></tr></table></div></div>"
+"exp": "「古事記」はまちがい。その説明は「万葉集」のこと。<br>「校倉造」はまちがい。その説明は「寝殿造」のこと。<br>「日本書紀」はまちがい。その説明は「風土記」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：奈良時代の書物</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>古事記</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">日本書紀</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>風土記</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>万葉集</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>できた年</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">712年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">720年</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>8世紀</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀後半</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>中身</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から推古天皇までの歴史</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">神話から持統天皇までの国の歴史（漢文）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国ごとの地名の由来・産物・言い伝え</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">天皇から防人・農民まで、約4500首の歌</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>ポイント</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">稗田阿礼が覚えていたことを太安万侶がまとめた</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">国の正式な歴史書</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">地方のようすがわかる</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">万葉がなで書かれ、山上憶良の貧窮問答歌も入る</td></tr></table></div></div>",
+"yo": [
+"それは「風土記」の説明だよ。「日本書紀」は、朝廷による正式な歴史書だよ。",
+"それは「寝殿造」の説明だよ。「校倉造」は、断面が三角形の木材を井げたに組んで、かべをつくる建て方だよ。",
+"",
+"それは「万葉集」の説明だよ。「古事記」は、日本に残る最も古い歴史書だよ。"
+]
 },
 {
 "q": "奈良時代の文化について、誤っているものを1つえらぼう",
@@ -1648,7 +1744,13 @@ const APP = {
 "⭕ 正しい組み合わせ。",
 "❌ この説明は「紫式部」のこと。「山上憶良」は、遣唐使として唐にもわたった奈良時代の貴族・歌人。"
 ],
-"exp": "「山上憶良」はまちがい。その説明は「紫式部」のこと。"
+"exp": "「山上憶良」はまちがい。その説明は「紫式部」のこと。",
+"yo": [
+"これは正しい文だよ。",
+"これは正しい文だよ。",
+"これは正しい文だよ。",
+""
+]
 },
 {
 "q": "奈良時代の文化について、正しいものをすべてえらぼう",
@@ -1667,7 +1769,13 @@ const APP = {
 "❌ この説明は「木簡」のこと。「万葉がな」は、ひらがなやカタカナが生まれる前に、漢字の音や訓を借りて日本語を書き表した文字づかい。",
 "❌ この説明は「天武天皇」のこと。「光明皇后」は、聖武天皇のきさき（藤原不比等の娘）。"
 ],
-"exp": "「光明皇后」はまちがい。その説明は「天武天皇」のこと。<br>「万葉がな」はまちがい。その説明は「木簡」のこと。<br>「東大寺」はまちがい。その説明は「唐招提寺」のこと。"
+"exp": "「光明皇后」はまちがい。その説明は「天武天皇」のこと。<br>「万葉がな」はまちがい。その説明は「木簡」のこと。<br>「東大寺」はまちがい。その説明は「唐招提寺」のこと。",
+"yo": [
+"それは「唐招提寺」の説明だよ。「東大寺」は、奈良にある、聖武天皇が建てた寺だよ。",
+"",
+"それは「木簡」の説明だよ。「万葉がな」は、ひらがなやカタカナが生まれる前に、漢字の音や訓を借りて日本語を書き表した文字づかいだよ。",
+"それは「天武天皇」の説明だよ。「光明皇后」は、聖武天皇のきさきだよ（藤原不比等の娘）。"
+]
 },
 {
 "q": "奈良時代の文化について、正しいものを2つえらぼう",
@@ -1687,7 +1795,13 @@ const APP = {
 "❌ この説明は「国風文化」のこと。「天平文化」は、聖武天皇のころを中心とする奈良時代の文化。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「天平文化」はまちがい。その説明は「国風文化」のこと。<br>「唐招提寺」はまちがい。その説明は「正倉院」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：飛鳥・白鳳・天平・国風文化</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">飛鳥文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">白鳳文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国風文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>時期</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀前半（聖徳太子のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀後半〜8世紀はじめ（天武・持統天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀（聖武天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10〜11世紀（藤原氏のころ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>特徴</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">若々しく明るい仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の影響が強い、国際的な仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">遣唐使の停止後に育った、日本風の貴族の文化</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>代表</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>法隆寺</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高松塚古墳の壁画・薬師寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺の大仏・正倉院</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字・源氏物語・平等院鳳凰堂</td></tr></table></div></div>"
+"exp": "「天平文化」はまちがい。その説明は「国風文化」のこと。<br>「唐招提寺」はまちがい。その説明は「正倉院」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：飛鳥・白鳳・天平・国風文化</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">飛鳥文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">白鳳文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">天平文化</th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">国風文化</th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>時期</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀前半（聖徳太子のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">7世紀後半〜8世紀はじめ（天武・持統天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">8世紀（聖武天皇のころ）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">10〜11世紀（藤原氏のころ）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>特徴</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">日本で最初の仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">若々しく明るい仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐の影響が強い、国際的な仏教文化</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">遣唐使の停止後に育った、日本風の貴族の文化</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>代表</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\"><span style='white-space:nowrap'>法隆寺</span></td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">高松塚古墳の壁画・薬師寺</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">東大寺の大仏・正倉院</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">かな文字・源氏物語・平等院鳳凰堂</td></tr></table></div></div>",
+"yo": [
+"それは「正倉院」の説明だよ。「唐招提寺」は、鑑真が奈良に開いた寺。鑑真の像がまつられ、金堂は奈良時代の建物として今に残るよ。",
+"",
+"それは「国風文化」の説明だよ。「天平文化」は、聖武天皇のころを中心とする奈良時代の文化だよ。",
+""
+]
 }
 ]
 },
@@ -1855,7 +1969,13 @@ const APP = {
 "❌ この説明は「長安」のこと。「シルクロード」は、中国と西アジア・ヨーロッパを結んだ、昔の交易の道。",
 "⭕ 正しい組み合わせ。"
 ],
-"exp": "「シルクロード」はまちがい。その説明は「長安」のこと。<br>「阿倍仲麻呂」はまちがい。その説明は「菅原道真」のこと。<br>「大宰府」はまちがい。その説明は「国司」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：遣隋使と遣唐使</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>遣隋使</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>遣唐使</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>相手の国</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>おもな時期</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">600年ごろ〜（607年に小野妹子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">630年〜（894年に停止）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>目的</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">対等な国のつきあいを求め、進んだ制度や文化を学ぶ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">律令・仏教・文化を学ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">関わりの深い人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小野妹子</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">阿倍仲麻呂（唐で役人に）、鑑真（帰りの船で唐から来日した僧）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>その後</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋がほろびて唐へ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">菅原道真の意見で停止 → 日本風の国風文化が育つ</td></tr></table></div></div>"
+"exp": "「シルクロード」はまちがい。その説明は「長安」のこと。<br>「阿倍仲麻呂」はまちがい。その説明は「菅原道真」のこと。<br>「大宰府」はまちがい。その説明は「国司」のこと。<div style=\"margin-top:8px\"><b>📋 くらべてみよう：遣隋使と遣唐使</b><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px;min-width:100%\"><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>遣隋使</span></th><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>遣唐使</span></th></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>相手の国</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">唐</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>おもな時期</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">600年ごろ〜（607年に小野妹子）</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">630年〜（894年に停止）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>目的</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">対等な国のつきあいを求め、進んだ制度や文化を学ぶ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">律令・仏教・文化を学ぶ</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\">関わりの深い人</th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">小野妹子</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">阿倍仲麻呂（唐で役人に）、鑑真（帰りの船で唐から来日した僧）</td></tr><tr><th style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left;background:#f3ead8\"><span style='white-space:nowrap'>その後</span></th><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">隋がほろびて唐へ</td><td style=\"border:1px solid #d9cbb0;padding:3px 6px;vertical-align:top;text-align:left\">菅原道真の意見で停止 → 日本風の国風文化が育つ</td></tr></table></div></div>",
+"yo": [
+"それは「菅原道真」の説明だよ。「阿倍仲麻呂」は、8世紀はじめ、留学生として唐にわたった人物だよ。",
+"それは「国司」の説明だよ。「大宰府」は、九州北部（今の福岡県）におかれた朝廷の役所だよ。",
+"それは「長安」の説明だよ。「シルクロード」は、中国と西アジア・ヨーロッパを結んだ、昔の交易の道だよ。",
+""
+]
 },
 {
 "q": "奈良時代の外交について、誤っているものを1つえらぼう",
@@ -1874,7 +1994,13 @@ const APP = {
 "⭕ 正しい組み合わせ。",
 "❌ この説明は「行基」のこと。「鑑真」は、日本の招きに応じた唐の高僧。"
 ],
-"exp": "「鑑真」はまちがい。その説明は「行基」のこと。"
+"exp": "「鑑真」はまちがい。その説明は「行基」のこと。",
+"yo": [
+"これは正しい文だよ。",
+"これは正しい文だよ。",
+"これは正しい文だよ。",
+""
+]
 },
 {
 "q": "奈良時代の外交について、正しいものを2つえらぼう",
@@ -1894,7 +2020,13 @@ const APP = {
 "⭕ 正しい組み合わせ。",
 "❌ この説明は「藤原道長」のこと。「阿倍仲麻呂」は、8世紀はじめ、留学生として唐にわたった人物。"
 ],
-"exp": "「シルクロード」はまちがい。その説明は「長安」のこと。<br>「阿倍仲麻呂」はまちがい。その説明は「藤原道長」のこと。"
+"exp": "「シルクロード」はまちがい。その説明は「長安」のこと。<br>「阿倍仲麻呂」はまちがい。その説明は「藤原道長」のこと。",
+"yo": [
+"",
+"それは「長安」の説明だよ。「シルクロード」は、中国と西アジア・ヨーロッパを結んだ、昔の交易の道だよ。",
+"",
+"それは「藤原道長」の説明だよ。「阿倍仲麻呂」は、8世紀はじめ、留学生として唐にわたった人物だよ。"
+]
 }
 ]
 },
@@ -2035,6 +2167,12 @@ const APP = {
 "❌ かざるためのものではなく、荷札や記録に使った。",
 "❌ まじないのためではない。税の荷札などとして使った。",
 "❌ 節約のためではなく、ひもでしばるためのくびれ。"
+],
+"yo": [
+"",
+"かざるためのものではないよ。",
+"まじないのためではないよ。",
+"木を節約するためではないよ。"
 ]
 },
 {
@@ -2054,6 +2192,12 @@ const APP = {
 "❌ 「持統天皇」は、天武天皇のきさきで、夫の死後に即位した女性の天皇。",
 "❌ 「天武天皇」は、壬申の乱に勝利して即位した天皇（大海人皇子）。",
 "❌ 「推古天皇」は、6世紀末に即位した、日本で初めての女性の天皇。"
+],
+"yo": [
+"",
+"「持統天皇」は、天武天皇のきさきで、夫の死後に即位した女性の天皇だよ。",
+"「天武天皇」は、壬申の乱に勝利して即位した天皇だよ（大海人皇子）。",
+"「推古天皇」は、6世紀末に即位した、日本で初めての女性の天皇だよ。"
 ]
 }
 ]
@@ -2080,6 +2224,12 @@ const APP = {
 "❌ 645年は大化の改新。",
 "⭕ 701年、大宝律令ができた。",
 "❌ 794年は平安京に都を移した年。"
+],
+"yo": [
+"538年は、百済から仏教が伝わった年だよ（有力な説）。",
+"645年は、乙巳の変をへて、大化の改新が始まった年だよ。",
+"",
+"794年は、桓武天皇が平安京に都を移した年だよ。"
 ]
 },
 {
@@ -2099,6 +2249,12 @@ const APP = {
 "⭕ 710年、平城京に都を移した。",
 "❌ 794年は平安京に都を移した年。",
 "❌ 894年は遣唐使の停止。"
+],
+"yo": [
+"645年は、乙巳の変をへて、大化の改新が始まった年だよ。",
+"",
+"794年は、桓武天皇が平安京に都を移した年だよ。",
+"894年は、菅原道真の意見で、遣唐使が取りやめになった年だよ。"
 ]
 }
 ]
@@ -2125,6 +2281,12 @@ const APP = {
 "❌ 「東大寺」は、奈良にある、聖武天皇が建てた寺。",
 "❌ 「唐招提寺」は、鑑真が奈良に開いた寺。鑑真の像がまつられ、金堂は奈良時代の建物として今に残る。",
 "❌ 平城宮跡は「古都奈良の文化財」にふくまれる。"
+],
+"yo": [
+"",
+"東大寺は、「古都奈良の文化財」にふくまれるよ。",
+"唐招提寺は、「古都奈良の文化財」にふくまれるよ。",
+"平城宮跡は「古都奈良の文化財」にふくまれるよ。"
 ]
 },
 {
@@ -2144,6 +2306,12 @@ const APP = {
 "❌ 文化庁ではなく宮内庁。皇室に関わる宝物だから。",
 "❌ 奈良県ではなく、国の宮内庁が管理している。",
 "❌ 「東大寺」は、奈良にある、聖武天皇が建てた寺。"
+],
+"yo": [
+"",
+"文化庁は、文化財を守る仕事をしている役所だよ。でも、正倉院の宝物は別なんだ。",
+"奈良県ではなく、国の役所が管理しているよ。",
+"東大寺は、聖武天皇が建てた寺だよ。正倉院の宝物は、今は国の役所が管理しているよ。"
 ]
 },
 {
@@ -2163,6 +2331,12 @@ const APP = {
 "❌ 大宰府のある福岡県ではなく、鹿児島県に上陸した。",
 "❌ 長崎県ではない。上陸したのは鹿児島県。",
 "❌ 大阪府ではない。九州の南の鹿児島県に上陸してから都へ向かった。"
+],
+"yo": [
+"",
+"福岡県は、大宰府があったところだよ。上陸したのは、もっと南だよ。",
+"長崎県ではないよ。九州の、もっと南のほうだよ。",
+"鑑真は、都へ向かうとちゅうで難波（大阪府）を通ったよ。最初に上陸したのは、別の場所だよ。"
 ]
 },
 {
@@ -2182,6 +2356,12 @@ const APP = {
 "❌ 朱雀門は平城宮の南の正門（1998年に復元）。",
 "❌ 「正倉院」は、東大寺の宝物をおさめた倉。",
 "❌ 金堂は寺の本尊をまつる建物で、宮の建物ではない。"
+],
+"yo": [
+"",
+"朱雀門は平城宮の南の正門だよ（1998年に復元）。",
+"「正倉院」は、東大寺の宝物をおさめた倉だよ。",
+"金堂は寺の本尊をまつる建物で、宮の建物ではないよ。"
 ]
 },
 {
@@ -2201,6 +2381,12 @@ const APP = {
 "❌ 岩手県ではない。平安時代に胆沢城がつくられたのが岩手県。",
 "❌ 秋田県ではない。秋田には秋田城があった。",
 "❌ 福島県ではない。多賀城は宮城県。"
+],
+"yo": [
+"",
+"岩手県ではない。平安時代に胆沢城がつくられたのが岩手県だよ。",
+"秋田県ではない。秋田には秋田城があったよ。",
+"福島県も東北地方だけど、多賀城はもう少し北だよ。"
 ]
 },
 {
@@ -2220,6 +2406,12 @@ const APP = {
 "❌ 「新羅」は、朝鮮半島の南東部にあった国。",
 "❌ 「百済」は、4世紀から7世紀まで朝鮮半島の南西部にあった国。",
 "❌ 高句麗は7世紀にほろんでいた。"
+],
+"yo": [
+"",
+"「新羅」は、朝鮮半島の南東部にあった国だよ。",
+"「百済」は、4世紀から7世紀まで朝鮮半島の南西部にあった国だよ。",
+"高句麗は7世紀にほろんでいたよ。"
 ]
 },
 {
@@ -2242,6 +2434,13 @@ const APP = {
 "❌ 吉備真備は遣唐使として唐で学び、帰国後に聖武天皇の政治を助けた人物。",
 "❌ 阿倍仲麻呂は遣唐使として唐にわたり、唐の役人になって日本に帰れなかった人物。",
 "❌ 舎人親王は『日本書紀』の編さんの中心になった人物。"
+],
+"yo": [
+"",
+"",
+"吉備真備は遣唐使として唐で学び、帰国後に聖武天皇の政治を助けた人物だよ。",
+"阿倍仲麻呂は遣唐使として唐にわたり、唐の役人になって日本に帰れなかった人物だよ。",
+"舎人親王は『日本書紀』の編さんの中心になった人物だよ。"
 ]
 }
 ]
@@ -3378,7 +3577,7 @@ function pPick(i){
       stepDone();
       document.querySelectorAll(".opt").forEach(b=>b.disabled=true); document.getElementById("p"+q.ans).classList.add("ok");
       const last=S.qk===st.qs.length-1;
-      document.getElementById("fb").innerHTML=`<div class="fb bad"><i class="ngx" role="img" aria-label="まちがい"></i> 先なのは「${q.opts[q.ans]}」<div class="n ex">${q.exp||""}</div></div>
+      document.getElementById("fb").innerHTML=`${q.exp?`<div class="fb kai"><div class="n">${q.exp}</div></div>`:""}
         ${chainNext(st,S.qs)}<button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawPick(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
       return;
     }
@@ -3497,6 +3696,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612251522"></script><script>if(NAGARE) NAGARE_START();</script>
+<script src="tf.js?v=202612251551"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>

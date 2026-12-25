@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612251522"></script><script src="admin.js?v=202612251522"></script>
+<head><script src="cloud.js?v=202612251551"></script><script src="admin.js?v=202612251551"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>室町の仕分け道場</title>
@@ -169,7 +169,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612251522"></script><script src="hubkit.js?v=202612251522"></script><script src="imgsrc.js?v=202612251522"></script><script src="items.js?v=202612251522"></script><script src="cats.js?v=202612251522"></script><script src="junban.js?v=202612251522"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612251551"></script><script src="hubkit.js?v=202612251551"></script><script src="imgsrc.js?v=202612251551"></script><script src="items.js?v=202612251551"></script><script src="cats.js?v=202612251551"></script><script src="junban.js?v=202612251551"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -669,7 +669,7 @@ function pPick(i){
       stepDone();
       document.querySelectorAll(".opt").forEach(b=>b.disabled=true); document.getElementById("p"+q.ans).classList.add("ok");
       const last=S.qk===st.qs.length-1;
-      document.getElementById("fb").innerHTML=`<div class="fb bad"><i class="ngx" role="img" aria-label="まちがい"></i> 先なのは「${q.opts[q.ans]}」<div class="n ex">${q.exp||""}</div></div>
+      document.getElementById("fb").innerHTML=`${q.exp?`<div class="fb kai"><div class="n">${q.exp}</div></div>`:""}
         <button class="btn main" onclick="${last?"stageEnd()":"S.qk++;drawPick(APP.stages[S.si])"}">${last?"ステージ結果へ ▶":"次へ ▶"}</button>`;
       return;
     }
