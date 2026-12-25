@@ -21,6 +21,7 @@ function grab(src, marker) {
 // 画面で問題文のはじめに足している「江戸時代、」など（jidai.js）を、一覧の問題文にも足す
 const win = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'jidai.js'), 'utf8'))(win);
 function addLead(app) {
+  if (process.env.NOLEAD) return; // 記録の名前（復習・苦手）には足した言葉が入らない。MOVED を作るときは NOLEAD=1 で書き出す
   for (const st of app.stages || []) {
     if (!['pick', 'type', 'tf', 'map'].includes(st.type) || !st.qs) continue;
     for (const q of st.qs) {
