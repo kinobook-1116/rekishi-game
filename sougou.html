@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612251825"></script><script src="admin.js?v=202612251825"></script>
+<head><script src="cloud.js?v=202612251830"></script><script src="admin.js?v=202612251830"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>総合テスト</title>
@@ -189,7 +189,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612251825"></script><script src="hubkit.js?v=202612251825"></script><script src="imgsrc.js?v=202612251825"></script><script src="items.js?v=202612251825"></script><script src="junban-all.js?v=202612251825"></script><script src="cats.js?v=202612251825"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612251830"></script><script src="hubkit.js?v=202612251830"></script><script src="imgsrc.js?v=202612251830"></script><script src="items.js?v=202612251830"></script><script src="junban-all.js?v=202612251830"></script><script src="cats.js?v=202612251830"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -369,24 +369,46 @@ function wordName(){
   const f=G.filter(w=>w.startsWith(WORD+"の")&&/^の(乱|変|役|戦い|改革|飢饉)$/.test(w.slice(WORD.length)));
   return f.length===1?f[0]:WORD;
 }
-/* {P,items,t:解き方,tier,a:答え,r:正答率}。tier：0＝その言葉が答え、1＝問題文や選択肢に出てくる、2＝解説だけに出てくる */
+/* その言葉と関係のある問題だけを集める（2026-12-25 木野さん：壇ノ浦の1問目に「遣唐使が取りやめられたのは何年？」が出た。誤答の説明にだけ言葉があった）。
+   {P,items,t:解き方,tier,a:答え,r:正答率}。tier：0＝その言葉が答え、1＝問題文・ヒント・正しい文に出てくる、
+   2＝正解の解説の本文や、正誤のまちがいの文に出てくる／辞書の説明に出てくる言葉（壇ノ浦なら源義経）が答え、
+   3＝誤答の選択肢だけに出てくるが、同じ種類で年も近い（壇ノ浦と承久の乱）。
+   誤答の説明（yo・why）・くらべてみようの表・時代の軸（🧭）・「ほかは、…」にだけ出てくる問題は入れない */
+function wordKeys(){
+  /* 「守護・地頭」は分けてさがす。「鳥羽・伏見の戦い」のような1つの名前は分けない（後鳥羽上皇に当たってしまう） */
+  const one=/(戦い|乱|変|役|条約|事件|運動|一揆)$/.test(WNAME);
+  const a=(one?[WNAME]:WNAME.split(/[・／]/).map(x=>x.trim())).filter(x=>x.length>=2||x===WNAME);
+  return a.map(k=>{ const m=/^(.{2,})の戦い$/.exec(k); return m&&!/[・／]/.test(k)?m[1]:k; });   /* 「壇ノ浦で平氏をほろぼした」も当たるように */
+}
+const expBody=e=>String(e||"").replace(/<table[\s\S]*?<\/table>/g,"").replace(/<b>📋[^<]*<\/b>/g,"").replace(/🧭[\s\S]*?(<br>|$)/g,"").replace(/ほかは[\s\S]*?(。|$)/g,"").replace(/<[^>]*>/g,"");
 function wordCands(){
   if(WCAND) return WCAND;
-  const keys=WNAME.split(/[・／]/).map(x=>x.trim()).filter(x=>x.length>=2||x===WNAME);
-  const has=t=>keys.some(k=>String(t).includes(k)), same=t=>{ const a=gbase(t||""); return a===WORD||keys.includes(a); };
-  const all=HUBKIT.lists().all, out=[];
+  const keys=wordKeys(), full=[WORD,WNAME].concat(keys);
+  /* 1字の言葉（能・刀）は、ほかの漢字とつながっているとき（才能・刀狩）は数えない */
+  const res=keys.map(k=>k.length===1?new RegExp("(?<!\\p{sc=Han})"+k+"(?!\\p{sc=Han})","u"):{test:t=>t.includes(k)});
+  const txt=x=>x==null?"":String(typeof x==="string"?x:JSON.stringify(x)).replace(/<[^>]*>/g,""), has=x=>{ const t=txt(x); return res.some(r=>r.test(t)); };
+  const same=t=>{ const a=gbase(t||""); return !!a&&(full.includes(a)||["の戦い","の乱","の変","の役"].some(x=>a+x===WNAME)); }, G=(window.GLOSSARY||[]), me=G.find(g=>gbase(g.w)===WNAME), kind=(window.DKIND||{})[WNAME];
+  const rel=new Set(me?G.map(g=>gbase(g.w)).filter(w=>w.length>=3&&!same(w)&&me.d.includes(w)):[]);
+  const all=HUBKIT.lists().all, out=[], near=[];
   POOL.forEach(P=>{
-    const st=P.st, us=unitsOf(P);
-    const front=it=>JSON.stringify(Array.isArray(it)?[it[0],it[1]]:[it.q,it.cloze,it.opts,it.choices,it.ans,it.hints,it.items]);
-    const bin=it=>st.type==="sort"&&st.bins?st.bins[it[1]]:"";
-    const hit=us.filter(u=>has(JSON.stringify(u.it))||has(bin(u.it)));
-    if(!hit.length) return;
-    const tier=u=>same(ansOf(st,u.it))||same(bin(u.it))||(st.type==="match"&&same(u.it[1]))?0:has(front(u.it))||has(bin(u.it))?1:2;
+    const st=P.st, T=st.type, us=unitsOf(P), bin=it=>T==="sort"&&st.bins?st.bins[it[1]]:"";
+    const tier=u=>{
+      const it=u.it, a=ansOf(st,it);
+      if(same(a)||same(bin(it))||(T==="match"&&same(it[1]))) return 0;
+      if(Array.isArray(it)) return has(it[0])||has(bin(it))||(T==="match"&&has(it[1]))?1:has(expBody(it[2]))?2:9;
+      const right=T==="tf"?(it.opts||[]).filter((o,i)=>[].concat(it.ans).includes(i)):T==="pick"?[a]:[];
+      if([it.q,it.cloze,it.hints,it.items].some(has)||right.some(has)) return 1;
+      if(has(expBody(it.exp))||rel.has(a)||(T==="tf"&&(it.opts||[]).some(o=>has(o)&&txt(o).length>=15))) return 2;
+      return kind&&(window.DKIND||{})[a]===kind&&[it.opts,it.choices].some(has)?3:9;
+    };
+    const hit=us.map(u=>[u,tier(u)]).filter(x=>x[1]<9); if(!hit.length) return;
     /* ペア合わせは1対1にならないよう、組を全部出す（復習と同じ）。組で1問 */
-    if(st.type==="match"){ const rs=us.map(u=>unitRate(u,all)).filter(r=>r!==null); out.push({P,t:"match",items:us.map(u=>u.it),tier:Math.min(...hit.map(tier)),a:"",r:rs.length?Math.min(...rs):null}); return; }
-    hit.forEach(u=>out.push({P,t:st.type,items:[u.it],tier:tier(u),a:ansOf(st,u.it),r:unitRate(u,all)}));
+    if(T==="match"){ const rs=us.map(u=>unitRate(u,all)).filter(r=>r!==null); out.push({P,t:T,items:us.map(u=>u.it),tier:Math.min(...hit.map(x=>x[1])),a:"",r:rs.length?Math.min(...rs):null}); return; }
+    hit.forEach(([u,t])=>(t===3?near:out).push({P,t:T,items:[u.it],tier:t,a:ansOf(st,u.it),r:unitRate(u,all)}));
   });
-  return WCAND=out;
+  /* 誤答にだけ出てくる問題は、その言葉の年から40年より近いものだけ */
+  const ys=out.filter(c=>c.tier===0).map(c=>yrOf(c.items[0])).filter(y=>y<9999).sort((a,b)=>a-b), y=ys[ys.length>>1];
+  return WCAND=out.concat(near.filter(c=>y!==undefined&&Math.abs(yrOf(c.items[0])-y)<=40));
 }
 const WN=[5,10,20], WKIND=[["mix","🎲","ランダム","問からまぜて"],["weak","💪","苦手な順","問を正答率の低い順に"],["pick","🔍","えらぶ"],["type","✍️","書く"],["tf","⭕","〇×"],["sort","🗂","仕分け"],["match","🔗","組み合わせ"],["flow","➡️","流れをつなげ"]];
 const wordList=()=>wordCands().filter(c=>WK==="mix"||WK==="weak"||c.t===WK);
@@ -399,9 +421,14 @@ function buildWord(n){
   L.sort((a,b)=>a.tier-b.tier);
   const out=[], used=new Set(), add=c=>{ out.push(c); if(c.a) used.add(c.a); };
   L.filter(c=>c.tier===0).slice(0,Math.ceil(n/2)).forEach(add);
-  L.forEach(c=>{ if(out.length<n&&c.tier&&!(c.a&&used.has(c.a))) add(c); });
-  [1,2,0].forEach(t=>L.forEach(c=>{ if(out.length<n&&c.tier===t&&!out.includes(c)) add(c); }));
-  return WK==="mix"?shuffle(ms(out)):JUNBAN_ALL.stages(ms(out));
+  L.forEach(c=>{ if(out.length<n&&c.tier&&c.tier<3&&!(c.a&&used.has(c.a))) add(c); });
+  [1,2,0,3].forEach(t=>L.forEach(c=>{ if(out.length<n&&c.tier===t&&!out.includes(c)) add(c); }));
+  if(WK!=="mix") return JUNBAN_ALL.stages(ms(out));
+  /* ランダムでも、はじめの3問は関係の深い問題（答えはばらばらに）。誤答にだけ出てくる問題はいちばんうしろ */
+  const mixd=shuffle(out), deep=[], seen=new Set();
+  mixd.forEach(c=>{ const k=c.tier===0?WNAME:c.a; if(deep.length<3&&c.tier<=1&&!(k&&seen.has(k))){ deep.push(c); seen.add(k); } });
+  mixd.forEach(c=>{ if(deep.length<3&&c.tier<=1&&!deep.includes(c)) deep.push(c); });
+  return ms(deep.concat(mixd.filter(c=>!deep.includes(c)).sort((a,b)=>(a.tier===3)-(b.tier===3))));
 }
 function wordTitle(){
   WNAME=wordName(); WCAND=null;
@@ -410,7 +437,7 @@ function wordTitle(){
   const row=k=>`<button type="button" class="wrow${WK===k[0]?" sel":""}" aria-pressed="${WK===k[0]}" onclick="WK='${k[0]}';wordTitle()"><span class="ic">${k[1]}</span><span>${k[2]}<small>${k[3]?all.length+k[3]:cnt(k[0])+"問"}</small></span></button>`;
   app.innerHTML=`<div class="card">
     <h1 class="center">📖「${WNAME}」の問題</h1>
-    ${all.length?`<p class="lead center">この言葉が出てくる問題が、${all.length}問あるよ。</p>
+    ${all.length?`<p class="lead center">この言葉と関係のある問題が、${all.length}問あるよ。</p>
     <div class="wcols"><div><div class="wrows">${WKIND.slice(0,2).map(row).join("")}</div>
     ${ks.length>1?`<div class="wh">✏️ 解き方で選ぶ</div><div class="wrows">${ks.map(row).join("")}</div>`:""}</div>
     <div class="wc2"><div class="wh">${K[1]} ${K[2]}：何問やる？</div>
@@ -1091,6 +1118,6 @@ function tDone(st,q,head){
 goTitle();
 (function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":MODE==="nigate"&&!st._fill?"苦手10問":"総合テスト"}); return L(o); }; })();
 </script>
-<script src="glossary.js?v=202612251825"></script><script src="kinds.js?v=202612251825"></script><script src="tf.js?v=202612251825"></script>
+<script src="glossary.js?v=202612251830"></script><script src="kinds.js?v=202612251830"></script><script src="tf.js?v=202612251830"></script>
 </body>
 </html>
