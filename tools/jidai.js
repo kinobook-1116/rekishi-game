@@ -3,6 +3,7 @@
    もとは tools/jidai.txt（# ゲーム > 「足す言葉｜問題文」。足さないと決めた問題は「-｜問題文」）。これから jidai.js（問題文は入らない）を書く。
    ・tools/bump.sh がいっしょに走らせる。時代のわかる言葉がなく、表にもない問題（足した・直した問題）には、その時代の名前が自動で入り、一覧が出る。文がつながるか・答えのヒントにならないかを読んで、おかしければ txt を直してもう一度走らせる
    ・時代の名前を足すと答えがわかる問題は、世紀で書くか「-」にする
+   ・時代の名前では広すぎるときは、為政者の名前で「徳川綱吉のころ、」と書いてよい（同日 木野さん「為政者の名前でもいいからね？」）。その名前が、問題文・選択肢・同じステージのほかの問題の答えに出るときは使わない
    ・写真の問題・ならべかえ・🔥難問・「年とできごと」は対象にしない（まぜて出ない、または時代が答えのヒントになる） */
 const fs = require("fs"), path = require("path"), ROOT = path.join(__dirname, ".."), TXT = path.join(__dirname, "jidai.txt"), JS = path.join(ROOT, "jidai.js");
 const win = {}; new Function("window", fs.readFileSync(JS, "utf8"))(win); const J = win.JIDAI;
