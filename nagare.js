@@ -14,11 +14,11 @@
   /* 一覧の見出し（2026-12-23 木野さん「飛鳥ドリルって名前やめて飛鳥時代にして」） */
   var ERANAME={genshi:"原始・古墳時代",asuka:"飛鳥時代",nara:"奈良時代",heian:"平安時代",kamakura:"鎌倉時代",muromachi:"室町時代",azuchi:"安土・桃山時代",edo1:"江戸時代（前期）",edo2:"江戸時代（中期）",bakumatsu:"江戸時代（幕末）",meiji:"明治時代",taisho:"大正時代",showa1:"昭和時代（戦前・戦中）",showa2:"昭和時代（戦後）"};
   /* 1ステージは10問くらい（2026-12-25 木野さん「1ステージ、41問は多くない？疲れちゃうよ」）。
-     話の流れは txt を分けた。解き方・分野の問題は、15問からは時代の順のまま 7〜14問ずつに分ける（なるべく話の区切りで）。名前は「解き方：言葉をえらぶ ②」 */
-  var MAXQ=14, MINQ=6, NO="①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳";
+     話の流れは txt を分けた。解き方・分野の問題は、15問からは時代の順のまま 5〜14問ずつに分ける。10問ごとに切るのでなく、話の流れのステージの切れ目で切る（同日 木野さん「いい感じのタイミングで分けてくれ」）。どうしても無理なときだけ話の途中で切る。名前は「解き方：言葉をえらぶ ②」 */
+  var MAXQ=14, MINQ=5, NO="①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳";
   function split(a){ var N=a.length; if(N<=MAXQ) return null; var B=[[0,-1]];
     for(var j=1;j<=N;j++) for(var n=MINQ;n<=MAXQ&&n<=j;n++){ var p=B[j-n]; if(!p) continue;
-      var c=p[0]+(n-10)*(n-10)+(j<N&&a[j].s===a[j-1].s?12:0); if(!B[j]||c<B[j][0]) B[j]=[c,j-n]; }
+      var c=p[0]+(n-10)*(n-10)+(j<N&&a[j].s===a[j-1].s?60:0); if(!B[j]||c<B[j][0]) B[j]=[c,j-n]; }
     var out=[]; for(j=N;j>0;j=B[j][1]) out.unshift(a.slice(B[j][1],j)); return out; }
   function partName(a){ var L=[]; a.forEach(function(d){ if(L.indexOf(d.s)<0) L.push(d.s); }); return L.length>2?L[0]+" 〜 "+L[L.length-1]:L.join("／"); }
   function parts(name,a){ var P=split(a); return P&&P.map(function(x,i){ return {stage:name+" "+NO[i],label:NO[i]+" "+partName(x),n:x.length}; }); }
