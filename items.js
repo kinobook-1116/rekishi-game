@@ -2,7 +2,7 @@
    - カードの正本は data/cards.json（100枚）。画像がまだないカードは枠と名前だけの仮カードで表示
    - 保存はこの端末の localStorage（プレイヤーごと）
      hub-items:<名前> … {coins, own:{id:枚数}, at:{id:手に入れた時刻}, shop:{時代:1}, sets:{セットid:ボーナスをわたした時刻}}
-   - 骨董屋のたなは時代ごと。その時代のクイズをクリアすると開く（つなぎこみは宝箱と一緒にあとで）
+   - 骨董屋のたなは時代ごと。その時代のドリル・相談役・ゲームのどれでも、ステージか章を1つクリアすると開く（2026-12-25 木野さん。onClear）
    - ITEMS.drawBox(時代, 分野) が宝箱の抽選。まだどのゲームからも呼んでいない */
 window.ITEMS = (function () {
   var BASE = (document.currentScript && document.currentScript.src || "").replace(/items\.js.*$/, "");
@@ -343,7 +343,7 @@ window.ITEMS = (function () {
   }
   function hintOf(c) {
     if (c.rarity === 5) return "なぞのカード。ほかのカードをぜんぶあつめると…？";
-    return "【" + c.era + "】のカード。" + c.era + "のステージをクリアすると、骨董屋にたなが開いて買えるようになるよ。";
+    return "【" + c.era + "】のカード。" + c.era + "のドリルや相談役などで、ステージか章を1つクリアすると、骨董屋にたなが開いて買えるようになるよ。";
   }
 
   /* ---------- 画面 ---------- */
@@ -376,7 +376,7 @@ window.ITEMS = (function () {
       '<li>相棒が出世してもコインがもらえる</li>' +
       '</ul><h3>🏺 コインの使い方</h3><ul>' +
       '<li>上の「骨董屋」をおすと、コインでカードを買える</li>' +
-      '<li>時代のステージをクリアすると、その時代のたなが開く</li>' +
+      '<li>ドリルでも相談役でも、ステージか章を1つクリアすると、その時代のたなが開く</li>' +
       '</ul></details>';
     h += '<div class="it-prog"><div class="t"><span>集めたカード</span><span><b>' + own + '</b> / ' + cs.length + '</span></div><div class="it-bar"><i style="width:' + (own / cs.length * 100) + '%"></i></div></div>';
     h += '<div class="it-f" data-f="era"><button type="button" data-x="" class="' + (fEra ? "" : "on") + '">ぜんぶ</button>' + DATA.eras.filter(function (e) { return cs.some(function (c) { return c.era === e; }); }).map(function (e) {
@@ -410,17 +410,17 @@ window.ITEMS = (function () {
     return h;
   }
   function shop(s) {
-    var h = '<p class="it-note">クイズでためたコインで、まだもっていないカードを買えるよ。時代のステージをクリアすると、その時代のたなが開くよ。</p>';
+    var h = '<p class="it-note">クイズでためたコインで、まだもっていないカードを買えるよ。ドリルでも相談役でも、ステージか章を1つクリアすると、その時代のたなが開くよ。</p>';
     var nOpen = DATA.cards.filter(function (c) { return c.rarity < 5 && s.shop[c.era]; }).length;
     h += '<div class="it-shelf it-mys"><h3>🎁 ふしぎな宝箱</h3><p class="lock">開いているたなのカードから1枚。★1〜★4のどれが出るかはお楽しみ。もう持っているカードが出たら、骨董屋の値段の半分がコインでもどるよ。</p>' +
       (nOpen ? '<button type="button" class="it-btn" data-boxbuy="1"' + (s.coins >= BOX_PRICE ? "" : " disabled") + '>🎁 ' + BOX_PRICE + ' コインで買う</button>' + (s.coins >= BOX_PRICE ? "" : '<span class="lock" style="margin-left:6px">あと ' + (BOX_PRICE - s.coins) + ' コイン</span>')
-        : '<p class="lock">まだ開いているたながないよ。ステージをクリアしよう。</p>') + '</div>';
+        : '<p class="lock">まだ開いているたながないよ。ドリルか相談役で、ステージか章を1つクリアしよう。</p>') + '</div>';
     h += kozuchiShelf(s);
     DATA.eras.forEach(function (e) {
       if (!DATA.cards.some(function (c) { return c.era === e; })) return;
       var open = !!s.shop[e], left = DATA.cards.filter(function (c) { return c.era === e && !s.own[c.id]; });
       h += '<div class="it-shelf"><h3>' + (open ? "🏺 " : "🔒 ") + esc(e) + 'のたな</h3>';
-      if (!open) h += '<p class="lock">' + esc(e) + 'のクイズをクリアすると、たなが開くよ。</p>';
+      if (!open) h += '<p class="lock">' + esc(e) + 'のドリルや相談役などで、ステージか章を1つクリアすると、たなが開くよ。</p>';
       else if (!left.length) h += '<p class="lock">この時代はぜんぶそろった！</p>';
       else h += '<div class="it-shop">' + left.map(function (c) {
         var p = rar(c).shopPrice, ok = s.coins >= p;
