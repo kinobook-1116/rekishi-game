@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612251745"></script><script src="admin.js?v=202612251745"></script>
+<head><script src="cloud.js?v=202612251748"></script><script src="admin.js?v=202612251748"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>奈良 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612251745"></script><script src="hubkit.js?v=202612251745"></script><script src="imgsrc.js?v=202612251745"></script><script src="items.js?v=202612251745"></script><script src="maps.js?v=202612251745"></script><script src="cats.js?v=202612251745"></script><script src="junban.js?v=202612251745"></script><script src="stinfo.js?v=202612251745"></script><script src="nagare.js?v=202612251745"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612251748"></script><script src="hubkit.js?v=202612251748"></script><script src="imgsrc.js?v=202612251748"></script><script src="items.js?v=202612251748"></script><script src="maps.js?v=202612251748"></script><script src="cats.js?v=202612251748"></script><script src="junban.js?v=202612251748"></script><script src="stinfo.js?v=202612251748"></script><script src="nagare.js?v=202612251748"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -261,7 +261,7 @@ const APP = {
 "",
 "「太政官」は、律令のしくみで、国の政治をまとめた最高の役所だよ。",
 "「大宰府」は、九州北部（今の福岡県）におかれた朝廷の役所だよ。",
-"「摂政」は、天皇がおさないときや女性のときに、天皇にかわって政治を取りしきる役目だよ。"
+"「摂政」は、天皇が幼いときや女性のときに、天皇にかわって政治を取りしきる役目だよ。"
 ]
 },
 {
@@ -464,7 +464,7 @@ const APP = {
 "",
 "「太政官」は、律令のしくみで、国の政治をまとめた最高の役所だよ。",
 "「大宰府」は、九州北部（今の福岡県）におかれた朝廷の役所だよ。",
-"「摂政」は、天皇がおさないときや女性のときに、天皇にかわって政治を取りしきる役目だよ。"
+"「摂政」は、天皇が幼いときや女性のときに、天皇にかわって政治を取りしきる役目だよ。"
 ]
 },
 {
@@ -694,7 +694,7 @@ const APP = {
 "「太政官」は、都から地方の国ごとに送られた役人。",
 "「二官八省」は、律令による中央の役所のしくみ。",
 "「道鏡」は、民衆の中に入って仏教を説き、各地で池や橋、道をつくった僧。",
-"「律令政治」は、藤原氏が、天皇がおさないときも大人になってからも、天皇を助ける役について実権をにぎった政治のかたち。"
+"「律令政治」は、藤原氏が、天皇が幼いときも大人になってからも、天皇を助ける役について実権をにぎった政治のかたち。"
 ],
 "ans": [
 1
@@ -716,7 +716,7 @@ const APP = {
 {
 "q": "奈良時代の政治について、正しいものを1つえらぼう",
 "opts": [
-"「聖武天皇」は、11世紀末に、位をおさない子にゆずったあとも、政治の実権をにぎりつづけた人物。",
+"「聖武天皇」は、11世紀末に、位を幼い子にゆずったあとも、政治の実権をにぎりつづけた人物。",
 "「太政官」は、都から地方の国ごとに送られた役人。",
 "「大宝律令」は、唐のきまりを手本とする国の基本法。",
 "「戸籍」は、文字を墨で書いた、細長い板の札。"
@@ -2308,7 +2308,7 @@ const APP = {
 "",
 "「太政官」は、律令のしくみで、国の政治をまとめた最高の役所だよ。",
 "「国司」は、都から地方の国ごとに送られた役人だよ。",
-"「摂政」は、天皇がおさないときや女性のときに、天皇にかわって政治を取りしきる役目だよ。"
+"「摂政」は、天皇が幼いときや女性のときに、天皇にかわって政治を取りしきる役目だよ。"
 ]
 },
 {
@@ -2421,7 +2421,7 @@ const APP = {
 "",
 "「太政官」は、律令のしくみで、国の政治をまとめた最高の役所だよ。",
 "「国司」は、都から地方の国ごとに送られた役人だよ。",
-"「摂政」は、天皇がおさないときや女性のときに、天皇にかわって政治を取りしきる役目だよ。"
+"「摂政」は、天皇が幼いときや女性のときに、天皇にかわって政治を取りしきる役目だよ。"
 ]
 },
 {
@@ -4204,6 +4204,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612251745"></script><script>if(NAGARE) NAGARE_START();</script>
+<script src="tf.js?v=202612251748"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>
