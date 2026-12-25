@@ -36,11 +36,11 @@ def donut(cx, cy, r, items, title, colors, ys):
 
 def boueki_pie(exp_first="ア", imp_first="イ"):
     """1865年の主要輸出入品の割合。1位の品をア・イで伏せる。
-    同じ色を左右の円で使わない（同じ品物に見えるため）。その他だけ灰色でそろえる"""
+    輸出は赤系、輸入は緑系（2026-12-26 木野さん。折れ線も同じ）。となりどうしは明るさも変える。その他は灰色"""
     ex = [(exp_first, 79.4), ("茶", 10.5), ("蚕卵紙", 3.9), ("海産物", 2.9), ("その他", 3.3)]
     im = [(imp_first, 40.3), ("綿織物", 33.5), ("武器", 7.0), ("艦船", 6.3), ("綿糸", 5.8), ("その他", 7.1)]
-    b = donut(115, 140, 54, ex, "輸出品", ["#9ccaf0", "#3f9a4f", "#f0c419", "#7a5bb5", "#c4c4c4"], [128, 98, 68, 38])
-    b += donut(289, 140, 54, im, "輸入品", ["#f29b4e", "#fae48f", "#7b4a21", "#e88fb4", "#2f6f9f", "#c4c4c4"], [128, 98, 68, 38])
+    b = donut(115, 140, 54, ex, "輸出品", ["#f6a89c", "#b3261e", "#f7c04a", "#8c3b6e", "#c4c4c4"], [128, 98, 68, 38])
+    b += donut(289, 140, 54, im, "輸入品", ["#6fbf73", "#dcec9a", "#1d6b3a", "#8fd6c0", "#2b7f86", "#c4c4c4"], [128, 98, 68, 38])
     b += '<text x="172" y="15" font-size="15" text-anchor="middle" font-weight="700">主な輸出入品の割合（1865年）</text>'
     return svg(345, 220, b, "『幕末貿易史の研究』より作図")
 
@@ -52,7 +52,7 @@ YEXP = [0.3, 4.0, 2.6, 6.5, 10.6, 9.2, 17.8, 14.4, 10.2]
 YIMP = [0.2, 0.8, 1.3, 2.3, 3.3, 5.6, 13.1, 11.7, 13.1]
 
 def boueki_line():
-    """色＝輸出（青）と輸入（オレンジ）、太い線＝総額、細い点線＝横浜港。凡例は使わず、線の右はしに名前を書く"""
+    """色＝輸出（赤系）と輸入（緑系。2026-12-26 木野さん）、太い線＝総額、細い点線＝横浜港。凡例は使わず、線の右はしに名前を書く"""
     W, L, T, R, B = 345, 24, 40, 238, 205
     X = lambda i: L + (R-L)*i/(len(YRS)-1); Y = lambda v: B - (B-T)*v/20
     b = '<text x="172" y="15" font-size="15" text-anchor="middle" font-weight="700">貿易額の変化</text>'
@@ -62,9 +62,9 @@ def boueki_line():
     for i, y in enumerate(YRS):
         b += f'<text x="{X(i) if i else 4:.1f}" y="{B+15}" font-size="12" text-anchor="{"start" if i==0 else "middle"}">{y if i==0 else str(y)[2:]}</text>'
     b += f'<text x="{R+10}" y="{B+15}" font-size="12">（年）</text>'
-    BL, OR = "#1f6fb5", "#d9731a"
-    for name, vals, col, yoko, ly in [("輸出総額", EXP, BL, 0, 117), ("横浜港の輸出", YEXP, BL, 1, 142),
-                                      ("輸入総額", IMP, OR, 0, 54), ("横浜港の輸入", YIMP, OR, 1, 92)]:
+    EX, IM = "#b3261e", "#2fa866"
+    for name, vals, col, yoko, ly in [("輸出総額", EXP, EX, 0, 117), ("横浜港の輸出", YEXP, EX, 1, 142),
+                                      ("輸入総額", IMP, IM, 0, 54), ("横浜港の輸入", YIMP, IM, 1, 92)]:
         pts = " ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(vals)); ye = Y(vals[-1])
         st = 'stroke-width="1.7" stroke-dasharray="4 2.5"' if yoko else 'stroke-width="2.8"'
         b += f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-linejoin="round" {st}/><circle cx="{R}" cy="{ye:.1f}" r="2.4" fill="{col}"/>'
