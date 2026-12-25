@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612260244"></script><script src="admin.js?v=202612260244"></script>
+<head><script src="cloud.js?v=202612260248"></script><script src="admin.js?v=202612260248"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>昭和（戦前・戦中） 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612260244"></script><script src="hubkit.js?v=202612260244"></script><script src="jidai.js?v=202612260244"></script><script src="imgsrc.js?v=202612260244"></script><script src="items.js?v=202612260244"></script><script src="maps.js?v=202612260244"></script><script src="cats.js?v=202612260244"></script><script src="junban.js?v=202612260244"></script><script src="stinfo.js?v=202612260244"></script><script src="nagare.js?v=202612260244"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612260248"></script><script src="hubkit.js?v=202612260248"></script><script src="jidai.js?v=202612260248"></script><script src="imgsrc.js?v=202612260248"></script><script src="items.js?v=202612260248"></script><script src="maps.js?v=202612260248"></script><script src="cats.js?v=202612260248"></script><script src="junban.js?v=202612260248"></script><script src="stinfo.js?v=202612260248"></script><script src="nagare.js?v=202612260248"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -869,7 +869,7 @@ const APP = {
 "ask": "あてはまる言葉は？",
 "qs": [
 {
-"q": "この説明にあてはまる言葉は？　日本が、欧米の植民地支配からアジアを解き放ち、日本を中心にともに栄える地域をつくると言ってかかげたことば。しかし実際には、占領した地域の独立を認めず、資源をうばった。",
+"q": "この説明にあてはまる言葉は？　日本が、欧米の植民地支配からアジアを解き放ち、日本を中心にともに栄える地域をつくると言ってかかげたことば。しかし、ビルマやフィリピンの独立を認めた形をとったが、実権は日本がにぎっていた。石油などの資源は日本の戦争のために集められ、現地の人々のくらしは苦しくなった。",
 "opts": [
 "大東亜共栄圏",
 "皇民化政策",
@@ -878,7 +878,7 @@ const APP = {
 ],
 "ans": 0,
 "k": "この考えを何という？",
-"exp": "<mark class=\"km\">大東亜共栄圏</mark>：日本が、欧米の植民地支配からアジアを解き放ち、日本を中心にともに栄える地域をつくると言ってかかげたことば。戦争も大東亜戦争とよんだ。しかし実際には、占領した地域の独立を認めず、資源をうばった。<br>💡「アジアの国々を欧米の支配から解放し、日本を中心にともに栄える」というスローガン。実際には東南アジアの<mark class=\"km\">資源を手に入れるための戦争</mark>で、占領地の人々に日本語の教育や強制労働をおしつけ、反感を買った。",
+"exp": "<mark class=\"km\">大東亜共栄圏</mark>：日本が、欧米の植民地支配からアジアを解き放ち、日本を中心にともに栄える地域をつくると言ってかかげたことば。戦争も大東亜戦争とよんだ。しかし、ビルマやフィリピンの独立を認めた形をとったが、実権は日本がにぎっていた。石油などの資源は日本の戦争のために集められ、現地の人々のくらしは苦しくなった。<br>💡「アジアの国々を欧米の支配から解放し、日本を中心にともに栄える」というスローガン。実際には東南アジアの<mark class=\"km\">資源を手に入れるための戦争</mark>で、占領地の人々に日本語の教育や強制労働をおしつけ、反感を買った。",
 "yo": [
 "",
 "「皇民化政策」は、朝鮮や台湾の人々を「天皇の民」にしようとした政策だよ。",
@@ -1469,7 +1469,7 @@ const APP = {
 ]
 },
 {
-"cloze": "日本が、欧米の植民地支配からアジアを解き放ち、日本を中心にともに栄える地域をつくると言ってかかげたことば。しかし実際には、占領した地域の独立を認めず、資源をうばった。<br>👉 答え：＿＿",
+"cloze": "日本が、欧米の植民地支配からアジアを解き放ち、日本を中心にともに栄える地域をつくると言ってかかげたことば。しかし、ビルマやフィリピンの独立を認めた形をとったが、実権は日本がにぎっていた。石油などの資源は日本の戦争のために集められ、現地の人々のくらしは苦しくなった。<br>👉 答え：＿＿",
 "ans": [
 "大東亜共栄圏"
 ],
@@ -3566,6 +3566,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612260244"></script><script>if(NAGARE) NAGARE_START();</script>
+<script src="tf.js?v=202612260248"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>
