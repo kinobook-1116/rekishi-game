@@ -271,7 +271,7 @@ window.ADMIN = (function () {
   /* ボタンの文字（ふりがな・ア イ ウの印をのぞく） */
   function label(b) {
     var c = b.cloneNode(true);
-    [].slice.call(c.querySelectorAll("rt,rp,.mk,.small")).forEach(function (x) { x.remove(); });
+    [].slice.call(c.querySelectorAll("rt,rp,fu-t,.mk,.small")).forEach(function (x) { x.remove(); });
     return (c.textContent || "").replace(/\s+/g, " ").trim();
   }
   /* ドリルの選択肢は用語なので、辞書（glossary.js）の説明を出す。管理人のときだけ読みこむ */
