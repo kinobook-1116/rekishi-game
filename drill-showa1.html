@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612260233"></script><script src="admin.js?v=202612260233"></script>
+<head><script src="cloud.js?v=202612260239"></script><script src="admin.js?v=202612260239"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>昭和（戦前・戦中） 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612260233"></script><script src="hubkit.js?v=202612260233"></script><script src="jidai.js?v=202612260233"></script><script src="imgsrc.js?v=202612260233"></script><script src="items.js?v=202612260233"></script><script src="maps.js?v=202612260233"></script><script src="cats.js?v=202612260233"></script><script src="junban.js?v=202612260233"></script><script src="stinfo.js?v=202612260233"></script><script src="nagare.js?v=202612260233"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612260239"></script><script src="hubkit.js?v=202612260239"></script><script src="jidai.js?v=202612260239"></script><script src="imgsrc.js?v=202612260239"></script><script src="items.js?v=202612260239"></script><script src="maps.js?v=202612260239"></script><script src="cats.js?v=202612260239"></script><script src="junban.js?v=202612260239"></script><script src="stinfo.js?v=202612260239"></script><script src="nagare.js?v=202612260239"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -1094,7 +1094,7 @@ const APP = {
 ],
 "ans": 0,
 "k": "このできごとを何という？",
-"exp": "<mark class=\"km\">皇民化政策</mark>：朝鮮や台湾の人々を<mark class=\"km\">「天皇の民」にしよう</mark>とした政策。神社にお参りすることを強制し、朝鮮では名前を日本式に変えさせた（<mark class=\"km\">創氏改名</mark>）。男性は兵士として戦場に送られた。<br>💡朝鮮や台湾の人々を「天皇の民」にしようとした政策。日本語を使わせ、神社に参拝させ、朝鮮の人々には日本風の名前に変えさせた（創氏改名）。のちに労働者や兵士として動員された。",
+"exp": "<mark class=\"km\">皇民化政策</mark>：朝鮮や台湾の人々を<mark class=\"km\">「天皇の民」にしよう</mark>とした政策。神社にお参りすることを強制し、朝鮮では1940年から、日本式の名前を名のるよう強く求めた（<mark class=\"km\">創氏改名</mark>）。戦争が長引くと、徴兵もおこなわれた（朝鮮は1944年、台湾は1945年から）。<br>💡朝鮮や台湾の人々を「天皇の民」にしようとした政策。日本語を使わせ、神社に参拝させ、朝鮮では、日本式の名前を名のるよう強く求めた（創氏改名）。戦争が長引くと、労働者や兵士として動員した。",
 "yo": [
 "",
 "「大東亜共栄圏」は、日本が、欧米の植民地支配からアジアを解き放ち、日本を中心にともに栄える地域をつくると言ってかかげたことばだよ。",
@@ -1322,7 +1322,7 @@ const APP = {
 "国家総動員法"
 ],
 "k": "このできごとを何という？",
-"exp": "<mark class=\"km\">皇民化政策</mark><br>💡朝鮮や台湾の人々を<mark class=\"km\">「天皇の民」にしよう</mark>とした政策。日本語を使わせ、神社に参拝させ、朝鮮の人々には日本風の名前に変えさせた（<mark class=\"km\">創氏改名</mark>）。のちに労働者や兵士として動員された。",
+"exp": "<mark class=\"km\">皇民化政策</mark><br>💡朝鮮や台湾の人々を<mark class=\"km\">「天皇の民」にしよう</mark>とした政策。日本語を使わせ、神社に参拝させ、朝鮮では、日本式の名前を名のるよう強く求めた（<mark class=\"km\">創氏改名</mark>）。戦争が長引くと、労働者や兵士として動員した。",
 "yo": [
 "",
 "「大東亜共栄圏」は、日本が、欧米の植民地支配からアジアを解き放ち、日本を中心にともに栄える地域をつくると言ってかかげたことばだよ。",
@@ -1867,6 +1867,32 @@ const APP = {
 "五人組は江戸時代だよ。",
 "墨ぬり教科書は戦後だよ（占領下）。",
 "ラジオ放送の開始は大正だよ（1925年）。"
+]
+},
+{
+"q": "日中戦争が長引き、食料や衣類が自由に買えなくなった。このとき、品物の買い方や配り方を決めたしくみを2つえらぼう",
+"opts": [
+"切符制",
+"隣組",
+"配給制",
+"徴兵制"
+],
+"ans": [
+0,
+2
+],
+"exp": "切符制は、配られた<mark class='km'>切符と引きかえに買う</mark>しくみ（砂糖・マッチ・衣類など）。配給制は、<mark class='km'>政府が決めた量だけを割り当てて配る</mark>しくみ（米など）。物が<mark class='km'>軍のために優先して使われた</mark>ので、お金があっても、好きなだけ買うことはできなかった。",
+"why": [
+"⭕ 切符と引きかえに買うしくみ。",
+"❌ 「隣組」は、近所の10けんほどの家でつくらせたまとまり。配給の世話もしたが、買い方や配り方を決めたしくみではない。",
+"⭕ 決められた量だけ配るしくみ。",
+"❌ 「徴兵制」は、男子に、軍隊に入る義務を負わせたしくみ。"
+],
+"yo": [
+"",
+"「隣組」は、近所の10けんほどの家でつくらせたまとまり。配給の世話もしたが、買い方や配り方を決めたしくみではないよ。",
+"",
+"「徴兵制」は、男子に、軍隊に入る義務を負わせたしくみだよ。"
 ]
 },
 {
@@ -3540,6 +3566,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612260233"></script><script>if(NAGARE) NAGARE_START();</script>
+<script src="tf.js?v=202612260239"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>
