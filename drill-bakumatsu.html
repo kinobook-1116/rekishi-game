@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612251630"></script><script src="admin.js?v=202612251630"></script>
+<head><script src="cloud.js?v=202612251641"></script><script src="admin.js?v=202612251641"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸後期（幕末） 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612251630"></script><script src="hubkit.js?v=202612251630"></script><script src="imgsrc.js?v=202612251630"></script><script src="items.js?v=202612251630"></script><script src="maps.js?v=202612251630"></script><script src="cats.js?v=202612251630"></script><script src="junban.js?v=202612251630"></script><script src="stinfo.js?v=202612251630"></script><script src="nagare.js?v=202612251630"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612251641"></script><script src="hubkit.js?v=202612251641"></script><script src="imgsrc.js?v=202612251641"></script><script src="items.js?v=202612251641"></script><script src="maps.js?v=202612251641"></script><script src="cats.js?v=202612251641"></script><script src="junban.js?v=202612251641"></script><script src="stinfo.js?v=202612251641"></script><script src="nagare.js?v=202612251641"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -3716,9 +3716,9 @@ const APP = {
 ]
 },
 {
-"name": "開国と条約",
+"name": "黒船と開国",
 "icon": "📜",
-"intro": "黒い船が4せき、浦賀にあらわれた。日本は国を開くことに。でも、その条約は平等だった？",
+"intro": "黒い船が4せき、浦賀にあらわれた。あわてた幕府は、どうした？",
 "src": [
 {
 "c": "gaikou",
@@ -3796,9 +3796,15 @@ const APP = {
 "r": [
 13,
 1
-],
-"n": "次は「貿易も始めよう」。下田に来たアメリカの総領事が、幕府にせまる。"
+]
+}
+]
 },
+{
+"name": "貿易の約束と不平等な条約",
+"icon": "⚖️",
+"intro": "次は「貿易も始めよう」とせまられた幕府。でも、その条約は平等だった？",
+"src": [
 {
 "c": "gaikou",
 "w": "ハリス",
@@ -3893,9 +3899,9 @@ const APP = {
 ]
 },
 {
-"name": "貿易が始まって、くらしは？",
+"name": "貿易が始まった！",
 "icon": "🧵",
-"intro": "港が開いて、外国の品物がどっと入ってきた。もうかる人、困る人。くらしはどう変わった？",
+"intro": "港が開いて、外国の品物がどっと入ってきた。何を売って、何を買ったのかな。",
 "src": [
 {
 "c": "gaikou",
@@ -3968,9 +3974,15 @@ const APP = {
 "r": [
 10,
 4
-],
-"n": "品物は足りず、小判の質も下がる。すると、ものの値段は？"
+]
+}
+]
 },
+{
+"name": "ものの値段と人々のくらし",
+"icon": "💰",
+"intro": "品物は足りず、小判の質も下がった。もうかる人、困る人。くらしはどう変わった？",
+"src": [
 {
 "c": "keizai",
 "r": [
@@ -4038,9 +4050,9 @@ const APP = {
 "c": "keizai"
 },
 {
-"name": "ゆれる幕府と薩長同盟",
+"name": "ゆれる幕府と反対する人々",
 "icon": "⚔️",
-"intro": "反対する人をとりしまる幕府。外国を追いはらえという武士たち。敵どうしだった2つの藩が、なぜ手を結んだ？",
+"intro": "条約に反対する人をとりしまる幕府。外国を追いはらえという武士たち。対立は深まっていく。",
 "src": [
 {
 "c": "seiji",
@@ -4124,9 +4136,15 @@ const APP = {
 "r": [
 12,
 3
-],
-"n": "大老が桜田門外でおそわれ、幕府の力は弱まる。朝廷と力を合わせて、立て直せないか？"
+]
+}
+]
 },
+{
+"name": "ライバルの藩が手を結ぶまで",
+"icon": "🤝",
+"intro": "力が弱まった幕府。敵どうしだった2つの藩が、なぜ手を結んだ？",
+"src": [
 {
 "c": "seiji",
 "r": [
@@ -4991,6 +5009,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612251630"></script><script>if(NAGARE) NAGARE_START();</script>
+<script src="tf.js?v=202612251641"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>

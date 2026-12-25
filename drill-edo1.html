@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612251630"></script><script src="admin.js?v=202612251630"></script>
+<head><script src="cloud.js?v=202612251641"></script><script src="admin.js?v=202612251641"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸前期 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612251630"></script><script src="hubkit.js?v=202612251630"></script><script src="imgsrc.js?v=202612251630"></script><script src="items.js?v=202612251630"></script><script src="maps.js?v=202612251630"></script><script src="cats.js?v=202612251630"></script><script src="junban.js?v=202612251630"></script><script src="stinfo.js?v=202612251630"></script><script src="nagare.js?v=202612251630"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612251641"></script><script src="hubkit.js?v=202612251641"></script><script src="imgsrc.js?v=202612251641"></script><script src="items.js?v=202612251641"></script><script src="maps.js?v=202612251641"></script><script src="cats.js?v=202612251641"></script><script src="junban.js?v=202612251641"></script><script src="stinfo.js?v=202612251641"></script><script src="nagare.js?v=202612251641"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -4475,7 +4475,7 @@ const APP = {
 {
 "name": "天下分け目と江戸幕府",
 "icon": "🏯",
-"intro": "秀吉の死後、天下をとったのはだれ？　260年つづく幕府は、大名をどうやっておさえたのかな。",
+"intro": "秀吉の死後、天下をとったのはだれ？　新しい幕府は、全国の大名をどう分けたのかな。",
 "src": [
 {
 "c": "seiji",
@@ -4594,9 +4594,15 @@ const APP = {
 "t": [
 1,
 15
-],
-"n": "1万石より領地が小さくても、将軍に会える家来もいた。"
+]
+}
+]
 },
+{
+"name": "幕府の役職と大名への決まり",
+"icon": "📜",
+"intro": "260年つづく幕府。だれが政治をまとめ、大名をどうやっておさえたのかな。",
+"src": [
 {
 "c": "seiji",
 "w": "旗本",
@@ -4783,9 +4789,15 @@ const APP = {
 "t": [
 10,
 8
-],
-"n": "それでも、開いていた窓口があった。まずは、オランダと中国の船が来た港。"
+]
+}
+]
 },
+{
+"name": "開いていた4つの窓口",
+"icon": "🚪",
+"intro": "国をとざしたように見えても、外国や異民族とつながる場所が4つあった。どこの、だれと？",
+"src": [
 {
 "c": "gaikou",
 "w": "長崎",
@@ -5023,9 +5035,9 @@ const APP = {
 ]
 },
 {
-"name": "道・船・町のにぎわい",
+"name": "人と荷物をはこぶ道と船",
 "icon": "🛶",
-"intro": "とれた米や産物は、どうやって町へ運ばれた？　もうかったのはだれ？",
+"intro": "とれた米や産物は、どうやって町へ運ばれた？",
 "src": [
 {
 "c": "keizai",
@@ -5128,9 +5140,15 @@ const APP = {
 "t": [
 4,
 15
-],
-"n": "全国の米や産物が集まる大阪。どんなよび名がついた？"
+]
+}
+]
 },
+{
+"name": "大きな町のにぎわいと商人",
+"icon": "🏪",
+"intro": "全国の品物が、大きな町に集まってくる。もうかったのはだれ？",
+"src": [
 {
 "c": "keizai",
 "w": "天下の台所",
@@ -6072,6 +6090,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612251630"></script><script>if(NAGARE) NAGARE_START();</script>
+<script src="tf.js?v=202612251641"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>

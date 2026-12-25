@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612251630"></script><script src="admin.js?v=202612251630"></script>
+<head><script src="cloud.js?v=202612251641"></script><script src="admin.js?v=202612251641"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>明治 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612251630"></script><script src="hubkit.js?v=202612251630"></script><script src="imgsrc.js?v=202612251630"></script><script src="items.js?v=202612251630"></script><script src="maps.js?v=202612251630"></script><script src="cats.js?v=202612251630"></script><script src="junban.js?v=202612251630"></script><script src="stinfo.js?v=202612251630"></script><script src="nagare.js?v=202612251630"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612251641"></script><script src="hubkit.js?v=202612251641"></script><script src="imgsrc.js?v=202612251641"></script><script src="items.js?v=202612251641"></script><script src="maps.js?v=202612251641"></script><script src="cats.js?v=202612251641"></script><script src="junban.js?v=202612251641"></script><script src="stinfo.js?v=202612251641"></script><script src="nagare.js?v=202612251641"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -4993,9 +4993,15 @@ const APP = {
 "t": [
 1,
 2
-],
-"n": "めざす国のすがたは「豊かで強い国」。四字の言葉で何という？"
+]
+}
+]
 },
+{
+"name": "強い国づくりと西洋風のくらし",
+"icon": "🎩",
+"intro": "めざす国のすがたが決まった。軍隊、税、学校、そして毎日のくらしも変わっていく。",
+"src": [
 {
 "c": "seiji",
 "w": "富国強兵",
@@ -5285,9 +5291,9 @@ const APP = {
 ]
 },
 {
-"name": "国会と憲法への道",
+"name": "「国会を開け！」の声",
 "icon": "🗳",
-"intro": "「政治は一部の人のものじゃない！」。人々の声が、国会と憲法につながっていく。",
+"intro": "「政治は一部の人のものじゃない！」。力で戦う人から、言葉でうったえる人へ。",
 "src": [
 {
 "c": "gaikou",
@@ -5411,9 +5417,15 @@ const APP = {
 "t": [
 1,
 8
-],
-"n": "政府の中では、憲法を調べるためヨーロッパへわたった人がいた。"
+]
+}
+]
 },
+{
+"name": "憲法と国会ができるまで",
+"icon": "🏛",
+"intro": "国会を開くと約束した政府。どこの国を手本に、どんな憲法をつくった？",
+"src": [
 {
 "c": "seiji",
 "w": "伊藤博文",
@@ -5686,9 +5698,9 @@ const APP = {
 ]
 },
 {
-"name": "日露戦争と韓国併合",
+"name": "大国ロシアとの戦い",
 "icon": "🌊",
-"intro": "三国干渉のくやしさをかかえた日本。大国ロシアとの戦いは、日本とアジアをどう変えた？",
+"intro": "三国干渉のくやしさをかかえた日本。大国ロシアとの戦いは、日本に何をのこした？",
 "src": [
 {
 "c": "gaikou",
@@ -5820,9 +5832,15 @@ const APP = {
 "r": [
 13,
 3
-],
-"n": "日本は韓国への支配を強める。韓国の青年が、伊藤博文をうった。"
+]
+}
+]
 },
+{
+"name": "韓国併合と条約改正の達成",
+"icon": "🖋",
+"intro": "戦争のあと、日本は韓国への支配を強める。そして、幕末からの願いはどうなった？",
+"src": [
 {
 "c": "gaikou",
 "w": "安重根",
@@ -6658,6 +6676,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612251630"></script><script>if(NAGARE) NAGARE_START();</script>
+<script src="tf.js?v=202612251641"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>
