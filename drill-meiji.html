@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612260151"></script><script src="admin.js?v=202612260151"></script>
+<head><script src="cloud.js?v=202612260157"></script><script src="admin.js?v=202612260157"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>明治 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612260151"></script><script src="hubkit.js?v=202612260151"></script><script src="jidai.js?v=202612260151"></script><script src="imgsrc.js?v=202612260151"></script><script src="items.js?v=202612260151"></script><script src="maps.js?v=202612260151"></script><script src="cats.js?v=202612260151"></script><script src="junban.js?v=202612260151"></script><script src="stinfo.js?v=202612260151"></script><script src="nagare.js?v=202612260151"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612260157"></script><script src="hubkit.js?v=202612260157"></script><script src="jidai.js?v=202612260157"></script><script src="imgsrc.js?v=202612260157"></script><script src="items.js?v=202612260157"></script><script src="maps.js?v=202612260157"></script><script src="cats.js?v=202612260157"></script><script src="junban.js?v=202612260157"></script><script src="stinfo.js?v=202612260157"></script><script src="nagare.js?v=202612260157"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -2409,7 +2409,7 @@ const APP = {
 ]
 },
 {
-"q": "この説明にあてはまる言葉は？　明治政府が取り入れた、西洋と同じ暦。月の満ち欠けをもとにした、それまでの暦をやめた。",
+"q": "この説明にあてはまる言葉は？　明治政府が取り入れた、西洋と同じ暦。7日間を1週間とし、のちに日曜日を休日と定めた。",
 "opts": [
 "太陽暦",
 "学制",
@@ -2418,7 +2418,7 @@ const APP = {
 ],
 "ans": 0,
 "k": "この制度を何という？",
-"exp": "<mark class=\"km\">太陽暦</mark>：明治政府が取り入れた、西洋と同じ暦（1872年）。月の満ち欠けをもとにした、それまでの暦をやめた。<br>💡それまでは月の満ち欠けをもとにした太陰暦（旧暦）だった。欧米と同じ暦にして<mark class=\"km\">外交や貿易をしやすくした</mark>。旧暦では月の大小や「うるう月」があり複雑だった。役所が日曜日を休みにしたのは、少しあとの1876年から。",
+"exp": "<mark class=\"km\">太陽暦</mark>：明治政府が取り入れた、西洋と同じ暦（1873年から）。7日間を1週間とし、のちに日曜日を休日と定めた。<br>💡それまでは月の満ち欠けをもとにした太陰暦（旧暦）だった。欧米と同じ暦にして<mark class=\"km\">外交や貿易をしやすくした</mark>。旧暦では月の大小や「うるう月」があり複雑だった。太陽暦が使われたのは1873年から、日曜日が休みになったのは1876年から。",
 "yo": [
 "",
 "「学制」は、学校の制度を定めたきまりだよ。",
@@ -2819,7 +2819,7 @@ const APP = {
 ]
 },
 {
-"cloze": "明治政府が取り入れた、西洋と同じ暦。月の満ち欠けをもとにした、それまでの暦をやめた。<br>👉 答え：＿＿",
+"cloze": "明治政府が取り入れた、西洋と同じ暦。7日間を1週間とし、のちに日曜日を休日と定めた。<br>👉 答え：＿＿",
 "ans": [
 "太陽暦"
 ],
@@ -2833,7 +2833,7 @@ const APP = {
 "電信"
 ],
 "k": "この制度を何という？",
-"exp": "<mark class=\"km\">太陽暦</mark><br>💡それまでは月の満ち欠けをもとにした太陰暦（旧暦）だった。欧米と同じ暦にして<mark class=\"km\">外交や貿易をしやすくした</mark>。旧暦では月の大小や「うるう月」があり複雑だった。役所が日曜日を休みにしたのは、少しあとの1876年から。",
+"exp": "<mark class=\"km\">太陽暦</mark><br>💡それまでは月の満ち欠けをもとにした太陰暦（旧暦）だった。欧米と同じ暦にして<mark class=\"km\">外交や貿易をしやすくした</mark>。旧暦では月の大小や「うるう月」があり複雑だった。太陽暦が使われたのは1873年から、日曜日が休みになったのは1876年から。",
 "yo": [
 "",
 "「学制」は、学校の制度を定めたきまりだよ。",
@@ -6680,6 +6680,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612260151"></script><script>if(NAGARE) NAGARE_START();</script>
+<script src="tf.js?v=202612260157"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>
