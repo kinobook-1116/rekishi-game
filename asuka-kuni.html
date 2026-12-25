@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612251811"></script><script src="admin.js?v=202612251811"></script>
+<head><script src="cloud.js?v=202612251819"></script><script src="admin.js?v=202612251819"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>天皇中心の国づくり！飛鳥時代</title>
@@ -169,7 +169,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612251811"></script><script src="hubkit.js?v=202612251811"></script><script src="imgsrc.js?v=202612251811"></script><script src="items.js?v=202612251811"></script><script src="cats.js?v=202612251811"></script><script src="junban.js?v=202612251811"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612251819"></script><script src="hubkit.js?v=202612251819"></script><script src="imgsrc.js?v=202612251819"></script><script src="items.js?v=202612251819"></script><script src="cats.js?v=202612251819"></script><script src="junban.js?v=202612251819"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -263,7 +263,7 @@ const APP = {
 
     {type:"pick", name:"写真で見よう　飛鳥時代", intro:"写真を見て答えよう。🔍タップで大きくなるぞ。", ask:"",
      qs:[
-      {img:"art_horyuji.jpg",q:"写真の建物は、聖徳太子が建てたとされ、今に残る木造建築では世界で最も古い。これは？",opts:["法隆寺","薬師寺","飛鳥寺","東大寺"],yo:["","「薬師寺」は、天武天皇が、きさきの病気が治るように願って建てることにした寺だよ。","「飛鳥寺」は、蘇我馬子が建てた、日本で最初の本格的な寺だよ。","「東大寺」は、奈良にある、聖武天皇が建てた寺だよ。"],ans:0,exp:"<b>法隆寺</b>（奈良県斑鳩町）。左が金堂、右が五重塔。一度焼けて建て直されたが、それでも今に残る木造建築では世界で最も古い。1993年に姫路城とともに日本で最初の世界遺産になった。飛鳥文化を代表する寺。"},
+      {img:"art_horyuji.jpg",q:"写真の建物は、聖徳太子が建てた寺で、今に残る木造建築では世界で最も古い。これは？",opts:["法隆寺","薬師寺","飛鳥寺","東大寺"],yo:["","「薬師寺」は、天武天皇が、きさきの病気が治るように願って建てることにした寺だよ。","「飛鳥寺」は、蘇我馬子が建てた、日本で最初の本格的な寺だよ。","「東大寺」は、奈良にある、聖武天皇が建てた寺だよ。"],ans:0,exp:"<b>法隆寺</b>（奈良県斑鳩町）。左が金堂、右が五重塔。一度焼けて建て直されたが、それでも今に残る木造建築では世界で最も古い。1993年に姫路城とともに日本で最初の世界遺産になった。飛鳥文化を代表する寺。"},
       {img:"art_horyuji.jpg",q:"写真の寺は、何文化を代表する寺？",opts:["飛鳥文化","白鳳文化","天平文化","国風文化"],yo:["","「白鳳文化」は、7世紀後半から8世紀はじめ、天武・持統天皇のころに栄えた文化だよ。","「天平文化」は、聖武天皇のころを中心とする奈良時代の文化だよ。","「国風文化」は、10世紀から11世紀ごろ、唐の文化をもとに、日本の風土や人々の感覚に合うように生まれた、はなやかで優美な貴族の文化だよ。"],ans:0,exp:"<b>飛鳥文化</b>。7世紀前半、聖徳太子のころの、日本で最初の仏教文化。朝鮮半島や中国（南北朝）、さらに遠くインドや西アジアのえいきょうも受けている。白鳳文化はそのあと、天武・持統天皇のころの文化。"},
       {img:"art_takamatsu.jpg",q:"写真は、奈良県明日香村の古墳の石室で見つかった、色あざやかな女性たちのかべ画。この古墳は？",opts:["高松塚古墳","大仙古墳","稲荷山古墳","石舞台古墳"],yo:["","「大仙古墳」は、大阪府堺市にある、日本で最大の前方後円墳だよ（大山古墳とも書く）。","「稲荷山古墳」は、埼玉県にある前方後円墳だよ。","「石舞台古墳」は、大きな石を組んだ石室が外に出ている、奈良県の古墳だよ。"],ans:0,exp:"<b>高松塚古墳</b>。7世紀末〜8世紀はじめの古墳で、1972年に見つかった。女性たちの服装には唐や朝鮮半島のえいきょうが見られる。天武・持統天皇のころの<b>白鳳文化</b>を代表する。"},
       {img:"art_takamatsu.jpg",q:"写真の古墳のかべ画は、何文化のもの？",opts:["白鳳文化","飛鳥文化","天平文化","国風文化"],yo:["","「飛鳥文化」は、7世紀前半、朝廷のあった奈良盆地南部を中心に栄えた、日本で最初の仏教文化だよ。","「天平文化」は、聖武天皇のころを中心とする奈良時代の文化だよ。","「国風文化」は、10世紀から11世紀ごろ、唐の文化をもとに、日本の風土や人々の感覚に合うように生まれた、はなやかで優美な貴族の文化だよ。"],ans:0,exp:"<b>白鳳文化</b>。7世紀後半〜8世紀はじめ、天武・持統天皇のころの文化。聖徳太子のころの飛鳥文化（法隆寺）より後で、唐のえいきょうが強くなっている。"}
