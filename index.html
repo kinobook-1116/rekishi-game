@@ -118,8 +118,7 @@ header .who.need{border-color:#f5d77a;box-shadow:0 0 0 3px #d8452f}
 .cre{width:100%;min-height:40px;margin-top:8px;border:2px solid var(--line);border-radius:10px;background:transparent;padding:4px 10px}
 #cols .cre{text-align:center;font-size:14px}#cols .cre:disabled{opacity:.4;cursor:default}
 .crow{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin-top:8px;padding:9px 12px;border:2px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 2px 0 var(--line)}
-#rekitomoL{margin:0 0 14px;font-weight:800;box-shadow:none;border-style:dashed;cursor:default}#rekitomoL:hover{border-color:var(--line)}#rekitomoL .ic,#rekitomoL .ic img{width:40px;height:40px}
-#rekitomoL .soon{flex:none;white-space:nowrap;padding:5px 12px;border-radius:999px;background:var(--line);color:var(--ink);font-size:13px}
+#rekitomoL{margin:0 0 14px;font-weight:800;color:inherit;text-decoration:none}#rekitomoL:focus-visible{outline:3px solid var(--kin);outline-offset:2px}#rekitomoL .ic,#rekitomoL .ic img{width:40px;height:40px}
 .crow:hover{border-color:var(--ai)}
 .crow .ic{flex:none;width:30px;font-size:23px;line-height:1.2;text-align:center}.crow .ic img{width:28px;height:28px;display:block}
 .crow .m{flex:1}.crow small{display:block;font-size:13px;font-weight:700;color:var(--sub)}
@@ -192,8 +191,8 @@ header .who.need{border-color:#f5d77a;box-shadow:0 0 0 3px #d8452f}
   <div id="unitT"></div>
   <div id="paneOther"></div>
   <div id="paneRekishi">
-  <!-- 歴トモの入口（準備中＝押せない。ゲーム館だけ。販売版には入れない。2026-12-24 木野さん）。開けるときは <a href="rekitomo.html"> にする。「備中」のふりがなが付かないよう <wbr> で切ってある -->
-  <div class="crow" id="rekitomoL"><span class="ic"><img src="img/rekitomo.svg?v=2" alt=""></span><span class="m">歴トモ<small>歴史上の人物と、友だちみたいに話そう</small></span><span class="soon">準備<wbr>中</span></div>
+  <!-- 歴トモの入口（ゲーム館だけ。販売版には入れない）。本体は Cloudflare の別サイトで、合言葉がないと入れない（2026-12-25） -->
+  <a class="crow" id="rekitomoL" href="https://rekitomo.kino1116.workers.dev/"><span class="ic"><img src="img/rekitomo.svg?v=2" alt=""></span><span class="m">歴トモ<small>歴史上の人物と、友だちみたいに話そう</small></span><span class="ar" aria-hidden="true">›</span></a>
   <h2 class="sh" id="eraH">📜 時代をえらぶ <small>いくつでもえらべるよ</small></h2>
   <div id="eraT" class="tiles"></div>
   <h2 class="sh" id="catH">🧭 分野をえらぶ</h2>
