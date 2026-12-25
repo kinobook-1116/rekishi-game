@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612251454"></script><script src="admin.js?v=202612251454"></script>
+<head><script src="cloud.js?v=202612251508"></script><script src="admin.js?v=202612251508"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>総合テスト</title>
@@ -183,7 +183,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612251454"></script><script src="hubkit.js?v=202612251454"></script><script src="imgsrc.js?v=202612251454"></script><script src="items.js?v=202612251454"></script><script src="cats.js?v=202612251454"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612251508"></script><script src="hubkit.js?v=202612251508"></script><script src="imgsrc.js?v=202612251508"></script><script src="items.js?v=202612251508"></script><script src="junban-all.js?v=202612251508"></script><script src="cats.js?v=202612251508"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -191,8 +191,8 @@ window.HUB = (function () {
 </div>
 <script>
 const APP = {
-  id:"sougou", icon:"🌏", title:"総合テスト", sub:"これまでの時代から、政治・社会と経済・文化・外交をまぜて出題",
-  host:{face:"🦉", name:"総合テストの案内人", say:"時代も分野もまぜて出すぞ。前にやったところも出てくるから、思い出しながら答えよう！"},
+  id:"sougou", icon:"🌏", title:"総合テスト", sub:"これまでの時代から、政治・社会と経済・文化・外交を年代順に出題",
+  host:{face:"🦉", name:"総合テストの案内人", say:"古い時代から順に、いろいろな分野を出すぞ。前にやったところも出てくるから、思い出しながら答えよう！"},
   ranks:[
     {min:95,name:"歴史博士",face:"🎓",msg:"ばっちり！"},
     {min:80,name:"老中級",face:"🎖️",msg:"ほとんど頭に入っている。まちがえたところだけ見直そう。"},
@@ -213,6 +213,12 @@ const MODE=PRM.get("mode")==="review"?"review":PRM.get("mode")==="word"?"word":P
 const QN=[5,10,15].includes(+PRM.get("n"))?+PRM.get("n"):0, GO=PRM.get("go")==="1"&&QN>0;
 const WORD=(PRM.get("w")||"").replace(/（[^）]*）$/,"").trim();
 let POOL=null;
+/* 年代順（2026-12-25 木野さん「基本的には年代順の方がいいのでは。ランダムで、ってやつ選んだ時以外は」。カードで総合テストも年代順に）：
+   総合テスト・復習・苦手・辞書からは、時代→年の順に出す。ランダムは「まぜて出題」（mode=mix）だけ。
+   年の表は junban-all.js。仕分け・ペアのカードと「何年？」は、順番で答えがわかるので、ステージの中ではまぜる */
+const YR=new Map(), yrOf=it=>{ const y=YR.get(it); return y==null?9999:y; };
+const byYr=a=>a.map((x,i)=>[x,i]).sort((a,b)=>yrOf(a[0])-yrOf(b[0])||a[1]-b[1]).map(x=>x[0]);
+const isNen=st=>(st.qs||[]).some(q=>q.opts&&q.opts.every(o=>/^\d+年$/.test(o)));
 
 function cutObj(code,k){
   let d=0;
@@ -239,6 +245,7 @@ async function loadPool(){
         if(st.type==="order"||st.type==="map") return;
         if(window.CATS&&CATS.catOf(f,st.name)==="nanmon") return;   /* 🔥難問は総合テスト・苦手10問にまぜない（2026-12-21） */
         if(/\.(jpe?g|png|webp|gif)"/.test(JSON.stringify(st))||/"img"/.test(JSON.stringify(st))) return;
+        (st.qs||st.items||st.pairs||[]).forEach((it,i)=>YR.set(it,JUNBAN_ALL.year(gm?gm[1]:f,st.name,i)));
         out.push({f,era:(window.CATS&&CATS.eraOf&&CATS.eraOf(f,st.name))||era,si,game:gm?gm[1]:f,title:gm?gm[2]:A.title,cat:(window.CATS&&CATS.catOf(f,st.name))||"sougou",st});
       });
     }catch(e){ console.log("読めなかった",f,e); }
@@ -261,6 +268,8 @@ function unitsOf(P){
 }
 function miniStage(P,items,label){
   const st=JSON.parse(JSON.stringify(P.st));
+  st._e=ERAS.findIndex(e=>e[0]===P.era); st._yr=JUNBAN_ALL.mean(items.map(yrOf));
+  if(st.qs&&!isNen(P.st)){ items=byYr(items); st._ord=1; }
   if(st.type==="sort") st.items=items; else if(st.type==="match") st.pairs=items; else { st._all=st.qs; st.qs=items; }
   st._sec=P.st._sec||P.st.name; /* 名前を変えたステージは、記録を前の名前のまま続ける（_sec） */ st._game=P.game; st._title=P.title;
   const c=window.CATS&&CATS.info(P.cat);
@@ -322,7 +331,10 @@ function buildTest(eras,cat,n){
       const P=a.splice(i,1)[0]; last=P.era;
       const arr=P.st.type==="sort"?P.st.items:P.st.type==="match"?P.st.pairs:P.st.qs;
       /* 同じテストの中で、同じ答えの問題を2回出さない */
-      const fresh=shuffle(arr).filter(it=>{ const a=ansOf(P.st,it); return !a||!USED.has(a); }).slice(0,TAKE[P.st.type]||3);
+      let fresh=shuffle(arr).filter(it=>{ const a=ansOf(P.st,it); return !a||!USED.has(a); }); const tk=TAKE[P.st.type]||3;
+      /* 1つのステージの中で年がとびすぎると、次のステージで前にもどってしまうので、年の近い問題をまとめてえらぶ（はじめの位置は毎回くじ） */
+      if(P.st.qs&&!isNen(P.st)&&fresh.length>tk) fresh=byYr(fresh).slice(Math.floor(Math.random()*(fresh.length-tk+1)));
+      fresh=fresh.slice(0,tk);
       if(!fresh.length) continue;
       fresh.forEach(it=>{ const a=ansOf(P.st,it); if(a) USED.add(a); });
       const ms=miniStage(P,fresh);
@@ -331,8 +343,9 @@ function buildTest(eras,cat,n){
     }
     keys=shuffle(keys);
   }
-  return out;
+  return JUNBAN_ALL.stages(out);
 }
+const inYr=us=>us.map((u,i)=>[u,i]).sort((a,b)=>yrOf(a[0].it)-yrOf(b[0].it)||a[1]-b[1]).map(x=>x[0]);
 /* 言葉が出てくる問題を集める（辞書からのジャンプ） */
 function buildWord(w){
   const keys=w.split(/[・／]/).map(x=>x.trim()).filter(x=>x.length>=2||x===w);
@@ -340,7 +353,7 @@ function buildWord(w){
   const out=[]; let found=0;
   POOL.forEach(P=>{
     const st=P.st;
-    const hit=unitsOf(P).filter(u=>{
+    const hit=inYr(unitsOf(P)).filter(u=>{
       if(has(JSON.stringify(u.it))) return true;
       if(st.type==="sort"&&st.bins&&has(st.bins[u.it[1]])) return true;
       return false;
@@ -351,7 +364,7 @@ function buildWord(w){
     found+=hit.length;
     for(let i=0;i<hit.length;i+=6) out.push(miniStage(P,hit.slice(i,i+6).map(u=>u.it)));
   });
-  return {stages:out,found};
+  return {stages:JUNBAN_ALL.stages(out),found};
 }
 function wordTitle(){
   APP.title="「"+WORD+"」の問題"; APP.icon="📖";
@@ -369,7 +382,7 @@ function buildReview(which){
   const L=HUBKIT.lists(), list=(which==="hard"?L.hard:L.wrong).filter(x=>!x.rest), want=new Set(list.map(x=>x.key));
   const out=[]; let found=0, cov=0;
   POOL.forEach(P=>{
-    const us=unitsOf(P), hit=us.filter(u=>u.keys.some(k=>want.has(k)));
+    const us=inYr(unitsOf(P)), hit=us.filter(u=>u.keys.some(k=>want.has(k)));
     if(!hit.length) return;
     cov+=hit.length;
     /* ペア合わせ（組み合わせ問題）は、1つでもまちがえたら組を全部まとめて出し直す。
@@ -378,7 +391,7 @@ function buildReview(which){
     found+=hit.length;
     for(let i=0;i<hit.length;i+=6) out.push(miniStage(P,hit.slice(i,i+6).map(u=>u.it)));
   });
-  return {stages:out,found,cov,total:list.length};
+  return {stages:JUNBAN_ALL.stages(out),found,cov,total:list.length};
 }
 
 /* ---------- 苦手10問（2026-12-20 木野さん） ----------
@@ -398,9 +411,8 @@ function nigateCands(eras,line=NIGATE_LINE){
   return out;
 }
 function buildNigate(eras){
-  const by=new Map();
-  shuffle(nigateCands(eras)).slice(0,NIGATE_N).forEach(c=>{ if(!by.has(c.P)) by.set(c.P,[]); by.get(c.P).push(...c.items); });
-  return shuffle([...by.entries()].map(([P,items])=>miniStage(P,shuffle(items))));
+  /* 年代順にならべるため、1問ずつのステージにする */
+  return JUNBAN_ALL.stages(shuffle(nigateCands(eras)).slice(0,NIGATE_N).map(c=>miniStage(c.P,c.items)));
 }
 function nigateTitle(){
   const names=PICK.eras.length===ERAS.length?"全部の時代":PICK.eras.map(eraName).join("・");
@@ -409,7 +421,7 @@ function nigateTitle(){
   app.innerHTML=`<div class="card center">
     <div class="big">💪</div>
     <h1>${names}の苦手10問</h1>
-    <p class="lead">${names}のゲーム・ドリルの問題から、正答率（1回目で正解した割合）が80%に届いていない問題だけを、毎回ランダムに${NIGATE_N}問出すよ。</p>
+    <p class="lead">${names}のゲーム・ドリルの問題から、正答率（1回目で正解した割合）が80%に届いていない問題だけを、毎回えらび直して${NIGATE_N}問、年代順に出すよ。</p>
     ${n?`<p style="font-weight:800">いま苦手な問題：${n}問</p><button class="btn main" onclick="startNigate()">${Math.min(n,NIGATE_N)}問にちょうせん！</button>${n<NIGATE_N?`<p class="small" style="margin-top:6px">${NIGATE_N}問に足りないので、全部出すよ。</p>`:""}`
       :`<p style="margin-top:16px">まだ苦手な問題はないよ。この時代のゲームやドリルで遊んで、まちがえた問題がここに集まるよ。</p>`}
     <p class="small" style="margin-top:12px">正解して正答率が80%以上になった問題は、ここから外れるよ。<br>コインは「復習」と同じきまり（まちがえたことのある問題も、ここで1回目に正解するともらえる。1問1日1回）。<br>ペア合わせは組をまるごと出すよ（1組で1問）。「流れをつなげ」は、1つの流れで1問だよ。地図・順番のならべかえ・写真の問題と物語のゲームは出ないよ。</p>
@@ -445,7 +457,7 @@ function buildWorst(eras,n){
     const as=c.items.map(it=>ansOf(c.P.st,it)).filter(Boolean); if(out.length>=n||as.some(a=>USED.has(a))) return;
     as.forEach(a=>USED.add(a)); c.items.forEach(it=>skip.add(it)); out.push(miniStage(c.P,c.items)); });
   const fill=out.length<n?buildMix(eras,n-out.length,USED,skip):[]; fill.forEach(s=>{ s._fill=1; });
-  return shuffle(out.concat(fill));
+  return JUNBAN_ALL.stages(out.concat(fill));
 }
 let GONE=false, GOKIND=MODE;
 function goLeave(){ if(window.HUBRET) HUBRET.setRet(); location.href="index.html"; }
@@ -460,7 +472,7 @@ function startNigate(){
   startRun(APP.stages.map((s,i)=>i));
 }
 /* 苦手10問は小さいステージを続けて1つのステージのように出すので、とちゅうのボタンは「次へ」にする */
-if(MODE==="nigate"||GO) new MutationObserver(()=>{ if(GO&&S) document.querySelectorAll("#app .card .small").forEach(e=>{ const n=e.firstChild; if(n&&n.nodeType===3&&/^\s*1 \/ 1(?!\d)/.test(n.nodeValue)) n.nodeValue=n.nodeValue.replace(/^\s*1 \/ 1\s*/,""); }); if(!S||S.pi>=S.plan.length-1){ if(S&&GO) document.querySelectorAll("#app .btn.main").forEach(b=>{ if(b.textContent==="ステージ結果へ ▶") b.textContent="結果発表へ ▶"; }); return; } document.querySelectorAll("#app .btn.main").forEach(b=>{ if(b.textContent==="ステージ結果へ ▶") b.textContent="次へ ▶"; }); }).observe(document.getElementById("app"),{childList:true,subtree:true});
+if(MODE==="nigate"||GO) new MutationObserver(()=>{ if(S) document.querySelectorAll("#app .card .small").forEach(e=>{ const n=e.firstChild; if(n&&n.nodeType===3&&/^\s*1 \/ 1(?!\d)/.test(n.nodeValue)) n.nodeValue=n.nodeValue.replace(/^\s*1 \/ 1\s*/,""); }); if(!S||S.pi>=S.plan.length-1){ if(S) document.querySelectorAll("#app .btn.main").forEach(b=>{ if(b.textContent==="ステージ結果へ ▶") b.textContent="結果発表へ ▶"; }); return; } document.querySelectorAll("#app .btn.main").forEach(b=>{ if(b.textContent==="ステージ結果へ ▶") b.textContent="次へ ▶"; }); }).observe(document.getElementById("app"),{childList:true,subtree:true});
 
 /* ---------- タイトル（範囲をえらぶ） ---------- */
 let PICK={eras:ERAS.map(e=>e[0]),cat:PRM.get("cat")||"",n:8};
@@ -482,16 +494,16 @@ async function goTitle(){
     <div style="text-align:left;margin-top:14px;font-weight:800">📜 時代（いくつでも）</div>
     <div class="chips">${ERAS.map(e=>`<button type="button" class="chip ${PICK.eras.includes(e[0])?"on":""}" onclick="tgEra('${e[0]}')">${e[1]}</button>`).join("")}</div>
     <div style="text-align:left;margin-top:12px;font-weight:800">🧭 分野</div>
-    <div class="chips"><button type="button" class="chip ${!PICK.cat?"on":""}" onclick="PICK.cat='';goTitle()">ぜんぶまぜる</button>${cats.map(c=>`<button type="button" class="chip ${PICK.cat===c.id?"on":""}" onclick="PICK.cat='${c.id}';goTitle()">${c.icon} ${c.name}</button>`).join("")}</div>
+    <div class="chips"><button type="button" class="chip ${!PICK.cat?"on":""}" onclick="PICK.cat='';goTitle()">ぜんぶ</button>${cats.map(c=>`<button type="button" class="chip ${PICK.cat===c.id?"on":""}" onclick="PICK.cat='${c.id}';goTitle()">${c.icon} ${c.name}</button>`).join("")}</div>
     <div style="text-align:left;margin-top:12px;font-weight:800">⏱ 長さ</div>
     <div class="chips">${[[5,"みじかめ"],[8,"ふつう"],[12,"たっぷり"]].map(([n,t])=>`<button type="button" class="chip ${PICK.n===n?"on":""}" onclick="PICK.n=${n};goTitle()">${t}（${n}ステージ）</button>`).join("")}</div>
-    ${PICK.eras.length>1&&PICK.eras.length<ERAS.length?`<p class="small" style="margin:12px 0 0">いまは<b>${PICK.eras.length}つの時代</b>をまぜて出すよ。いらない時代は、もう一度おすと外れるよ。</p>`:""}
+    ${PICK.eras.length>1&&PICK.eras.length<ERAS.length?`<p class="small" style="margin:12px 0 0">いまは<b>${PICK.eras.length}つの時代</b>から、年代順に出すよ。いらない時代は、もう一度おすと外れるよ。</p>`:""}
     <button class="btn main" ${cnt?"":"disabled"} onclick="startTest()">${cnt?`${rangeName()}スタート！`:"この組み合わせの問題はまだないよ"}</button>
-    <p class="small" style="margin-top:12px">出てくるステージは、毎回えらび直されるよ（1ステージ2〜5問）。まちがえた問題は「復習」にたまるよ。</p>
+    <p class="small" style="margin-top:12px">出てくるステージは、毎回えらび直して年代順に出すよ（1ステージ2〜5問）。まちがえた問題は「復習」にたまるよ。</p>
   </div>`;
 }
-/* いまえらんでいる範囲を、スタートボタンに書く（前の時代をえらんだまま足すと、まざって出るため） */
-function rangeName(){ const L=ERAS.filter(e=>PICK.eras.includes(e[0])).map(e=>e[1]); return L.length===ERAS.length?"全部の時代で":L.length>3?L.length+"つの時代をまぜて":L.length>1?L.map(x=>`「${x}」`).join("と")+"をまぜて":L[0]+"で"; }
+/* いまえらんでいる範囲を、スタートボタンに書く（前の時代をえらんだまま足すと、いっしょに出るため） */
+function rangeName(){ const L=ERAS.filter(e=>PICK.eras.includes(e[0])).map(e=>e[1]); return L.length===ERAS.length?"全部の時代で":L.length>3?L.length+"つの時代で":L.length>1?L.map(x=>`「${x}」`).join("と")+"で":L[0]+"で"; }
 function tgEra(id){ const i=PICK.eras.indexOf(id); if(i>=0){ if(PICK.eras.length>1) PICK.eras.splice(i,1);} else PICK.eras.push(id); goTitle(); }
 function startTest(){
   APP.stages=buildTest(PICK.eras,PICK.cat,PICK.n);
@@ -603,7 +615,7 @@ function header(){
   const st=APP.stages[S.si];
   topEl.innerHTML=`<button class="home" onclick="goTitle()" title="ステージ一覧にもどる" aria-label="ステージ一覧にもどる">↩️</button><span class="pill" style="flex:1">${ICON[st.type]} ${st.name}</span>`;
   pbar.style.display="block"; pfill.style.width=(S.done/S.count*100)+"%";
-  if(GO){ /* 1問ずつなので、ぜんぶで何問めかを出す */
+  if(GO||MODE==="nigate"){ /* 1問ずつなので、ぜんぶで何問めかを出す */
     pfill.style.width=((S.pi+S.done/S.count)/S.plan.length*100)+"%";
     const p=topEl.querySelector(".pill"), h=topEl.querySelector(".home"); p.textContent=`${GOKIND==="mix"?"🎲":"💪"} ${S.pi+1} / ${S.plan.length}問め　${st.name.replace(/】.*$/,"】")}`; h.title="やめてもどる"; h.setAttribute("aria-label","やめてもどる"); }
 }
@@ -706,6 +718,7 @@ function skipIntro(){
   const top=app.querySelector(".card"); if(!top) return;
   const d=document.createElement("div"); d.className="stnote";
   d.innerHTML=(h?`<div class="host">${h.innerHTML}</div>`:"")+(sm.length?`<details class="small" style="margin:0 0 8px"><summary style="cursor:pointer">あそびかた・正解の数え方</summary>${sm.map(x=>`<p class="small">${x}</p>`).join("")}</details>`:"");
+  if(MODE==="nigate"&&!GO&&S.pi>0) return;
   if(GO){ const f=GOKIND==="nigate"&&S.pi===0?APP.stages.filter(x=>x._fill).length:0, w=APP.stages.length-f; if(!f) return;
     d.innerHTML=`<p class="small" style="font-weight:800;margin:0 0 8px">💪 ${w?`苦手な問題が${w}問。あとの${f}問は、ほかの問題からランダムで出すよ。`:"まだ苦手な問題がないので、ランダムで出すよ。"}</p>`; }
   top.insertBefore(d,top.firstChild);
@@ -764,7 +777,7 @@ function finalScreen(){
     </div>`:S.total?`<div class="card center" style="margin-top:16px"><h2>🎉 ノーミス！</h2></div>`:""}
   ${missStages.length?`<button class="btn main" onclick="startRun(${JSON.stringify(missStages)})">まちがえたステージだけもう一度</button>`:""}
   ${GO?`<button class="btn ${missStages.length?"sub":"main"}" onclick="goStart(GOKIND)">${GOKIND==="mix"?"🎲 ちがう問題でもう一回":"💪 苦手だけでもう一回"}</button>`:""}<button class="btn ${missStages.length||GO?"sub":"main"}" onclick="goTitle()">${GO?"↩️ 時代えらびにもどる":"タイトルにもどる"}</button>`;
-  if(GO) document.querySelectorAll("#app .btn").forEach(b=>{ if(b.textContent==="まちがえたステージだけもう一度") b.textContent="まちがえた問題だけもう一度"; });
+  if(GO||MODE==="nigate") document.querySelectorAll("#app .btn").forEach(b=>{ if(b.textContent==="まちがえたステージだけもう一度") b.textContent="まちがえた問題だけもう一度"; });
   toTop();
 }
 function play(){ const st=APP.stages[S.si]; ({map:playMap,sort:playSort,match:playMatch,order:playOrder,pick:playPick,type:playType,flow:playFlow,tf:window.playTf})[st.type](st); toTop(); }
@@ -922,7 +935,8 @@ function fPick(i){
 
 /* ---------- さがせ（まちがいさがし・なかまはずれ・4択） ---------- */
 function pickQ(st,q){ return (q.q||st.ask)+((st._all||st.qs).filter(x=>(x.q||st.ask)===(q.q||st.ask)).length>1?"（"+q.opts.join("／")+"）":"")+(q.img?"［画像："+q.img+"］":""); }
-function playPick(st){ S.qs=shuffle(st.qs.map((x,i)=>i)); S.qk=0; drawPick(st); }
+function byYear(st){ return st._ord?st.qs.map((x,i)=>i):null; } /* tf.js も見る */
+function playPick(st){ S.qs=byYear(st)||shuffle(st.qs.map((x,i)=>i)); S.qk=0; drawPick(st); }
 function drawPick(st){
   const q=st.qs[S.qs[S.qk]]; S.pmiss=0; S.po=shuffle(q.opts.map((x,i)=>i));
   app.innerHTML=`<div class="card">
@@ -963,7 +977,7 @@ function pPick(i){
 }
 
 /* ---------- 書いてこたえる（ヒント・穴うめ） ---------- */
-function playType(st){ S.qs=shuffle(st.qs.map((x,i)=>i)); S.qk=0; drawType(st); }
+function playType(st){ S.qs=byYear(st)||shuffle(st.qs.map((x,i)=>i)); S.qk=0; drawType(st); }
 function drawType(st){
   const q=st.qs[S.qs[S.qk]]; S.hn=1; S.tmiss=false; S.tfb=false; S.tpen=false; S.t4=0; S.tqr=QR(st,TQ(st,q),"記述");
   renderType(st,q);
@@ -1035,6 +1049,6 @@ function tDone(st,q,head){
 goTitle();
 (function(){ const L=HUB.log; HUB.log=function(o){ const st=S&&APP.stages[S.si]; if(st&&st._sec) o=Object.assign({},o,{sec:st._sec,game:st._game,title:st._title,mode:MODE==="review"?"復習":MODE==="word"?"辞書から":MODE==="nigate"&&!st._fill?"苦手10問":"総合テスト"}); return L(o); }; })();
 </script>
-<script src="glossary.js?v=202612251454"></script><script src="kinds.js?v=202612251454"></script><script src="tf.js?v=202612251454"></script>
+<script src="glossary.js?v=202612251508"></script><script src="kinds.js?v=202612251508"></script><script src="tf.js?v=202612251508"></script>
 </body>
 </html>
