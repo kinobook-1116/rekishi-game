@@ -179,9 +179,9 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 モリソン,モリソン,○,kurofune
 モリソン,モリソン号,○,kurofune
 モリソン,モリスン,○,kurofune
-モリソン号事件,モリソン号事件,○,drill-bakumatsu drill-edo2
-モリソン号事件,モリソン号,書き直し,drill-bakumatsu drill-edo2
-モリソン号事件,モリスン号事件,○,drill-bakumatsu drill-edo2
+モリソン号事件,モリソン号事件,○,drill-edo2 drill-bakumatsu
+モリソン号事件,モリソン号,書き直し,drill-edo2 drill-bakumatsu
+モリソン号事件,モリスン号事件,○,drill-edo2 drill-bakumatsu
 モース,モース,○,genshi-kuni
 モース,エドワード・モース,○,genshi-kuni
 モース,モース博士,○,genshi-kuni
@@ -192,10 +192,10 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 ヤマト政権,大和王権,○,genshi-kuni
 ヤマト政権,やまと政権,○,genshi-kuni
 ヤマト政権,やまと王権,○,genshi-kuni
-ラクスマン,ラクスマン,○,drill-bakumatsu drill-edo2 kurofune
-ラクスマン,アダム・ラクスマン,○,drill-bakumatsu drill-edo2 kurofune
-ラクスマン,ラックスマン,○,drill-bakumatsu drill-edo2 kurofune
-ラクスマン,ラスクマン,書き直し,drill-bakumatsu drill-edo2 kurofune
+ラクスマン,ラクスマン,○,drill-edo2 drill-bakumatsu kurofune
+ラクスマン,アダム・ラクスマン,○,drill-edo2 drill-bakumatsu kurofune
+ラクスマン,ラックスマン,○,drill-edo2 drill-bakumatsu kurofune
+ラクスマン,ラスクマン,書き直し,drill-edo2 drill-bakumatsu kurofune
 ラジオ放送,ラジオ放送,○,drill-taisho
 ラジオ放送,ラジオ,○,drill-taisho
 ラジオ放送,ラヂオ放送,○,drill-taisho
@@ -1122,6 +1122,18 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 徳川吉宗,徳川吉宗,○,drill-edo2 edo-roju roju-junban
 徳川家光,徳川家光,○,drill-edo1
 徳川家康,徳川家康,○,azuchi drill-edo1
+徳川家康,家康,書き直し,azuchi drill-edo1
+徳川家康,徳川次郎三郎家康,○,azuchi drill-edo1
+徳川家康,徳川次郎三郎源朝臣家康,○,azuchi drill-edo1
+徳川家康,内大臣源朝臣家康,○,azuchi drill-edo1
+徳川家康,源朝臣徳川次郎三郎家康,書き直し,azuchi drill-edo1
+徳川家康,徳川家康次郎三郎,書き直し,azuchi drill-edo1
+徳川家康,松平元康,×,azuchi drill-edo1
+徳川家康,松平家康,×,azuchi drill-edo1
+徳川家康,松平元信,×,azuchi drill-edo1
+徳川家康,竹千代,×,azuchi drill-edo1
+徳川家康,徳川家光,×,azuchi drill-edo1
+徳川家康,徳川秀忠,×,azuchi drill-edo1
 徳川慶喜,徳川慶喜,○,drill-bakumatsu kurofune
 徳川慶喜,一橋慶喜,○,drill-bakumatsu kurofune
 徳川慶喜,慶喜,書き直し,drill-bakumatsu kurofune
@@ -1665,7 +1677,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 生麦事件,生麦村事件,○,bakumatsu-soudan
 生麦事件,生麦,書き直し,bakumatsu-soudan
 生麦事件,薩英戦争,×,bakumatsu-soudan
-産業革命,産業革命,○,drill-bakumatsu drill-edo2
+産業革命,産業革命,○,drill-edo2 drill-bakumatsu
 田げた,田げた,○,drill-genshi
 田げた,田下駄,○,drill-genshi
 田中正造,田中正造,○,drill-meiji meiji-kindai
@@ -1681,11 +1693,11 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 町人,町人,○,drill-edo1
 町衆,町衆,○,drill-muromachi
 町衆,町人,×,drill-muromachi
-異国船打払令,異国船打払令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
-異国船打払令,外国船打払令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
-異国船打払令,異国船打ち払い令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
-異国船打払令,無二念打払令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
-異国船打払令,外国船打ち払い令,○,drill-bakumatsu drill-edo2 kurofune sim-tenpo
+異国船打払令,異国船打払令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
+異国船打払令,外国船打払令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
+異国船打払令,異国船打ち払い令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
+異国船打払令,無二念打払令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
+異国船打払令,外国船打ち払い令,○,drill-edo2 drill-bakumatsu kurofune sim-tenpo
 登呂遺跡,登呂遺跡,○,drill-genshi
 登呂遺跡,登呂,書き直し,drill-genshi
 白村江の戦い,白村江の戦い,○,asuka-kuni sim-asuka
@@ -1941,8 +1953,8 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 蘭学,洋学,書き直し,drill-edo2 sim-yoshimune
 蘭学,解体新書,×,drill-edo2 sim-yoshimune
 蘭学事始,蘭学事始,○,edo-bunka
-蛮社の獄,蛮社の獄,○,drill-bakumatsu drill-edo2 edo-bunka kurofune sim-tenpo
-蛮社の獄,蛮社の獄事件,○,drill-bakumatsu drill-edo2 edo-bunka kurofune sim-tenpo
+蛮社の獄,蛮社の獄,○,drill-edo2 drill-bakumatsu edo-bunka kurofune sim-tenpo
+蛮社の獄,蛮社の獄事件,○,drill-edo2 drill-bakumatsu edo-bunka kurofune sim-tenpo
 蝦夷,蝦夷,○,drill-heian
 蝦夷,エミシ,漢字で,drill-heian
 行基,行基,○,drill-nara sim-nara nara-miyako
@@ -1990,6 +2002,25 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 豊臣秀吉,豊臣秀吉,○,azuchi drill-azuchi
 豊臣秀吉,羽柴秀吉,○,azuchi drill-azuchi
 豊臣秀吉,秀吉,書き直し,azuchi drill-azuchi
+豊臣秀吉,羽柴筑前守秀吉,○,azuchi drill-azuchi
+豊臣秀吉,羽柴藤吉郎秀吉,○,azuchi drill-azuchi
+豊臣秀吉,関白豊臣朝臣秀吉,○,azuchi drill-azuchi
+豊臣秀吉,豊臣朝臣秀吉,○,azuchi drill-azuchi
+豊臣秀吉,豊臣羽柴秀吉,書き直し,azuchi drill-azuchi
+豊臣秀吉,豊臣羽柴藤吉郎秀吉,書き直し,azuchi drill-azuchi
+豊臣秀吉,豊臣朝臣羽柴藤吉郎秀吉,書き直し,azuchi drill-azuchi
+豊臣秀吉,羽柴藤吉郎豊臣朝臣秀吉,書き直し,azuchi drill-azuchi
+豊臣秀吉,豊臣藤吉郎秀吉,書き直し,azuchi drill-azuchi
+豊臣秀吉,太閤,書き直し,azuchi drill-azuchi
+豊臣秀吉,太閤秀吉,書き直し,azuchi drill-azuchi
+豊臣秀吉,木下,×,azuchi drill-azuchi
+豊臣秀吉,木下藤吉郎,×,azuchi drill-azuchi
+豊臣秀吉,木下秀吉,×,azuchi drill-azuchi
+豊臣秀吉,木下藤吉郎秀吉,×,azuchi drill-azuchi
+豊臣秀吉,木下豊臣秀吉,×,azuchi drill-azuchi
+豊臣秀吉,豊臣秀頼,×,azuchi drill-azuchi
+豊臣秀吉,豊臣秀次,×,azuchi drill-azuchi
+豊臣秀吉,羽柴秀長,×,azuchi drill-azuchi
 豪族,豪族,○,genshi-kuni
 豪族,地方豪族,○,genshi-kuni
 貝塚,貝塚,○,drill-genshi genshi-kuni sim-genshi
@@ -2113,7 +2144,7 @@ GHQ,連合国軍最高司令官総司令部,○,drill-showa2 showa2-sengo
 門前町,長野,×,sim-edomachi
 門前町,善光寺,×,sim-edomachi
 門前町,日光,×,sim-edomachi
-間宮林蔵,間宮林蔵,○,drill-bakumatsu drill-edo2 kurofune
+間宮林蔵,間宮林蔵,○,drill-edo2 drill-bakumatsu kurofune
 関ヶ原の戦い,関ヶ原の戦い,○,drill-edo1
 関ヶ原の戦い,関ヶ原の合戦,○,drill-edo1
 関ヶ原の戦い,関ケ原の戦い,○,drill-edo1

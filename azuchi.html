@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612261048"></script><script src="admin.js?v=202612261048"></script>
+<head><script src="cloud.js?v=202612261129"></script><script src="admin.js?v=202612261129"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>天下統一への道！安土・桃山時代</title>
@@ -177,7 +177,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612261048"></script><script src="hubkit.js?v=202612261048"></script><script src="jidai.js?v=202612261048"></script><script src="imgsrc.js?v=202612261048"></script><script src="items.js?v=202612261048"></script><script src="cats.js?v=202612261048"></script><script src="junban.js?v=202612261048"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612261129"></script><script src="hubkit.js?v=202612261129"></script><script src="jidai.js?v=202612261129"></script><script src="imgsrc.js?v=202612261129"></script><script src="items.js?v=202612261129"></script><script src="cats.js?v=202612261129"></script><script src="junban.js?v=202612261129"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -823,7 +823,8 @@ function tSubmit(){
   if((hit(q.kana,nv)||mixOK(q.ans,q.kana,nv))){ S.tpen=true; document.getElementById("fb").innerHTML=`<div class="fb" style="background:#fff6dc;border:2px solid var(--gold)">👀 読みはOK！${/[ぁ-んァ-ヶ]/.test((q.ans[0]||"").replace(/の/g,""))?"こんどは<b>漢字もまぜて</b>書いてみよう":"こんどは<b>漢字</b>で書いてみよう"}</div>`; return; }
   if(q.hints&&S.hn<q.hints.length){
     if(!S.tmiss){ S.tmiss=true; } S.tpen=true;
-    S.hn++; renderType(st,q,`<div class="fb bad"><i class="ngx" role="img" aria-label="まちがい"></i> 「${escV(v)}」ではないよ。ヒントを1つ追加！</div>`); return;
+    const why=window.HUBWHY?HUBWHY(q.ans,v,norm):"";   /* 惜しい答えには、何がちがうかをひとこと（hubkit.js） */
+    S.hn++; renderType(st,q,`<div class="fb bad"><i class="ngx" role="img" aria-label="まちがい"></i> 「${escV(v)}」ではないよ。ヒントを1つ追加！${why?`<div class="n">${why}</div>`:""}</div>`); return;
   }
   tFail(st,q,v);
 }
@@ -831,9 +832,10 @@ function TQ(st,q){ return (q.cloze||q.q||st.q||st.ask||"")+(q.hints&&q.hints[0]?
 function tGive(){ const st=APP.stages[S.si]; const q=st.qs[S.qs[S.qk]]; HUB.log({sec:st.name, q:TQ(st,q), step:"記述", ans:"（わからない）", ok:false, correct:q.ans[0], kind:"記述"}); tFail(st,q,""); }
 function tRec(q){ return {si:S.si,q:(q.cloze||q.q||"")+(q.hints?"<br>"+q.hints.join("／"):""),a:q.ans[0]}; }
 function tFail(st,q,v){
+  const why=v&&window.HUBWHY?HUBWHY(q.ans,v,norm):"";
   S.tpen=true;
   S.tfb=true; S.to=null;
-  renderType(st,q,`<div class="fb bad">${v?`<i class="ngx" role="img" aria-label="まちがい"></i> 「${escV(v)}」はちがうみたい…`:"🤔 だいじょうぶ、ここから思い出そう"}</div>`);
+  renderType(st,q,`<div class="fb bad">${v?`<i class="ngx" role="img" aria-label="まちがい"></i> 「${escV(v)}」はちがうみたい…${why?`<div class="n">${why}</div>`:""}`:"🤔 だいじょうぶ、ここから思い出そう"}</div>`);
 }
 function tPick(i){
   const st=APP.stages[S.si]; const q=st.qs[S.qs[S.qk]]; const el=document.getElementById("t"+i);
