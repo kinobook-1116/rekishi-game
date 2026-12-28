@@ -19,7 +19,7 @@ def build(u):
     html=f'''<!DOCTYPE html>
 <html lang="ja">
 <head>{head}
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{U['title']}｜寺子屋クエスト</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">

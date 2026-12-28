@@ -49,7 +49,7 @@ back='''<a href="index.html" id="hub-back" style="display:block;background:#1d35
 html=f'''<!DOCTYPE html>
 <html lang="ja">
 <head><script src="cloud.js?v=202612122328"></script><script src="admin.js?v=202612181436"></script>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>品詞ドリル｜寺子屋クエスト</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
