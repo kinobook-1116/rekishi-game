@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><script src="cloud.js?v=202612281421"></script><script src="admin.js?v=202612281421"></script>
+<head><script src="cloud.js?v=202612291123"></script><script src="admin.js?v=202612291123"></script>
 <meta charset="UTF-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>江戸前期 分野別ドリル</title>
@@ -178,7 +178,7 @@ window.HUB = (function () {
   setTimeout(function () { mark("開始"); send(); }, 300);
   return { log: log, mark: mark, flush: send };
 })();
-</script><script src="buddy.js?v=202612281421"></script><script src="hubkit.js?v=202612281421"></script><script src="jidai.js?v=202612281421"></script><script src="imgsrc.js?v=202612281421"></script><script src="items.js?v=202612281421"></script><script src="maps.js?v=202612281421"></script><script src="cats.js?v=202612281421"></script><script src="junban.js?v=202612281421"></script><script src="stinfo.js?v=202612281421"></script><script src="nagare.js?v=202612281421"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
+</script><script src="buddy.js?v=202612291123"></script><script src="hubkit.js?v=202612291123"></script><script src="jidai.js?v=202612291123"></script><script src="imgsrc.js?v=202612291123"></script><script src="items.js?v=202612291123"></script><script src="maps.js?v=202612291123"></script><script src="cats.js?v=202612291123"></script><script src="junban.js?v=202612291123"></script><script src="stinfo.js?v=202612291123"></script><script src="nagare.js?v=202612291123"></script><script>window.IMGS={};window.IMG=function(n){return n?(IMGS[String(n).replace(/\.svg$/,'.jpg')]||(/^[\w-]+\.jpg$/.test(n)?'img/'+n:'')):''};</script>
 <div class="wrap">
   <div class="top" id="top"></div>
   <div class="progress" id="pbar" style="display:none"><div id="pfill"></div></div>
@@ -3971,6 +3971,31 @@ const APP = {
 "松前藩の相手はアイヌの人々。オランダの窓口は長崎だよ。",
 "長崎の相手はオランダと中国。アイヌの人々の窓口は松前藩だよ。"
 ]
+},
+{
+"q": "江戸幕府が、大名の反乱を防ぐために、箱根などの関所で特にきびしく取りしまったことを表す言葉は？1つえらぼう",
+"opts": [
+"入り鉄砲に出女",
+"参勤交代",
+"五人組",
+"絵踏"
+],
+"ans": [
+0
+],
+"exp": "「入り鉄砲」は江戸に持ちこまれる鉄砲、「出女」は江戸から出ていく女性のこと。大名の妻子は<mark class='km'>人質として江戸に住まわされていた</mark>ので、領地へにげ帰れば、反乱の前ぶれかもしれない。だから関所で<mark class='km'>武器と人の出入りを見はった</mark>。戦国時代の関所とは、目的がちがう。<table><tr><th><span style='white-space:nowrap'>時代</span></th><th>関所の目的</th></tr><tr><td><span style='white-space:nowrap'>戦国</span></td><td>通行料をとる（信長がなくしていった）</td></tr><tr><td><span style='white-space:nowrap'>江戸</span></td><td>武器と人の出入りを見はる</td></tr></table>",
+"why": [
+"⭕ 江戸に入る鉄砲と、江戸から出る女性（大名の妻子）を、関所できびしく調べた。",
+"❌ 参勤交代も大名をおさえるしくみだが、大名を1年おきに江戸と領地に住まわせる決まり。",
+"❌ 五人組は、百姓や町人の近所どうしに、年貢や犯罪の責任をいっしょに負わせたしくみ。",
+"❌ 絵踏は、キリスト教の信者を見つけるために、キリストやマリアの像をふませたこと。"
+],
+"yo": [
+"",
+"参勤交代も大名をおさえるしくみだが、大名を1年おきに江戸と領地に住まわせる決まりだよ。",
+"五人組は、百姓や町人の近所どうしに、年貢や犯罪の責任をいっしょに負わせたしくみだよ。",
+"絵踏は、キリスト教の信者を見つけるために、キリストやマリアの像をふませたことだよ。"
+]
 }
 ]
 },
@@ -5076,6 +5101,14 @@ const APP = {
 4,
 18
 ],
+"n": "街道には、旅人や荷物を調べる関所もあった。幕府のねらいは、信長のころとはちがう。"
+},
+{
+"c": "keizai",
+"r": [
+13,
+5
+],
 "n": "重い米は、船のほうがたくさん運べる。東北の米を江戸へ運んだ海の道は？"
 },
 {
@@ -6090,6 +6123,6 @@ function snapResume(d){
   let n=""; try{n=new URLSearchParams(location.search).get("stage")||"";}catch(e){} if(!n) return; const i=APP.stages.findIndex(s=>s.name===n); if(i>=0) startRun([i]); })();
 document.addEventListener("DOMContentLoaded",snapWrap);
 </script>
-<script src="tf.js?v=202612281421"></script><script>if(NAGARE) NAGARE_START();</script>
+<script src="tf.js?v=202612291123"></script><script>if(NAGARE) NAGARE_START();</script>
 </body>
 </html>
