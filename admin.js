@@ -514,5 +514,8 @@ window.ADMIN = (function () {
   var boot = on ? addon : playerAddon;
   if (document.readyState === "complete") setTimeout(boot, 0); else window.addEventListener("load", boot);
 
+  /* 効果音（se.js）。販売版に移らないよう、全ページにあるこのファイルから読む（2026-12-30） */
+  (function () { var c = document.currentScript; if (!c) return; var e = document.createElement("script"); e.src = c.src.replace(/admin\.js/, "se.js"); document.head.appendChild(e); })();
+
   return { on: on, name: NAME, pad: pad, bindLongPress: bindLongPress, exit: exit };
 })();
