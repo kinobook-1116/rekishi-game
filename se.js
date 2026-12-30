@@ -70,7 +70,7 @@ window.SE = (function () {
     var bar = document.querySelector(".it-stat");
     if (!mine() || !bar) { if (btn) { btn.remove(); btn = null; } return; }
     if (!btn) {
-      btn = document.createElement("button"); btn.type = "button"; btn.className = "c se-btn"; btn.style.cssText = "min-width:44px;min-height:32px;justify-content:center";
+      btn = document.createElement("button"); btn.type = "button"; btn.className = "c se-btn"; 
       btn.onclick = function () {
         try { localStorage.setItem(KEY, muted() ? "on" : "off"); } catch (e) { }
         if (out) out.gain.value = muted() ? 0 : 1;
@@ -79,7 +79,14 @@ window.SE = (function () {
     }
     if (btn.parentNode !== bar) { bar.appendChild(btn); paint(); }
   }
-  function paint() { btn.textContent = muted() ? "🔇" : "🔊"; btn.setAttribute("aria-label", muted() ? "効果音を出す" : "効果音を消す"); }
+/* 絵文字の🔊は小さくて見えにくかったので、大きなスピーカーの絵に（2026-12-31 木野さん）。音あり＝紺に白、音なし＝白に灰色の✕ */
+  function paint() {
+    var m = muted(), wide = window.innerWidth >= 480;
+    btn.style.cssText = "flex:0 0 auto;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;min-width:44px;height:36px;padding:0 " + (window.innerWidth < 380 ? 4 : 12) + "px;border-radius:99px;font-size:14px;border:2px solid " + (m ? "#8a8a90;background:#fff;color:#66666c" : "#1d3557;background:#1d3557;color:#fff");
+    btn.innerHTML = '<svg viewBox="0 0 32 24" width="37" height="28" aria-hidden="true" style="display:block;flex:none"><path d="M2 8.5h5.5L15 2v20l-7.500-6.500H2z" fill="currentColor"/>' +
+      '<path d="' + (m ? "M20 7.500l9 9M29 7.500l-9 9" : "M19 8a5.500 5.500 0 0 1 0 8M22.500 4.800a10 10 0 0 1 0 14.400M26 1.800a14.500 14.500 0 0 1 0 20.400") + '" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>' + (wide ? "<span>" + (m ? "音なし" : "音あり") + "</span>" : "");
+    btn.setAttribute("aria-label", m ? "効果音を出す（いまは音なし）" : "効果音を消す（いまは音あり）"); btn.title = m ? "音を出す" : "音を消す";
+  }
 
   function hook() {
     if (window.BUDDY && !BUDDY.__se) {
