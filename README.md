@@ -11,4 +11,4 @@
 
 - `se.js` と `se/*.mp3`。いまは、あそぶ人が「のん」のとき（と管理人モード）だけ鳴る。広げるときは `se.js` の `WHO`
 - `admin.js` の終わりが `se.js` を読む。販売版には入らない（`hubkit.js`・`buddy.js`・`items.js` に書くと販売版に移るので書かない）
-- 出典：琴・三味線は Fluid (R3) General MIDI SoundFont（© 2000-2002, 2008 Frank Wen、MIT License）の [MP3版](https://github.com/gleitz/midi-js-soundfonts)（[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/us/)）を加工。太鼓・小判・鐘などは計算で作った音
+- 出典：琴は Fluid (R3) General MIDI SoundFont（© 2000-2002, 2008 Frank Wen、MIT License）の [MP3版](https://github.com/gleitz/midi-js-soundfonts)（[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/us/)）を加工。太鼓・鐘などは計算で作った音
