@@ -2,7 +2,7 @@
    - 鳴るのは、あそぶ人が「のん」のとき（と、木野さんが確かめるための管理人モード）だけ。ほかの人には音も🔊ボタンも出ない
    - admin.js の終わりが読みこむ。販売版（hanbai）には admin.js がないので入らない。hubkit.js・buddy.js・items.js には書かない（販売版に移るため）
    - 音は se/*.mp3。場面と音の対応：
-     正解 ok（琴でドミソと上がる。何連続でも、やり直しの正解でも同じ。2027-01-02 木野さん「毎回5回目の華やかなやつに」）／不正解 ng（三味線。「わからない」・ヒントを使い切ったときは鳴らさない）／ステージ・章クリア clear／相棒の出世 level（太鼓と尺八）／宝箱 box
+     正解 ok（琴でミソドと上がる（E5→G5→C6）。何連続でも、やり直しの正解でも同じ。2027-01-02 木野さん「毎回5回目の華やかなやつに」）／不正解 ng（三味線。「わからない」・ヒントを使い切ったときは鳴らさない）／ステージ・章クリア clear／相棒の出世 level（太鼓と尺八）／宝箱 box
      相談役の正解も ok（陣太鼓はやめた。2027-01-01 木野さん）／集中タイムの宝箱が決まったとき end（お寺の鐘）
      クリック・コインは音なし。連続正解で音を変えるのはやめた（2026-12-31 木野さん）
    - 音を消すボタンは下のメニューの上の帯（.it-stat）の右。端末ごと（hub-se。cloud.js の SKIP で送らない）
@@ -21,7 +21,7 @@ window.SE = (function () {
   function live() { return mine() && !muted(); }
 
   function load(n) {
-    return raw[n] = raw[n] || fetch(BASE + "se/" + n + ".mp3?v=9").then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(function () { delete raw[n]; return null; });
+    return raw[n] = raw[n] || fetch(BASE + "se/" + n + ".mp3?v=10").then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(function () { delete raw[n]; return null; });
   }
   function decode(n) {
     return buf[n] = buf[n] || load(n).then(function (b) {
