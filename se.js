@@ -2,19 +2,18 @@
    - 鳴るのは、あそぶ人が「のん」のとき（と、木野さんが確かめるための管理人モード）だけ。ほかの人には音も🔊ボタンも出ない
    - admin.js の終わりが読みこむ。販売版（hanbai）には admin.js がないので入らない。hubkit.js・buddy.js・items.js には書かない（販売版に移るため）
    - 音は se/*.mp3。場面と音の対応：
-     正解 ok（琴。ピンポーンと下がる）／連続正解 combo1〜4（2・3・4・5連続から上。1つごとに高くなり、5連続からはドミソと上がって締める。2027-01-01 木野さん。
-     1回目で正解した数。ペア・仕分け・ならべかえは数えず ok のまま。まちがい・「わからない」で0にもどる）／不正解 ng（三味線。「わからない」・ヒントを使い切ったときは鳴らさない）／ステージ・章クリア clear／相棒の出世 level（太鼓と尺八）／宝箱 box
+     正解 ok（琴でドミソと上がる。何連続でも、やり直しの正解でも同じ。2027-01-02 木野さん「毎回5回目の華やかなやつに」）／不正解 ng（三味線。「わからない」・ヒントを使い切ったときは鳴らさない）／ステージ・章クリア clear／相棒の出世 level（太鼓と尺八）／宝箱 box
      相談役の正解も ok（陣太鼓はやめた。2027-01-01 木野さん）／集中タイムの宝箱が決まったとき end（お寺の鐘）
-     クリック・コインは音なし（2026-12-31 木野さん）
+     クリック・コインは音なし。連続正解で音を変えるのはやめた（2026-12-31 木野さん）
    - 音を消すボタンは下のメニューの上の帯（.it-stat）の右。端末ごと（hub-se。cloud.js の SKIP で送らない）
    - 出典：琴・三味線・尺八は Fluid (R3) General MIDI SoundFont（© 2000-2002, 2008 Frank Wen、MIT）の MP3版
      https://github.com/gleitz/midi-js-soundfonts （CC BY 3.0）を加工。ほかの音は計算で作ったもの */
 window.SE = (function () {
   var WHO = ["のん", "管理人"], KEY = "hub-se";
   var BASE = (document.currentScript && document.currentScript.src || "").replace(/se\.js.*$/, "");
-  var NAMES = ["ok", "ng", "combo1", "combo2", "combo3", "combo4", "clear", "level", "box", "end"];
-  var HOLD = { ok: .8, combo1: .8, combo2: .8, combo3: .8, combo4: .6, clear: 1.7, level: 1.8, box: 2.5, end: 1.5 };  /* 次の長い音を待たせる秒数 */
-  var Ctx = window.AudioContext || window.webkitAudioContext, ac = null, out = null, raw = {}, buf = {}, busy = 0, streak = 0, btn = null;
+  var NAMES = ["ok", "ng", "clear", "level", "box", "end"];
+  var HOLD = { ok: .6, clear: 1.7, level: 1.8, box: 2.5, end: 1.5 };  /* 次の長い音を待たせる秒数 */
+  var Ctx = window.AudioContext || window.webkitAudioContext, ac = null, out = null, raw = {}, buf = {}, busy = 0, btn = null;
 
   function who() { try { return localStorage.getItem("hub-player") || ""; } catch (e) { return ""; } }
   function mine() { return !!Ctx && WHO.indexOf(who()) >= 0; }
@@ -22,7 +21,7 @@ window.SE = (function () {
   function live() { return mine() && !muted(); }
 
   function load(n) {
-    return raw[n] = raw[n] || fetch(BASE + "se/" + n + ".mp3?v=8").then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(function () { delete raw[n]; return null; });
+    return raw[n] = raw[n] || fetch(BASE + "se/" + n + ".mp3?v=9").then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(function () { delete raw[n]; return null; });
   }
   function decode(n) {
     return buf[n] = buf[n] || load(n).then(function (b) {
@@ -53,11 +52,8 @@ window.SE = (function () {
 
   function onAnswer(r) {
     if (!r || r.ev !== "回答") return;
-    if (r.ok === "×") { streak = 0; if (!/^（/.test(r.ans || "")) play("ng"); return; }
-    if (r.ok !== "○") return;
-    var up = r.tryNo === 1 && r.step !== "4択で再挑戦" && !/^(ペア|ならべかえ|流れ|仕分け)$/.test(r.kind || "");
-    if (up) streak++;
-    play(up && streak > 1 ? "combo" + Math.min(streak - 1, 4) : "ok");
+    if (r.ok === "○") play("ok");
+    else if (r.ok === "×" && !/^（/.test(r.ans || "")) play("ng");
   }
   function onNode(e) {
     if (e.nodeType !== 1 || !live()) return;
