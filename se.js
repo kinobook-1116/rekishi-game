@@ -3,7 +3,7 @@
    - admin.js の終わりが読みこむ。販売版（hanbai）には admin.js がないので入らない。hubkit.js・buddy.js・items.js には書かない（販売版に移るため）
    - 音は se/*.mp3。場面と音の対応：
      正解 ok（琴。何連続でも同じ）／不正解 ng（三味線。「わからない」・ヒントを使い切ったときは鳴らさない）／ステージ・章クリア clear／相棒の出世 level／宝箱 box
-     相談役の「判断」で正解 saku（陣太鼓。正解の音の代わり）／集中タイムの宝箱が決まったとき end（お寺の鐘）
+     相談役の正解も ok（陣太鼓はやめた。2027-01-01 木野さん）／集中タイムの宝箱が決まったとき end（お寺の鐘）
      クリック・連続正解・コインは音なし（2026-12-31 木野さん）
    - 音を消すボタンは下のメニューの上の帯（.it-stat）の右。端末ごと（hub-se。cloud.js の SKIP で送らない）
    - 出典：琴・三味線は Fluid (R3) General MIDI SoundFont（© 2000-2002, 2008 Frank Wen、MIT）の MP3版
@@ -11,8 +11,8 @@
 window.SE = (function () {
   var WHO = ["のん", "管理人"], KEY = "hub-se";
   var BASE = (document.currentScript && document.currentScript.src || "").replace(/se\.js.*$/, "");
-  var NAMES = ["ok", "ng", "clear", "level", "box", "saku", "end"];
-  var HOLD = { ok: .5, saku: 1.3, clear: 1.7, level: 1.8, box: 2.5, end: 1.5 };  /* 次の長い音を待たせる秒数 */
+  var NAMES = ["ok", "ng", "clear", "level", "box", "end"];
+  var HOLD = { ok: .5, clear: 1.7, level: 1.8, box: 2.5, end: 1.5 };  /* 次の長い音を待たせる秒数 */
   var Ctx = window.AudioContext || window.webkitAudioContext, ac = null, out = null, raw = {}, buf = {}, busy = 0, btn = null;
 
   function who() { try { return localStorage.getItem("hub-player") || ""; } catch (e) { return ""; } }
@@ -52,7 +52,7 @@ window.SE = (function () {
 
   function onAnswer(r) {
     if (!r || r.ev !== "回答") return;
-    if (r.ok === "○") play(r.step === "判断" ? "saku" : "ok");
+    if (r.ok === "○") play("ok");
     else if (r.ok === "×" && !/^（/.test(r.ans || "")) play("ng");
   }
   function onNode(e) {
