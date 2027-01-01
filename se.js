@@ -22,7 +22,7 @@ window.SE = (function () {
   function live() { return mine() && !muted(); }
 
   function load(n) {
-    return raw[n] = raw[n] || fetch(BASE + "se/" + n + ".mp3?v=4").then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(function () { delete raw[n]; return null; });
+    return raw[n] = raw[n] || fetch(BASE + "se/" + n + ".mp3?v=5").then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(function () { delete raw[n]; return null; });
   }
   function decode(n) {
     return buf[n] = buf[n] || load(n).then(function (b) {
